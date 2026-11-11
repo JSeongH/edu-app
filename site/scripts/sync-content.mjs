@@ -33,7 +33,9 @@ const CODE_TAGS = {
 	bash: ['bash', '터미널 (Git Bash)'],
 };
 
-const parser = unified().use(remarkParse).use(remarkGfm).use(remarkMath).use(remarkDirective);
+// singleTilde: false — 원고의 범위 표기(0~1000)가 한 줄에 두 번 나오면 취소선(~글자~)으로 읽히는 것을 막는다.
+// 쓸 때는 남은 ~를 \~로 이스케이프하므로 Astro도 취소선으로 읽지 않는다.
+const parser = unified().use(remarkParse).use(remarkGfm, { singleTilde: false }).use(remarkMath).use(remarkDirective);
 const writer = unified()
 	.use(remarkGfm)
 	.use(remarkMath)
@@ -42,7 +44,7 @@ const writer = unified()
 	.use(remarkStringify, { resourceLink: true, bullet: '-', fences: true });
 const toHtml = unified()
 	.use(remarkParse)
-	.use(remarkGfm)
+	.use(remarkGfm, { singleTilde: false })
 	.use(remarkMath)
 	.use(remarkRehype)
 	.use(rehypeKatex)

@@ -23,6 +23,11 @@ import SyncAgent from '../SyncAgent';
 	nameSearch();
 	addEventListener('resize', nameSearch);
 
+	// 실습 노트북·requirements.txt는 화면에 열지 않고 내려받는다(열면 JSON이 보이고 한글이 깨질 수 있다)
+	document.querySelectorAll<HTMLAnchorElement>('a[href$=".ipynb"], a[href$="requirements.txt"]').forEach((a) => {
+		a.download = decodeURIComponent(a.pathname.split('/').pop() ?? '');
+	});
+
 	// 가로로 스크롤되는 코드·수식·표는 키보드로도 스크롤할 수 있게 포커스를 받게 한다(WCAG 2.1.1)
 	function focusScrollable() {
 		document.querySelectorAll<HTMLElement>('.expressive-code pre, .katex-display, .sl-markdown-content table').forEach((el) => {

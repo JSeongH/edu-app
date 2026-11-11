@@ -7,3 +7,7 @@
 
 /sw.js
   Cache-Control: no-cache
+
+# 실습 노트북·환경 파일은 내려받기로(UTF-8)
+/notebooks/*
+  Content-Disposition: attachment
