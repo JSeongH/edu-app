@@ -6,10 +6,10 @@ export default defineConfig({
 	timeout: 90_000,
 	fullyParallel: true,
 	reporter: [['list']],
-	use: { baseURL: 'http://127.0.0.1:4321', locale: 'ko-KR' },
+	use: { baseURL: 'http://localhost:4321', locale: 'ko-KR' },
 	webServer: {
-		command: 'npx astro preview --port 4321 --host 127.0.0.1',
-		url: 'http://127.0.0.1:4321/',
+		command: 'npx astro preview --port 4321',
+		url: 'http://localhost:4321/',
 		reuseExistingServer: true,
 		timeout: 60_000,
 	},

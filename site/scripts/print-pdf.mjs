@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
-const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
+const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
 const OUT = path.resolve('../review/tmp/pdf');
 fs.mkdirSync(OUT, { recursive: true });
 const chapters = fs.readdirSync('dist/print/ai').filter((d) => /^ch\d\d$/.test(d)).sort();

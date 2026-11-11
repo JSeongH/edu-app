@@ -31,8 +31,8 @@ if (!fast) {
 	step('G2-2 노트북 실행', py, ['-I', '-X', 'utf8', '../tools/run_notebooks.py', 'ch', '--expect', String(prefixes.length * 2)]);
 	step('빌드', 'npm', ['run', 'build']);
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)
-	const up = await fetch('http://127.0.0.1:4321/').then(() => true, () => false);
-	const server = up ? null : spawn('npx', ['astro', 'preview', '--port', '4321', '--host', '127.0.0.1'], { shell: process.platform === 'win32', stdio: 'ignore' });
+	const up = await fetch('http://localhost:4321/').then(() => true, () => false);
+	const server = up ? null : spawn('npx', ['astro', 'preview', '--port', '4321'], { shell: process.platform === 'win32', stdio: 'ignore' });
 	if (server) await new Promise((r) => setTimeout(r, 4000));
 	step('G4-7·8, G5, G6, G7, G8-2~4, G9-8 화면 검사', 'npx', ['playwright', 'test']);
 	step('G10-1 PDF', 'node', ['scripts/print-pdf.mjs']);
