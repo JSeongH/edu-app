@@ -1,0 +1,24 @@
+# 용어 표기 사전(G1-2). defined_in 장에는 "용어(영문" 형태가 한 번 이상 있어야 하고, forbid 표기는 어느 장에도 없어야 한다.
+# 코드 블록·인라인 코드·URL은 검사하지 않는다.
+- {term: 가상환경, english: virtual environment, defined_in: ch00}
+- {term: 인터프리터, english: interpreter, defined_in: ch00}
+- {term: 커널, english: kernel, defined_in: ch00}
+- {term: 시드, english: seed, defined_in: ch00}
+- {term: 텐서, english: tensor, defined_in: ch00, forbid: [텐써]}
+- {term: 캐시, english: cache, defined_in: ch00, forbid: [캐쉬]}
+- {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
+- {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
+- {term: 표본, english: sample, defined_in: ch04}
+- {term: 가중치, english: weight, defined_in: ch04}
+- {term: 절편, english: bias, defined_in: ch04}
+- {term: 매개변수, english: parameter, defined_in: ch04}
+- {term: 하이퍼파라미터, english: hyperparameter, defined_in: ch04, forbid: [하이퍼 파라미터, 초매개변수]}
+- {term: 잔차, english: residual, defined_in: ch04}
+- {term: 경사하강법, english: gradient descent, defined_in: ch04, forbid: [경사 하강법, 기울기 하강법]}
+- {term: 그래디언트, english: gradient, defined_in: ch04, forbid: [그라디언트, 그레이디언트]}
+- {term: 학습률, english: learning rate, defined_in: ch04}
+- {term: 표준화, english: standardization, defined_in: ch04}
+- {term: 최소제곱, english: least squares, defined_in: ch04, forbid: [최소 제곱]}
+- {term: 기준선, english: baseline, defined_in: ch04}
+- {term: 스텝, english: step, defined_in: ch04}
+- {term: 연쇄 법칙, english: chain rule, defined_in: ch04}

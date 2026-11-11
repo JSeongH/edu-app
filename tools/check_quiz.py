@@ -1,0 +1,196 @@
+"""퀴즈 검사(docs/02_품질기준.md G4-1~G4-4, G11-2).
+
+    python -I -X utf8 tools/check_quiz.py ch04                  # 한 장
+    python -I -X utf8 tools/check_quiz.py                       # 웹 변환을 마친 모든 장
+    python -I -X utf8 tools/check_quiz.py ch04 --accept-wording # 뜻은 그대로, 표현만 고친 문항의 해시 갱신
+
+검사
+- 형식: id(chNN-iNN/eNN)·중복, type별 choices·answer, 해설·근거 유무
+- 분량: 절 중간 문항은 절마다 2개 이하, python 코드가 있는 절마다 1개 이상. 장 끝은 8~12개, mcq·ox·blank·predict 각 1개 이상
+- 자리: 절 중간 문항마다 원고에 ::quiz{id="…"}가 그 절 안에 정확히 한 번. 원고의 지시자는 모두 문항이 있어야 한다
+- 근거: source.quote가 section 절 안에 글자 그대로 있다
+- predict: code를 새 프로세스에서 실행한 출력이 정답 보기와 같고, 다른 보기와는 다르다("오류가 난다"는 예외 발생)
+- 목표: 프런트매터 objectives 중 check: quiz는 문항 1개 이상, check: notebook은 실습 노트북에 빈칸 셀이 있다
+- rev: quiz.lock.json과 내용 해시가 다른데 rev가 그대로면 실패. rev를 올리면 잠금을 갱신한다
+"""
+import hashlib, json, re, subprocess, sys
+from pathlib import Path
+
+import yaml
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content" / "ai"
+QUIZ = CONTENT / "quiz"
+LOCK = QUIZ / "quiz.lock.json"
+NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / "ai" / "문제"
+TYPES = {"mcq", "ox", "blank", "predict"}
+ERROR_CHOICE = "오류가 난다"
+NO_INLINE = ("목표", "선택 기준표", "실습과 문제", "공식 문서", "자주 나는 문제")
+
+problems = []
+
+
+def bad(ch, msg):
+    problems.append(f"[{ch}] {msg}")
+
+
+def load_chapter(ch):
+    path = next(CONTENT.glob(f"{ch}_*.md"))
+    text = path.read_text(encoding="utf-8")
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    front = yaml.safe_load(m.group(1)) if m else {}
+    body = text[m.end():] if m else text
+    sections, cur, buf = {}, None, []
+    for line in body.splitlines():
+        h = re.match(r"^## (\d+-\d+)\. ", line)
+        if h:
+            if cur:
+                sections[cur] = "\n".join(buf)
+            cur, buf = h.group(1), [line]
+        elif cur:
+            buf.append(line)
+    if cur:
+        sections[cur] = "\n".join(buf)
+    return path, front, body, sections
+
+
+def content_hash(q):
+    keep = {k: q.get(k) for k in ("type", "prompt", "code", "choices", "answer")}
+    return hashlib.sha256(json.dumps(keep, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+
+
+def run_predict(code):
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], capture_output=True, text=True,
+                       encoding="utf-8", timeout=120)
+    return r.returncode, r.stdout.strip(), r.stderr.strip().splitlines()[-1:] if r.stderr else []
+
+
+def check(ch, lock, accept):
+    path, front, body, sections = load_chapter(ch)
+    qfile = QUIZ / f"{ch}.yaml"
+    if not qfile.exists():
+        bad(ch, f"{qfile.name} 없음")
+        return
+    items = yaml.safe_load(qfile.read_text(encoding="utf-8")) or []
+    ids = [q.get("id") for q in items]
+    for d in {i for i in ids if ids.count(i) > 1}:
+        bad(ch, f"id 중복 {d}")
+
+    objectives = front.get("objectives") or []
+    covered = set()
+    for q in items:
+        qid = q.get("id", "?")
+        if not re.fullmatch(rf"{ch}-[ie]\d\d", str(qid)):
+            bad(ch, f"{qid}: id 형식은 {ch}-iNN(절 중간) 또는 {ch}-eNN(장 끝)")
+        place = q.get("placement")
+        if (place == "inline") != str(qid).startswith(f"{ch}-i") or place not in ("inline", "end"):
+            bad(ch, f"{qid}: placement와 id 접두어가 맞지 않음")
+        t = q.get("type")
+        if t not in TYPES:
+            bad(ch, f"{qid}: type {t}")
+            continue
+        for key in ("rev", "section", "objective", "prompt", "explanation", "source"):
+            if not q.get(key):
+                bad(ch, f"{qid}: {key} 없음")
+        ans, choices = q.get("answer"), q.get("choices")
+        if t in ("mcq", "predict"):
+            if not isinstance(choices, list) or len(choices) < 2 or not isinstance(ans, int) or not 0 <= ans < len(choices):
+                bad(ch, f"{qid}: 보기 2개 이상과 0부터 센 정답 번호가 필요")
+            elif len(set(map(str, choices))) != len(choices):
+                bad(ch, f"{qid}: 같은 보기가 있다")
+        if t == "ox" and (choices or not isinstance(ans, bool)):
+            bad(ch, f"{qid}: ox는 보기 없이 answer: true|false")
+        if t == "blank" and (not isinstance(ans, list) or not ans or choices):
+            bad(ch, f"{qid}: blank는 보기 없이 answer: [허용 답 목록]")
+        if t == "predict" and not q.get("code"):
+            bad(ch, f"{qid}: predict에는 code가 필요")
+
+        sec = str(q.get("section"))
+        quote = (q.get("source") or {}).get("quote", "")
+        if sec not in sections:
+            bad(ch, f"{qid}: 절 {sec}이 원고에 없다")
+        elif quote not in sections[sec]:
+            bad(ch, f"{qid}: 근거 문장이 {sec}절 안에 글자 그대로 없다: {quote[:40]}…")
+
+        obj = q.get("objective")
+        if not isinstance(obj, int) or not 1 <= obj <= len(objectives):
+            bad(ch, f"{qid}: objective {obj}가 목표 범위 밖")
+        else:
+            covered.add(obj)
+
+        if place == "inline":
+            marker = f'::quiz{{id="{qid}"}}'
+            if body.count(marker) != 1:
+                bad(ch, f"{qid}: 원고에 {marker}가 {body.count(marker)}번 있다(정확히 1번)")
+            elif sec in sections and marker not in sections[sec]:
+                bad(ch, f"{qid}: {marker}가 {sec}절 밖에 있다")
+
+        if t == "predict" and q.get("code") and isinstance(ans, int) and isinstance(choices, list) and ans < len(choices):
+            code, out, err = run_predict(q["code"])
+            want = str(choices[ans]).strip()
+            if want == ERROR_CHOICE:
+                if code == 0:
+                    bad(ch, f"{qid}: 정답이 '{ERROR_CHOICE}'인데 오류 없이 실행됨: {out}")
+            elif code != 0:
+                bad(ch, f"{qid}: 실행 오류 {err}")
+            elif out != want:
+                bad(ch, f"{qid}: 실행 출력 {out!r} ≠ 정답 보기 {want!r}")
+            elif sum(str(c).strip() == out for c in choices) != 1:
+                bad(ch, f"{qid}: 실행 출력과 같은 보기가 둘 이상")
+
+        h = content_hash(q)
+        old = lock.get(qid)
+        if old is None or q.get("rev", 0) > old["rev"] or (accept and old["hash"] != h):
+            lock[qid] = {"rev": q.get("rev"), "hash": h}
+        elif old["hash"] != h and q.get("rev") == old["rev"]:
+            bad(ch, f"{qid}: 내용이 바뀌었는데 rev가 {old['rev']} 그대로다(뜻이 바뀌면 rev를 올리고, 표현만 고쳤으면 --accept-wording)")
+        elif q.get("rev", 0) < old["rev"]:
+            bad(ch, f"{qid}: rev가 줄었다")
+
+    for m in re.finditer(r'::quiz\{id="([^"]+)"\}', body):
+        if m.group(1) not in ids:
+            bad(ch, f"원고의 ::quiz{{id=\"{m.group(1)}\"}}에 해당하는 문항이 없다")
+
+    inline = [q for q in items if q.get("placement") == "inline"]
+    for sec, text in sections.items():
+        title = text.splitlines()[0]
+        n = sum(1 for q in inline if str(q.get("section")) == sec)
+        if n > 2:
+            bad(ch, f"{sec}절 절 중간 문항 {n}개(2개 이하)")
+        if n == 0 and "```python" in text and not any(w in title for w in NO_INLINE):
+            bad(ch, f"{sec}절에 python 코드가 있는데 절 중간 문항이 없다")
+    end = [q for q in items if q.get("placement") == "end"]
+    if not 8 <= len(end) <= 12:
+        bad(ch, f"장 끝 문항 {len(end)}개(8~12)")
+    for t in sorted(TYPES - {q.get("type") for q in end}):
+        bad(ch, f"장 끝에 {t} 문항이 없다")
+
+    for i, o in enumerate(objectives, 1):
+        if o.get("check") == "quiz" and i not in covered:
+            bad(ch, f"목표 {i} '{o.get('text')}'에 연결된 문항이 없다")
+        if o.get("check") == "notebook":
+            nb = NOTEBOOKS / f"{path.stem}.ipynb"
+            if not nb.exists() or "# 작성하세요" not in nb.read_text(encoding="utf-8"):
+                bad(ch, f"목표 {i}: 실습 노트북 {nb.name}에 빈칸 셀이 없다")
+    print(f"[{ch}] 문항 {len(items)}개(절 중간 {len(inline)}, 장 끝 {len(end)}), predict {sum(q.get('type') == 'predict' for q in items)}개 실행")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    accept = "--accept-wording" in sys.argv
+    chapters = args or sorted(p.name[:4] for p in CONTENT.glob("ch*.md")
+                              if p.read_text(encoding="utf-8").startswith("---"))
+    lock = json.loads(LOCK.read_text(encoding="utf-8")) if LOCK.exists() else {}
+    for ch in chapters:
+        check(ch, lock, accept)
+    if problems:
+        print("\n".join(problems))
+        print(f"\n실패 {len(problems)}건")
+        sys.exit(1)
+    LOCK.write_text(json.dumps(dict(sorted(lock.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("통과")
+
+
+if __name__ == "__main__":
+    main()

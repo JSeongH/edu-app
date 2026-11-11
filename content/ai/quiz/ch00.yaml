@@ -1,0 +1,383 @@
+# 00장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch00-i01
+  rev: 1
+  placement: inline
+  section: 0-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 코드 블록을 보고 출력을 `(3, 4)`라고 먼저 적은 뒤 실행했더니 `(4, 3)`이 나왔다. 이 자료가 권하는 다음 행동은?
+  choices:
+  - 출력 블록을 외워 두고 다음 코드로 넘어간다
+  - 왜 짐작이 틀렸는지 찾아 내 이해를 고친다
+  - 해설 노트북을 열어 같은 코드가 있는지 찾는다
+  - 짐작은 빼고 앞으로는 실행 결과만 확인한다
+  answer: 1
+  explanation: '예측이 틀린 곳이 곧 배울 곳이다. 왜 `(4, 3)`이 나왔는지(축의 순서, 브로드캐스팅 등)를 찾아 이해를 고친다.
+
+    오답 해설: 외우거나 넘어가면 틀린 이해가 그대로 남는다. 해설은 실습을 다 푼 뒤에 연다. 예측을 빼면 배울 기회가 없어진다.
+
+    '
+  source:
+    quote: 틀린 곳이 곧 배울 곳이다.
+
+- id: ch00-i02
+  rev: 1
+  placement: inline
+  section: 0-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: NVIDIA GPU가 있는 Windows PC에서 venv를 만들고, `torch==2.11.0`이 들어 있는 `requirements.txt`로 `python -m pip install -r requirements.txt`만 실행했다(기본 저장소 PyPI 사용, CUDA용 torch 명령은 건너뜀). 이때 일어날 일로 알맞은 것은?
+  choices:
+  - '`requirements.txt`가 GPU를 알아보고 CUDA용 torch를 설치한다'
+  - torch가 설치되지 않아 `import torch`에서 오류가 난다
+  - CPU용 torch가 설치되어 `torch.cuda.is_available()`이 `False`가 된다
+  - CUDA용과 CPU용 torch가 함께 설치된다
+  answer: 2
+  explanation: '`requirements.txt`의 `torch==2.11.0`은 GPU를 따로 고르지 않으므로 CPU용이 설치된다. GPU를 쓰려면 CUDA용 torch를 **먼저**, 같은 버전 번호로 설치해야 한다.
+
+    오답 해설: pip은 GPU를 감지해 빌드를 바꾸지 않는다. torch는 설치되므로 import 오류는 나지 않는다. 같은 이름의 패키지는 하나만 설치된다.
+
+    '
+  source:
+    quote: '# 나머지 전부 (GPU가 없으면 CPU용 torch가 여기서 설치된다)'
+
+- id: ch00-i03
+  rev: 1
+  placement: inline
+  section: 0-3
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 노트북에 셀 A `x = 1`과 셀 B `x = x + 1` / `print(x)`가 있다. A를 한 번 실행한 뒤 B를 세 번 실행했다. 마지막에 출력되는 값은?
+  choices:
+  - '2'
+  - '3'
+  - '4'
+  - 오류가 난다
+  answer: 2
+  explanation: '커널은 앞에서 만든 `x`를 기억한다. B를 실행할 때마다 1씩 늘어 2, 3, 4가 출력된다. 화면의 코드는 같아도 결과는 실행 횟수에 달렸다.
+
+    오답 해설: 2는 B를 한 번만 실행했을 때, 3은 두 번 실행했을 때의 값이다. `x`가 이미 있으므로 오류는 나지 않는다.
+
+    '
+  source:
+    quote: 두 번째 셀을 한 번 더 실행하면 `3`이 나온다.
+
+- id: ch00-i04
+  rev: 1
+  placement: inline
+  section: 0-4
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'import torch
+
+    a = torch.ones(2)
+
+    a.to(dtype=torch.float64)
+
+    print(a.dtype)
+
+    '
+  choices:
+  - torch.float32
+  - torch.float64
+  - 오류가 난다
+  - None
+  answer: 0
+  explanation: '`.to()`는 원본을 바꾸지 않고 결과를 돌려준다. 결과를 받지 않았으므로 `a`는 그대로 `float32`다. `b = a.to(...)`처럼 받아야 한다.
+
+    오답 해설: `float64`가 되려면 `a = a.to(dtype=torch.float64)`처럼 다시 받아야 한다. 코드에 오류는 없고, `dtype`은 None이 아니다.
+
+    '
+  source:
+    quote: 어느 쪽이든 `a.to(device)`만 쓰고 결과를 받지 않으면 `a`는 그대로 CPU에 있다.
+
+- id: ch00-i05
+  rev: 1
+  placement: inline
+  section: 0-5
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: 시드를 고정하면 GPU 연산과 라이브러리 버전에 관계없이 모든 계산 결과가 항상 똑같이 나온다.
+  answer: false
+  explanation: '시드는 난수열을 같게 만드는 기본 조건일 뿐이다. 일부 GPU 연산은 실행마다 결과가 조금씩 다르고, 버전·장치가 바뀌면 소수점 끝자리가 달라질 수 있다.
+
+    '
+  source:
+    quote: 시드는 **난수열**을 다시 같게 만드는 기본 조건일 뿐, 계산 결과 전체를 보장하지는 않는다.
+
+- id: ch00-i06
+  rev: 1
+  placement: inline
+  section: 0-6
+  objective: 5
+  type: blank
+  difficulty: 2
+  prompt: 매개변수가 10억 개인 모델을 float16(원소 하나 2바이트)으로 올리면 매개변수만 약 ___GB다. 빈칸의 숫자는?
+  answer:
+  - '2'
+  - 2GB
+  - 2 GB
+  explanation: '원소 수 × 원소 하나의 바이트 수 = $10^9 \times 2$바이트 = 2GB다. 실제로는 계산 중간값·버퍼가 더해지고, 학습할 때는 추가 값까지 더해져 몇 배가 된다.
+
+    '
+  source:
+    quote: 매개변수가 5억 개인 모델을 float32로 올리면 `5억 × 4바이트 = 2GB`, float16이면 1GB다.
+
+- id: ch00-i07
+  rev: 1
+  placement: inline
+  section: 0-7
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: Windows에서 UTF-8로 저장한 한글 메모 파일을 `Path("memo.txt").read_text()`로 읽었더니 글자가 깨졌다. 가장 알맞은 원인은?
+  choices:
+  - 파일 이름이 영어라서
+  - '`pathlib.Path`로 읽어서'
+  - 상대 경로로 읽어서
+  - 인코딩을 지정하지 않아 Windows 기본 인코딩으로 읽어서
+  answer: 3
+  explanation: 'Windows는 인코딩을 지정하지 않으면 UTF-8이 아닌 기본 인코딩으로 읽을 수 있다. `read_text(encoding="utf-8")`처럼 저장할 때와 같은 인코딩을 지정한다.
+
+    오답 해설: 파일 이름, `Path` 사용, 상대 경로는 파일 내용을 해석하는 방식과 관계없다.
+
+    '
+  source:
+    quote: Windows는 지정하지 않으면 다른 기본 인코딩으로 읽어 한글이 깨질 수 있다.
+
+- id: ch00-e01
+  rev: 1
+  placement: end
+  section: 0-3
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: 가상환경(venv)을 쓰는 가장 큰 이유는?
+  choices:
+  - 파이썬 코드가 더 빨리 실행되게 하려고
+  - 프로젝트마다 파이썬과 라이브러리 버전을 따로 두려고
+  - GPU를 쓰려면 venv가 꼭 필요해서
+  - 인터넷 없이 패키지를 설치하려고
+  answer: 1
+  explanation: '컴퓨터 전체에 파이썬 하나만 쓰면 프로젝트 A를 위해 올린 버전이 프로젝트 B를 깨뜨린다. venv는 프로젝트 폴더 안에 실행 파일과 라이브러리를 따로 둔다.
+
+    오답 해설: venv는 속도, GPU 사용, 오프라인 설치와 관계없다.
+
+    '
+  source:
+    quote: '**가상환경**(venv)은 프로젝트 폴더 안에 파이썬 실행 파일과 라이브러리 묶음을 따로 두는 방법이다.'
+
+- id: ch00-e02
+  rev: 1
+  placement: end
+  section: 0-8
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 노트북에서 `print(sys.executable)`을 실행하니 `C:\Users\me\AppData\Local\Programs\Python\Python312\python.exe`가 나왔다. 터미널에서 켠 `.venv`에는 scikit-learn이 설치돼 있는데, 노트북의 `import sklearn`은 `ModuleNotFoundError`다. 먼저 할 일은?
+  choices:
+  - 노트북 셀에서 `!pip install sklearn`을 실행한다
+  - 노트북 파일을 `.venv` 폴더 안으로 옮긴다
+  - VS Code를 지우고 다시 설치한다
+  - 노트북의 커널을 `.venv`의 인터프리터로 바꾼다
+  answer: 3
+  explanation: '출력된 경로에 `.venv`가 없으므로 노트북 커널이 venv가 아닌 다른 인터프리터로 떠 있다. 커널 선택에서 `.venv`를 고른다.
+
+    오답 해설: 설치 이름은 `scikit-learn`이고, 그대로 설치하면 엉뚱한 파이썬에 들어간다. 노트북 파일 위치나 VS Code 재설치는 커널을 바꾸지 않는다.
+
+    '
+  source:
+    quote: '| 터미널에서는 되는데 노트북에서 `ModuleNotFoundError` | 노트북 커널이 다른 인터프리터 | 노트북에서 `sys.executable` 출력 → 커널을 `.venv`로 변경 |'
+
+- id: ch00-e03
+  rev: 1
+  placement: end
+  section: 0-4
+  objective: 4
+  type: blank
+  difficulty: 1
+  prompt: '`ModuleNotFoundError: No module named ''PIL''`이 났다. `python -m pip install ____`의 빈칸에 들어갈 패키지 이름은?'
+  answer:
+  - pillow
+  - Pillow
+  explanation: '설치 이름과 import 이름이 다른 패키지다. `pip install pillow`로 설치하고 `import PIL`로 불러온다. scikit-learn(`import sklearn`)도 같은 경우다.
+
+    '
+  source:
+    quote: '`pip install pillow` → `import PIL`'
+
+- id: ch00-e04
+  rev: 1
+  placement: end
+  section: 0-4
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: '`sys.prefix`와 `sys.base_prefix`가 같으면 venv 안에서 실행 중이다.'
+  answer: false
+  explanation: '둘이 **다르면** venv 안에서 실행 중이다. `sys.prefix`는 지금 파이썬의 환경 폴더, `sys.base_prefix`는 원래 설치된 파이썬 폴더다.
+
+    '
+  source:
+    quote: 둘이 다르면 venv 안에서 실행 중이다.
+
+- id: ch00-e05
+  rev: 1
+  placement: end
+  section: 0-5
+  objective: 5
+  type: predict
+  difficulty: 1
+  prompt: 아래 코드의 출력은?
+  code: 'import numpy as np
+
+    a = np.random.default_rng(42).integers(0, 10, size=3)
+
+    b = np.random.default_rng(42).integers(0, 10, size=3)
+
+    print((a == b).all())
+
+    '
+  choices:
+  - 'True'
+  - 'False'
+  - 실행할 때마다 다르다
+  - 오류가 난다
+  answer: 0
+  explanation: '같은 시드로 새로 만든 생성기는 같은 난수열을 낸다. 두 배열이 같으므로 `True`다.
+
+    오답 해설: 시드가 같으니 `False`일 수 없고, 실행마다 바뀌지도 않는다. 생성기를 만들고 배열을 비교하는 코드는 모두 올바르므로 오류도 나지 않는다.
+
+    '
+  source:
+    quote: 생성기를 쓸 때는 같은 시드로 생성기를 **새로 만들어** 같은 순서로 호출해야 같은 난수가 나온다.
+
+- id: ch00-e06
+  rev: 1
+  placement: end
+  section: 0-6
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'import numpy as np
+
+    x = np.zeros((500, 1000), dtype=np.float32)
+
+    print(x.nbytes / 1e6)
+
+    '
+  choices:
+  - '4.0'
+  - '2.0'
+  - '0.5'
+  - '500.0'
+  answer: 1
+  explanation: '원소 50만 개 × 4바이트 = 200만 바이트 = 2.0MB다.
+
+    오답 해설: 4.0은 float64(8바이트)로 계산한 값이다. 0.5는 원소 수를 백만으로 나눈 값, 500.0은 행 수다.
+
+    '
+  source:
+    quote: 배열의 원소 데이터가 차지하는 메모리는 **원소 수 × 원소 하나의 바이트 수**다(배열 객체 자체의 작은 부가 정보는 뺀 값).
+
+- id: ch00-e07
+  rev: 1
+  placement: end
+  section: 0-7
+  objective: 4
+  type: predict
+  difficulty: 1
+  prompt: 아래 코드의 출력은?
+  code: 'import tempfile
+
+    from pathlib import Path
+
+
+    base = Path(tempfile.mkdtemp())
+
+    out = base / "결과" / "ch00"
+
+    out.mkdir(parents=True, exist_ok=True)
+
+    out.mkdir(parents=True, exist_ok=True)
+
+    print(out.exists(), len(list((base / "결과").iterdir())))
+
+    '
+  choices:
+  - True 2
+  - FileExistsError가 난다
+  - False 0
+  - True 1
+  answer: 3
+  explanation: '`parents=True`는 중간 폴더(`결과`)까지 만들고, `exist_ok=True`는 이미 있어도 오류를 내지 않는다. 두 번 실행해도 `결과` 안에는 `ch00` 하나뿐이다.
+
+    오답 해설: 같은 폴더는 두 개 생기지 않는다. `exist_ok=True`가 없으면 두 번째 호출에서 `FileExistsError`가 난다.
+
+    '
+  source:
+    quote: 'out.mkdir(parents=True, exist_ok=True)       # 중간 폴더까지, 이미 있어도 오류 없음'
+
+- id: ch00-e08
+  rev: 1
+  placement: end
+  section: 0-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: GPU에서 큰 행렬곱을 실행하고, 그 앞뒤에서만 `time.perf_counter()`를 잰다. 측정 구간 안에는 동기화(`torch.cuda.synchronize()`)나 결과를 CPU로 옮기는 코드가 없다. 잰 시간은 어떻게 되나?
+  choices:
+  - 실제보다 길게 나온다
+  - 정확하게 나온다
+  - 실제보다 짧게 나온다
+  - 오류가 난다
+  answer: 2
+  explanation: 'GPU 계산은 비동기라서 명령을 넘기자마자 파이썬으로 돌아온다. 기다리는 코드가 없으면 GPU가 계산을 끝내기 전에 시간을 잰다. 측정 전후에 `torch.cuda.synchronize()`를 넣는다.
+
+    오답 해설: 계산이 끝나기 전에 재므로 길게 나오지 않고, 그래서 정확하지도 않다. 동기화 없이 시간을 재는 것은 문법상 문제가 없으므로 오류도 나지 않는다.
+
+    '
+  source:
+    quote: 그래서 측정 구간 안에 기다리는 코드(동기화나 결과를 CPU로 옮기는 코드)가 없으면, GPU가 계산을 끝내기 전에 시간을 재게 되어 실제보다 짧게 나온다.
+
+- id: ch00-e09
+  rev: 1
+  placement: end
+  section: 0-3
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: 셀을 여러 번 고쳐 가며 실행해 완성한 노트북이 화면에서 오류 없이 보인다. 그렇다면 커널을 재시작하고 위에서부터 모두 실행해도 같은 결과가 나온다고 믿어도 된다.
+  answer: false
+  explanation: '화면의 결과는 실행한 순서와 횟수, 커널이 기억하는 숨은 상태에 달렸다. 지운 셀이 만든 변수가 남아 있을 수도 있다. 제출·저장 전에는 Restart & Run All로 확인한다.
+
+    '
+  source:
+    quote: 제출·저장 전에는 **커널 재시작 후 모두 실행**(Restart & Run All)으로 위에서부터 다시 돌려 본다.
+
+- id: ch00-e10
+  rev: 1
+  placement: end
+  section: 0-6
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: 원고의 `time_per_call(fn, warmup=1, n=5)`는 `fn`을 모두 몇 번 호출하나? (숫자)
+  answer:
+  - '6'
+  - 6번
+  - 여섯
+  explanation: '예열로 1번 호출해 버린 뒤, 5번 호출한 시간을 재서 평균을 낸다. 모두 6번이다.
+
+    '
+  source:
+    quote: '"""예열 warmup회 뒤 n회 평균 시간(초)."""'
+

@@ -1,0 +1,18 @@
+# AI 기초 교육자료 검증 버전 (2026-11-03, Windows 11, Python 3.12.10)
+# GPU(CUDA 12.8)용 torch는 이 파일보다 먼저 같은 버전으로 설치한다:
+#   python -m pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+numpy==2.5.1
+pandas==3.0.5
+scikit-learn==1.9.0
+matplotlib==3.11.1
+torch==2.11.0
+torchvision==0.26.0
+transformers==4.57.1
+tokenizers==0.22.2
+safetensors==0.8.0
+huggingface_hub==0.36.2
+accelerate==1.14.0
+sentencepiece==0.2.2
+pillow==12.3.0
+jupyterlab==4.6.3
+ipykernel==7.3.0

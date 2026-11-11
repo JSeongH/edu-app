@@ -1,0 +1,398 @@
+# 04장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: 4-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 학생 200명의 공부 시간·출석 횟수·과제 점수(특성 3개)로 시험 점수를 예측한다. 특성 `X`와 정답 `y`의 shape로 알맞은 것은?
+  choices:
+  - '`X`: `(3, 200)`, `y`: `(200,)`'
+  - '`X`: `(200,)`, `y`: `(200, 3)`'
+  - '`X`: `(200, 3)`, `y`: `(200,)`'
+  - '`X`: `(200, 3)`, `y`: `(3,)`'
+  answer: 2
+  explanation: '행 하나가 표본(학생) 하나, 열 하나가 특성 하나이므로 `X`는 `(N, d)` = `(200, 3)`이다. 정답은 학생마다 점수 하나라 `(200,)`이다.
+
+    오답 해설: `(3, 200)`은 행과 열을 뒤집은 것이다. `y`가 `(200, 3)`이면 학생마다 정답이 3개라는 뜻이 되고, `(3,)`은 특성 수만큼의 값이라 표본 수와 맞지 않는다.
+
+    '
+  source:
+    quote: '**특성**(feature) `X`: 입력. shape `(N, d)`. 행 하나가 **표본**(sample) 하나, 열 하나가 특성 하나다(02·03장).'
+
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: 4-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'import numpy as np
+
+    y = np.array([1.0, 2.0, 3.0])
+
+    y_hat = np.array([[1.0], [2.0], [3.0]])
+
+    print((y_hat - y).shape)
+
+    '
+  choices:
+  - (3, 3)
+  - (3,)
+  - (3, 1)
+  - 오류가 난다
+  answer: 0
+  explanation: '`(3,)`을 `(1, 3)`처럼 맞추면 마지막 축은 1과 3, 그 앞 축은 3과 1이다. 각 축에서 크기 1이 늘어나 `(3, 3)` 표가 생긴다. 오류가 나지 않기 때문에 이대로 평균을 내면 모든 쌍의 차이를 평균한 틀린 손실이 된다.
+
+    오답 해설: `(3,)`이나 `(3, 1)`은 크기 1인 축이 늘어나는 것을 빠뜨린 답이다. 각 축이 같거나 한쪽이 1이므로 브로드캐스팅 규칙에 맞아 오류도 나지 않는다.
+
+    '
+  source:
+    quote: '`(N,)`과 `(N, 1)`을 빼면 브로드캐스팅(02장)으로 `(N, N)` 표가 생겨 모든 학생 쌍의 차이를 평균 낸다.'
+
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: 4-4
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: 후보를 촘촘히 다 넣어 보는 격자 탐색은 매개변수가 2개에서 11개로 늘어도 계산량이 크게 늘지 않는다.
+  answer: false
+  explanation: '매개변수마다 후보 81개를 두면 2개일 때 $81^2 = 6561$번이지만 11개일 때는 $81^{11}$번이다. 매개변수 수에 대해 지수적으로 늘어나므로, 손실이 줄어드는 방향을 계산해 조금씩 움직이는 최적화가 필요하다.
+
+    '
+  source:
+    quote: 특성이 10개면 매개변수 11개이고 같은 촘촘함으로 $81^{11}$번이 필요하다.
+
+- id: ch04-i04
+  rev: 1
+  placement: inline
+  section: 4-5
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: 지금 $w$에서 손실의 기울기 $\frac{\partial L}{\partial w}$가 $-20$이다. 손실을 줄이려면 $w$를 어떻게 바꿔야 하나?
+  choices:
+  - 줄인다
+  - 그대로 둔다(기울기가 음수면 이미 바닥이다)
+  - 늘린다
+  - $w$는 두고 $b$만 바꾼다
+  answer: 2
+  explanation: '기울기의 반대 방향으로 움직인다. 기울기가 음수이면 $w$를 늘릴 때 손실이 준다.
+
+    오답 해설: 줄이면 손실이 커진다. 바닥은 기울기가 0인 곳이다. $b$에 대한 기울기는 따로 계산한다.
+
+    '
+  source:
+    quote: 기울기가 양수면 $w$를 줄여야, 음수면 늘려야 손실이 준다.
+
+- id: ch04-i05
+  rev: 1
+  placement: inline
+  section: 4-6
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: '`lin = LinearRegression().fit(X, y)`로 학습한 뒤 가중치 $w$에 해당하는 값은 `lin.____`에 들어 있다. 빈칸에 들어갈 속성 이름은?'
+  answer:
+  - coef_
+  explanation: '`coef_`가 가중치 $w$, `intercept_`가 절편 $b$다. 경사하강법으로 찾은 값과 비교할 때 이 둘을 본다.
+
+    '
+  source:
+    quote: '`LinearRegression`의 `coef_`가 `w`, `intercept_`가 `b`다.'
+
+- id: ch04-i06
+  rev: 1
+  placement: inline
+  section: 4-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 경사하강법으로 학습하는데 스텝 0·10·100의 손실이 `5.43e+03`, `2.39e+06`, `4.71e+30`이었다. 가장 먼저 의심할 원인은?
+  choices:
+  - 학습률이 너무 작다
+  - 스텝 수가 모자라다
+  - 정상적으로 수렴하는 중이다
+  - 학습률이 너무 크다
+  answer: 3
+  explanation: '손실이 줄지 않고 점점 커지는 것은 발산이다. 골짜기 바닥을 지나쳐 반대편 더 높은 곳에 떨어지기를 반복하는 것이므로 학습률을 줄인다.
+
+    오답 해설: 학습률이 너무 작으면 손실이 꾸준히 줄되 느리다. 스텝을 늘리면 오히려 더 커진다. 손실이 커지므로 수렴이 아니다.
+
+    '
+  source:
+    quote: 줄지 않고 점점 커진다(**발산**). 더 돌리면 `inf`·`nan`이 된다
+
+- id: ch04-i07
+  rev: 1
+  placement: inline
+  section: 4-7
+  objective: 6
+  type: ox
+  difficulty: 1
+  prompt: 표준화(`StandardScaler`)의 평균·표준편차는 훈련 데이터와 테스트 데이터를 합쳐서 구해야 정확하다.
+  answer: false
+  explanation: '평균·표준편차는 훈련 데이터에서만 구하고, 그 값으로 테스트 데이터를 변환한다. 테스트 데이터를 섞어 구하면 평가에 쓸 정보가 학습 쪽으로 새어 들어간다(5장 데이터 누수).
+
+    '
+  source:
+    quote: '**평균·표준편차는 훈련 데이터에서만 구한다.**'
+
+- id: ch04-i08
+  rev: 1
+  placement: inline
+  section: 4-8
+  objective: 7
+  type: mcq
+  difficulty: 1
+  prompt: 손실이 MSE인 선형 회귀에서, 반복도 학습률도 없이 한 번에 해를 구하는 방법은?
+  choices:
+  - 경사하강법
+  - 직접 풀이(`np.linalg.lstsq`)
+  - 확률적 경사하강법(SGD)
+  - 어느 방법이든 학습률이 필요하다
+  answer: 1
+  explanation: '선형 회귀의 최소제곱 문제는 그래디언트가 0인 조건을 식으로 바로 풀 수 있어서 `lstsq`가 한 번에 답을 낸다. 같은 문제를 경사하강법으로 반복해서 풀 수도 있다.
+
+    오답 해설: 경사하강법과 SGD는 학습률과 스텝 수가 필요한 반복 풀이다.
+
+    '
+  source:
+    quote: 첫 값이 절편이고 나머지는 `LinearRegression`의 계수와 같다. 반복도 학습률도 없다.
+
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: 4-2
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: 회귀 과제에서 손실은 MSE, 최적화는 경사하강법을 그대로 쓰고 선형 회귀를 신경망으로 바꾼다. 학습의 세 요소 가운데 무엇이 복잡해지나?
+  choices:
+  - 손실
+  - 최적화
+  - 모델
+  - 세 요소가 모두 똑같이 바뀐다
+  answer: 2
+  explanation: '손실(MSE)과 최적화(경사하강법)를 그대로 쓴다고 했으므로 바뀌는 것은 예측을 만드는 식, 곧 모델이다. 세 요소의 틀(예측 → 틀린 정도 → 매개변수 고치기)은 그대로다.
+
+    오답 해설: 문제의 조건에서 손실과 최적화는 바뀌지 않는다.
+
+    '
+  source:
+    quote: 신경망에서도 이 세 요소의 틀은 그대로이고, 가장 크게 바뀌는 것은 예측을 만드는 식(모델)이다.
+
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: 4-4
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: 모델 A의 잔차는 `[1, 1, 1, 1]`, 모델 B의 잔차는 `[0, 0, 0, 4]`다. 잔차 절댓값의 합은 둘 다 4로 같다. 이때 MSE는 A가 B보다 작다.
+  answer: true
+  explanation: 'A의 MSE는 $(1+1+1+1)/4 = 1$, B의 MSE는 $(0+0+0+16)/4 = 4$다. 제곱하므로 큰 오차 하나를 여러 개의 작은 오차보다 더 크게 벌한다.
+
+    '
+  source:
+    quote: 제곱하므로 음수 잔차와 양수 잔차가 상쇄되지 않고, 큰 오차를 더 크게 벌한다.
+
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: 4-8
+  objective: 7
+  type: ox
+  difficulty: 2
+  prompt: 절편이 있고 해가 하나로 정해지는 선형 회귀(최소제곱)에서, 특성을 표준화하면 예측값이 달라진다.
+  answer: false
+  explanation: '이 조건에서 표준화는 계수의 크기만 바꿀 뿐 예측은 그대로다. 표준화가 꼭 필요한 쪽은 수렴 속도·안정성이 학습률에 달린 경사하강법이다.
+
+    '
+  source:
+    quote: '| 표준화 | 예측에 영향 없음(절편이 있고 해가 하나로 정해질 때) | 필요(수렴 속도·안정성) |'
+
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: 4-5
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: 새로 쓴 그래디언트 함수로 경사하강법을 돌렸더니 손실은 줄었지만, 찾은 계수가 `LinearRegression`과 조금 다르다. 그래디언트 식 자체가 맞는지 가장 직접 확인하는 방법은?
+  choices:
+  - 학습률을 크게 해서 손실이 빨리 줄면 맞다고 본다
+  - 테스트 RMSE가 작으면 맞다고 본다
+  - 손실이 0이 되는지 확인한다
+  - 작은 데이터에서 수치 미분 값과 비교한다
+  answer: 3
+  explanation: '수치 미분 $\frac{L(w + h) - L(w - h)}{2h}$는 미분의 정의를 따르는 근사라서 느리지만 식과 독립적으로 계산된다. 작은 데이터에서 식으로 구한 값과 허용오차 안에서 같은지 본다.
+
+    오답 해설: 손실이 줄거나 RMSE가 작아도 그래디언트가 조금 틀릴 수 있다. 그래디언트가 맞아도 최소 손실이 0이라는 보장은 없으므로, 손실이 0인지로는 구현을 검증할 수 없다.
+
+    '
+  source:
+    quote: 그래디언트 코드를 새로 쓰면 **작은 데이터에서 수치 미분과 비교**해 검산한다.
+
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: 4-4
+  objective: 3
+  type: predict
+  difficulty: 1
+  prompt: 아래 코드의 출력은?
+  code: 'import numpy as np
+
+    y = np.array([2.0, 4.0])
+
+    y_hat = np.array([3.0, 2.0])
+
+    print(np.mean((y_hat - y) ** 2))
+
+    '
+  choices:
+  - '1.5'
+  - '5.0'
+  - '-0.5'
+  - '2.5'
+  answer: 3
+  explanation: '예측 오차 $\hat{y} - y$는 $[1, -2]$, 제곱은 $[1, 4]$, 평균은 $2.5$다.
+
+    오답 해설: 1.5는 제곱 없이 절댓값을 평균한 값, 5.0은 평균 대신 합, −0.5는 제곱하지 않은 예측 오차의 평균이다.
+
+    '
+  source:
+    quote: 회귀에서 가장 흔한 손실은 잔차 제곱의 평균인 **평균제곱오차**(MSE, mean squared error)다.
+
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: 4-6
+  objective: 5
+  type: predict
+  difficulty: 3
+  prompt: 경사하강법 한 스텝이다. 아래 코드의 출력은?
+  code: 'import numpy as np
+
+    X = np.array([[1.0], [2.0]])
+
+    y = np.array([2.0, 4.0])
+
+    w, b, lr = np.zeros(1), 0.0, 0.1
+
+    err = X @ w + b - y
+
+    dw = 2 / len(y) * (X.T @ err)
+
+    w = w - lr * dw
+
+    print(w)
+
+    '
+  choices:
+  - '[-1.]'
+  - '[1.]'
+  - '[10.]'
+  - '[0.1]'
+  answer: 1
+  explanation: '예측 오차 `err`는 $[-2, -4]$, `X.T @ err`는 $1 \times (-2) + 2 \times (-4) = -10$, `dw`는 $\frac{2}{2} \times (-10) = -10$이다. 갱신하면 $0 - 0.1 \times (-10) = 1$이다.
+
+    오답 해설: −1은 그래디언트 방향으로 움직인 값, 10은 학습률을 곱하지 않은 값, 0.1은 `dw` 크기를 1로 잘못 본 값이다.
+
+    '
+  source:
+    quote: '**경사하강법**(gradient descent)은 그래디언트의 반대 방향으로 조금씩 반복해서 움직인다.'
+
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: 4-4
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'import numpy as np
+
+    X = np.zeros((100, 4))
+
+    w = np.zeros(4)
+
+    print((X @ w + 1.0).shape)
+
+    '
+  choices:
+  - (100,)
+  - (100, 4)
+  - (4,)
+  - (100, 1)
+  answer: 0
+  explanation: '`(100, 4) @ (4,)`는 표본마다 예측 하나인 `(100,)`이고, 숫자 하나(절편)를 더해도 shape는 그대로다.
+
+    오답 해설: `(100, 4)`는 곱하기 전 `X`의 shape, `(4,)`는 `w`의 shape다. `(100, 1)`이 되려면 `w`가 `(4, 1)`이어야 한다.
+
+    '
+  source:
+    quote: '| `ŷ`(y_hat) | 예측 | `(N,)` |'
+
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: 4-7
+  objective: 6
+  type: blank
+  difficulty: 1
+  prompt: 같은 데이터를 1000스텝씩 학습했다. 학습률 0.1은 손실이 `nan`, 0.01은 마지막 손실 14, 0.001은 마지막 손실 245였다. 원고의 방법대로라면 고를 학습률은? (숫자로)
+  answer:
+  - '0.01'
+  - '.01'
+  - 1e-2
+  explanation: '발산한 0.1은 뺀다. 남은 것 가운데 손실이 빨리 줄어든 0.01을 고른다. 0.001은 같은 스텝에서 아직 멀리 있다.
+
+    '
+  source:
+    quote: 0.1, 0.01, 0.001처럼 10배 간격으로 몇 개 돌려 손실 곡선을 보고, 발산하지 않는 범위에서 빨리 줄어드는 값을 고른다.
+
+- id: ch04-e09
+  rev: 1
+  placement: end
+  section: 4-8
+  objective: 7
+  type: blank
+  difficulty: 1
+  prompt: 선형 회귀의 최소제곱 해를 반복 없이 구하는 NumPy 함수는 `np.linalg.____`다. 빈칸에 들어갈 이름은?
+  answer:
+  - lstsq
+  explanation: '정규방정식을 역행렬로 직접 풀면 수치가 불안정할 수 있어서, 실제로는 최소제곱 전용 함수 `np.linalg.lstsq`를 쓴다.
+
+    '
+  source:
+    quote: 이 식을 직접 역행렬로 풀면 수치가 불안정할 수 있어서, 실제로는 `np.linalg.lstsq`처럼 최소제곱 전용 함수를 쓴다.
+
+- id: ch04-e10
+  rev: 1
+  placement: end
+  section: 4-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 단위가 제각각인 특성 10개짜리 표 데이터(결측값 없음)를 경사하강법으로 학습시켰더니 몇 스텝 만에 손실이 커지다가 `nan`이 됐다. 먼저 할 일로 가장 알맞은 것은?
+  choices:
+  - 학습률은 그대로 두고, 스텝 수를 10배로 늘려 손실이 다시 줄어드는지 지켜본다
+  - 학습률을 10배씩 줄여 보고, 훈련·테스트 데이터를 합쳐 `StandardScaler`로 표준화한다
+  - 학습률을 10배씩 줄여 보고, 훈련 데이터로 `fit`한 `StandardScaler`로 특성을 표준화한다
+  - 학습률은 그대로 두고, 정답 `y`를 `(N, 1)`로 바꿔 예측과 shape를 맞춘다
+  answer: 2
+  explanation: '결측값이 없는데 손실이 커지다 `nan`이 됐으므로 큰 학습률에 따른 발산을 먼저 의심한다. 특성 단위가 달라 공통 학습률을 정하기 어려운 상황이므로 훈련 데이터 기준으로 표준화한다.
+
+    오답 해설: 스텝을 늘리면 더 커질 뿐이다. 테스트 데이터를 섞어 표준화하면 누수다. 예측이 `(N,)`인데 `y`를 `(N, 1)`로 바꾸면 오히려 틀린 손실이 나온다. 입력에 결측값이 있으면 학습 전부터 `nan`이 날 수 있으니 그때는 데이터를 먼저 확인한다.
+
+    '
+  source:
+    quote: '| 손실이 줄지 않거나 `nan`·`inf`가 된다 | 학습률을 10배씩 줄여 보고, 특성 스케일과 `X`·`y` shape를 확인 |'
+
