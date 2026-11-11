@@ -1,0 +1,27 @@
+/* 인쇄용 페이지(PDF). Starlight 화면 틀 없이 본문만 A4에 맞춘다. */
+@page { size: A4; margin: 16mm 14mm; }
+:root { color-scheme: light; }
+body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif; font-size: 10.5pt; line-height: 1.65; color: #1f2d3a; max-width: 46rem; margin: 0 auto; padding: 1rem; word-break: keep-all; overflow-wrap: anywhere; }
+h1 { font-size: 20pt; margin: 0 0 1rem; }
+h2 { font-size: 14pt; margin: 1.6rem 0 0.6rem; break-after: avoid; }
+h3 { font-size: 12pt; margin: 1.2rem 0 0.5rem; break-after: avoid; }
+.print-course { color: #555; margin: 0; }
+table { border-collapse: collapse; width: 100%; margin: 0.8rem 0; font-size: 9.5pt; break-inside: avoid; }
+th, td { border: 1px solid #c8cdd3; padding: 0.3rem 0.45rem; text-align: left; vertical-align: top; }
+pre, .expressive-code { font-size: 8.5pt; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
+pre { background: #f4f5f7; padding: 0.6rem; border-radius: 4px; }
+code { font-family: Consolas, 'D2Coding', monospace; }
+.katex-display { overflow: visible; }
+img { max-width: 100%; }
+.fig-dark, .no-print, .interactive, .save-badge { display: none !important; }
+.edu-figure { break-inside: avoid; margin: 1rem 0; }
+.print-quiz { border: 1px solid #c8cdd3; border-radius: 4px; padding: 0.5rem 0.8rem; margin: 0.8rem 0; break-inside: avoid; }
+.print-quiz-label { font-weight: 700; margin: 0 0 0.3rem; }
+.print-quiz-label span { font-weight: 400; color: #777; font-size: 8.5pt; }
+.print-quiz ol { margin: 0.3rem 0; }
+.print-quiz p { margin: 0.3rem 0; }
+.print-answers { break-before: page; }
+.print-answer { margin: 0.6rem 0; break-inside: avoid; }
+.print-help { background: #fff7d6; padding: 0.6rem 0.8rem; border-radius: 4px; }
+@media print { .print-help { display: none; } }
+.sl-anchor-link { display: none !important; }

@@ -1,0 +1,100 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import react from '@astrojs/react';
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import { unified } from '@astrojs/markdown-remark';
+import { loadEnv } from 'vite';
+import cspInlineHashes from './scripts/csp-inline-hashes.mjs';
+
+// .env의 Supabase 주소를 CSP connect-src에 넣는다(없으면 기기 저장만 하므로 추가 출처 없음)
+const { PUBLIC_SUPABASE_URL: supabaseUrl = '' } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
+const supabase = supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https/, 'wss')] : [];
+
+export default defineConfig({
+	site: process.env.SITE_URL ?? 'http://localhost:4321',
+	// 모든 주소를 /로 끝낸다. 서비스 워커의 미리 저장 주소도 같은 형식이 된다.
+	trailingSlash: 'always',
+	// CSP(G9-8): 인라인 스크립트·스타일 해시는 Astro가 자동으로 넣는다.
+	security: {
+		csp: {
+			directives: [
+				"default-src 'self'",
+				"img-src 'self' data: https://avatars.githubusercontent.com",
+				"font-src 'self' data:",
+				`connect-src 'self' ${supabase.join(' ')}`.trim(),
+				"worker-src 'self'",
+				"manifest-src 'self'",
+				"base-uri 'self'",
+				"form-action 'self'",
+			],
+			// KaTeX·Starlight 아이콘은 style 속성을 쓴다. 해시가 있으면 style-src의 'unsafe-inline'은 무시되므로
+			// 속성(style-src-attr)만 따로 허용한다. <style> 요소는 해시로 막는다.
+			styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+			// Pagefind 검색은 WebAssembly를 쓴다
+			scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+		},
+	},
+	vite: {
+		// 배포마다 바뀌는 값. 장별 오프라인 저장을 다시 할지 판단한다.
+		define: { __BUILD_ID__: JSON.stringify(Date.now().toString(36)) },
+	},
+	markdown: {
+		// Astro 7 기본 처리기(Sätteri) 대신 unified를 써서 remark-math·rehype-katex를 붙인다
+		processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
+	},
+	integrations: [
+		starlight({
+			title: '교육자료',
+			description: 'AI 기초를 원고·퀴즈·복습으로 익히는 개인 학습 사이트',
+			locales: { root: { label: '한국어', lang: 'ko' } },
+			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+			components: {
+				Head: './src/components/overrides/Head.astro',
+				Footer: './src/components/overrides/Footer.astro',
+				ThemeSelect: './src/components/overrides/ThemeSelect.astro',
+				PageTitle: './src/components/overrides/PageTitle.astro',
+			},
+			sidebar: [
+				{ label: '시작', items: [{ label: '처음 화면', link: '/' }, { label: '오늘의 복습', link: '/review/' }, { label: '설정', link: '/settings/' }] },
+				{ label: 'AI 기초', items: [{ label: '과목 홈', link: '/ai/' }, { autogenerate: { directory: 'ai' } }] },
+			],
+			pagination: true,
+			lastUpdated: false,
+			credits: false,
+		}),
+		react(),
+		cspInlineHashes(), // AstroPWA보다 앞(HTML을 고친 뒤에 미리 저장 해시를 계산하게)
+		AstroPWA({
+			// TypeScript 서비스 워커는 vite-plugin-pwa 2.0부터 buildSW 전략으로 빌드한다
+			strategies: 'buildSW',
+			filename: 'sw.js',
+			registerType: 'prompt',
+			injectRegister: false,
+			manifest: {
+				name: '교육자료 — AI 기초',
+				short_name: '교육자료',
+				description: 'AI 기초 원고·퀴즈·복습',
+				lang: 'ko',
+				start_url: '/',
+				display: 'standalone',
+				background_color: '#ffffff',
+				theme_color: '#1b1f3b',
+				icons: [
+					{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+					{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+					{ src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+				],
+			},
+			buildSW: {
+				swSrc: 'src/sw.ts',
+				// 화면 틀(JS·CSS·글꼴)과 첫 화면·과목 홈·오프라인 안내만 미리 저장한다. 장은 열 때 저장한다.
+				globPatterns: ['**/*.{js,css,woff2}', 'index.html', 'ai/index.html', 'offline/index.html', 'favicon.svg'],
+				globIgnores: ['pagefind/**'],
+			},
+			devOptions: { enabled: false },
+		}),
+	],
+});

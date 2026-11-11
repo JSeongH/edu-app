@@ -1,0 +1,54 @@
+---
+// 장 인쇄용 페이지(PDF). 웹과 같은 MDX를 렌더한다: 절 중간 퀴즈는 문제만, 장 끝에 확인 문제, 정답은 부록.
+// 컴포넌트들은 Astro.url이 /print/로 시작하면 인쇄용으로 그린다.
+import { getCollection, render } from 'astro:content';
+import 'katex/dist/katex.min.css';
+import '../../../styles/print.css';
+import { questionsByChapter } from '../../../lib/quiz';
+import { answerHtml } from '../../../lib/print';
+
+export async function getStaticPaths() {
+	const entries = await getCollection('docs', (e) => /^ai\/ch\d\d$/.test(e.id));
+	return entries.map((entry) => ({ params: { ch: entry.id.slice(3) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const ch = entry.id.slice(3);
+const items = questionsByChapter[ch] ?? [];
+const pad = String(entry.data.chapter).padStart(2, '0');
+---
+
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>{pad}. {entry.data.title} (인쇄용)</title>
+	</head>
+	<body>
+		<p class="print-help no-print">
+			인쇄용 보기다. 브라우저의 인쇄(Ctrl+P)에서 "PDF로 저장"을 고르면 PDF가 된다. <a href={`/ai/${ch}/`}>장 페이지로 돌아가기</a>
+		</p>
+		<header>
+			<p class="print-course">AI 기초 · {pad}장</p>
+			<h1>{entry.data.title}</h1>
+		</header>
+		<main class="sl-markdown-content">
+			<Content />
+		</main>
+		<section class="print-answers">
+			<h2>부록: 확인 문제 정답과 해설</h2>
+			{
+				items.map((q) => (
+					<div class="print-answer">
+						<p>
+							<strong>{q.id}</strong> 정답: <span set:html={answerHtml(q)} />
+						</p>
+						<div set:html={q.explanationHtml} />
+					</div>
+				))
+			}
+		</section>
+	</body>
+</html>

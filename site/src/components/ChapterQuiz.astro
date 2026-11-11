@@ -1,0 +1,26 @@
+---
+// 장 끝 확인 문제. 다 풀면 장을 완료로 기록한다. 인쇄용 페이지에서는 문제만 보인다.
+import QuizItem from './QuizItem';
+import ChapterScore from './ChapterScore';
+import PrintQuiz from './PrintQuiz.astro';
+import { questionsByChapter } from '../lib/quiz';
+import { isPrint } from '../lib/print';
+
+const { chapter } = Astro.props;
+const items = (questionsByChapter[chapter] ?? []).filter((q) => q.placement === 'end');
+---
+
+{
+	items.length === 0 ? (
+		<p>이 장의 확인 문제는 준비 중이다.</p>
+	) : isPrint(Astro.url) ? (
+		items.map((q, i) => <PrintQuiz q={q} label={`문제 ${i + 1}`} />)
+	) : (
+		<div class="chapter-quiz not-content">
+			<ChapterScore client:visible chapter={chapter} ids={items.map((q) => q.id)} revs={items.map((q) => q.rev)} />
+			{items.map((q, i) => (
+				<QuizItem client:visible q={q} index={i} />
+			))}
+		</div>
+	)
+}

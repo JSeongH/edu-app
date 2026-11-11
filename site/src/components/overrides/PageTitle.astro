@@ -1,0 +1,26 @@
+---
+// 장 페이지에는 제목 아래에 예상 시간과 오프라인 저장 상태를 보여 준다.
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import SaveBadge from '../SaveBadge';
+
+const { entry } = Astro.locals.starlightRoute;
+const m = entry.data.minutes;
+const isChapter = /^ai\/ch\d\d$/.test(entry.id);
+const fmt = (n: number) => (n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''}` : `${n}분`);
+---
+
+<Default />
+{
+	isChapter && (
+		<p class="chapter-meta not-content">
+			{m && (
+				<span>
+					읽기 {fmt(m.read)} · 실습 {fmt(m.practice)}
+					{m.setup ? ` · 설치 ${fmt(m.setup)}` : ''}
+				</span>
+			)}
+			<a href={`/print/${entry.id}/`}>인쇄용 보기(PDF)</a>
+			<SaveBadge client:idle chapter={entry.id.slice(3)} />
+		</p>
+	)
+}

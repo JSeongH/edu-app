@@ -1,0 +1,23 @@
+---
+// 인쇄용 문항: 문제와 보기만. 정답은 인쇄 페이지 부록에 모은다.
+import type { Question } from '../lib/quiz';
+
+const { q, label } = Astro.props as { q: Question; label: string };
+---
+
+<div class="print-quiz" data-qid={q.id}>
+	<p class="print-quiz-label">{label} <span>({q.id})</span></p>
+	<div set:html={q.promptHtml} />
+	{q.code && <pre><code>{q.code}</code></pre>}
+	{q.type === 'ox' && <p>O / X</p>}
+	{q.type === 'blank' && <p>답: ________________</p>}
+	{
+		q.choicesHtml.length > 0 && (
+			<ol>
+				{q.choicesHtml.map((c) => (
+					<li set:html={c} />
+				))}
+			</ol>
+		)
+	}
+</div>

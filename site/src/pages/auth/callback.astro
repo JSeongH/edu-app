@@ -1,0 +1,39 @@
+---
+// GitHub 로그인 복귀(PKCE). code를 세션으로 바꾼 뒤 로그인 전 페이지로 돌아간다. 서비스 워커는 이 경로를 처리하지 않는다.
+---
+
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<title>로그인 중…</title>
+	</head>
+	<body>
+		<p id="msg" role="status">로그인 중…</p>
+		<script>
+			import { resolveSession, supabase } from '../../lib/sync';
+			const back = sessionStorage.getItem('returnTo') || '/settings/';
+			const msg = document.getElementById('msg')!;
+			const params = new URLSearchParams(location.search);
+			async function run() {
+				const sb = supabase();
+				const code = params.get('code');
+				if (!sb || !code) throw new Error(params.get('error_description') ?? '로그인이 취소되었다.');
+				const { error } = await sb.auth.exchangeCodeForSession(code);
+				if (error) throw error;
+				const r = await resolveSession();
+				if (r.error) throw new Error(r.error);
+			}
+			run()
+				.then(() => location.replace(back))
+				.catch((e) => {
+					msg.textContent = `로그인하지 못했다: ${e.message}`;
+					const a = document.createElement('a');
+					a.href = back;
+					a.textContent = '돌아가기';
+					document.body.append(a);
+				});
+		</script>
+	</body>
+</html>

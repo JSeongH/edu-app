@@ -1,0 +1,18 @@
+---
+title: 설정
+description: 로그인, 동기화, 기록 내보내기
+prev: false
+next: false
+---
+
+import Account from '../../components/Account';
+
+<Account client:load />
+
+## 글자 크기와 테마
+
+화면 위쪽(휴대폰은 메뉴 안)의 **가− / 가+** 버튼과 테마 선택으로 바꾼다. 이 기기에만 저장된다.
+
+## 기록을 지우려면
+
+앱 안에서는 기록을 지우지 않는다(관리 권한이 필요하다). 지우려면 ① 모든 기기에서 로그아웃하고 브라우저의 이 사이트 데이터를 지운 뒤 ② Supabase 대시보드에서 `attempts`·`progress` 행과 사용자를 삭제한다.

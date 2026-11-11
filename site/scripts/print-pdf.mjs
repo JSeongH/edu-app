@@ -1,0 +1,50 @@
+// 장 PDF 출력과 검사(G10-1). 미리보기 서버가 떠 있어야 한다(npx astro preview).
+//   node scripts/print-pdf.mjs            → ../review/tmp/pdf/chNN.pdf, chNN-print.png
+// 검사: 인쇄 페이지의 그림 수·수식 수가 웹 장과 같고, 이미지 로드 실패 0, 퀴즈는 장 끝·정답은 부록.
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from '@playwright/test';
+
+const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4321';
+const OUT = path.resolve('../review/tmp/pdf');
+fs.mkdirSync(OUT, { recursive: true });
+const chapters = fs.readdirSync('dist/print/ai').filter((d) => /^ch\d\d$/.test(d)).sort();
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ colorScheme: 'light' });
+let fails = 0;
+const count = () =>
+	page.evaluate(() => ({
+		figures: document.querySelectorAll('.edu-figure .fig-light').length,
+		katex: document.querySelectorAll('.katex').length,
+		katexErr: document.querySelectorAll('.katex-error').length,
+		quizzes: document.querySelectorAll('[data-qid]').length,
+	}));
+
+for (const ch of chapters) {
+	await page.goto(`${BASE}/ai/${ch}/`);
+	const web = await count();
+	await page.goto(`${BASE}/print/ai/${ch}/`, { waitUntil: 'networkidle' });
+	await page.evaluate(async () => {
+		document.querySelectorAll('img').forEach((i) => (i.loading = 'eager'));
+		await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))));
+	});
+	const pr = await count();
+	const broken = await page.evaluate(() => [...document.images].filter((i) => i.offsetParent && !i.naturalWidth).map((i) => i.src));
+	const answers = await page.locator('.print-answer').count();
+	const problems = [];
+	if (pr.figures !== web.figures) problems.push(`그림 수 웹 ${web.figures} ≠ 인쇄 ${pr.figures}`);
+	if (pr.katex !== web.katex) problems.push(`수식 수 웹 ${web.katex} ≠ 인쇄 ${pr.katex}`);
+	if (pr.katexErr) problems.push(`KaTeX 오류 ${pr.katexErr}`);
+	if (broken.length) problems.push(`이미지 로드 실패 ${broken.join(', ')}`);
+	if (pr.quizzes !== web.quizzes || answers !== web.quizzes) problems.push(`문항 웹 ${web.quizzes}, 인쇄 ${pr.quizzes}, 부록 정답 ${answers}`);
+	await page.emulateMedia({ media: 'print' });
+	await page.pdf({ path: path.join(OUT, `${ch}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
+	await page.screenshot({ path: path.join(OUT, `${ch}-print.png`), fullPage: true });
+	await page.emulateMedia({ media: 'screen' });
+	const kb = Math.round(fs.statSync(path.join(OUT, `${ch}.pdf`)).size / 1024);
+	console.log(`[${problems.length ? '실패' : '통과'}] ${ch} 그림 ${pr.figures}, 수식 ${pr.katex}, 문항 ${pr.quizzes}, PDF ${kb}KB${problems.length ? '\n  ' + problems.join('\n  ') : ''}`);
+	fails += problems.length;
+}
+await browser.close();
+process.exit(fails ? 1 : 0);

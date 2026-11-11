@@ -1,0 +1,17 @@
+---
+// 그림 하나 = 라이트·다크 SVG 두 벌(public/figures/ai/{이름}.{light,dark}.svg). 없으면 빌드가 실패한다.
+// 데이터 그래프는 원고에서 바로 뒤에 "그림 설명"을 둔다(G7-3).
+import fs from 'node:fs';
+import path from 'node:path';
+
+const { name, alt } = Astro.props;
+const base = `/figures/ai/${name}`;
+for (const t of ['light', 'dark']) {
+	if (!fs.existsSync(path.join(process.cwd(), 'public', `${base}.${t}.svg`))) throw new Error(`그림 없음: ${base}.${t}.svg`);
+}
+---
+
+<figure class="edu-figure not-content">
+	<img class="fig-light" src={`${base}.light.svg`} alt={alt} loading="lazy" decoding="async" />
+	<img class="fig-dark" src={`${base}.dark.svg`} alt={alt} loading="lazy" decoding="async" />
+</figure>

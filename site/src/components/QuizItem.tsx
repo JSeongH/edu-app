@@ -1,0 +1,113 @@
+// 문항 하나. 서버 렌더 결과만으로도(JS 없이) 문항·보기·정답(펼치기)이 보이고,
+// 화면에 들어오면 채점·기록 기능이 붙는다.
+import { useEffect, useId, useState } from 'react';
+import { answerLabel, isCorrect, type Question } from '../lib/quiz';
+import { record } from '../lib/store';
+
+const TYPE_LABEL = { mcq: '객관식', ox: 'O/X', blank: '빈칸', predict: '결과 예측' } as const;
+
+export default function QuizItem({ q, index }: { q: Question; index?: number }) {
+	const [live, setLive] = useState(false);
+	const [pick, setPick] = useState<number | boolean | null>(null);
+	const [text, setText] = useState('');
+	const [result, setResult] = useState<boolean | null>(null);
+	const name = useId();
+	useEffect(() => setLive(true), []);
+
+	const options: { value: number | boolean; html: string }[] =
+		q.type === 'ox'
+			? [
+					{ value: true, html: 'O (참)' },
+					{ value: false, html: 'X (거짓)' },
+				]
+			: q.choicesHtml.map((html, i) => ({ value: i, html }));
+
+	const given = q.type === 'blank' ? text : pick;
+	const ready = q.type === 'blank' ? text.trim() !== '' : pick !== null;
+
+	async function submit(e: React.FormEvent) {
+		e.preventDefault();
+		if (!ready || result !== null) return;
+		const ok = isCorrect(q, given as number | boolean | string);
+		setResult(ok);
+		await record(q.id, q.rev, ok, given);
+	}
+
+	function retry() {
+		setResult(null);
+		setPick(null);
+		setText('');
+	}
+
+	return (
+		<form className="quiz" data-qid={q.id} onSubmit={submit} aria-labelledby={`${name}-p`}>
+			<p className="quiz-meta">
+				{index !== undefined && <span>문제 {index + 1} · </span>}
+				{TYPE_LABEL[q.type]}
+			</p>
+			<div id={`${name}-p`} className="quiz-prompt" dangerouslySetInnerHTML={{ __html: q.promptHtml }} />
+			{q.code && (
+				<pre className="quiz-code" tabIndex={0}>
+					<code>{q.code}</code>
+				</pre>
+			)}
+			{q.type === 'blank' ? (
+				<label className="quiz-blank">
+					<span>답</span>
+					<input value={text} onChange={(e) => setText(e.target.value)} disabled={result !== null} autoComplete="off" />
+				</label>
+			) : (
+				<fieldset className="quiz-choices" disabled={result !== null}>
+					<legend className="sr-only">보기</legend>
+					{options.map((o, i) => {
+						const state =
+							result === null ? '' : o.value === q.answer ? 'is-answer' : o.value === pick ? 'is-wrong' : '';
+						return (
+							<label key={i} className={`quiz-choice ${state}`}>
+								<input type="radio" name={name} checked={pick === o.value} onChange={() => setPick(o.value)} />
+								{q.type !== 'ox' && <span className="quiz-num">{i + 1}</span>}
+								<span dangerouslySetInnerHTML={{ __html: o.html }} />
+							</label>
+						);
+					})}
+				</fieldset>
+			)}
+			{live ? (
+				<>
+					<div className="quiz-actions">
+						{result === null ? (
+							<button type="submit" disabled={!ready}>
+								채점
+							</button>
+						) : (
+							<button type="button" onClick={retry}>
+								다시 풀기
+							</button>
+						)}
+					</div>
+					<div aria-live="polite">
+						{result !== null && (
+							<div className={`quiz-feedback ${result ? 'ok' : 'no'}`}>
+								<p className="quiz-verdict">
+									{result ? '정답이다.' : `틀렸다. 정답: ${answerLabel(q)}`}
+								</p>
+								<div dangerouslySetInnerHTML={{ __html: q.explanationHtml }} />
+								{q.docs && (
+									<p>
+										<a href={q.docs}>공식 문서</a>
+									</p>
+								)}
+							</div>
+						)}
+					</div>
+				</>
+			) : (
+				<details className="quiz-static">
+					<summary>정답과 해설</summary>
+					<p className="quiz-verdict">정답: {answerLabel(q)}</p>
+					<div dangerouslySetInnerHTML={{ __html: q.explanationHtml }} />
+				</details>
+			)}
+		</form>
+	);
+}

@@ -1,0 +1,27 @@
+---
+// Starlight 기본 head + PWA(manifest·서비스 워커 등록) + 글자 크기 복원.
+// 화면에 보이는 UI(새 버전 안내)는 <head>에 둘 수 없으므로 Footer에 있다.
+import Default from '@astrojs/starlight/components/Head.astro';
+---
+
+<Default />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<meta name="theme-color" content="#1b1f3b" />
+<meta name="edu-build" content={__BUILD_ID__} />
+<script is:inline>
+	try {
+		const f = localStorage.getItem('edu-font');
+		if (f) document.documentElement.dataset.font = f;
+	} catch {}
+</script>
+<script>
+	import { registerSW } from 'virtual:pwa-register';
+	const updateSW = registerSW({
+		immediate: true,
+		onNeedRefresh() {
+			window.dispatchEvent(new Event('edu:need-refresh'));
+		},
+	});
+	(window as unknown as { __eduUpdateSW: typeof updateSW }).__eduUpdateSW = updateSW;
+</script>

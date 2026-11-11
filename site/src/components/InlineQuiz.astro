@@ -1,0 +1,20 @@
+---
+// 원고의 ::quiz{id="…"} 자리. 문항이 없으면 빌드가 실패한다. 인쇄용 페이지에서는 문제만 보인다.
+import QuizItem from './QuizItem';
+import PrintQuiz from './PrintQuiz.astro';
+import { findQuestion } from '../lib/quiz';
+import { isPrint } from '../lib/print';
+
+const q = findQuestion(Astro.props.id);
+---
+
+{
+	isPrint(Astro.url) ? (
+		<PrintQuiz q={q} label="잠깐 확인" />
+	) : (
+		<aside class="inline-quiz not-content" aria-label="확인 문제">
+			<p class="inline-quiz-title">잠깐 확인</p>
+			<QuizItem client:visible q={q} />
+		</aside>
+	)
+}

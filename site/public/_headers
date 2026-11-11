@@ -1,0 +1,9 @@
+# Cloudflare Pages 응답 헤더. CSP 본문은 페이지의 <meta>(Astro security.csp)에 있다. meta로 줄 수 없는 것만 여기에 둔다.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: frame-ancestors 'none'
+
+/sw.js
+  Cache-Control: no-cache
