@@ -261,6 +261,28 @@ def ch04_three_parts():
     save(fig, "ch04_세요소")
 
 
+def ch04_line_fit():
+    """원고 4-4절: 공부 시간 데이터, 학습한 직선(4-6절 결과), 점마다 직선까지의 잔차."""
+    import numpy as np
+    rng = np.random.default_rng(0)
+    N = 30
+    hours = rng.uniform(0, 10, N).round(1)
+    score = (4 * hours + 50 + rng.normal(0, 4, N)).round(1)
+    w, b = np.polyfit(hours, score, 1)                              # LinearRegression과 같은 최소제곱 직선
+    fig, ax = plt.subplots(figsize=(6.4, 4.0), dpi=200)
+    pred = w * hours + b
+    ax.vlines(hours, np.minimum(score, pred), np.maximum(score, pred), color=MUTED, lw=1, label="잔차의 크기(점과 직선의 세로 거리)")
+    ax.scatter(hours, score, s=22, color=BLUE, zorder=3, label="학생 30명")
+    xs = np.array([0, 10])
+    ax.plot(xs, w * xs + b, color=RED, lw=2, label=f"학습한 직선: 예측 = {w:.2f} × 공부 시간 + {b:.1f}")
+    ax.set_xlim(-0.3, 10.3)
+    ax.set_xlabel("공부 시간(시간)"); ax.set_ylabel("시험 점수")
+    ax.set_title("선형 회귀: 점들에 가장 가까운 직선", fontsize=11)
+    ax.legend(fontsize=8.5, loc="upper left")
+    fig.tight_layout()
+    save(fig, "ch04_직선")
+
+
 def ch04_learning_rate():
     """원고 4-7절: 왼쪽 학습률별 손실 곡선(공부 시간 데이터, w·b 함께), 오른쪽 b 고정 손실 곡선 위의 걸음."""
     import numpy as np
@@ -845,6 +867,7 @@ def ch11_curves():
 
 FIGURES = {
     "ch04_세요소": ch04_three_parts,
+    "ch04_직선": ch04_line_fit,
     "ch04_학습률": ch04_learning_rate,
 }
 

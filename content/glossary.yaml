@@ -22,3 +22,7 @@
 - {term: 기준선, english: baseline, defined_in: ch04}
 - {term: 스텝, english: step, defined_in: ch04}
 - {term: 연쇄 법칙, english: chain rule, defined_in: ch04}
+- {term: 초평면, english: hyperplane, defined_in: ch04}
+- {term: 이상치, english: outlier, defined_in: ch04}
+- {term: 내삽, english: interpolation, defined_in: ch04}
+- {term: 외삽, english: extrapolation, defined_in: ch04}

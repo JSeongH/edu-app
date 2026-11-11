@@ -26,7 +26,8 @@ for (const width of widths) {
 								break;
 							}
 						}
-						if (el.scrollWidth > el.clientWidth + 1 && getComputedStyle(el).overflowX === 'visible')
+						// 3px까지는 허용: KaTeX가 위첨자 정렬용으로 넣는 보이지 않는 2px 요소(.vlist-s)가 줄 끝에서 문단 폭을 2px 넘는다
+						if (el.scrollWidth > el.clientWidth + 3 && getComputedStyle(el).overflowX === 'visible')
 							clipped.push(`넘침: ${el.textContent!.trim().slice(0, 40)}`);
 					}
 					return { over: doc.scrollWidth - doc.clientWidth, clipped: clipped.slice(0, 5) };
