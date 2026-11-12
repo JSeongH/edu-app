@@ -1,0 +1,421 @@
+# 09장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch09-i01
+  rev: 1
+  placement: inline
+  section: 9-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 판매 공고 번호 `id`(1, 2, 3, …)를 다른 열과 함께 특성으로 넣어 학습하려 한다. 알맞은 판단은?
+  choices:
+  - 숫자 열이므로 표준화만 하면 특성으로 써도 된다
+  - 범주로 보고 원-핫으로 바꿔 넣는다
+  - 표본을 가리키는 번호일 뿐이라 특성에서 빼고, 제출할 때 예측과 짝지을 때만 쓴다
+  - 넣으면 교차검증에서 오류가 나므로 뺀다
+  answer: 2
+  explanation: |
+    `id`는 어느 표본인지 가리키는 이름표라 가격과 관계가 없다. 특성에 넣으면 모델이 우연한 번호 패턴을 외울 수 있다. 제출 파일에서 예측을 양식과 맞출 때 쓴다.
+    오답 해설: 숫자라도 크기에 뜻이 없으므로 표준화해도 쓸모 있는 특성이 되지 않는다. 원-핫으로 바꾸면 표본마다 열이 하나씩 생겨 훈련 표본을 외우는 데만 쓰인다. 넣는다고 오류가 나지는 않는다. 오류 없이 엉뚱하게 학습하는 것이 문제다.
+  source:
+    quote: '`id`는 특성이 아니다(03장). 제출할 때만 쓴다.'
+
+- id: ch09-i02
+  rev: 1
+  placement: inline
+  section: 9-3
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 모델마다 `KFold(shuffle=True)`를 새로 만들고 `random_state`를 서로 다르게 주면, 모델 간 점수 차이를 더 공정하게 비교할 수 있다.
+  answer: false
+  explanation: |
+    조각이 다르면 점수 차이에 "어떤 표본이 검증에 들어갔나"의 차이가 섞인다. `random_state`를 고정한 `cv` 객체 하나를 모든 모델에 넘겨 같은 조각으로 채점해야 모델 차이만 비교할 수 있고, 조각별 차이도 볼 수 있다.
+  source:
+    quote: '`random_state`를 고정한 `cv` 객체 하나를 모든 비교에 넘겨, 모델들이 **같은 조각**으로 채점되게 한다.'
+
+- id: ch09-i03
+  rev: 1
+  placement: inline
+  section: 9-4
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 훈련 데이터에 없던 제조사 "포르쉐"가 테스트 데이터에 있다. `OneHotEncoder(handle_unknown="ignore")`를 쓴 파이프라인으로 예측하면 그 행은 어떻게 되는가?
+  choices:
+  - 제조사 원-핫 열이 모두 0이 된다
+  - '`transform`에서 오류가 난다'
+  - 가장 흔한 제조사로 바뀌어 그 열이 1이 된다
+  - '"제조사_포르쉐" 열이 새로 생긴다'
+  answer: 0
+  explanation: |
+    `handle_unknown="ignore"`는 처음 보는 범주를 어느 열에도 1을 두지 않는 것으로 처리한다. 열 수는 `fit` 때 정한 그대로이고, 모델은 제조사 정보 없이 다른 열로 예측한다.
+    오답 해설: 오류가 나는 것은 기본값(`handle_unknown="error"`)일 때다. 최빈값으로 바꾸는 것은 결측을 채우는 `SimpleImputer`의 일이다. 열은 `fit`할 때 본 범주로만 만들어지므로 새로 생기지 않는다.
+  source:
+    quote: 처음 보는 포르쉐는 제조사 열이 모두 0이 된다(`handle_unknown="ignore"`).
+
+- id: ch09-i04
+  rev: 1
+  placement: inline
+  section: 9-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: 모델을 고르기 전에 평균만 예측하는 `DummyRegressor`의 교차검증 RMSE(957)를 먼저 재는 이유는?
+  choices:
+  - '`DummyRegressor`가 표 데이터에서 대개 가장 좋은 제출 모델이기 때문이다'
+  - 교차검증 조각을 만들려면 먼저 이 모델을 학습해야 하기 때문이다
+  - 평균만 예측하면 RMSE가 MAE와 같아져 지표를 맞출 수 있기 때문이다
+  - 아무것도 배우지 않은 점수를 알아야 다른 모델이 정말 배웠는지 판단할 수 있기 때문이다
+  answer: 3
+  explanation: |
+    평균만 예측한 점수는 "특성을 전혀 쓰지 않은" 기준이다. Ridge가 493으로 그 절반쯤이므로 특성에서 무언가를 배웠다고 말할 수 있다. 이후 개선도 모두 이 숫자와 비교한다.
+    오답 해설: 평균 예측은 비교 기준일 뿐 좋은 제출 모델이 아니다. 교차검증 조각은 `KFold`가 모델과 관계없이 만든다. RMSE와 MAE는 평균 예측에서도 대개 다르다.
+  source:
+    quote: 이것이 "아무것도 배우지 않은" 점수이고, Ridge는 그 절반쯤이다.
+
+- id: ch09-i05
+  rev: 1
+  placement: inline
+  section: 9-5
+  objective: 4
+  type: predict
+  difficulty: 1
+  prompt: 아래 코드의 출력은?
+  code: |
+    import numpy as np
+    a, b = 2000.0, 0.5
+    print(round(np.log(a * b), 3), round(np.log(a) + np.log(b), 3), np.exp(np.log(1000.0)).round())
+  choices:
+  - '6.908 7.601 1000.0'
+  - '6.908 6.908 1000.0'
+  - '1000.0 6.908 6.908'
+  - '6.908 6.908 6.908'
+  answer: 1
+  explanation: |
+    $\log(2000 \times 0.5) = \log 1000 \approx 6.908$이고, $\log 2000 + \log 0.5$도 같다. 곱이 더하기가 되므로 곱으로 얽힌 가격을 선형 모델이 다루기 쉬워진다. `exp`는 `log`의 역함수라 1000으로 되돌아온다(`TransformedTargetRegressor`의 `inverse_func`).
+    오답 해설: 7.601은 $\log 2000$만 계산한 값이다. 셋째 보기는 출력 순서를 바꿨다. 마지막 보기는 `exp`로 되돌리지 않았다고 본 것이다.
+  source:
+    quote: 로그를 씌우면 곱이 더하기가 된다($a, b > 0$일 때 $\log(ab) = \log a + \log b$).
+
+- id: ch09-i06
+  rev: 1
+  placement: inline
+  section: 9-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 파이프라인에서 특성 만들기(`fe`)가 결측 채우기(`prep`의 `SimpleImputer`)보다 앞에 있다. 주행거리가 결측인 차의 연간주행은 어떻게 처리되는가?
+  choices:
+  - '`fe`에서 결측으로 계산되고, 뒤의 `SimpleImputer`가 연간주행 열의 중앙값으로 채운다'
+  - '`fe`가 주행거리를 먼저 중앙값으로 채운 뒤 연간주행을 계산한다'
+  - 결측이 있는 행은 파이프라인이 학습과 예측에서 자동으로 지운다
+  - 결측을 0으로 보고 계산해 연간주행이 0이 된다
+  answer: 0
+  explanation: |
+    `add_features`는 주행거리 ÷ 차령을 계산할 뿐이라 주행거리가 NaN이면 연간주행도 NaN이다. 다음 단계 `prep`의 숫자 열 `SimpleImputer`가 연간주행을 `fit`한 데이터의 중앙값으로 채운다. 단계 순서를 바꾸면 결과가 달라진다.
+    오답 해설: `add_features`에는 결측을 채우는 코드가 없다. 파이프라인은 행을 지우지 않는다(테스트 행을 지우면 제출이 망가진다). pandas는 NaN을 0으로 보지 않고 NaN으로 계산한다.
+  source:
+    quote: 주행거리가 결측이면 연간주행도 결측이다. 뒤의 `SimpleImputer`가 채운다.
+
+- id: ch09-i07
+  rev: 1
+  placement: inline
+  section: 9-6
+  objective: 5
+  type: blank
+  difficulty: 2
+  prompt: '`TransformedTargetRegressor`가 감싼 `Pipeline`의 `model` 단계(HistGradientBoostingRegressor)의 `max_leaf_nodes`를 `GridSearchCV`로 탐색할 때 쓰는 인자 이름은 ____이다.'
+  answer: ["regressor__model__max_leaf_nodes"]
+  explanation: |
+    바깥에서부터 이름을 밑줄 두 개로 잇는다. `TransformedTargetRegressor` 안의 추정기는 `regressor`, 파이프라인의 모델 단계는 `model`, 인자는 `max_leaf_nodes`다. 헷갈리면 `get_params()`의 키를 본다.
+  source:
+    quote: 학습률은 `regressor__model__learning_rate`다.
+
+- id: ch09-i08
+  rev: 1
+  placement: inline
+  section: 9-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: GridSearchCV의 `best_score_`(−267.5, 부호를 바꾸면 교차검증 RMSE 267.5)를 보고서에 "새 데이터에서 예상되는 RMSE"로 적으려 한다. 알맞은 판단은?
+  choices:
+  - 교차검증 평균이므로 새 데이터 점수로 그대로 믿어도 된다
+  - '`best_score_`는 홀드아웃에서 잰 점수라 그대로 쓴다'
+  - 9개 후보 중 가장 좋았던 점수라 낙관적이므로, 홀드아웃에서 한 번 따로 확인한다
+  - 홀드아웃 점수가 나쁘면 후보를 바꿔 다시 탐색하고 홀드아웃을 다시 본다
+  answer: 2
+  explanation: |
+    같은 조각에서 여러 후보를 시험해 가장 좋은 것을 골랐으므로 그 점수에는 운도 섞여 있다(05장: 고르는 데 쓴 점수는 낙관적이다). 그래서 다 고른 뒤 홀드아웃에서 한 번 확인한다.
+    오답 해설: 교차검증 평균이라도 고르는 데 쓴 점수라 낙관적이다. `best_score_`는 개발 데이터 교차검증 점수다. 홀드아웃을 보며 다시 탐색하면 홀드아웃도 고르는 데 쓴 점수가 되어 확인 역할을 잃는다.
+  source:
+    quote: 그래서 다 고른 뒤 홀드아웃에서 **한 번** 확인한다.
+
+- id: ch09-i09
+  rev: 1
+  placement: inline
+  section: 9-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 테스트 표 `test`(id 포함)와 학습한 파이프라인 `final`로 제출 파일을 만든다. 행이 어긋나지 않는 방법은?
+  choices:
+  - 둘러보려고 제조사순으로 정렬해 둔 표로 예측한 배열을 양식의 가격 열에 붙인다
+  - 결측이 있는 행을 `dropna`로 지운 표로 예측해 양식에 붙인다
+  - 예측을 크기순으로 정렬한 뒤 양식의 id 순서대로 붙인다
+  - '`test["id"]`와 `final.predict(test)`를 같은 표로 묶고, 양식의 id 순서로 `merge`한다'
+  answer: 3
+  explanation: |
+    예측 배열에는 id가 없으므로, 예측을 만든 바로 그 표의 id와 같은 표에서 짝지어야 한다. 그다음 양식의 id 순서로 `merge(validate="one_to_one")`하면 순서와 중복을 함께 지킨다.
+    오답 해설: 정렬한 표의 예측을 양식에 붙이면 예측이 다른 차의 id에 붙는다(본문에서 1000행 중 제자리인 차는 2대). `dropna`하면 행이 빠져 제출 행 수가 모자란다. 예측을 정렬하면 어느 차의 예측인지 정보가 사라진다.
+  source:
+    quote: 핵심은 **id와 예측을 같은 표에서 짝짓는 것**이다.
+
+- id: ch09-i10
+  rev: 1
+  placement: inline
+  section: 9-7
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 제출 점검 함수가 열 이름·행 수·id 순서·중복·빈 예측을 모두 확인해 "문제 없음"을 냈다면, 예측이 각 id의 차에 바르게 붙었다고 확신할 수 있다.
+  answer: false
+  explanation: |
+    점검 함수는 형식만 본다. 양식을 복사해 예측 열만 바꾸면 id·행 수·열 이름이 모두 맞아 점검을 통과하지만, 정렬된 표의 예측이라면 대부분의 행이 엉뚱한 차의 예측이다. 행 대응은 "id와 예측을 같은 표에서 짝짓고 id로 맞춘다"는 만드는 방법으로 지킨다.
+  source:
+    quote: 점검 함수는 형식만 본다.
+
+- id: ch09-i11
+  rev: 1
+  placement: inline
+  section: 9-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: '`car_features.py`가 없는 폴더에서 저장한 파이프라인을 `joblib.load`했더니 `ModuleNotFoundError: No module named ''car_features''`가 났다. 이유는?'
+  choices:
+  - joblib 파일이 복사 중에 손상되었기 때문이다
+  - joblib은 함수를 코드째 저장하지 않고, 어느 모듈의 어떤 함수인지 이름만 저장하기 때문이다
+  - 불러오는 쪽 sklearn 버전이 달라서 모듈 이름이 바뀌었기 때문이다
+  - '`FunctionTransformer`가 들어간 파이프라인은 처음부터 저장되지 않기 때문이다'
+  answer: 1
+  explanation: |
+    joblib(내부는 `pickle`)은 `add_features`를 "car_features 모듈의 add_features"라는 이름으로 저장한다. 불러올 때 그 모듈을 import할 수 있어야 하므로, 함수를 `.py` 파일에 두고 모델 파일과 함께 넘긴다.
+    오답 해설: 같은 파일이 원래 폴더에서는 잘 열리므로 손상이 아니다. 버전 차이는 `InconsistentVersionWarning`으로 알려지고, 이 오류의 원인이 아니다. 같은 폴더에서는 저장·재로딩이 되므로 저장 자체는 성공했다.
+  source:
+    quote: '**"car_features 모듈의 add_features"라는 이름**만 저장한다.'
+
+- id: ch09-i12
+  rev: 1
+  placement: inline
+  section: 9-8
+  objective: 7
+  type: ox
+  difficulty: 1
+  prompt: '`joblib.load`는 저장된 숫자만 읽어 들이므로, 인터넷에서 받은 출처 모를 모델 파일을 열어도 안전하다.'
+  answer: false
+  explanation: |
+    `joblib.load`·`pickle.load`는 파일 안에 담긴 코드를 실행할 수 있다. 출처를 믿을 수 없는 모델 파일은 열지 않고, 공유가 필요하면 `skops.io`나 ONNX 같은 형식을 검토한다.
+  source:
+    quote: '`joblib.load`·`pickle.load`는 파일 안의 코드를 실행할 수 있다.'
+
+- id: ch09-e01
+  rev: 1
+  placement: end
+  section: 9-4
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: 숫자 열 2개(채우기 + 표준화)와 범주 열 2개(채우기 + 원-핫)를 `ColumnTransformer`로 바꾸고 나머지 열은 버린다. 원-핫은 범주를 빼지 않는 기본 설정이고, `fit`한 데이터에서 두 범주 열의 범주는 각각 3종, 4종이다. 출력 열 수는 ____개다.
+  answer: ["9"]
+  explanation: |
+    숫자 열은 하나가 한 열로, 범주 열은 범주 수만큼 열로 바뀐다. $2 + 3 + 4 = 9$다. 본문의 23개도 같은 계산(숫자 3 + 제조사 11 + 차종 4 + 연료 5)이다.
+  source:
+    quote: 열은 숫자 3개 + 제조사 11개 + 차종 4개 + 연료 5개 = 23개다.
+
+- id: ch09-e02
+  rev: 1
+  placement: end
+  section: 9-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: '`ColumnTransformer`를 개발 데이터 전체로 `fit_transform`한 배열을 만들고, 그 배열과 `Ridge()`로 `cross_val_score`를 돌렸다. 무엇이 문제인가?'
+  choices:
+  - 배열은 `cross_val_score`가 받지 않아 오류가 난다
+  - 검증 조각의 중앙값·평균·범주 목록이 전처리에 섞여 점수가 낙관적으로 나올 수 있다
+  - 전처리는 정답을 쓰지 않으므로 아무 문제가 없다
+  - 전처리를 한 번만 하므로 점수는 같고 계산만 빨라진다
+  answer: 1
+  explanation: |
+    결측 채우기 중앙값, 표준화의 평균·표준편차, 원-핫 범주 목록은 모두 데이터로 `fit`하는 값이다. 전체로 미리 맞추면 검증 조각의 정보가 훈련에 섞인다(05장의 누수). 파이프라인을 `cross_val_score`에 넘기면 조각마다 훈련 부분으로만 다시 맞춘다.
+    오답 해설: `cross_val_score`는 배열도 받으므로 오류 없이 돌아가 더 알아차리기 어렵다. 정답을 쓰지 않는 전처리도 입력 분포의 정보는 샌다. 점수가 같다는 보장이 없고, 대개 낙관적으로 바뀐다.
+  source:
+    quote: '`cross_val_score`에 파이프라인을 넘기면 조각마다 전처리까지 훈련 부분으로만 다시 맞춘다.'
+
+- id: ch09-e03
+  rev: 1
+  placement: end
+  section: 9-5
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: '`TransformedTargetRegressor(func=np.log, inverse_func=np.exp)`로 학습했다. 지표가 원래 단위(만원)의 RMSE라면, 변환한 모델이 나은지 원래 단위로 다시 재야 하는 이유는?'
+  choices:
+  - 로그 공간 RMSE가 원래 단위 RMSE보다 대개 작게 나와 낙관적이기 때문이다
+  - '`TransformedTargetRegressor`는 원래 단위의 점수를 직접 계산하지 않기 때문이다'
+  - 로그를 되돌릴 때 반올림 오차가 커져 점수가 흔들리기 때문이다
+  - 로그 공간에서 가장 좋은 예측이 원래 단위 RMSE에서도 가장 좋다는 보장이 없기 때문이다
+  answer: 3
+  explanation: |
+    로그 공간의 제곱 오차를 줄인 예측을 `exp`로 되돌리면 기하평균에 가까운 값이 되어, 원래 단위의 평균을 맞히는 예측과 다르다. 지표가 원래 단위의 RMSE라면 이것이 정말 나은지 원래 단위로 재서 확인해야 한다. 본문에서는 492.7에서 388.4로 나아졌다.
+    오답 해설: 두 RMSE는 단위가 달라 크기를 직접 비교하지 않으며, 그것이 다시 재는 이유도 아니다. `TransformedTargetRegressor`의 `predict`는 원래 단위로 되돌린 예측을 내므로 `cross_val_score`가 원래 단위로 채점한다. `exp`로 되돌리는 반올림 오차는 무시할 만큼 작다.
+  source:
+    quote: 지표가 원래 단위의 RMSE라면 이 변환이 정말 나은지 위처럼 원래 단위로 재서 확인한다.
+
+- id: ch09-e04
+  rev: 1
+  placement: end
+  section: 9-5
+  objective: 3
+  type: mcq
+  difficulty: 3
+  prompt: '같은 5조각에서 (HGB+로그) − (HGB+로그+특성)의 조각별 RMSE 차이가 [26.4, −10.3, 49.2, 19.8, 18.2]이고 평균은 약 21이다. 두 모델 각각의 조각 간 RMSE 표준편차는 19.4와 15.9였다. 알맞은 해석은?'
+  choices:
+  - 다섯 조각 모두에서 나아졌으므로 특성이 쓸모 있다고 결론 낸다
+  - 평균 차이가 흔들림과 비슷하니 조각을 늘리거나 홀드아웃으로 더 확인한다
+  - 평균 차이 21이 0보다 크므로 특성을 넣은 쪽이 낫다고 결론 낸다
+  - 한 조각에서 나빠졌으므로 특성을 빼고 원래 모델로 돌아간다
+  answer: 1
+  explanation: |
+    차이가 양수면 특성을 넣은 쪽이 나은 것이다. 다섯 조각 중 넷에서 나았지만 한 조각에서는 약 10 나빴고, 평균 차이가 조각 간 흔들림과 비슷하다. 그래서 조각 수를 늘리는 반복 교차검증이나 홀드아웃으로 더 확인하고, 특성이 업무상 말이 되는지도 본다.
+    오답 해설: 한 조각(−10.3)에서는 나빠졌으므로 "모두"가 아니다. 평균이 0보다 크다는 것만으로는 흔들림 때문일 가능성을 배제하지 못한다. 한 조각의 결과만으로 버리는 것도 성급하다.
+  source:
+    quote: 평균 차이(약 21)가 조각 간 표준편차(16~19)와 비슷해 이 표만으로 확실하다고 하기는 어렵다.
+
+- id: ch09-e05
+  rev: 1
+  placement: end
+  section: 9-6
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: GridSearchCV가 고른 학습률이 후보 [0.05, 0.1, 0.2] 중 가장 큰 0.2라면, 0.2보다 큰 값도 후보에 넣어 다시 시험해 본다.
+  answer: true
+  explanation: |
+    고른 값이 후보의 끝에 있으면 더 좋은 값이 그 바깥에 있을 수 있다. 후보 범위를 넓혀 시험해 보고, 가운데에 놓일 때 그 근처가 좋다고 판단한다.
+  source:
+    quote: 고른 값이 후보의 **끝**(여기서는 학습률 0.2)에 있으면 그 바깥도 시험해 본다.
+
+- id: ch09-e06
+  rev: 1
+  placement: end
+  section: 9-6
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 후보가 아래 `grid`이고 5겹 교차검증을 하는 GridSearchCV(`refit=True`)가 모델을 학습하는 횟수를 센다. 아래 코드의 출력은?
+  code: |
+    grid = {"a": [0.05, 0.1, 0.2], "b": [7, 15, 31], "c": [True, False]}
+    n = 1
+    for v in grid.values():
+        n *= len(v)
+    print(n, n * 5 + 1)
+  choices:
+  - '18 91'
+  - '8 41'
+  - '18 90'
+  - '3 16'
+  answer: 0
+  explanation: |
+    조합 수는 후보 수의 곱 $3 \times 3 \times 2 = 18$이다. 조합마다 5조각을 학습하고(90번), 마지막에 고른 조합으로 개발 데이터 전체에 한 번 더 학습해 91번이다. 탐색할 인자를 하나 더하면 조합 수가 그 후보 수만큼 곱으로 는다.
+    오답 해설: 8은 후보 수를 더한 값이다. 90은 마지막 재학습을 빠뜨렸다. 3은 인자 수다.
+  source:
+    quote: 3 × 3 = 9개 조합 × 5조각 = 45번 학습하고, 마지막에 고른 조합으로 한 번 더 학습한다.
+
+- id: ch09-e07
+  rev: 1
+  placement: end
+  section: 9-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 탐색과 홀드아웃 확인으로 설정을 다 정했다. 이 장에서 제출 모델을 만드는 방법은?
+  choices:
+  - 홀드아웃 600건만으로 다시 학습한다
+  - 테스트 예측을 정답처럼 붙여 훈련 데이터에 더한 뒤 다시 학습한다
+  - '`clone(search.best_estimator_)`를 정답이 있는 3000건 전체로 다시 학습한다'
+  - 탐색 후보를 늘려 홀드아웃 점수가 가장 좋은 설정으로 바꾼 뒤 학습한다
+  answer: 2
+  explanation: |
+    설정은 이미 정했으므로 더 나눌 이유가 없고, 데이터가 많을수록 대개 낫다. `clone`으로 같은 설정의 학습 전 모델을 만들어 개발 + 홀드아웃 전체에 다시 학습한다.
+    오답 해설: 600건만 쓰면 데이터를 버리는 셈이다. 테스트 예측을 정답으로 쓰면 모델의 오차를 그대로 다시 배운다. 홀드아웃을 보며 설정을 바꾸면 홀드아웃이 고르는 데 쓴 점수가 된다.
+  source:
+    quote: 고른 설정으로 **정답이 있는 3000건 전체**에 다시 학습한다.
+
+- id: ch09-e08
+  rev: 1
+  placement: end
+  section: 9-7
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: 정렬해 둔 표로 예측한 배열을 원래 순서의 id에 붙인다(예측은 `x`의 10배라고 하자). 아래 코드의 출력은?
+  code: |
+    import pandas as pd
+    test = pd.DataFrame({"id": [11, 12, 13], "x": [3, 1, 2]})
+    pred = test.sort_values("x")["x"] * 10
+    sub = pd.DataFrame({"id": test["id"], "가격": pred.to_numpy()})
+    print(sub["가격"].tolist())
+  choices:
+  - '[10, 20, 30]'
+  - '[30, 10, 20]'
+  - '[20, 30, 10]'
+  - '[30, 20, 10]'
+  answer: 0
+  explanation: |
+    정렬한 표의 `x`는 1, 2, 3이라 예측은 10, 20, 30 순서다. `to_numpy()`로 배열이 되면 순서만 남으므로 id 11·12·13에 차례로 붙는다. 바른 예측은 id 11부터 30, 10, 20인데, 셋 중 하나도 제자리가 아니다. 오류는 나지 않는다.
+    오답 해설: `[30, 10, 20]`은 id와 같은 표에서 짝지었을 때의 바른 결과다. `[20, 30, 10]`은 정렬 결과를 `[2, 3, 1]`로 잘못 본 값이고, `[30, 20, 10]`은 내림차순으로 정렬했다고 본 값이다. `sort_values`의 기본은 오름차순이다.
+  source:
+    quote: 그런데 예측은 제조사순으로 정렬된 차의 것이라 1000행 중 제자리인 차는 2대뿐이다
+
+- id: ch09-e09
+  rev: 1
+  placement: end
+  section: 9-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: '`HistGradientBoostingRegressor(early_stopping=True)`를 `random_state`를 주지 않고 같은 데이터로 두 번 학습했다. 어떻게 될 수 있는가?'
+  choices:
+  - 조기 종료에는 무작위성이 없으므로 늘 같은 트리 수가 나온다
+  - '`random_state`는 데이터 분할에만 쓰이므로 이 모델에는 영향이 없다'
+  - sklearn 버전이 같으면 언제나 같은 예측이 나온다
+  - 실행마다 멈출 시점을 정할 표본이 다르게 뽑혀 트리 수와 예측이 바뀔 수 있다
+  answer: 3
+  explanation: |
+    조기 종료는 훈련 데이터 일부를 무작위로 떼어 멈출 시점을 정한다. `random_state=None`이면 실행마다 다른 난수를 써서 떼는 표본이 달라진다. 본문에서는 `random_state`가 0·1·2일 때 트리가 34·30·37개였다.
+    오답 해설: 떼는 표본을 무작위로 고르므로 무작위성이 있다. `random_state`는 모델 안의 무작위 과정(여기서는 검증 표본 떼기)에도 쓰인다. 버전이 같아도 난수를 고정하지 않으면 결과가 바뀔 수 있다.
+  source:
+    quote: '`random_state=None`(기본값)이면 실행할 때마다 다른 난수를 쓰므로 같은 코드를 다시 돌려도 결과가 바뀔 수 있다.'
+
+- id: ch09-e10
+  rev: 1
+  placement: end
+  section: 9-10
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 새 표 데이터 회귀 문제를 받았다. 1·2부 기준표의 작업 순서로 가장 알맞은 것은?
+  choices:
+  - 데이터 확인 → 트리 앙상블 탐색 → 홀드아웃을 보며 후보 조정 → 기준선 → 제출
+  - 기준선 → 탐색 → 목표 변환·특성 → 홀드아웃 여러 번 확인 → 제출
+  - 데이터 확인 → 나누기·지표 → 기준선·제출 → 목표 변환·특성 → 앙상블 → 탐색 → 홀드아웃 한 번
+  - 탐색 → 특성 → 데이터 확인 → 기준선 → 홀드아웃 한 번 → 제출
+  answer: 2
+  explanation: |
+    데이터를 먼저 보고, 채점 방법(나누기·지표)을 정하고, 기준선과 기준 제출을 만든 뒤 싸고 효과가 큰 데이터 모양 개선(목표 변환·특성)부터 한다. 모델 교체 다음에 탐색을 마지막에 하고, 홀드아웃은 다 고른 뒤 한 번만 본다.
+    오답 해설: 기준선 없이 탐색부터 하면 개선을 판단할 기준이 없다. 홀드아웃을 여러 번 보거나 보면서 후보를 고치면 확인 역할을 잃는다. 탐색은 데이터 모양이 바뀌면 다시 해야 하므로 처음에 하지 않는다.
+  source:
+    quote: 마지막에 `GridSearchCV`·`RandomizedSearchCV`, 홀드아웃 한 번

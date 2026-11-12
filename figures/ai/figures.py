@@ -675,28 +675,28 @@ def ch09_pipeline():
     """원고 9-4절: Pipeline·ColumnTransformer 구조. 점선은 9-5절에서 더하는 단계."""
     fig, ax = canvas(11, 4.6)
     ax.add_patch(FancyBboxPatch((1.55, 0.95), 7.9, 3.35, boxstyle="round,pad=0.02,rounding_size=0.1",
-                                fc="#fffff0", ec="#b7791f", lw=1.3, ls="--"))
+                                fc=FILL["yellow"], ec=MUTED, lw=1.3, ls="--"))
     ax.text(1.7, 4.05, "TransformedTargetRegressor (9-5절): 학습 때 정답을 log(가격)으로, 예측은 exp로 되돌림",
-            fontsize=9, color="#b7791f")
+            fontsize=9, color=INK)
     ax.add_patch(FancyBboxPatch((1.75, 1.15), 7.5, 2.65, boxstyle="round,pad=0.02,rounding_size=0.1",
-                                fc="#f7fafc", ec=BLUE, lw=1.5))
+                                fc=FILL["faint"], ec=BLUE, lw=1.5))
     ax.text(1.9, 3.55, "Pipeline", fontsize=10.5, color=BLUE, fontweight="bold")
     box(ax, 0.05, 2.1, 1.3, 0.8, "원본 표\n(DataFrame)", fc=GRAY, size=9.5)
     ax.add_patch(FancyBboxPatch((1.95, 2.0), 1.25, 1.0, boxstyle="round,pad=0.02,rounding_size=0.08",
-                                fc="white", ec=INK, lw=1.2, ls="--"))
+                                fc=FILL["edge"], ec=INK, lw=1.2, ls="--"))
     ax.text(2.575, 2.5, "fe (9-5절)\n차령·연간\n주행 만들기", ha="center", va="center", fontsize=8.5)
     ax.add_patch(FancyBboxPatch((3.45, 1.35), 4.0, 2.05, boxstyle="round,pad=0.02,rounding_size=0.08",
-                                fc="white", ec=INK, lw=1.3))
+                                fc=FILL["edge"], ec=INK, lw=1.3))
     ax.text(3.55, 3.15, "prep: ColumnTransformer", fontsize=9.5, fontweight="bold", color=INK)
-    rows = [("num\n숫자 열", "SimpleImputer\n(중앙값)", "StandardScaler", "#bee3f8", 2.4),
-            ("cat\n범주 열", "SimpleImputer\n(최빈값)", "OneHotEncoder\n(ignore)", "#c6f6d5", 1.75)]
+    rows = [("num\n숫자 열", "SimpleImputer\n(중앙값)", "StandardScaler", FILL["blue"], 2.4),
+            ("cat\n범주 열", "SimpleImputer\n(최빈값)", "OneHotEncoder\n(ignore)", FILL["green"], 1.75)]
     for name, a, b, c, y in rows:
         ax.text(3.6, y + 0.275, name, fontsize=8.5, va="center")
         box(ax, 4.2, y, 1.45, 0.55, a, fc=c, size=8)
         box(ax, 5.85, y, 1.45, 0.55, b, fc=c, size=8)
         arrow(ax, (5.65, y + 0.275), (5.85, y + 0.275))
-    ax.text(3.55, 1.5, "나머지 열(색상·공고일·id) → 버림(remainder='drop')", fontsize=7.5, color="#718096")
-    box(ax, 7.7, 2.1, 1.35, 0.8, "model\nRidge", fc="#fed7d7", size=9.5, bold=True)
+    ax.text(3.55, 1.5, "나머지 열(색상·공고일·id) → 버림(remainder='drop')", fontsize=7.5, color=MUTED)
+    box(ax, 7.7, 2.1, 1.35, 0.8, "model\nRidge", fc=FILL["red"], size=9.5, bold=True)
     box(ax, 9.75, 2.1, 1.2, 0.8, "예측\n(만원)", fc=GRAY, size=9.5)
     arrow(ax, (1.35, 2.5), (1.95, 2.5)); arrow(ax, (3.2, 2.5), (3.45, 2.5))
     arrow(ax, (7.45, 2.5), (7.7, 2.5)); arrow(ax, (9.05, 2.5), (9.75, 2.5))
@@ -704,39 +704,39 @@ def ch09_pipeline():
                         "교차검증에서는 조각마다 훈련 부분으로만.", fontsize=8.5, color=INK)
     ax.text(0.05, 0.2, "predict(X): 앞 단계는 transform만(훈련에서 배운 중앙값·범주 목록 그대로).  "
                        "joblib.dump: 바깥 상자 전체가 한 파일로 저장된다(9-8절).", fontsize=8.5, color=INK)
-    fig.savefig(OUT / "ch09_파이프라인.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch09_파이프라인")
 
 
 def ch09_improve_search():
     """원고 9-5·9-6절 출력값(check_snippets로 대조한 값): 같은 조각 교차검증 RMSE, GridSearchCV 결과 표."""
     import numpy as np
-    names = ["평균만\n예측", "Ridge", "Ridge\n+로그", "Ridge\n+로그+특성", "HGB\n+로그", "HGB\n+로그+특성", "탐색한\nHGB"]
-    mean = [957.2, 492.7, 388.4, 370.7, 297.6, 276.9, 267.5]
-    std = [69.6, 42.7, 52.2, 41.0, 19.4, 15.9, np.nan]
+    names = ["평균만\n예측", "Ridge", "Ridge\n+로그", "Ridge\n+로그+특성", "HGB\n+로그+특성", "탐색한\nHGB"]
+    mean = [957.2, 492.7, 388.4, 370.7, 276.9, 267.5]
+    std = [69.6, 42.7, 52.2, 41.0, 15.9, np.nan]
     grid = np.array([[324.6, 286.3, 282.4], [276.0, 269.3, 276.9], [267.5, 272.3, 280.9]])
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.0), dpi=200, gridspec_kw={"width_ratios": [1.6, 1]})
     ax = axes[0]
-    colors = ["#a0aec0", BLUE, BLUE, BLUE, "#2f855a", "#2f855a", RED]
+    colors = [MUTED, BLUE, BLUE, BLUE, GREEN, RED]
     x = np.arange(len(names))
     ax.bar(x, mean, color=colors, yerr=std, capsize=3, error_kw={"lw": 0.9, "ecolor": INK})
     for xi, m in zip(x, mean):
         ax.text(xi, m + 75, f"{m:.0f}", ha="center", fontsize=8.5)
     ax.set_xticks(x); ax.set_xticklabels(names, fontsize=8.5)
     ax.set_ylabel("교차검증 RMSE (만원, 작을수록 좋음)"); ax.set_ylim(0, 1120)
-    ax.set_title("한 번에 하나씩: 기준선 → 목표 변환 → 특성 → 모델 → 탐색 (막대 끝 선: 조각 간 표준편차)", fontsize=9.5)
+    ax.set_title("한 번에 하나씩: 기준선 → 선형 → 목표 변환 → 특성 → 모델 교체 → 탐색 (막대 끝 선: 조각 간 표준편차)", fontsize=9.5)
     ax = axes[1]
     im = ax.imshow(grid, cmap="Blues_r", vmin=260, vmax=330)
     for i in range(3):
         for j in range(3):
             ax.text(j, i, f"{grid[i, j]:.1f}", ha="center", va="center", fontsize=9.5,
-                    color="white" if grid[i, j] < 285 else INK, fontweight="bold" if (i, j) == (2, 0) else "normal")
+                    color="white" if grid[i, j] < 285 else THEMES["light"]["INK"], fontweight="bold" if (i, j) == (2, 0) else "normal")
     ax.add_patch(plt.Rectangle((-0.5, 1.5), 1, 1, fill=False, ec=RED, lw=2))
     ax.set_xticks(range(3)); ax.set_xticklabels([7, 15, 31]); ax.set_xlabel("max_leaf_nodes")
     ax.set_yticks(range(3)); ax.set_yticklabels([0.05, 0.1, 0.2]); ax.set_ylabel("learning_rate")
     ax.set_title("GridSearchCV 9개 조합의 교차검증 RMSE\n(빨간 칸: 고른 값, 기본값은 0.1·31)", fontsize=9.5)
     fig.colorbar(im, ax=ax, shrink=0.8)
     fig.tight_layout()
-    fig.savefig(OUT / "ch09_개선과_탐색.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch09_개선과_탐색")
 
 
 def ch10_activations():
@@ -897,6 +897,8 @@ FIGURES = {
     "ch07_편향분산_부스팅": ch07_bias_variance_boosting,
     "ch08_kNN_k평균": ch08_knn_kmeans,
     "ch08_PCA": ch08_pca,
+    "ch09_파이프라인": ch09_pipeline,
+    "ch09_개선과_탐색": ch09_improve_search,
 }
 
 if __name__ == "__main__":

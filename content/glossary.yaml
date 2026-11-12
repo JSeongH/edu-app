@@ -83,6 +83,9 @@
 - {term: 주성분, english: principal component, defined_in: ch08}
 - {term: 주성분 분석, english: principal component analysis, defined_in: ch08, forbid: [주성분분석]}
 - {term: 코사인 유사도, english: cosine similarity, defined_in: ch08, forbid: [코사인유사도]}
+- {term: 왜도, english: skewness, defined_in: ch09}
+- {term: 홀드아웃, english: hold-out, defined_in: ch09, forbid: [홀드 아웃]}
+- {term: 특성 공학, english: feature engineering, defined_in: ch09, forbid: [특성공학, 피처 엔지니어링]}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}
