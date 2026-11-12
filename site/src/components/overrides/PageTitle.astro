@@ -9,6 +9,13 @@ const isChapter = /^ai\/ch\d\d$/.test(entry.id);
 const fmt = (n: number) => (n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''}` : `${n}분`);
 ---
 
+{
+	isChapter && (
+		<p class="chapter-crumb not-content">
+			<a href="/ai/">AI 기초</a> › {entry.id.slice(5)}장
+		</p>
+	)
+}
 <Default />
 {
 	isChapter && (

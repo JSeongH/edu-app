@@ -1,0 +1,17 @@
+---
+// 사이트 제목 앞에 왼쪽 메뉴 열기·닫기 버튼을 붙인다(50rem 이상. 그보다 좁으면 Starlight 햄버거 메뉴를 쓴다).
+// 열림 상태는 <html data-left>에 두고 이 기기에만 저장한다(Head.astro가 첫 그리기 전에 복원).
+import Default from '@astrojs/starlight/components/SiteTitle.astro';
+---
+
+<div class="title-with-toggle">
+	<button type="button" class="panel-toggle" data-panel="left" aria-controls="starlight__sidebar" aria-expanded="false">
+		<span aria-hidden="true">☰</span> 전체 메뉴
+	</button>
+	<Default />
+</div>
+
+<script>
+	import { bindPanelToggles } from '../../lib/panels';
+	bindPanelToggles();
+</script>

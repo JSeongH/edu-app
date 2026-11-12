@@ -9,6 +9,8 @@ export default function ReviewQueue() {
 	const [ready, setReady] = useState(false);
 	const [states, setStates] = useState<Map<string, QState>>(new Map());
 	const [today, setToday] = useState<Question[]>([]);
+	// 오답노트 목록도 탭을 열 때 고정한다. 맞혀서 오답노트에서 빠진 문항이 해설과 함께 바로 사라지지 않게 한다.
+	const [wrongIds, setWrongIds] = useState<string[]>([]);
 	const [tab, setTab] = useState<'today' | 'wrong'>('today');
 	const [chapter, setChapter] = useState('all');
 
@@ -20,6 +22,7 @@ export default function ReviewQueue() {
 			if (first) {
 				const ids = new Set(dueIds(s));
 				setToday(allQuestions.filter((q) => ids.has(q.id)));
+				setWrongIds(wrongOf(s));
 			}
 			setReady(true);
 		}
@@ -30,18 +33,22 @@ export default function ReviewQueue() {
 	}, []);
 
 	if (!ready) return <p>불러오는 중…</p>;
-	const wrong = allQuestions.filter((q) => states.get(q.id)?.wrongNote);
+	const wrong = allQuestions.filter((q) => wrongIds.includes(q.id));
+	const openWrong = () => {
+		setWrongIds(wrongOf(states));
+		setTab('wrong');
+	};
 	const chapters = [...new Set(wrong.map((q) => q.id.slice(0, 4)))].sort();
 	const shown = tab === 'today' ? today : wrong.filter((q) => chapter === 'all' || q.id.startsWith(chapter));
 
 	return (
 		<div className="review not-content">
-			<div className="review-tabs" role="tablist">
-				<button role="tab" aria-selected={tab === 'today'} onClick={() => setTab('today')}>
+			<div className="review-tabs" role="group" aria-label="복습 목록">
+				<button type="button" aria-pressed={tab === 'today'} onClick={() => setTab('today')}>
 					오늘 복습 {today.length}
 				</button>
-				<button role="tab" aria-selected={tab === 'wrong'} onClick={() => setTab('wrong')}>
-					오답노트 {wrong.length}
+				<button type="button" aria-pressed={tab === 'wrong'} onClick={openWrong}>
+					오답노트 {tab === 'wrong' ? wrong.length : wrongOf(states).length}
 				</button>
 			</div>
 			{tab === 'wrong' && chapters.length > 1 && (
@@ -60,8 +67,19 @@ export default function ReviewQueue() {
 			{shown.length === 0 ? (
 				<p>{tab === 'today' ? '오늘 복습할 문항이 없다. 장을 읽고 문제를 풀면 복습 일정이 생긴다.' : '오답노트가 비어 있다.'}</p>
 			) : (
-				shown.map((q, i) => <QuizItem key={q.id} q={q} index={i} />)
+				shown.map((q, i) => (
+					<div key={q.id}>
+						{tab === 'wrong' && !states.get(q.id)?.wrongNote && (
+							<p className="review-left">맞혀서 오답노트에서 빠졌다. 다음에 오답노트를 열면 목록에 없다.</p>
+						)}
+						<QuizItem q={q} index={i} />
+					</div>
+				))
 			)}
 		</div>
 	);
+}
+
+function wrongOf(s: Map<string, QState>) {
+	return allQuestions.filter((q) => s.get(q.id)?.wrongNote).map((q) => q.id);
 }

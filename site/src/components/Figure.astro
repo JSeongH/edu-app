@@ -12,6 +12,25 @@ for (const t of ['light', 'dark']) {
 ---
 
 <figure class="edu-figure not-content">
-	<img class="fig-light" src={`${base}.light.svg`} alt={alt} loading="lazy" decoding="async" />
-	<img class="fig-dark" src={`${base}.dark.svg`} alt={alt} loading="lazy" decoding="async" />
+	<p class="fig-hint" id={`hint-${name}`} hidden>← 좌우로 밀거나, 그림을 누른 뒤 ← → 키로 옮겨 전체를 본다</p>
+	<div class="edu-figure-scroll" role="region" aria-label={`그림: ${alt}`} aria-describedby={`hint-${name}`}>
+		<img class="fig-light" src={`${base}.light.svg`} alt={alt} loading="lazy" decoding="async" />
+		<img class="fig-dark" src={`${base}.dark.svg`} alt={alt} loading="lazy" decoding="async" />
+	</div>
 </figure>
+
+<script>
+	// 그림이 화면보다 넓을 때만 안내를 보이고, 키보드로도 스크롤할 수 있게 초점을 받게 한다
+	const update = (box: HTMLElement) => {
+		const wide = box.scrollWidth > box.clientWidth + 1;
+		box.toggleAttribute('tabindex', wide);
+		if (wide) box.tabIndex = 0;
+		const hint = box.previousElementSibling as HTMLElement | null;
+		if (hint) hint.hidden = !wide;
+	};
+	const ro = new ResizeObserver((entries) => entries.forEach((e) => update(e.target as HTMLElement)));
+	document.querySelectorAll<HTMLElement>('.edu-figure-scroll').forEach((box) => {
+		ro.observe(box);
+		box.querySelectorAll('img').forEach((img) => img.addEventListener('load', () => update(box)));
+	});
+</script>

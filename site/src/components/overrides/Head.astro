@@ -14,6 +14,17 @@ import Default from '@astrojs/starlight/components/Head.astro';
 		const f = localStorage.getItem('edu-font');
 		if (f) document.documentElement.dataset.font = f;
 	} catch {}
+	// 양옆 패널은 기본 닫힘. 넓은 창(72rem 이상)에서 사용자가 연 것만 복원한다(키는 src/lib/panels.ts와 같다).
+	{
+		const wide = matchMedia('(min-width: 72rem)').matches;
+		for (const p of ['left', 'right']) {
+			let v = 'off';
+			try {
+				if (wide) v = localStorage.getItem('edu-panel-' + p) === 'on' ? 'on' : 'off';
+			} catch {}
+			document.documentElement.dataset[p] = v;
+		}
+	}
 </script>
 <script>
 	import { registerSW } from 'virtual:pwa-register';

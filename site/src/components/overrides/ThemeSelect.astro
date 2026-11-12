@@ -3,6 +3,8 @@
 import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 ---
 
+<!-- 오른쪽 목차 열기·닫기(72rem 이상. 그보다 좁으면 본문 위 목차 펼침 메뉴를 쓴다) -->
+<button type="button" class="panel-toggle" data-panel="right" aria-controls="starlight__on-this-page" aria-expanded="false">이 장 목차</button>
 <div class="font-size" role="group" aria-label="글자 크기">
 	<!-- 화면 글자가 접근성 이름에 그대로 들어가게 aria-label 대신 숨김 글자를 붙인다(WCAG 2.5.3) -->
 	<button type="button" data-step="-1">가−<span class="sr-only"> 글자 작게</span></button>
@@ -11,7 +13,20 @@ import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 <Default />
 
 <script>
+	import { bindPanelToggles } from '../../lib/panels';
+	bindPanelToggles();
+
 	const root = document.documentElement;
+	// 가장 작거나 가장 큰 단계에서는 해당 버튼을 끄고, 현재 단계를 버튼 이름에 알린다
+	const syncFont = () => {
+		const cur = Number(root.dataset.font ?? 0);
+		for (const btn of document.querySelectorAll<HTMLButtonElement>('.font-size button')) {
+			const step = Number(btn.dataset.step);
+			btn.disabled = step < 0 ? cur <= 0 : cur >= 3;
+			btn.title = `글자 크기 ${cur + 1}/4단계`;
+		}
+	};
+	syncFont();
 	for (const group of document.querySelectorAll('.font-size')) {
 		group.addEventListener('click', (e) => {
 			const step = Number((e.target as HTMLElement).closest('button')?.dataset.step ?? 0);
@@ -21,6 +36,7 @@ import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 			try {
 				localStorage.setItem('edu-font', String(next));
 			} catch {}
+			syncFont();
 		});
 	}
 </script>
