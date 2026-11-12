@@ -744,7 +744,7 @@ def ch10_activations():
     import numpy as np
     z = np.linspace(-5, 5, 401)
     s = 1 / (1 + np.exp(-z))
-    acts = [("시그모이드", s, s * (1 - s), BLUE), ("tanh", np.tanh(z), 1 - np.tanh(z) ** 2, "#2f855a"),
+    acts = [("시그모이드", s, s * (1 - s), BLUE), ("tanh", np.tanh(z), 1 - np.tanh(z) ** 2, GREEN),
             ("ReLU", np.maximum(z, 0), (z > 0).astype(float), RED)]
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), dpi=200)
     for name, f, df, c in acts:
@@ -758,7 +758,7 @@ def ch10_activations():
         ax.axhline(0, color=GRAY, lw=1); ax.axvline(0, color=GRAY, lw=1)
         ax.set_xlabel("z"); ax.legend(fontsize=8, loc="upper left")
     fig.tight_layout()
-    fig.savefig(OUT / "ch10_활성화_함수.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch10_활성화_함수")
 
 
 def ch10_boundaries():
@@ -799,19 +799,19 @@ def ch10_boundaries():
               ("MLP 은닉 2개: 직선 두 개의 띠", forward(grid, P2)[1]), ("MLP 은닉 8개: 원을 둘러쌈", forward(grid, P8)[1])]
     fig, axes = plt.subplots(1, 4, figsize=(15, 3.8), dpi=200)
     for ax, (title, prob) in zip(axes, panels):
-        ax.contourf(G1, G2, prob.reshape(G1.shape), levels=[0, 0.5, 1], colors=["#edf2f7", "#fed7d7"])
+        ax.contourf(G1, G2, prob.reshape(G1.shape), levels=[0, 0.5, 1], colors=[FILL["faint"], FILL["red"]])
         ax.contour(G1, G2, prob.reshape(G1.shape), levels=[0.5], colors=[INK])
-        ax.scatter(c_tr[yc_tr == 0, 0], c_tr[yc_tr == 0, 1], s=8, color="#718096")
+        ax.scatter(c_tr[yc_tr == 0, 0], c_tr[yc_tr == 0, 1], s=8, color=MUTED)
         ax.scatter(c_tr[yc_tr == 1, 0], c_tr[yc_tr == 1, 1], s=8, color=RED, marker="^")
         ax.set_aspect("equal"); ax.set_title(title, fontsize=10)
     ax = axes[3]
-    ax.plot(h2, color="#2f855a", lw=1.8, label="은닉 2개")
+    ax.plot(h2, color=GREEN, lw=1.8, label="은닉 2개")
     ax.plot(h8, color=BLUE, lw=1.8, label="은닉 8개")
-    ax.axhline(np.log(2), color=GRAY, ls=":", lw=1); ax.text(1200, np.log(2) + 0.02, "log 2", fontsize=8)
+    ax.axhline(np.log(2), color=MUTED, ls=":", lw=1); ax.text(1200, np.log(2) + 0.02, "log 2", fontsize=8)
     ax.set_xlabel("스텝"); ax.set_ylabel("훈련 로그 손실"); ax.set_ylim(0, 0.8)
     ax.set_title("학습 곡선 (seed 0)", fontsize=10); ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(OUT / "ch10_신경망_경계.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch10_신경망_경계")
 
 
 def ch11_curves():
@@ -850,9 +850,9 @@ def ch11_curves():
             tr.append(loss_of(model, X, Y)); va.append(loss_of(model, Xv, yv))
         return tr, va
 
-    settings = [("SGD lr=0.01", lambda p: torch.optim.SGD(p, lr=0.01), "#a0aec0"),
-                ("SGD lr=0.1", lambda p: torch.optim.SGD(p, lr=0.1), "#2f855a"),
-                ("모멘텀 lr=0.1", lambda p: torch.optim.SGD(p, lr=0.1, momentum=0.9), "#d69e2e"),
+    settings = [("SGD lr=0.01", lambda p: torch.optim.SGD(p, lr=0.01), MUTED),
+                ("SGD lr=0.1", lambda p: torch.optim.SGD(p, lr=0.1), GREEN),
+                ("모멘텀 lr=0.1", lambda p: torch.optim.SGD(p, lr=0.1, momentum=0.9), INK),
                 ("Adam lr=0.01", lambda p: torch.optim.Adam(p, lr=0.01), BLUE),
                 ("Adam lr=0.1", lambda p: torch.optim.Adam(p, lr=0.1), RED)]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), dpi=200)
@@ -862,7 +862,7 @@ def ch11_curves():
         _, va = run(model, make_opt(model.parameters()), Xt, yt, 32, 30)
         axes[0].plot(ep, va, color=c, lw=1.8, label=name)
     axes[0].set_xlabel("에폭"); axes[0].set_ylabel("검증 로그 손실"); axes[0].set_ylim(0.15, 0.72)
-    axes[0].set_title("옵티마이저·학습률별 검증 손실 (같은 초기값·배치 순서)", fontsize=10)
+    axes[0].set_title("옵티마이저·학습률별 검증 손실 (같은 초깃값·배치 순서)", fontsize=10)
     axes[0].legend(fontsize=8, ncol=2)
     big = mlp(64)
     tr, va = run(big, torch.optim.Adam(big.parameters(), lr=0.01), Xt[:60], yt[:60], 16, 200)
@@ -876,7 +876,7 @@ def ch11_curves():
     axes[1].set_xlabel("에폭"); axes[1].set_ylabel("로그 손실")
     axes[1].set_title("작은 훈련 데이터 + 큰 MLP: 과적합", fontsize=10); axes[1].legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(OUT / "ch11_학습_곡선.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch11_학습_곡선")
     return best + 1, va[best], va[-1]
 
 
@@ -899,6 +899,9 @@ FIGURES = {
     "ch08_PCA": ch08_pca,
     "ch09_파이프라인": ch09_pipeline,
     "ch09_개선과_탐색": ch09_improve_search,
+    "ch10_활성화_함수": ch10_activations,
+    "ch10_신경망_경계": ch10_boundaries,
+    "ch11_학습_곡선": ch11_curves,
 }
 
 if __name__ == "__main__":

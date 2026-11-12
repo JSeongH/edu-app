@@ -86,6 +86,20 @@
 - {term: 왜도, english: skewness, defined_in: ch09}
 - {term: 홀드아웃, english: hold-out, defined_in: ch09, forbid: [홀드 아웃]}
 - {term: 특성 공학, english: feature engineering, defined_in: ch09, forbid: [특성공학, 피처 엔지니어링]}
+- {term: 다층 퍼셉트론, english: MLP, defined_in: ch10, forbid: [다층퍼셉트론]}
+- {term: 역전파, english: backpropagation, defined_in: ch10, forbid: [역전달, 백프로파게이션]}
+- {term: 자동 미분, english: autograd, defined_in: ch10, forbid: [자동미분]}
+- {term: 잎 텐서, english: leaf tensor, defined_in: ch10}
+- {term: 동결, english: freezing, defined_in: ch10}
+- {term: 퍼셉트론, english: perceptron, defined_in: ch10}
+- {term: 계단 함수, english: step function, defined_in: ch10}
+- {term: 은닉층, english: hidden layer, defined_in: ch10, forbid: [은닉 층]}
+- {term: 유닛, english: unit, defined_in: ch10}
+- {term: 순방향 신경망, english: feedforward network, defined_in: ch10}
+- {term: 활성화 함수, english: activation function, defined_in: ch10, forbid: [활성 함수]}
+- {term: 순전파, english: forward pass, defined_in: ch10, forbid: [순전달]}
+- {term: 기울기 소실, english: vanishing gradient, defined_in: ch10, forbid: [기울기소실, 그래디언트 소실]}
+- {term: 기울기 폭발, english: exploding gradient, defined_in: ch10}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}
