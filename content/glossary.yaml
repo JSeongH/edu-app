@@ -27,6 +27,18 @@
 - {term: 패딩, english: padding, defined_in: ch02}
 - {term: 원-핫, english: one-hot, defined_in: ch02, forbid: [원핫]}
 - {term: 단어 주머니, english: bag of words, defined_in: ch02}
+- {term: 결측, english: missing value, defined_in: ch03}
+- {term: 연쇄 대입, english: chained assignment, defined_in: ch03}
+- {term: 데이터 누수, english: data leakage, defined_in: ch03}
+- {term: 명목형, english: nominal, defined_in: ch03}
+- {term: 순서형, english: ordinal, defined_in: ch03}
+- {term: 분산, english: variance, defined_in: ch03}
+- {term: 표준편차, english: standard deviation, defined_in: ch03}
+- {term: 중앙값, english: median, defined_in: ch03}
+- {term: 분위수, english: quantile, defined_in: ch03}
+- {term: 히스토그램, english: histogram, defined_in: ch03}
+- {term: 상자 그림, english: box plot, defined_in: ch03}
+- {term: 산점도, english: scatter plot, defined_in: ch03}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}

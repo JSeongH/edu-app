@@ -244,13 +244,17 @@ def ch03_three_plots():
     dia = load_diabetes(as_frame=True, scaled=False).frame
     dia["bmi_구간"] = pd.cut(dia["bmi"], bins=[0, 25, 30, 100], labels=["25 이하", "25 초과~30 이하", "30 초과"])
     fig, axes = plt.subplots(1, 3, figsize=(12, 3.4), dpi=200)
-    dia["target"].plot.hist(bins=30, ax=axes[0], title="target 분포 (히스토그램)")
-    dia.boxplot(column="target", by="bmi_구간", ax=axes[1])
+    dia["target"].plot.hist(bins=30, ax=axes[0], title="target 분포 (히스토그램)", color=BLUE, edgecolor=FILL["edge"])
+    dia.boxplot(column="target", by="bmi_구간", ax=axes[1],
+                color=dict(boxes=INK, whiskers=INK, medians=RED, caps=INK),
+                flierprops=dict(markeredgecolor=MUTED))
     axes[1].set_title("bmi 구간별 target (상자 그림)")
-    dia.plot.scatter(x="bmi", y="target", s=8, alpha=0.5, ax=axes[2], title="bmi와 target (산점도)")
+    dia.plot.scatter(x="bmi", y="target", s=8, alpha=0.5, ax=axes[2], title="bmi와 target (산점도)", color=BLUE)
+    for ax in axes:
+        ax.set_facecolor("none")
     fig.suptitle("")
     fig.tight_layout()
-    fig.savefig(OUT / "ch03_세가지_그림.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch03_세가지_그림")
 
 
 def ch04_three_parts():
@@ -875,6 +879,7 @@ def ch11_curves():
 
 
 FIGURES = {
+    "ch03_세가지_그림": ch03_three_plots,
     "ch02_축과_브로드캐스팅": ch02_axis_broadcast,
     "ch02_데이터_배열": ch02_data_arrays,
     "ch01_흐름": ch01_flow,
