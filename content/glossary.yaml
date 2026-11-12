@@ -100,6 +100,15 @@
 - {term: 순전파, english: forward pass, defined_in: ch10, forbid: [순전달]}
 - {term: 기울기 소실, english: vanishing gradient, defined_in: ch10, forbid: [기울기소실, 그래디언트 소실]}
 - {term: 기울기 폭발, english: exploding gradient, defined_in: ch10}
+- {term: 에폭, english: epoch, defined_in: ch10, forbid: [에포크]}
+- {term: 배치 크기, english: batch size, defined_in: ch11, forbid: [배치사이즈]}
+- {term: 전체 배치, english: full batch, defined_in: ch11}
+- {term: 미니배치, english: mini-batch, defined_in: ch11, forbid: [미니 배치]}
+- {term: 확률적 경사하강법, english: SGD, defined_in: ch11}
+- {term: 인내, english: patience, defined_in: ch11}
+- {term: 드롭아웃, english: dropout, defined_in: ch11, forbid: [드랍아웃]}
+- {term: 배치 정규화, english: batch normalization, defined_in: ch11, forbid: [배치정규화]}
+- {term: 학습률 스케줄, english: learning rate schedule, defined_in: ch11}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}
