@@ -73,6 +73,16 @@
 - {term: 부스팅, english: boosting, defined_in: ch07}
 - {term: 조기 종료, english: early stopping, defined_in: ch07, forbid: [조기종료]}
 - {term: 순열 중요도, english: permutation importance, defined_in: ch07, forbid: [순열중요도]}
+- {term: 유클리드 거리, english: Euclidean distance, defined_in: ch08, forbid: [유클리디안 거리]}
+- {term: 맨해튼 거리, english: Manhattan distance, defined_in: ch08}
+- {term: k-최근접 이웃, english: k-nearest neighbors, defined_in: ch08, forbid: [최근접이웃]}
+- {term: 차원의 저주, english: curse of dimensionality, defined_in: ch08}
+- {term: k-평균, english: k-means, defined_in: ch08}
+- {term: 엘보, english: elbow, defined_in: ch08, forbid: [엘보우]}
+- {term: 실루엣 점수, english: silhouette score, defined_in: ch08, forbid: [실루엣점수]}
+- {term: 주성분, english: principal component, defined_in: ch08}
+- {term: 주성분 분석, english: principal component analysis, defined_in: ch08, forbid: [주성분분석]}
+- {term: 코사인 유사도, english: cosine similarity, defined_in: ch08, forbid: [코사인유사도]}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}
