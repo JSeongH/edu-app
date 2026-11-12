@@ -442,17 +442,17 @@ def ch06_sigmoid_boundary():
     ax = axes[0]
     zg = np.linspace(-7, 7, 300)
     ax.plot(zg, 1 / (1 + np.exp(-zg)), color=BLUE, lw=2)
-    for t, c in [(0.3, "#2f855a"), (0.5, INK), (0.7, RED)]:
+    for t, c in [(0.3, GREEN), (0.5, INK), (0.7, RED)]:
         zt = np.log(t / (1 - t))
         ax.plot([zt, zt], [0, t], color=c, ls="--", lw=1); ax.plot([-7, zt], [t, t], color=c, ls="--", lw=1)
         ax.text(-6.8, t + 0.02, f"t={t} ↔ z={zt:+.2f}", fontsize=8, color=c)
     ax.set_xlim(-7, 7); ax.set_ylim(0, 1.02)
     ax.set_xlabel("선형 점수 z"); ax.set_ylabel("확률 p = σ(z)"); ax.set_title("시그모이드: z = 0이면 p = 0.5")
     ax = axes[1]
-    ax.scatter(A_va[y_va == 0, 0], A_va[y_va == 0, 1], s=14, color="#a0aec0", label="양성 종양(0)")
+    ax.scatter(A_va[y_va == 0, 0], A_va[y_va == 0, 1], s=14, color=MUTED, label="양성 종양(0)")
     ax.scatter(A_va[y_va == 1, 0], A_va[y_va == 1, 1], s=14, color=RED, marker="^", label="악성(1)")
     xg = np.linspace(-2.6, 3.2, 10)
-    for t, c in [(0.3, "#2f855a"), (0.5, INK), (0.7, RED)]:
+    for t, c in [(0.3, GREEN), (0.5, INK), (0.7, RED)]:
         zt = np.log(t / (1 - t))
         ax.plot(xg, (zt - b - w1 * xg) / w2, color=c, lw=1.6, ls="-" if t == 0.5 else "--", label=f"경계 t={t}")
     ax.set_xlim(-2.6, 3.2); ax.set_ylim(-2.6, 3.2)
@@ -467,14 +467,14 @@ def ch06_sigmoid_boundary():
     g = np.linspace(-1.5, 1.5, 300)
     G1, G2 = np.meshgrid(g, g)
     grid = np.c_[G1.ravel(), G2.ravel()]
-    ax.scatter(c_tr[yc_tr == 0, 0], c_tr[yc_tr == 0, 1], s=10, color="#a0aec0", label="0 (바깥)")
+    ax.scatter(c_tr[yc_tr == 0, 0], c_tr[yc_tr == 0, 1], s=10, color=MUTED, label="0 (바깥)")
     ax.scatter(c_tr[yc_tr == 1, 0], c_tr[yc_tr == 1, 1], s=10, color=RED, marker="^", label="1 (안쪽)")
     ax.contour(G1, G2, lin.decision_function(grid).reshape(G1.shape), levels=[0], colors=[INK], linestyles="--")
     ax.contour(G1, G2, quad.decision_function(poly.transform(grid)).reshape(G1.shape), levels=[0], colors=[BLUE])
     ax.plot([], [], color=INK, ls="--", label="특성 2개 경계"); ax.plot([], [], color=BLUE, label="제곱 특성 추가 경계")
     ax.set_aspect("equal"); ax.set_title("직선으로 못 나누면 특성을 더한다"); ax.legend(fontsize=7, loc="upper right")
     fig.tight_layout()
-    fig.savefig(OUT / "ch06_시그모이드_결정경계.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch06_시그모이드_결정경계")
 
 
 def log_c_ticks(ax):
@@ -502,8 +502,9 @@ def ch06_regularization():
     l1 = [LogisticRegression(C=C, l1_ratio=1, solver="liblinear", random_state=0).fit(A_tr, y_tr) for C in Cs]
 
     fig, axes = plt.subplots(1, 3, figsize=(13, 3.7), dpi=200)
-    for ax, ms, title in [(axes[0], l2, "L2: 모든 계수를 고르게 줄인다"), (axes[1], l1, "L1: 작은 C에서 계수가 정확히 0")]:
+    for ax, ms, title in [(axes[0], l2, "L2: 계수 전체를 0 쪽으로 누른다"), (axes[1], l1, "L1: 작은 C에서 계수가 정확히 0")]:
         W = np.array([m.coef_[0] for m in ms])
+        ax.set_prop_cycle(color=[BLUE, RED, GREEN, MUTED, INK])
         ax.plot(Cs, W, lw=0.9)
         ax.set_xscale("log"); ax.axhline(0, color=INK, lw=0.6); log_c_ticks(ax)
         ax.set_xlabel("C (작을수록 정규화 강함)"); ax.set_ylabel("계수"); ax.set_title(title)
@@ -512,14 +513,14 @@ def ch06_regularization():
     tr = [log_loss(y_tr, m.predict_proba(A_tr)[:, 1]) for m in l2]
     va = [log_loss(y_va, m.predict_proba(A_va)[:, 1]) for m in l2]
     ax.plot(Cs, tr, "o-", ms=3, color=INK, label="훈련")
-    ax.plot(Cs, va, "o-", ms=3, color="#2f855a", label="검증")
+    ax.plot(Cs, va, "o-", ms=3, color=GREEN, label="검증")
     k = int(np.argmin(va)); ax.plot(Cs[k], va[k], "o", ms=8, mfc="none", color=RED)
     ax.text(Cs[k], va[k] + 0.06, f"검증 최소 C 약 {Cs[k]:.2g}", fontsize=8, color=RED, ha="center")
     ax.set_xscale("log"); log_c_ticks(ax); ax.set_xlabel("C"); ax.set_ylabel("로그 손실"); ax.set_title("L2: C가 크면 과적합")
     ax.text(0.012, 0.6, "과소적합", fontsize=8); ax.text(800, 0.6, "과적합", fontsize=8)
     ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(OUT / "ch06_정규화.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch06_정규화")
 
 
 def ch07_tree_boundaries():
@@ -889,6 +890,8 @@ FIGURES = {
     "ch04_세요소": ch04_three_parts,
     "ch04_직선": ch04_line_fit,
     "ch04_학습률": ch04_learning_rate,
+    "ch06_시그모이드_결정경계": ch06_sigmoid_boundary,
+    "ch06_정규화": ch06_regularization,
 }
 
 if __name__ == "__main__":
