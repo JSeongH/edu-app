@@ -125,42 +125,44 @@ def cat_stack():
 
 
 def ch01_flow():
+    """원고 1-4절: 다섯 단계의 핵심(파랑)과 다음 단계로 넘어가게 만든 한계(빨강)."""
     fig, ax = canvas(10, 3.4)
-    stages = [("규칙 기반\n전문가 시스템", "1950~80년대", "사람이 규칙을 쓴다", "#e2e8f0"),
-              ("머신러닝", "1990~2000년대", "데이터에서\n규칙을 찾는다", "#bee3f8"),
-              ("딥러닝", "2012~", "특성까지\n학습한다", "#c6f6d5"),
-              ("트랜스포머\n사전학습", "2017~", "라벨 없는 대량\n데이터로 먼저 배운다", "#fefcbf"),
-              ("LLM", "2020~", "프롬프트로\n여러 과제", "#fed7d7")]
-    blocked = ["규칙 수 폭발\n예외·잡음에 약함", "특성은 사람이 설계\n원시 이미지·음성에 약함",
-               "과제마다 많은 라벨\nRNN은 순서대로 계산", "모델이 크다\n과제마다 미세조정", "환각·비용·최신 정보\n(16~18장)"]
+    stages = [("규칙 기반\n전문가 시스템", "1950~80년대", "사람이 규칙을 쓴다"),
+              ("머신러닝", "1990~2000년대", "데이터에서\n규칙을 찾는다"),
+              ("딥러닝", "2012~", "특성까지\n학습한다"),
+              ("트랜스포머\n사전학습", "2017~", "라벨 없는 대량의\n글로 먼저 배운다"),
+              ("LLM", "2020~", "프롬프트로\n여러 과제를 푼다")]
+    blocked = ["지식 획득 병목\n예외마다 규칙 충돌", "특성은 사람이 설계\n원시 이미지·음성에 약함",
+               "과제마다 많은 라벨\nRNN은 순서대로 계산", "모델이 크다\n과제별 미세조정이 일반적", "환각·비용·최신 정보\n(16~18장)"]
     w, gap = 1.75, 0.2
-    for i, (name, era, idea, c) in enumerate(stages):
+    for i, (name, era, idea) in enumerate(stages):
         x = 0.1 + i * (w + gap)
         ax.text(x + w / 2, 3.15, era, ha="center", fontsize=9, color=INK)
-        box(ax, x, 2.15, w, 0.85, name, fc=c, size=10.5, bold=True)
+        box(ax, x, 2.15, w, 0.85, name, ec=BLUE, size=10.5, bold=True)
         ax.text(x + w / 2, 1.75, idea, ha="center", va="center", fontsize=9, color=BLUE)
         ax.text(x + w / 2, 0.75, blocked[i], ha="center", va="center", fontsize=8.5, color=RED)
         if i < len(stages) - 1:
             arrow(ax, (x + w, 2.575), (x + w + gap, 2.575))
     ax.text(0.1, 1.3, "막힌 것 ↓", fontsize=9, color=RED)
     ax.text(0.1, 0.15, "파란 글씨: 그 단계의 핵심   빨간 글씨: 다음 단계로 넘어가게 만든 한계", fontsize=9, color=INK)
-    fig.savefig(OUT / "ch01_흐름.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch01_흐름")
 
 
 def ch01_learning_map():
+    """원고 1-5절: 정답이 어디서 오는가로 나눈 학습 방식 네 가지."""
     fig, ax = canvas(10, 3.0)
-    box(ax, 4.1, 2.3, 1.8, 0.55, "학습 방식", fc=GRAY, bold=True)
-    kinds = [("지도 학습", "정답(라벨)이 있다", "회귀: 숫자 예측\n분류: 범주 예측", "#bee3f8"),
-             ("비지도 학습", "정답이 없다", "군집: 비슷한 것끼리\n차원 축소: 요약", "#c6f6d5"),
-             ("자기지도 학습", "데이터에서 정답을 만든다", "다음 단어 맞히기\n가린 부분 맞히기", "#fefcbf"),
-             ("강화 학습", "행동 뒤 보상을 받는다", "게임·로봇 제어\n(심화 C)", "#e2e8f0")]
-    for i, (name, cond, ex, c) in enumerate(kinds):
+    box(ax, 4.1, 2.3, 1.8, 0.55, "학습 방식", ec=INK, bold=True)
+    kinds = [("지도 학습", "정답(라벨)이 있다", "회귀: 숫자 예측\n분류: 범주 예측"),
+             ("비지도 학습", "정답이 없다", "군집: 비슷한 것끼리\n차원 축소: 요약"),
+             ("자기지도 학습", "데이터에서 정답을 만든다", "다음 단어 맞히기\n가린 부분 맞히기"),
+             ("강화 학습", "보상이 커지게 행동을 배운다","게임·로봇 제어\n(심화 C)")]
+    for i, (name, cond, ex) in enumerate(kinds):
         x = 0.1 + i * 2.5
-        box(ax, x, 1.25, 2.2, 0.6, name, fc=c, bold=True)
+        box(ax, x, 1.25, 2.2, 0.6, name, ec=BLUE, bold=True)
         arrow(ax, (5.0, 2.3), (x + 1.1, 1.85))
         ax.text(x + 1.1, 1.05, cond, ha="center", fontsize=9, color=BLUE)
         ax.text(x + 1.1, 0.45, ex, ha="center", va="center", fontsize=9, color=INK)
-    fig.savefig(OUT / "ch01_학습방식.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch01_학습방식")
 
 
 def cells(ax, x, y, values, fc, cw=0.42, ch=0.36, size=9):
@@ -866,6 +868,8 @@ def ch11_curves():
 
 
 FIGURES = {
+    "ch01_흐름": ch01_flow,
+    "ch01_학습방식": ch01_learning_map,
     "ch04_세요소": ch04_three_parts,
     "ch04_직선": ch04_line_fit,
     "ch04_학습률": ch04_learning_rate,

@@ -6,6 +6,17 @@
 - {term: 시드, english: seed, defined_in: ch00}
 - {term: 텐서, english: tensor, defined_in: ch00, forbid: [텐써]}
 - {term: 캐시, english: cache, defined_in: ch00, forbid: [캐쉬]}
+- {term: 라벨, english: label, defined_in: ch01, forbid: [레이블]}
+- {term: 결정 트리, english: decision tree, defined_in: ch01, forbid: [결정나무, 의사결정 나무]}
+- {term: 지도 학습, english: supervised, defined_in: ch01, forbid: [지도학습]}
+- {term: 비지도 학습, english: unsupervised, defined_in: ch01, forbid: [비지도학습]}
+- {term: 자기지도 학습, english: self-supervised, defined_in: ch01, forbid: [자기지도학습, 자기 지도 학습]}
+- {term: 군집, english: clustering, defined_in: ch01}
+- {term: 정확도, english: accuracy, defined_in: ch01}
+- {term: 사전학습, english: pre-training, defined_in: ch01, forbid: [사전 학습]}
+- {term: 미세조정, english: fine-tuning, defined_in: ch01, forbid: [미세 조정, 파인튜닝]}
+- {term: 신경망, english: neural network, defined_in: ch01}
+- {term: 프롬프트, english: prompt, defined_in: ch01}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}
