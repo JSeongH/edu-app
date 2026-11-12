@@ -2,8 +2,8 @@
 import { useEffect, useState } from 'react';
 import QuizItem from './QuizItem';
 import { allQuestions, currentRevs, type Question } from '../lib/quiz';
-import { computeStates, dueIds, type QState } from '../lib/srs';
-import { attempts, CHANGED } from '../lib/store';
+import { computeStates, dueIds, koDay, nextDue, seoulDay, type QState } from '../lib/srs';
+import { attempts, CHANGED, lastPage } from '../lib/store';
 
 export default function ReviewQueue() {
 	const [ready, setReady] = useState(false);
@@ -13,11 +13,16 @@ export default function ReviewQueue() {
 	const [wrongIds, setWrongIds] = useState<string[]>([]);
 	const [tab, setTab] = useState<'today' | 'wrong'>('today');
 	const [chapter, setChapter] = useState('all');
+	const [hasAny, setHasAny] = useState(false);
+	const [resume, setResume] = useState<string | null>(null);
 
 	useEffect(() => {
 		async function load(first = false) {
-			const s = computeStates(await attempts(), currentRevs());
+			const all = await attempts();
+			const s = computeStates(all, currentRevs());
 			setStates(s);
+			setHasAny(all.length > 0);
+			setResume((await lastPage())?.path ?? null);
 			// 오늘 목록은 처음 열 때 고정한다. 풀자마자 목록에서 사라지면 해설을 읽을 수 없다.
 			if (first) {
 				const ids = new Set(dueIds(s));
@@ -40,6 +45,12 @@ export default function ReviewQueue() {
 	};
 	const chapters = [...new Set(wrong.map((q) => q.id.slice(0, 4)))].sort();
 	const shown = tab === 'today' ? today : wrong.filter((q) => chapter === 'all' || q.id.startsWith(chapter));
+	// 오늘 목록 중 오늘 푼 문항 수(같은 날 다시 푼 것은 세지 않는다)
+	const todayDay = seoulDay(Date.now());
+	const doneToday = today.filter((q) => states.get(q.id)?.lastDay === todayDay).length;
+	const next = nextDue(states);
+	const nextText = next ? `다음 복습은 ${koDay(next.day)}(${next.count}문항)이다.` : '';
+	const goOn = resume ? <a href={resume}>마지막으로 본 장 이어 읽기</a> : <a href="/ai/ch00/">0장부터 시작하기</a>;
 
 	return (
 		<div className="review not-content">
@@ -64,8 +75,25 @@ export default function ReviewQueue() {
 					</select>
 				</label>
 			)}
+			{tab === 'today' && today.length > 0 && (
+				<p className="review-progress" aria-live="polite">
+					오늘 {today.length}문항 중 {doneToday}문항 완료
+					{doneToday === today.length ? ` · 오늘 복습을 마쳤다. ${nextText}` : ` · 남은 문항 ${today.length - doneToday}`}
+					{doneToday === today.length && <> {goOn}</>}
+				</p>
+			)}
 			{shown.length === 0 ? (
-				<p>{tab === 'today' ? '오늘 복습할 문항이 없다. 장을 읽고 문제를 풀면 복습 일정이 생긴다.' : '오답노트가 비어 있다.'}</p>
+				tab === 'wrong' ? (
+					<p>오답노트가 비어 있다.</p>
+				) : hasAny ? (
+					<p>
+						오늘 복습할 문항이 없다. {nextText} {goOn}
+					</p>
+				) : (
+					<p>
+						아직 푼 문항이 없다. 장을 읽으며 문제를 풀면 복습 일정이 생긴다. {goOn}
+					</p>
+				)
 			) : (
 				shown.map((q, i) => (
 					<div key={q.id}>

@@ -71,6 +71,20 @@ export function computeStates(attempts: Attempt[], revs: Map<string, number>, no
 	return states;
 }
 
+// 오늘 이후 가장 가까운 복습일과 그날의 문항 수(없으면 null)
+export function nextDue(states: Map<string, QState>, now = Date.now()): { day: string; count: number } | null {
+	const today = seoulDay(now);
+	const later = [...states.values()].map((s) => s.due).filter((d) => d > today).sort();
+	if (!later.length) return null;
+	return { day: later[0], count: later.filter((d) => d === later[0]).length };
+}
+
+// 2026-11-14 → 11월 14일
+export function koDay(day: string): string {
+	const [, m, d] = day.split('-').map(Number);
+	return `${m}월 ${d}일`;
+}
+
 export function dueIds(states: Map<string, QState>, now = Date.now()): string[] {
 	const today = seoulDay(now);
 	return [...states].filter(([, s]) => s.due <= today).map(([id]) => id);

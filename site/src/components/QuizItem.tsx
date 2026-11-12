@@ -2,7 +2,8 @@
 // 화면에 들어오면 채점·기록 기능이 붙는다.
 import { useEffect, useId, useState } from 'react';
 import { answerLabel, isCorrect, type Question } from '../lib/quiz';
-import { record } from '../lib/store';
+import { effectiveTime, koDay, seoulDay } from '../lib/srs';
+import { attempts, CHANGED, record } from '../lib/store';
 
 const TYPE_LABEL = { mcq: '객관식', ox: 'O/X', blank: '빈칸', predict: '결과 예측' } as const;
 
@@ -11,8 +12,22 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 	const [pick, setPick] = useState<number | boolean | null>(null);
 	const [text, setText] = useState('');
 	const [result, setResult] = useState<boolean | null>(null);
+	const [last, setLast] = useState<{ correct: boolean; day: string } | null>(null);
 	const name = useId();
-	useEffect(() => setLive(true), []);
+	useEffect(() => {
+		setLive(true);
+		// 이 문항(현재 rev)의 가장 최근 기록. 다시 방문했을 때 이미 푼 문항인지 보이게 한다.
+		async function load() {
+			const now = Date.now();
+			const mine = (await attempts()).filter((a) => a.questionId === q.id && a.rev === q.rev);
+			if (!mine.length) return setLast(null);
+			const a = mine.reduce((x, y) => (effectiveTime(y, now) >= effectiveTime(x, now) ? y : x));
+			setLast({ correct: a.correct, day: seoulDay(effectiveTime(a, now)) });
+		}
+		load();
+		window.addEventListener(CHANGED, load);
+		return () => window.removeEventListener(CHANGED, load);
+	}, [q.id, q.rev]);
 
 	const options: { value: number | boolean; html: string }[] =
 		q.type === 'ox'
@@ -44,6 +59,11 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 			<p className="quiz-meta">
 				{index !== undefined && <span>문제 {index + 1} · </span>}
 				{TYPE_LABEL[q.type]}
+				{live && last && result === null && (
+					<span className={`quiz-last ${last.correct ? 'ok' : 'no'}`}>
+						{' · '}이전에 풂: {last.correct ? '정답' : '오답'}({koDay(last.day)})
+					</span>
+				)}
 			</p>
 			<div id={`${name}-p`} className="quiz-prompt" dangerouslySetInnerHTML={{ __html: q.promptHtml }} />
 			{q.code && (
