@@ -16,7 +16,8 @@ let fails = 0;
 const count = () =>
 	page.evaluate(() => ({
 		figures: document.querySelectorAll('.edu-figure .fig-light').length,
-		katex: document.querySelectorAll('.katex').length,
+		// 부록 "정답:" 줄은 정답 보기를 다시 적은 것이라 세지 않는다(같은 수식이 문항 보기에서 이미 세어진다)
+		katex: [...document.querySelectorAll('.katex')].filter((k) => !k.closest('.print-answer > p')).length,
 		katexErr: document.querySelectorAll('.katex-error').length,
 		quizzes: document.querySelectorAll('[data-qid]').length,
 	}));
