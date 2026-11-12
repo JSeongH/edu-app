@@ -17,6 +17,16 @@
 - {term: 미세조정, english: fine-tuning, defined_in: ch01, forbid: [미세 조정, 파인튜닝]}
 - {term: 신경망, english: neural network, defined_in: ch01}
 - {term: 프롬프트, english: prompt, defined_in: ch01}
+- {term: 브로드캐스팅, english: broadcasting, defined_in: ch02}
+- {term: 벡터화, english: vectorization, defined_in: ch02}
+- {term: 뷰, english: view, defined_in: ch02}
+- {term: 내적, english: dot product, defined_in: ch02}
+- {term: 노름, english: norm, defined_in: ch02, forbid: [놈(norm)]}
+- {term: 채널, english: channel, defined_in: ch02}
+- {term: 어휘 사전, english: vocabulary, defined_in: ch02}
+- {term: 패딩, english: padding, defined_in: ch02}
+- {term: 원-핫, english: one-hot, defined_in: ch02, forbid: [원핫]}
+- {term: 단어 주머니, english: bag of words, defined_in: ch02}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}

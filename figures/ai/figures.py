@@ -23,15 +23,22 @@ THEMES = {
     "light": dict(INK="#1f2d3a", BLUE="#2b6cb0", RED="#c53030", GREEN="#2f855a", MUTED="#718096", GRAY="#e2e8f0"),
     "dark": dict(INK="#e2e8f0", BLUE="#63b3ed", RED="#fc8181", GREEN="#68d391", MUTED="#a0aec0", GRAY="#2d3748"),
 }
+# 칸 채우기 색: 그 위에 INK 글자를 쓰므로 라이트는 옅게, 다크는 어둡게. edge는 칸 사이 선(배경색)
+FILLS = {
+    "light": dict(blue="#bee3f8", green="#c6f6d5", yellow="#fefcbf", red="#fed7d7", faint="#f7fafc", edge="#ffffff"),
+    "dark": dict(blue="#1e3a5f", green="#1c4532", yellow="#4a4220", red="#5a2626", faint="#232a35", edge="#17181c"),
+}
 INK = BLUE = RED = GREEN = MUTED = GRAY = None
+FILL = {}
 THEME = "light"
 
 
 def use_theme(name):
-    global INK, BLUE, RED, GREEN, MUTED, GRAY, THEME
+    global INK, BLUE, RED, GREEN, MUTED, GRAY, THEME, FILL
     THEME = name
     t = THEMES[name]
     INK, BLUE, RED, GREEN, MUTED, GRAY = (t[k] for k in ("INK", "BLUE", "RED", "GREEN", "MUTED", "GRAY"))
+    FILL = FILLS[name]
     for k in ("text.color", "axes.edgecolor", "axes.labelcolor", "xtick.color", "ytick.color", "axes.titlecolor"):
         plt.rcParams[k] = INK
     plt.rcParams["legend.facecolor"] = "none"
@@ -166,10 +173,10 @@ def ch01_learning_map():
 
 
 def cells(ax, x, y, values, fc, cw=0.42, ch=0.36, size=9):
-    """values(2차원 리스트)를 (x, y) 왼쪽 위 기준 격자로 그린다."""
+    """values(2차원 리스트)를 (x, y) 왼쪽 위 기준 격자로 그린다. fc는 FILL의 키."""
     for r, row in enumerate(values):
         for c, v in enumerate(row):
-            ax.add_patch(plt.Rectangle((x + c * cw, y - (r + 1) * ch), cw, ch, fc=fc, ec="white", lw=1.2))
+            ax.add_patch(plt.Rectangle((x + c * cw, y - (r + 1) * ch), cw, ch, fc=FILL[fc], ec=FILL["edge"], lw=1.2))
             ax.text(x + (c + 0.5) * cw, y - (r + 0.5) * ch, str(v), ha="center", va="center",
                     fontsize=size, color=INK)
 
@@ -177,27 +184,27 @@ def cells(ax, x, y, values, fc, cw=0.42, ch=0.36, size=9):
 def ch02_axis_broadcast():
     fig, ax = canvas(10, 3.6)
     ax.text(0.2, 3.35, "X: shape (3, 4)", fontsize=10.5, color=INK, fontweight="bold")
-    cells(ax, 0.2, 3.1, [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]], "#bee3f8")
+    cells(ax, 0.2, 3.1, [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11]], "blue")
     arrow(ax, (1.04, 1.98), (1.04, 1.55), color=BLUE)
-    cells(ax, 0.2, 1.5, [[12, 15, 18, 21]], "#c6f6d5")
+    cells(ax, 0.2, 1.5, [[12, 15, 18, 21]], "green")
     ax.text(0.2, 1.0, "sum(axis=0) → (4,)\n축 0(행)이 사라진다", fontsize=9, color=BLUE, va="top")
     arrow(ax, (1.93, 2.56), (2.33, 2.56), color=BLUE)
-    cells(ax, 2.35, 3.1, [[6], [22], [38]], "#c6f6d5")
+    cells(ax, 2.35, 3.1, [[6], [22], [38]], "green")
     ax.text(2.35, 1.85, "sum(axis=1)\n→ (3,)", fontsize=9, color=BLUE, va="top")
 
     ax.plot([3.4, 3.4], [0.2, 3.5], color=GRAY, lw=1.2)
     ax.text(3.7, 3.35, "브로드캐스팅: (3, 1) + (1, 4) → (3, 4)", fontsize=10.5, color=INK, fontweight="bold")
-    cells(ax, 3.7, 3.0, [[0], [10], [20]], "#fefcbf")
-    cells(ax, 4.12, 3.0, [[0, 0, 0]] + [[10] * 3] + [[20] * 3], "#fffff0", size=8)     # 늘어난 칸
-    ax.text(5.5, 2.46, "+", fontsize=14, ha="center", va="center")
-    cells(ax, 5.75, 3.0, [[1, 2, 3, 4]], "#fed7d7")
-    cells(ax, 5.75, 2.64, [[1, 2, 3, 4]] * 2, "#fff5f5", size=8)                   # 늘어난 칸
-    ax.text(7.6, 2.46, "=", fontsize=14, ha="center", va="center")
-    cells(ax, 7.85, 3.0, [[j + 1 + 10 * i for j in range(4)] for i in range(3)], "#c6f6d5")
+    cells(ax, 3.7, 3.0, [[0], [10], [20]], "yellow")
+    cells(ax, 4.12, 3.0, [[0, 0, 0]] + [[10] * 3] + [[20] * 3], "faint", size=8)     # 늘어난 칸
+    ax.text(5.5, 2.46, "+", fontsize=14, ha="center", va="center", color=INK)
+    cells(ax, 5.75, 3.0, [[1, 2, 3, 4]], "red")
+    cells(ax, 5.75, 2.64, [[1, 2, 3, 4]] * 2, "faint", size=8)                   # 늘어난 칸
+    ax.text(7.6, 2.46, "=", fontsize=14, ha="center", va="center", color=INK)
+    cells(ax, 7.85, 3.0, [[j + 1 + 10 * i for j in range(4)] for i in range(3)], "green")
     ax.text(3.7, 1.75, "뒤쪽 축부터 맞춘다. 길이가 같거나 한쪽이 1이면 된다.\n"
                       "길이 1인 축은 상대 길이만큼 늘어난 것처럼 계산한다(흐린 칸, 실제 복사는 없음).",
             fontsize=9, color=INK, va="top")
-    fig.savefig(OUT / "ch02_축과_브로드캐스팅.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch02_축과_브로드캐스팅")
 
 
 def ch02_data_arrays():
@@ -209,11 +216,11 @@ def ch02_data_arrays():
         ax.text(x + 0.85, 3.1, s, fontsize=9.5, color=BLUE)
     # 표
     cells(ax, 0.2, 2.8, [[5.1, 3.5, 1.4, 0.2], [4.9, 3.0, 1.4, 0.2], [4.7, 3.2, 1.3, 0.2], ["…"] * 4],
-          "#bee3f8", cw=0.62, ch=0.36, size=8.5)
+          "blue", cw=0.62, ch=0.36, size=8.5)
     ax.text(0.2, 1.1, "행 = 표본(꽃 한 송이)\n열 = 특성(꽃받침·꽃잎 길이·너비)", fontsize=9, color=INK, va="top")
     # 이미지: R·G·B 세 장이 채널 축
     x0 = 3.55
-    for k, col in enumerate(["#90cdf4", "#9ae6b4", "#feb2b2"]):
+    for k, col in enumerate([FILL["blue"], FILL["green"], FILL["red"]]):
         ax.add_patch(plt.Rectangle((x0 + (2 - k) * 0.2, 1.4 + (2 - k) * 0.2), 1.3, 1.0, fc=col, ec=INK, lw=1))
     ax.text(x0 + 0.65, 1.9, "H × W", fontsize=9, ha="center", va="center", color=INK)
     ax.text(x0 + 1.95, 2.2, "C = 3\n(R, G, B)", fontsize=9, color=INK, va="center")
@@ -224,10 +231,10 @@ def ch02_data_arrays():
     ax.text(x1, 2.65, "\"나는 사과 를 먹었다\"", fontsize=9.5, color=INK)
     ax.text(x1, 2.35, "\"사과 를 샀다\"", fontsize=9.5, color=INK)
     arrow(ax, (x1 + 0.9, 2.25), (x1 + 0.9, 2.0), color=BLUE)
-    cells(ax, x1, 1.95, [[1, 5, 2, 3], [5, 2, 6, 0]], "#fefcbf", cw=0.45, ch=0.32)
+    cells(ax, x1, 1.95, [[1, 5, 2, 3], [5, 2, 6, 0]], "yellow", cw=0.45, ch=0.32)
     ax.text(x1 + 1.95, 1.47, "← 0 = 패딩", fontsize=8.5, color=RED, va="center")
     ax.text(x1, 1.1, "어휘 사전으로 ID를 주고\n원-핫·단어 주머니·임베딩으로 바꾼다", fontsize=9, color=INK, va="top")
-    fig.savefig(OUT / "ch02_데이터_배열.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch02_데이터_배열")
 
 
 def ch03_three_plots():
@@ -868,6 +875,8 @@ def ch11_curves():
 
 
 FIGURES = {
+    "ch02_축과_브로드캐스팅": ch02_axis_broadcast,
+    "ch02_데이터_배열": ch02_data_arrays,
     "ch01_흐름": ch01_flow,
     "ch01_학습방식": ch01_learning_map,
     "ch04_세요소": ch04_three_parts,
