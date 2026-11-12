@@ -543,15 +543,15 @@ def ch07_tree_boundaries():
     for ax, (title, m) in zip(axes, models):
         m.fit(m_tr, ym_tr)
         P = m.predict_proba(grid)[:, 1].reshape(g1.shape)
-        ax.contourf(g1, g2, P, levels=[0, 0.5, 1], cmap=ListedColormap(["#edf2f7", "#fed7d7"]))
+        ax.contourf(g1, g2, P, levels=[0, 0.5, 1], cmap=ListedColormap([FILL["faint"], FILL["red"]]))
         ax.contour(g1, g2, P, levels=[0.5], colors=[INK], linewidths=0.8)
-        ax.scatter(m_tr[ym_tr == 0, 0], m_tr[ym_tr == 0, 1], s=7, color="#718096", label="0")
+        ax.scatter(m_tr[ym_tr == 0, 0], m_tr[ym_tr == 0, 1], s=7, color=MUTED, label="0")
         ax.scatter(m_tr[ym_tr == 1, 0], m_tr[ym_tr == 1, 1], s=7, color=RED, marker="^", label="1")
         ax.set_title(f"{title}\n훈련 {m.score(m_tr, ym_tr):.3f} / 검증 {m.score(m_va, ym_va):.3f}", fontsize=9.5)
         ax.set_xticks([]); ax.set_yticks([])
     axes[0].legend(fontsize=7, loc="lower left")
     fig.tight_layout()
-    fig.savefig(OUT / "ch07_트리_경계.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch07_트리_경계")
 
 
 def ch07_bias_variance_boosting():
@@ -583,15 +583,15 @@ def ch07_bias_variance_boosting():
     tr = [np.mean((p - y_b) ** 2) for p in g.staged_predict(x_b)]
     va = [np.mean((p - y_v) ** 2) for p in g.staged_predict(x_v)]
     k = np.arange(1, 2001)
-    ax.plot(k, tr, color=INK, label="훈련 MSE"); ax.plot(k, va, color="#2f855a", label="검증 MSE")
+    ax.plot(k, tr, color=INK, label="훈련 MSE"); ax.plot(k, va, color=GREEN, label="검증 MSE")
     b = int(np.argmin(va)); ax.plot(k[b], va[b], "o", ms=7, mfc="none", color=RED)
-    ax.text(k[b], va[b] + 0.05, f"검증 최소: 트리 {k[b]}개", fontsize=8, color=RED, ha="center")
-    ax.axhline(0.09, color=GRAY, lw=1, ls=":"); ax.text(1.2, 0.1, "잡음 분산 0.09", fontsize=7.5, color="#718096")
+    ax.text(k[b], va[b] + 0.09, f"검증 최소: 트리 {k[b]}개", fontsize=8, color=RED, ha="center")
+    ax.axhline(0.09, color=MUTED, lw=1, ls=":"); ax.text(1.2, 0.1, "잡음 분산 0.09", fontsize=7.5, color=MUTED)
     ax.set_xscale("log"); ax.set_ylim(0, 0.6)
     ax.set_xticks([1, 10, 100, 1000]); ax.set_xticklabels(["1", "10", "100", "1000"]); ax.minorticks_off()
-    ax.set_xlabel("트리 수"); ax.set_title("부스팅: 트리가 많으면 과적합"); ax.legend(fontsize=8)
+    ax.set_xlabel("트리 수"); ax.set_title("부스팅: 트리를 늘리면 과적합할 수 있다"); ax.legend(fontsize=8)
     fig.tight_layout()
-    fig.savefig(OUT / "ch07_편향분산_부스팅.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch07_편향분산_부스팅")
 
 
 def ch08_knn_kmeans():
@@ -610,30 +610,30 @@ def ch08_knn_kmeans():
     for ax, k in zip(axes[:2], [1, 30]):
         m = KNeighborsClassifier(n_neighbors=k).fit(m_tr, ym_tr)
         P = m.predict_proba(grid)[:, 1].reshape(g1.shape)
-        ax.contourf(g1, g2, P, levels=[0, 0.5, 1], cmap=ListedColormap(["#edf2f7", "#fed7d7"]))
+        ax.contourf(g1, g2, P, levels=[0, 0.5, 1], cmap=ListedColormap([FILL["faint"], FILL["red"]]))
         ax.contour(g1, g2, P, levels=[0.5], colors=[INK], linewidths=0.8)
-        ax.scatter(m_tr[ym_tr == 0, 0], m_tr[ym_tr == 0, 1], s=7, color="#718096", label="0")
+        ax.scatter(m_tr[ym_tr == 0, 0], m_tr[ym_tr == 0, 1], s=7, color=MUTED, label="0")
         ax.scatter(m_tr[ym_tr == 1, 0], m_tr[ym_tr == 1, 1], s=7, color=RED, marker="^", label="1")
         ax.set_title(f"kNN k={k} (반달 데이터)\n훈련 {m.score(m_tr, ym_tr):.3f} / 검증 {m.score(m_va, ym_va):.3f}", fontsize=9.5)
         ax.set_xticks([]); ax.set_yticks([])
     axes[0].legend(fontsize=7, loc="lower left")
-    colors = np.array([BLUE, RED, "#2f855a", "#d69e2e"])
+    colors = np.array([BLUE, RED, GREEN, MUTED])
     Xb, _ = make_blobs(n_samples=400, centers=4, cluster_std=0.8, random_state=6)
     km = KMeans(n_clusters=4, n_init=10, random_state=0).fit(Xb)
     ax = axes[2]
     ax.scatter(Xb[:, 0], Xb[:, 1], s=7, c=colors[km.labels_])
-    ax.scatter(*km.cluster_centers_.T, s=120, marker="X", color=INK, edgecolor="white", label="중심")
+    ax.scatter(*km.cluster_centers_.T, s=120, marker="X", color=INK, edgecolor=FILL["edge"], label="중심")
     ax.set_title("k-평균 k=4: 둥근 덩어리는 잘 찾는다", fontsize=9.5); ax.legend(fontsize=7, loc="lower left")
     ax.set_xticks([]); ax.set_yticks([])
     Xn, _ = make_moons(n_samples=400, noise=0.05, random_state=0)
     kn = KMeans(n_clusters=2, n_init=10, random_state=0).fit(Xn)
     ax = axes[3]
     ax.scatter(Xn[:, 0], Xn[:, 1], s=7, c=colors[kn.labels_])
-    ax.scatter(*kn.cluster_centers_.T, s=120, marker="X", color=INK, edgecolor="white")
+    ax.scatter(*kn.cluster_centers_.T, s=120, marker="X", color=INK, edgecolor=FILL["edge"])
     ax.set_title("k-평균 k=2: 휘어진 무리는 직선으로 자른다", fontsize=9.5)
     ax.set_xticks([]); ax.set_yticks([])
     fig.tight_layout()
-    fig.savefig(OUT / "ch08_kNN_k평균.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch08_kNN_k평균")
 
 
 def ch08_pca():
@@ -646,13 +646,14 @@ def ch08_pca():
     Z = pca.transform(digits.data)[:, :2]
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), dpi=200, gridspec_kw={"width_ratios": [1.25, 1]})
     ax = axes[0]
-    cmap = plt.get_cmap("tab10")
+    base = plt.get_cmap("tab10")
+    cmap = (lambda d: tuple(0.55 * c + 0.45 for c in base(d)[:3])) if THEME == "dark" else base
     for d in range(10):
         sel = digits.target == d
         ax.scatter(Z[sel, 0], Z[sel, 1], s=5, color=cmap(d), alpha=0.6)
         cx, cy = np.median(Z[sel], axis=0)
         ax.text(cx, cy, str(d), fontsize=13, fontweight="bold", color=cmap(d), ha="center", va="center",
-                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=cmap(d), alpha=0.85))
+                bbox=dict(boxstyle="round,pad=0.15", fc=FILL["edge"], ec=cmap(d), alpha=0.85))
     r = pca.explained_variance_ratio_
     ax.set_xlabel(f"주성분 1 ({r[0]:.1%})"); ax.set_ylabel(f"주성분 2 ({r[1]:.1%})")
     ax.set_title("손글씨 숫자 64차원 → 2차원 (색과 숫자는 사람이 덧붙인 라벨)", fontsize=10)
@@ -667,7 +668,7 @@ def ch08_pca():
     ax.set_xlabel("남기는 주성분 수"); ax.set_ylabel("누적 설명된 분산 비율"); ax.set_ylim(0, 1.02)
     ax.set_title("몇 개를 남길까", fontsize=10)
     fig.tight_layout()
-    fig.savefig(OUT / "ch08_PCA.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch08_PCA")
 
 
 def ch09_pipeline():
@@ -892,6 +893,10 @@ FIGURES = {
     "ch04_학습률": ch04_learning_rate,
     "ch06_시그모이드_결정경계": ch06_sigmoid_boundary,
     "ch06_정규화": ch06_regularization,
+    "ch07_트리_경계": ch07_tree_boundaries,
+    "ch07_편향분산_부스팅": ch07_bias_variance_boosting,
+    "ch08_kNN_k평균": ch08_knn_kmeans,
+    "ch08_PCA": ch08_pca,
 }
 
 if __name__ == "__main__":
