@@ -363,10 +363,10 @@ def ch05_overfit():
     axes = axes.ravel()
     for ax, deg, title in zip(axes, [1, 3, 9], ["과소적합", "적당", "과적합"]):
         f = fit(deg)
-        ax.plot(grid, np.sin(np.pi * grid), color="#a0aec0", lw=1.2, ls="--", label="참 곡선")
+        ax.plot(grid, np.sin(np.pi * grid), color=MUTED, lw=1.2, ls="--", label="참 곡선")
         ax.plot(grid, f(grid), color=RED if deg == 9 else BLUE, lw=1.8, label=f"차수 {deg}")
         ax.scatter(x[tr], yc[tr], s=18, color=INK, zorder=3, label="훈련")
-        ax.scatter(x[va], yc[va], s=18, facecolors="none", edgecolors="#2f855a", zorder=3, label="검증")
+        ax.scatter(x[va], yc[va], s=18, facecolors="none", edgecolors=GREEN, zorder=3, label="검증")
         ax.set_ylim(-2, 2); ax.set_title(f"차수 {deg}: {title}"); ax.legend(fontsize=7, loc="lower right")
     ax = axes[3]
     degs = list(range(1, 10))
@@ -376,11 +376,11 @@ def ch05_overfit():
         r_tr.append(np.sqrt(np.mean((f(x[tr]) - yc[tr]) ** 2)))
         r_va.append(np.sqrt(np.mean((f(x[va]) - yc[va]) ** 2)))
     ax.plot(degs, r_tr, "o-", color=INK, ms=3.5, label="훈련 RMSE")
-    ax.plot(degs, r_va, "o-", color="#2f855a", ms=3.5, label="검증 RMSE")
+    ax.plot(degs, r_va, "o-", color=GREEN, ms=3.5, label="검증 RMSE")
     ax.set_yscale("log"); ax.set_yticks([0.1, 0.3, 1, 3]); ax.set_yticklabels(["0.1", "0.3", "1", "3"])
     ax.minorticks_off(); ax.set_xlabel("차수"); ax.set_title("차수별 오차 (로그 눈금)"); ax.legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(OUT / "ch05_과적합.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch05_과적합")
 
 
 def ch05_threshold_roc():
@@ -404,21 +404,21 @@ def ch05_threshold_roc():
     prec, rec, thr = precision_recall_curve(y_va, p)
     ax.plot(thr, prec[:-1], color=BLUE, lw=1.8, label="정밀도")
     ax.plot(thr, rec[:-1], color=RED, lw=1.8, label="재현율")
-    ax.axvline(0.5, color="#a0aec0", ls="--", lw=1); ax.text(0.51, 0.05, "기본 0.5", fontsize=8, color=INK)
+    ax.axvline(0.5, color=MUTED, ls="--", lw=1); ax.text(0.51, 0.05, "기본 0.5", fontsize=8, color=INK)
     ax.set_xlim(0, 1); ax.set_ylim(0, 1.03)
     ax.set_xlabel("임계값"); ax.set_title("임계값을 낮추면 재현율↑, 정밀도는 대체로↓"); ax.legend(fontsize=8.5)
     ax = axes[1]
     fpr, tpr, _ = roc_curve(y_va, p)
     ax.plot(fpr, tpr, color=BLUE, lw=1.8, label=f"특성 2개 모델 (AUC {roc_auc_score(y_va, p):.2f})")
     ax.fill_between(fpr, tpr, color=BLUE, alpha=0.08)
-    ax.plot([0, 1], [0, 1], color="#a0aec0", ls="--", lw=1, label="무작위 (AUC 0.5)")
+    ax.plot([0, 1], [0, 1], color=MUTED, ls="--", lw=1, label="무작위 (AUC 0.5)")
     for t in [0.2, 0.5, 0.7]:
         fx, ty = ((p >= t) & (y_va == 0)).mean() / (y_va == 0).mean(), ((p >= t) & (y_va == 1)).mean() / (y_va == 1).mean()
         ax.plot(fx, ty, "o", color=RED, ms=4); ax.text(fx + 0.02, ty - 0.07, f"임계값 {t}", fontsize=8)
     ax.set_xlabel("거짓양성률 FPR"); ax.set_ylabel("재현율 (TPR)"); ax.set_title("ROC 곡선과 AUC(아래 넓이)")
     ax.legend(fontsize=8.5, loc="lower right")
     fig.tight_layout()
-    fig.savefig(OUT / "ch05_임계값_ROC.png", bbox_inches="tight"); plt.close(fig)
+    save(fig, "ch05_임계값_ROC")
 
 
 def ch06_sigmoid_boundary():
@@ -879,6 +879,8 @@ def ch11_curves():
 
 
 FIGURES = {
+    "ch05_과적합": ch05_overfit,
+    "ch05_임계값_ROC": ch05_threshold_roc,
     "ch03_세가지_그림": ch03_three_plots,
     "ch02_축과_브로드캐스팅": ch02_axis_broadcast,
     "ch02_데이터_배열": ch02_data_arrays,

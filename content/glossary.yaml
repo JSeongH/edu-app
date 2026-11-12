@@ -39,6 +39,16 @@
 - {term: 히스토그램, english: histogram, defined_in: ch03}
 - {term: 상자 그림, english: box plot, defined_in: ch03}
 - {term: 산점도, english: scatter plot, defined_in: ch03}
+- {term: 일반화, english: generalization, defined_in: ch05}
+- {term: 로지스틱 회귀, english: logistic regression, defined_in: ch05}
+- {term: 임계값, english: threshold, defined_in: ch05, forbid: [문턱값]}
+- {term: 혼동행렬, english: confusion matrix, defined_in: ch05, forbid: [혼동 행렬, 오차행렬]}
+- {term: 정밀도, english: precision, defined_in: ch05}
+- {term: 재현율, english: recall, defined_in: ch05}
+- {term: 조건부 확률, english: conditional probability, defined_in: ch05}
+- {term: 과적합, english: overfitting, defined_in: ch05, forbid: [과대적합, 오버피팅]}
+- {term: 과소적합, english: underfitting, defined_in: ch05}
+- {term: k-겹 교차검증, english: k-fold cross-validation, defined_in: ch05}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
 - {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
 - {term: 표본, english: sample, defined_in: ch04}

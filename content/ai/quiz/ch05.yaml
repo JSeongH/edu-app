@@ -1,0 +1,452 @@
+# 05장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch05-i01
+  rev: 1
+  placement: inline
+  section: 5-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 거래 1000건 가운데 사기는 2%(20건)다. `stratify` 없이 무작위로 100건을 검증 데이터로 떼면 어떤 일이 생길 수 있는가?
+  choices:
+  - 무작위로 뽑으므로 검증 데이터의 사기 비율이 2%로 맞춰진다
+  - 검증 데이터의 사기 건수가 분할마다 크게 흔들리고, 0건일 수도 있다
+  - 검증 데이터가 작아서 사기 비율이 훈련 데이터보다 높게 나온다
+  - 범주 비율이 고르지 않아 `train_test_split`이 분할을 거부한다
+  answer: 1
+  explanation: |
+    무작위로 떼면 사기 건수는 평균 2건 근처에서 흔들리고, 운이 나쁘면 0건이 되어 재현율 같은 지표를 잴 수도 없다. `stratify=y`를 주면 나눈 뒤에도 사기 비율이 2%로 유지된다.
+    오답 해설: 비율을 2% 근처로 맞추는 것은 `stratify`를 줄 때의 동작이고, 무작위로만 뽑으면 맞춰지지 않는다. 무작위로 떼므로 검증의 사기 비율은 훈련보다 높을 수도 낮을 수도 있다. 범주가 드물어도 `stratify` 없는 분할은 오류 없이 실행된다.
+  source:
+    quote: 특히 한쪽 범주가 드물 때 빼면 검증 데이터에 그 범주가 거의 없을 수 있다.
+
+- id: ch05-i02
+  rev: 1
+  placement: inline
+  section: 5-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은? (파이썬에서 `"불량" < "정상"`은 `True`다.)
+  code: |
+    import numpy as np
+    from sklearn.linear_model import LogisticRegression
+    X = np.array([[0.], [1.], [2.], [3.]])
+    y = np.array(["정상", "정상", "불량", "불량"])
+    clf = LogisticRegression().fit(X, y)
+    print(clf.classes_.tolist())
+  choices:
+  - "['정상', '불량']"
+  - "['불량', '정상']"
+  - '[0, 1]'
+  - 오류가 난다
+  answer: 1
+  explanation: |
+    정답이 문자열이면 `classes_`는 정렬된 순서가 되어 "불량"이 "정상"보다 앞이다. 그래서 `predict_proba(X)[:, 1]`은 "정상"일 확률이다. 열 순서를 확인하지 않으면 정반대 확률을 읽는다.
+    오답 해설: 데이터에 처음 나온 순서("정상" 먼저)를 따른다고 본 답은 틀렸다. 문자열 정답을 0·1로 바꾸지 않으므로 `[0, 1]`이 아니다. sklearn 분류 모델은 문자열 정답을 받으므로 오류가 나지 않는다.
+  source:
+    quote: 정답을 문자열로 두면 알파벳순이 되므로 열 순서를 꼭 확인한다.
+
+- id: ch05-i03
+  rev: 1
+  placement: inline
+  section: 5-4
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: 같은 모델에서 임계값을 0.5에서 0.3으로 낮추면, 악성이라고 예측하는 환자 수는 줄어들 수 없다(같거나 늘어난다).
+  answer: true
+  explanation: |
+    `p >= 0.5`를 만족하는 표본은 모두 `p >= 0.3`도 만족하므로, 임계값을 낮추면 1이라고 답하는 표본은 그대로이거나 더 생긴다.
+  source:
+    quote: 낮추면 악성이라고 답하는 경우가 늘어난다.
+
+- id: ch05-i04
+  rev: 1
+  placement: inline
+  section: 5-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: |
+    from sklearn.metrics import confusion_matrix
+    y_true = [0, 0, 1, 1, 1, 0]
+    y_pred = [0, 1, 1, 0, 1, 0]
+    print(confusion_matrix(y_true, y_pred).ravel().tolist())
+  choices:
+  - '[2, 2, 1, 1]'
+  - '[2, 1, 1, 2]'
+  - '[1, 2, 2, 1]'
+  - '[2, 1, 2, 1]'
+  answer: 1
+  explanation: |
+    `ravel()`은 TN, FP, FN, TP 순이다. 정답 0·예측 0(TN)은 첫째·여섯째로 2개, 정답 0·예측 1(FP)은 둘째로 1개, 정답 1·예측 0(FN)은 넷째로 1개, 정답 1·예측 1(TP)은 셋째·다섯째로 2개다.
+    오답 해설: `[2, 2, 1, 1]`은 FP를 2, TP를 1로 셌다(TN, TP, FP, FN 순으로 기억한 경우). `[1, 2, 2, 1]`은 네 칸이 모두 실제 집계와 다르다. `[2, 1, 2, 1]`은 FN을 2, TP를 1로 셌다. sklearn은 행이 정답, 열이 예측이다.
+  source:
+    quote: '`ravel()`하면 TN, FP, FN, TP 순이다.'
+
+- id: ch05-i05
+  rev: 1
+  placement: inline
+  section: 5-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 혼동행렬이 TP 30, FP 10, FN 20, TN 140이다. 정밀도와 재현율은?
+  choices:
+  - 정밀도 0.6, 재현율 0.75
+  - 정밀도 0.85, 재현율 0.6
+  - 정밀도 0.75, 재현율 0.6
+  - 정밀도 0.75, 재현율 0.875
+  answer: 2
+  explanation: |
+    정밀도 = TP / (TP + FP) = 30 / 40 = 0.75, 재현율 = TP / (TP + FN) = 30 / 50 = 0.6이다.
+    오답 해설: 0.6과 0.75를 바꾼 답은 두 지표의 분모(FP와 FN)를 헷갈렸다. 0.85는 정확도 (30 + 140) / 200이다. 0.875는 예측 0 가운데 정답 0인 비율 TN / (TN + FN) = 140 / 160으로, 재현율이 아니다.
+  source:
+    quote: '| 정밀도(precision) | $\dfrac{TP}{TP + FP}$ | 1이라고 한 것 중 진짜 1은 얼마나 |'
+
+- id: ch05-i06
+  rev: 1
+  placement: inline
+  section: 5-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 표본 4개에서 모델 A의 오차는 `[1, 1, 1, 1]`, 모델 B의 오차는 `[0, 0, 0, 4]`다. 두 모델의 MAE는 모두 1이다. RMSE는?
+  choices:
+  - A 1, B 1
+  - A 1, B 2
+  - A 2, B 1
+  - A 1, B 4
+  answer: 1
+  explanation: |
+    A는 $\sqrt{(1 + 1 + 1 + 1)/4} = 1$, B는 $\sqrt{(0 + 0 + 0 + 16)/4} = 2$다. MAE는 같아도 큰 오차 하나가 있는 B의 RMSE가 더 크다.
+    오답 해설: 둘 다 1이라는 답은 RMSE도 MAE처럼 오차를 그대로 평균한다고 본 것이다. A 2, B 1은 두 모델의 값을 서로 바꾼 답이다. B가 4라는 답은 제곱근을 빠뜨렸다(평균 제곱오차 MSE가 4다).
+  source:
+    quote: '| RMSE | $\sqrt{\dfrac{1}{N} \sum_i (\hat{y}_i - y_i)^2}$ | 정답과 같음 | 큰 오차를 더 크게 벌함. 항상 MAE 이상 |'
+
+- id: ch05-i07
+  rev: 1
+  placement: inline
+  section: 5-6
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: 결정계수 R²는 언제나 0과 1 사이 값이 나온다.
+  answer: false
+  explanation: |
+    R²는 모델의 제곱오차 합을 "늘 평균으로 예측한" 기준선의 제곱오차 합과 비교한다. 모델이 그 기준선보다 못하면 R²는 음수가 된다.
+  source:
+    quote: 0은 늘 평균으로 예측한 수준, 더 나쁘면 음수
+
+- id: ch05-i08
+  rev: 1
+  placement: inline
+  section: 5-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 다항식 회귀에서 훈련 RMSE는 0.05, 검증 RMSE는 2.1이다. 해결 방법으로 **알맞지 않은** 것은?
+  choices:
+  - 훈련 데이터를 더 모은다
+  - 차수를 낮춰 더 단순한 모델을 쓴다
+  - 정규화로 계수가 커지지 않게 한다
+  - 차수를 더 올려 훈련 오차를 더 줄인다
+  answer: 3
+  explanation: |
+    훈련 오차는 아주 작고 검증 오차가 크게 벌어진 과적합이다. 차수를 더 올리면 훈련 오차는 더 줄어도 잡음을 더 외워 검증 오차가 커지기 쉽다.
+    오답 해설: 데이터 추가, 단순한 모델, 정규화는 모두 과적합을 줄이는 방법이다.
+  source:
+    quote: 더 많은 데이터, 단순한 모델, 정규화(6장), 조기 종료(11장)
+
+- id: ch05-i09
+  rev: 1
+  placement: inline
+  section: 5-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: 5-겹 교차검증 AUC가 모델 A는 0.85 ± 0.06, 모델 B는 0.86 ± 0.05다(평균 ± 표준편차). 알맞은 판단은?
+  choices:
+  - 평균이 0.01 높으므로 B가 더 나은 모델이라고 결론 내린다
+  - 평균 차이가 조각 간 흔들림보다 작아 우열을 말하기 어렵다
+  - 표준편차가 더 큰 A가 여러 상황을 잘 다루므로 A를 고른다
+  - 테스트 데이터에서 두 모델을 모두 재고 높은 쪽을 고른다
+  answer: 1
+  explanation: |
+    평균 차이 0.01이 조각마다의 흔들림(0.05~0.06)보다 훨씬 작다. 이 정도면 분할 운으로도 순위가 바뀔 수 있으므로, 단순함·속도 같은 다른 기준으로 고르거나 데이터를 더 모은다.
+    오답 해설: 평균이 조금 높다는 것만으로는 확실하다고 할 수 없다. 표준편차가 크다는 것은 흔들림이 크다는 뜻이지 더 낫다는 뜻이 아니다. 테스트로 모델을 고르면 테스트가 검증이 되어 점수가 낙관적으로 나온다.
+  source:
+    quote: 두 모델의 차이가 이 흔들림보다 작으면 검증 한 번으로는 어느 쪽이 나은지 말할 수 없다.
+
+- id: ch05-i10
+  rev: 1
+  placement: inline
+  section: 5-8
+  objective: 7
+  type: ox
+  difficulty: 1
+  prompt: 고른 모델의 테스트 점수가 기대보다 낮으면, 설정을 바꿔 다시 학습하고 같은 테스트 데이터로 다시 재는 것이 좋다.
+  answer: false
+  explanation: |
+    테스트를 보고 고치면 테스트가 "고르는 데 쓴 데이터"가 되어 다음 점수가 낙관적으로 나온다. 결과는 그대로 보고하고, 다음 개선은 새 테스트 데이터로 확인한다.
+  source:
+    quote: 테스트 점수가 기대보다 낮게 나와도 **여기서 다시 고치지 않는다.**
+
+- id: ch05-i11
+  rev: 1
+  placement: inline
+  section: 5-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 매장의 지난 2년 일별 판매 기록으로 "내일 판매량"을 예측한다. 날짜를 섞어 무작위 5-겹 교차검증을 했더니 점수가 아주 좋았는데 실제 운영에서는 크게 떨어졌다. 가장 의심되는 누수와 막는 법은?
+  choices:
+  - 전처리 누수 → 스케일러를 파이프라인에 넣는다
+  - 그룹 누수 → 매장 단위로 나눈다(`GroupKFold`)
+  - 정답 누수 → 판매 뒤에 생기는 열을 뺀다
+  - 시간 누수 → 시간순으로 나눈다(`TimeSeriesSplit`)
+  answer: 3
+  explanation: |
+    날짜를 섞으면 미래 날짜로 학습하고 과거 날짜를 검증하는 일이 생긴다. 실제로는 내일을 예측할 때 미래 데이터를 쓸 수 없으므로, 언제나 과거로 학습하고 그 뒤 기간으로 검증하도록 시간순으로 나눈다.
+    오답 해설: 스케일러 누수는 보통 점수 차이가 작고, 날짜를 섞은 문제를 해결하지 못한다. 매장은 하나라 매장 단위 그룹이 없다. 판매 뒤에 생기는 열이 있다는 단서는 문제에 없다.
+  source:
+    quote: 시간순으로 나누기(`TimeSeriesSplit`)
+
+- id: ch05-i12
+  rev: 1
+  placement: inline
+  section: 5-10
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 공장 라인의 이상 감지 모델이 "이상"이라고 하면 라인을 자동으로 멈춘다. 한 번 멈출 때마다 손해가 크고, 실제 이상은 사람이 하는 매일 점검에서도 대부분 잡힌다. 어떤 지표를 중심으로 보는가?
+  choices:
+  - 재현율
+  - 정밀도
+  - 정확도
+  - RMSE
+  answer: 1
+  explanation: |
+    잘못된 경보(FP)가 비싼 상황이므로 "이상이라고 한 것 중 진짜 이상의 비율"인 정밀도를 우선하고, 재현율이 너무 떨어지지 않게 함께 본다.
+    오답 해설: 재현율은 놓침(FN)이 비쌀 때 우선한다. 이상은 드물어서 정확도는 "모두 정상"만으로도 높게 나온다. RMSE는 숫자를 예측하는 회귀 지표다.
+  source:
+    quote: 잘못된 경보의 비용이 크다(스팸 차단, 자동 처벌)
+
+- id: ch05-e01
+  rev: 1
+  placement: end
+  section: 5-3
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 훈련 데이터에서 정확도 1.0이 나왔다면, 처음 보는 데이터에서도 잘 맞힌다고 볼 수 있다.
+  answer: false
+  explanation: |
+    모델은 훈련 데이터를 이미 봤으므로 훈련 점수로는 일반화를 알 수 없다. 훈련 정확도 1.0은 오히려 잡음까지 외운 과적합일 수 있다. 학습에 쓰지 않은 검증 데이터로 재야 한다.
+  source:
+    quote: 훈련 데이터로 재면 일반화를 알 수 없다.
+
+- id: ch05-e02
+  rev: 1
+  placement: end
+  section: 5-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '`train_test_split`을 두 번 써서 훈련 50%, 검증 25%, 테스트 25%로 나눈다. 첫 번째에서 `test_size=0.25`로 테스트를 떼었다면, 두 번째(남은 75%를 훈련·검증으로 나눔)의 `test_size`는 분수로 ____이다.'
+  answer: ["1/3", "0.333", "0.33", "0.3333"]
+  explanation: |
+    두 번째 분할은 남은 75%에 대한 비율이다. 검증 25%가 75%의 몇 분의 몇인지 구하면 25 / 75 = 1/3이다.
+  source:
+    quote: 두 번째의 `test_size=0.25`는 남은 80%의 25%, 즉 전체의 20%다.
+
+- id: ch05-e03
+  rev: 1
+  placement: end
+  section: 5-4
+  objective: 3
+  type: predict
+  difficulty: 1
+  prompt: 아래 코드의 출력은?
+  code: |
+    import numpy as np
+    p = np.array([0.15, 0.35, 0.55, 0.8])
+    print((p >= 0.3).astype(int).tolist(), (p >= 0.6).astype(int).tolist())
+  choices:
+  - '[0, 1, 1, 1] [0, 0, 1, 1]'
+  - '[0, 0, 1, 1] [0, 0, 0, 1]'
+  - '[0, 1, 1, 1] [0, 0, 0, 1]'
+  - '[1, 1, 1, 1] [0, 0, 0, 1]'
+  answer: 2
+  explanation: |
+    임계값 0.3이면 0.35·0.55·0.8이 1이 되고, 0.6이면 0.8만 1이 된다. 임계값을 높일수록 1이라고 답하는 표본이 줄어든다.
+    오답 해설: 0.55를 0.6 이상으로 본 답, 0.35를 0.3 미만으로 본 답, 0.15까지 1로 본 답은 비교를 잘못했다.
+  source:
+    quote: 이 장에서는 임계값 규칙을 `p >= t`로 직접 쓴다.
+
+- id: ch05-e04
+  rev: 1
+  placement: end
+  section: 5-5
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: 환자 1000명 중 10명(1%)만 병이 있다. 모든 환자에게 "정상(0)"이라고 답하는 모델의 정확도와 재현율은?
+  choices:
+  - 정확도 0.01, 재현율 1.0
+  - 정확도 0.99, 재현율 0.99
+  - 정확도 0.5, 재현율 0.0
+  - 정확도 0.99, 재현율 0.0
+  answer: 3
+  explanation: |
+    990명을 맞혀 정확도는 0.99지만, 병이 있는 10명 중 찾은 사람이 없어 재현율은 0이다. 범주가 불균형하면 정확도만 보지 않고 재현율·정밀도·F1을 함께 본다.
+    오답 해설: 정확도 0.01·재현율 1.0은 "모두 1"이라고 답한 모델이다. 재현율 0.99는 거의 다 찾았다는 뜻이라 틀렸다. 0.5는 정확도를 계산하지 않은 답이다.
+  source:
+    quote: 0이 99%인 데이터라면 정확도 0.99다.
+
+- id: ch05-e05
+  rev: 1
+  placement: end
+  section: 5-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: |
+    prec, rec = 1.0, 0.25
+    print(round(2 * prec * rec / (prec + rec), 2), (prec + rec) / 2)
+  choices:
+  - 0.625 0.625
+  - 0.4 0.625
+  - 0.25 0.625
+  - 0.4 0.4
+  answer: 1
+  explanation: |
+    F1(조화평균)은 2 × 1.0 × 0.25 / 1.25 = 0.4이고, 산술평균은 0.625다. F1은 둘 중 낮은 쪽에 끌려 내려가므로, 재현율이 낮으면 정밀도가 1이어도 F1이 낮다.
+    오답 해설: 0.625 0.625는 F1을 산술평균으로 본 답이다. 0.25는 둘 중 작은 값으로, F1은 그보다 크다. 산술평균은 0.4가 아니다.
+  source:
+    quote: F1은 산술평균이 아니라 조화평균이라, 둘 중 하나가 낮으면 F1도 낮다.
+
+- id: ch05-e06
+  rev: 1
+  placement: end
+  section: 5-5
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: 재현율 0.9, 거짓양성률 0.1인 검사를 병이 있는 비율 37%인 병원 환자에게 쓰다가, 1%인 일반 검진 대상자에게 쓰기로 했다. 환자의 점수 분포와 비환자의 점수 분포는 각각 두 집단에서 같고, 같은 임계값을 쓴다고 하자. 무엇이 바뀌는가?
+  choices:
+  - 재현율과 정밀도 모두 그대로다
+  - 재현율은 그대로이고 정밀도가 크게 떨어진다
+  - 정밀도는 그대로이고 재현율이 크게 떨어진다
+  - 재현율과 정밀도가 모두 오른다
+  answer: 1
+  explanation: |
+    재현율과 거짓양성률은 정답 행 안에서 계산하므로 병의 비율과 무관하게 그대로다. 정밀도는 "양성이라고 한 사람 중 진짜 환자"라서, 환자가 드물면 잘못된 경보가 대부분을 차지해 본문 계산처럼 약 0.84에서 0.08로 떨어진다.
+    오답 해설: 정밀도는 기저율에 따라 바뀌므로 그대로가 아니다. 재현율은 정답 1인 사람 중 찾은 비율이라 기저율이 바뀌어도 그대로다.
+  source:
+    quote: 그래서 1·0 각각의 점수 분포는 그대로이고 1의 비율(기저율, base rate)만 바뀐다고 가정하면 재현율과 FPR은 그대로지만, 정밀도는 기저율에 따라 크게 변한다.
+
+- id: ch05-e07
+  rev: 1
+  placement: end
+  section: 5-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: '`roc_auc_score`에 `predict`의 0/1 결과를 넣어도 `predict_proba`의 확률을 넣은 것과 같은 AUC가 나온다.'
+  answer: false
+  explanation: |
+    AUC는 임계값을 바꿔 가며 그린 ROC 곡선의 넓이다. 0/1 예측을 넣으면 ROC가 양 끝점 (0, 0)·(1, 1)과 최대 하나의 중간점만 잇게 되어, 점수의 순서 정보를 잃고 확률로 구한 AUC와 달라질 수 있다(모든 표본을 완벽히 맞히는 경우처럼 우연히 같을 수는 있다). 확률이나 점수를 넣어야 순서 정보를 모두 쓴다.
+  source:
+    quote: '`roc_auc_score`에는 0/1 예측이 아니라 **확률이나 점수**를 넣는다.'
+
+- id: ch05-e08
+  rev: 1
+  placement: end
+  section: 5-7
+  objective: 6
+  type: mcq
+  difficulty: 1
+  prompt: 같은 데이터에서 네 모델의 (훈련 오차, 검증 오차)다. 과적합으로 가장 의심되는 것은?
+  choices:
+  - (0.50, 0.52)
+  - (0.10, 0.12)
+  - (0.02, 0.90)
+  - (0.30, 0.25)
+  answer: 2
+  explanation: |
+    훈련 오차는 아주 작은데 검증 오차와 크게 벌어진 것이 과적합의 신호다.
+    오답 해설: (0.50, 0.52)는 둘 다 커서 과소적합에 가깝다. (0.10, 0.12)는 둘 다 작고 차이도 작아 적당하다. (0.30, 0.25)는 검증 오차가 조금 더 작은데, 분할 운으로 흔히 생기는 차이다.
+  source:
+    quote: 과적합의 신호는 **훈련·검증 오차의 벌어짐**이다.
+
+- id: ch05-e09
+  rev: 1
+  placement: end
+  section: 5-8
+  objective: 7
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: |
+    from sklearn.datasets import load_iris
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import cross_val_score
+    X, y = load_iris(return_X_y=True)
+    m = LogisticRegression(max_iter=1000)
+    s = cross_val_score(m, X, y, cv=5)
+    print(len(s), hasattr(m, "coef_"))
+  choices:
+  - 5 True
+  - 5 False
+  - 1 True
+  - 1 False
+  answer: 1
+  explanation: |
+    `cross_val_score`는 조각마다 모델의 복사본을 새로 학습해 점수 5개를 돌려준다. 넘긴 `m` 자체는 학습되지 않아 계수 `coef_`가 없다. 최종 모델은 따로 `fit`해야 한다.
+    오답 해설: `True`는 넘긴 모델이 마지막 조각으로 학습된다고 본 답이다. `cv=5`이므로 점수는 1개가 아니라 5개다.
+  source:
+    quote: 넘긴 `model` 객체 자체는 학습되지 않는다.
+
+- id: ch05-e10
+  rev: 1
+  placement: end
+  section: 5-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 표준화가 필요한 모델을 5-겹 교차검증으로 평가한다. 누수 없이 하는 방법은?
+  choices:
+  - '`cross_val_score(make_pipeline(StandardScaler(), LogisticRegression()), X, y, cv=5)`'
+  - '`Xs = StandardScaler().fit_transform(X)` 뒤 `cross_val_score(LogisticRegression(), Xs, y, cv=5)`'
+  - 표준화는 결과에 영향이 없으므로 빼고 평가한다
+  - 검증 조각으로 스케일러를 `fit`하고 훈련 조각에 적용한다
+  answer: 0
+  explanation: |
+    파이프라인으로 묶으면 조각마다 훈련 부분으로만 스케일러를 `fit`하고, 같은 값으로 검증 부분을 변환한다.
+    오답 해설: 전체 `X`로 먼저 `fit`하면 검증 조각의 평균·표준편차가 훈련에 섞이는 전처리 누수다. 표준화는 경사하강법 학습과 정규화 결과에 영향을 준다(4·6장). 검증 조각으로 `fit`하는 것은 방향이 거꾸로 된 누수다.
+  source:
+    quote: '**`fit`하는 모든 전처리는 훈련 데이터(교차검증에서는 훈련 조각)로만.**'
+
+- id: ch05-e11
+  rev: 1
+  placement: end
+  section: 5-11
+  objective: 9
+  type: mcq
+  difficulty: 2
+  prompt: 표본이 800개뿐이고, 두 후보 모델의 검증 점수 차이가 작다. 선택 기준표에 따르면 어떻게 비교하는가?
+  choices:
+  - 검증 데이터를 한 번 떼어 점수가 높은 쪽을 고른다
+  - 훈련 데이터에서 점수가 더 높은 쪽을 고른다
+  - 테스트 데이터로 두 모델을 재서 높은 쪽을 고른다
+  - 검증 조각을 돌려 가며 여러 점수를 얻어 흩어짐까지 비교한다
+  answer: 3
+  explanation: |
+    데이터가 적으면 검증 한 번의 점수는 분할 운에 흔들린다. 교차검증 점수 여러 개의 평균과 표준편차를 보고, 차이가 흔들림보다 큰지 확인한다.
+    오답 해설: 검증 한 번은 흔들림을 알 수 없다. 훈련 점수는 일반화를 말해 주지 않는다. 테스트로 고르면 점수가 낙관적이 된다.
+  source:
+    quote: k-겹 교차검증(분류는 `StratifiedKFold`), 평균 ± 표준편차로 비교
