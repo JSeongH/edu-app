@@ -121,3 +121,4 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-16 | 과목 | SEC-01 고친 곳 재검수 2차(Codex) | 반영본 | 0 | PASS. 재현 검사 sync-loop.spec.ts 3개(옛 코드 실패·새 코드 통과), npm run check 통과(e2e 61, a11y 시간 제한 180초) |
 | 2026-11-16 | 과목 | SEC-02 DB 남용 제한(Codex 1회) | 0002_limits.sql 초안 | 4(LIM-01 1,000건 넘는 대기열 영구 정체, LIM-02 옛 긴 답이 동기화 차단, LIM-03 한도에서 중복 재전송 실패, LIM-04 검증 스크립트가 실제 계정에 의존) | REQUEST_CHANGES → 반영: 100개씩 전송·한도면 남기고 진도·조회 계속, clipAnswer·answer not valid, 한도 검사 after insert, 시험용 사용자 |
 | 2026-11-16 | 과목 | SEC-02 재검수 1·2·3차(Codex 3회) | 반영본 | 1차 1(LIM-05 e2e 준비 중 동기화 섞임), 2차 2(진도 POST 전 GET, client:idle 지연) | 3차 PASS. e2e 하루 한도 시험(옛 코드 실패·새 코드 통과, 3회 연속 통과), 단위 clip-answer 3개, npm run check 통과. SQL은 사용자가 SQL Editor에서 실행·확인 전(미검증) |
+| 2026-11-16 | 과목 | SEC-02 SQL 적용 확인(사용자) | a04d34b | 0 | 사용자가 SQL Editor에서 0002_limits.sql 실행 → 0002_limits_check.sql 결과 `ALL PASS (rolled back)` |
