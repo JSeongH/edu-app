@@ -126,3 +126,5 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-16 | 과목 | SEC-03 검수(Codex 1회) | 0ea397a | 1(SEC-03-01 중간: 서버 Max rows가 1,000 미만이면 덜 받은 쪽에서 멈춰 잘림) | REQUEST_CHANGES → 반영(eabc91a): 빈 쪽이 올 때까지 이어 받기, 단위 Max rows 500 시험 추가 |
 | 2026-11-16 | 과목 | SEC-03 재검수 1차(Codex) | 반영본 | 0 | PASS. 단위 26개, sync-loop 5개, npm run check 통과 |
 | 2026-11-16 | 과목 | SEO-01·02 사이트맵 제외·noindex(Codex 1회) | c1d515b | 0 | PASS. 사이트맵 14개(/, /ai/, ch00~11), offline·review·settings noindex. e2e seo.spec.ts 2개(옛 코드 실패·새 코드 통과), npm run check 통과. robots.txt Disallow는 noindex를 못 읽게 하므로 넣지 않음 |
+| 2026-11-16 | 과목 | SEO-03·05 검수(Codex 1회) | 반영 전 작업 트리 | 3(SEO-03-01 중간: localhost. 통과, SEO-03-02 중간: ::ffff:127.0.0.1·[::] 통과, SEO-03-03 낮음: 127.example.com 과잉 차단) + 범위 밖 2(04 운영 브랜치 상수, 05 사설 IP) | REQUEST_CHANGES → 반영: 끝의 점 제거, isIP로 IP 주소 전부 차단, 브랜치 상수 주석·인계 기록 |
+| 2026-11-16 | 과목 | SEO-03·05 재검수 1차(Codex) | f04e8aa | 0 | PASS. 단위 31개, 모의 Cloudflare 빌드(SITE_URL 없음·localhost 실패, 미리보기·실제 주소 성공), og:locale ko_KR 하나, npm run check 통과 |
