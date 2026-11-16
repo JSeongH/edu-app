@@ -125,3 +125,4 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-16 | 과목 | SEC-03 동기화 조회 페이지 처리 | 0ea397a | — | fetchAll(키 순서 1,000행씩, gt 마지막 키). 단위 fetch-all 5개, e2e 1,200행 시험(옛 코드 1,000개로 실패·새 코드 통과), sync-loop 5개, npm run check 통과. Codex 검수는 미실행(자동 모드 차단) |
 | 2026-11-16 | 과목 | SEC-03 검수(Codex 1회) | 0ea397a | 1(SEC-03-01 중간: 서버 Max rows가 1,000 미만이면 덜 받은 쪽에서 멈춰 잘림) | REQUEST_CHANGES → 반영(eabc91a): 빈 쪽이 올 때까지 이어 받기, 단위 Max rows 500 시험 추가 |
 | 2026-11-16 | 과목 | SEC-03 재검수 1차(Codex) | 반영본 | 0 | PASS. 단위 26개, sync-loop 5개, npm run check 통과 |
+| 2026-11-16 | 과목 | SEO-01·02 사이트맵 제외·noindex(Codex 1회) | c1d515b | 0 | PASS. 사이트맵 14개(/, /ai/, ch00~11), offline·review·settings noindex. e2e seo.spec.ts 2개(옛 코드 실패·새 코드 통과), npm run check 통과. robots.txt Disallow는 noindex를 못 읽게 하므로 넣지 않음 |
