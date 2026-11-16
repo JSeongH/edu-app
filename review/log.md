@@ -123,3 +123,5 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-16 | 과목 | SEC-02 재검수 1·2·3차(Codex 3회) | 반영본 | 1차 1(LIM-05 e2e 준비 중 동기화 섞임), 2차 2(진도 POST 전 GET, client:idle 지연) | 3차 PASS. e2e 하루 한도 시험(옛 코드 실패·새 코드 통과, 3회 연속 통과), 단위 clip-answer 3개, npm run check 통과. SQL은 사용자가 SQL Editor에서 실행·확인 전(미검증) |
 | 2026-11-16 | 과목 | SEC-02 SQL 적용 확인(사용자) | a04d34b | 0 | 사용자가 SQL Editor에서 0002_limits.sql 실행 → 0002_limits_check.sql 결과 `ALL PASS (rolled back)` |
 | 2026-11-16 | 과목 | SEC-03 동기화 조회 페이지 처리 | 0ea397a | — | fetchAll(키 순서 1,000행씩, gt 마지막 키). 단위 fetch-all 5개, e2e 1,200행 시험(옛 코드 1,000개로 실패·새 코드 통과), sync-loop 5개, npm run check 통과. Codex 검수는 미실행(자동 모드 차단) |
+| 2026-11-16 | 과목 | SEC-03 검수(Codex 1회) | 0ea397a | 1(SEC-03-01 중간: 서버 Max rows가 1,000 미만이면 덜 받은 쪽에서 멈춰 잘림) | REQUEST_CHANGES → 반영(eabc91a): 빈 쪽이 올 때까지 이어 받기, 단위 Max rows 500 시험 추가 |
+| 2026-11-16 | 과목 | SEC-03 재검수 1차(Codex) | 반영본 | 0 | PASS. 단위 26개, sync-loop 5개, npm run check 통과 |
