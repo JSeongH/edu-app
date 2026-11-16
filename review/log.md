@@ -116,3 +116,6 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-16 | 과목 | G5-2 외부 링크(tools/check_links.py) | 원고·퀴즈 | 120개 중 1개 일시 오류(scipy expit), 재요청 200 | 통과 |
 | 2026-11-16 | 과목 | G12-1 비용 | 빌드 결과 234개 파일, 19.1 MB, 최대 0.64 MB | Cloudflare Pages Free 파일 2만·25 MiB, Supabase Free DB 500 MB·전송 5 GB 대비 | 통과 |
 | 2026-11-16 | 과목 | 배포본 재검사(edu-app.pages.dev, 27832a7) | Production 배포 | 처음 두 번은 Cloudflare 변수 누락·이름 오타(PUBLISH_)로 Supabase 미포함 → 수정 | e2e 58개 통과(G8-2·G8-3·G9-8 포함, 검색 15/16으로 합격선 90% 이상), CSP connect-src에 Supabase 포함, OAuth 시작 302 정상. 실제 로그인·갤럭시는 사용자 확인 대기 |
+| 2026-11-16 | 과목 | 배포 검수(Codex 1회, SEO·보안) | 432603d | SEO 6, 보안 7(SEC-01 높음: 동기화 무한 반복) | REQUEST_CHANGES → SEC-01 반영: 동기화 예약을 PENDING 이벤트로 분리, 바뀐 것 없는 진도 기록 생략 |
+| 2026-11-16 | 과목 | SEC-01 고친 곳 재검수 1차(Codex) | 반영본 | 2(R1 동기화 중 새 풀이 누락, R2 진도 저장 원자성) | REQUEST_CHANGES → 반영(syncNow 재실행 플래그, update 안에서 비교) |
+| 2026-11-16 | 과목 | SEC-01 고친 곳 재검수 2차(Codex) | 반영본 | 0 | PASS. 재현 검사 sync-loop.spec.ts 3개(옛 코드 실패·새 코드 통과), npm run check 통과(e2e 61, a11y 시간 제한 180초) |
