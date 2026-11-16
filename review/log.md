@@ -112,3 +112,6 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-12 | ch11 | 최종 검수(Codex) | 반영본 | 4(4/0/0) | REQUEST_CHANGES → 반영 |
 | 2026-11-12 | ch11 | 고친 곳 재검수(Codex) | 반영본 | 0 | PASS |
 | 2026-11-12 | ch11 | 최종 | 6378bc36d083, quiz b250ebee07df | — | 자동 게이트 14개 통과 |
+| 2026-11-16 | 과목 | ③ 완료 확인 전체 검사(회사 PC) | 3716352 | — | npm run check 20단계 통과(화면 58, 단위 17). 노트북 재생성은 ch00·ch04에서 줄바꿈만 CRLF로 달라져 되돌림 |
+| 2026-11-16 | 과목 | G5-2 외부 링크(tools/check_links.py) | 원고·퀴즈 | 120개 중 1개 일시 오류(scipy expit), 재요청 200 | 통과 |
+| 2026-11-16 | 과목 | G12-1 비용 | 빌드 결과 234개 파일, 19.1 MB, 최대 0.64 MB | Cloudflare Pages Free 파일 2만·25 MiB, Supabase Free DB 500 MB·전송 5 GB 대비 | 통과 |
