@@ -1,0 +1,44 @@
+"""외부 링크 검사(G5-2): 원고와 퀴즈의 http(s) 주소가 200이나 정상 리다이렉트로 응답하는지 본다. 배포 전 1회.
+
+    python -I -X utf8 tools/check_links.py
+"""
+import re, sys, urllib.error, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding="utf-8")
+ROOT = Path(__file__).resolve().parents[1]
+CONTENT = ROOT / "content" / "ai"
+URL = re.compile(r"https?://[^\s<>()\"'`\]]+")
+HEADERS = {"User-Agent": "Mozilla/5.0 (edu-app link check)", "Accept": "text/html,*/*"}
+
+urls = {}
+files = [p for p in CONTENT.glob("ch*.md") if p.read_text(encoding="utf-8").startswith("---")]
+for p in sorted(files) + sorted((CONTENT / "quiz").glob("ch*.yaml")):
+    for u in URL.findall(p.read_text(encoding="utf-8")):
+        urls.setdefault(u.rstrip(".,;:"), set()).add(p.name[:4])
+
+
+def fetch(url):
+    # HEAD를 받지 않는 사이트가 있어 실패하면 GET으로 다시 본다(리다이렉트는 urllib이 따라간다)
+    last = None
+    for method in ("HEAD", "GET"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method=method, headers=HEADERS), timeout=20) as r:
+                return r.status, None
+        except urllib.error.HTTPError as e:
+            last = (e.code, None)
+        except Exception as e:
+            last = (None, type(e).__name__)
+    return last
+
+
+with ThreadPoolExecutor(8) as ex:
+    results = dict(zip(urls, ex.map(fetch, urls)))
+fails = 0
+for url, (status, err) in sorted(results.items()):
+    if status != 200:
+        fails += 1
+        print(f"[실패] {status or err} {url} ({', '.join(sorted(urls[url]))})")
+print(f"외부 링크 {len(urls)}개, 실패 {fails}건")
+sys.exit(1 if fails else 0)
