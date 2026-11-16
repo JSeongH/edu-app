@@ -11,8 +11,9 @@ const CH = 'ch01';
 const quiz = parse(fs.readFileSync(`../content/ai/quiz/${CH}.yaml`, 'utf8')) as { id: string; rev: number; placement: string }[];
 const ends = quiz.filter((q) => q.placement === 'end');
 
+// 앱 스크립트가 없는 같은 출처 파일에서 기록을 심는다. 앱 페이지에서 심으면 늦게 붙는 동기화(client:idle)가 준비 중에 돌 수 있다.
 async function seed(page: Page, entries: Record<string, unknown>) {
-	await page.goto('/');
+	await page.goto('/favicon.svg');
 	await page.evaluate(
 		(rows) =>
 			new Promise<void>((resolve, reject) => {
@@ -56,7 +57,9 @@ const supabaseUrl = /^PUBLIC_SUPABASE_URL=(.+)$/m.exec(fs.existsSync('.env') ? f
 const user = '00000000-0000-4000-8000-000000000001';
 
 // delayMs만큼 늦게 답하는 가짜 Supabase. 요청 기록(메서드 경로 본문)을 돌려준다.
-async function signedIn(page: Page, delayMs = 0) {
+// respond가 응답을 돌려주면 그것으로 답한다(없으면 빈 성공). extra는 함께 심을 기기 기록이다.
+type Reply = { status: number; body: string };
+async function signedIn(page: Page, delayMs = 0, extra: Record<string, unknown> = {}, respond?: (method: string, path: string) => Reply | undefined) {
 	const ref = new URL(supabaseUrl!).hostname.split('.')[0];
 	const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
 	const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -68,9 +71,10 @@ async function signedIn(page: Page, delayMs = 0) {
 		const req = route.request();
 		if (req.url().includes('/rest/v1/')) rest.push(`${req.method()} ${new URL(req.url()).pathname} ${req.postData() ?? ''}`.trim());
 		if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
-		return route.fulfill({ status: req.method() === 'GET' ? 200 : 201, contentType: 'application/json', body: '[]' }).catch(() => {});
+		const r = respond?.(req.method(), new URL(req.url()).pathname) ?? { status: req.method() === 'GET' ? 200 : 201, body: '[]' };
+		return route.fulfill({ ...r, contentType: 'application/json' }).catch(() => {});
 	});
-	await seed(page, { boundUser: user, sessionUser: user, [`attempts:${user}`]: attemptsOf(user) });
+	await seed(page, { boundUser: user, sessionUser: user, [`attempts:${user}`]: attemptsOf(user), ...extra });
 	await page.evaluate(([k, v]) => localStorage.setItem(k, v), [`sb-${ref}-auth-token`, JSON.stringify(session)]);
 	return rest;
 }
@@ -104,4 +108,51 @@ test('로그인 상태에서 페이지를 열어 두어도 동기화가 반복�
 	expect(settled, '요청이 멈추지 않는다').toBe(rest.length);
 	await page.waitForTimeout(5000);
 	expect(rest.slice(settled)).toEqual([]);
+});
+
+// SEC-02: 서버 하루 한도에 걸리면 남은 풀이는 대기열에 남고, 진도·조회는 계속한다. 100개씩 나눠 보낸다.
+test('하루 한도에 걸려도 보낸 묶음만 지우고 동기화를 이어 간다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 동기화가 꺼져 있다');
+	const many = Array.from({ length: 250 }, (_, i) => ({
+		id: crypto.randomUUID(), owner: user, questionId: ends[i % ends.length].id, rev: 1, correct: true, answer: 0, answeredAt: new Date().toISOString(),
+	}));
+	let posts = 0;
+	const limit = { status: 400, body: JSON.stringify({ code: 'P0001', message: 'attempts daily limit exceeded', details: null, hint: null }) };
+	const rest = await signedIn(
+		page,
+		0,
+		{
+			[`attempts:${user}`]: many,
+			[`queue:${user}`]: many.map((a) => a.id),
+			[`progress:${user}`]: [{ pageId: 'ch02', completed: true, lastPosition: null, updatedAt: new Date().toISOString() }],
+		},
+		(method, path) => (method === 'POST' && path === '/rest/v1/attempts' && ++posts >= 2 ? limit : undefined),
+	);
+	// 첫 동기화 순서: 풀이 POST(성공) → 풀이 POST(한도) → 진도 GET → 진도 POST → 풀이 GET → 진도 GET. 마지막 응답까지 기다린다.
+	let progressPosted = false;
+	page.on('request', (r) => {
+		if (r.method() === 'POST' && r.url().includes('/rest/v1/progress')) progressPosted = true;
+	});
+	const lastGet = page.waitForResponse((r) => progressPosted && r.request().method() === 'GET' && r.url().includes('/rest/v1/progress'), { timeout: 30_000 });
+	await page.goto(`/ai/${CH}/`);
+	await lastGet;
+	const sent = rest.filter((r) => r.startsWith('POST /rest/v1/attempts')).map((r) => JSON.parse(r.slice('POST /rest/v1/attempts '.length)));
+	expect(sent.length).toBeGreaterThanOrEqual(2);
+	expect(sent[0]).toHaveLength(100);
+	expect(sent[0][0].id).toBe(many[0].id);
+	// 한도 뒤로는 셋째 묶음을 보내지 않는다. 뒤이은 동기화도 남은 150개의 첫 묶음부터 다시 보낸다.
+	expect(sent.slice(1).every((b) => b[0].id === many[100].id)).toBe(true);
+	expect(rest.some((r) => r.startsWith('POST /rest/v1/progress') && r.includes('ch02'))).toBe(true);
+	const left = await page.evaluate(
+		(k) =>
+			new Promise<string[]>((resolve) => {
+				const req = indexedDB.open('keyval-store');
+				req.onsuccess = () => {
+					const get = req.result.transaction('keyval').objectStore('keyval').get(k);
+					get.onsuccess = () => resolve(get.result);
+				};
+			}),
+		`queue:${user}`,
+	);
+	expect(left.sort()).toEqual(many.slice(100).map((a) => a.id).sort());
 });

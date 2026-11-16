@@ -74,7 +74,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 			{q.type === 'blank' ? (
 				<label className="quiz-blank">
 					<span>답</span>
-					<input value={text} onChange={(e) => setText(e.target.value)} disabled={result !== null} autoComplete="off" />
+					<input value={text} onChange={(e) => setText(e.target.value)} disabled={result !== null} autoComplete="off" maxLength={200} />
 				</label>
 			) : (
 				<fieldset className="quiz-choices" disabled={result !== null}>
