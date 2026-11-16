@@ -1,4 +1,4 @@
-// SEO-01·02: 사이트맵에는 공개 학습 페이지만, 개인 기록·안내 화면은 noindex.
+// SEO-01·02: 사이트맵에는 공개 학습 페이지만, 개인 기록·안내 화면은 noindex. SEO-05: og:locale.
 import { expect, test } from '@playwright/test';
 import { chapters } from './pages';
 
@@ -18,5 +18,13 @@ test('사이트맵에서 뺀 페이지는 noindex', async ({ page }) => {
 	for (const url of ['/', '/ai/', '/ai/ch04/']) {
 		await page.goto(url);
 		expect(await page.locator('meta[name="robots"]').count(), url).toBe(0);
+	}
+});
+
+test('og:locale은 ko_KR 하나', async ({ page }) => {
+	for (const url of ['/', '/ai/ch04/']) {
+		await page.goto(url);
+		const locales = await page.locator('meta[property="og:locale"]').evaluateAll((els) => els.map((e) => e.getAttribute('content')));
+		expect(locales, url).toEqual(['ko_KR']);
 	}
 });

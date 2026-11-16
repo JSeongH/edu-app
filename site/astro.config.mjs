@@ -9,6 +9,7 @@ import rehypeKatex from 'rehype-katex';
 import { unified } from '@astrojs/markdown-remark';
 import { loadEnv } from 'vite';
 import cspInlineHashes from './scripts/csp-inline-hashes.mjs';
+import { resolveSite } from './scripts/site-url.mjs';
 
 // .env의 Supabase 주소를 CSP connect-src에 넣는다(없으면 기기 저장만 하므로 추가 출처 없음)
 const { PUBLIC_SUPABASE_URL: supabaseUrl = '' } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
@@ -18,7 +19,7 @@ const supabase = supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https/, 'wss'
 const notInSitemap = ['/print/', '/auth/', '/offline/', '/review/', '/settings/'];
 
 export default defineConfig({
-	site: process.env.SITE_URL ?? 'http://localhost:4321',
+	site: resolveSite(process.env),
 	// 모든 주소를 /로 끝낸다. 서비스 워커의 미리 저장 주소도 같은 형식이 된다.
 	trailingSlash: 'always',
 	// CSP(G9-8): 인라인 스크립트·스타일 해시는 Astro가 자동으로 넣는다.
@@ -61,6 +62,8 @@ export default defineConfig({
 			head: [
 				{ tag: 'meta', attrs: { name: 'google-site-verification', content: '2EVT7X0Tyrwljl2WIAGh8GxDoiaYkWox4brKbZpoMIc' } },
 				{ tag: 'meta', attrs: { name: 'naver-site-verification', content: 'ea3cf04d4e5929d5683821af74722b39b05b39d1' } },
+				// Starlight 기본값은 lang('ko')이다. Open Graph 형식(언어_지역)으로 덮어쓴다(SEO-05).
+				{ tag: 'meta', attrs: { property: 'og:locale', content: 'ko_KR' } },
 			],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
