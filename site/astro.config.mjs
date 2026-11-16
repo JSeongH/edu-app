@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -12,6 +13,9 @@ import cspInlineHashes from './scripts/csp-inline-hashes.mjs';
 // .env의 Supabase 주소를 CSP connect-src에 넣는다(없으면 기기 저장만 하므로 추가 출처 없음)
 const { PUBLIC_SUPABASE_URL: supabaseUrl = '' } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
 const supabase = supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https/, 'wss')] : [];
+
+// 사이트맵에서 뺄 경로(SEO-01). 인쇄용·로그인 복귀·오프라인 안내·개인 기록 화면은 검색에 내보내지 않는다.
+const notInSitemap = ['/print/', '/auth/', '/offline/', '/review/', '/settings/'];
 
 export default defineConfig({
 	site: process.env.SITE_URL ?? 'http://localhost:4321',
@@ -47,6 +51,8 @@ export default defineConfig({
 		processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }),
 	},
 	integrations: [
+		// Starlight는 @astrojs/sitemap이 이미 있으면 자기 것을 넣지 않는다. filter를 주려고 직접 등록한다.
+		sitemap({ filter: (page) => !notInSitemap.some((p) => new URL(page).pathname.startsWith(p)) }),
 		starlight({
 			title: '교육자료',
 			description: 'AI 기초를 원고·퀴즈·복습으로 익히는 개인 학습 사이트',
