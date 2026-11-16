@@ -24,7 +24,8 @@ export default defineConfig({
 				"default-src 'self'",
 				"img-src 'self' data: https://avatars.githubusercontent.com",
 				"font-src 'self' data:",
-				`connect-src 'self' ${supabase.join(' ')}`.trim(),
+				// Cloudflare Web Analytics: 배포 때 Cloudflare가 넣는 beacon 스크립트가 측정값을 보낸다
+				`connect-src 'self' ${supabase.join(' ')} https://cloudflareinsights.com`.replace(/\s+/g, ' '),
 				"worker-src 'self'",
 				"manifest-src 'self'",
 				"base-uri 'self'",
@@ -33,8 +34,8 @@ export default defineConfig({
 			// KaTeX·Starlight 아이콘은 style 속성을 쓴다. 해시가 있으면 style-src의 'unsafe-inline'은 무시되므로
 			// 속성(style-src-attr)만 따로 허용한다. <style> 요소는 해시로 막는다.
 			styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
-			// Pagefind 검색은 WebAssembly를 쓴다
-			scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+			// Pagefind 검색은 WebAssembly를 쓴다. Cloudflare Web Analytics beacon은 외부 스크립트다
+			scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'", 'https://static.cloudflareinsights.com'] },
 		},
 	},
 	vite: {
@@ -50,6 +51,8 @@ export default defineConfig({
 			title: '교육자료',
 			description: 'AI 기초를 원고·퀴즈·복습으로 익히는 개인 학습 사이트',
 			locales: { root: { label: '한국어', lang: 'ko' } },
+			// Google Search Console 소유 확인(edu-app.pages.dev)
+			head: [{ tag: 'meta', attrs: { name: 'google-site-verification', content: '2EVT7X0Tyrwljl2WIAGh8GxDoiaYkWox4brKbZpoMIc' } }],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
 				Head: './src/components/overrides/Head.astro',
