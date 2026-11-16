@@ -51,8 +51,11 @@ export default defineConfig({
 			title: '교육자료',
 			description: 'AI 기초를 원고·퀴즈·복습으로 익히는 개인 학습 사이트',
 			locales: { root: { label: '한국어', lang: 'ko' } },
-			// Google Search Console 소유 확인(edu-app.pages.dev)
-			head: [{ tag: 'meta', attrs: { name: 'google-site-verification', content: '2EVT7X0Tyrwljl2WIAGh8GxDoiaYkWox4brKbZpoMIc' } }],
+			// Google Search Console·네이버 서치어드바이저 소유 확인(edu-app.pages.dev)
+			head: [
+				{ tag: 'meta', attrs: { name: 'google-site-verification', content: '2EVT7X0Tyrwljl2WIAGh8GxDoiaYkWox4brKbZpoMIc' } },
+				{ tag: 'meta', attrs: { name: 'naver-site-verification', content: 'ea3cf04d4e5929d5683821af74722b39b05b39d1' } },
+			],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
 				Head: './src/components/overrides/Head.astro',
