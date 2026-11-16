@@ -49,6 +49,22 @@ export async function resolveSession(): Promise<{ user: string | null; error?: s
 const BATCH = 100;
 const isDailyLimit = (e: { message?: string }) => !!e.message?.includes('attempts daily limit exceeded');
 
+// 서버는 한 번에 최대 1,000행만 돌려준다(Supabase 기본 Max rows). 키 순서로 나눠 받아 전부 모은다.
+// 건너뛰기(offset) 대신 마지막 키 다음부터 받는다. 받는 사이 다른 기기가 행을 넣어도 밀리거나 빠지지 않는다.
+// PAGE는 서버 Max rows 이하여야 한다. 더 크면 덜 받은 쪽을 마지막으로 보고 멈춘다.
+const PAGE = 1000;
+export async function fetchAll(sb: SupabaseClient, table: 'attempts' | 'progress', key: 'id' | 'page_id') {
+	const all: any[] = [];
+	for (let last: string | null = null; ; ) {
+		const q = sb.from(table).select('*');
+		const { data, error } = await (last === null ? q : q.gt(key, last)).order(key).limit(PAGE);
+		if (error) throw error;
+		all.push(...data);
+		if (data.length < PAGE) return all;
+		last = data[data.length - 1][key];
+	}
+}
+
 // 서버는 answer를 JSON 1,000바이트까지 받는다(0002_limits.sql). 입력 제한(200자)이 생기기 전에 저장한 긴 답도
 // 대기열을 막지 않게, 보내기 전에 줄인다. 정답 여부는 correct에 따로 있어 답 문자열은 참고용이다.
 // jsonb가 거부하는 NUL과 짝 없는 서로게이트도 바꾼다(한 행이 거부되면 묶음 전체가 실패한다).
@@ -105,8 +121,8 @@ async function doSync() {
 	}
 	const prog = await progressOf(user);
 	if (prog.length) {
-		const { data: remoteP } = await sb.from('progress').select('*');
-		const remoteById = new Map((remoteP ?? []).map((r) => [r.page_id, r]));
+		const remoteP = await fetchAll(sb, 'progress', 'page_id');
+		const remoteById = new Map(remoteP.map((r) => [r.page_id, r]));
 		const rows = prog.map((p) => {
 			const r = remoteById.get(p.pageId);
 			const newer = !r || p.updatedAt > r.updated_at;
@@ -122,10 +138,9 @@ async function doSync() {
 		if (error) throw error;
 	}
 
-	const { data: ra, error: e1 } = await sb.from('attempts').select('*');
-	const { data: rp, error: e2 } = await sb.from('progress').select('*');
-	if (e1 || e2) throw e1 ?? e2;
-	const remote: Attempt[] = (ra ?? []).map((r) => ({
+	const ra = await fetchAll(sb, 'attempts', 'id');
+	const rp = await fetchAll(sb, 'progress', 'page_id');
+	const remote: Attempt[] = ra.map((r) => ({
 		id: r.id,
 		owner: user,
 		questionId: r.question_id,
@@ -135,7 +150,7 @@ async function doSync() {
 		answeredAt: r.answered_at,
 		receivedAt: r.received_at,
 	}));
-	const remoteProgress: Progress[] = (rp ?? []).map((r) => ({
+	const remoteProgress: Progress[] = rp.map((r) => ({
 		pageId: r.page_id,
 		completed: r.completed,
 		lastPosition: r.last_position,

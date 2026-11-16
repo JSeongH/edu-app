@@ -57,9 +57,9 @@ const supabaseUrl = /^PUBLIC_SUPABASE_URL=(.+)$/m.exec(fs.existsSync('.env') ? f
 const user = '00000000-0000-4000-8000-000000000001';
 
 // delayMs만큼 늦게 답하는 가짜 Supabase. 요청 기록(메서드 경로 본문)을 돌려준다.
-// respond가 응답을 돌려주면 그것으로 답한다(없으면 빈 성공). extra는 함께 심을 기기 기록이다.
+// respond가 응답을 돌려주면 그것으로 답한다(없으면 빈 성공, search는 '?' 뒤 조회 조건). extra는 함께 심을 기기 기록이다.
 type Reply = { status: number; body: string };
-async function signedIn(page: Page, delayMs = 0, extra: Record<string, unknown> = {}, respond?: (method: string, path: string) => Reply | undefined) {
+async function signedIn(page: Page, delayMs = 0, extra: Record<string, unknown> = {}, respond?: (method: string, path: string, search: string) => Reply | undefined) {
 	const ref = new URL(supabaseUrl!).hostname.split('.')[0];
 	const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
 	const exp = Math.floor(Date.now() / 1000) + 3600;
@@ -71,7 +71,7 @@ async function signedIn(page: Page, delayMs = 0, extra: Record<string, unknown> 
 		const req = route.request();
 		if (req.url().includes('/rest/v1/')) rest.push(`${req.method()} ${new URL(req.url()).pathname} ${req.postData() ?? ''}`.trim());
 		if (delayMs) await new Promise((r) => setTimeout(r, delayMs));
-		const r = respond?.(req.method(), new URL(req.url()).pathname) ?? { status: req.method() === 'GET' ? 200 : 201, body: '[]' };
+		const r = respond?.(req.method(), new URL(req.url()).pathname, decodeURIComponent(new URL(req.url()).search)) ?? { status: req.method() === 'GET' ? 200 : 201, body: '[]' };
 		return route.fulfill({ ...r, contentType: 'application/json' }).catch(() => {});
 	});
 	await seed(page, { boundUser: user, sessionUser: user, [`attempts:${user}`]: attemptsOf(user), ...extra });
@@ -155,4 +155,40 @@ test('하루 한도에 걸려도 보낸 묶음만 지우고 동기화를 이어 
 		`queue:${user}`,
 	);
 	expect(left.sort()).toEqual(many.slice(100).map((a) => a.id).sort());
+});
+
+// SEC-03: 서버는 한 번에 1,000행까지만 준다. 마지막 id 다음부터 이어 받아 전부 기기에 합친다.
+test('1,000행을 넘는 서버 기록도 나눠 받아 전부 합친다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 동기화가 꺼져 있다');
+	const at = new Date().toISOString();
+	const server = Array.from({ length: 1200 }, (_, i) => ({
+		id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`, user_id: user, question_id: ends[i % ends.length].id,
+		question_rev: 1, correct: true, answer: 0, answered_at: at, received_at: at,
+	}));
+	const gets: string[] = [];
+	await signedIn(page, 0, { [`attempts:${user}`]: [] }, (method, path, search) => {
+		if (method !== 'GET' || path !== '/rest/v1/attempts') return undefined;
+		gets.push(search);
+		const after = /[?&]id=gt\.([^&]+)/.exec(search)?.[1];
+		const rows = server.filter((r) => !after || r.id > after).slice(0, Number(/[?&]limit=(\d+)/.exec(search)?.[1] ?? 1000));
+		return { status: 200, body: JSON.stringify(rows) };
+	});
+	await page.goto(`/ai/${CH}/`);
+	const stored = () =>
+		page.evaluate(
+			(k) =>
+				new Promise<number>((resolve) => {
+					const req = indexedDB.open('keyval-store');
+					req.onsuccess = () => {
+						const get = req.result.transaction('keyval').objectStore('keyval').get(k);
+						get.onsuccess = () => resolve(get.result?.length ?? 0);
+					};
+				}),
+			`attempts:${user}`,
+		);
+	await expect.poll(stored, { timeout: 30_000 }).toBe(1200);
+	expect(gets[0]).toContain('order=id.asc');
+	expect(gets[0]).toContain('limit=1000');
+	expect(gets[0]).not.toContain('id=gt.');
+	expect(gets[1]).toContain(`id=gt.${server[999].id}`);
 });
