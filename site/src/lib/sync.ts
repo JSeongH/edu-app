@@ -51,7 +51,7 @@ const isDailyLimit = (e: { message?: string }) => !!e.message?.includes('attempt
 
 // 서버는 한 번에 최대 1,000행만 돌려준다(Supabase 기본 Max rows). 키 순서로 나눠 받아 전부 모은다.
 // 건너뛰기(offset) 대신 마지막 키 다음부터 받는다. 받는 사이 다른 기기가 행을 넣어도 밀리거나 빠지지 않는다.
-// PAGE는 서버 Max rows 이하여야 한다. 더 크면 덜 받은 쪽을 마지막으로 보고 멈춘다.
+// 빈 쪽이 올 때까지 받는다. 서버 Max rows가 PAGE보다 낮게 바뀌어도 덜 받은 쪽을 끝으로 잘못 보지 않는다.
 const PAGE = 1000;
 export async function fetchAll(sb: SupabaseClient, table: 'attempts' | 'progress', key: 'id' | 'page_id') {
 	const all: any[] = [];
@@ -59,8 +59,8 @@ export async function fetchAll(sb: SupabaseClient, table: 'attempts' | 'progress
 		const q = sb.from(table).select('*');
 		const { data, error } = await (last === null ? q : q.gt(key, last)).order(key).limit(PAGE);
 		if (error) throw error;
+		if (!data.length) return all;
 		all.push(...data);
-		if (data.length < PAGE) return all;
 		last = data[data.length - 1][key];
 	}
 }

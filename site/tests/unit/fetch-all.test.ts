@@ -34,23 +34,29 @@ function fake(rows: Record<string, string>[], opts: { maxRows?: number; onPage?:
 const ids = (n: number, from = 0) => Array.from({ length: n }, (_, i) => ({ id: `id-${String(from + i).padStart(5, '0')}` }));
 
 describe('fetchAll', () => {
-	it('1,000행보다 적으면 한 번에 받는다', async () => {
+	it('1,000행보다 적으면 한 번 받고 빈 쪽을 확인한다', async () => {
 		const { sb, calls } = fake(ids(5));
 		expect(await fetchAll(sb, 'attempts', 'id')).toHaveLength(5);
-		expect(calls).toEqual([{ gt: undefined, limit: 1000 }]);
+		expect(calls).toEqual([{ gt: undefined, limit: 1000 }, { gt: 'id-00004', limit: 1000 }]);
+	});
+
+	it('비어 있으면 한 번만 조회한다', async () => {
+		const { sb, calls } = fake([]);
+		expect(await fetchAll(sb, 'attempts', 'id')).toEqual([]);
+		expect(calls).toHaveLength(1);
 	});
 
 	it('1,000행을 넘으면 마지막 키 다음부터 이어 받아 전부 모은다', async () => {
 		const { sb, calls } = fake(ids(2345));
 		const all = await fetchAll(sb, 'attempts', 'id');
 		expect(all.map((r) => r.id)).toEqual(ids(2345).map((r) => r.id));
-		expect(calls.map((c) => c.gt)).toEqual([undefined, 'id-00999', 'id-01999']);
+		expect(calls.map((c) => c.gt)).toEqual([undefined, 'id-00999', 'id-01999', 'id-02344']);
 	});
 
-	it('딱 1,000행이면 빈 쪽을 한 번 더 확인하고 멈춘다', async () => {
-		const { sb, calls } = fake(ids(1000));
-		expect(await fetchAll(sb, 'attempts', 'id')).toHaveLength(1000);
-		expect(calls).toHaveLength(2);
+	it('서버 Max rows가 1,000보다 낮아도 전부 받는다', async () => {
+		const { sb, calls } = fake(ids(1200), { maxRows: 500 });
+		expect((await fetchAll(sb, 'attempts', 'id')).map((r) => r.id)).toEqual(ids(1200).map((r) => r.id));
+		expect(calls).toHaveLength(4);
 	});
 
 	it('받는 사이 행이 추가되어도 중복·누락이 없다', async () => {
