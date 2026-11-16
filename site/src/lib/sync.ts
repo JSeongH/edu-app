@@ -46,9 +46,21 @@ export async function resolveSession(): Promise<{ user: string | null; error?: s
 	return { user: id };
 }
 
+// 동기화 중에 다시 요청되면(그 사이 새 풀이가 생기면) 끝난 뒤 한 번 더 돈다. 그냥 합치면 새 풀이가 대기열에 남는다.
 let running: Promise<void> | null = null;
+let again = false;
 export function syncNow(): Promise<void> {
-	running ??= doSync().finally(() => (running = null));
+	if (running) {
+		again = true;
+		return running;
+	}
+	running = doSync().finally(() => {
+		running = null;
+		if (again) {
+			again = false;
+			syncNow().catch(() => {});
+		}
+	});
 	return running;
 }
 

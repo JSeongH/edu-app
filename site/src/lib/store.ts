@@ -17,10 +17,14 @@ const K = {
 	lastPage: (o: string) => `lastPage:${o}`,
 };
 
+// CHANGED: 화면을 다시 그린다. PENDING: 이 기기에서 새로 생긴 기록이 있어 올려야 한다(동기화 예약은 이것만 듣는다).
+// 동기화가 끝날 때 내는 CHANGED가 다시 동기화를 부르면 요청이 끝없이 반복된다(배포 검수 SEC-01).
 export const CHANGED = 'edu:changed';
+export const PENDING = 'edu:pending';
 
-function changed() {
+function changed(pending = false) {
 	window.dispatchEvent(new Event(CHANGED));
+	if (pending) window.dispatchEvent(new Event(PENDING));
 }
 
 export async function currentOwner(): Promise<string> {
@@ -28,6 +32,7 @@ export async function currentOwner(): Promise<string> {
 }
 
 export async function setSessionUser(id: string | null) {
+	if (((await get<string>('sessionUser')) ?? null) === id) return;
 	await set('sessionUser', id ?? undefined);
 	changed();
 }
@@ -84,7 +89,7 @@ export async function record(questionId: string, rev: number, correct: boolean, 
 	const a: Attempt = { id: crypto.randomUUID(), owner, questionId, rev, correct, answer, answeredAt: new Date().toISOString() };
 	await update<Attempt[]>(K.attempts(owner), (old = []) => [...old, a]);
 	await update<string[]>(K.queue(owner), (old = []) => [...old, a.id]);
-	changed();
+	changed(true);
 	return a;
 }
 
@@ -113,16 +118,23 @@ export async function progressOf(owner: string): Promise<Progress[]> {
 	return (await get<Progress[]>(K.progress(owner))) ?? [];
 }
 
+// 바뀐 것이 없으면(이미 완료한 장을 다시 완료로 기록하는 등) 쓰지도 알리지도 않는다.
+// 완료한 장은 화면을 그릴 때마다 완료를 기록하므로, 알리면 다시 그리기와 기록이 끝없이 이어진다.
 export async function saveProgress(pageId: string, patch: Partial<Progress>) {
 	const owner = await currentOwner();
 	const now = new Date().toISOString();
-	await update<Progress[]>(K.progress(owner), (old = []) => {
-		const o = old.find((p) => p.pageId === pageId) ?? { pageId, completed: false, lastPosition: null, updatedAt: now };
-		const n = { ...o, ...patch, completed: o.completed || !!patch.completed, updatedAt: now };
-		return [...old.filter((p) => p.pageId !== pageId), n];
+	let dirty = false;
+	// 비교와 저장을 한 트랜잭션(update) 안에서 한다. 밖에서 읽은 값으로 덮으면 동시 저장·병합(absorb)이 되돌아간다.
+	await update<Progress[]>(K.progress(owner), (cur = []) => {
+		const o = cur.find((p) => p.pageId === pageId);
+		const base = o ?? { pageId, completed: false, lastPosition: null, updatedAt: now };
+		const n = { ...base, ...patch, completed: base.completed || !!patch.completed, updatedAt: now };
+		if (o && o.completed === n.completed && o.lastPosition === n.lastPosition) return cur;
+		dirty = true;
+		return [...cur.filter((p) => p.pageId !== pageId), n];
 	});
 	await set(K.lastPage(owner), { pageId, path: location.pathname, at: now });
-	changed();
+	if (dirty) changed(true);
 }
 
 export async function lastPage(): Promise<{ pageId: string; path: string; at: string } | undefined> {
