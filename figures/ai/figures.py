@@ -904,6 +904,46 @@ FIGURES = {
     "ch11_학습_곡선": ch11_curves,
 }
 
+
+def load_chapter_modules():
+    """figures/ai/ch??_figures.py를 읽어 FIGURES에 합친다.
+
+    장 모듈은 import 없이 FIGURES = {"chNN_이름": 함수}만 둔다. 함수는 인수 g(이 모듈 자체)를 받아
+    g.INK·g.canvas·g.save처럼 늘 g.로 읽는다(값을 복사하면 테마가 바뀌어도 옛 색이 남는다).
+    이 파일을 다시 import하지 않으므로 __main__으로 실행해도 테마 상태가 둘로 갈라지지 않는다.
+    """
+    import functools
+    import importlib.util
+    import re
+
+    g = sys.modules[__name__]
+    here = Path(__file__).resolve().parent
+    owner = {}  # 그림 이름 → 정의한 장 모듈 파일 이름(중복 보고용)
+    for path in sorted(here.glob("ch??_figures.py")):
+        m = re.fullmatch(r"ch(\d\d)_figures\.py", path.name)
+        if not m:
+            raise RuntimeError(f"{path.name}: 장 모듈 이름은 chNN_figures.py(NN은 두 자리 숫자)여야 한다")
+        spec = importlib.util.spec_from_file_location(f"_edu_figures_ch{m.group(1)}", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        table = getattr(mod, "FIGURES", None)
+        if not isinstance(table, dict):
+            raise RuntimeError(f"{path.name}: FIGURES 딕셔너리가 없다")
+        prefix = f"ch{m.group(1)}_"
+        for name, fn in table.items():
+            if not callable(fn):
+                raise RuntimeError(f"{path.name}: FIGURES[{name!r}]가 함수가 아니다")
+            if not str(name).startswith(prefix):
+                raise RuntimeError(f"{path.name}: 그림 이름 {name!r}이 {prefix}로 시작하지 않는다(파일의 장 번호와 다름)")
+            if name in FIGURES:
+                where = owner.get(name, "figures.py")
+                raise RuntimeError(f"{path.name}: 그림 이름 {name!r}이 {where}의 이름과 겹친다")
+            FIGURES[name] = functools.partial(fn, g)
+            owner[name] = path.name
+
+
+load_chapter_modules()
+
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGURES)
     for theme in THEMES:
