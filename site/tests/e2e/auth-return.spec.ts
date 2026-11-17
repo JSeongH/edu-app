@@ -106,6 +106,26 @@ const guestProgress = { pageId: 'ch01', completed: true, lastPosition: null, upd
 // 동기화가 진도 조회까지 끝날 때까지 기다린다(첫 동기화 순서: 풀이 POST → 진도 GET → 진도 POST → 풀이 GET → 진도 GET)
 const synced = (page: Page) => page.waitForResponse((r) => r.request().method() === 'GET' && r.url().includes('/rest/v1/attempts'), { timeout: 20_000 });
 
+// 로그인 복귀 페이지의 묻는 창(페이지 안의 dialog)을 지켜본다. 창이 열리면 그 글을 남긴다(페이지가 바뀌어도 남게 sessionStorage에).
+// 창이 열리지 않았으면 빈 문자열이다(묻지 않아야 하는 경로 검사용).
+async function watchAsk(page: Page) {
+	await page.addInitScript(() => {
+		const open = HTMLDialogElement.prototype.showModal;
+		HTMLDialogElement.prototype.showModal = function () {
+			sessionStorage.setItem('test:asked', this.textContent?.replace(/\s+/g, ' ') ?? '');
+			return open.call(this);
+		};
+	});
+}
+const asked = (page: Page) => page.evaluate(() => sessionStorage.getItem('test:asked') ?? '');
+// 묻는 창에서 "계정에 올리기"(accept) 또는 "이 기기에만 두기"(dismiss)를 누른다
+async function answerAsk(page: Page, choice: 'accept' | 'dismiss') {
+	const dialog = page.getByRole('dialog');
+	await expect(dialog).toBeVisible();
+	await expect(dialog).toContainText('이 기기에 로그인 전에 푼 기록이 있다');
+	await dialog.getByRole('button', { name: choice === 'accept' ? '계정에 올리기' : '이 기기에만 두기' }).click();
+}
+
 for (const choice of ['accept', 'dismiss', 'none'] as const) {
 	test(`로그인 때 기기 기록 올리기: ${choice}`, async ({ page }) => {
 		test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
@@ -115,28 +135,31 @@ for (const choice of ['accept', 'dismiss', 'none'] as const) {
 			await idb(page, 'put', 'progress:guest', [guestProgress]);
 		}
 		const posts = await fakeLogin(page);
-		let asked = '';
-		page.on('dialog', (d) => ((asked = d.message()), choice === 'accept' ? d.accept() : d.dismiss()));
+		await watchAsk(page);
 		const done = synced(page);
 		await page.goto('/auth/callback/?code=fake');
+		if (choice !== 'none') await answerAsk(page, choice);
 		await expect(page).toHaveURL(/\/settings\/$/);
 		await done;
+		// 올리기로 했으면 돌아온 페이지에서 동기화가 끝날 때 알림이 뜬다(풀이 1건 + 진도 1장)
+		if (choice === 'accept') await expect(page.locator('.edu-toast')).toContainText('로그인 전 기록 2건을 계정에 올렸다.');
 		expect(await idb(page, 'get', 'boundUser')).toBe(user);
 		const mine = ((await idb(page, 'get', `attempts:${user}`)) as { id: string }[] | undefined) ?? [];
 		const guest = ((await idb(page, 'get', 'attempts:guest')) as unknown[] | undefined) ?? [];
 		const sentGuest = posts.some((b) => b.includes(guestAttempt.id));
 		const sentCh01 = posts.some((b) => b.startsWith('/rest/v1/progress') && b.includes('ch01'));
 		if (choice === 'none') {
-			expect(asked).toBe('');
+			expect(await asked(page)).toBe('');
 			expect(mine).toEqual([]);
 		} else {
-			expect(asked).toContain('풀이 1건, 진도 1장');
+			expect(await asked(page)).toContain('풀이 1건, 진도 1장');
 		}
 		if (choice === 'accept') {
 			expect(mine.map((a) => a.id)).toEqual([guestAttempt.id]);
 			expect(guest).toEqual([]);
 			expect(sentGuest && sentCh01).toBe(true); // 동의했으니 올라간다
 		} else {
+			await expect(page.locator('.edu-toast')).toBeHidden(); // 올리지 않았으니 알림도 없다
 			if (choice === 'dismiss') expect(guest).toHaveLength(1);
 			expect(mine).toEqual([]);
 			expect(sentGuest || sentCh01).toBe(false); // 동의 없이는 풀이도 진도도 보내지 않는다
@@ -151,13 +174,13 @@ test('묻지 않는 경로에서는 로그인 전 기록을 올리지 않는다'
 	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
 	await idb(page, 'put', 'progress:guest', [guestProgress]);
 	const posts = await fakeLogin(page, true);
-	let asked = '';
-	page.on('dialog', (d) => ((asked = d.message()), d.accept()));
+	await watchAsk(page);
 	const done = synced(page);
 	await page.goto('/ai/ch01/'); // 장 끝 점수(진도 계산)와 동기화가 함께 돈다
 	await done;
 	await page.waitForTimeout(2000); // 장 점수·진도 기록이 붙고 다음 동기화까지
-	expect(asked).toBe('');
+	expect(await asked(page)).toBe('');
+	await expect(page.locator('.edu-toast')).toBeHidden(); // 배경 동기화는 알리지 않는다
 	expect(await idb(page, 'get', 'boundUser')).toBe(user);
 	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
 	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(false);
@@ -171,18 +194,18 @@ test('연결된 기기에서 다시 로그인해도 묻는다', async ({ page })
 	await idb(page, 'put', 'boundUser', user);
 	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
 	const posts = await fakeLogin(page);
-	let asked = '';
-	page.on('dialog', (d) => ((asked = d.message()), d.accept()));
+	await watchAsk(page);
 	const done = synced(page);
 	await page.goto('/auth/callback/?code=fake');
+	await answerAsk(page, 'accept');
 	await expect(page).toHaveURL(/\/settings\/$/);
 	await done;
-	expect(asked).toContain('풀이 1건');
+	expect(await asked(page)).toContain('풀이 1건');
 	expect(((await idb(page, 'get', `attempts:${user}`)) as { id: string }[]).map((a) => a.id)).toEqual([guestAttempt.id]);
 	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(true);
 });
 
-// 설정의 "로그인 전 기록 계정에 올리기": 묻는 창에서 취소했거나 놓친 기록을 나중에 올린다
+// 설정의 "계정에 올리기": 묻는 창에서 "이 기기에만 두기"를 골랐거나 놓친 기록을 나중에 올린다
 test('설정에서 로그인 전 기록을 올린다', async ({ page }) => {
 	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
 	await page.goto('/favicon.svg');
@@ -191,13 +214,37 @@ test('설정에서 로그인 전 기록을 올린다', async ({ page }) => {
 	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
 	const posts = await fakeLogin(page, true);
 	await page.goto('/settings/');
-	const button = page.getByRole('button', { name: '로그인 전 기록 계정에 올리기' });
-	await expect(page.locator('.account-guest')).toContainText('풀이 1건');
+	const button = page.getByRole('button', { name: '계정에 올리기' });
+	await expect(page.locator('.account .guest-upload')).toContainText('로그인 전 기록 1건(풀이 1건, 진도 0장)');
+	await expect(page.locator('.account-sync')).toContainText('마지막 동기화: 방금 · 안 올라간 기록 0건'); // 첫 동기화가 끝난 뒤
 	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(false); // 누르기 전에는 안 올라간다
 	await button.click();
-	await expect(page.locator('.account-msg')).toHaveText('동기화했다.');
+	await expect(page.locator('.edu-toast')).toContainText('로그인 전 기록 1건을 계정에 올렸다.');
 	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(true);
 	await expect(button).toHaveCount(0);
+	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(0);
+});
+
+// 첫 화면에도 같은 알림이 있다. 누르기 전에는 올리지 않는다.
+test('첫 화면에서 로그인 전 기록을 올린다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await page.goto('/favicon.svg');
+	await idb(page, 'put', 'boundUser', user);
+	await idb(page, 'put', 'sessionUser', user);
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	const posts = await fakeLogin(page, true);
+	const done = synced(page);
+	await page.goto('/');
+	await done;
+	await page.waitForTimeout(500);
+	const box = page.locator('.guest-upload');
+	await expect(box).toContainText('아직 계정에 안 올린 로그인 전 기록 1건');
+	await expect(page.locator('.edu-toast')).toBeHidden(); // 배경 동기화는 알리지 않는다
+	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(false);
+	await box.getByRole('button', { name: '계정에 올리기' }).click();
+	await expect(page.locator('.edu-toast')).toContainText('로그인 전 기록 1건을 계정에 올렸다.');
+	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(true);
+	await expect(box).toHaveCount(0);
 	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(0);
 });
 
@@ -209,15 +256,35 @@ test('연결된 기기에서 다시 로그인해 취소하면 올리지 않는�
 	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
 	await idb(page, 'put', 'progress:guest', [guestProgress]);
 	const posts = await fakeLogin(page);
-	let asked = '';
-	page.on('dialog', (d) => ((asked = d.message()), d.dismiss()));
+	await watchAsk(page);
 	const done = synced(page);
 	await page.goto('/auth/callback/?code=fake');
+	await answerAsk(page, 'dismiss');
 	await expect(page).toHaveURL(/\/settings\/$/);
 	await done;
-	expect(asked).toContain('풀이 1건, 진도 1장');
+	expect(await asked(page)).toContain('풀이 1건, 진도 1장');
+	await expect(page.locator('.guest-upload')).toContainText('로그인 전 기록 2건'); // 설정에서 나중에 올릴 수 있게 알린다
 	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
 	expect(((await idb(page, 'get', 'progress:guest')) as unknown[]).length).toBe(1);
+	expect(posts.some((b) => b.includes(guestAttempt.id) || (b.startsWith('/rest/v1/progress') && b.includes('ch01')))).toBe(false);
+});
+
+// 묻는 창을 Esc로 닫아도 거절과 같다: 로그인 전 풀이·진도는 그대로 남고 올라가지 않는다
+test('묻는 창을 Esc로 닫으면 올리지 않는다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await saveReturn(page, '/settings/');
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	await idb(page, 'put', 'progress:guest', [guestProgress]);
+	const posts = await fakeLogin(page);
+	const done = synced(page);
+	await page.goto('/auth/callback/?code=fake');
+	await expect(page.getByRole('dialog')).toBeVisible();
+	await page.keyboard.press('Escape');
+	await expect(page).toHaveURL(/\/settings\/$/);
+	await done;
+	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
+	expect(((await idb(page, 'get', 'progress:guest')) as unknown[]).length).toBe(1);
+	expect(((await idb(page, 'get', `attempts:${user}`)) as unknown[] | undefined) ?? []).toEqual([]);
 	expect(posts.some((b) => b.includes(guestAttempt.id) || (b.startsWith('/rest/v1/progress') && b.includes('ch01')))).toBe(false);
 });
 
@@ -228,11 +295,11 @@ test('다른 계정에 묶인 기기는 묻지 않고 거부한다', async ({ pa
 	await idb(page, 'put', 'boundUser', '00000000-0000-4000-8000-0000000000ff');
 	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
 	const posts = await fakeLogin(page);
-	let dialogs = 0;
-	page.on('dialog', (d) => (dialogs++, d.accept()));
+	await watchAsk(page);
 	await page.goto('/auth/callback/?code=fake');
 	await expect(page.locator('#msg')).toContainText('다른 계정에 연결되어 있습니다');
-	expect(dialogs).toBe(0);
+	expect(await asked(page)).toBe('');
+	await expect(page.getByRole('dialog')).toHaveCount(0);
 	expect(await idb(page, 'get', `attempts:${user}`)).toBeUndefined();
 	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
 	expect(posts).toEqual([]);

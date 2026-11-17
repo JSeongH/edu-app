@@ -1,18 +1,35 @@
-// 설정 화면의 로그인·동기화·기록 내보내기·이 기기 기록 지우기.
+// 설정 화면의 로그인·동기화 상태·기록 내보내기·이 기기 기록 지우기.
 import { useEffect, useState } from 'react';
-import { attempts, CHANGED, guestSummary, mergeGuestInto, unsentCount } from '../lib/store';
-import { forgetDevice, resolveSession, signIn, signOut, syncEnabled, syncNow } from '../lib/sync';
+import GuestUpload from './GuestUpload';
+import { requestSync, SYNC_FAILED, SYNCED } from '../lib/notice';
+import { attempts, CHANGED, currentOwner, queued, unsentCount } from '../lib/store';
+import { forgetDevice, resolveSession, signIn, signOut, syncEnabled, syncStatus } from '../lib/sync';
+
+// 마지막 동기화 시각: 방금 → N분 전 → 오늘이면 HH:MM → 그 전이면 M월 D일 HH:MM
+export function agoText(at: number | null, now = Date.now()): string {
+	if (!at) return '아직 없음';
+	const sec = Math.max(0, now - at) / 1000;
+	if (sec < 60) return '방금';
+	if (sec < 3600) return `${Math.floor(sec / 60)}분 전`;
+	const d = new Date(at);
+	const hm = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+	return d.toDateString() === new Date(now).toDateString() ? hm : `${d.getMonth() + 1}월 ${d.getDate()}일 ${hm}`;
+}
 
 export default function Account() {
 	const [user, setUser] = useState<string | null>(null);
 	const [msg, setMsg] = useState('');
 	const [count, setCount] = useState(0);
-	const [guest, setGuest] = useState({ attempts: 0, chapters: 0 });
+	const [unsent, setUnsent] = useState(0);
+	const [status, setStatus] = useState<{ at: number | null; error: string | null }>({ at: null, error: null });
+	const [, rerender] = useState(0);
 
 	useEffect(() => {
 		async function load() {
 			setCount((await attempts()).length);
-			setGuest(await guestSummary());
+			const o = await currentOwner();
+			setUnsent(o === 'guest' ? 0 : (await queued(o)).length);
+			setStatus(syncStatus());
 		}
 		if (sessionStorage.getItem('edu:wiped')) {
 			sessionStorage.removeItem('edu:wiped');
@@ -21,21 +38,21 @@ export default function Account() {
 		resolveSession().then((r) => {
 			setUser(r.user);
 			if (r.error) setMsg(r.error);
+			load();
 		});
 		load();
+		// "N분 전" 표시를 따라가게 30초마다 다시 그린다
+		const t = setInterval(() => rerender((n) => n + 1), 30_000);
 		window.addEventListener(CHANGED, load);
-		return () => window.removeEventListener(CHANGED, load);
+		window.addEventListener(SYNCED, load);
+		window.addEventListener(SYNC_FAILED, load);
+		return () => {
+			clearInterval(t);
+			window.removeEventListener(CHANGED, load);
+			window.removeEventListener(SYNCED, load);
+			window.removeEventListener(SYNC_FAILED, load);
+		};
 	}, []);
-
-	async function sync() {
-		setMsg('동기화 중…');
-		try {
-			await syncNow();
-			setMsg('동기화했다.');
-		} catch (e) {
-			setMsg(`동기화 실패: ${(e as Error).message}`);
-		}
-	}
 
 	async function exportJson() {
 		const blob = new Blob([JSON.stringify(await attempts(), null, 1)], { type: 'application/json' });
@@ -43,13 +60,6 @@ export default function Account() {
 		a.href = URL.createObjectURL(blob);
 		a.download = `edu-기록-${new Date().toISOString().slice(0, 10)}.json`;
 		a.click();
-	}
-
-	// 로그인 전에 푼 기록을 계정에 올린다(로그인할 때 묻는 창을 놓쳤거나 취소한 경우)
-	async function uploadGuest() {
-		if (!user) return;
-		await mergeGuestInto(user);
-		await sync();
 	}
 
 	async function forget() {
@@ -76,26 +86,20 @@ export default function Account() {
 				{syncEnabled() &&
 					(user ? (
 						<>
+							<p className="account-sync">
+								마지막 동기화: {agoText(status.at)} · 안 올라간 기록 {unsent}건{status.error && ` · 실패: ${status.error}`}
+							</p>
 							<div className="account-actions">
-								<button type="button" className="btn-secondary" onClick={sync}>
-									지금 동기화
-								</button>
+								{(unsent > 0 || status.error) && (
+									<button type="button" className="btn-secondary" onClick={() => requestSync('동기화했다.')}>
+										다시 시도
+									</button>
+								)}
 								<button type="button" className="btn-secondary" onClick={() => signOut().then(() => setUser(null))}>
 									로그아웃
 								</button>
 							</div>
-							{(guest.attempts > 0 || guest.chapters > 0) && (
-								<div className="account-guest">
-									<p className="account-help">
-										이 기기에 로그인 전에 푼 기록이 있다(풀이 {guest.attempts}건, 진도 {guest.chapters}장). 계정에 올리면 다른 기기에서도 이어 한다.
-									</p>
-									<div className="account-actions">
-										<button type="button" className="btn-primary" onClick={uploadGuest}>
-											로그인 전 기록 계정에 올리기
-										</button>
-									</div>
-								</div>
-							)}
+							<GuestUpload detail />
 						</>
 					) : (
 						<>

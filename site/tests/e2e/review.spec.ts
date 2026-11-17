@@ -51,6 +51,42 @@ test('오늘 복습 진행 표시와 다 푼 뒤 다음 복습일', async ({ pag
 	await expect(progress).toContainText('오늘 복습을 마쳤다. 다음 복습은');
 });
 
+// 서울 날짜(YYYY-MM-DD)와 "M월 D일" 표기(src/lib/srs.ts와 같은 규칙)
+const seoulDay = (t: number) => new Date(t + 9 * 3_600_000).toISOString().slice(0, 10);
+const koDay = (day: string) => {
+	const [, m, d] = day.split('-').map(Number);
+	return `${m}월 ${d}일`;
+};
+
+test('오늘 푼 문제 탭: 결과·다음 복습일·장 링크', async ({ page }) => {
+	// ch01-i01은 오늘 틀렸다가 다시 맞혔다(마지막 결과만 보인다). ch01-i02는 어제 풀어 오늘 목록에 없다.
+	const now = Date.now();
+	// ch01-i03은 오늘 풀었지만 지금과 다른 판(rev 2)이라 세지 않는다(QA-02: 고친 문항에 옛 판 결과를 보이지 않는다)
+	await seed(page, [
+		row('ch01-i01', false, new Date(now - 60_000).toISOString()),
+		row('ch01-i01', true, new Date(now).toISOString()),
+		row('ch01-i02', true, daysAgo(1)),
+		{ ...row('ch01-i03', true, new Date(now).toISOString()), rev: 2 },
+	]);
+	await page.goto('/review/');
+	const tab = page.getByRole('button', { name: '오늘 푼 문제 1' });
+	await expect(tab).toHaveAttribute('aria-pressed', 'false');
+	await tab.click();
+	await expect(tab).toHaveAttribute('aria-pressed', 'true');
+	await expect(page.locator('[data-qid="ch01-i01"]')).toBeVisible();
+	await expect(page.locator('[data-qid="ch01-i02"]')).toHaveCount(0);
+	await expect(page.locator('[data-qid="ch01-i03"]')).toHaveCount(0);
+	// 첫 풀이가 오늘이면 다음 복습은 내일이다(간격 반복 규칙 그대로)
+	const tomorrow = koDay(seoulDay(now + 86_400_000));
+	await expect(page.locator('.review-done')).toHaveText(`맞힘 · 다음 복습 ${tomorrow}`);
+	const chapter = page.locator('.review-chapter');
+	await expect(chapter).toHaveText('1장 · AI의 흐름');
+	await expect(chapter).toHaveAttribute('href', '/ai/ch01/');
+	// 장 표시는 다른 탭에도 있다
+	await page.getByRole('button', { name: /^오답노트/ }).click();
+	await expect(page.locator('.review-chapter').first()).toHaveText('1장 · AI의 흐름');
+});
+
 test('장을 다시 열면 이미 푼 문항에 이전 결과가 보인다', async ({ page }) => {
 	await seed(page, [row('ch01-i01', false, daysAgo(1))]);
 	await page.goto('/ai/ch01/');

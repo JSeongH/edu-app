@@ -68,7 +68,7 @@
 .quiz-blank { display: flex; gap: 0.5rem; align-items: center; margin: 0.75rem 0; flex-wrap: wrap; }
 .quiz-blank input { min-height: 44px; padding: 0 0.75rem; flex: 1 1 12rem; min-width: 0; border: 1px solid var(--sl-color-gray-4); border-radius: 0.375rem; background: var(--sl-color-bg); color: var(--sl-color-white); font: inherit; }
 /* Starlight 기본 버튼(sl-link-button)과 같은 색 조합: 라이트·다크 모두 대비 4.5:1 이상 */
-.quiz button, .review-tabs button, .update-toast button {
+.quiz button, .review-tabs button, .update-toast button, .edu-toast button {
 	min-height: 44px; padding: 0 1.1rem; border-radius: 0.375rem; border: 1px solid var(--sl-color-text-accent);
 	background: var(--sl-color-text-accent); color: var(--sl-color-black); font: inherit; font-weight: 600; cursor: pointer;
 }
@@ -112,6 +112,15 @@
 .quiz-last.ok { color: var(--edu-ok); }
 .quiz-last.no { color: var(--edu-no); }
 .review-left { margin: 0 0 0.25rem; font-size: var(--sl-text-sm); color: var(--edu-ok); }
+/* 문항마다 어느 장인지(그 장으로 가는 링크), 오늘 푼 문제 탭의 결과·다음 복습일 */
+.review-chapter { display: inline-block; margin: 1rem 0 0.25rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); min-height: 24px; }
+.review-done { margin: 0 0 0.25rem; font-size: var(--sl-text-sm); font-weight: 600; }
+.review-done.ok { color: var(--edu-ok); }
+.review-done.no { color: var(--edu-no); }
+/* 로그인 뒤 아직 계정에 안 올린 로그인 전 기록 알림(첫 화면·설정) */
+.guest-upload { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 0 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--sl-color-accent); border-radius: 0.5rem; background: var(--sl-color-bg-nav); }
+.guest-upload p { margin: 0; flex: 1 1 16rem; font-size: var(--sl-text-sm); color: var(--sl-color-white); }
+.guest-upload button { min-height: 36px; padding: 0.35rem 0.9rem; border-radius: 0.375rem; border: 1px solid var(--sl-color-text-accent); background: var(--sl-color-text-accent); color: var(--sl-color-black); font: inherit; font-size: var(--sl-text-sm); font-weight: 600; cursor: pointer; }
 /* 설정: 버튼은 작게, 로그인만 강조 */
 .account { display: grid; gap: 1rem; }
 .account-card { border: 1px solid var(--sl-color-gray-5); border-radius: 0.5rem; padding: 1rem 1.25rem; }
@@ -120,6 +129,7 @@
 .account-status { color: var(--sl-color-white); }
 .account-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.5rem; }
 .account-msg { margin: 0; font-size: var(--sl-text-sm); min-height: 1.2em; }
+.account-sync { margin: 0 0 0.75rem; font-size: var(--sl-text-sm); color: var(--sl-color-white); }
 .account button { min-height: 36px; padding: 0.35rem 0.9rem; border-radius: 0.375rem; font: inherit; font-size: var(--sl-text-sm); font-weight: 600; cursor: pointer; }
 .account .btn-primary { border: 1px solid var(--sl-color-text-accent); background: var(--sl-color-text-accent); color: var(--sl-color-black); }
 .account .btn-secondary { border: 1px solid var(--sl-color-gray-4); background: transparent; color: var(--sl-color-white); }
@@ -133,6 +143,12 @@
 /* 새 버전 안내 */
 .update-toast { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 100; display: flex; gap: 1rem; align-items: center; justify-content: space-between; max-width: 28rem; margin-inline: auto; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-accent); box-shadow: var(--sl-shadow-lg); }
 .update-toast[hidden] { display: none; }
+/* 동기화 결과 알림: 새 버전 안내와 같은 모양, 같은 자리 */
+.edu-toast { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 100; display: flex; gap: 1rem; align-items: center; justify-content: space-between; max-width: 28rem; margin-inline: auto; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--sl-color-gray-6); border: 1px solid var(--sl-color-accent); box-shadow: var(--sl-shadow-lg); color: var(--sl-color-white); }
+.edu-toast[hidden] { display: none; }
+.edu-toast-actions { display: flex; gap: 0.5rem; flex: none; }
+.edu-toast .btn-close { background: transparent; color: var(--sl-color-white); border-color: var(--sl-color-gray-4); }
+.edu-toast button[hidden] { display: none; }
 
 /* 인터랙티브 그림 */
 .interactive { margin: 1.5rem 0; }

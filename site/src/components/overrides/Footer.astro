@@ -17,6 +17,57 @@ import SyncAgent from '../SyncAgent';
 	<span>새 버전이 있다.</span>
 	<button type="button">새로고침</button>
 </div>
+<!-- 동기화 결과 알림(src/lib/notice.ts). 성공은 4초 뒤 사라지고, 실패는 다시 시도·닫기를 누를 때까지 남는다.
+     화면 낭독은 늘 있는 빈 영역(.edu-toast-live)이 맡는다. 숨겨 둔 영역을 보이면서 글을 넣으면 첫 알림을 놓칠 수 있다. -->
+<p class="edu-toast-live sr-only" role="status" aria-live="polite"></p>
+<div class="edu-toast" hidden>
+	<span class="edu-toast-text"></span>
+	<span class="edu-toast-actions">
+		<button type="button" data-retry hidden>다시 시도</button>
+		<button type="button" data-close class="btn-close">닫기</button>
+	</span>
+</div>
+
+<script>
+	import { clearNotice, hasNotice, SYNC_FAILED, SYNC_REQUEST, SYNCED, takeNotice, TOAST } from '../../lib/notice';
+
+	const note = document.querySelector<HTMLElement>('.edu-toast')!;
+	const noteText = note.querySelector<HTMLElement>('.edu-toast-text')!;
+	const noteRetry = note.querySelector<HTMLButtonElement>('[data-retry]')!;
+	let noteTimer: ReturnType<typeof setTimeout> | undefined;
+	const live = document.querySelector<HTMLElement>('.edu-toast-live')!;
+	function showNote(text: string, retry: boolean) {
+		clearTimeout(noteTimer);
+		note.hidden = false;
+		noteText.textContent = text;
+		// 같은 글이 다시 와도 읽히게 비운 뒤 다음 그리기에서 넣는다
+		live.textContent = '';
+		requestAnimationFrame(() => (live.textContent = text));
+		noteRetry.hidden = !retry;
+		if (!retry) noteTimer = setTimeout(() => (note.hidden = true), 4000);
+	}
+	window.addEventListener(TOAST, (e) => {
+		const d = (e as CustomEvent<{ text: string; retry?: boolean }>).detail;
+		showNote(d.text, !!d.retry);
+	});
+	// 예약한 알림이 있을 때만 띄운다(평소 배경 동기화는 조용히 끝난다). 실패하면 알림은 남겨 두어 다시 시도 뒤 성공할 때 띄운다.
+	window.addEventListener(SYNCED, () => {
+		const t = takeNotice();
+		if (t) showNote(t, false);
+	});
+	window.addEventListener(SYNC_FAILED, () => {
+		if (hasNotice()) showNote('올리지 못했다.', true);
+	});
+	noteRetry.addEventListener('click', () => {
+		note.hidden = true;
+		window.dispatchEvent(new Event(SYNC_REQUEST));
+	});
+	// 닫으면 예약한 알림도 버린다. 남겨 두면 다음 배경 동기화가 실패할 때 닫은 알림이 다시 뜬다(대기열은 그대로 남아 나중에 올라간다).
+	note.querySelector('[data-close]')!.addEventListener('click', () => {
+		note.hidden = true;
+		clearNotice();
+	});
+</script>
 
 <script>
 	// Starlight 검색 버튼은 aria-label("검색")이 화면 글자("검색 Ctrl K")와 달라 WCAG 2.5.3에 걸린다.

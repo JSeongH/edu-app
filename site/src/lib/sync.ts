@@ -1,5 +1,6 @@
 // Supabase 로그인(GitHub, PKCE)과 기록 동기화. 환경변수가 없으면 기기 저장만 한다.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { clearNotice, SYNC_FAILED, SYNCED } from './notice';
 import type { Attempt } from './srs';
 import { absorb, bindTo, boundUser, clearDevice, freezeDevice, guestSummary, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
 
@@ -58,7 +59,35 @@ export async function forgetDevice() {
 		for (const k of Object.keys(localStorage)) if (k.startsWith(prefix)) localStorage.removeItem(k);
 	}
 	sessionStorage.removeItem('returnTo');
+	localStorage.removeItem(LAST_SYNC);
+	clearNotice();
 	await clearDevice();
+}
+
+// 마지막으로 끝까지 동기화한 시각(localStorage, 페이지를 옮겨도 남는다)과 마지막 실패 이유(이 페이지 안에서만).
+// 설정 화면의 "마지막 동기화" 표시가 읽는다. 끝나면 SYNCED, 실패하면 SYNC_FAILED(detail: 이유)를 낸다.
+const LAST_SYNC = 'edu-last-sync';
+let lastError: string | null = null;
+export function syncStatus(): { at: number | null; error: string | null } {
+	let at: number | null = null;
+	try {
+		const v = Number(localStorage.getItem(LAST_SYNC));
+		if (v > 0) at = v;
+	} catch {}
+	return { at, error: lastError };
+}
+function noteSynced() {
+	lastError = null;
+	try {
+		localStorage.setItem(LAST_SYNC, String(Date.now()));
+	} catch {}
+	window.dispatchEvent(new Event(SYNCED));
+}
+// 서버 오류(PostgREST)는 message가 없거나 본문 그대로일 수 있다. 글이 없으면 일반 문구로 둔다.
+function noteFailed(e: unknown) {
+	const m = (e as { message?: unknown })?.message;
+	lastError = typeof m === 'string' && m.trim() ? m : '서버 오류';
+	window.dispatchEvent(new CustomEvent(SYNC_FAILED, { detail: lastError }));
 }
 
 // 세션을 확인하고 기기 묶임 규칙을 적용한다. 다른 계정이면 로그아웃시킨다.
@@ -91,7 +120,13 @@ export async function resolveSession(askMerge?: (g: GuestSummary) => boolean | P
 }
 
 const BATCH = 100;
-const isDailyLimit = (e: { message?: string }) => !!e.message?.includes('attempts daily limit exceeded');
+// 서버 한도: 하루 1,000개(0002_limits.sql), 계정 전체 50,000개(0003_total_limit.sql). 걸리면 남은 풀이는 대기열에 둔다.
+const LIMIT_TEXT = {
+	daily: '하루에 올릴 수 있는 풀이 수(1,000개)를 넘었다. 남은 기록은 내일 다시 올린다.',
+	total: '이 계정에 저장할 수 있는 풀이 수(50,000개)를 넘었다. 남은 기록은 이 기기에만 남는다.',
+};
+const limitOf = (e: { message?: string }): keyof typeof LIMIT_TEXT | null =>
+	e.message?.includes('attempts daily limit exceeded') ? 'daily' : e.message?.includes('attempts total limit exceeded') ? 'total' : null;
 
 // 서버는 한 번에 최대 1,000행만 돌려준다(Supabase 기본 Max rows). 키 순서로 나눠 받아 전부 모은다.
 // 건너뛰기(offset) 대신 마지막 키 다음부터 받는다. 받는 사이 다른 기기가 행을 넣어도 밀리거나 빠지지 않는다.
@@ -128,24 +163,37 @@ export function syncNow(): Promise<void> {
 		again = true;
 		return running;
 	}
-	running = doSync().finally(() => {
-		running = null;
-		if (again) {
-			again = false;
-			syncNow().catch(() => {});
-		}
-	});
+	// 끝까지 돌았고 다시 돌 것이 없을 때만 "동기화했다"로 친다(한 번 더 돌 때는 그 뒤에 알린다)
+	running = doSync()
+		.then(
+			(ran) => {
+				if (ran && !again) noteSynced();
+			},
+			(e) => {
+				noteFailed(e);
+				throw e;
+			},
+		)
+		.finally(() => {
+			running = null;
+			if (again) {
+				again = false;
+				syncNow().catch(() => {});
+			}
+		});
 	return running;
 }
 
-async function doSync() {
+// 반환값: 서버와 끝까지 주고받았는지(설정이 없거나 오프라인·로그아웃이면 false)
+async function doSync(): Promise<boolean> {
 	const sb = supabase();
-	if (!sb || !navigator.onLine) return;
+	if (!sb || !navigator.onLine) return false;
 	const { user } = await resolveSession();
-	if (!user) return;
+	if (!user) return false;
 
-	// 나눠 보내고 성공한 묶음만 보낸 것으로 친다. 서버 하루 한도(0002_limits.sql)에 걸리면 남은 풀이는 대기열에 두고
+	// 나눠 보내고 성공한 묶음만 보낸 것으로 친다. 서버 한도에 걸리면 남은 풀이는 대기열에 두고
 	// 진도·조회는 계속한다. 한 번에 다 보내면 한도를 넘는 순간 묶음 전체가 되돌아가 매번 실패한다.
+	let limited: keyof typeof LIMIT_TEXT | null = null;
 	const out = await queued(user);
 	for (let i = 0; i < out.length; i += BATCH) {
 		const part = out.slice(i, i + BATCH);
@@ -159,7 +207,7 @@ async function doSync() {
 			answered_at: a.answeredAt,
 		}));
 		const { error } = await sb.from('attempts').upsert(rows, { onConflict: 'id', ignoreDuplicates: true });
-		if (error && isDailyLimit(error)) break;
+		if (error && (limited = limitOf(error))) break;
 		if (error) throw error;
 		await markSent(user, part.map((a) => a.id));
 	}
@@ -201,4 +249,7 @@ async function doSync() {
 		updatedAt: r.updated_at,
 	}));
 	await absorb(user, remote, remoteProgress);
+	// 한도 때문에 다 올리지 못했으면 "동기화했다"로 치지 않는다(진도·받기는 위에서 끝냈다). 설정의 상태 줄에 이유가 보인다.
+	if (limited) throw new Error(LIMIT_TEXT[limited]);
+	return true;
 }

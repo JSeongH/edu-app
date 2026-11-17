@@ -1,5 +1,6 @@
 ---
 // GitHub 로그인 복귀(PKCE). code를 세션으로 바꾼 뒤 로그인 전 페이지로 돌아간다. 서비스 워커는 이 경로를 처리하지 않는다.
+// 이 기기에 로그인 전에 푼 기록이 있으면 페이지 안의 대화 상자(dialog)로 계정에 올릴지 묻는다. 묻기 전에는 아무것도 올리지 않는다.
 ---
 
 <html lang="ko">
@@ -11,13 +12,34 @@
 	</head>
 	<body>
 		<p id="msg" role="status">로그인 중…</p>
+		<dialog id="ask" aria-labelledby="ask-title" aria-describedby="ask-text">
+			<form method="dialog">
+				<h1 id="ask-title">로그인 전 기록을 계정에 올릴까</h1>
+				<p id="ask-text"></p>
+				<p>올리면 어느 기기에서든 이어 한다. 올리지 않으면 이 기기에만 남고, 나중에 첫 화면이나 설정에서 올릴 수 있다.</p>
+				<div class="ask-actions">
+					<button type="submit" value="yes" class="primary">계정에 올리기</button>
+					<button type="submit" value="no">이 기기에만 두기</button>
+				</div>
+			</form>
+		</dialog>
 		<script>
+			import { planNotice } from '../../lib/notice';
 			import { resolveSession, safeReturn, supabase } from '../../lib/sync';
 			// 한 번 읽으면 지운다. 남겨 두면 나중의 로그인이 엉뚱한 페이지로 돌아간다.
 			const back = safeReturn(sessionStorage.getItem('returnTo'), location.origin);
 			sessionStorage.removeItem('returnTo');
 			const msg = document.getElementById('msg')!;
+			const ask = document.getElementById('ask') as HTMLDialogElement;
 			const params = new URLSearchParams(location.search);
+			// "계정에 올리기"만 참. 닫거나(Esc) "이 기기에만 두기"면 거짓이고 로그인 전 기록은 그대로 둔다.
+			function askMerge(g: { attempts: number; chapters: number }): Promise<boolean> {
+				document.getElementById('ask-text')!.textContent = `이 기기에 로그인 전에 푼 기록이 있다(풀이 ${g.attempts}건, 진도 ${g.chapters}장).`;
+				return new Promise((resolve) => {
+					ask.addEventListener('close', () => resolve(ask.returnValue === 'yes'), { once: true });
+					ask.showModal();
+				});
+			}
 			async function run() {
 				const sb = supabase();
 				const code = params.get('code');
@@ -25,13 +47,12 @@
 				const { error } = await sb.auth.exchangeCodeForSession(code);
 				if (error) throw error;
 				// 이 기기에 로그인 전에 푼 기록이 있으면 계정에 올릴지 묻는다(로그인할 때마다)
-				const r = await resolveSession(
-					(g) =>
-						confirm(
-							`이 기기에 로그인 전에 푼 기록이 있다(풀이 ${g.attempts}건, 진도 ${g.chapters}장).\n\n` +
-								'[확인] 계정에 올려 어느 기기에서든 이어 한다.\n[취소] 올리지 않는다. 이 기기에만 남고, 나중에 설정에서 올릴 수 있다.',
-						),
-				);
+				const r = await resolveSession(async (g) => {
+					const ok = await askMerge(g);
+					// 올리기로 했으면 돌아간 페이지에서 동기화가 끝날 때 알린다
+					if (ok) planNotice(`로그인 전 기록 ${g.attempts + g.chapters}건을 계정에 올렸다.`);
+					return ok;
+				});
 				if (r.error) throw new Error(r.error);
 			}
 			run()
@@ -44,5 +65,44 @@
 					document.body.append(a);
 				});
 		</script>
+		<style>
+			body {
+				font-family: system-ui, sans-serif;
+				margin: 2rem 1rem;
+				line-height: 1.5;
+			}
+			dialog {
+				max-width: 28rem;
+				border: 1px solid #888;
+				border-radius: 0.5rem;
+				padding: 1.25rem 1.5rem;
+			}
+			dialog h1 {
+				font-size: 1.2rem;
+				margin: 0 0 0.75rem;
+			}
+			.ask-actions {
+				display: flex;
+				gap: 0.5rem;
+				flex-wrap: wrap;
+				margin-top: 1rem;
+			}
+			.ask-actions button {
+				min-height: 44px;
+				padding: 0 1rem;
+				border-radius: 0.375rem;
+				border: 1px solid #333;
+				background: #fff;
+				color: #111;
+				font: inherit;
+				font-weight: 600;
+				cursor: pointer;
+			}
+			.ask-actions .primary {
+				background: #1b1f3b;
+				border-color: #1b1f3b;
+				color: #fff;
+			}
+		</style>
 	</body>
 </html>
