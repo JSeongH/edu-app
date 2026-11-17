@@ -12,8 +12,10 @@
 	<body>
 		<p id="msg" role="status">로그인 중…</p>
 		<script>
-			import { resolveSession, supabase } from '../../lib/sync';
-			const back = sessionStorage.getItem('returnTo') || '/settings/';
+			import { resolveSession, safeReturn, supabase } from '../../lib/sync';
+			// 한 번 읽으면 지운다. 남겨 두면 나중의 로그인이 엉뚱한 페이지로 돌아간다.
+			const back = safeReturn(sessionStorage.getItem('returnTo'), location.origin);
+			sessionStorage.removeItem('returnTo');
 			const msg = document.getElementById('msg')!;
 			const params = new URLSearchParams(location.search);
 			async function run() {

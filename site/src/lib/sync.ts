@@ -22,6 +22,23 @@ export async function signIn() {
 	await sb.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: `${location.origin}/auth/callback/` } });
 }
 
+// 로그인 뒤 돌아갈 주소. 같은 사이트의 경로(`/`로 시작, `//`·`/\` 아님)만 받고, 아니면 설정 페이지로 간다.
+// 브라우저는 `\`를 `/`로 읽으므로 `/\evil.com`도 다른 사이트 주소가 된다. 로그인 복귀 페이지로 다시 가는 것도 막는다.
+// 돌려줄 값은 정규화한 뒤의 문자열이다. `/.//evil.com`은 정규화하면 `//evil.com`이 되므로 결과를 다시 검사한다.
+export function safeReturn(raw: string | null, origin: string): string {
+	const fallback = '/settings/';
+	const local = (s: string) => s.startsWith('/') && !s.startsWith('//') && !s.startsWith('/\\');
+	if (!raw || !local(raw)) return fallback;
+	try {
+		const u = new URL(raw, origin);
+		const out = u.pathname + u.search + u.hash;
+		if (u.origin !== origin || !local(out) || new URL(out, origin).origin !== origin || u.pathname.startsWith('/auth/')) return fallback;
+		return out;
+	} catch {
+		return fallback;
+	}
+}
+
 export async function signOut() {
 	await supabase()?.auth.signOut();
 	await setSessionUser(null);
