@@ -43,6 +43,12 @@ export default function Account() {
 		a.click();
 	}
 
+	// 만 14세 미만은 계정 정보 수집에 법정대리인 동의가 필요하므로 로그인 전에 확인한다(개인정보 처리 안내)
+	function login() {
+		if (!confirm('만 14세 이상입니까?\n\n로그인하면 GitHub 계정 정보와 이 기기의 풀이 기록·진도가 서버(일본)에 저장된다. 만 14세 미만은 로그인하지 말고 기기 저장만으로 쓴다.')) return;
+		signIn();
+	}
+
 	async function forget() {
 		const unsent = await unsentCount();
 		const warn = unsent ? `
@@ -77,11 +83,14 @@ export default function Account() {
 					) : (
 						<>
 							<div className="account-actions">
-								<button type="button" className="btn-primary" onClick={signIn}>
+								<button type="button" className="btn-primary" onClick={login}>
 									GitHub으로 로그인
 								</button>
 							</div>
-							<p className="account-help">로그인하면 다른 기기와 기록을 맞춘다. 처음 로그인한 계정에 이 기기가 연결된다.</p>
+							<p className="account-help">
+								로그인하면 다른 기기와 기록을 맞춘다. 처음 로그인한 계정에 이 기기가 연결되고, 이 기기에 있던 풀이 기록과 진도도 계정으로 올라간다.
+								만 14세 미만은 로그인하지 않는다. <a href="/privacy/">개인정보 처리 안내</a>
+							</p>
 						</>
 					))}
 				<p className="account-msg" role="status">

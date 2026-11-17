@@ -33,7 +33,8 @@ test('og:locale은 ko_KR 하나', async ({ page }) => {
 test('og:image는 절대 주소의 1200×630 PNG', async ({ page, request }) => {
 	await page.goto('/ai/ch04/');
 	const src = await page.locator('meta[property="og:image"]').getAttribute('content');
-	expect(src).toMatch(/^https?:\/\/[^/]+\/og\.png$/);
+	// 빌드에 쓴 site와 같은 출처여야 한다(SITE_URL로 빌드했으면 그 주소, 아니면 미리보기 주소)
+	expect(src).toBe(new URL('/og.png', process.env.SITE_URL || page.url()).href);
 	expect(await page.locator('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
 	const res = await request.get(new URL(src!).pathname);
 	expect(res.headers()['content-type']).toContain('image/png');
@@ -46,7 +47,7 @@ test('사이트 이름과 처음 화면의 WebSite 구조화 데이터', async (
 	await page.goto('/');
 	const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
 	expect(ld).toMatchObject({ '@context': 'https://schema.org', '@type': 'WebSite', name: '복습 노트', inLanguage: 'ko-KR' });
-	expect(new URL(ld.url).pathname).toBe('/');
+	expect(ld.url).toBe(new URL('/', process.env.SITE_URL || page.url()).href);
 	expect(ld).not.toHaveProperty('author');
 	await page.goto('/ai/ch04/');
 	expect(await page.locator('script[type="application/ld+json"]').count()).toBe(0);

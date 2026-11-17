@@ -61,3 +61,22 @@ for (const [saved, expected] of cases) {
 		expect(await page.evaluate(() => sessionStorage.getItem('returnTo'))).toBeNull();
 	});
 }
+
+// 로그인 전에 만 14세 이상인지 묻는다. 취소하면 GitHub 인증으로 가지 않는다(개인정보 처리 안내 OPS-06).
+test('로그인은 연령 확인 뒤에만 시작한다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	const authorize: string[] = [];
+	await page.route(`${supabaseUrl}/auth/v1/authorize**`, (route) => (authorize.push(route.request().url()), route.abort()));
+	await page.goto('/settings/');
+	await expect(page.locator('.account-help', { hasText: '만 14세 미만은 로그인하지 않는다' })).toContainText('이 기기에 있던 풀이 기록과 진도도 계정으로 올라간다');
+	let text = '';
+	page.once('dialog', (d) => ((text = d.message()), d.dismiss()));
+	await page.getByRole('button', { name: 'GitHub으로 로그인' }).click();
+	await expect.poll(() => text).toContain('만 14세 이상');
+	await page.waitForTimeout(500);
+	expect(authorize).toEqual([]);
+	page.once('dialog', (d) => d.accept());
+	await page.getByRole('button', { name: 'GitHub으로 로그인' }).click();
+	await expect.poll(() => authorize.length).toBe(1);
+	expect(authorize[0]).toContain('provider=github');
+});
