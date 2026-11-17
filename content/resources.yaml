@@ -20,12 +20,20 @@
   check: FashionMNIST/raw
   used_by: [ch12, ch15, ch19]
 
-- id: nsmc
+- id: nsmc-train
   kind: dataset
-  source: https://github.com/e9t/nsmc (ratings_train.txt, ratings_test.txt)
-  size_mb: 19.5  # 실측(HEAD, 2026-11-17): 14,628,807 + 4,893,335바이트
+  source: https://raw.githubusercontent.com/e9t/nsmc/master/ratings_train.txt
+  size_mb: 14.6  # 실측(HEAD와 받은 파일, 2026-11-18): 14,628,807바이트, 150,000건
   license: CC0 1.0 (저장소 README가 명시)
   check: nsmc/ratings_train.txt
+  used_by: [ch13]
+
+- id: nsmc-test
+  kind: dataset
+  source: https://raw.githubusercontent.com/e9t/nsmc/master/ratings_test.txt
+  size_mb: 4.9  # 실측(HEAD와 받은 파일, 2026-11-18): 4,893,335바이트, 50,000건
+  license: CC0 1.0 (저장소 README가 명시)
+  check: nsmc/ratings_test.txt
   used_by: [ch13]
 
 - id: ko-wiki-docs
