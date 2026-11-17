@@ -1,0 +1,493 @@
+# 12장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch12-i01
+  rev: 2
+  placement: inline
+  section: 12-2
+  objective: 2
+  type: predict
+  difficulty: 1
+  prompt: 28×28 이미지를 편 784개 값을 받는 층 `nn.Linear(784, 64)`(절편 있음, 기본값)의 매개변수 수를 센다. 아래 코드의 출력은?
+  code: |
+    from torch import nn
+    layer = nn.Linear(784, 64)
+    print(sum(p.numel() for p in layer.parameters()))
+  choices:
+  - '50176'
+  - '50960'
+  - '50240'
+  - '100480'
+  answer: 2
+  explanation: |
+    가중치는 출력 64개 각각이 입력 784개와 연결되어 $784 \times 64 = 50176$개이고, 절편은 출력마다 하나라 64개다. 합은 $50176 + 64 = 50240$이다.
+    오답 해설: 50176은 절편을 빠뜨렸다. 50960은 절편을 출력 수(64)가 아니라 입력 수(784)만큼 더한 값이다. 100480은 12-2절 본문의 `Linear(784, 128)`일 때의 값으로, 출력 수가 다르다.
+  source:
+    quote: 절편 128개까지 더하면 첫 층 `Linear(784, 128)`의 매개변수는 784×128 + 128 = 100,480개다.
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.Linear.html
+
+- id: ch12-i02
+  rev: 1
+  placement: inline
+  section: 12-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: '절편 없는 3×3 커널 `[[1, 0, -1], [1, 0, -1], [1, 0, -1]]`을 입력의 3×3 구역 `[[2, 0, 1], [3, 1, 0], [1, 2, 2]]`에 겹친다. 이 장의 합성곱(PyTorch처럼 커널을 뒤집지 않음)으로 구한 출력 한 칸의 값은?'
+  choices:
+  - '-3'
+  - '12'
+  - '3'
+  - '9'
+  answer: 2
+  explanation: |
+    겹친 칸끼리 곱해 모두 더한다. 왼쪽 열은 $(2 + 3 + 1) \times 1 = 6$, 가운데 열은 $\times 0$이라 0, 오른쪽 열은 $(1 + 0 + 2) \times (-1) = -3$이므로 합은 3이다.
+    오답 해설: −3은 커널을 좌우로 뒤집어 계산한 값으로, 수학의 합성곱 정의다. 딥러닝 라이브러리의 합성곱은 뒤집지 않는다. 12는 커널을 곱하지 않고 구역의 9칸을 그냥 더한 값이다. 9는 음수 곱을 빼지 않고 양쪽 열의 합 6과 3을 더한 값이다.
+  source:
+    quote: '**합성곱**(convolution)은 작은 가중치 격자를 입력 위에 겹쳐 놓고, 겹친 칸끼리 곱해 모두 더한 값을 출력 한 칸으로 삼는 계산이다.'
+
+- id: ch12-i03
+  rev: 1
+  placement: inline
+  section: 12-3
+  objective: 2
+  type: predict
+  difficulty: 1
+  prompt: 5×5 입력에 3×3 커널을 패딩 1(양쪽 각각), 스트라이드 2로 적용한다. 아래 코드의 출력은?
+  code: |
+    import torch
+    import torch.nn.functional as F
+    x = torch.zeros(1, 1, 5, 5)
+    k = torch.zeros(1, 1, 3, 3)
+    print(tuple(F.conv2d(x, k, stride=2, padding=1).shape))
+  choices:
+  - '(1, 1, 2, 2)'
+  - '(1, 1, 3, 3)'
+  - '(1, 1, 5, 5)'
+  - '(1, 1, 4, 4)'
+  answer: 1
+  explanation: |
+    출력 크기 식 $\lfloor (n + 2p - k) / s \rfloor + 1$에 $n = 5$, $k = 3$, $p = 1$, $s = 2$를 넣으면 $\lfloor 4 / 2 \rfloor + 1 = 3$이다. 배치·채널 축은 그대로 1이라 `(1, 1, 3, 3)`이다.
+    오답 해설: `(1, 1, 2, 2)`는 패딩을 빼고 계산한 패딩 0·스트라이드 2의 결과다. `(1, 1, 5, 5)`는 스트라이드를 1로 본 패딩 1의 결과다. `(1, 1, 4, 4)`는 패딩을 붙인 길이 7을 스트라이드 2로 나눠 올림한 값으로, 커널 크기를 빼지 않았다.
+  source:
+    quote: 입력 크기 $n$, 커널 크기 $k$, 패딩 $p$(양쪽 각각), 스트라이드 $s$이면 출력 크기는 다음과 같다(유도는 12-11절).
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.functional.conv2d.html
+
+- id: ch12-i04
+  rev: 1
+  placement: inline
+  section: 12-4
+  objective: 3
+  type: predict
+  difficulty: 1
+  prompt: 배치 16장, 채널 8개, 28×28 특성 맵을 `nn.MaxPool2d(2)`에 넣는다. 아래 코드의 출력은?
+  code: |
+    import torch
+    from torch import nn
+    print(tuple(nn.MaxPool2d(2)(torch.zeros(16, 8, 28, 28)).shape))
+  choices:
+  - '(16, 8, 14, 14)'
+  - '(16, 8, 27, 27)'
+  - '(16, 4, 14, 14)'
+  - '(16, 8, 7, 7)'
+  answer: 0
+  explanation: |
+    `MaxPool2d(2)`는 2×2 창을 겹치지 않게(스트라이드 기본값 = 창 크기 2) 옮긴다. 채널마다 따로 적용하므로 배치(16)와 채널(8)은 그대로이고 높이·너비만 28에서 14로 절반이 된다.
+    오답 해설: 27×27은 스트라이드를 1로 보고 창을 한 칸씩 옮긴 경우다. 채널 수는 풀링으로 바뀌지 않는다. 7×7은 풀링을 두 번 적용한 결과로, "넓이가 4분의 1"을 한 변이 4분의 1로 잘못 읽은 것이다.
+  source:
+    quote: 채널마다 따로 적용하므로 채널 수(8)와 배치 수(64)는 그대로이고, 높이·너비만 절반(28 → 14)이 된다.
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.MaxPool2d.html
+
+- id: ch12-i05
+  rev: 1
+  placement: inline
+  section: 12-4
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: '`nn.MaxPool2d(2)` 층에는 학습 매개변수가 없으므로, 옵티마이저가 이 층에서 갱신할 값은 없다.'
+  answer: true
+  explanation: |
+    풀링은 창에서 최댓값을 고르는 정해진 규칙만 적용하므로 학습 매개변수가 없다. 본문에서 `pool.parameters()`의 원소 수를 세면 0이었고, 이 장 CNN의 층별 매개변수 수에서도 `MaxPool2d`는 0이다. 옵티마이저가 갱신하는 것은 합성곱 층과 `Linear`의 가중치·절편이다.
+  source:
+    quote: '**풀링에는 학습 매개변수가 없다.** 정해진 규칙(최댓값)만 적용한다.'
+
+- id: ch12-i06
+  rev: 1
+  placement: inline
+  section: 12-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 범주 3개 다중 분류에서 이진 분류 습관대로 정답을 `(B, 1)` float으로 만들어 `nn.CrossEntropyLoss`에 넘겼다. 아래 코드의 출력은?
+  code: |
+    import torch
+    from torch import nn
+    z = torch.tensor([[2.0, 0.5, -1.0], [0.1, 0.2, 3.0]])   # 점수 (B=2, K=3)
+    y = torch.tensor([[0.0], [2.0]])                         # (B, 1) float
+    try:
+        nn.CrossEntropyLoss()(z, y)
+        print("정상")
+    except Exception as e:
+        print(type(e).__name__)
+  choices:
+  - 정상
+  - ValueError
+  - RuntimeError
+  - TypeError
+  answer: 2
+  explanation: |
+    다중 분류의 정답은 범주 번호를 담은 `(B,)` long이어야 한다. `(B, 1)` float을 넘기면 `RuntimeError`가 난다(본문 메시지: 0D or 1D target tensor expected, multi-target not supported). `y.reshape(-1).long()`으로 고친다.
+    오답 해설: 이진 분류의 `BCEWithLogitsLoss`에서는 이 정답 형식이 맞지만, `CrossEntropyLoss`에서는 정상으로 돌지 않는다. 이 실수에서 PyTorch가 내는 예외 종류는 `ValueError`나 `TypeError`가 아니라 `RuntimeError`다.
+  source:
+    quote: '**(a) 정답을 `(B, 1)` float으로 넘기면** `RuntimeError`가 난다.'
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.CrossEntropyLoss.html
+
+- id: ch12-i07
+  rev: 1
+  placement: inline
+  section: 12-5
+  objective: 4
+  type: blank
+  difficulty: 1
+  prompt: '`nn.CrossEntropyLoss`의 첫 인자에는 소프트맥스를 거친 확률이 아니라, 모델 마지막 층이 낸 소프트맥스 전의 ____를 넘긴다.'
+  answer: ["점수", "logit", "logits", "로짓"]
+  explanation: |
+    `nn.CrossEntropyLoss`는 소프트맥스 전 점수와 범주 번호를 받는다. 수학적으로는 정답 확률의 −log를 배치 평균한 값이고, 실제로는 점수에서 로그 확률을 직접 계산해 작은 확률이 0으로 반올림되는 문제도 피한다. 확률을 넘기면 소프트맥스를 한 번 더 하게 되어 엉뚱한 손실이 나온다.
+  source:
+    quote: '`nn.CrossEntropyLoss`는 **소프트맥스 전 점수**와 **범주 번호**를 받는다.'
+
+- id: ch12-i08
+  rev: 1
+  placement: inline
+  section: 12-6
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: 표준화에 쓸 평균·표준편차를 훈련 이미지와 검증 이미지를 합쳐서 구하면, 평가할 이미지의 정보가 전처리에 섞여 검증 점수가 실제보다 낙관적으로 나올 수 있다.
+  answer: true
+  explanation: |
+    평균·표준편차는 훈련 데이터로만 구하고, 검증·테스트에는 그 값을 그대로 쓴다. 검증·테스트 이미지까지 넣어 통계를 구하면 평가할 이미지의 정보가 전처리에 섞여 평가가 실제보다 낙관적이 될 수 있다. 05장의 데이터 누수와 같은 이유다.
+  source:
+    quote: '**검증·테스트 이미지까지 넣어 평균·표준편차를 구하면 안 된다.** 평가할 이미지의 정보가 전처리에 섞여 평가가 실제보다 낙관적이 될 수 있기 때문이다.'
+
+- id: ch12-i09
+  rev: 1
+  placement: inline
+  section: 12-6
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: '이 장의 CNN에서 두 번째 합성곱 층만 `Conv2d(8, 32, 3, padding=1)`로 바꿨다. 입력은 `(B, 1, 28, 28)`이고 나머지 층(`Conv2d(1, 8, 3, padding=1)`, `ReLU`, `MaxPool2d(2)` 두 번, `Flatten`)은 그대로다. 마지막 `Linear`의 입력 수는?'
+  choices:
+  - '784'
+  - '1568'
+  - '6272'
+  - '25088'
+  answer: 1
+  explanation: |
+    패딩 1인 3×3 합성곱은 크기를 유지하고, 풀링 두 번으로 28 → 14 → 7이 된다. 채널이 32이므로 `Flatten` 뒤 길이는 $32 \times 7 \times 7 = 1568$이다.
+    오답 해설: 784는 원래 CNN(채널 16)의 값을 그대로 쓴 것으로, 채널 수를 바꾸면 이 수도 바뀐다. 6272는 $32 \times 14 \times 14$로 두 번째 풀링을 빠뜨렸다. 25088은 $32 \times 28 \times 28$로 풀링을 모두 빠뜨렸다.
+  source:
+    quote: '**`Linear`의 입력 수 784는 shape을 따라가서 구한다.**'
+
+- id: ch12-i10
+  rev: 2
+  placement: inline
+  section: 12-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: MLP와 CNN의 검증 정확도를 비교해 어느 모델이 이 데이터에 맞는지 판단하려 한다. 공정한 비교 방법은?
+  choices:
+  - CNN을 학습한 옵티마이저 객체를 그대로 이어 받아 MLP를 학습하고, 둘의 점수를 비교한다
+  - 두 모델을 각각 여러 시드로 학습한 뒤, 모델마다 가장 잘 나온 시드의 점수끼리 비교한다
+  - MLP는 검증 데이터로, CNN은 테스트 데이터로 점수를 재고 높은 쪽을 고른다
+  - 분할·전처리·시드·옵티마이저 설정을 같게 하고, 모델마다 새 모델과 새 옵티마이저를 만든다
+  answer: 3
+  explanation: |
+    공정한 비교는 모델 말고는 모두 같게 둔다. 분할·전처리·시드(초기화와 섞는 순서)·옵티마이저 설정·배치·에폭·조기 종료 규칙을 맞추고, `fit` 안에서 모델마다 새 모델과 새 옵티마이저를 만든다.
+    오답 해설: 옵티마이저는 자기가 맡은 모델의 매개변수와 상태(Adam의 이동 평균)를 들고 있으므로 다른 모델에 이어 쓰면 조건이 달라진다. 모델마다 가장 좋은 시드만 고르면 시드 사이의 흔들림을 유리한 쪽으로 골라낸 것이라, 같은 시드끼리 비교하거나 여러 시드의 평균을 봐야 한다. 서로 다른 데이터로 잰 점수는 비교할 수 없고, 테스트 데이터는 모델 선택에 쓰지 않는다.
+  source:
+    quote: 공정하게 비교하려면 모델 말고는 모두 같아야 한다.
+
+- id: ch12-i11
+  rev: 1
+  placement: inline
+  section: 12-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 다음 중 "라벨을 바꿀 수 있어서" 증강으로 쓰지 않는 변형은?
+  choices:
+  - 숫자(0~9) 데이터에서 180도 회전
+  - 옷 데이터(Fashion-MNIST)에서 상하 반전
+  - 옷 데이터에서 상하·좌우 −2~+2픽셀 이동(빈자리 0 채움)
+  - 옷 데이터에서 확률 0.5의 좌우 반전
+  answer: 0
+  explanation: |
+    숫자 6을 180도 회전하면 9로 읽히므로, 라벨이 틀린 훈련 데이터를 만드는 셈이다.
+    오답 해설: 옷의 상하 반전도 쓰지 않지만, 라벨이 바뀌어서가 아니라 거꾸로 선 옷 사진이 들어올 일이 없는 부자연스러운 분포를 만들기 때문이다. 2픽셀 이동과 좌우 반전은 옷의 범주를 바꾸지 않는다고 보고 이 장에서 쓴 증강이다.
+  source:
+    quote: 예를 들어 숫자 6을 180도 회전하면 9로 읽힌다.
+
+- id: ch12-i12
+  rev: 1
+  placement: inline
+  section: 12-8
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 검증 변환에 훈련과 같은 무작위 증강을 넣으면 안 되는 이유는, 검증 데이터의 정보가 훈련에 새어 드는 데이터 누수가 생기기 때문이다.
+  answer: false
+  explanation: |
+    검증 변환에 무작위 증강을 넣으면 모델은 그대로인데 평가할 때마다 점수가 달라진다(본문 예: 0.63~0.64). 검증 점수는 모델끼리, 설정끼리 비교하는 기준인데 그 기준이 흔들리는 것이 문제다. 평가 데이터의 정보가 훈련에 들어가는 데이터 누수와는 다른 문제다. 증강에서 누수가 생기는 경우는 원본과 그 증강본을 미리 만들어 섞은 뒤 훈련·검증으로 나누는 경우다.
+  source:
+    quote: 평가가 재현되지 않고 비교 기준이 흔들리는 문제다.
+
+- id: ch12-i13
+  rev: 2
+  placement: inline
+  section: 12-9
+  objective: 7
+  type: mcq
+  difficulty: 1
+  prompt: 이 장에서 쓴 혼동행렬(`sklearn.metrics.confusion_matrix`)에서 행 i·열 j 칸(i ≠ j)의 값이 뜻하는 것은?
+  choices:
+  - 정답이 i인데 j로 예측한 표본 수
+  - 정답이 j인데 i로 예측한 표본 수
+  - 범주 i와 j가 서로 헷갈린 표본 수의 합(i→j와 j→i)
+  - 정답이 i인 표본 가운데 j로 예측한 비율(0~1)
+  answer: 0
+  explanation: |
+    sklearn 규칙대로 행이 정답, 열이 예측이므로 행 i·열 j 칸은 정답이 i인데 j로 예측한 표본 수다. 대각선(i = j)은 맞힌 수다.
+    오답 해설: 정답이 j인데 i로 예측한 수는 행 j·열 i 칸으로, 행과 열을 뒤바꿔 읽은 것이다. 두 방향 오답의 합은 두 칸(i, j)와 (j, i)를 더해야 나오며, 이 장이 "가장 헷갈리는 쌍"을 찾을 때 따로 계산하는 값이다. 칸의 값은 비율이 아니라 표본 수이고, 비율이 필요하면 행 합으로 나눈다.
+  source:
+    quote: '**행 i·열 j 칸은 정답이 i인데 j로 예측한 표본 수다.**'
+
+- id: ch12-e01
+  rev: 1
+  placement: end
+  section: 12-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 입력 채널 3개, 출력 채널 16개, 5×5 커널인 합성곱 층(절편 있음, 기본값)의 매개변수 수를 센다. 아래 코드의 출력은?
+  code: |
+    from torch import nn
+    print(sum(p.numel() for p in nn.Conv2d(3, 16, 5).parameters()))
+  choices:
+  - '1200'
+  - '416'
+  - '76'
+  - '1216'
+  answer: 3
+  explanation: |
+    가중치 shape은 `(C_out, C_in, k, k) = (16, 3, 5, 5)`로 1,200개이고, 절편은 출력 채널마다 하나라 16개다. 합은 $16 \times 3 \times 5 \times 5 + 16 = 1216$이다. 입력 이미지 크기는 식에 들어가지 않는다.
+    오답 해설: 1200은 절편을 빠뜨렸다. 416은 $16 \times 5 \times 5 + 16$으로 입력 채널 수를 곱하지 않았다. 76은 $3 \times 5 \times 5 + 1$로 출력 채널 하나(커널 한 묶음)만 센 값이다.
+  source:
+    quote: '그래서 매개변수 수는 $C_{\text{out}} \times C_{\text{in}} \times k \times k + C_{\text{out}}$이다.'
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.Conv2d.html
+
+- id: ch12-e02
+  rev: 2
+  placement: end
+  section: 12-3
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: 28×28 입력에 7×7 커널, 스트라이드 1인 합성곱을 적용해 출력도 28×28이 되게 하려 한다. `padding`(양쪽 각각 붙이는 0의 줄 수)은?
+  choices:
+  - '0'
+  - '2'
+  - '3'
+  - '6'
+  answer: 2
+  explanation: |
+    $s = 1$일 때 출력 크기는 $n + 2p - k + 1$이므로 $28 + 2p - 7 + 1 = 28$에서 $p = 3$이다. 홀수 커널 $k$에서 패딩 $(k - 1)/2$가 크기를 유지한다는 규칙과 같다.
+    오답 해설: 패딩 0이면 22×22로 줄어든다. 패딩 2는 5×5 커널에서 크기를 유지하는 값으로, 7×7에서는 26×26이 된다. 6은 양쪽을 합친 줄 수 $k - 1$을 한쪽 값으로 넣은 것으로, 34×34가 된다.
+  source:
+    quote: 커널이 $k$(홀수)일 때 패딩 $(k - 1)/2$가 크기를 유지한다.
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.Conv2d.html
+
+- id: ch12-e03
+  rev: 1
+  placement: end
+  section: 12-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 배치 2장의 28×28 흑백 입력에 커널 3, 스트라이드 2, 패딩 1, 출력 채널 4인 합성곱 층을 적용한다. 아래 코드의 출력은?
+  code: |
+    import torch
+    from torch import nn
+    conv = nn.Conv2d(1, 4, 3, stride=2, padding=1)
+    print(tuple(conv(torch.zeros(2, 1, 28, 28)).shape))
+  choices:
+  - '(2, 4, 14, 14)'
+  - '(2, 4, 13, 13)'
+  - '(2, 4, 28, 28)'
+  - '(2, 1, 14, 14)'
+  answer: 0
+  explanation: |
+    $\lfloor (28 + 2 - 3) / 2 \rfloor + 1 = \lfloor 13.5 \rfloor + 1 = 14$다. 출력은 `(B, C_out, H_out, W_out)`이라 `(2, 4, 14, 14)`다.
+    오답 해설: 13×13은 패딩을 빼고 $\lfloor 25 / 2 \rfloor + 1$로 계산한 값이다. 28×28은 스트라이드를 무시하고 패딩 1만 반영한 값이다. 채널 축은 입력 채널(1)이 아니라 출력 채널 수(4)가 된다.
+  source:
+    quote: 식의 내림($\lfloor \cdot \rfloor$) 때문에 마지막에 창이 다 들어가지 않는 자리는 버린다.
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.Conv2d.html
+
+- id: ch12-e04
+  rev: 1
+  placement: end
+  section: 12-6
+  objective: 3
+  type: mcq
+  difficulty: 3
+  prompt: '입력 `(B, 1, 28, 28)`에 `Conv2d(1, 6, 5)`(패딩 0) → `ReLU` → `MaxPool2d(2)` → `Conv2d(6, 12, 3)`(패딩 0) → `ReLU` → `MaxPool2d(2)` → `Flatten` → `Linear(?, 10)`을 쌓는다. 빈칸 `?`에 들어갈 `Linear`의 입력 수는?'
+  choices:
+  - '588'
+  - '300'
+  - '432'
+  - '1200'
+  answer: 1
+  explanation: |
+    층마다 shape을 따라간다. `Conv2d(1, 6, 5)`는 패딩이 없어 $28 - 5 + 1 = 24$, 풀링 뒤 12, `Conv2d(6, 12, 3)`은 $12 - 3 + 1 = 10$, 풀링 뒤 5다. `Flatten` 뒤 길이는 $12 \times 5 \times 5 = 300$이다.
+    오답 해설: 588은 $12 \times 7 \times 7$로, 패딩이 없는데도 합성곱이 크기를 유지한다고 본 것이다. 432는 $12 \times 6 \times 6$으로, 두 번째 합성곱(패딩 0)에서 크기가 줄어드는 것을 빠뜨렸다. 1200은 $12 \times 10 \times 10$으로 두 번째 풀링을 빠뜨렸다.
+  source:
+    quote: 합성곱 층의 패딩이나 풀링 횟수를 바꾸면 이 수도 바뀐다.
+
+- id: ch12-e05
+  rev: 1
+  placement: end
+  section: 12-5
+  objective: 4
+  type: blank
+  difficulty: 1
+  prompt: '`nn.CrossEntropyLoss`에 정답을 범주 번호로 넘길 때, 정답 텐서의 shape은 `(B,)`이고 dtype은 64비트 정수인 `torch.____`이다.'
+  answer: ["int64", "long"]
+  explanation: |
+    다중 분류의 정답은 범주 번호(0~K−1)를 담은 `(B,)` long, 곧 `torch.int64`다. 이진 분류에서 쓰던 `(B, 1)` float을 그대로 넘기면 `RuntimeError`가 난다. `torch.long`은 `torch.int64`의 다른 이름이라 둘 다 맞다.
+  source:
+    quote: 다중 분류의 정답은 범주 번호를 담은 `(B,)` long이다.
+
+- id: ch12-e06
+  rev: 1
+  placement: end
+  section: 12-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 다중 분류 모델의 마지막 층에 소프트맥스를 두고 그 확률을 `nn.CrossEntropyLoss`에 넘겨도 오류가 나지 않으므로, 점수를 넘길 때와 같은 손실로 학습된다.
+  answer: false
+  explanation: |
+    오류는 나지 않지만 손실이 엉뚱해진다. 손실 함수가 확률을 다시 점수로 보고 소프트맥스를 한 번 더 하기 때문이다. 본문에서 정답 범주를 아주 확신하는 점수를 넘기면 손실이 0.0001이었지만, 그 확률을 넘기면 0.5515였다. 그래서 마지막 층은 소프트맥스 없이 점수를 낸다.
+  source:
+    quote: '**(c) 소프트맥스 확률을 넘기면** 오류 없이 엉뚱한 손실이 나온다.'
+
+- id: ch12-e07
+  rev: 1
+  placement: end
+  section: 12-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: MLP를 학습했더니 훈련 손실은 에폭마다 계속 내려가는데, 검증 손실은 8에폭에서 가장 낮았고 그 뒤로는 다시 올라 더 내려가지 않았다. 알맞은 해석과 조치는?
+  choices:
+  - 과소적합이다. 검증 손실이 다시 내려갈 때까지 에폭을 늘린다
+  - 훈련 손실이 가장 낮은 마지막 에폭의 모델이 가장 좋으므로 그 모델을 남긴다
+  - 과적합이 시작된 모양이다. 검증 손실이 가장 낮았던 에폭의 모델로 되돌린다(조기 종료)
+  - 검증 손실 계산에 오류가 있으므로 검증 데이터도 섞어서 다시 잰다
+  answer: 2
+  explanation: |
+    훈련 손실은 내려가는데 검증 손실이 다시 오르기 시작하면 과적합이 시작된 것이다(11장 11-7절). 이 장의 `fit`은 검증 손실이 가장 낮았던 에폭의 `state_dict`를 보관해 두었다가 끝에서 다시 넣어 그 에폭으로 되돌린다.
+    오답 해설: 훈련 손실만 내려가고 검증 손실은 다시 오르므로, 에폭을 더 늘려도 일반화가 나아지지 않고 두 손실의 간격만 더 벌어진다. 이 조합은 과소적합이 아니라 과적합의 양상이다. 훈련 손실로 모델을 고르면 과적합을 놓친다. 검증 손실은 순서와 관계없이 같은 값이 나오므로 섞어도 달라지지 않고, 이 곡선은 계산 오류의 신호가 아니다.
+  source:
+    quote: '**훈련 손실은 내려가는데 검증 손실이 다시 오르기 시작하면 과적합이 시작된 것이고, 그때는 검증 손실이 가장 낮았던 에폭의 모델로 되돌린다**(11장 11-7절).'
+
+- id: ch12-e08
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 이미지 분류에서 데이터 증강(무작위 이동·좌우 반전)을 적용하는 방법으로 알맞은 것은?
+  choices:
+  - 먼저 훈련·검증·테스트로 나누고, 훈련 데이터를 꺼낼 때만 증강한다
+  - 먼저 나누고, 훈련과 검증 데이터 모두 꺼낼 때마다 같은 증강을 적용한다
+  - 원본과 증강본을 미리 만들어 섞은 뒤 훈련·검증으로 나눈다
+  - 테스트 데이터까지 포함해 모든 데이터에 같은 증강을 적용해 조건을 맞춘다
+  answer: 0
+  explanation: |
+    증강은 훈련 데이터에만 쓰고, 분할을 먼저 한 뒤 훈련 표본을 꺼낼 때마다 적용한다. 검증·테스트는 증강 없는 전처리(`eval_tf`)만 쓴다.
+    오답 해설: 검증·테스트에 무작위 증강을 넣으면 같은 모델의 점수가 평가할 때마다 달라져 비교 기준이 흔들린다. 원본과 증강본을 미리 섞은 뒤 나누면 같은 사진의 변형이 훈련·검증 양쪽에 들어가 검증 점수가 실제보다 좋게 나오는 누수가 생긴다.
+  source:
+    quote: 그래서 **먼저 나누고, 증강은 훈련 데이터를 꺼낼 때만** 한다.
+
+- id: ch12-e09
+  rev: 1
+  placement: end
+  section: 12-9
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: '범주 0 티셔츠/상의, 1 셔츠, 2 코트의 검증 혼동행렬(행이 정답, 열이 예측, 범주마다 100장)이 `[[70, 26, 4], [3, 80, 17], [1, 18, 81]]`이다. 이 장의 기준대로 가장 헷갈리는 쌍을 찾으면?'
+  choices:
+  - '티셔츠/상의·셔츠: 대각선 밖에서 가장 큰 칸(26)이 이 쌍이다'
+  - '셔츠·코트: 두 방향 오답을 합치면 17 + 18 = 35장으로 가장 많다'
+  - '티셔츠/상의·코트: 두 범주의 대각선 칸(70과 81)의 차이가 가장 크다'
+  - '티셔츠/상의·셔츠: 두 범주의 재현율이 모두 0.8 이하로 가장 낮다'
+  answer: 1
+  explanation: |
+    이 장은 i→j 오답과 j→i 오답을 합친 수가 가장 큰 두 범주를 가장 헷갈리는 쌍으로 정한다. 합치면 티셔츠/상의·셔츠는 $26 + 3 = 29$, 셔츠·코트는 $17 + 18 = 35$, 티셔츠/상의·코트는 $4 + 1 = 5$장이므로 셔츠·코트다.
+    오답 해설: 가장 큰 한 칸(정답 티셔츠/상의를 셔츠로 26장)만 보면 반대 방향(3장)을 빠뜨려 서로 섞이는 정도를 절반만 본다. 대각선 칸끼리의 차이는 서로 헷갈린 수가 아니다. 재현율이 낮은 두 범주가 꼭 서로 헷갈린 것은 아니다. 헷갈린 상대는 대각선 밖의 칸으로 읽는다.
+  source:
+    quote: 이 장은 **i→j 오답과 j→i 오답을 합친 수가 가장 큰 두 범주**를 "가장 헷갈리는 쌍"으로 정한다.
+
+- id: ch12-e10
+  rev: 2
+  placement: end
+  section: 12-10
+  objective: 8
+  type: mcq
+  difficulty: 1
+  prompt: (가) 옷 사진(28×28 흑백) 분류와 (나) 열마다 뜻이 있는 표 데이터(나이·소득 등) 분류에서, 이 장의 선택 기준에 맞는 기본 선택은?
+  choices:
+  - (가) 픽셀을 펴서 넣는 MLP(기준선), (나) 합성곱 층을 쌓은 CNN
+  - (가)와 (나) 모두 합성곱 층과 풀링을 쌓은 CNN
+  - (가) 트리 앙상블, (나) 합성곱 층과 풀링을 쌓은 CNN
+  - (가) 합성곱 층과 풀링을 쌓은 CNN, (나) 트리 앙상블
+  answer: 3
+  explanation: |
+    이웃 픽셀이 함께 뜻을 만드는 격자 입력은 CNN이 기본 선택이고, 펼친 MLP는 기준선으로 쓴다. 표 데이터는 열의 순서에 "이웃"이라는 뜻이 없어 CNN이 맞지 않고, 07·09장의 트리 앙상블을 쓴다.
+    오답 해설: 펼친 MLP는 이미지에서 기준선일 뿐 기본 선택이 아니다. 표 데이터에 CNN을 쓰면 뜻 없는 열 순서를 이웃으로 다룬다. 모두 CNN으로 고르면 표 데이터가 틀리고, 트리 앙상블과 CNN의 자리가 뒤바뀐 보기는 이미지와 표 데이터가 모두 틀린다.
+  source:
+    quote: 맞지 않는다. 열의 순서에 "이웃"이라는 뜻이 없다
+
+- id: ch12-e11
+  rev: 1
+  placement: end
+  section: 12-3
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 입력 채널이 2개인 3×3 입력에, 채널마다 3×3 커널을 하나씩 가진 출력 채널 1개짜리 합성곱을 절편 없이 적용한다. 아래 코드의 출력은?
+  code: |
+    import torch
+    import torch.nn.functional as F
+    x = torch.tensor([[[[1., 0, 2], [0, 1, 0], [2, 0, 1]],
+                       [[0., 1, 0], [1, 2, 1], [0, 1, 0]]]])   # (1, 2, 3, 3)
+    k = torch.tensor([[[[1., 0, 0], [0, 1, 0], [0, 0, 1]],
+                       [[0., 1, 0], [0, 1, 0], [0, 1, 0]]]])   # (1, 2, 3, 3)
+    print(int(F.conv2d(x, k).item()))
+  choices:
+  - '3'
+  - '4'
+  - '12'
+  - '7'
+  answer: 3
+  explanation: |
+    채널 0은 대각선 세 칸만 1인 커널이라 $1 + 1 + 1 = 3$, 채널 1은 가운데 열만 1인 커널이라 $1 + 2 + 1 = 4$다. 입력 채널이 여러 개면 채널마다 곱의 합을 구한 뒤 모두 더하므로 출력 한 칸은 $3 + 4 = 7$이다.
+    오답 해설: 3은 채널 0만, 4는 채널 1만 계산한 값이다. 12는 두 채널의 결과를 더하지 않고 곱한 값이다.
+  source:
+    quote: 입력 채널이 여러 개면 커널도 채널마다 3×3 한 장씩 갖고, **채널마다 곱의 합을 구한 뒤 모두 더해** 출력 한 칸을 만든다.
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.functional.conv2d.html

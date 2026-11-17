@@ -130,3 +130,11 @@
 - {term: 이상치, english: outlier, defined_in: ch03}
 - {term: 내삽, english: interpolation, defined_in: ch04}
 - {term: 외삽, english: extrapolation, defined_in: ch04}
+- {term: 합성곱, english: convolution, defined_in: ch12}
+- {term: 합성곱 커널, english: convolution kernel, defined_in: ch12}
+- {term: 상호상관, english: cross-correlation, defined_in: ch12}
+- {term: 스트라이드, english: stride, defined_in: ch12}
+- {term: 풀링, english: pooling, defined_in: ch12}
+- {term: 최대 풀링, english: max pooling, defined_in: ch12}
+- {term: 특성 맵, english: feature map, defined_in: ch12}
+- {term: 데이터 증강, english: data augmentation, defined_in: ch12}
