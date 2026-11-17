@@ -2,9 +2,25 @@
 // Starlight 기본 head + PWA(manifest·서비스 워커 등록) + 글자 크기 복원.
 // 화면에 보이는 UI(새 버전 안내)는 <head>에 둘 수 없으므로 Footer에 있다.
 import Default from '@astrojs/starlight/components/Head.astro';
+
+// 구조화 데이터(SEO-06): 처음 화면에만 사이트 이름을 알리는 WebSite. 개인 이름은 넣지 않는다.
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd =
+	Astro.url.pathname === '/'
+		? JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'WebSite',
+				name: '복습 노트',
+				alternateName: 'edu-app',
+				url: new URL('/', site).href,
+				inLanguage: 'ko-KR',
+				description: 'AI 기초를 원고·퀴즈·복습으로 익히는 학습 사이트',
+			})
+		: null;
 ---
 
 <Default />
+{jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/icons/icon-192.png" />
 <meta name="theme-color" content="#1b1f3b" />

@@ -18,8 +18,10 @@ const supabase = supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https/, 'wss'
 // 사이트맵에서 뺄 경로(SEO-01). 인쇄용·로그인 복귀·오프라인 안내·개인 기록 화면은 검색에 내보내지 않는다.
 const notInSitemap = ['/print/', '/auth/', '/offline/', '/review/', '/settings/'];
 
+const site = resolveSite(process.env);
+
 export default defineConfig({
-	site: resolveSite(process.env),
+	site,
 	// 모든 주소를 /로 끝낸다. 서비스 워커의 미리 저장 주소도 같은 형식이 된다.
 	trailingSlash: 'always',
 	// CSP(G9-8): 인라인 스크립트·스타일 해시는 Astro가 자동으로 넣는다.
@@ -55,7 +57,7 @@ export default defineConfig({
 		// Starlight는 @astrojs/sitemap이 이미 있으면 자기 것을 넣지 않는다. filter를 주려고 직접 등록한다.
 		sitemap({ filter: (page) => !notInSitemap.some((p) => new URL(page).pathname.startsWith(p)) }),
 		starlight({
-			title: '교육자료',
+			title: '복습 노트',
 			description: 'AI 기초를 원고·퀴즈·복습으로 익히는 개인 학습 사이트',
 			locales: { root: { label: '한국어', lang: 'ko' } },
 			// Google Search Console·네이버 서치어드바이저 소유 확인(edu-app.pages.dev)
@@ -64,6 +66,12 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { name: 'naver-site-verification', content: 'ea3cf04d4e5929d5683821af74722b39b05b39d1' } },
 				// Starlight 기본값은 lang('ko')이다. Open Graph 형식(언어_지역)으로 덮어쓴다(SEO-05).
 				{ tag: 'meta', attrs: { property: 'og:locale', content: 'ko_KR' } },
+				// 공유 미리보기 이미지(SEO-04). scripts/make-og.mjs로 만든다. og:image는 절대 주소여야 한다.
+				{ tag: 'meta', attrs: { property: 'og:image', content: new URL('/og.png', site).href } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: '복습 노트 — AI 기초 · 원고 · 퀴즈 · 간격 반복' } },
+				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 			],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
@@ -90,8 +98,8 @@ export default defineConfig({
 			registerType: 'prompt',
 			injectRegister: false,
 			manifest: {
-				name: '교육자료 — AI 기초',
-				short_name: '교육자료',
+				name: '복습 노트 — AI 기초',
+				short_name: '복습 노트',
 				description: 'AI 기초 원고·퀴즈·복습',
 				lang: 'ko',
 				start_url: '/',

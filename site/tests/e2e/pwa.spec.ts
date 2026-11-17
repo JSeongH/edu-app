@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 test('manifest 필수 항목', async ({ request }) => {
 	const m = await (await request.get('/manifest.webmanifest')).json();
-	expect(m).toMatchObject({ lang: 'ko', display: 'standalone', start_url: '/' });
+	expect(m).toMatchObject({ name: '복습 노트 — AI 기초', short_name: '복습 노트', lang: 'ko', display: 'standalone', start_url: '/' });
 	expect(m.icons.map((i: { sizes: string }) => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
 	expect(m.icons.some((i: { purpose?: string }) => i.purpose === 'maskable')).toBe(true);
 });

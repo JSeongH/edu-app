@@ -28,3 +28,27 @@ test('og:locale은 ko_KR 하나', async ({ page }) => {
 		expect(locales, url).toEqual(['ko_KR']);
 	}
 });
+
+// SEO-04: 공유 미리보기 이미지는 절대 주소, 실제 1200×630 PNG
+test('og:image는 절대 주소의 1200×630 PNG', async ({ page, request }) => {
+	await page.goto('/ai/ch04/');
+	const src = await page.locator('meta[property="og:image"]').getAttribute('content');
+	expect(src).toMatch(/^https?:\/\/[^/]+\/og\.png$/);
+	expect(await page.locator('meta[name="twitter:card"]').getAttribute('content')).toBe('summary_large_image');
+	const res = await request.get(new URL(src!).pathname);
+	expect(res.headers()['content-type']).toContain('image/png');
+	const png = await res.body();
+	expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]); // IHDR 폭·높이
+});
+
+// SEO-06·S3: 사이트 이름, 처음 화면에만 WebSite 구조화 데이터(개인 이름 없음)
+test('사이트 이름과 처음 화면의 WebSite 구조화 데이터', async ({ page }) => {
+	await page.goto('/');
+	const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+	expect(ld).toMatchObject({ '@context': 'https://schema.org', '@type': 'WebSite', name: '복습 노트', inLanguage: 'ko-KR' });
+	expect(new URL(ld.url).pathname).toBe('/');
+	expect(ld).not.toHaveProperty('author');
+	await page.goto('/ai/ch04/');
+	expect(await page.locator('script[type="application/ld+json"]').count()).toBe(0);
+	await expect(page).toHaveTitle(/\| 복습 노트$/);
+});
