@@ -127,7 +127,9 @@ function convertChapter(file) {
 
 	const imports = [...used].sort().map((n) => `import ${n} from '${COMPONENTS}/${n}.astro';`).join('\n');
 	const label = `${String(fm.chapter).padStart(2, '0')}. ${fm.title}`;
-	const front = { ...fm, sidebar: { order: fm.order, label } };
+	// resources는 검사 도구용(content/resources.yaml)이라 사이트로 옮기지 않는다
+	const { resources: _resources, ...shown } = fm;
+	const front = { ...shown, sidebar: { order: fm.order, label } };
 	const mdx = `---\n${YAML.stringify(front)}---\n\n${imports}\n\n${writer.stringify(tree)}`;
 	fs.writeFileSync(path.join(OUT_DOCS, `${id}.mdx`), mdx);
 	return id;

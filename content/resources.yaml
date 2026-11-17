@@ -1,0 +1,37 @@
+# 장 검사에 필요한 모델·데이터 자원 선언. 여기 적는다고 내려받지는 않는다.
+# 장 원고 프런트매터의 resources: [id, …]가 이 id를 가리킨다.
+# tools/check_snippets.py·run_notebooks.py는 하나라도 없으면 그 장을 실행 전에 건너뛴다.
+#
+# kind별 존재 확인(check)
+#   hf-model       HF 캐시(HF_HUB_CACHE → HF_HOME/hub → ~/.cache/huggingface/hub)에 models--<조직>--<이름> 폴더
+#   torch-weights  <TORCH_HOME 또는 ~/.cache/torch>/hub/checkpoints/<파일 이름>
+#   dataset        <EDU_DATA_DIR 또는 ~/.cache/edu-app/data>/<상대 경로>
+# size_mb는 내려받을 크기(MB). revision은 선택.
+
+- id: mnist
+  kind: dataset
+  source: torchvision.datasets.MNIST
+  size_mb: 12  # 추정
+  check: MNIST/raw
+  used_by: [ch12]
+
+- id: resnet18
+  kind: torch-weights
+  source: https://download.pytorch.org/models/resnet18-f37072fd.pth
+  size_mb: 46.8
+  check: resnet18-f37072fd.pth
+  used_by: [ch15]
+
+- id: e5-small
+  kind: hf-model
+  source: intfloat/multilingual-e5-small
+  size_mb: 493.3
+  check: intfloat/multilingual-e5-small
+  used_by: [ch17]
+
+- id: qwen2.5-0.5b-instruct
+  kind: hf-model
+  source: Qwen/Qwen2.5-0.5B-Instruct
+  size_mb: 999.6
+  check: Qwen/Qwen2.5-0.5B-Instruct
+  used_by: [ch16, ch17, ch18]

@@ -3,6 +3,7 @@
 //   npm run check -- --fast  원고·퀴즈·단위 검사만(빌드·브라우저 제외)
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { parseSummary } from './skip-count.mjs';
 
 const fast = process.argv.includes('--fast');
 const py = process.platform === 'win32' ? 'python' : 'python3';
@@ -14,11 +15,46 @@ const results = [];
 function step(name, cmd, args, opts = {}) {
 	process.stdout.write(`\n▶ ${name}\n`);
 	const r = spawnSync(cmd, args, { stdio: 'inherit', shell: process.platform === 'win32', ...opts });
-	results.push([name, r.status === 0]);
+	results.push([name, r.status === 0 ? '통과' : '실패']);
 	return r.status === 0;
 }
 
-for (const f of chapters) step(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-X', 'utf8', '../tools/check_snippets.py', `../content/ai/${f}`]);
+// 자원 검사 도구용: 출력을 바로 내보내면서 stdout만 모아 두고, 요약 줄의 건너뜀 K>0이면 '건너뜀 K'로 적는다.
+// 종료 코드가 0이 아니면 그대로 실패(EDU_REQUIRE_RESOURCES=1이면 도구가 건너뜀을 종료 1로 낸다).
+// 종료 코드 0이어도 요약 줄이 없거나 항등식이 깨지면 실패.
+// 파이썬은 파이프로 받으면 출력을 모아 두므로 -u로 바로 내보내게 한다(-I라 PYTHONUNBUFFERED는 무시된다).
+// shell 없이 실행한다(인자를 그대로 넘긴다). 윈도에서도 PATH의 python(.exe)을 찾는다.
+function stepCounted(name, cmd, args) {
+	process.stdout.write(`\n▶ ${name}\n`);
+	return new Promise((resolve) => {
+		const chunks = [];
+		const child = spawn(cmd, args, { stdio: ['inherit', 'pipe', 'pipe'], shell: false });
+		child.stdout.on('data', (b) => (process.stdout.write(b), chunks.push(b)));
+		child.stderr.on('data', (b) => process.stderr.write(b));
+		let done = false; // 'error' 뒤에 'close'가 또 올 수 있다
+		child.on('error', (e) => {
+			if (done) return;
+			done = true;
+			console.error(e.message);
+			results.push([name, '실패']);
+			resolve(false);
+		});
+		child.on('close', (code) => {
+			if (done) return;
+			done = true;
+			const out = Buffer.concat(chunks).toString('utf8');
+			const s = parseSummary(out);
+			let state;
+			if (code !== 0) state = '실패';
+			else if (!s) state = /^발견 /m.test(out) ? '실패 (요약 이상)' : '실패 (요약 없음)';
+			else state = s.skipped > 0 ? `건너뜀 ${s.skipped}` : '통과';
+			results.push([name, state]);
+			resolve(state === '통과' || state.startsWith('건너뜀'));
+		});
+	});
+}
+
+for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-u', '-X', 'utf8', '../tools/check_snippets.py', `../content/ai/${f}`]);
 step('G1-2 용어 표기', py, ['-I', '-X', 'utf8', '../tools/check_terms.py']);
 step('G4-1~4 퀴즈', py, ['-I', '-X', 'utf8', '../tools/check_quiz.py']);
 step('G9-2·그림 계산 단위 시험', 'npx', ['vitest', 'run']);
@@ -28,7 +64,7 @@ if (!fast) {
 	// G2-3: 노트북을 다시 만들어도 커밋한 것과 같은지(git이 있으면 diff로 본다)
 	for (const ch of prefixes) spawnSync(py, ['-I', '-X', 'utf8', '../tools/build.py', ch], { stdio: 'ignore' });
 	step('G2-3 노트북 재생성 차이 0', 'git', ['diff', '--exit-code', '--', 'public/notebooks']);
-	step('G2-2 노트북 실행', py, ['-I', '-X', 'utf8', '../tools/run_notebooks.py', 'ch', '--expect', String(prefixes.length * 2)]);
+	await stepCounted('G2-2 노트북 실행', py, ['-I', '-u', '-X', 'utf8','../tools/run_notebooks.py', 'ch', '--expect', String(prefixes.length * 2)]);
 	step('빌드', 'npm', ['run', 'build']);
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)
 	const up = await fetch('http://localhost:4321/').then(() => true, () => false);
@@ -43,5 +79,7 @@ if (!fast) {
 }
 
 console.log('\n결과');
-for (const [name, ok] of results) console.log(`${ok ? '통과' : '실패'}  ${name}`);
-process.exit(results.every(([, ok]) => ok) ? 0 : 1);
+for (const [name, state] of results) console.log(`${state}  ${name}`);
+if (results.some(([, state]) => state.startsWith('건너뜀')))
+	console.log('건너뜀은 통과가 아니다. 장 완료 판정은 EDU_REQUIRE_RESOURCES=1로 돌린다');
+process.exit(results.every(([, state]) => !state.startsWith('실패')) ? 0 : 1);
