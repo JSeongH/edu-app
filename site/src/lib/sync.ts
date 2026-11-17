@@ -1,7 +1,7 @@
 // Supabase 로그인(GitHub, PKCE)과 기록 동기화. 환경변수가 없으면 기기 저장만 한다.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Attempt } from './srs';
-import { absorb, bindTo, clearDevice, freezeDevice, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
+import { absorb, bindTo, boundUser, clearDevice, freezeDevice, guestSummary, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
 const key = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -62,7 +62,10 @@ export async function forgetDevice() {
 }
 
 // 세션을 확인하고 기기 묶임 규칙을 적용한다. 다른 계정이면 로그아웃시킨다.
-export async function resolveSession(): Promise<{ user: string | null; error?: string }> {
+// askMerge: 이 기기의 첫 로그인이고 로그인 전 기록이 있으면 계정에 올릴지 묻는다(로그인 복귀 페이지만 넘긴다).
+// 넘기지 않으면 올리지 않는다. 동의 없이 기기 기록을 서버로 보내지 않는다.
+type GuestSummary = Awaited<ReturnType<typeof guestSummary>>;
+export async function resolveSession(askMerge?: (g: GuestSummary) => boolean | Promise<boolean>): Promise<{ user: string | null; error?: string }> {
 	const sb = supabase();
 	if (!sb) return { user: null };
 	const { data } = await sb.auth.getSession();
@@ -71,7 +74,12 @@ export async function resolveSession(): Promise<{ user: string | null; error?: s
 		await setSessionUser(null);
 		return { user: null };
 	}
-	if ((await bindTo(id)) === 'other') {
+	let merge = false;
+	if (askMerge && !(await boundUser())) {
+		const g = await guestSummary();
+		if (g.attempts || g.chapters) merge = await askMerge(g);
+	}
+	if ((await bindTo(id, merge)) === 'other') {
 		await sb.auth.signOut();
 		await setSessionUser(null);
 		return { user: null, error: '이 기기는 다른 계정에 연결되어 있습니다. 처음 로그인한 계정만 쓸 수 있습니다.' };

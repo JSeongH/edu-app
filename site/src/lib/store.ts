@@ -64,11 +64,19 @@ export async function boundUser(): Promise<string | undefined> {
 	return get<string>(K.bound);
 }
 
-// 처음 로그인한 계정에 기기를 묶고, 그때까지의 guest 기록을 그 계정으로 합친다
-export async function bindTo(userId: string): Promise<'ok' | 'other'> {
+// 로그인 전(guest) 기록 수. 첫 로그인 때 계정에 올릴지 묻는 데 쓴다.
+export async function guestSummary(): Promise<{ attempts: number; chapters: number }> {
+	const a = (await get<Attempt[]>(K.attempts('guest'))) ?? [];
+	const p = (await get<Progress[]>(K.progress('guest'))) ?? [];
+	return { attempts: a.length, chapters: p.length };
+}
+
+// 처음 로그인한 계정에 기기를 묶는다. merge면 그때까지의 guest 기록을 그 계정으로 옮긴다(서버로 올라간다).
+// merge가 아니면 guest 기록은 그대로 둔다. 로그아웃하면 다시 보이고, 계정으로 올라가지 않는다.
+export async function bindTo(userId: string, merge = false): Promise<'ok' | 'other'> {
 	const bound = await get<string>(K.bound);
 	if (bound && bound !== userId) return 'other';
-	if (!bound) {
+	if (!bound && merge) {
 		const guest = (await get<Attempt[]>(K.attempts('guest'))) ?? [];
 		const moved = guest.map((a) => ({ ...a, owner: userId }));
 		await update<Attempt[]>(K.attempts(userId), (old = []) => mergeAttempts(old, moved));
@@ -78,8 +86,8 @@ export async function bindTo(userId: string): Promise<'ok' | 'other'> {
 		await set(K.attempts('guest'), []);
 		await set(K.queue('guest'), []);
 		await set(K.progress('guest'), []);
-		await set(K.bound, userId);
 	}
+	if (!bound) await set(K.bound, userId);
 	return 'ok';
 }
 
@@ -104,7 +112,11 @@ export function mergeProgress(a: Progress[], b: Progress[]): Progress[] {
 }
 
 export async function attempts(): Promise<Attempt[]> {
-	return (await get<Attempt[]>(K.attempts(await currentOwner()))) ?? [];
+	return attemptsOf(await currentOwner());
+}
+
+export async function attemptsOf(owner: string): Promise<Attempt[]> {
+	return (await get<Attempt[]>(K.attempts(owner))) ?? [];
 }
 
 export async function record(questionId: string, rev: number, correct: boolean, answer: unknown): Promise<Attempt> {
@@ -143,8 +155,10 @@ export async function progressOf(owner: string): Promise<Progress[]> {
 
 // 바뀐 것이 없으면(이미 완료한 장을 다시 완료로 기록하는 등) 쓰지도 알리지도 않는다.
 // 완료한 장은 화면을 그릴 때마다 완료를 기록하므로, 알리면 다시 그리기와 기록이 끝없이 이어진다.
-export async function saveProgress(pageId: string, patch: Partial<Progress>) {
-	const owner = await currentOwner();
+// owner: 진도를 다른 기록(풀이)에서 계산했다면 그 기록을 읽은 소유자를 넘긴다. 읽는 사이 다른 탭에서 로그인하면
+// 현재 소유자가 바뀌어, 로그인 전 풀이로 계산한 완료가 계정 진도로 저장·전송된다(MRG-01).
+export async function saveProgress(pageId: string, patch: Partial<Progress>, owner?: string) {
+	owner ??= await currentOwner();
 	const now = new Date().toISOString();
 	let dirty = false;
 	// 비교와 저장을 한 트랜잭션(update) 안에서 한다. 밖에서 읽은 값으로 덮으면 동시 저장·병합(absorb)이 되돌아간다.

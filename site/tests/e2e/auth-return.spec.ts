@@ -35,19 +35,25 @@ for (const [saved, expected] of cases) {
 const supabaseUrl = /^PUBLIC_SUPABASE_URL=(.+)$/m.exec(fs.existsSync('.env') ? fs.readFileSync('.env', 'utf8') : '')?.[1]?.trim();
 const user = '00000000-0000-4000-8000-000000000002';
 
-async function fakeLogin(page: Page) {
+// 반환값: 서버로 보낸 기록(POST /rest/v1/… 본문). 동의 없이 로그인 전 기록이 올라가지 않는지 본다.
+async function fakeLogin(page: Page, withSession = false) {
 	const ref = new URL(supabaseUrl!).hostname.split('.')[0];
+	const posts: string[] = [];
 	const b64 = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
 	const exp = Math.floor(Date.now() / 1000) + 3600;
 	const token = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ sub: user, role: 'authenticated', exp })}.sig`;
 	const session = { access_token: token, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: { id: user, aud: 'authenticated', role: 'authenticated' } };
 	await page.route(`${supabaseUrl}/**`, (route) => {
 		const u = new URL(route.request().url());
+		if (route.request().method() === 'POST' && u.pathname.startsWith('/rest/v1/')) posts.push(`${u.pathname} ${route.request().postData() ?? ''}`);
 		const body = u.pathname === '/auth/v1/token' ? JSON.stringify(session) : '[]';
 		return route.fulfill({ status: 200, contentType: 'application/json', body }).catch(() => {});
 	});
+	// 이미 로그인된 상태(로그인 복귀 페이지를 거치지 않는 경로: 다른 탭이 먼저 세션을 확인)
+	if (withSession) await page.evaluate(([k, v]) => localStorage.setItem(k, v), [`sb-${ref}-auth-token`, JSON.stringify(session)]);
 	// signInWithOAuth가 남기는 PKCE 검증값(저장 형식: JSON 문자열 "검증값/복귀종류")
 	await page.evaluate((k) => localStorage.setItem(k, JSON.stringify('v'.repeat(43) + '/')), `sb-${ref}-auth-token-code-verifier`);
+	return posts;
 }
 
 for (const [saved, expected] of cases) {
@@ -68,7 +74,7 @@ test('로그인은 연령 확인 뒤에만 시작한다', async ({ page }) => {
 	const authorize: string[] = [];
 	await page.route(`${supabaseUrl}/auth/v1/authorize**`, (route) => (authorize.push(route.request().url()), route.abort()));
 	await page.goto('/settings/');
-	await expect(page.locator('.account-help', { hasText: '만 14세 미만은 로그인하지 않는다' })).toContainText('이 기기에 있던 풀이 기록과 진도도 계정으로 올라간다');
+	await expect(page.locator('.account-help', { hasText: '만 14세 미만은 로그인하지 않는다' })).toContainText('계정에 올릴지 묻는다');
 	let text = '';
 	page.once('dialog', (d) => ((text = d.message()), d.dismiss()));
 	await page.getByRole('button', { name: 'GitHub으로 로그인' }).click();
@@ -79,4 +85,85 @@ test('로그인은 연령 확인 뒤에만 시작한다', async ({ page }) => {
 	await page.getByRole('button', { name: 'GitHub으로 로그인' }).click();
 	await expect.poll(() => authorize.length).toBe(1);
 	expect(authorize[0]).toContain('provider=github');
+});
+
+// 첫 로그인: 로그인 전(guest) 기록이 있으면 계정에 올릴지 묻는다. 동의 없이는 올리지 않는다.
+async function idb(page: Page, op: 'get' | 'put', key: string, value?: unknown) {
+	return page.evaluate(
+		([o, k, v]) =>
+			new Promise<unknown>((resolve, reject) => {
+				const req = indexedDB.open('keyval-store');
+				req.onupgradeneeded = () => req.result.createObjectStore('keyval');
+				req.onsuccess = () => {
+					const tx = req.result.transaction('keyval', o === 'put' ? 'readwrite' : 'readonly');
+					const r = o === 'put' ? tx.objectStore('keyval').put(v, k as string) : tx.objectStore('keyval').get(k as string);
+					r.onsuccess = () => resolve(r.result);
+					r.onerror = () => reject(r.error);
+				};
+			}),
+		[op, key, value] as const,
+	);
+}
+const guestAttempt = { id: '00000000-0000-4000-8000-0000000000aa', owner: 'guest', questionId: 'ch01-i01', rev: 1, correct: true, answer: 0, answeredAt: '2026-11-17T00:00:00.000Z' };
+
+const guestProgress = { pageId: 'ch01', completed: true, lastPosition: null, updatedAt: '2026-11-17T00:00:00.000Z' };
+// 동기화가 진도 조회까지 끝날 때까지 기다린다(첫 동기화 순서: 풀이 POST → 진도 GET → 진도 POST → 풀이 GET → 진도 GET)
+const synced = (page: Page) => page.waitForResponse((r) => r.request().method() === 'GET' && r.url().includes('/rest/v1/attempts'), { timeout: 20_000 });
+
+for (const choice of ['accept', 'dismiss', 'none'] as const) {
+	test(`첫 로그인 때 기기 기록 올리기: ${choice}`, async ({ page }) => {
+		test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+		await saveReturn(page, '/settings/');
+		if (choice !== 'none') {
+			await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+			await idb(page, 'put', 'progress:guest', [guestProgress]);
+		}
+		const posts = await fakeLogin(page);
+		let asked = '';
+		page.on('dialog', (d) => ((asked = d.message()), choice === 'accept' ? d.accept() : d.dismiss()));
+		const done = synced(page);
+		await page.goto('/auth/callback/?code=fake');
+		await expect(page).toHaveURL(/\/settings\/$/);
+		await done;
+		expect(await idb(page, 'get', 'boundUser')).toBe(user);
+		const mine = ((await idb(page, 'get', `attempts:${user}`)) as { id: string }[] | undefined) ?? [];
+		const guest = ((await idb(page, 'get', 'attempts:guest')) as unknown[] | undefined) ?? [];
+		const sentGuest = posts.some((b) => b.includes(guestAttempt.id));
+		const sentCh01 = posts.some((b) => b.startsWith('/rest/v1/progress') && b.includes('ch01'));
+		if (choice === 'none') {
+			expect(asked).toBe('');
+			expect(mine).toEqual([]);
+		} else {
+			expect(asked).toContain('풀이 1건, 진도 1장');
+		}
+		if (choice === 'accept') {
+			expect(mine.map((a) => a.id)).toEqual([guestAttempt.id]);
+			expect(guest).toEqual([]);
+			expect(sentGuest && sentCh01).toBe(true); // 동의했으니 올라간다
+		} else {
+			if (choice === 'dismiss') expect(guest).toHaveLength(1);
+			expect(mine).toEqual([]);
+			expect(sentGuest || sentCh01).toBe(false); // 동의 없이는 풀이도 진도도 보내지 않는다
+		}
+	});
+}
+
+// 로그인 복귀 페이지를 거치지 않고 다른 화면이 먼저 세션을 확인해 기기를 연결해도(MRG-02) 묻지 않고, 올리지도 않는다
+test('묻지 않는 경로에서는 로그인 전 기록을 올리지 않는다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await page.goto('/favicon.svg');
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	await idb(page, 'put', 'progress:guest', [guestProgress]);
+	const posts = await fakeLogin(page, true);
+	let asked = '';
+	page.on('dialog', (d) => ((asked = d.message()), d.accept()));
+	const done = synced(page);
+	await page.goto('/ai/ch01/'); // 장 끝 점수(진도 계산)와 동기화가 함께 돈다
+	await done;
+	await page.waitForTimeout(2000); // 장 점수·진도 기록이 붙고 다음 동기화까지
+	expect(asked).toBe('');
+	expect(await idb(page, 'get', 'boundUser')).toBe(user);
+	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
+	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(false);
+	expect(posts.some((b) => b.startsWith('/rest/v1/progress') && b.includes('"completed":true'))).toBe(false);
 });
