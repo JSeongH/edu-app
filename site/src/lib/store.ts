@@ -71,24 +71,28 @@ export async function guestSummary(): Promise<{ attempts: number; chapters: numb
 	return { attempts: a.length, chapters: p.length };
 }
 
-// 처음 로그인한 계정에 기기를 묶는다. merge면 그때까지의 guest 기록을 그 계정으로 옮긴다(서버로 올라간다).
-// merge가 아니면 guest 기록은 그대로 둔다. 로그아웃하면 다시 보이고, 계정으로 올라가지 않는다.
+// 처음 로그인한 계정에 기기를 묶는다. merge면 guest 기록을 그 계정으로 옮긴다(서버로 올라간다).
+// merge가 아니면 guest 기록은 그대로 둔다. 로그아웃하면 다시 보이고, 다음 로그인 때나 설정에서 다시 올릴 수 있다.
 export async function bindTo(userId: string, merge = false): Promise<'ok' | 'other'> {
 	const bound = await get<string>(K.bound);
 	if (bound && bound !== userId) return 'other';
-	if (!bound && merge) {
-		const guest = (await get<Attempt[]>(K.attempts('guest'))) ?? [];
-		const moved = guest.map((a) => ({ ...a, owner: userId }));
-		await update<Attempt[]>(K.attempts(userId), (old = []) => mergeAttempts(old, moved));
-		await update<string[]>(K.queue(userId), (old = []) => [...new Set([...old, ...moved.map((a) => a.id)])]);
-		const gp = (await get<Progress[]>(K.progress('guest'))) ?? [];
-		await update<Progress[]>(K.progress(userId), (old = []) => mergeProgress(old, gp));
-		await set(K.attempts('guest'), []);
-		await set(K.queue('guest'), []);
-		await set(K.progress('guest'), []);
-	}
+	if (merge) await mergeGuestInto(userId);
 	if (!bound) await set(K.bound, userId);
 	return 'ok';
+}
+
+// guest 기록을 계정으로 옮기고 대기열에 넣는다(다음 동기화 때 서버로 간다). 이용자가 동의했을 때만 부른다.
+export async function mergeGuestInto(userId: string) {
+	const guest = (await get<Attempt[]>(K.attempts('guest'))) ?? [];
+	const moved = guest.map((a) => ({ ...a, owner: userId }));
+	await update<Attempt[]>(K.attempts(userId), (old = []) => mergeAttempts(old, moved));
+	await update<string[]>(K.queue(userId), (old = []) => [...new Set([...old, ...moved.map((a) => a.id)])]);
+	const gp = (await get<Progress[]>(K.progress('guest'))) ?? [];
+	await update<Progress[]>(K.progress(userId), (old = []) => mergeProgress(old, gp));
+	await set(K.attempts('guest'), []);
+	await set(K.queue('guest'), []);
+	await set(K.progress('guest'), []);
+	changed(true);
 }
 
 export function mergeAttempts(a: Attempt[], b: Attempt[]): Attempt[] {

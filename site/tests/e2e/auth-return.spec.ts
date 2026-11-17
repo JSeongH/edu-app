@@ -68,26 +68,22 @@ for (const [saved, expected] of cases) {
 	});
 }
 
-// 로그인 전에 만 14세 이상인지 묻는다. 취소하면 GitHub 인증으로 가지 않는다(개인정보 처리 안내 OPS-06).
-test('로그인은 연령 확인 뒤에만 시작한다', async ({ page }) => {
+// 로그인 버튼은 확인 창 없이 바로 GitHub 인증으로 간다(사용자 결정 2026-11-17: 나이 확인 창 없앰)
+test('로그인 버튼은 바로 GitHub 인증으로 간다', async ({ page }) => {
 	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
 	const authorize: string[] = [];
 	await page.route(`${supabaseUrl}/auth/v1/authorize**`, (route) => (authorize.push(route.request().url()), route.abort()));
+	let dialogs = 0;
+	page.on('dialog', (d) => (dialogs++, d.dismiss()));
 	await page.goto('/settings/');
-	await expect(page.locator('.account-help', { hasText: '만 14세 미만은 로그인하지 않는다' })).toContainText('계정에 올릴지 묻는다');
-	let text = '';
-	page.once('dialog', (d) => ((text = d.message()), d.dismiss()));
-	await page.getByRole('button', { name: 'GitHub으로 로그인' }).click();
-	await expect.poll(() => text).toContain('만 14세 이상');
-	await page.waitForTimeout(500);
-	expect(authorize).toEqual([]);
-	page.once('dialog', (d) => d.accept());
+	await expect(page.locator('.account-help', { hasText: '로그인하면 기록이 서버에 저장' })).toContainText('계정에 올릴지 묻는다');
 	await page.getByRole('button', { name: 'GitHub으로 로그인' }).click();
 	await expect.poll(() => authorize.length).toBe(1);
 	expect(authorize[0]).toContain('provider=github');
+	expect(dialogs).toBe(0);
 });
 
-// 첫 로그인: 로그인 전(guest) 기록이 있으면 계정에 올릴지 묻는다. 동의 없이는 올리지 않는다.
+// 로그인할 때 로그인 전(guest) 기록이 있으면 계정에 올릴지 묻는다. 동의 없이는 올리지 않는다.
 async function idb(page: Page, op: 'get' | 'put', key: string, value?: unknown) {
 	return page.evaluate(
 		([o, k, v]) =>
@@ -111,7 +107,7 @@ const guestProgress = { pageId: 'ch01', completed: true, lastPosition: null, upd
 const synced = (page: Page) => page.waitForResponse((r) => r.request().method() === 'GET' && r.url().includes('/rest/v1/attempts'), { timeout: 20_000 });
 
 for (const choice of ['accept', 'dismiss', 'none'] as const) {
-	test(`첫 로그인 때 기기 기록 올리기: ${choice}`, async ({ page }) => {
+	test(`로그인 때 기기 기록 올리기: ${choice}`, async ({ page }) => {
 		test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
 		await saveReturn(page, '/settings/');
 		if (choice !== 'none') {
@@ -167,3 +163,78 @@ test('묻지 않는 경로에서는 로그인 전 기록을 올리지 않는다'
 	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(false);
 	expect(posts.some((b) => b.startsWith('/rest/v1/progress') && b.includes('"completed":true'))).toBe(false);
 });
+
+// 이미 이 계정에 연결된 기기에서 다시 로그인해도 로그인 전 기록이 있으면 묻는다(첫 로그인만이 아님)
+test('연결된 기기에서 다시 로그인해도 묻는다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await saveReturn(page, '/settings/');
+	await idb(page, 'put', 'boundUser', user);
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	const posts = await fakeLogin(page);
+	let asked = '';
+	page.on('dialog', (d) => ((asked = d.message()), d.accept()));
+	const done = synced(page);
+	await page.goto('/auth/callback/?code=fake');
+	await expect(page).toHaveURL(/\/settings\/$/);
+	await done;
+	expect(asked).toContain('풀이 1건');
+	expect(((await idb(page, 'get', `attempts:${user}`)) as { id: string }[]).map((a) => a.id)).toEqual([guestAttempt.id]);
+	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(true);
+});
+
+// 설정의 "로그인 전 기록 계정에 올리기": 묻는 창에서 취소했거나 놓친 기록을 나중에 올린다
+test('설정에서 로그인 전 기록을 올린다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await page.goto('/favicon.svg');
+	await idb(page, 'put', 'boundUser', user);
+	await idb(page, 'put', 'sessionUser', user);
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	const posts = await fakeLogin(page, true);
+	await page.goto('/settings/');
+	const button = page.getByRole('button', { name: '로그인 전 기록 계정에 올리기' });
+	await expect(page.locator('.account-guest')).toContainText('풀이 1건');
+	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(false); // 누르기 전에는 안 올라간다
+	await button.click();
+	await expect(page.locator('.account-msg')).toHaveText('동기화했다.');
+	expect(posts.some((b) => b.includes(guestAttempt.id))).toBe(true);
+	await expect(button).toHaveCount(0);
+	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(0);
+});
+
+// 재로그인 때 취소하면 guest 풀이·진도는 그대로 남고 올라가지 않는다
+test('연결된 기기에서 다시 로그인해 취소하면 올리지 않는다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await saveReturn(page, '/settings/');
+	await idb(page, 'put', 'boundUser', user);
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	await idb(page, 'put', 'progress:guest', [guestProgress]);
+	const posts = await fakeLogin(page);
+	let asked = '';
+	page.on('dialog', (d) => ((asked = d.message()), d.dismiss()));
+	const done = synced(page);
+	await page.goto('/auth/callback/?code=fake');
+	await expect(page).toHaveURL(/\/settings\/$/);
+	await done;
+	expect(asked).toContain('풀이 1건, 진도 1장');
+	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
+	expect(((await idb(page, 'get', 'progress:guest')) as unknown[]).length).toBe(1);
+	expect(posts.some((b) => b.includes(guestAttempt.id) || (b.startsWith('/rest/v1/progress') && b.includes('ch01')))).toBe(false);
+});
+
+// 다른 계정에 묶인 기기: 묻지 않고, 합치지도 보내지도 않고 로그인을 거부한다
+test('다른 계정에 묶인 기기는 묻지 않고 거부한다', async ({ page }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	await saveReturn(page, '/settings/');
+	await idb(page, 'put', 'boundUser', '00000000-0000-4000-8000-0000000000ff');
+	await idb(page, 'put', 'attempts:guest', [guestAttempt]);
+	const posts = await fakeLogin(page);
+	let dialogs = 0;
+	page.on('dialog', (d) => (dialogs++, d.accept()));
+	await page.goto('/auth/callback/?code=fake');
+	await expect(page.locator('#msg')).toContainText('다른 계정에 연결되어 있습니다');
+	expect(dialogs).toBe(0);
+	expect(await idb(page, 'get', `attempts:${user}`)).toBeUndefined();
+	expect(((await idb(page, 'get', 'attempts:guest')) as unknown[]).length).toBe(1);
+	expect(posts).toEqual([]);
+});
+

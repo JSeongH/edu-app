@@ -1,16 +1,18 @@
 // 설정 화면의 로그인·동기화·기록 내보내기·이 기기 기록 지우기.
 import { useEffect, useState } from 'react';
-import { attempts, CHANGED, unsentCount } from '../lib/store';
+import { attempts, CHANGED, guestSummary, mergeGuestInto, unsentCount } from '../lib/store';
 import { forgetDevice, resolveSession, signIn, signOut, syncEnabled, syncNow } from '../lib/sync';
 
 export default function Account() {
 	const [user, setUser] = useState<string | null>(null);
 	const [msg, setMsg] = useState('');
 	const [count, setCount] = useState(0);
+	const [guest, setGuest] = useState({ attempts: 0, chapters: 0 });
 
 	useEffect(() => {
 		async function load() {
 			setCount((await attempts()).length);
+			setGuest(await guestSummary());
 		}
 		if (sessionStorage.getItem('edu:wiped')) {
 			sessionStorage.removeItem('edu:wiped');
@@ -43,10 +45,11 @@ export default function Account() {
 		a.click();
 	}
 
-	// 만 14세 미만은 계정 정보 수집에 법정대리인 동의가 필요하므로 로그인 전에 확인한다(개인정보 처리 안내)
-	function login() {
-		if (!confirm('만 14세 이상입니까?\n\n로그인하면 GitHub 계정 정보와 이후의 풀이 기록·진도가 서버(일본)에 저장된다. 만 14세 미만은 로그인하지 말고 기기 저장만으로 쓴다.')) return;
-		signIn();
+	// 로그인 전에 푼 기록을 계정에 올린다(로그인할 때 묻는 창을 놓쳤거나 취소한 경우)
+	async function uploadGuest() {
+		if (!user) return;
+		await mergeGuestInto(user);
+		await sync();
 	}
 
 	async function forget() {
@@ -72,24 +75,38 @@ export default function Account() {
 				</p>
 				{syncEnabled() &&
 					(user ? (
-						<div className="account-actions">
-							<button type="button" className="btn-secondary" onClick={sync}>
-								지금 동기화
-							</button>
-							<button type="button" className="btn-secondary" onClick={() => signOut().then(() => setUser(null))}>
-								로그아웃
-							</button>
-						</div>
+						<>
+							<div className="account-actions">
+								<button type="button" className="btn-secondary" onClick={sync}>
+									지금 동기화
+								</button>
+								<button type="button" className="btn-secondary" onClick={() => signOut().then(() => setUser(null))}>
+									로그아웃
+								</button>
+							</div>
+							{(guest.attempts > 0 || guest.chapters > 0) && (
+								<div className="account-guest">
+									<p className="account-help">
+										이 기기에 로그인 전에 푼 기록이 있다(풀이 {guest.attempts}건, 진도 {guest.chapters}장). 계정에 올리면 다른 기기에서도 이어 한다.
+									</p>
+									<div className="account-actions">
+										<button type="button" className="btn-primary" onClick={uploadGuest}>
+											로그인 전 기록 계정에 올리기
+										</button>
+									</div>
+								</div>
+							)}
+						</>
 					) : (
 						<>
 							<div className="account-actions">
-								<button type="button" className="btn-primary" onClick={login}>
+								<button type="button" className="btn-primary" onClick={signIn}>
 									GitHub으로 로그인
 								</button>
 							</div>
 							<p className="account-help">
-								로그인하면 다른 기기와 기록을 맞춘다. 처음 로그인한 계정에 이 기기가 연결된다. 이 기기에 로그인 전에 푼 기록이 있으면 계정에 올릴지 묻는다.
-								만 14세 미만은 로그인하지 않는다. <a href="/privacy/">개인정보 처리 안내</a>
+								로그인하면 기록이 서버에 저장되어 다른 기기에서도 이어 한다. 이 기기에 로그인 전에 푼 기록이 있으면 로그인할 때 계정에 올릴지 묻는다.{' '}
+								<a href="/privacy/">개인정보 처리 안내</a>
 							</p>
 						</>
 					))}

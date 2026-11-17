@@ -62,8 +62,8 @@ export async function forgetDevice() {
 }
 
 // 세션을 확인하고 기기 묶임 규칙을 적용한다. 다른 계정이면 로그아웃시킨다.
-// askMerge: 이 기기의 첫 로그인이고 로그인 전 기록이 있으면 계정에 올릴지 묻는다(로그인 복귀 페이지만 넘긴다).
-// 넘기지 않으면 올리지 않는다. 동의 없이 기기 기록을 서버로 보내지 않는다.
+// askMerge: 로그인할 때 이 기기에 로그인 전 기록이 있으면 계정에 올릴지 묻는다(로그인 복귀 페이지만 넘긴다).
+// 넘기지 않으면 올리지 않는다. 동의 없이 기기 기록을 서버로 보내지 않는다. 놓친 기록은 설정에서 올린다.
 type GuestSummary = Awaited<ReturnType<typeof guestSummary>>;
 export async function resolveSession(askMerge?: (g: GuestSummary) => boolean | Promise<boolean>): Promise<{ user: string | null; error?: string }> {
 	const sb = supabase();
@@ -74,8 +74,10 @@ export async function resolveSession(askMerge?: (g: GuestSummary) => boolean | P
 		await setSessionUser(null);
 		return { user: null };
 	}
+	// 다른 계정에 묶인 기기면 묻지 않는다(아래에서 거부한다)
+	const bound = await boundUser();
 	let merge = false;
-	if (askMerge && !(await boundUser())) {
+	if (askMerge && (!bound || bound === id)) {
 		const g = await guestSummary();
 		if (g.attempts || g.chapters) merge = await askMerge(g);
 	}

@@ -24,12 +24,12 @@
 				if (!sb || !code) throw new Error(params.get('error_description') ?? '로그인이 취소되었다.');
 				const { error } = await sb.auth.exchangeCodeForSession(code);
 				if (error) throw error;
-				// 이 기기의 첫 로그인: 로그인 전에 푼 기록을 계정에 올릴지 묻는다
+				// 이 기기에 로그인 전에 푼 기록이 있으면 계정에 올릴지 묻는다(로그인할 때마다)
 				const r = await resolveSession(
 					(g) =>
 						confirm(
 							`이 기기에 로그인 전에 푼 기록이 있다(풀이 ${g.attempts}건, 진도 ${g.chapters}장).\n\n` +
-								'[확인] 계정에 올려 어느 기기에서든 이어 한다.\n[취소] 올리지 않는다. 이 기기에만 남고, 로그아웃하면 다시 보인다.',
+								'[확인] 계정에 올려 어느 기기에서든 이어 한다.\n[취소] 올리지 않는다. 이 기기에만 남고, 나중에 설정에서 올릴 수 있다.',
 						),
 				);
 				if (r.error) throw new Error(r.error);
