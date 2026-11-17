@@ -4,10 +4,10 @@ import { chapters } from './pages';
 
 const hidden = ['/print/ai/ch04/', '/auth/callback/', '/offline/', '/review/', '/settings/'];
 
-test('사이트맵은 처음 화면·과목 홈·장만 담는다', async ({ request }) => {
+test('사이트맵은 처음 화면·과목 홈·장·개인정보 안내만 담는다', async ({ request }) => {
 	const xml = await (await request.get('/sitemap-0.xml')).text();
 	const paths = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname).sort();
-	expect(paths).toEqual(['/', '/ai/', ...chapters.map((c) => `/ai/${c}/`)].sort());
+	expect(paths).toEqual(['/', '/ai/', '/privacy/', ...chapters.map((c) => `/ai/${c}/`)].sort());
 });
 
 test('사이트맵에서 뺀 페이지는 noindex', async ({ page }) => {
@@ -51,4 +51,18 @@ test('사이트 이름과 처음 화면의 WebSite 구조화 데이터', async (
 	await page.goto('/ai/ch04/');
 	expect(await page.locator('script[type="application/ld+json"]').count()).toBe(0);
 	await expect(page).toHaveTitle(/\| 복습 노트$/);
+});
+
+// 질문 4·5·8: 모든 페이지 바닥에 개인정보 안내·문의·권리 표시
+test('바닥에 개인정보 안내·문의·권리 표시', async ({ page }) => {
+	for (const url of ['/', '/ai/ch04/', '/settings/']) {
+		await page.goto(url);
+		const legal = page.locator('.site-legal');
+		await expect(legal.getByRole('link', { name: '개인정보 처리 안내' }), url).toHaveAttribute('href', '/privacy/');
+		await expect(legal.getByRole('link', { name: /문의/ }), url).toHaveAttribute('href', 'https://github.com/JSeongH/edu-app/issues');
+		await expect(legal, url).toContainText('무단 전재 금지');
+	}
+	await page.goto('/privacy/');
+	await expect(page.locator('h1')).toHaveText('개인정보 처리 안내');
+	await expect(page.locator('main')).toContainText('만 14세 미만');
 });

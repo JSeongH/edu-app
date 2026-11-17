@@ -179,3 +179,5 @@
 }
 /* 목차가 화면보다 길면 스크롤 막대를 보여 준다(Starlight 기본은 숨김) */
 .right-sidebar { scrollbar-width: thin; }
+.site-legal { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.site-legal a { color: var(--sl-color-gray-2); }
