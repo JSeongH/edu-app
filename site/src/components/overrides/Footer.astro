@@ -28,15 +28,37 @@ import SyncAgent from '../SyncAgent';
 		a.download = decodeURIComponent(a.pathname.split('/').pop() ?? '');
 	});
 
+	// 줄 폭보다 넓은 인라인 수식만 그 자리에서 가로 스크롤하게 한다(좁은 화면·큰 글자). 루트·분수는 중간에서 꺾이지 않는다.
+	// 모든 인라인 수식을 스크롤 상자로 만들면 기준선이 어긋나므로 넘치는 것만 고른다.
+	function markWideMath() {
+		document.querySelectorAll<HTMLElement>('.sl-markdown-content .katex').forEach((k) => {
+			if (k.closest('.katex-display')) return;
+			k.classList.remove('katex-wide');
+			const box = k.parentElement?.closest<HTMLElement>('p, li, dd, td, th, blockquote, div');
+			if (!box) return;
+			const s = getComputedStyle(box);
+			const line = box.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+			if (k.getBoundingClientRect().width > line + 1) k.classList.add('katex-wide');
+			else k.removeAttribute('tabindex'); // 아래 focusScrollable은 넓은 수식만 보므로 여기서 뗀다
+		});
+	}
+
 	// 가로로 스크롤되는 코드·수식·표는 키보드로도 스크롤할 수 있게 포커스를 받게 한다(WCAG 2.1.1)
 	function focusScrollable() {
-		document.querySelectorAll<HTMLElement>('.expressive-code pre, .katex-display, .sl-markdown-content table').forEach((el) => {
+		document.querySelectorAll<HTMLElement>('.expressive-code pre, .katex-display, .katex-wide, .sl-markdown-content table').forEach((el) => {
 			if (el.scrollWidth > el.clientWidth) el.tabIndex = 0;
 			else el.removeAttribute('tabindex');
 		});
 	}
-	focusScrollable();
-	addEventListener('resize', focusScrollable);
+	function layout() {
+		markWideMath();
+		focusScrollable();
+	}
+	layout();
+	// 창 크기뿐 아니라 글자 크기(가− / 가+)를 바꿔도 본문 크기가 바뀌므로 본문을 지켜본다
+	const content = document.querySelector('.sl-markdown-content');
+	if (content) new ResizeObserver(layout).observe(content);
+	else addEventListener('resize', layout);
 
 	const toast = document.querySelector<HTMLElement>('.update-toast')!;
 	window.addEventListener('edu:need-refresh', () => (toast.hidden = false));

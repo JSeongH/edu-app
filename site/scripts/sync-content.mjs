@@ -17,6 +17,7 @@ import rehypeKatex from 'rehype-katex';
 import rehypeStringify from 'rehype-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import YAML from 'yaml';
+import { doubleDollarInline } from './math-delims.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.resolve(SITE, '../content/ai');
@@ -70,11 +71,14 @@ function figureName(url) {
 }
 
 function convertChapter(file) {
-	const [fm, body] = splitFrontmatter(fs.readFileSync(path.join(SRC, file), 'utf8'), file);
+	const text = fs.readFileSync(path.join(SRC, file), 'utf8');
+	const [fm, body] = splitFrontmatter(text, file);
+	const lineOf = (n) => n.position.start.line + text.slice(0, text.length - body.length).split('\n').length - 1; // 원고 파일의 행
 	const id = file.slice(0, 4); // ch04
 	const tree = parser.runSync(parser.parse(body));
 	const used = new Set();
 	const problems = [];
+	for (const n of doubleDollarInline(tree, body)) problems.push(`${lineOf(n)}행: 블록 수식은 $$ 줄 사이에 쓴다(한 줄 $$식$$은 인라인)`);
 
 	visit(tree, (node, index, parent) => {
 		if (node.type === 'code') {

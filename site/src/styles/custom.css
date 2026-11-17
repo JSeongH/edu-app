@@ -25,6 +25,8 @@
 
 /* 긴 수식은 자기 영역 안에서만 가로 스크롤 */
 .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 0.25rem; }
+/* 줄 폭보다 넓은 인라인 수식(Footer 스크립트가 표시): 그 수식만 가로 스크롤 */
+.katex-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 .sl-markdown-content table { display: block; overflow-x: auto; }
 
 /* 그림: 테마에 맞는 한 벌만. 화면이 그림의 최소 폭보다 좁으면 줄이지 않고 옆으로 밀어서 본다 */

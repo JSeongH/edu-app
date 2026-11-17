@@ -44,7 +44,7 @@
     $(0, 0)$과 $(0, 4)$의 거리²는 $0 + 16 - 0 = 16$, $(3, 4)$와 $(0, 4)$는 $25 + 16 - 2 \times 16 = 9$다. 제곱근을 씌우면 4와 3이다. 전개식은 이중 for 문 없이 모든 쌍의 거리²를 한 번에 준다.
     오답 해설: `[0.0, 16.0]`은 첫 거리를 0으로 계산했지만, $(0, 0)$과 $(0, 4)$는 서로 다른 점이라 거리²가 16이다. 25는 $(3, 4)$의 길이²로, $B$와의 거리²가 아니다. `[4.0, 3.0]`을 거리²로 본 답은 이미 제곱근을 씌운 거리를 다시 제곱근한 것이다.
   source:
-    quote: '$$\lVert a - b \rVert^2 = \lVert a \rVert^2 + \lVert b \rVert^2 - 2\, a \cdot b$$'
+    quote: '\lVert a - b \rVert^2 = \lVert a \rVert^2 + \lVert b \rVert^2 - 2\, a \cdot b'
 
 - id: ch08-i03
   rev: 1
@@ -401,7 +401,7 @@
   explanation: |
     $a \cdot b = 1$, $\lVert a \rVert = 1$, $\lVert b \rVert = \sqrt{2}$이므로 $1 / \sqrt{2} \approx 0.707$이다. 두 벡터 사이 각도가 45도라 코사인 값이다.
   source:
-    quote: '$$\cos(a, b) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}$$'
+    quote: '\cos(a, b) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}'
 
 - id: ch08-e12
   rev: 1

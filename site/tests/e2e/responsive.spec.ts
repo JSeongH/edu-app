@@ -38,3 +38,45 @@ for (const width of widths) {
 		});
 	}
 }
+
+// 줄 폭보다 넓은 인라인 수식은 그 수식만 가로 스크롤하고 키보드로도 스크롤된다(SEC-06).
+// 창 크기는 그대로 두고 글자 크기(가− / 가+)만 바꿔도 다시 판정한다(본문 ResizeObserver).
+test('넓은 인라인 수식만 가로 스크롤', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 900 });
+	await page.addInitScript(() => localStorage.setItem('edu-font', '3'));
+	await page.goto('/ai/ch05/');
+	// 넓은 인라인 수식은 퀴즈 해설에만 있고, 퀴즈는 화면에 보이면 다시 그려진다. 같은 수식을 본문 첫머리의 좁은 문단에 복제해 쓴다.
+	const quizMath = page.locator('.sl-markdown-content p .katex', { hasText: '(1+1+1+1)/4' }).first();
+	await expect(quizMath).toHaveClass(/katex-wide/);
+	expect(await page.locator('.katex-display .katex-wide').count()).toBe(0);
+	await quizMath.evaluate((k) => {
+		const p = document.createElement('p');
+		p.id = 'wide-math';
+		// 폭은 px로 고정: 최대 글자(140%)에서는 수식이 넘치고, 기본 글자(약 0.71배)에서는 들어간다
+		p.style.width = `${k.getBoundingClientRect().width * 0.85}px`;
+		p.append('식 ', k.cloneNode(true) as HTMLElement);
+		(p.lastChild as HTMLElement).classList.remove('katex-wide');
+		(p.lastChild as HTMLElement).removeAttribute('tabindex');
+		document.querySelector('.sl-markdown-content')!.prepend(p);
+	});
+	const root = page.locator('#wide-math .katex');
+	// 본문이 커지면 다시 판정한다
+	await expect(root).toHaveClass(/katex-wide/);
+	await expect(root).toHaveAttribute('tabindex', '0');
+
+	// 키보드: 포커스한 뒤 오른쪽 방향키로 가로 스크롤
+	await root.scrollIntoViewIfNeeded();
+	await root.focus();
+	await expect(root).toBeFocused();
+	for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+	await expect.poll(() => root.evaluate((e) => e.scrollLeft)).toBeGreaterThan(0);
+
+	// 글자 크기 버튼(휴대폰은 메뉴 안이라 페이지에서 누른다). 가장 작게 → 들어가면 해제, 다시 가장 크게 → 다시 표시
+	const step = (d: number) => page.evaluate((x) => document.querySelector<HTMLButtonElement>(`.font-size button[data-step="${x}"]`)!.click(), d);
+	for (let i = 0; i < 4; i++) await step(-1);
+	await expect(root).not.toHaveClass(/katex-wide/);
+	await expect(root).not.toHaveAttribute('tabindex', '0');
+	for (let i = 0; i < 4; i++) await step(1);
+	await expect(root).toHaveClass(/katex-wide/);
+	await expect(root).toHaveAttribute('tabindex', '0');
+});

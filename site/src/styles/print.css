@@ -11,7 +11,7 @@ th, td { border: 1px solid #c8cdd3; padding: 0.3rem 0.45rem; text-align: left; v
 pre, .expressive-code { font-size: 8.5pt; white-space: pre-wrap; word-break: break-all; break-inside: avoid; }
 pre { background: #f4f5f7; padding: 0.6rem; border-radius: 4px; }
 code { font-family: Consolas, 'D2Coding', monospace; }
-.katex-display { overflow: visible; }
+.katex-display, .katex-wide { overflow: visible; }
 img { max-width: 100%; }
 .fig-dark, .no-print, .interactive, .save-badge { display: none !important; }
 .edu-figure { break-inside: avoid; margin: 1rem 0; }
