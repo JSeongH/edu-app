@@ -137,3 +137,7 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-17 | 과목 | SEC-04 재검수 1차(Codex) | 68b5bde | 1 낮음(05: Date 없는 응답은 신선으로 보고 정리는 비동기 → 30일은 엄격한 TTL이 아님, 문서화) | PASS. pwa 5개, 변이 4종(개수 제한 제거·300일·전체 검색·옛 캐시 삭제 제거) 모두 검출, npm run check 통과 |
 | 2026-11-17 | 과목 | SEC-06 KaTeX 통일(Codex 1회) | 반영 전 작업 트리 | 2(01 중간: 한 줄 $$ 검사가 문단 단독만 봄, 02 중간: 화면 시험이 글자 크기 재판정·키보드 스크롤 미검증) | REQUEST_CHANGES → 반영: math-delims.mjs로 모든 inlineMath 검사·단위 3개, 시험에 focus·ArrowRight·가−/가+ |
 | 2026-11-17 | 과목 | SEC-06 재검수 1차(Codex) | b606b50 | 1 낮음(03: 설계·작업절차 문서가 한 줄 $$ 안내 → 문서 수정) | PASS. override로 간접 KaTeX 0.19.1(npm audit 0건), 원고 13곳 구분자만 변경(수식 수 불변), 변이 2종 검출, npm run check 통과 |
+| 2026-11-17 | 과목 | 운영 항목(S3·SEO-04·06·개인정보 안내·라이선스) 검수(Codex 1회) | 70ac606·63cde2f | 8(OPS-01 높음: 국외 이전 고지 부족, 02 중간: 권리·파기·책임자·안전조치, 03 중간: 기기 삭제 범위 과장, 04 중간: 첫 로그인 업로드 누락, 05 중간: 삭제 요청이 공개 Issues뿐, 06 중간: 연령 확인 없음, 07 낮음: 수집 항목 부정확, 08 낮음: 시험이 출처 미비교) | REQUEST_CHANGES → 반영(05는 운영자 결정으로 남김). Supabase 리전은 DB IPv6와 AWS ip-ranges 대조로 ap-northeast-1 |
+| 2026-11-17 | 과목 | 운영 항목 재검수 1차(Codex) | 반영본 | 4(R01 중간: 로그 보유 기간, R02 중간: 방문 통계를 필수로 설명, R03 낮음: Supabase 법인명, R04 낮음: 시험이 SITE_URL 빌드 실패) | REQUEST_CHANGES → 반영 |
+| 2026-11-17 | 과목 | 운영 항목 재검수 2차(Codex) | 반영본 | 2(R02 잔여 낮음, R05 중간: 계정 삭제 후 user_deleted 인증 기록 잔존) | REQUEST_CHANGES → 반영: 필수 위탁 범위 한정, 삭제 순서·traits.user_id 필터·잔존 조회 |
+| 2026-11-17 | 과목 | 운영 항목 재검수 3차(Codex) | d7c9f61 | 0 | PASS. npm run check 통과, SITE_URL 운영 빌드에서 seo 시험 통과 |
