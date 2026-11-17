@@ -1,7 +1,7 @@
-// 설정 화면의 로그인·동기화·기록 내보내기.
+// 설정 화면의 로그인·동기화·기록 내보내기·이 기기 기록 지우기.
 import { useEffect, useState } from 'react';
-import { attempts, CHANGED } from '../lib/store';
-import { resolveSession, signIn, signOut, syncEnabled, syncNow } from '../lib/sync';
+import { attempts, CHANGED, unsentCount } from '../lib/store';
+import { forgetDevice, resolveSession, signIn, signOut, syncEnabled, syncNow } from '../lib/sync';
 
 export default function Account() {
 	const [user, setUser] = useState<string | null>(null);
@@ -11,6 +11,10 @@ export default function Account() {
 	useEffect(() => {
 		async function load() {
 			setCount((await attempts()).length);
+		}
+		if (sessionStorage.getItem('edu:wiped')) {
+			sessionStorage.removeItem('edu:wiped');
+			setMsg('이 기기의 기록을 지웠다.');
 		}
 		resolveSession().then((r) => {
 			setUser(r.user);
@@ -37,6 +41,19 @@ export default function Account() {
 		a.href = URL.createObjectURL(blob);
 		a.download = `edu-기록-${new Date().toISOString().slice(0, 10)}.json`;
 		a.click();
+	}
+
+	async function forget() {
+		const unsent = await unsentCount();
+		const warn = unsent ? `
+아직 서버에 올리지 않은 풀이 ${unsent}건은 되살릴 수 없다.` : '';
+		if (!confirm(`이 기기의 풀이 기록과 진도를 지우고 로그아웃한다.${warn}
+서버에 올라간 기록은 남는다.`)) return;
+		setMsg('지우는 중…');
+		await forgetDevice();
+		// 화면 상태와 진행 중이던 동기화를 버리려고 새로고침한다. 알림은 새로 연 화면이 띄운다.
+		sessionStorage.setItem('edu:wiped', '1');
+		location.reload();
 	}
 
 	return (
@@ -77,6 +94,18 @@ export default function Account() {
 				<div className="account-actions">
 					<button type="button" className="btn-secondary" onClick={exportJson}>
 						JSON으로 내보내기
+					</button>
+				</div>
+			</section>
+			<section className="account-card" aria-labelledby="acc-forget">
+				<h2 id="acc-forget">이 기기 기록 지우기</h2>
+				<p className="account-help">
+					공용 PC에서는 다 쓴 뒤 누른다. 로그아웃만 하면 풀이 기록이 이 기기에 남고, 이 기기는 처음 로그인한 계정에 연결된 채로 남는다.
+					지우면 이 기기의 기록·진도·로그인이 사라지고 연결도 풀린다. 서버에 올라간 기록은 남는다.
+				</p>
+				<div className="account-actions">
+					<button type="button" className="btn-secondary" onClick={forget}>
+						이 기기 기록 지우기
 					</button>
 				</div>
 			</section>

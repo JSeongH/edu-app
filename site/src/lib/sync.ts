@@ -1,7 +1,7 @@
 // Supabase 로그인(GitHub, PKCE)과 기록 동기화. 환경변수가 없으면 기기 저장만 한다.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { Attempt } from './srs';
-import { absorb, bindTo, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
+import { absorb, bindTo, clearDevice, freezeDevice, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
 const key = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -42,6 +42,23 @@ export function safeReturn(raw: string | null, origin: string): string {
 export async function signOut() {
 	await supabase()?.auth.signOut();
 	await setSessionUser(null);
+}
+
+// 공용 PC에서 다 쓴 뒤: 이 기기의 로그인 세션과 기록을 지운다. 끝나면 부른 쪽이 새로고침한다.
+// 서버에는 이 세션만 끝내 달라고 하고(scope local, 다른 기기 로그인은 그대로) 응답은 최대 3초만 기다린다.
+// 응답과 상관없이 Supabase 저장 키를 직접 지운다. 기기 묶임도 풀려 다음 사람이 자기 계정으로 로그인할 수 있다.
+// 쓰기를 먼저 멈추고 잠시 기다린 뒤 지운다. 이미 시작된 다른 탭의 쓰기가 끝날 시간이다.
+export async function forgetDevice() {
+	freezeDevice();
+	const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+	const sb = supabase();
+	await Promise.all([wait(500), sb ? Promise.race([sb.auth.signOut({ scope: 'local' }).catch(() => {}), wait(3000)]) : null]);
+	if (url) {
+		const prefix = `sb-${new URL(url).hostname.split('.')[0]}-`;
+		for (const k of Object.keys(localStorage)) if (k.startsWith(prefix)) localStorage.removeItem(k);
+	}
+	sessionStorage.removeItem('returnTo');
+	await clearDevice();
 }
 
 // 세션을 확인하고 기기 묶임 규칙을 적용한다. 다른 계정이면 로그아웃시킨다.

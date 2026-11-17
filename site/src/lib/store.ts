@@ -1,5 +1,5 @@
 // 이 기기의 학습 기록(IndexedDB). 기록마다 소유자를 붙인다: 로그인 전 'guest', 로그인 뒤 사용자 id.
-import { get, set, update } from 'idb-keyval';
+import { clear, get, set as idbSet, update as idbUpdate } from 'idb-keyval';
 import type { Attempt } from './srs';
 
 export interface Progress {
@@ -7,6 +7,29 @@ export interface Progress {
 	completed: boolean;
 	lastPosition: string | null; // 마지막으로 본 절의 앵커
 	updatedAt: string;
+}
+
+// 이 기기 기록을 지우는 중이거나 지운 뒤에는 쓰지 않는다. 늦게 끝난 동기화가 지운 기록을 되살리지 못하게 한다(SEC-07).
+// 지우는 탭이 시작할 때 'freeze', 다 지운 뒤 'done'을 알린다. 다른 탭은 freeze에 쓰기를 멈추고 done에 새로고침한다.
+// 지우기 전에 새로고침하면 옛 기록을 다시 읽으므로 done까지 기다린다. 지우는 중에 새로 연 탭은 WIPING 표시를 보고 멈춘다.
+// done이 오지 않으면(지우던 탭이 닫힘) 10초 뒤 새로고침한다.
+const WIPING = 'edu-wiping';
+const WIPE_MAX_MS = 10_000;
+let frozen = false;
+const set: typeof idbSet = (k, v) => (frozen ? Promise.resolve() : idbSet(k, v));
+const update: typeof idbUpdate = (k, f) => (frozen ? Promise.resolve() : idbUpdate(k, f));
+// 보낼 때도 이 채널을 쓴다. 보낸 채널 객체는 자기 알림을 받지 않는다(같은 탭의 다른 객체로 보내면 이 탭도 받는다).
+const wipeChannel = typeof window !== 'undefined' && 'BroadcastChannel' in window ? new BroadcastChannel('edu:wipe') : null;
+function freezeHere(untilMs: number) {
+	frozen = true;
+	setTimeout(() => location.reload(), untilMs);
+}
+if (wipeChannel) {
+	wipeChannel.onmessage = (e) => (e.data === 'done' ? location.reload() : freezeHere(WIPE_MAX_MS));
+	try {
+		const since = Date.now() - Number(localStorage.getItem(WIPING));
+		if (since >= 0 && since < WIPE_MAX_MS) freezeHere(WIPE_MAX_MS - since);
+	} catch {}
 }
 
 const K = {
@@ -139,4 +162,27 @@ export async function saveProgress(pageId: string, patch: Partial<Progress>) {
 
 export async function lastPage(): Promise<{ pageId: string; path: string; at: string } | undefined> {
 	return get(K.lastPage(await currentOwner()));
+}
+
+// 아직 올리지 않은 풀이 수(모든 소유자). guest 기록은 로그인 전이라 올라간 적이 없다.
+export async function unsentCount(): Promise<number> {
+	const owners = ['guest', (await get<string>(K.bound)) ?? 'guest'];
+	let n = 0;
+	for (const o of new Set(owners)) n += (await queued(o)).length;
+	return n;
+}
+
+// 이 기기 기록 지우기 1단계: 이 탭과 다른 탭의 쓰기를 멈춘다.
+export function freezeDevice() {
+	frozen = true;
+	localStorage.setItem(WIPING, String(Date.now()));
+	wipeChannel?.postMessage('freeze');
+}
+
+// 2단계: 이 기기의 기록·기기 묶임·로그인 사용자를 모두 지우고 다른 탭을 새로고침한다(공용 PC용).
+// 서버에 올라간 기록은 그대로다. 이 탭의 화면 상태는 지우지 않으므로 부른 쪽이 새로고침한다.
+export async function clearDevice() {
+	await clear();
+	localStorage.removeItem(WIPING);
+	wipeChannel?.postMessage('done');
 }

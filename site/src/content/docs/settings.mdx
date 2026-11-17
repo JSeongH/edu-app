@@ -1,6 +1,6 @@
 ---
 title: 설정
-description: 로그인, 동기화, 기록 내보내기
+description: 로그인, 동기화, 기록 내보내기, 이 기기 기록 지우기
 prev: false
 next: false
 head:
@@ -18,4 +18,4 @@ import Account from '../../components/Account';
 
 ## 기록을 지우려면
 
-앱 안에서는 기록을 지우지 않는다(관리 권한이 필요하다). 지우려면 ① 모든 기기에서 로그아웃하고 브라우저의 이 사이트 데이터를 지운 뒤 ② Supabase 대시보드에서 `attempts`·`progress` 행과 사용자를 삭제한다.
+이 기기의 기록은 위의 **이 기기 기록 지우기**로 지운다. 서버에 올라간 기록은 앱 안에서 지우지 않는다(관리 권한이 필요하다). 서버 기록까지 지우려면 ① 모든 기기에서 이 기기 기록을 지운 뒤 ② Supabase 대시보드에서 `attempts`·`progress` 행과 사용자를 삭제한다.
