@@ -8,19 +8,33 @@
 #   dataset        <EDU_DATA_DIR 또는 ~/.cache/edu-app/data>/<상대 경로>
 # size_mb는 내려받을 크기(MB). revision은 선택.
 
-- id: mnist
-  kind: dataset
-  source: torchvision.datasets.MNIST
-  size_mb: 12  # 추정
-  check: MNIST/raw
-  used_by: [ch12]
+# 2026-11-17 결정: 공개 데이터 중심, 저작권 문제가 없는 것만. MNIST는 공식 페이지에 라이선스가 없고
+# 복사본마다 달라서 뺐다(MIT가 확인된 Fashion-MNIST로 대체). resnet18 가중치는 라이선스가 불분명해 뺐고,
+# 15장 전이학습은 12장 CNN을 직접 사전학습해 쓴다(내려받기 없음).
 
-- id: resnet18
-  kind: torch-weights
-  source: https://download.pytorch.org/models/resnet18-f37072fd.pth
-  size_mb: 46.8
-  check: resnet18-f37072fd.pth
-  used_by: [ch15]
+- id: fashion-mnist
+  kind: dataset
+  source: torchvision.datasets.FashionMNIST (원본 http://fashion-mnist.s3-website.eu-central-1.amazonaws.com)
+  size_mb: 30.9  # 실측(HEAD, 2026-11-17): 압축 4파일 30,878,645바이트. 풀면 약 55MB 더
+  license: MIT (Zalando SE, 저장소 LICENSE 확인)
+  check: FashionMNIST/raw
+  used_by: [ch12, ch15, ch19]
+
+- id: nsmc
+  kind: dataset
+  source: https://github.com/e9t/nsmc (ratings_train.txt, ratings_test.txt)
+  size_mb: 19.5  # 실측(HEAD, 2026-11-17): 14,628,807 + 4,893,335바이트
+  license: CC0 1.0 (저장소 README가 명시)
+  check: nsmc/ratings_train.txt
+  used_by: [ch13]
+
+- id: ko-wiki-docs
+  kind: dataset
+  source: 한국어 위키백과 문서 20~30개(공식 API, 실행 때 받아 EDU_DATA_DIR에 저장)
+  size_mb: 1  # 추정(미확인). 문서를 고른 뒤 실측해 갱신한다
+  license: CC BY-SA 4.0 (출처 표시 필요, 저장소에는 넣지 않음)
+  check: ko-wiki-docs/docs.jsonl
+  used_by: [ch17]
 
 - id: e5-small
   kind: hf-model
