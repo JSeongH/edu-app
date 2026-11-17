@@ -95,7 +95,7 @@ shape (2, 3) ndim 2 size 6 dtype int64
 - `np.zeros(shape)`: 0으로 채운 배열(기본 dtype `float64`).
 - `np.arange(시작, 끝, 간격)`: 파이썬 `range`처럼 **끝값은 빼고** 간격만큼 증가.
 - `np.linspace(시작, 끝, 개수)`: 끝값을 **포함해** 같은 간격으로 `개수`개.
-- `rng.normal(size=...)`: 평균 0, 표준편차 1인 정규분포에서 뽑은 난수. 시드(`default_rng(0)`의 0)가 같으면 매번 같은 수가 나온다.
+- `rng.normal(size=...)`: 평균 0, 표준편차(standard deviation, 3장) 1인 정규분포에서 뽑은 난수. 시드(`default_rng(0)`의 0)가 같으면 매번 같은 수가 나온다.
 
 shape `(2, 3)`은 "축 0의 길이 2, 축 1의 길이 3"이다. 2차원이면 축 0이 행, 축 1이 열이다.
 
@@ -233,7 +233,7 @@ print(Y)                                       # copy()는 따로 복사
 
 ### 열별 표준화: `(N, d)`와 `(d,)`
 
-특성마다 단위가 다르면(키 cm와 연봉 원) 열마다 평균을 빼고 표준편차로 나눠 크기를 맞춘다. 이것을 **표준화**(standardization)라 한다(학습에 주는 영향은 4장).
+특성마다 단위가 다르면(키 cm와 연봉 원) 열마다 평균을 빼고 표준편차(3장)로 나눠 크기를 맞춘다. 이것을 **표준화**(standardization)라 한다(학습에 주는 영향은 4장).
 
 ```python
 X = np.array([[1., 200.], [2., 300.], [3., 400.]])   # 표본 3개, 특성 2개
@@ -354,8 +354,8 @@ True
 |---|---|---|---|
 | 벡터 | 숫자 d개를 나열한 것, 표본 하나 = 특성 벡터 | shape `(d,)` | 표본, 가중치, 임베딩 |
 | 내적(dot product) | $a \cdot b = a_1 b_1 + \dots + a_d b_d$ | `a @ b` | 선형 모델의 예측(4·6장) |
-| 노름(norm, 길이) | $\lVert a \rVert = \sqrt{a \cdot a}$ | `np.linalg.norm(a)` | 거리, 정규화(6장) |
-| 코사인 유사도 | $\dfrac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}$, −1~1 (두 벡터 모두 영벡터가 아닐 때) | 정규화 후 내적 | 임베딩 검색(17장) |
+| 노름(norm, 길이) | $\lVert a \rVert = \sqrt{a \cdot a}$ | `np.linalg.norm(a)` | 거리, 벡터 길이를 1로 맞추기(2-6절) |
+| 코사인 유사도 | $\dfrac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}$, −1~1 (두 벡터 모두 영벡터가 아닐 때) | 길이를 1로 맞춘 뒤 내적 | 임베딩 검색(17장) |
 | 행렬곱 | $(m, k)$ @ $(k, n)$ → $(m, n)$, 결과 $[i, j]$ = A의 $i$행과 B의 $j$열의 내적 | `A @ B` | 신경망 층(10장), 어텐션(14장) |
 
 ```python

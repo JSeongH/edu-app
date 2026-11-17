@@ -364,7 +364,7 @@
     노름은 $\sqrt{a \cdot a} = \sqrt{9 + 16} = 5$이고, 자기 자신과의 내적 `a @ a`는 $9 + 16 = 25$다.
     오답 해설: 25.0 5.0은 두 값을 바꿔 적은 답이다. 7.0은 원소를 그냥 더한 값으로, 노름도 내적도 아니다.
   source:
-    quote: '| 노름(norm, 길이) | $\lVert a \rVert = \sqrt{a \cdot a}$ | `np.linalg.norm(a)` | 거리, 정규화(6장) |'
+    quote: '| 노름(norm, 길이) | $\lVert a \rVert = \sqrt{a \cdot a}$ | `np.linalg.norm(a)` | 거리, 벡터 길이를 1로 맞추기(2-6절) |'
 
 - id: ch02-e09
   rev: 1

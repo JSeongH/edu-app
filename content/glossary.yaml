@@ -1,5 +1,6 @@
 # 용어 표기 사전(G1-2). defined_in 장에는 "용어(영문" 형태가 한 번 이상 있어야 하고, forbid 표기는 어느 장에도 없어야 한다.
 # 코드 블록·인라인 코드·URL은 검사하지 않는다.
+# defined_in은 영문이 처음 병기되는 장이다. taught_in(선택)은 그 용어를 가르치는 장이고, defined_in과 다를 때만 적는다. 선행 사용 검사의 '(N장)' 표시는 taught_in(없으면 defined_in)과 비교한다.
 - {term: 가상환경, english: virtual environment, defined_in: ch00}
 - {term: 인터프리터, english: interpreter, defined_in: ch00}
 - {term: 커널, english: kernel, defined_in: ch00}
@@ -33,14 +34,14 @@
 - {term: 명목형, english: nominal, defined_in: ch03}
 - {term: 순서형, english: ordinal, defined_in: ch03}
 - {term: 분산, english: variance, defined_in: ch03}
-- {term: 표준편차, english: standard deviation, defined_in: ch03}
+- {term: 표준편차, english: standard deviation, defined_in: ch02, taught_in: ch03}
 - {term: 중앙값, english: median, defined_in: ch03}
 - {term: 분위수, english: quantile, defined_in: ch03}
 - {term: 히스토그램, english: histogram, defined_in: ch03}
 - {term: 상자 그림, english: box plot, defined_in: ch03}
 - {term: 산점도, english: scatter plot, defined_in: ch03}
 - {term: 일반화, english: generalization, defined_in: ch05}
-- {term: 로지스틱 회귀, english: logistic regression, defined_in: ch05}
+- {term: 로지스틱 회귀, english: logistic regression, defined_in: ch05, taught_in: ch06}
 - {term: 임계값, english: threshold, defined_in: ch05, forbid: [문턱값]}
 - {term: 혼동행렬, english: confusion matrix, defined_in: ch05, forbid: [혼동 행렬, 오차행렬]}
 - {term: 정밀도, english: precision, defined_in: ch05}
@@ -67,7 +68,7 @@
 - {term: 엔트로피, english: entropy, defined_in: ch07}
 - {term: 정보 이득, english: information gain, defined_in: ch07, forbid: [정보이득]}
 - {term: 편향, english: bias, defined_in: ch07}
-- {term: 랜덤 포레스트, english: random forest, defined_in: ch07, forbid: [랜덤포레스트]}
+- {term: 랜덤 포레스트, english: random forest, defined_in: ch01, forbid: [랜덤포레스트]}
 - {term: 부트스트랩, english: bootstrap, defined_in: ch07}
 - {term: 배깅, english: bagging, defined_in: ch07}
 - {term: 부스팅, english: boosting, defined_in: ch07}
@@ -77,7 +78,7 @@
 - {term: 맨해튼 거리, english: Manhattan distance, defined_in: ch08}
 - {term: k-최근접 이웃, english: k-nearest neighbors, defined_in: ch08, forbid: [최근접이웃]}
 - {term: 차원의 저주, english: curse of dimensionality, defined_in: ch08}
-- {term: k-평균, english: k-means, defined_in: ch08}
+- {term: k-평균, english: k-means, defined_in: ch01}
 - {term: 엘보, english: elbow, defined_in: ch08, forbid: [엘보우]}
 - {term: 실루엣 점수, english: silhouette score, defined_in: ch08, forbid: [실루엣점수]}
 - {term: 주성분, english: principal component, defined_in: ch08}
@@ -88,7 +89,7 @@
 - {term: 특성 공학, english: feature engineering, defined_in: ch09, forbid: [특성공학, 피처 엔지니어링]}
 - {term: 다층 퍼셉트론, english: MLP, defined_in: ch10, forbid: [다층퍼셉트론]}
 - {term: 역전파, english: backpropagation, defined_in: ch10, forbid: [역전달, 백프로파게이션]}
-- {term: 자동 미분, english: autograd, defined_in: ch10, forbid: [자동미분]}
+- {term: 자동 미분, english: autograd, defined_in: ch04, forbid: [자동미분], taught_in: ch10}
 - {term: 잎 텐서, english: leaf tensor, defined_in: ch10}
 - {term: 동결, english: freezing, defined_in: ch10}
 - {term: 퍼셉트론, english: perceptron, defined_in: ch10}
@@ -100,18 +101,18 @@
 - {term: 순전파, english: forward pass, defined_in: ch10, forbid: [순전달]}
 - {term: 기울기 소실, english: vanishing gradient, defined_in: ch10, forbid: [기울기소실, 그래디언트 소실]}
 - {term: 기울기 폭발, english: exploding gradient, defined_in: ch10}
-- {term: 에폭, english: epoch, defined_in: ch10, forbid: [에포크]}
+- {term: 에폭, english: epoch, defined_in: ch05, forbid: [에포크]}
 - {term: 배치 크기, english: batch size, defined_in: ch11, forbid: [배치사이즈]}
 - {term: 전체 배치, english: full batch, defined_in: ch11}
 - {term: 미니배치, english: mini-batch, defined_in: ch11, forbid: [미니 배치]}
-- {term: 확률적 경사하강법, english: SGD, defined_in: ch11}
+- {term: 확률적 경사하강법, english: SGD, defined_in: ch04}
 - {term: 인내, english: patience, defined_in: ch11}
 - {term: 드롭아웃, english: dropout, defined_in: ch11, forbid: [드랍아웃]}
 - {term: 배치 정규화, english: batch normalization, defined_in: ch11, forbid: [배치정규화]}
 - {term: 학습률 스케줄, english: learning rate schedule, defined_in: ch11}
 - {term: 선형 회귀, english: linear regression, defined_in: ch04, forbid: [선형회귀]}
-- {term: 특성, english: feature, defined_in: ch04, forbid: [피쳐]}
-- {term: 표본, english: sample, defined_in: ch04}
+- {term: 특성, english: feature, defined_in: ch01, forbid: [피쳐]}
+- {term: 표본, english: sample, defined_in: ch01}
 - {term: 가중치, english: weight, defined_in: ch04}
 - {term: 절편, english: bias, defined_in: ch04}
 - {term: 매개변수, english: parameter, defined_in: ch04}
@@ -120,12 +121,12 @@
 - {term: 경사하강법, english: gradient descent, defined_in: ch04, forbid: [경사 하강법, 기울기 하강법]}
 - {term: 그래디언트, english: gradient, defined_in: ch04, forbid: [그라디언트, 그레이디언트]}
 - {term: 학습률, english: learning rate, defined_in: ch04}
-- {term: 표준화, english: standardization, defined_in: ch04}
+- {term: 표준화, english: standardization, defined_in: ch02}
 - {term: 최소제곱, english: least squares, defined_in: ch04, forbid: [최소 제곱]}
 - {term: 기준선, english: baseline, defined_in: ch04}
 - {term: 스텝, english: step, defined_in: ch04}
 - {term: 연쇄 법칙, english: chain rule, defined_in: ch04}
 - {term: 초평면, english: hyperplane, defined_in: ch04}
-- {term: 이상치, english: outlier, defined_in: ch04}
+- {term: 이상치, english: outlier, defined_in: ch03}
 - {term: 내삽, english: interpolation, defined_in: ch04}
 - {term: 외삽, english: extrapolation, defined_in: ch04}
