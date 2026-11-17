@@ -130,3 +130,6 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-16 | 과목 | SEO-03·05 재검수 1차(Codex) | f04e8aa | 0 | PASS. 단위 31개, 모의 Cloudflare 빌드(SITE_URL 없음·localhost 실패, 미리보기·실제 주소 성공), og:locale ko_KR 하나, npm run check 통과 |
 | 2026-11-17 | 과목 | SEC-05 로그인 복귀 경로 검증(Codex 1회) | 반영 전 작업 트리 | 2(SEC-05-01 중간: `/.//evil.com`·`/x/..//evil.com`·`/%2e//evil.com` 등 정규화 뒤 `//evil.com`이 되는 우회, SEC-05-02 낮음: 성공 분기·링크 도착지 시험 없음) | REQUEST_CHANGES → 반영: 정규화한 결과를 다시 검사, 단위 우회 입력 7개, e2e 성공 분기(가짜 PKCE 교환)·실패 링크 클릭 |
 | 2026-11-17 | 과목 | SEC-05 재검수 1차(Codex) | acd1375 | 0 | PASS. 단위 5개, e2e auth-return 8개(옛 코드 8개 실패·새 코드 통과), npm run check 통과 |
+| 2026-11-17 | 과목 | SEC-07 이 기기 기록 지우기(Codex 1회) | 반영 전 작업 트리 | 3(SEC-07-01 높음: 진행 중 동기화가 지운 뒤 absorb로 되살림, 02 중간: 로그아웃 응답이 멈추면 삭제도 멈춤, 03 높음: 다른 탭에 이전 기록이 남음) | REQUEST_CHANGES → 반영: store 쓰기 동결, BroadcastChannel로 다른 탭 정리, 로그아웃 최대 3초·`sb-` 키 직접 삭제 |
+| 2026-11-17 | 과목 | SEC-07 재검수 1차(Codex) | 반영본 | 01·02 해소, 03 미해소(다른 탭이 삭제 완료 전 새로고침), 04 중간(시험 가짜 응답이 병합까지 못 감, frozen 단독 검증 없음) | REQUEST_CHANGES → 반영: freeze/done 두 단계, `edu-wiping` 공유 표시, gt 다음 쪽 빈 응답, 단위 wipe-freeze 2개 |
+| 2026-11-17 | 과목 | SEC-07 재검수 2차(Codex) | ed577fb | 2 낮음(05: 10초 안전 새로고침은 삭제 완료를 보장하지 않음 → 문서화, 06: 다른 탭 요청이 가짜 서버 밖 → context.route로 반영) | PASS. e2e forget-device 6개·auth-return 8개, 단위 2개, 변이 3종(시작 시 동결·쓰기 동결·freeze 즉시 새로고침) 모두 검출, npm run check 통과 |
