@@ -1,0 +1,317 @@
+- id: ch03-i01
+  rev: 1
+  placement: inline
+  section: 3-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 예제에서 함수 선언의 괄호에 적은 quantity는?
+  choices:
+  - 인수
+  - 매개변수
+  - 반환값
+  - 함수 이름
+  answer: 1
+  explanation: quantity는 매개변수이고 호출에 넘긴 12는 인수다. 반환값은 분류 문자열이며 함수 이름은 classifyOrder다.
+  source:
+    quote: 괄호 속 `quantity`는 매개변수(parameter)다.
+- id: ch03-i02
+  rev: 1
+  placement: inline
+  section: 3-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'function total(n) { n * 2; }
+
+    console.log(total(3));'
+  choices:
+  - '6'
+  - 'null'
+  - undefined
+  - 'false'
+  answer: 2
+  explanation: 함수에 반환문이 없으므로 호출 결과는 undefined다. 6은 계산한 값이지만 반환하지 않았고, null과 false를 반환하는 줄도 없다.
+  source:
+    quote: 함수가 `return` 없이 끝나면 호출 결과는 `undefined`다.
+- id: ch03-i03
+  rev: 1
+  placement: inline
+  section: 3-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'function total(n, price = 500) { return n * price; }
+
+    console.log(total(2), total(2, 0));'
+  choices:
+  - 1000 0
+  - 1000 1000
+  - 0 0
+  - 0 1000
+  answer: 0
+  explanation: 생략한 두 번째 인수에는 기본값 500이 들어가고 명시적인 0은 그대로 쓴다. 나머지 보기들은 두 호출의 단가를 바꿔 읽은 결과다.
+  source:
+    quote: 인수를 생략하거나 `undefined`를 넘기면 기본값을 쓴다.
+- id: ch03-i04
+  rev: 1
+  placement: inline
+  section: 3-5
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: 남은 인수를 배열로 모으려면 매개변수 이름 앞에 어떤 기호를 쓰는가?
+  answer:
+  - '...'
+  explanation: 매개변수 앞의 점 세 개가 남은 인수를 배열로 모은다.
+  source:
+    quote: 나머지 매개변수(rest parameter)는 남은 인수를 배열로 모은다.
+- id: ch03-i05
+  rev: 1
+  placement: inline
+  section: 3-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const twice = (n) => n * 2;
+
+    console.log(twice(3));'
+  choices:
+  - '3'
+  - undefined
+  - '6'
+  - 오류가 난다
+  answer: 2
+  explanation: 한 표현식 본문이라 3에 2를 곱한 6을 반환한다. undefined는 반환문을 뺀 블록 본문과 혼동한 결과다.
+  source:
+    quote: 화살표 함수의 본문이 한 표현식이면 그 값이 반환된다.
+- id: ch03-i06
+  rev: 1
+  placement: inline
+  section: 3-7
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: 괄호를 빼고 함수 이름을 다른 변수에 대입하면 함수의 반환값을 저장한다.
+  answer: false
+  explanation: 괄호 없는 이름에서 읽은 함수 값을 저장한다.
+  source:
+    quote: 이름만 쓰면 함수 값을 읽고, 이름 뒤에 괄호를 붙이면 호출한다.
+- id: ch03-i07
+  rev: 1
+  placement: inline
+  section: 3-8
+  objective: 5
+  type: mcq
+  difficulty: 1
+  prompt: applyPriceRule(1500, discount)에서 할인 함수를 실제로 호출하는 코드는?
+  choices:
+  - '1500'
+  - rule(price)
+  - discount라는 이름만 읽는 줄
+  - applyPriceRule 선언의 머리글
+  answer: 1
+  explanation: 받은 함수 값은 rule이고 rule(price)에서 호출한다. 1500은 인수이며 discount라는 이름을 읽는 것만으로는 실행되지 않는다.
+  source:
+    quote: 함수를 인수로 넘기면 받은 쪽에서 그 함수를 호출할 수 있다.
+- id: ch03-i08
+  rev: 1
+  placement: inline
+  section: 3-9
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'console.log(twice(4));
+
+    function twice(n) { return n * 2; }'
+  choices:
+  - '8'
+  - '4'
+  - undefined
+  - 오류가 난다
+  answer: 0
+  explanation: 이 모듈에서는 함수 선언을 실행 시작 전에 사용할 수 있다. 호출에 4를 넘겨 8을 얻는다.
+  source:
+    quote: 이 예의 함수 선언은 앞쪽에서 호출할 수 있다.
+- id: ch03-e01
+  rev: 1
+  placement: end
+  section: 3-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: 함수의 호출을 끝내고 값을 넘기는 키워드는?
+  answer:
+  - return
+  explanation: return으로 현재 호출을 끝내고 뒤의 값을 전달한다.
+  source:
+    quote: '`return`은 그 호출을 끝내고 값을 돌려준다.'
+- id: ch03-e02
+  rev: 1
+  placement: end
+  section: 3-3
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: 함수 안의 console.log가 화면에 숫자를 표시하면 그 숫자는 자동으로 호출 결과에 저장된다.
+  answer: false
+  explanation: 화면 표시와 반환은 별개이며, 반환문 없이 끝나면 undefined다.
+  source:
+    quote: 함수가 `return` 없이 끝나면 호출 결과는 `undefined`다.
+- id: ch03-e03
+  rev: 1
+  placement: end
+  section: 3-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'let shown = '''';
+
+    function show(n) { shown = String(n); }
+
+    const value = show(4);
+
+    console.log(shown, ''/'', value);'
+  choices:
+  - 4 / 4
+  - 호출 없음
+  - 4 / null
+  - 4 / undefined
+  answer: 3
+  explanation: 함수가 shown에 문자열 4를 넣는다. 반환문이 없어 value는 undefined다. 나머지는 반환된 값을 다르게 읽은 결과다.
+  source:
+    quote: 함수가 `return` 없이 끝나면 호출 결과는 `undefined`다.
+- id: ch03-e04
+  rev: 1
+  placement: end
+  section: 3-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'function total(n, price = 500) { return n * price; }
+
+    console.log(total(3, undefined));'
+  choices:
+  - '0'
+  - '1500'
+  - '500'
+  - NaN
+  answer: 1
+  explanation: 명시적인 undefined에는 기본값 500이 적용되므로 합계는 1500이다. 0은 그대로 주지 않았고 500은 단가다.
+  source:
+    quote: 인수를 생략하거나 `undefined`를 넘기면 기본값을 쓴다.
+- id: ch03-e05
+  rev: 1
+  placement: end
+  section: 3-5
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: "function sumRest(first, ...rest) {\n  let total = 0;\n  for (const n of rest) total += n;\n  return total;\n}\nconsole.log(sumRest(1, 2, 4));"
+  choices:
+  - '7'
+  - '4'
+  - '6'
+  - '0'
+  answer: 2
+  explanation: 값 1은 first에, 2와 4는 rest에 들어간다. 반복은 2와 4만 더해 6을 반환한다. 7은 첫 인수까지 더한 값이다.
+  source:
+    quote: 나머지 매개변수(rest parameter)는 남은 인수를 배열로 모은다.
+- id: ch03-e06
+  rev: 1
+  placement: end
+  section: 3-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const triple = (n) => { n * 3; };
+
+    console.log(triple(3));'
+  choices:
+  - '9'
+  - undefined
+  - '3'
+  - 오류가 난다
+  answer: 1
+  explanation: 중괄호로 만든 블록에서 계산은 하지만 반환하지 않는다. 9는 return n * 3으로 적어야 호출 결과가 된다.
+  source:
+    quote: 화살표 함수의 본문이 한 표현식이면 그 값이 반환된다.
+- id: ch03-e07
+  rev: 1
+  placement: end
+  section: 3-7
+  objective: 5
+  type: mcq
+  difficulty: 1
+  prompt: 함수 discount를 나중에 부르려고 별칭을 만들려면?
+  choices:
+  - const action = discount(500)
+  - const action = 'discount'
+  - const action = discount
+  - const action = 500
+  answer: 2
+  explanation: const action = discount로 함수 값 자체를 대입한다. 괄호를 붙이면 지금 호출하고, 따옴표는 문자열을 만든다.
+  source:
+    quote: 이름만 쓰면 함수 값을 읽고, 이름 뒤에 괄호를 붙이면 호출한다.
+- id: ch03-e08
+  rev: 1
+  placement: end
+  section: 3-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const plusOne = (n) => n + 1;
+
+    function apply(n, action) { return action(n); }
+
+    console.log(apply(4, plusOne));'
+  choices:
+  - '4'
+  - '1'
+  - undefined
+  - '5'
+  answer: 3
+  explanation: apply는 전달받은 plusOne을 수량 4로 호출하고 결과 5를 반환한다. 4는 전달 전 수량이고 1은 더하는 수다.
+  source:
+    quote: 함수를 인수로 넘기면 받은 쪽에서 그 함수를 호출할 수 있다.
+- id: ch03-e09
+  rev: 1
+  placement: end
+  section: 3-9
+  objective: 6
+  type: ox
+  difficulty: 1
+  prompt: 같은 모듈에서 const로 만든 함수 표현식을 그 const 초기화 줄보다 먼저 호출할 수 있다.
+  answer: false
+  explanation: 초기화 전에 이름을 읽으므로 ReferenceError가 발생한다.
+  source:
+    quote: 함수 표현식을 `const`에 담은 경우에는 초기화 전에 그 이름을 읽으면 `ReferenceError`가 난다.
+- id: ch03-e10
+  rev: 1
+  placement: end
+  section: 3-9
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'console.log(twice(3));
+
+    const twice = (n) => n * 2;'
+  choices:
+  - '6'
+  - undefined
+  - 오류가 난다
+  - '3'
+  answer: 2
+  explanation: 첫 줄에서 초기화 전의 const 이름을 읽으므로 ReferenceError가 발생한다. 그 줄에서 멈춰 값은 출력하지 않는다.
+  source:
+    quote: 이 예의 함수 선언은 앞쪽에서 호출할 수 있다.
