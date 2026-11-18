@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="201" viewBox="0 0 576 201" role="img" aria-labelledby="title">
+<title id="title">공개 속성에서 비공개 필드를 읽고 쓰기</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#93b0e5"/></marker></defs>
+<rect width="576" height="201" rx="12" fill="#141e32"/>
+<g fill="#edf3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">공개 속성에서 비공개 필드를 읽고 쓰기</text>
+<text x="20" y="65" font-size="13">쓰기</text>
+<rect x="20" y="73" rx="7" width="142" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="32" y="96">pass.days = -2</text>
+<path d="M162 91H181" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="182" y="73" rx="7" width="145" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="194" y="96">set days(value)</text>
+<path d="M327 91H347" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="348" y="73" rx="7" width="208" height="36" fill="#293e65" stroke="#93b0e5"/><text x="360" y="96">this.#days에 0 저장</text>
+<text x="20" y="134" font-size="13">읽기</text>
+<rect x="20" y="142" rx="7" width="142" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="32" y="165">pass.days</text>
+<path d="M162 160H181" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="182" y="142" rx="7" width="145" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="194" y="165">get days()</text>
+<path d="M327 160H347" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="348" y="142" rx="7" width="208" height="36" fill="#293e65" stroke="#93b0e5"/><text x="360" y="165">this.#days에서 0 반환</text>
+</g>
+</svg>
