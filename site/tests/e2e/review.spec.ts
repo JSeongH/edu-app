@@ -1,5 +1,6 @@
 // 복습 화면의 빈 상태 안내(U08), 오늘 진행 표시(U10), 장 문항의 이전 기록 표시(U12).
 import { expect, test, type Page } from '@playwright/test';
+import { builtSubjects } from './pages';
 
 // idb-keyval 기본 저장소(keyval-store/keyval)에 손님 기록을 넣는다
 async function seed(page: Page, attempts: unknown[]) {
@@ -80,11 +81,12 @@ test('오늘 푼 문제 탭: 결과·다음 복습일·장 링크', async ({ pag
 	const tomorrow = koDay(seoulDay(now + 86_400_000));
 	await expect(page.locator('.review-done')).toHaveText(`맞힘 · 다음 복습 ${tomorrow}`);
 	const chapter = page.locator('.review-chapter');
-	await expect(chapter).toHaveText('1장 · AI의 흐름');
+	const chapterTitle = builtSubjects.length > 1 ? 'AI 기초 · 1장 · AI의 흐름' : '1장 · AI의 흐름';
+	await expect(chapter).toHaveText(chapterTitle);
 	await expect(chapter).toHaveAttribute('href', '/ai/ch01/');
 	// 장 표시는 다른 탭에도 있다
 	await page.getByRole('button', { name: /^오답노트/ }).click();
-	await expect(page.locator('.review-chapter').first()).toHaveText('1장 · AI의 흐름');
+	await expect(page.locator('.review-chapter').first()).toHaveText(chapterTitle);
 });
 
 test('장을 다시 열면 이미 푼 문항에 이전 결과가 보인다', async ({ page }) => {

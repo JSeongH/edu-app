@@ -5,6 +5,14 @@ import path from 'node:path';
 const dist = path.resolve('dist/ai');
 export const chapters = fs.existsSync(dist) ? fs.readdirSync(dist).filter((d) => /^ch\d\d$/.test(d)).sort() : [];
 export const pages = ['/', '/ai/', '/review/', '/settings/', '/offline/', '/privacy/', ...chapters.map((c) => `/ai/${c}/`)];
+const quizRoot = path.resolve('src/generated/quiz');
+export const builtSubjects = fs.existsSync(quizRoot)
+	? fs.readdirSync(quizRoot).filter((subject) => fs.existsSync(path.resolve('dist', subject, 'index.html'))).sort()
+	: [];
+export const publicStudyPaths = builtSubjects.flatMap((subject) => [
+	`/${subject}/`,
+	...fs.readdirSync(path.resolve('dist', subject)).filter((ch) => /^ch\d\d$/.test(ch)).map((ch) => `/${subject}/${ch}/`),
+]);
 export const widths = [360, 390, 768, 1440];
 
 export function quizIds(ch: string): string[] {
