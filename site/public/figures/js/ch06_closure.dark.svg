@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="158" viewBox="0 0 540 158">
+<rect width="540" height="158" rx="16" fill="#18253c"/>
+<g fill="#eef4ff" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="30" y="47" font-size="24" font-weight="700">호출마다 생기는 상태</text>
+<text x="30" y="82" font-size="19">첫 번째 makeCounter → 첫 번째 count</text>
+<text x="30" y="116" font-size="19">두 번째 makeCounter → 두 번째 count</text>
+</g>
+</svg>
