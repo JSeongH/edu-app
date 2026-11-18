@@ -110,7 +110,7 @@ function convertChapter(p, file) {
 			let el;
 			// 문항 id(chNN-iNN)는 과목마다 겹치므로 과목을 함께 넘긴다(J3)
 			if (node.name === 'quiz') el = jsx('InlineQuiz', { subject: p.subject, id: a.id });
-			else if (node.name === 'interactive') el = jsx('Interactive', { name: a.name, fallback: a.fallback });
+			else if (node.name === 'interactive') el = jsx('Interactive', { subject: p.subject, name: a.name, fallback: a.fallback });
 			else problems.push(`알 수 없는 지시자 ${node.name}`);
 			if (el) {
 				used.add(el.name);

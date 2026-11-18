@@ -56,6 +56,39 @@ SECTION
 
 `document`는 이 페이지의 문서를 가리킨다. `parentElement`는 바로 위 부모 요소를 가리킨다. `children`에는 바로 아래 자식 요소만 들어간다. 따라서 목록 사이의 들여쓰기에서 생긴 공백 텍스트는 이 예에서 자식 요소로 세지 않는다. 콘솔의 `SECTION`은 HTML 요소의 `tagName`이 대문자로 표시된 결과다.
 
+### 요소 수와 노드 수 비교하기
+
+요소는 노드의 한 종류다. HTML을 줄 바꿔 쓰면 사이의 공백도 텍스트 노드로 들어갈 수 있다. 구역을 담는 `li`가 한 개일 때 두 개수가 어떻게 다른지 확인한다.
+
+```html
+<ul id="areas">
+  <li>자료실</li>
+</ul>
+```
+
+```js dom
+const list = document.querySelector('#areas');
+console.log('자식 요소 수', list.children.length);
+console.log('자식 노드 수', list.childNodes.length);
+console.log('첫 요소', list.children[0].tagName);
+console.log('첫 노드의 글자가 공백뿐인가', list.childNodes[0].textContent.trim() === '');
+```
+
+```output
+자식 요소 수 1
+자식 노드 수 3
+첫 요소 LI
+첫 노드의 글자가 공백뿐인가 true
+```
+
+첫째 노드는 `li` 앞의 공백, 가운데 노드는 `li`, 마지막 노드는 `li` 뒤의 공백이다. HTML을 한 줄로 붙여 `<ul id="areas"><li>자료실</li></ul>`로 쓰면 자식 노드도 하나가 된다. 표시할 좌석 항목 수처럼 형식에 영향을 받으면 안 되는 값에는 `children.length`를 사용한다.
+
+| 알고 싶은 관계 | 읽을 값 |
+|---|---|
+| 이 목록을 감싼 요소 | `list.parentElement` |
+| 이 목록 바로 아래의 항목 요소 | `list.children` |
+| 같은 목록에 들어 있는 항목 둘 | 항목 둘의 `parentElement`가 같은지 비교 |
+
 ::quiz{id="ch09-i01"}
 
 ## 9-3. 선택자로 요소 한 개 찾기
@@ -87,6 +120,47 @@ if (absent === null) {
 ```
 
 `null`인 값에서 `textContent`를 읽으면 08장에서 본 `TypeError`가 발생한다. 요소가 선택 사항인 화면에서는 `null`을 확인한 뒤 요소를 읽거나 바꾼다. 페이지에 꼭 있어야 할 요소라면 선택자의 철자와 실제 HTML을 먼저 대조한다.
+
+### 화면에 꼭 있어야 할 요소 확인하기
+
+필수 제목의 ID를 다르게 적은 페이지를 받았다고 하자. 선택 결과를 확인하는 조건이 없으면 글자를 바꾸는 줄에서 에러가 난다. 08장처럼 실패의 원인을 발견한 곳에서 의도를 담은 에러를 만들면, 선택자부터 확인할 수 있다.
+
+```html
+<h2 id="room-title">열람실</h2>
+```
+
+```js dom
+function requireElement(selector) {
+  const element = document.querySelector(selector);
+  if (element === null) {
+    throw new Error('필수 요소를 찾지 못했습니다. ' + selector);
+  }
+  return element;
+}
+
+try {
+  const title = requireElement('#rooms-title');
+  title.textContent = '남은 좌석';
+} catch (error) {
+  console.log(error.message);
+}
+console.log(requireElement('#room-title').textContent);
+```
+
+```output
+필수 요소를 찾지 못했습니다. #rooms-title
+열람실
+```
+
+`#rooms-title`의 `s`를 빼면 요소를 찾아 마지막 출력은 `남은 좌석`으로 바뀐다. 요소가 없을 때의 판단은 그 요소의 역할에 따라 달라진다.
+
+| 상황 | 결과를 확인하는 방법 |
+|---|---|
+| 빈 목록에서는 도움말이 없을 수 있음 | 도움말 요소를 찾았을 때만 내용을 고친다. |
+| 페이지가 작동하려면 목록이 필요함 | 목록 선택 결과가 `null`이면 ID와 스크립트를 넣은 페이지부터 확인한다. |
+| 예상과 다른 첫 요소가 나옴 | ID라면 `#`, 클래스라면 `.`가 붙었는지 보고 같은 선택자에 맞는 요소 수를 센다. |
+
+개발자 도구 콘솔에 먼저 `document.querySelector('#room-title')`만 입력해 본다. 그 응답에서 실제 대상 요소를 확인한 뒤, 속성을 읽거나 값을 대입하는 줄을 실행한다.
 
 ::quiz{id="ch09-i02"}
 
@@ -122,6 +196,40 @@ for (const seat of openSeats) {
 
 호출을 `document`에서 시작하면 문서 전체에서 찾는다. `floor`에서 시작하면 1층 목록 안으로 탐색 범위를 좁힌다. `querySelectorAll`의 결과는 호출 시점에 일치한 요소들의 목록이다. 목록에 이후 추가된 요소까지 세려면 다시 조회한다.
 
+### 한 번 선택한 목록과 다시 선택한 목록
+
+조회한 목록을 변수에 담고 나중에 새 요소를 붙인다. 저장해 둔 목록과 새로 조회한 목록의 길이를 각각 예상한다.
+
+```html
+<ul id="floor"><li class="open">창가</li></ul>
+```
+
+```js dom
+const floor = document.querySelector('#floor');
+const snapshot = floor.querySelectorAll('.open');
+
+const seat = document.createElement('li');
+seat.classList.add('open');
+seat.textContent = '자료실';
+floor.append(seat);
+
+console.log('처음 조회한 목록', snapshot.length);
+console.log('새로 조회한 목록', floor.querySelectorAll('.open').length);
+
+snapshot[0].textContent = '창가 동쪽';
+console.log('처음 조회한 요소의 현재 글자', snapshot[0].textContent);
+```
+
+```output
+처음 조회한 목록 1
+새로 조회한 목록 2
+처음 조회한 요소의 현재 글자 창가 동쪽
+```
+
+목록에 어떤 요소가 들어 있는지는 조회 시점에 정해진다. 그 목록이 가리키는 요소 자체에는 이후 바뀐 내용이 반영된다. 05장에서 이미 본 객체 참조와 같은 방식으로, 하나의 요소를 여러 곳에서 가리킬 수 있다.
+
+첫 이용 가능 구역만 강조할 때는 `querySelector`로 충분하다. 모든 구역을 점검할 때는 `querySelectorAll`로 접근하고, 변경 뒤에 새로 조건을 만족하는 요소까지 세려면 변경 뒤에 조회한다.
+
 ::quiz{id="ch09-i03"}
 
 ## 9-5. 화면 문구를 글자로 바꾸기
@@ -148,6 +256,37 @@ console.log(note.children.length);
 ```
 
 처음의 `strong`은 문구와 함께 교체됐다. 강조 요소를 유지해야 한다면 그 `strong`을 선택해 텍스트만 바꾼다. 글자로 보여 줄 입력에는 `textContent`를 사용한다.
+
+### 어느 요소에 대입할지 먼저 고르기
+
+구역 이름 앞에 붙인 `strong`은 살려 두고 좌석 수 숫자만 바꾸고 싶다. 바꿀 값에 별도 `span`을 두면 읽을 위치와 대입할 위치가 명확해진다.
+
+```html
+<p id="status"><strong>창가</strong> 남은 좌석 <span id="remaining">1</span>석</p>
+```
+
+```js dom
+const status = document.querySelector('#status');
+const remaining = document.querySelector('#remaining');
+console.log(status.textContent);
+
+remaining.textContent = '3';
+
+console.log(status.textContent);
+console.log(status.children.length);
+console.log(status.querySelector('strong').textContent);
+```
+
+```output
+창가 남은 좌석 1석
+창가 남은 좌석 3석
+2
+창가
+```
+
+`status.textContent`로 부모의 문구를 한 번에 읽을 수 있다. 속성에 값을 넣을 때는 바꾸고 싶은 범위의 요소를 선택한다. 이 예에서 `status.textContent = '3'`으로 바꾸면 `strong`과 `span`도 함께 사라진다.
+
+직접 값을 `'<3>'`으로 바꿔 보자. 부모의 읽은 글자는 `창가 남은 좌석 <3>석`이고, `strong`과 `span`은 계속 두 개다. 이처럼 화면 문구와 강조 구조를 함께 확인하면 부모 전체를 잘못 바꾼 경우를 발견할 수 있다.
 
 ::quiz{id="ch09-i04"}
 
@@ -185,6 +324,46 @@ true
 
 그림 설명. 문구는 textContent, 구역 표시는 data-area 속성, 이용 상태는 classList를 통해 읽거나 바꾼다.
 
+### 상태가 들어가는 자리를 나눠 읽기
+
+한 요소에 보이는 글자, 검색에 쓸 값, CSS가 읽을 상태가 함께 있을 수 있다. 필요한 값을 기준으로 접근하는 속성이나 메서드를 고른다.
+
+| 확인할 값 | 읽는 코드 | 바꾼 뒤 확인할 변화 |
+|---|---|---|
+| 좌석 안내 문구 | `note.textContent` | 요소 안의 글자 |
+| 구역 코드 | `note.getAttribute('data-area')` | 시작 태그의 속성값 |
+| 이용 가능 표시 | `note.classList.contains('open')` | 클래스 존재 여부와 그 클래스를 사용하는 CSS |
+
+다음 안내판은 남은 좌석 수를 문구와 속성에 함께 적는다. 남은 좌석이 0인 값과 속성 자체가 없는 경우를 구분한다.
+
+```html
+<p id="seat" class="seat open" data-remaining="2">2석</p>
+<p id="notice">점검 중</p>
+```
+
+```js dom
+const seat = document.querySelector('#seat');
+const notice = document.querySelector('#notice');
+
+seat.setAttribute('data-remaining', '0');
+seat.textContent = '마감';
+seat.classList.remove('open');
+seat.classList.add('closed');
+
+const value = seat.getAttribute('data-remaining');
+console.log(value, typeof value, Number(value));
+console.log(notice.getAttribute('data-remaining') === null);
+console.log(seat.textContent, seat.classList.contains('closed'));
+```
+
+```output
+0 string 0
+true
+마감 true
+```
+
+좌석 수를 계산할 때는 속성이 있는지 먼저 살핀다. `Number(null)`도 0이므로 누락된 값을 곧바로 숫자로 바꾸면 마감 상태와 구별하기 어렵다. 화면 표시가 어긋났을 때는 속성, 문구, 클래스 중 어느 값만 바뀌었는지 개발자 도구의 요소 탭에서 확인한다.
+
 ::quiz{id="ch09-i05"}
 
 ## 9-7. 새 요소를 만들어 목록에 붙이기
@@ -218,6 +397,40 @@ console.log(list.children.length);
 ![요소 만들기와 텍스트 설정 및 목록 끝에 붙이기](/figures/js/ch09_append.svg)
 
 그림 설명. 새 li에 복도라는 글자를 담은 뒤 ul 끝에 붙인다. 붙이기 전 목록 항목은 하나, 붙인 뒤에는 둘이다.
+
+### 추가한 요소와 이동한 요소 비교하기
+
+1층과 2층을 따로 두고 동일한 목록 항목을 차례로 두 곳에 붙인다. 각 목록에 복사본이 남는지, 한 곳에만 놓이는지 예상한다.
+
+```html
+<ul id="first"><li>창가</li></ul>
+<ul id="second"><li>자료실</li></ul>
+```
+
+```js dom
+const first = document.querySelector('#first');
+const second = document.querySelector('#second');
+const aisle = document.createElement('li');
+aisle.textContent = '복도';
+
+first.append(aisle);
+console.log(first.children.length, second.children.length);
+second.append(aisle);
+console.log(first.children.length, second.children.length);
+console.log(aisle.parentElement.id);
+```
+
+```output
+2 1
+1 2
+second
+```
+
+두 번째 호출 뒤 `aisle`의 부모는 2층이다. 1층과 2층에 모두 복도가 필요하면 각 층에 필요한 `li`를 따로 만든다. 반복문에서 새 요소를 만들 때 길이가 예상보다 작다면, 한 요소를 반복문 바깥에서 만들고 그 객체만 옮기는 코드를 작성했는지 확인한다.
+
+1. 2층에 붙인 뒤 `aisle.remove()`를 실행해 두 목록의 길이를 다시 읽는다.
+2. 같은 객체를 1층에 붙인다. 해당 요소를 가리키던 변수는 계속 사용할 수 있으므로 원래 글자 `복도`도 남는다.
+3. 1층과 2층에 복도 항목을 하나씩 두려면 새 항목을 어느 시점에 만들어야 하는지 설명한다.
 
 ::quiz{id="ch09-i06"}
 
@@ -275,6 +488,52 @@ console.log(board.querySelector('.open').textContent);
 
 `seatLabel`은 받은 구역과 좌석 수로 표시할 문자열을 반환한다. 목록을 채우는 반복문에서는 배열의 각 항목마다 새 요소를 만들고 문구를 대입한다. 문자열 함수의 결과가 예상과 같다면, 요소를 잘못 고르거나 붙이지 않았는지 다음 단계에서 확인할 수 있다.
 
+### 변경된 데이터로 같은 화면 다시 만들기
+
+기존 화면에 바로 추가하는 구현은 처음 한 번에는 충분하다. 좌석 수를 바꾼 배열로 다시 표시할 때는 먼저 이전 항목을 비운다. 목록에서 `replaceChildren()`을 인수 없이 부르면 그 목록의 기존 자식 노드가 제거된다.
+
+```html
+<ul id="board"></ul>
+```
+
+```js dom
+const board = document.querySelector('#board');
+
+function renderSeats(rooms) {
+  board.replaceChildren();
+  for (const room of rooms) {
+    const item = document.createElement('li');
+    item.textContent = room.area + (room.remaining > 0 ? ' ' + room.remaining + '석' : ' 마감');
+    if (room.remaining > 0) {
+      item.classList.add('open');
+    }
+    board.append(item);
+  }
+}
+
+renderSeats([
+  { area: '창가', remaining: 2 },
+  { area: '복도', remaining: 0 }
+]);
+
+renderSeats([
+  { area: '창가', remaining: 0 },
+  { area: '복도', remaining: 1 }
+]);
+
+console.log('항목 수', board.children.length);
+console.log('첫 항목', board.children[0].textContent);
+console.log('이용 가능', board.querySelector('.open').textContent);
+```
+
+```output
+항목 수 2
+첫 항목 창가 마감
+이용 가능 복도 1석
+```
+
+함수를 두 번 호출한 결과에서 줄 수, 표시 순서와 상태 클래스가 모두 새 배열을 따른다. 첫 줄의 `replaceChildren()`을 빼고 실행하면 항목이 네 개로 늘고, 첫 `.open`이 옛 창가 항목을 가리킨다. 그 상태에서는 문구 계산을 고쳐도 오래된 항목이 계속 남는다.
+
 ::quiz{id="ch09-i07"}
 
 ## 9-9. 실습과 문제
@@ -291,6 +550,61 @@ console.log(board.querySelector('.open').textContent);
 | 06 | 목록에 항목 붙이기 | [문제 06](/exercises/js/문제/ch09_06.html) | [해설 06](/exercises/js/해설/ch09_06.html) |
 | 07 | 마감 항목 지우기 | [문제 07](/exercises/js/문제/ch09_07.html) | [해설 07](/exercises/js/해설/ch09_07.html) |
 | 08 | 좌석 문구를 만드는 함수 | [문제 08](/exercises/js/문제/ch09_08.mjs) | [해설 08](/exercises/js/해설/ch09_08.mjs) |
+
+### 실행 전에 준비된 문서 확인하기
+
+직접 만든 HTML 파일이 빈 화면을 보인다면, 페이지를 만들고 바꾸는 단계를 따로 확인한다. 다음은 모듈이 제목을 고르기 전과 후의 값을 기록하는 가장 작은 예제다.
+
+```html
+<main id="guide">
+  <h1 id="headline">열람실</h1>
+  <p id="summary"></p>
+</main>
+```
+
+```js dom
+const guide = document.querySelector('#guide');
+const headline = guide.querySelector('#headline');
+const summary = guide.querySelector('#summary');
+
+console.log(headline.textContent);
+summary.textContent = headline.textContent + ' 안내를 확인하세요.';
+console.log(summary.textContent);
+console.log(guide.children.length);
+```
+
+```output
+열람실
+열람실 안내를 확인하세요.
+2
+```
+
+먼저 스크립트 없이 HTML을 열어 제목 `열람실`이 보이는지 확인한다. 그다음 이 예제의 JavaScript를 `<script type="module">`과 `</script>` 사이에 넣고 HTML 아래에 붙인다. 새로고침했을 때 문단이 채워지고, 콘솔에 대입 전후에 읽은 값이 표시된다.
+
+- 제목이 처음부터 보이지 않으면 열고 있는 파일과 HTML 내용을 확인한다.
+- 제목은 보이지만 콘솔에 아무 출력이 없으면 브라우저 콘솔을 열고 파일의 스크립트 위치를 확인한다.
+- 첫 출력에서 에러가 나면 `guide`와 `headline`을 순서대로 조회한다.
+- 두 번째 출력까지 맞으면 요소 탭에서 `#summary`를 찾아 문단 내용이 있는지 살핀다. 문단 내용이 있는데 화면에서 보이지 않으면 똑같은 ID를 다른 요소에서도 쓰는지, CSS가 해당 영역을 숨기는지 확인한다.
+
+### 응용 실습. 이용 가능 구역 수를 요약에 반영하기
+
+실습을 마친 뒤 9-8에서 화면을 다시 만드는 예제를 복사한다. 안내판에는 모든 구역을 그대로 두고, 화면의 요약 문구에 이용 가능 구역 수만 표시한다.
+
+1. 목록 바로 아래에 `<p id="summary"></p>`를 만든다.
+2. `renderSeats`를 호출한 뒤 목록에서 `.open`인 항목을 다시 조회한다.
+3. 조회 결과의 길이를 읽어 요약 문구를 `이용 가능 1곳`처럼 작성한다.
+4. 데이터로 빈 배열을 주면 목록에서 모든 항목이 사라지고 요약이 `이용 가능 0곳`이 되는지 확인한다.
+5. 빈 배열 다음에 1석과 2석인 구역 두 개를 넣으면 목록과 요약이 다시 채워지는지 확인한다.
+
+| 관찰한 현상 | 먼저 대조할 값 |
+|---|---|
+| 같은 구역이 여러 줄로 남음 | 그리기 전에 목록을 비웠는지, 실제로 같은 목록을 비웠는지 |
+| 꼭 한 줄만 나타남 | 반복할 때마다 새 `li`를 만드는지 |
+| 목록은 맞고 요약만 틀림 | 클래스 표시 기준과 변경 뒤의 조회 개수 |
+| 긴 문구에 태그가 화면에 쓰임 | 글자를 그대로 넣는 의도라면 `textContent`인지 |
+| 빈 목록에서 예외가 생김 | 첫 일치 결과의 `null`과 복수 조회의 길이 0을 구분했는지 |
+
+요약을 화면 그리기 함수에 넣을 수도 있고, 목록을 그린 뒤 따로 갱신할 수도 있다. 두 방식 모두 배열로 다시 그릴 때마다 요약이 새 결과를 읽어야 한다. 새 데이터 한 묶음을 추가할 때 이 두 단계가 어느 순서로 실행되는지 설명한다.
 
 ## 9-10. 다음 장으로
 

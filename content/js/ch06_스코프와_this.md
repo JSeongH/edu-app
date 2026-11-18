@@ -36,6 +36,10 @@ objectives:
 
 예제는 Node에서 `.mjs` 파일로 실행한다. 변수 선언, 함수 반환, 객체와 메서드 문법은 01~05장에서 익혔다고 가정한다. 간단히 복습하면 `{ label: '북쪽' }`은 `label` 속성이 있는 객체이고, `obj.label`은 그 속성을 읽는다는 정도면 시작할 수 있다.
 
+읽기 60분, 실습 60분을 잡는다. 앞 절의 이름 찾기부터 시작해 마지막에 같은 함수의 호출 방식만 바꿔 비교한다.
+
+![이름을 찾는 방향](/figures/js/ch06_scope.svg)
+
 ## 6-2. 안쪽에서 바깥쪽 이름 찾기
 
 이름을 쓸 수 있는 범위를 **스코프(scope)**라고 한다. 코드에 `label`이 두 번 선언돼 있다. 각 출력 줄에서 어느 선언을 읽을지 먼저 골라 보자.
@@ -55,6 +59,30 @@ console.log(label);
 ```
 
 블록 안에서는 더 가까운 안쪽 선언을 읽는다. 안쪽 이름이 바깥 이름을 **가리는 것**을 섀도잉(shadowing)이라고 한다. 블록을 나와 읽으면 바깥 선언이 그대로 남아 있다.
+
+### 합계가 갱신되지 않는 이유 찾기
+
+포장 수량을 더하는 줄은 실행된다. 그런데 블록 뒤에서 읽은 수량이 예상과 다르다. 두 출력이 어느 `total`을 읽는지 먼저 표시한다.
+
+```js
+let total = 2;
+const quantity = 5;
+
+if (quantity > 0) {
+  const total = quantity;
+  console.log('블록 안', total);
+}
+console.log('블록 밖', total);
+```
+
+```output
+블록 안 5
+블록 밖 2
+```
+
+블록 안에는 `const total`이 따로 생겼다. 바깥 합계를 변경하는 것이 목적이라면 `const total = quantity`를 `total += quantity`로 바꾼다. 그때 바깥의 `let total`에 7이 들어가 두 줄에서 모두 7을 읽는다.
+
+중괄호만 보고 바깥 변수에 닿는지 판단하기 어려울 때에는, 바꾸려는 이름이 그 안에서 다시 선언됐는지 먼저 찾는다.
 
 ::quiz{id="ch06-i01"}
 
@@ -98,6 +126,69 @@ undefined
 
 여기서 마지막 줄은 **모듈 최상위의 `this`**를 읽는다. 6-7에서는 함수 **안**의 `this`를 다루므로, 결과가 같아 보여도 어디에서 읽는지 먼저 본다.
 
+### 선언 위치와 읽는 시점 비교하기
+
+이름이 스코프에 있어도 초기화 줄을 지나기 전에는 읽을 수 없는 경우가 있다. 03장에서 본 선언과 초기화의 차이를 한 함수 안의 두 블록에서 확인한다. 여기서 `try/catch`는 실행 중 난 에러의 이름을 확인하는 틀이다. 문법은 08장에서 다룬다.
+
+```js
+function inspect() {
+  console.log(early);
+  var early = '함수 안';
+  console.log(early);
+
+  const label = '바깥';
+  try {
+    console.log(label);
+    const label = '안쪽';
+  } catch (error) {
+    console.log(error.name);
+  }
+  console.log(label);
+}
+
+inspect();
+console.log(typeof early);
+```
+
+```output
+undefined
+함수 안
+ReferenceError
+바깥
+undefined
+```
+
+| 접근 위치 | 찾는 이름 | 결과 |
+|---|---|---|
+| `var early` 대입 전 | 함수의 `early` | `undefined` |
+| `var early` 대입 후 | 함수의 `early` | `'함수 안'` |
+| `try` 블록의 `const label` 초기화 전 | 안쪽 `label` | `ReferenceError` |
+| `try` 블록을 나간 뒤 | 함수의 `label` | `'바깥'` |
+| 함수 바깥 | 찾을 수 없는 `early` | `typeof` 결과는 문자열 `'undefined'` |
+
+안쪽 블록에서 `label`을 선언했으므로 초기화 전에도 바깥 선언으로 넘어가지 않는다. 이 구간이 03장의 일시적 사각지대(TDZ)다. 마지막 줄의 `typeof early`는 없는 이름을 확인하지만, 초기화 전인 `label`에 같은 연산자를 쓰면 여전히 `ReferenceError`가 난다.
+
+### const로 만든 배열의 범위
+
+```js
+const items = [1, 2];
+items.push(3);
+console.log(items);
+
+try {
+  items = [];
+} catch (error) {
+  console.log(error.name);
+}
+```
+
+```output
+[ 1, 2, 3 ]
+TypeError
+```
+
+`items.push(3)`은 앞 장에서 본 배열 변경이다. `items = []`는 변수가 가리키는 배열을 바꾸려는 대입이어서 실패한다.
+
 ::quiz{id="ch06-i02"}
 
 ## 6-4. 함수가 읽는 바깥 이름
@@ -123,7 +214,37 @@ console.log(run());
 
 `report`는 `run` 안에서 실행되지만 `run` 안에 정의돼 있지 않다. 그래서 `run`의 지역 변수를 읽을 수 없다. **함수의 중괄호를 코드에서 어디에 썼는지**를 따라가는 것이 이름 찾기의 기준이다.
 
-![이름을 찾는 방향](/figures/js/ch06_scope.svg)
+### 함수 정의를 옮겨서 비교하기
+
+안내를 읽는 함수의 정의를 바깥에서 호출 함수 안으로 옮긴다. 두 함수가 같은 이름 `area`를 반환할 때 각각 어디에서 찾을까?
+
+```js
+const area = '전체 창고';
+
+function outside() {
+  return area;
+}
+
+function run() {
+  const area = '포장 구역';
+
+  function inside() {
+    return area;
+  }
+
+  console.log(outside(), inside());
+}
+
+run();
+```
+
+```output
+전체 창고 포장 구역
+```
+
+두 함수가 실행되는 동안 `run`은 호출된 상태다. `outside`는 모듈 최상위에 정의되어 있어 그곳의 이름을 읽는다. `inside`의 바깥에는 `run`의 지역 변수가 있다. 코드에 적은 중첩 관계로 이름을 찾는 규칙을 렉시컬 스코프(lexical scope)라고 한다.
+
+이름을 찾을 때는 안쪽에서 바깥으로 선언을 확인한다. 이런 검색 경로를 스코프 체인(scope chain)이라고 한다. 예를 들어 `inside`의 본문에서 `area`를 찾을 때 먼저 자기 본문을 확인하고, 없으면 `run`으로 이동한다. 반대 방향으로는 찾을 수 없어서 모듈 최상위에서 `inside`라는 지역 이름을 직접 부를 수 없다.
 
 ::quiz{id="ch06-i03"}
 
@@ -153,6 +274,27 @@ console.log(first());
 `makeCounter()`는 이미 끝났지만 반환된 `next`는 그 호출에서 만든 `count`에 계속 접근한다. 첫 호출이 바꾼 값으로부터 두 번째 호출이 이어진다. **클로저는 이전 값을 복사해 두는 방식이 아니다.** 이 예에서는 같은 변수에 다시 접근한다.
 
 ![호출마다 생기는 상태](/figures/js/ch06_closure.svg)
+
+### 함수를 만든 뒤 바깥 값을 바꾸기
+
+왼쪽 변수에는 지금 만든 문자열을 담고, 오른쪽 변수에는 나중에 문자열을 읽는 함수를 담는다. 두 줄의 결과가 갈리는지 확인한다.
+
+```js
+let message = '포장 전';
+const saved = message;
+const read = () => message;
+
+message = '포장 완료';
+console.log(saved);
+console.log(read());
+```
+
+```output
+포장 전
+포장 완료
+```
+
+`saved`에는 대입 시점의 문자열이 들어 있다. 함수 `read`는 나중에 호출될 때 바깥 이름을 다시 읽는다. 클로저로 남기는 값이 무엇인지 확인하려면 함수 몸체의 식이 실제로 실행되는 시점을 찾아본다.
 
 ::quiz{id="ch06-i04"}
 
@@ -208,6 +350,61 @@ console.log(separate[0](), separate[1](), separate[2]());
 
 
 ![반복에서 만드는 함수](/figures/js/ch06_loop.svg)
+
+### 한 번의 호출에서 나온 두 함수가 상태 공유하기
+
+새 포장 목록에는 추가하는 함수와 현재 수량을 읽는 함수가 함께 있다. 두 목록을 만든 뒤 어느 함수가 어느 수량을 읽을지 예상하자.
+
+```js
+function makePacking(start) {
+  let packed = start;
+  return {
+    add(quantity) {
+      packed += quantity;
+    },
+    read() {
+      return packed;
+    },
+  };
+}
+
+const first = makePacking(0);
+const second = makePacking(3);
+first.add(2);
+second.add(4);
+first.packed = 100;
+
+console.log(first.read(), second.read(), first.packed);
+```
+
+```output
+2 7 100
+```
+
+| 함수 | 연결된 호출 | 사용하는 변수 |
+|---|---|---|
+| `first.add`, `first.read` | `makePacking(0)` | 같은 `packed` |
+| `second.add`, `second.read` | `makePacking(3)` | 첫 호출과 별개인 `packed` |
+
+`first.packed = 100`은 반환받은 객체에 속성을 추가한다. 함수들이 닿는 지역 변수 `packed`에는 손이 닿지 않는다. 처음 상태를 따로 유지하려면 공장을 다시 호출하고, 같은 상태를 여러 행동에 나눠 쓰려면 같은 호출에서 함수들을 함께 만든다.
+
+### let의 선언 위치를 바꿔 보기
+
+```js
+let sharedIndex = 0;
+const reads = [];
+for (; sharedIndex < 3; sharedIndex += 1) {
+  reads.push(() => sharedIndex);
+}
+
+console.log(reads.map((read) => read()));
+```
+
+```output
+[ 3, 3, 3 ]
+```
+
+`let`을 써도 여기서는 반복문 밖에서 선언했으므로 세 함수가 변수 하나를 공유한다. 반복마다 상태를 나누려면 앞 예처럼 `for (let index = 0; …)`의 초기화 부분에 선언하거나, 반복 본문에 `const indexForThisRead = sharedIndex`를 두고 그 이름을 읽는 함수를 추가한다.
 
 ::quiz{id="ch06-i05"}
 
@@ -268,6 +465,31 @@ console.log(standalone());
 
 [ECMAScript 호출식의 평가](https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#sec-evaluatecall) · [일반 함수의 this 바인딩](https://tc39.es/ecma262/multipage/ordinary-and-exotic-objects-behaviours.html#sec-ordinarycallbindthis)
 
+### 이번 호출의 객체와 선언 위치를 동시에 확인하기
+
+함수 하나가 바깥 이름과 `this`의 속성을 함께 읽는다. 두 호출에서 어느 부분이 변하는지 찾아보자.
+
+```js
+const category = '출고';
+
+function label() {
+  return category + ' / ' + this.category;
+}
+
+const first = { category: '준비', label };
+const second = { category: '완료', label };
+
+console.log(first.label());
+console.log(second.label());
+```
+
+```output
+출고 / 준비
+출고 / 완료
+```
+
+`category`는 함수 정의에서 바깥으로 찾은 모듈 변수다. `this.category`는 호출에서 받은 객체의 속성이다. 두 줄에서 객체가 달라져도 첫 부분은 같은 변수에서 읽는다. 코드에 이름이 똑같이 나타나도 점 앞의 대상이 있는지 보면 어떤 값을 읽을지 판단할 수 있다.
+
 ::quiz{id="ch06-i06"}
 
 ::quiz{id="ch06-i07"}
@@ -321,6 +543,63 @@ TypeError
 
 이 `Point`는 별도 객체를 반환하지 않으므로 `new`가 만든 객체를 결과로 받는다. `new`를 빼면 일반 호출이다. 엄격 모드에서 `this`가 `undefined`이므로 속성을 쓸 수 없다. 에러 이름만 확인하는 `try/catch`의 사용법은 08장에서 다룬다. 화살표 함수와 객체의 메서드 단축 문법으로 만든 함수는 `new`의 대상으로 쓸 수 없다.
 
+### 호출의 결과와 새로 만든 함수를 구별하기
+
+아래 두 변수에서 `typeof`가 서로 다른 값을 반환한다. `bind` 다음에 원래 객체의 라벨을 바꾸면 무엇을 읽을까?
+
+```js
+function label(prefix) {
+  return prefix + ' ' + this.area;
+}
+
+const desk = { area: '접수' };
+const printed = label.call(desk, '구역');
+const printLater = label.bind(desk);
+
+desk.area = '검수';
+console.log(typeof printed, typeof printLater);
+console.log(printed);
+console.log(printLater('구역'));
+```
+
+```output
+string function
+구역 접수
+구역 검수
+```
+
+`call`은 바로 실행하고 그 결과를 반환한다. `bind`는 나중에 호출할 함수를 만든다. 여기서 고정되는 것은 객체이며, 속성값은 실제 호출 때 읽는다.
+
+### new가 허용되는 함수 확인하기
+
+```js
+const builders = {
+  regular: function (text) {
+    this.text = text;
+  },
+  short(text) {
+    return text;
+  },
+  arrow: (text) => text,
+};
+
+for (const build of [builders.regular, builders.short, builders.arrow]) {
+  try {
+    console.log(new build('대기').text);
+  } catch (error) {
+    console.log(error.name);
+  }
+}
+```
+
+```output
+대기
+TypeError
+TypeError
+```
+
+첫 번째 속성에는 `function` 표현식이 들어 있어 생성에 사용할 수 있다. 이 예의 단축 메서드와 화살표는 둘 다 먼저 생성 가능성 검사에서 멈춘다. 따라서 본문에 적힌 `return text`의 결과를 확인할 기회도 없다.
+
 ::quiz{id="ch06-i08"}
 
 ## 6-9. 화살표 함수는 바깥 this를 사용한다
@@ -365,6 +644,53 @@ undefined
 
 [호출 방식을 골라 this 결과 확인하기](/exercises/js/this-rules.html)
 
+### map에 일반 함수와 화살표 함수 넣기
+
+아래 두 메서드는 같은 배열에 콜백을 적용한다. 콜백을 직접 부르는 쪽이 누구인지 먼저 찾아보자.
+
+```js
+const shelf = {
+  label: '도구',
+  regular() {
+    return [1, 2].map(function () {
+      return this;
+    });
+  },
+  arrow() {
+    return [1, 2].map(() => this.label);
+  },
+};
+
+console.log(shelf.regular());
+console.log(shelf.arrow());
+```
+
+```output
+[ undefined, undefined ]
+[ '도구', '도구' ]
+```
+
+`map`에는 두 예 모두 콜백 함수만 전달했다. 일반 콜백은 호출할 때 객체를 따로 받지 않아 `this`가 `undefined`다. 화살표는 바깥 메서드를 실행할 때 정해진 `shelf`를 사용한다. 첫 콜백처럼 `this` 자체를 읽으면 배열 원소에 `undefined`가 들어가고, 그 상태에서 `this.label`을 쓰면 속성 접근에서 `TypeError`가 난다.
+
+### 함수 정의와 호출 모양을 따로 바꿔 보기
+
+ES 모듈 최상위에서 `cat` 안의 함수 정의 세 가지를 같은 방식으로 호출한다. 먼저 어떤 값이 `this`가 될지 예측한 다음 함수 정의와 호출 방식을 선택한다. 결과를 볼 때 콜백을 넘기는 표현과 그 자리에서 호출하는 표현을 구분한다.
+
+::interactive{name="this-rules" fallback="ch06_calls"}
+
+아래 표의 값은 함수 안에서 읽는 `this`다. `new`로 생성할 수 없는 함수는 본문이 실행되기 전에 `TypeError`가 난다.
+
+| 호출 모양 | function 표현식 | 메서드 단축 문법 | 화살표 함수 |
+|---|---|---|---|
+| `cat.hello()` | `cat` | `cat` | `undefined` |
+| `const f = cat.hello; f()` | `undefined` | `undefined` | `undefined` |
+| `cat.hello.call(dog)` | `dog` | `dog` | `undefined` |
+| `cat.hello.bind(dog)()` | `dog` | `dog` | `undefined` |
+| `new cat.hello()` | 새 객체 | `TypeError` | `TypeError` |
+| `[1].map(cat.hello)` | `undefined` | `undefined` | `undefined` |
+
+한 번에 선택 하나만 바꾼다. 메서드 단축 문법에서 점을 붙인 호출과 함수를 꺼내 부른 경우를 비교한다. 그런 다음 호출 자체를 두고 정의만 화살표 함수로 바꾼다. 어떤 비교에서 호출 위치가 결과를 바꾸고, 어떤 비교에서 정의 위치가 결과를 정하는지 설명한다.
+
 ::quiz{id="ch06-i09"}
 
 ## 6-10. 콜백에서 잃어버린 this 되찾기
@@ -405,6 +731,40 @@ TypeError 0
 화살표로 감싼 방법은 콜백이 실행될 때 `counter.increment()`를 다시 쓴다. `bind`를 쓰면 어느 곳에서 콜백을 불러도 `counter`를 사용한다. `map`이나 `forEach`처럼 콜백의 `this`를 따로 받는 배열 메서드를 사용할 때는 그 인수 자리에도 객체를 줄 수 있다.
 
 **선택 문제**  첫 번째 실패를 확인한 뒤, 화살표와 `bind`의 실행 순서를 바꾸면 각 출력은 어떻게 될까? 각각을 실행하기 직전의 `counter.count`를 먼저 적어 본다.
+
+### 배열 콜백에 넘길 객체를 콜백과 함께 적기
+
+수량을 더하는 메서드는 `forEach`에서도 사용할 수 있다. 콜백으로 값을 전달하는 객체와 합계를 저장하는 객체를 구분한다.
+
+```js
+const tally = {
+  total: 0,
+  add(quantity) {
+    this.total += quantity;
+  },
+};
+
+[2, 4, 3].forEach(tally.add, tally);
+console.log(tally.total);
+
+[5, 1].forEach((quantity) => tally.add(quantity));
+console.log(tally.total);
+```
+
+```output
+9
+15
+```
+
+`forEach`의 두 번째 인수는 일반 콜백을 부를 때 `this`로 사용할 값이다. 첫 호출은 `tally`를 이 자리에 뒀고, 두 번째 호출은 화살표 본문에서 직접 객체를 붙여 메서드를 불렀다. `this`를 따로 받는 인수는 모든 콜백 API에 있는 것이 아니므로 사용할 함수의 서명을 확인한다.
+
+### 구역별 접수 기능으로 옮겨 보기
+
+1. 같은 수량 배열을 집계하는 `tally` 객체를 두 개 만든다. 첫 객체에만 `add`를 정의하고 함수 값을 둘째에 담는다.
+2. `forEach`에 첫 객체의 `add`를 넘기되 두 번째 인수는 둘째 객체로 지정한다. 어느 합계가 변할지 예상한 뒤 출력한다.
+3. 메서드를 화살표로 감싸 첫 객체에서 호출하도록 바꾼다. 합계가 어느 객체에 더해졌는지 확인한다.
+
+첫 번째 집계에서는 `forEach`가 지정한 둘째 객체의 `total`을 바꾼다. 두 번째 집계에서는 화살표 본문에 쓴 일반 메서드 호출에서 객체가 정해진다. 메서드의 정의 위치를 그대로 둬도 어떤 객체를 갱신할지 제어할 수 있다.
 
 ::quiz{id="ch06-i10"}
 
