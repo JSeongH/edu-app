@@ -1,16 +1,32 @@
-"""용어 표기 검사(G1-2): content/glossary.yaml 기준.
+"""용어 표기 검사(G1-2): content/<과목>/glossary.yaml 기준(과목마다 따로 둔다).
 
     python -I -X utf8 tools/check_terms.py            # 웹 변환을 마친 모든 장과 퀴즈
+    EDU_SUBJECT=js python -I -X utf8 tools/check_terms.py   # 과목(기본 ai). content/<과목>이 없으면 멈춘다
 """
-import re, sys
+import os, re, sys
 from pathlib import Path
 
 import yaml
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content" / "ai"
-terms = yaml.safe_load((ROOT / "content" / "glossary.yaml").read_text(encoding="utf-8"))
+
+
+def subject():
+    """과목(J1): 환경 변수 EDU_SUBJECT, 기본 ai. 이름이 이상하거나 content/<과목>이 없으면 멈춘다."""
+    s = os.environ.get("EDU_SUBJECT") or "ai"
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*", s):
+        sys.exit(f"[과목 오류] EDU_SUBJECT={s!r}: 과목 이름은 영문 소문자·숫자·-·_만 쓴다")
+    if not (ROOT / "content" / s).is_dir():
+        sys.exit(f"[과목 없음] EDU_SUBJECT={s}: content/{s} 폴더가 없다")
+    return s
+
+
+CONTENT = ROOT / "content" / subject()
+GLOSSARY = CONTENT / "glossary.yaml"
+if not GLOSSARY.is_file():
+    sys.exit(f"[용어 사전 없음] {GLOSSARY.relative_to(ROOT).as_posix()} 파일이 없다(용어가 없으면 내용이 [] 인 파일을 둔다)")
+terms = yaml.safe_load(GLOSSARY.read_text(encoding="utf-8")) or []
 
 
 def prose(text):

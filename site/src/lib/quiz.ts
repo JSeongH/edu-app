@@ -1,4 +1,5 @@
-// sync-content가 만든 퀴즈 JSON(src/generated/quiz)을 읽고 채점한다.
+// sync-content가 만든 퀴즈 JSON(src/generated/quiz/<과목>)을 읽고 채점한다.
+// 지금은 AI 과목만 읽는다. 장 id(chNN)와 문항 id(chNN-iNN)가 과목마다 겹치므로 다른 과목을 섞을 때는 키를 나눠야 한다(J3).
 export interface Question {
 	id: string;
 	rev: number;
@@ -13,7 +14,7 @@ export interface Question {
 	docs: string | null;
 }
 
-const files = import.meta.glob<{ default: Question[] }>('../generated/quiz/*.json', { eager: true });
+const files = import.meta.glob<{ default: Question[] }>('../generated/quiz/ai/*.json', { eager: true });
 
 export const questionsByChapter: Record<string, Question[]> = Object.fromEntries(
 	Object.entries(files).map(([p, m]) => [p.match(/(ch\d\d)\.json$/)![1], m.default]),

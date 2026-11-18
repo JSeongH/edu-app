@@ -204,6 +204,9 @@ try:
     make_resources()
     expect("노트북 d --expect 불일치(자원 있음, 실행 안 함)", run(NBT, ["ch90", "--expect", "3", *nb_args]), 1,
            (2, 0, 2, 0, 0), set(), ["[파일 수 이상]"])
+    # 과목(J1): --root·--content 없이 없는 과목을 고르면 실행 전에 멈춘다(조용히 성공하지 않는다)
+    expect("노트북 없는 과목(EDU_SUBJECT)", run(NBT, ["ch90"], EDU_SUBJECT="zz-none"), 1, None, set(),
+           ["[과목 없음] EDU_SUBJECT=zz-none: content/zz-none 폴더가 없다"])
 
     # ── 캐시 위치·hf 완결성 규칙: 두 도구에 같은 경우를 돌려 같은 판정인지 본다 ──
     def both(name, present, missing_id="fake-hf", **over):

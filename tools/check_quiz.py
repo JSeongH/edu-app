@@ -12,18 +12,34 @@
 - predict: code를 새 프로세스에서 실행한 출력이 정답 보기와 같고, 다른 보기와는 다르다("오류가 난다"는 예외 발생)
 - 목표: 프런트매터 objectives 중 check: quiz는 문항 1개 이상, check: notebook은 실습 노트북에 빈칸 셀이 있다
 - rev: quiz.lock.json과 내용 해시가 다른데 rev가 그대로면 실패. rev를 올리면 잠금을 갱신한다
+
+과목은 환경 변수 EDU_SUBJECT(기본 ai)로 고른다: content/<과목>, site/public/notebooks/<과목>/문제.
+content/<과목>이 없으면 멈춘다.
 """
-import hashlib, json, re, subprocess, sys
+import hashlib, json, os, re, subprocess, sys
 from pathlib import Path
 
 import yaml
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content" / "ai"
+
+
+def subject():
+    """과목(J1): 환경 변수 EDU_SUBJECT, 기본 ai. 이름이 이상하거나 content/<과목>이 없으면 멈춘다."""
+    s = os.environ.get("EDU_SUBJECT") or "ai"
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*", s):
+        sys.exit(f"[과목 오류] EDU_SUBJECT={s!r}: 과목 이름은 영문 소문자·숫자·-·_만 쓴다")
+    if not (ROOT / "content" / s).is_dir():
+        sys.exit(f"[과목 없음] EDU_SUBJECT={s}: content/{s} 폴더가 없다")
+    return s
+
+
+SUBJECT = subject()
+CONTENT = ROOT / "content" / SUBJECT
 QUIZ = CONTENT / "quiz"
 LOCK = QUIZ / "quiz.lock.json"
-NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / "ai" / "문제"
+NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / SUBJECT / "문제"
 TYPES = {"mcq", "ox", "blank", "predict"}
 ERROR_CHOICE = "오류가 난다"
 NO_INLINE = ("목표", "선택 기준표", "실습과 문제", "공식 문서", "자주 나는 문제")

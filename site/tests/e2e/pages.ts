@@ -8,6 +8,6 @@ export const pages = ['/', '/ai/', '/review/', '/settings/', '/offline/', '/priv
 export const widths = [360, 390, 768, 1440];
 
 export function quizIds(ch: string): string[] {
-	const f = path.resolve(`src/generated/quiz/${ch}.json`);
+	const f = path.resolve(`src/generated/quiz/ai/${ch}.json`);
 	return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).map((q: { id: string }) => q.id) : [];
 }

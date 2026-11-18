@@ -1,8 +1,8 @@
 """원고의 코드 블록을 위에서부터 한 프로세스에서 차례로 실행하고, 바로 뒤 출력 블록과 대조한다.
 
-    python -I -X utf8 tools/check_snippets.py content/ai/ch04_학습이란_선형_회귀를_직접.md
+    python -I -X utf8 tools/check_snippets.py content/<과목>/ch04_….md   # 예: content/ai/ch04_학습이란_선형_회귀를_직접.md
     python -I -X utf8 tools/check_snippets.py <원고> --require-resources   # 자원이 없어 건너뛰면 실패(장 완료 판정)
-    python -I -X utf8 tools/check_snippets.py <원고> --resources <파일>    # 자원 선언 파일(기본 content/resources.yaml)
+    python -I -X utf8 tools/check_snippets.py <원고> --resources <파일>    # 자원 선언 파일(기본: 원고 폴더의 resources.yaml, 곧 content/<과목>/resources.yaml)
 
 작성 PC가 아닌 곳(CI 등)에서는 EDU_SKIP_PC=1 로 실행한다. 그러면 pc·text 블록은 대조하지 않고
 앞 python 블록이 오류 없이 실행되어 출력이 비어 있지 않은지만 본다(docs/02_품질기준.md G2-1).
@@ -18,7 +18,7 @@
 작업 폴더는 임시 폴더라서 A-3 cached 같은 파일이 원고 폴더에 남지 않는다. 끝나면 지운다.
 노트북 커널처럼 작업 폴더를 import 경로에 넣는다(09장 car_features.py).
 
-프런트매터 resources: [id, …]의 자원(content/resources.yaml)이 하나라도 없으면 실행 전에 장 전체를 건너뛴다.
+프런트매터 resources: [id, …]의 자원(content/<과목>/resources.yaml)이 하나라도 없으면 실행 전에 장 전체를 건너뛴다.
 건너뜀은 통과가 아니다. 종료 코드는 0이지만(--require-resources·EDU_REQUIRE_RESOURCES=1이면 1) 요약에 표시한다.
 프런트매터·자원 선언이 잘못되면 선언 오류(건너뜀으로 세고 종료 1).
 실행 코드는 EDU_DATA_DIR(없으면 ~/.cache/edu-app/data)로 데이터 위치를 안다. HF_HUB_CACHE·TORCH_HOME·EDU_DATA_DIR는
@@ -212,7 +212,7 @@ def report(found, ran, skipped, passed, failed, require, note="자원 없음"):
 pin_env()                                    # 실행 코드가 데이터 위치를 알게(내려받기는 원고가 download=False로 막는다)
 
 args = sys.argv[1:]
-decl_path = REPO / "content" / "resources.yaml"
+decl_path = None                             # 기본: 원고와 같은 과목 폴더의 resources.yaml(content/<과목>/resources.yaml)
 if "--resources" in args:
     i = args.index("--resources"); decl_path = Path(args[i + 1]).resolve(); del args[i:i + 2]
 require = os.environ.get("EDU_REQUIRE_RESOURCES") == "1"
@@ -220,6 +220,7 @@ if "--require-resources" in args:
     args.remove("--require-resources"); require = True
 
 src = Path(args[0]).resolve()
+decl_path = decl_path or src.parent / "resources.yaml"
 text = src.read_text(encoding="utf-8")
 try:
     missing, res_errors = missing_resources(chapter_resources(text), decl_path)

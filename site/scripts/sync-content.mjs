@@ -1,7 +1,9 @@
-// content/ai/*.md(유일한 원본) → src/content/docs/ai/chNN.mdx, content/ai/quiz/*.yaml → src/generated/quiz/chNN.json
+// content/<과목>/*.md(유일한 원본) → src/content/docs/<과목>/chNN.mdx,
+// content/<과목>/quiz/*.yaml → src/generated/quiz/<과목>/chNN.json
 // 생성 폴더는 매번 비우고 다시 만든다. 직접 고치지 않는다.
-//   node scripts/sync-content.mjs           한 번
+//   node scripts/sync-content.mjs           한 번(과목: subjects.mjs의 목록 중 content/<과목>이 있는 것, 없는 과목은 건너뛴다)
 //   node scripts/sync-content.mjs --watch   원본이 바뀔 때마다
+//   EDU_SUBJECT=ai,js node scripts/sync-content.mjs   과목을 정해서(준 과목은 모두 있어야 한다)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,12 +20,21 @@ import rehypeStringify from 'rehype-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import YAML from 'yaml';
 import { doubleDollarInline } from './math-delims.mjs';
+import { CONTENT_ROOT, SUBJECTS, subjectsFromEnv } from './subjects.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.resolve(SITE, '../content/ai');
-const OUT_DOCS = path.join(SITE, 'src/content/docs/ai');
-const OUT_QUIZ = path.join(SITE, 'src/generated/quiz');
+const QUIZ_ROOT = path.join(SITE, 'src/generated/quiz');
 const COMPONENTS = '../../../components';
+
+// 과목별 경로. 장 번호가 과목마다 겹치므로 생성물도 과목 폴더로 나눈다.
+function paths(subject) {
+	return {
+		subject,
+		src: path.join(CONTENT_ROOT, subject),
+		docs: path.join(SITE, 'src/content/docs', subject),
+		quiz: path.join(QUIZ_ROOT, subject),
+	};
+}
 
 // 원고 코드 태그 → (Expressive Code 언어, 제목). PDF 라벨과 같다.
 const CODE_TAGS = {
@@ -70,8 +81,8 @@ function figureName(url) {
 	return path.basename(decodeURI(url)).replace(/\.(png|svg)$/, '');
 }
 
-function convertChapter(file) {
-	const text = fs.readFileSync(path.join(SRC, file), 'utf8');
+function convertChapter(p, file) {
+	const text = fs.readFileSync(path.join(p.src, file), 'utf8');
 	const [fm, body] = splitFrontmatter(text, file);
 	const lineOf = (n) => n.position.start.line + text.slice(0, text.length - body.length).split('\n').length - 1; // 원고 파일의 행
 	const id = file.slice(0, 4); // ch04
@@ -127,11 +138,11 @@ function convertChapter(file) {
 
 	const imports = [...used].sort().map((n) => `import ${n} from '${COMPONENTS}/${n}.astro';`).join('\n');
 	const label = `${String(fm.chapter).padStart(2, '0')}. ${fm.title}`;
-	// resources는 검사 도구용(content/resources.yaml)이라 사이트로 옮기지 않는다
+	// resources는 검사 도구용(content/<과목>/resources.yaml)이라 사이트로 옮기지 않는다
 	const { resources: _resources, ...shown } = fm;
 	const front = { ...shown, sidebar: { order: fm.order, label } };
 	const mdx = `---\n${YAML.stringify(front)}---\n\n${imports}\n\n${writer.stringify(tree)}`;
-	fs.writeFileSync(path.join(OUT_DOCS, `${id}.mdx`), mdx);
+	fs.writeFileSync(path.join(p.docs, `${id}.mdx`), mdx);
 	return id;
 }
 
@@ -143,9 +154,9 @@ function html(md) {
 	return out;
 }
 
-function convertQuiz(file) {
+function convertQuiz(p, file) {
 	const id = file.slice(0, 4);
-	const items = YAML.parse(fs.readFileSync(path.join(SRC, 'quiz', file), 'utf8')) ?? [];
+	const items = YAML.parse(fs.readFileSync(path.join(p.src, 'quiz', file), 'utf8')) ?? [];
 	const out = items.map((q) => ({
 		id: q.id,
 		rev: q.rev,
@@ -160,46 +171,62 @@ function convertQuiz(file) {
 		explanationHtml: html(String(q.explanation ?? '').replace(/\n오답 해설:/, '\n\n**오답 해설:**')),
 		docs: q.docs ?? null,
 	}));
-	fs.writeFileSync(path.join(OUT_QUIZ, `${id}.json`), JSON.stringify(out, null, 1));
+	fs.writeFileSync(path.join(p.quiz, `${id}.json`), JSON.stringify(out, null, 1));
 }
 
-function syncAll() {
-	for (const dir of [OUT_DOCS, OUT_QUIZ]) {
+function syncSubject(subject) {
+	const p = paths(subject);
+	for (const dir of [p.docs, p.quiz]) {
 		fs.rmSync(dir, { recursive: true, force: true });
 		fs.mkdirSync(dir, { recursive: true });
 	}
 	// 프런트매터가 있는(웹 변환을 마친) 장만 올린다
 	const chapters = fs
-		.readdirSync(SRC)
-		.filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(path.join(SRC, f), 'utf8').startsWith('---'));
+		.readdirSync(p.src)
+		.filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(path.join(p.src, f), 'utf8').startsWith('---'));
 	// 원고가 하나도 없으면 빈 사이트가 '성공'으로 빌드되지 않게 멈춘다
-	if (!chapters.length) throw new Error(`sync-content: ${SRC}에서 웹 변환을 마친 장을 찾지 못했다`);
-	const done = chapters.map(convertChapter);
-	const quizDir = path.join(SRC, 'quiz');
+	if (!chapters.length) throw new Error(`sync-content: ${p.src}에서 웹 변환을 마친 장을 찾지 못했다`);
+	const done = chapters.map((f) => convertChapter(p, f));
+	const quizDir = path.join(p.src, 'quiz');
 	const quizzes = fs.existsSync(quizDir) ? fs.readdirSync(quizDir).filter((f) => /^ch\d\d\.yaml$/.test(f)) : [];
-	quizzes.forEach(convertQuiz);
+	quizzes.forEach((f) => convertQuiz(p, f));
 	for (const ch of done) {
-		const q = path.join(OUT_QUIZ, `${ch}.json`);
+		const q = path.join(p.quiz, `${ch}.json`);
 		if (!fs.existsSync(q)) fs.writeFileSync(q, '[]');
 	}
-	// 실습 환경 파일(00장에서 내려받게 안내)
-	fs.mkdirSync(path.join(SITE, 'public/notebooks/ai'), { recursive: true });
-	fs.copyFileSync(path.resolve(SITE, '../requirements.txt'), path.join(SITE, 'public/notebooks/ai/requirements.txt'));
-	console.log(`sync-content: 장 ${done.length}개 (${done.join(', ')}), 퀴즈 ${quizzes.length}개`);
+	// 실습 환경 파일(00장에서 내려받게 안내). 과목마다 public/notebooks/<과목>/에 둔다
+	const req = SUBJECTS.find((s) => s.id === subject)?.requirements;
+	if (req) {
+		fs.mkdirSync(path.join(SITE, 'public/notebooks', subject), { recursive: true });
+		fs.copyFileSync(path.resolve(SITE, '..', req), path.join(SITE, 'public/notebooks', subject, path.basename(req)));
+	}
+	console.log(`sync-content: [${subject}] 장 ${done.length}개 (${done.join(', ')}), 퀴즈 ${quizzes.length}개`);
+}
+
+const { ids, skipped } = subjectsFromEnv();
+function syncAll() {
+	if (skipped.length) console.log(`sync-content: content/ 아래 폴더가 없어 건너뛴 과목 ${skipped.join(', ')}`);
+	if (!ids.length) throw new Error('sync-content: 올릴 과목이 없다(content/<과목> 폴더가 하나도 없다)');
+	// 과목 폴더로 나누기 전(J1 이전)의 src/generated/quiz/chNN.json이 남아 있으면 지운다
+	if (fs.existsSync(QUIZ_ROOT))
+		for (const e of fs.readdirSync(QUIZ_ROOT, { withFileTypes: true })) if (e.isFile()) fs.rmSync(path.join(QUIZ_ROOT, e.name));
+	ids.forEach(syncSubject);
 }
 
 syncAll();
 if (process.argv.includes('--watch')) {
 	let timer;
-	fs.watch(SRC, { recursive: true }, () => {
-		clearTimeout(timer);
-		timer = setTimeout(() => {
-			try {
-				syncAll();
-			} catch (e) {
-				console.error(e.message);
-			}
-		}, 200);
-	});
-	console.log('sync-content: 감시 중', SRC);
+	for (const subject of ids) {
+		fs.watch(paths(subject).src, { recursive: true }, () => {
+			clearTimeout(timer);
+			timer = setTimeout(() => {
+				try {
+					syncAll();
+				} catch (e) {
+					console.error(e.message);
+				}
+			}, 200);
+		});
+	}
+	console.log('sync-content: 감시 중', ids.map((s) => paths(s).src).join(', '));
 }

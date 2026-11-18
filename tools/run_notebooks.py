@@ -2,14 +2,16 @@
 
     python -I -X utf8 tools/run_notebooks.py ch00
     python -I -X utf8 tools/run_notebooks.py "" --expect 24     # 전부, 문제·해설 합계가 24개가 아니면 실패
-    python -I -X utf8 tools/run_notebooks.py ch00 --root <폴더>  # 기본: site/public/notebooks/ai
+    python -I -X utf8 tools/run_notebooks.py ch00 --root <폴더>  # 기본: site/public/notebooks/<과목>
     python -I -X utf8 tools/run_notebooks.py ch12 --require-resources   # 자원이 없어 건너뛰면 실패(장 완료 판정)
-    python -I -X utf8 tools/run_notebooks.py ch12 --resources <파일> --content <폴더>  # 기본: content/resources.yaml, content/ai
+    python -I -X utf8 tools/run_notebooks.py ch12 --resources <파일> --content <폴더>  # 기본: <content 폴더>/resources.yaml, content/<과목>
+    EDU_SUBJECT=js python -I -X utf8 tools/run_notebooks.py ""   # 과목(기본 ai). --root·--content를 둘 다 주지 않으면
+                                                                  # content/<과목>이 없을 때 멈춘다
 
 - 해설: 모든 셀 실행, 오류 0이어야 통과. 걸린 시간을 출력한다(3-1 CPU 한도 확인용).
 - 문제: 오류가 나도 계속 실행(allow_errors). "작성하세요" 셀마다 바로 다음 코드 셀(점검)이 실패하고,
   첫 빈칸 전 준비 셀은 오류가 없어야 정상(빈칸인데 통과하면 점검이 허술하다는 뜻).
-- 자원: 노트북과 이름이 같은 장 원고의 프런트매터 resources: [id, …](content/resources.yaml)가 하나라도
+- 자원: 노트북과 이름이 같은 장 원고의 프런트매터 resources: [id, …](content/<과목>/resources.yaml)가 하나라도
   없으면 그 장의 문제·해설을 실행 전에 건너뛴다. 건너뜀은 통과가 아니다(--require-resources·
   EDU_REQUIRE_RESOURCES=1이면 실패). --expect는 건너뛴 파일도 센다.
 노트북 파일은 고치지 않는다(실행 결과를 저장하지 않음). 작업 폴더는 임시 폴더이고 끝나면 지운다.
@@ -27,10 +29,19 @@ from nbclient import NotebookClient
 os.environ["HF_HUB_OFFLINE"] = "1"
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = Path(__file__).resolve().parents[1]
-ROOT = REPO / "site" / "public" / "notebooks" / "ai"
-CONTENT = REPO / "content" / "ai"
-DECL = REPO / "content" / "resources.yaml"
+ROOT = CONTENT = DECL = None                 # 기본값은 실행할 때 과목으로 정한다(site/public/notebooks/<과목>, content/<과목>,
+                                             # content/<과목>/resources.yaml. --content를 주면 그 폴더의 resources.yaml)
 LEFT = []                                    # 지우지 못한 임시 폴더
+
+
+def subject():
+    """과목(J1): 환경 변수 EDU_SUBJECT, 기본 ai. 이름이 이상하거나 content/<과목>이 없으면 멈춘다."""
+    s = os.environ.get("EDU_SUBJECT") or "ai"
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*", s):
+        sys.exit(f"[과목 오류] EDU_SUBJECT={s!r}: 과목 이름은 영문 소문자·숫자·-·_만 쓴다")
+    if not (REPO / "content" / s).is_dir():
+        sys.exit(f"[과목 없음] EDU_SUBJECT={s}: content/{s} 폴더가 없다")
+    return s
 
 
 # ── 자원 확인(check_snippets.py와 같은 규칙. torch·transformers는 import하지 않고 환경 변수만 본다) ──
@@ -314,4 +325,9 @@ if __name__ == "__main__":
         i = args.index("--expect"); expect = int(args[i + 1]); del args[i:i + 2]
     if "--require-resources" in args:
         args.remove("--require-resources"); require = True
+    if ROOT is None or CONTENT is None:
+        s = subject()
+        ROOT = ROOT or REPO / "site" / "public" / "notebooks" / s
+        CONTENT = CONTENT or REPO / "content" / s
+    DECL = DECL or CONTENT / "resources.yaml"
     main(args[0] if args else "", expect, require)

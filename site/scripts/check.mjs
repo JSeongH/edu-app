@@ -1,15 +1,18 @@
 // 전체 검사(docs/02_품질기준.md). 미리보기 서버가 필요한 e2e·PDF는 이 스크립트가 띄우고 끈다.
 //   npm run check            모든 자동 게이트
 //   npm run check -- --fast  원고·퀴즈·단위 검사만(빌드·브라우저 제외)
+//   과목은 EDU_SUBJECT(기본 ai). 하위 도구도 같은 환경 변수를 물려받는다. content/<과목>이 없으면 멈춘다.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { parseSummary } from './skip-count.mjs';
+import { subjectFromEnv } from './subjects.mjs';
 
 const fast = process.argv.includes('--fast');
 const py = process.platform === 'win32' ? 'python' : 'python3';
+const subject = subjectFromEnv();
 const chapters = fs
-	.readdirSync('../content/ai')
-	.filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(`../content/ai/${f}`, 'utf8').startsWith('---'));
+	.readdirSync(`../content/${subject}`)
+	.filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(`../content/${subject}/${f}`, 'utf8').startsWith('---'));
 const results = [];
 
 function step(name, cmd, args, opts = {}) {
@@ -54,7 +57,11 @@ function stepCounted(name, cmd, args) {
 	});
 }
 
-for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-u', '-X', 'utf8', '../tools/check_snippets.py', `../content/ai/${f}`]);
+if (subject === 'js') {
+	// JS 과목: Node로 js 블록 대조, DOM 예제는 헤드리스 Chromium(tools/check_js_snippets.mjs·run_js_dom.mjs)
+	for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, process.execPath, ['../tools/check_js_snippets.mjs', `../content/${subject}/${f}`]);
+	if (chapters.length) await stepCounted('G2-1 DOM 예제', process.execPath, ['../tools/run_js_dom.mjs', ...chapters.map((f) => `../content/${subject}/${f}`)]);
+} else for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-u', '-X', 'utf8', '../tools/check_snippets.py', `../content/${subject}/${f}`]);
 step('G1-2 용어 표기', py, ['-I', '-X', 'utf8', '../tools/check_terms.py']);
 step('G4-1~4 퀴즈', py, ['-I', '-X', 'utf8', '../tools/check_quiz.py']);
 step('G9-2·그림 계산 단위 시험', 'npx', ['vitest', 'run']);
@@ -63,7 +70,7 @@ if (!fast) {
 	const prefixes = chapters.map((f) => f.slice(0, 4));
 	// G2-3: 노트북을 다시 만들어도 커밋한 것과 같은지(git이 있으면 diff로 본다)
 	for (const ch of prefixes) spawnSync(py, ['-I', '-X', 'utf8', '../tools/build.py', ch], { stdio: 'ignore' });
-	step('G2-3 노트북 재생성 차이 0', 'git', ['diff', '--exit-code', '--', 'public/notebooks']);
+	step('G2-3 노트북 재생성 차이 0', 'git', ['diff', '--exit-code', '--', `public/notebooks/${subject}`]);
 	await stepCounted('G2-2 노트북 실행', py, ['-I', '-u', '-X', 'utf8','../tools/run_notebooks.py', 'ch', '--expect', String(prefixes.length * 2)]);
 	step('빌드', 'npm', ['run', 'build']);
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)

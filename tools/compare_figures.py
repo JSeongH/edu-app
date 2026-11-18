@@ -1,10 +1,12 @@
 """그림 생성 결과 비교: python -I -X utf8 tools/compare_figures.py [기준 커밋, 기본 HEAD]
 
-기준 커밋의 figures/ai/와 지금 작업 트리의 figures/ai/를 임시 폴더에 각각 복사해 그림을 만들고,
+기준 커밋의 figures/<과목>/와 지금 작업 트리의 figures/<과목>/를 임시 폴더에 각각 복사해 그림을 만들고,
 SVG의 생성 시각(<dc:date>)을 지우고 id를 나타난 순서대로 다시 붙인 뒤 내용을 비교한다.
-실제 site/public/figures/ai/에는 쓰지 않는다. 같으면 종료 코드 0, 다르면 1.
+실제 site/public/figures/<과목>/에는 쓰지 않는다. 같으면 종료 코드 0, 다르면 1.
+과목은 환경 변수 EDU_SUBJECT(기본 ai). content/<과목>이나 figures/<과목>이 없으면 멈춘다.
 """
 import difflib
+import os
 import re
 import shutil
 import subprocess
@@ -13,7 +15,22 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FIG_DIR = "figures/ai"
+
+
+def subject():
+    """과목(J1): 환경 변수 EDU_SUBJECT, 기본 ai. 이름이 이상하거나 content/<과목>이 없으면 멈춘다."""
+    s = os.environ.get("EDU_SUBJECT") or "ai"
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*", s):
+        sys.exit(f"[과목 오류] EDU_SUBJECT={s!r}: 과목 이름은 영문 소문자·숫자·-·_만 쓴다")
+    if not (ROOT / "content" / s).is_dir():
+        sys.exit(f"[과목 없음] EDU_SUBJECT={s}: content/{s} 폴더가 없다")
+    return s
+
+
+SUBJECT = subject()
+FIG_DIR = f"figures/{SUBJECT}"
+if not (ROOT / FIG_DIR).is_dir():
+    sys.exit(f"[과목 없음] EDU_SUBJECT={SUBJECT}: 그림 폴더 {FIG_DIR}가 없다")
 
 
 def git(*args):
@@ -21,7 +38,7 @@ def git(*args):
 
 
 def copy_from_commit(commit, dest):
-    # 기준 커밋의 figures/ai/ 파일(하위 폴더 제외)을 그대로 꺼낸다
+    # 기준 커밋의 figures/<과목>/ 파일(하위 폴더 제외)을 그대로 꺼낸다
     names = git("ls-tree", "--name-only", commit, f"{FIG_DIR}/").decode("utf-8").split()
     for name in names:
         (dest / Path(name).name).write_bytes(git("show", f"{commit}:{name}"))
@@ -33,10 +50,10 @@ def copy_from_worktree(dest):
 
 
 def build(tmp, label, fill):
-    # tmp/label/figures/ai/figures.py → parents[2]/site/public/figures/ai 에 그림이 생긴다
+    # tmp/label/figures/<과목>/figures.py → parents[2]/site/public/figures/<과목> 에 그림이 생긴다
     base = tmp / label
-    src = base / "figures" / "ai"
-    out = base / "site" / "public" / "figures" / "ai"
+    src = base / "figures" / SUBJECT
+    out = base / "site" / "public" / "figures" / SUBJECT
     src.mkdir(parents=True)
     out.mkdir(parents=True)
     fill(src)

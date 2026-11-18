@@ -10,6 +10,7 @@ import { unified } from '@astrojs/markdown-remark';
 import { loadEnv } from 'vite';
 import cspInlineHashes from './scripts/csp-inline-hashes.mjs';
 import { resolveSite } from './scripts/site-url.mjs';
+import { SUBJECTS, hasSubject } from './scripts/subjects.mjs';
 
 // .env의 Supabase 주소를 CSP connect-src에 넣는다(없으면 기기 저장만 하므로 추가 출처 없음)
 const { PUBLIC_SUPABASE_URL: supabaseUrl = '' } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
@@ -19,6 +20,12 @@ const supabase = supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https/, 'wss'
 const notInSitemap = ['/print/', '/auth/', '/offline/', '/review/', '/settings/'];
 
 const site = resolveSite(process.env);
+
+// 사이드바의 과목 묶음. content/<과목> 폴더가 있는 과목만 넣는다(지금은 ai만 있다).
+const subjectGroups = SUBJECTS.filter((s) => hasSubject(s.id)).map((s) => ({
+	label: s.label,
+	items: [...(s.home ? [{ label: '과목 홈', link: s.home }] : []), { autogenerate: { directory: s.id } }],
+}));
 
 export default defineConfig({
 	site,
@@ -83,7 +90,7 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: '시작', items: [{ label: '처음 화면', link: '/' }, { label: '오늘의 복습', link: '/review/' }, { label: '설정', link: '/settings/' }] },
-				{ label: 'AI 기초', items: [{ label: '과목 홈', link: '/ai/' }, { autogenerate: { directory: 'ai' } }] },
+				...subjectGroups,
 			],
 			pagination: true,
 			lastUpdated: false,

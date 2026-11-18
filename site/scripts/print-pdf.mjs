@@ -1,14 +1,21 @@
 // 장 PDF 출력과 검사(G10-1). 미리보기 서버가 떠 있어야 한다(npx astro preview).
 //   node scripts/print-pdf.mjs            → ../review/tmp/pdf/chNN.pdf, chNN-print.png
+//   과목은 EDU_SUBJECT(기본 ai): /<과목>/chNN/과 /print/<과목>/chNN/을 비교한다. content/<과목>이나 dist/print/<과목>이 없으면 멈춘다.
 // 검사: 인쇄 페이지의 그림 수·수식 수가 웹 장과 같고, 이미지 로드 실패 0, 퀴즈는 장 끝·정답은 부록.
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
+import { subjectFromEnv } from './subjects.mjs';
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
+const subject = subjectFromEnv();
 const OUT = path.resolve('../review/tmp/pdf');
+if (!fs.existsSync(`dist/print/${subject}`)) {
+	console.error(`[과목 없음] EDU_SUBJECT=${subject}: 인쇄 페이지 dist/print/${subject}가 없다(빌드했는지, 과목 인쇄 페이지가 있는지 확인)`);
+	process.exit(1);
+}
 fs.mkdirSync(OUT, { recursive: true });
-const chapters = fs.readdirSync('dist/print/ai').filter((d) => /^ch\d\d$/.test(d)).sort();
+const chapters = fs.readdirSync(`dist/print/${subject}`).filter((d) => /^ch\d\d$/.test(d)).sort();
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ colorScheme: 'light' });
@@ -23,9 +30,9 @@ const count = () =>
 	}));
 
 for (const ch of chapters) {
-	await page.goto(`${BASE}/ai/${ch}/`);
+	await page.goto(`${BASE}/${subject}/${ch}/`);
 	const web = await count();
-	await page.goto(`${BASE}/print/ai/${ch}/`, { waitUntil: 'networkidle' });
+	await page.goto(`${BASE}/print/${subject}/${ch}/`, { waitUntil: 'networkidle' });
 	await page.evaluate(async () => {
 		document.querySelectorAll('img').forEach((i) => (i.loading = 'eager'));
 		await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => (i.onload = i.onerror = r)))));

@@ -3,7 +3,7 @@ import { z } from 'astro/zod';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 
-// 장 원고(content/ai)의 프런트매터. sync-content가 그대로 옮긴다.
+// 장 원고(content/<과목>)의 프런트매터. sync-content가 그대로 옮긴다.
 const chapterFields = z.object({
 	chapter: z.number().int().optional(),
 	order: z.number().int().optional(),

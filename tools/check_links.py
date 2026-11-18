@@ -1,14 +1,27 @@
 """외부 링크 검사(G5-2): 원고와 퀴즈의 http(s) 주소가 200이나 정상 리다이렉트로 응답하는지 본다. 배포 전 1회.
 
     python -I -X utf8 tools/check_links.py
+    EDU_SUBJECT=js python -I -X utf8 tools/check_links.py   # 과목(기본 ai). content/<과목>이 없으면 멈춘다
 """
-import re, sys, urllib.error, urllib.request
+import os, re, sys, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content" / "ai"
+
+
+def subject():
+    """과목(J1): 환경 변수 EDU_SUBJECT, 기본 ai. 이름이 이상하거나 content/<과목>이 없으면 멈춘다."""
+    s = os.environ.get("EDU_SUBJECT") or "ai"
+    if not re.fullmatch(r"[a-z][a-z0-9_-]*", s):
+        sys.exit(f"[과목 오류] EDU_SUBJECT={s!r}: 과목 이름은 영문 소문자·숫자·-·_만 쓴다")
+    if not (ROOT / "content" / s).is_dir():
+        sys.exit(f"[과목 없음] EDU_SUBJECT={s}: content/{s} 폴더가 없다")
+    return s
+
+
+CONTENT = ROOT / "content" / subject()
 URL = re.compile(r"https?://[^\s<>()\"'`\]]+")
 HEADERS = {"User-Agent": "Mozilla/5.0 (edu-app link check)", "Accept": "text/html,*/*"}
 
