@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>HTML 속성과 CSS 클래스 바꾸기</title>
+</head>
+<body>
+  <h1>HTML 속성과 CSS 클래스 바꾸기</h1>
+  <p>구역을 B로 바꾸고 closed를 open으로 바꾼다. seat 클래스도 남긴다.</p>
+  <p id="seat" class="seat closed" data-area="A">이용 구역</p>
+
+  <script type="module">
+    const seat = document.querySelector('#seat');
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    seat.setAttribute('data-area', 'B');
+    seat.classList.remove('closed');
+    seat.classList.add('open');
+    // === 끝 ===
+
+    await check("구역과 클래스", [seat.getAttribute('data-area'), seat.classList.contains('closed'), seat.classList.contains('open'), seat.classList.contains('seat')], ["B",false,true,true]);
+  </script>
+</body>
+</html>

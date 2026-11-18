@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>문구를 글자로 표시</title>
+</head>
+<body>
+  <h1>문구를 글자로 표시</h1>
+  <p>강조 요소를 남겨 두고 그 안에 창가 <이용 가능>이라는 문구를 표시한다.</p>
+  <p id="note"><strong>점검 중</strong></p>
+
+  <script type="module">
+    const strong = document.querySelector('#note strong');
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    strong.textContent = '창가 <이용 가능>';
+    // === 끝 ===
+
+    await check("강조 요소 안의 문구", document.querySelector('#note strong')?.textContent, "창가 <이용 가능>");
+  </script>
+</body>
+</html>

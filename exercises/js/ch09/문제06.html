@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>목록에 항목 붙이기</title>
+</head>
+<body>
+  <h1>목록에 항목 붙이기</h1>
+  <p>새 li를 만들고 복도를 적어 목록의 맨 끝에 붙인다.</p>
+  <ul id="areas"><li>창가</li></ul>
+
+  <script type="module">
+    const list = document.querySelector('#areas');
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    const item = document.createElement('li');
+    item.textContent = '복도';
+    list.append(item);
+    // === 끝 ===
+
+    await check("목록 길이", list.children.length, 2);
+    await check("마지막 문구", list.lastElementChild.textContent, "복도");
+  </script>
+</body>
+</html>

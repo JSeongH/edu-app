@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="198" viewBox="0 0 576 198" role="img" aria-labelledby="title desc">
+<title id="title">목록의 끝에 새 항목 붙이기</title>
+<desc id="desc">createElement로 빈 li를 만들고 textContent를 채운 뒤 목록에 append한다.</desc>
+<rect width="576" height="198" rx="12" fill="#172339"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#a5bdeb"/></marker></defs>
+<g fill="#eff5ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">목록의 끝에 새 항목 붙이기</text>
+<rect x="20" y="58" width="156" height="72" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="36" y="83" >createElement</text>
+<text x="36" y="110" >빈 li 만들기</text>
+<rect x="210" y="58" width="156" height="72" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="226" y="83" >textContent</text>
+<text x="226" y="110" >복도 넣기</text>
+<rect x="400" y="58" width="156" height="72" rx="7" fill="#294b76" stroke="#a5bdeb"/>
+<text x="416" y="83" >list.append</text>
+<text x="416" y="110" >ul 끝에 붙이기</text>
+<path d="M 180 94 H 204" fill="none" stroke="#a5bdeb" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 370 94 H 394" fill="none" stroke="#a5bdeb" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="165" >ul: 창가  →  ul: 창가, 복도</text>
+</g>
+</svg>

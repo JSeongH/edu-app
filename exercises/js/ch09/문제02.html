@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>첫 요소와 없는 요소 선택</title>
+</head>
+<body>
+  <h1>첫 요소와 없는 요소 선택</h1>
+  <p>첫 번째 이용 구역과 존재하지 않는 ID의 조회 결과를 확인한다.</p>
+  <ul><li class="open">동쪽</li><li class="open">서쪽</li></ul>
+
+  <script type="module">
+    // === 문제 ===
+    const first = /* TODO */ null;
+    const missing = /* TODO */ '';
+    const firstLabel = first === null ? '' : first.textContent;
+    // === 해설 ===
+    const first = document.querySelector('.open');
+    const missing = document.querySelector('#closed');
+    const firstLabel = first === null ? '' : first.textContent;
+    // === 끝 ===
+
+    await check("첫 구역", firstLabel, "동쪽");
+    await check("없는 요소", missing, null);
+  </script>
+</body>
+</html>
