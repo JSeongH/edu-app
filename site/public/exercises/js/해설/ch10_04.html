@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>
+// ── 점검 도구(자동으로 넣은 코드, 고치지 마세요) ──
+function __eduShow(v) {
+	if (v === undefined) return 'undefined';
+	if (typeof v === 'function') return '함수';
+	if (v instanceof Map) return 'Map(' + __eduShow([...v]) + ')';
+	if (v instanceof Set) return 'Set(' + __eduShow([...v]) + ')';
+	try {
+		const s = JSON.stringify(v);
+		return s === undefined ? String(v) : s;
+	} catch {
+		return String(v);
+	}
+}
+function __eduEq(a, b) {
+	if (Object.is(a, b)) return true;
+	if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+	if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+	if (a instanceof Map || a instanceof Set) return __eduEq([...a], [...b]);
+	const ka = Object.keys(a);
+	const kb = Object.keys(b);
+	return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && __eduEq(a[k], b[k]));
+}
+async function check(name, actual, expected) {
+	try {
+		const v = typeof actual === 'function' ? await actual() : await actual;
+		if (__eduEq(v, expected)) console.log('통과: ' + name);
+		else console.log('실패: ' + name + ' — 기대 ' + __eduShow(expected) + ', 실제 ' + __eduShow(v));
+	} catch (e) {
+		console.log('실패: ' + name + ' — 오류 ' + (e && e.message ? e.message : String(e)));
+	}
+}
+</script>
+  <meta charset="utf-8">
+  <title>추가된 항목의 클릭 처리</title>
+</head>
+<body>
+  <h1>추가된 항목의 클릭 처리</h1>
+  <p>목록에 리스너 하나만 두고 그 뒤에 추가한 버튼의 안쪽 글자를 눌러 구역을 선택한다.</p>
+  <ul id="areas"></ul>
+  <p id="status">선택 없음</p>
+
+  <script type="module">
+    const areas = document.querySelector('#areas');
+    const status = document.querySelector('#status');
+    areas.addEventListener('click', (event) => {
+      const button = event.target.closest('button[data-area]');
+      if (button === null || !areas.contains(button)) return;
+      status.textContent = button.getAttribute('data-area');
+    });
+
+    function testArea(name) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const caption = document.createElement('span');
+      button.type = 'button';
+      button.setAttribute('data-area', name);
+      caption.textContent = name;
+      button.append(caption);
+      item.append(button);
+      areas.append(item);
+      caption.click();
+    }
+
+    testArea('동쪽');
+    await check("추가된 버튼 클릭", status.textContent, "동쪽");
+    testArea('서쪽');
+    await check("두 번째 버튼 클릭", status.textContent, "서쪽");
+  </script>
+</body>
+</html>

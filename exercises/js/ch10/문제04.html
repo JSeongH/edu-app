@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>추가된 항목의 클릭 처리</title>
+</head>
+<body>
+  <h1>추가된 항목의 클릭 처리</h1>
+  <p>목록에 리스너 하나만 두고 그 뒤에 추가한 버튼의 안쪽 글자를 눌러 구역을 선택한다.</p>
+  <ul id="areas"></ul>
+  <p id="status">선택 없음</p>
+
+  <script type="module">
+    const areas = document.querySelector('#areas');
+    const status = document.querySelector('#status');
+    areas.addEventListener('click', (event) => {
+    // === 문제 ===
+      /* TODO */
+    });
+    // === 해설 ===
+      const button = event.target.closest('button[data-area]');
+      if (button === null || !areas.contains(button)) return;
+      status.textContent = button.getAttribute('data-area');
+    });
+    // === 끝 ===
+
+    function testArea(name) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const caption = document.createElement('span');
+      button.type = 'button';
+      button.setAttribute('data-area', name);
+      caption.textContent = name;
+      button.append(caption);
+      item.append(button);
+      areas.append(item);
+      caption.click();
+    }
+
+    testArea('동쪽');
+    await check("추가된 버튼 클릭", status.textContent, "동쪽");
+    testArea('서쪽');
+    await check("두 번째 버튼 클릭", status.textContent, "서쪽");
+  </script>
+</body>
+</html>

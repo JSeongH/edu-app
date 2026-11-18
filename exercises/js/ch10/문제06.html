@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>기본 동작만 취소하기</title>
+</head>
+<body>
+  <h1>기본 동작만 취소하기</h1>
+  <p>폼에서 기본 동작을 취소하되 부모 리스너가 그 취소 상태를 읽도록 이벤트 전달을 유지한다.</p>
+  <section id="panel"><form id="reserve"><button type="submit">신청</button></form></section>
+
+  <script type="module">
+    const form = document.querySelector('#reserve');
+    const panel = document.querySelector('#panel');
+    form.addEventListener('submit', (event) => {
+    // === 문제 ===
+      /* TODO */
+    });
+    // === 해설 ===
+      event.preventDefault();
+    });
+    // === 끝 ===
+
+    // 점검기가 부모에서 취소 여부를 먼저 읽은 뒤 페이지를 유지한다.
+    const notices = [];
+    panel.addEventListener('submit', (event) => {
+      notices.push(event.defaultPrevented);
+      event.preventDefault();
+    });
+
+    form.requestSubmit();
+    await check("부모 리스너가 읽은 취소 여부", notices, [true]);
+  </script>
+</body>
+</html>

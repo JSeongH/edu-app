@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>폼 입력에 따라 문구 갱신</title>
+</head>
+<body>
+  <h1>폼 입력에 따라 문구 갱신</h1>
+  <p>제출을 처리해 입력값이 빈 문자열이면 입력을 요청하고, 이름이 있으면 구역 신청 문구를 표시한다.</p>
+  <form id="reserve">
+    <label>구역 <input id="area" name="area"></label>
+    <button type="submit">신청</button>
+  </form>
+  <p id="status">대기</p>
+
+  <script type="module">
+    const form = document.querySelector('#reserve');
+    const area = document.querySelector('#area');
+    const status = document.querySelector('#status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+    // === 문제 ===
+      /* TODO */
+    });
+    // === 해설 ===
+      const value = area.value.trim();
+      status.textContent = value === '' ? '구역을 입력하세요.' : value + ' 신청';
+    });
+    // === 끝 ===
+
+    area.value = '  ';
+    form.requestSubmit();
+    await check("공백 입력", status.textContent, "구역을 입력하세요.");
+    area.value = '  창가 ';
+    form.requestSubmit();
+    await check("구역 이름", status.textContent, "창가 신청");
+  </script>
+</body>
+</html>
