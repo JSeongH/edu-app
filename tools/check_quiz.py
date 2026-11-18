@@ -77,7 +77,13 @@ def content_hash(q):
 
 
 def run_predict(code):
-    r = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], capture_output=True, text=True,
+    if SUBJECT == "js":
+        command = ["node", "--input-type=module", "-"]
+        source = code
+    else:
+        command = [sys.executable, "-I", "-X", "utf8", "-c", code]
+        source = None
+    r = subprocess.run(command, input=source, capture_output=True, text=True,
                        encoding="utf-8", timeout=120)
     return r.returncode, r.stdout.strip(), r.stderr.strip().splitlines()[-1:] if r.stderr else []
 

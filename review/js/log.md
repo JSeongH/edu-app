@@ -6,3 +6,4 @@
 2026-11-18 | J3 | 재검수(Codex high) | sync.ts·quiz.ts 등 수정분 | 0 | PASS
 | 2026-11-18 | ch00 | Pilot chapter verification | 13 sections, 18 quiz items, 8 exercise pairs, and 3 figures | Node 24.21.0. Three snippet outputs, three predict outputs and eight exercise pairs passed. The temporary Astro build served 18 unique quizzes and 16 downloads. PDF parity passed. | Ready for user review. Independent quiz review is pending. |
 | 2026-11-18 | ch06 | Pilot chapter verification | 14 sections, 20 quiz items, 10 exercise pairs, 4 figures, and 6 interactive call cases | Node 24.21.0 verified 14 outputs, 7 prediction items, 10 exercise pairs, and 18 comparison results. Browser and print checks passed. | Independent quiz review pending. |
+| 2026-11-18 | ch00·ch06 | 격리 독립 풀이 | 정답을 가린 문제지와 원고 | 답 38/38 일치 | Node 버전의 두 명령은 이미 허용. 콘솔 표기, typeof, map과 스프레드의 본문 근거 보강. |
