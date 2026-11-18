@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="195" viewBox="0 0 576 195" role="img" aria-labelledby="title">
+<title id="title">인스턴스마다 상태를 두고 메서드는 공유한다</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#93b0e5"/></marker></defs>
+<rect width="576" height="195" rx="12" fill="#141e32"/>
+<g fill="#edf3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">인스턴스마다 상태를 두고 메서드는 공유한다</text>
+<rect x="20" y="54" rx="7" width="253" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="32" y="77">saw · 유진 / 3일</text>
+<rect x="303" y="54" rx="7" width="253" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="315" y="77">drill · 지호 / 5일</text>
+<path d="M145 90V110H216V130" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<path d="M431 90V110H360V130" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="96" y="130" rx="7" width="384" height="36" fill="#293e65" stroke="#93b0e5"/><text x="108" y="153">Pass.prototype · describe()</text>
+</g>
+</svg>

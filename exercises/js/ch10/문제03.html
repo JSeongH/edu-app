@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>캡처와 버블링 순서 확인</title>
+</head>
+<body>
+  <h1>캡처와 버블링 순서 확인</h1>
+  <p>부모에 리스너를 두 개 등록해 대상이 실행되기 전과 후에 각각 표시를 남긴다.</p>
+  <div id="panel"><button type="button">신청</button></div>
+
+  <script type="module">
+    const panel = document.querySelector('#panel');
+    const button = panel.querySelector('button');
+    const order = [];
+    button.addEventListener('click', () => order.push('대상'));
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    panel.addEventListener('click', () => order.push('버블링'));
+    panel.addEventListener('click', () => order.push('캡처'), { capture: true });
+    // === 끝 ===
+
+    button.click();
+    await check("이벤트 순서", order, ["캡처","대상","버블링"]);
+  </script>
+</body>
+</html>

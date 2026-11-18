@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>좌석 버튼에 리스너 등록</title>
+</head>
+<body>
+  <h1>좌석 버튼에 리스너 등록</h1>
+  <p>클릭할 때 남은 좌석을 한 자리씩 줄이는 함수를 등록한다. 좌석 수의 최솟값은 0이다.</p>
+  <button id="reserve" type="button">신청</button>
+  <p id="status">3석</p>
+
+  <script type="module">
+    const button = document.querySelector('#reserve');
+    const status = document.querySelector('#status');
+    let remaining = 3;
+    function reserveSeat() {
+      if (remaining > 0) remaining -= 1;
+      status.textContent = remaining + '석';
+    }
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    button.addEventListener('click', reserveSeat);
+    // === 끝 ===
+
+    button.click();
+    button.click();
+    await check("두 번 누른 뒤", status.textContent, "1석");
+    button.click();
+    button.click();
+    await check("두 번 더 누른 뒤", status.textContent, "0석");
+  </script>
+</body>
+</html>

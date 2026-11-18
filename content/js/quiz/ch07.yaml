@@ -1,0 +1,264 @@
+- id: "ch07-i01"
+  rev: 1
+  placement: "inline"
+  section: "7-2"
+  objective: 1
+  type: "blank"
+  difficulty: 1
+  prompt: "new Pass(...)로 인스턴스를 만들 때 호출되는 클래스 본문 속 생성자 이름은?"
+  answer:
+  - "constructor"
+  explanation: "constructor가 인수를 받아 새 인스턴스의 상태를 초기화한다."
+  source:
+    quote: "`new Pass(...)`는 새 인스턴스(instance)를 만들고 `constructor`에 인수를 전달한다."
+- id: "ch07-i02"
+  rev: 1
+  placement: "inline"
+  section: "7-3"
+  objective: 2
+  type: "mcq"
+  difficulty: 1
+  prompt: "본문 예제에서 saw의 자기 속성이 아닌 describe 메서드는 어디에 있는가?"
+  choices:
+  - "saw.holder"
+  - "drill"
+  - "Pass.prototype"
+  - "Object.prototype"
+  answer: 2
+  explanation: "Pass.prototype에 메서드가 있다. saw.holder는 이름 문자열이고, drill은 같은 메서드를 읽는 다른 인스턴스다. 더 멀리 연결된 Object.prototype까지 갈 필요가 없다."
+  source:
+    quote: "일반 인스턴스 메서드는 클래스의 `prototype` 객체에 놓인다."
+- id: "ch07-i03"
+  rev: 1
+  placement: "inline"
+  section: "7-4"
+  objective: 2
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass {}\nconsole.log(new Pass().note);"
+  choices:
+  - "null"
+  - "undefined"
+  - "false"
+  - "0"
+  answer: 1
+  explanation: "note 속성을 인스턴스와 연결된 프로토타입에서 찾지 못해 undefined를 얻는다. null은 이 예에서 체인의 끝을 나타낸다. 비교식과 숫자 계산은 없다."
+  source:
+    quote: "체인 끝까지 속성을 못 찾으면 읽은 값은 `undefined`다."
+- id: "ch07-i04"
+  rev: 1
+  placement: "inline"
+  section: "7-5"
+  objective: 3
+  type: "blank"
+  difficulty: 1
+  prompt: "본문처럼 자식 클래스의 생성자 안에서 부모 생성자를 호출할 때 괄호 앞에 쓰는 키워드는?"
+  answer:
+  - "super"
+  explanation: "super(...)가 부모 생성자를 호출하고, 그 뒤에 this를 쓸 수 있다."
+  source:
+    quote: "위처럼 자식 생성자를 직접 작성하면 `this`를 쓰기 전에 `super(...)`로 부모 생성자를 호출한다."
+- id: "ch07-i05"
+  rev: 1
+  placement: "inline"
+  section: "7-6"
+  objective: 3
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass { describe() { return '기본'; } }\nclass ExtendedPass extends Pass { describe() { return '연장'; } }\nconsole.log(new ExtendedPass().describe());"
+  choices:
+  - "기본"
+  - "연장"
+  - "기본 연장"
+  - "undefined"
+  answer: 1
+  explanation: "연장 대여권이 자기 프로토타입의 describe를 찾으므로 연장만 출력한다. 기본은 부모의 결과다. 자식 메서드는 super를 호출하지 않고 문자열을 반환한다."
+  source:
+    quote: "자식 클래스에 부모와 같은 이름으로 메서드를 정의하면 자식 인스턴스에서 자식 쪽 메서드를 먼저 찾는다."
+- id: "ch07-i06"
+  rev: 1
+  placement: "inline"
+  section: "7-7"
+  objective: 4
+  type: "ox"
+  difficulty: 1
+  prompt: "pass.days를 읽을 때 게터를 실행하려면 pass.days()처럼 괄호를 붙인다."
+  answer: false
+  explanation: "pass.days로 읽는 순간 게터가 실행된다."
+  source:
+    quote: "게터(getter) `get days()`는 `pass.days`처럼 읽을 때 실행된다."
+- id: "ch07-i07"
+  rev: 1
+  placement: "inline"
+  section: "7-8"
+  objective: 5
+  type: "ox"
+  difficulty: 1
+  prompt: "본문처럼 Pass가 #days를 선언하면 클래스 바깥에서 pass.#days로 접근할 수 있다."
+  answer: false
+  explanation: "비공개 이름은 선언된 클래스 내부에서 접근한다. 바깥에서 pass.#days를 쓰면 문법 오류가 난다."
+  source:
+    quote: "클래스 밖에서 `pass.#days`라고 쓰면 문법 오류가 난다."
+- id: "ch07-e01"
+  rev: 1
+  placement: "end"
+  section: "7-2"
+  objective: 1
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass { constructor(days) { this.days = days; } }\nconst a = new Pass(2);\nconst b = new Pass(4);\na.days = 1;\nconsole.log(a.days, b.days);"
+  choices:
+  - "1 1"
+  - "1 4"
+  - "2 4"
+  - "4 4"
+  answer: 1
+  explanation: "a와 b는 별개 객체다. a.days만 1로 바뀌므로 b에는 4가 남는다. 다른 보기는 대입을 빠뜨리거나 서로 다른 객체를 혼동한 결과다."
+  source:
+    quote: "생성자(constructor) 안에서 `this`는 새 인스턴스를 가리킨다."
+- id: "ch07-e02"
+  rev: 1
+  placement: "end"
+  section: "7-3"
+  objective: 2
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass { describe() { return '공유'; } }\nconst a = new Pass();\nconst b = new Pass();\na.describe = () => '개별';\nconsole.log(a.describe(), b.describe());"
+  choices:
+  - "공유 공유"
+  - "개별 개별"
+  - "개별 공유"
+  - "공유 개별"
+  answer: 2
+  explanation: "a의 자기 속성 describe가 먼저 선택된다. b에는 자기 속성이 없으므로 공유 메서드를 읽는다. 다른 보기는 두 객체의 탐색 시작점을 혼동한 결과다."
+  source:
+    quote: "인스턴스에 같은 이름의 속성이 있으면 그 값을 먼저 사용한다."
+- id: "ch07-e03"
+  rev: 1
+  placement: "end"
+  section: "7-4"
+  objective: 2
+  type: "mcq"
+  difficulty: 1
+  prompt: "class Pass {}에서 만든 인스턴스가 자기 속성에서 이름을 못 찾으면 다음에 확인하는 곳은?"
+  choices:
+  - "Object.prototype"
+  - "null"
+  - "Pass.prototype"
+  - "다른 Pass 인스턴스"
+  answer: 2
+  explanation: "첫 연결은 Pass.prototype이다. 이후 Object.prototype으로 이동하고, null에서는 멈춘다. 다른 인스턴스는 이 체인에 연결되어 있지 않다."
+  source:
+    quote: "위 예에서 `pass → Pass.prototype → Object.prototype → null` 순이다."
+- id: "ch07-e04"
+  rev: 1
+  placement: "end"
+  section: "7-5"
+  objective: 3
+  type: "ox"
+  difficulty: 1
+  prompt: "상속 예에서 자식 프로토타입에 describe가 없어도 부모 프로토타입에 있으면 자식 인스턴스로 호출할 수 있다."
+  answer: true
+  explanation: "프로토타입이 연결되어 있어 이름을 부모 쪽까지 찾는다."
+  source:
+    quote: "`pass.describe`를 읽으면 `ExtendedPass.prototype`을 거쳐 `Pass.prototype`에서 찾는다."
+- id: "ch07-e05"
+  rev: 1
+  placement: "end"
+  section: "7-5"
+  objective: 3
+  type: "blank"
+  difficulty: 1
+  prompt: "클래스 선언에서 자식 클래스 이름 뒤, 부모 클래스 이름 앞에 쓰는 키워드는?"
+  answer:
+  - "extends"
+  explanation: "class ExtendedPass extends Pass에서 extends가 바탕이 되는 클래스를 지정한다."
+  source:
+    quote: "`extends`는 바탕이 되는 클래스를 지정한다."
+- id: "ch07-e06"
+  rev: 1
+  placement: "end"
+  section: "7-6"
+  objective: 3
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass { constructor(n) { this.n = n; } total() { return this.n; } }\nclass ExtendedPass extends Pass { total() { return super.total() + 2; } }\nconsole.log(new ExtendedPass(3).total());"
+  choices:
+  - "5"
+  - "2"
+  - "3"
+  - "undefined"
+  answer: 0
+  explanation: "super.total()이 현재 인스턴스에서 n 값 3을 읽고, 자식 메서드가 2를 더한다. 2는 추가량이고 3은 부모 메서드의 반환값이다."
+  source:
+    quote: "자식 메서드 안의 `super.describe()`는 부모 쪽에서 메서드를 찾고 현재 인스턴스를 `this`로 사용해 호출한다."
+- id: "ch07-e07"
+  rev: 1
+  placement: "end"
+  section: "7-7"
+  objective: 4
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass {\n  constructor(days) { this.days = days; }\n  get days() { return this.saved; }\n  set days(value) { this.saved = 0; if (value > 0) this.saved = value; }\n}\nconsole.log(new Pass(-4).days);"
+  choices:
+  - "-4"
+  - "4"
+  - "0"
+  - "undefined"
+  answer: 2
+  explanation: "생성자의 this.days 대입이 세터를 호출한다. 세터가 음수를 0으로 바꿔 저장하며 게터가 그 값을 읽는다. -4는 원래 인수이고, 4로 바꾸는 계산이나 값을 빠뜨린 대입은 없다."
+  source:
+    quote: "생성자 안의 `this.days = days`도 세터를 통하므로 `new Pass(-2)`는 처음부터 0을 저장한다."
+- id: "ch07-e08"
+  rev: 1
+  placement: "end"
+  section: "7-7"
+  objective: 4
+  type: "mcq"
+  difficulty: 1
+  prompt: "게터와 세터가 함께 쓰는 저장 속성이 savedDays일 때 set days(value) 본문에서 어디에 저장하는가?"
+  choices:
+  - "this.days"
+  - "value"
+  - "this.label"
+  - "this.savedDays"
+  answer: 3
+  explanation: "this.savedDays가 저장 위치다. this.days에 대입하면 같은 세터가 다시 실행되고, value는 입력을 받는 매개변수다. label은 문구를 계산하는 게터다."
+  source:
+    quote: "`days`에 다시 대입하면 같은 세터가 재호출되므로, 세터 안에서는 실제 저장 위치인 `savedDays`에 쓴다."
+- id: "ch07-e09"
+  rev: 1
+  placement: "end"
+  section: "7-8"
+  objective: 5
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "class Pass { #days = 2; useDay() { this.#days -= 1; } get days() { return this.#days; } }\nconst a = new Pass();\nconst b = new Pass();\na.useDay();\nconsole.log(a.days, b.days);"
+  choices:
+  - "1 1"
+  - "1 2"
+  - "2 2"
+  - "오류가 난다"
+  answer: 1
+  explanation: "a의 비공개 필드는 2에서 1로 바뀌고 b는 2에 머문다. 두 객체를 함께 변경하거나 메서드 호출을 빠뜨리면 다른 보기가 된다. 비공개 필드에는 클래스 내부에서 접근한다."
+  source:
+    quote: "`pass.useDay()` 같은 공개 메서드에 동작을 맡기면 실제 저장 위치를 드러내지 않고 대여권 일수를 변경할 수 있다."
+- id: "ch07-e10"
+  rev: 1
+  placement: "end"
+  section: "7-8"
+  objective: 5
+  type: "ox"
+  difficulty: 1
+  prompt: "부모에 #days 선언이 있으면 자식의 클래스 본문에서 부모의 this.#days를 직접 사용할 수 있다."
+  answer: false
+  explanation: "부모가 선언한 비공개 이름은 자식 클래스 본문에서 직접 쓸 수 없다. 부모의 공개 메서드는 자식 인스턴스에서도 해당 이름을 다룰 수 있다."
+  source:
+    quote: "자식 클래스의 본문에서도 부모가 선언한 비공개 이름을 직접 쓸 수 없다."

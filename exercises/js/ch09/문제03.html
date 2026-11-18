@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>선택 범위 좁히기</title>
+</head>
+<body>
+  <h1>선택 범위 좁히기</h1>
+  <p>2층 목록의 이용 가능한 좌석만 골라 문서 순서대로 이름을 모은다.</p>
+  <ul id="first"><li class="open">창가</li></ul>
+  <ul id="second"><li class="open">자료실</li><li>입구</li><li class="open">복도</li></ul>
+
+  <script type="module">
+    const floor = document.querySelector('#second');
+    // === 문제 ===
+    const seats = /* TODO */ [];
+    const names = [];
+    for (const seat of seats) names.push(seat.textContent);
+    // === 해설 ===
+    const seats = floor.querySelectorAll('.open');
+    const names = [];
+    for (const seat of seats) names.push(seat.textContent);
+    // === 끝 ===
+
+    await check("2층의 이용 가능한 구역", names, ["자료실","복도"]);
+  </script>
+</body>
+</html>

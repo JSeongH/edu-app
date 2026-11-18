@@ -1,0 +1,290 @@
+- id: ch05-i01
+  rev: 1
+  placement: inline
+  section: 5-2
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const order = { count: 2, price: 600 };\nconst key = \"price\";\nconsole.log(order.count, order[key]);"
+  choices:
+  - "2 600"
+  - "2 price"
+  - "2 undefined"
+  - "600 2"
+  answer: 0
+  explanation: "점 표기로 count의 값 2를 읽는다. 대괄호에서는 key의 값이 price이므로 600을 읽는다."
+  source:
+    quote: "대괄호 표기 `order[field]`는 `field`의 값 'unitPrice'를 속성 이름으로 사용한다."
+- id: ch05-i02
+  rev: 1
+  placement: inline
+  section: 5-3
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "변수 product의 값을 속성 product에 담는 { product }의 긴 표기는?"
+  choices:
+  - "{ product: \"product\" }"
+  - "{ \"product\" }"
+  - "{ product: product }"
+  - "{ name: product }"
+  answer: 2
+  explanation: "콜론 앞 product가 속성 이름이고 뒤 product가 값을 가져올 변수다."
+  source:
+    quote: "객체 리터럴 안의 `product`는 `product: product`의 단축 표기다."
+- id: ch05-i03
+  rev: 1
+  placement: inline
+  section: 5-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const order = { quantity: 3 };\nconst copy = order;\ncopy.quantity = 8;\nconsole.log(order.quantity, copy.quantity);"
+  choices:
+  - "3 8"
+  - "8 3"
+  - "3 3"
+  - "8 8"
+  answer: 3
+  explanation: "복사를 한 줄처럼 보이지만 두 이름이 같은 객체를 가리키므로 양쪽에서 수정한 수량 8을 읽는다."
+  source:
+    quote: "`const review = order`로 대입하면 두 이름이 같은 객체를 가리킨다."
+- id: ch05-i04
+  rev: 1
+  placement: inline
+  section: 5-5
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "객체 스프레드만으로 중첩 객체까지 새로 복사한다."
+  answer: false
+  explanation: "바깥 객체는 새로 만들어지지만 중첩 객체를 담은 속성은 같은 중첩 객체를 가리킨다."
+  source:
+    quote: "객체를 담은 속성은 복사본에서도 같은 중첩 객체를 가리킨다."
+- id: ch05-i05
+  rev: 1
+  placement: inline
+  section: 5-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const order = { delivery: { city: \"서울\" } };\nconst copy = structuredClone(order);\ncopy.delivery.city = \"인천\";\nconsole.log(order.delivery.city, copy.delivery.city);"
+  choices:
+  - "인천 인천"
+  - "서울 인천"
+  - "인천 서울"
+  - "서울 서울"
+  answer: 1
+  explanation: "structuredClone이 배송 객체도 별개로 복사하므로 원래 도시 서울은 유지된다."
+  source:
+    quote: "`structuredClone`은 이 예의 중첩 객체도 새로 복사한다."
+- id: ch05-i06
+  rev: 1
+  placement: inline
+  section: 5-7
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const { quantity: count, note = \"미입력\" } = { quantity: 4 };\nconsole.log(count, note);"
+  choices:
+  - "undefined 미입력"
+  - "4 undefined"
+  - "4 미입력"
+  - "quantity 미입력"
+  answer: 2
+  explanation: "quantity 속성의 값 4를 count에 넣는다. note가 없으므로 기본값 미입력을 쓴다."
+  source:
+    quote: "`quantity: count`는 `quantity` 속성의 값을 `count`에 담는다."
+- id: ch05-i07
+  rev: 1
+  placement: inline
+  section: 5-8
+  objective: 6
+  type: blank
+  difficulty: 1
+  prompt: "JSON 문자열을 읽어 자바스크립트 값으로 바꾸는 함수의 전체 이름은?"
+  answer: ["JSON.parse","JSON.parse()"]
+  explanation: "JSON.parse는 형식에 맞는 JSON 문자열을 읽어 그에 해당하는 값을 반환한다."
+  source:
+    quote: "`JSON.parse`는 올바른 JSON 문자열을 읽어 자바스크립트 값으로 바꾼다."
+- id: ch05-i08
+  rev: 1
+  placement: inline
+  section: 5-9
+  objective: 6
+  type: ox
+  difficulty: 1
+  prompt: "예제의 마지막 줄은 수정한 주문을 JSON 문자열로 바꿔 출력한다."
+  answer: true
+  explanation: "JSON.stringify(updated)의 결과는 수정된 도시를 포함한 JSON 문자열이다."
+  source:
+    quote: "마지막 줄에서 전송용 JSON 문자열을 만든다."
+- id: ch05-e01
+  rev: 1
+  placement: end
+  section: 5-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "주문 객체 order에 note 속성이 없다면 order.note를 읽은 값은?"
+  answer: ["undefined"]
+  explanation: "예제 객체에서 note를 찾을 수 없어 undefined를 읽는다."
+  source:
+    quote: "이 객체에 없는 `note`를 읽으면 `undefined`가 나온다."
+- id: ch05-e02
+  rev: 1
+  placement: end
+  section: 5-2
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const order = { quantity: 4, key: 9 };\nconst key = \"quantity\";\nconsole.log(order.key, order[key]);"
+  choices:
+  - "9 4"
+  - "4 9"
+  - "9 9"
+  - "4 4"
+  answer: 0
+  explanation: "점 뒤 key는 문자 그대로 속성 이름이므로 9를 얻는다. 대괄호 속 key는 변수의 값 quantity로 계산하므로 4를 얻는다."
+  source:
+    quote: "대괄호 표기 `order[field]`는 `field`의 값 'unitPrice'를 속성 이름으로 사용한다."
+- id: ch05-e03
+  rev: 1
+  placement: end
+  section: 5-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "빈 주문 객체 const order = {}에 배송 메모 속성 note를 추가하는 줄은?"
+  choices:
+  - "const note = \"문 앞\";"
+  - "order = { note: \"문 앞\" };"
+  - "order.note === \"문 앞\";"
+  - "order.note = \"문 앞\";"
+  answer: 3
+  explanation: "order.note에 대입하면 그 객체에 새 속성이 생긴다. 변수 선언과 비교는 속성을 추가하지 않으며 const 변수의 재대입은 오류가 된다."
+  source:
+    quote: "`order.note = '문 앞'`은 없던 속성을 추가한다."
+- id: ch05-e04
+  rev: 1
+  placement: end
+  section: 5-4
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "객체 리터럴을 두 번 써서 만들면 속성 이름과 값이 같을 때 두 객체를 ===로 비교한 결과가 true다."
+  answer: false
+  explanation: "각 리터럴로 다른 객체를 만든다. 객체 비교는 두 값이 같은 객체를 가리키는지 확인한다."
+  source:
+    quote: "객체끼리 `===`로 비교하면 같은 객체를 가리킬 때만 참이다."
+- id: ch05-e05
+  rev: 1
+  placement: end
+  section: 5-5
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const order = { quantity: 4 };\nconst draft = { quantity: 7, ...order };\nconsole.log(draft.quantity, order === draft);"
+  choices:
+  - "7 false"
+  - "4 false"
+  - "7 true"
+  - "4 true"
+  answer: 1
+  explanation: "뒤의 스프레드가 수량 4를 새 객체에 넣어 앞에 적은 수량 7을 덮는다. 두 객체는 별개다."
+  source:
+    quote: "같은 이름을 다시 쓰면 뒤에 적은 값이 최종 값이다."
+- id: ch05-e06
+  rev: 1
+  placement: end
+  section: 5-6
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "order.delivery가 중첩 객체일 때, 그 속성을 유지하면서 order와 delivery 객체를 모두 새로 만드는 표현은?"
+  choices:
+  - "{ ...order }"
+  - "{ ...order, delivery: order.delivery }"
+  - "{ ...order, delivery: { ...order.delivery } }"
+  - "{ ...order, delivery: {} }"
+  answer: 2
+  explanation: "바깥 속성과 배송 객체의 속성을 각각 펼쳐 두 객체를 새로 만든다. 빈 배송 객체를 넣으면 기존 배송 정보가 빠진다."
+  source:
+    quote: "`{ ...order.delivery }`가 새 배송 객체를 만들어서 첫 번째 복사본의 도시를 바꿔도 원래 주문의 도시는 유지된다."
+- id: ch05-e07
+  rev: 1
+  placement: end
+  section: 5-7
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const { quantity: count = 2, note = \"미입력\" } = { note: null };\nconsole.log(count, note);"
+  choices:
+  - "2 미입력"
+  - "undefined null"
+  - "2 null"
+  - "undefined 미입력"
+  answer: 2
+  explanation: "quantity가 없어 count에 기본값 2를 쓴다. note는 null이고 undefined가 아니므로 그대로 읽는다."
+  source:
+    quote: "구조분해의 기본값은 읽은 값이 `undefined`일 때 사용한다."
+- id: ch05-e08
+  rev: 1
+  placement: end
+  section: 5-8
+  objective: 6
+  type: mcq
+  difficulty: 1
+  prompt: "수량 2인 주문을 나타내는 올바른 JSON 텍스트는?"
+  choices:
+  - "{\"quantity\":2}"
+  - "{quantity:2}"
+  - "{'quantity':2}"
+  - "{\"quantity\":undefined}"
+  answer: 0
+  explanation: "속성 이름을 큰따옴표로 감싸고 숫자 2는 그대로 쓴다. JSON에서는 undefined를 값으로 쓸 수 없다."
+  source:
+    quote: "JSON 텍스트에서 속성 이름과 문자열 값은 큰따옴표로 표시한다."
+- id: ch05-e09
+  rev: 1
+  placement: end
+  section: 5-8
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const text = JSON.stringify({ note: undefined, quantity: 2 });\nconsole.log(text);"
+  choices:
+  - "{\"note\":null,\"quantity\":2}"
+  - "{\"note\":\"undefined\",\"quantity\":2}"
+  - "{\"note\":undefined,\"quantity\":2}"
+  - "{\"quantity\":2}"
+  answer: 3
+  explanation: "값이 undefined인 note는 생략되고 숫자 2인 quantity는 JSON에 포함된다."
+  source:
+    quote: "변환할 때 값이 `undefined`인 객체 속성은 생략된다."
+- id: ch05-e10
+  rev: 1
+  placement: end
+  section: 5-9
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "const order = JSON.parse('{\"delivery\":{\"city\":\"서울\"}}');\nconst next = structuredClone(order);\nnext.delivery.city = \"인천\";\nconsole.log(JSON.stringify(next));"
+  choices:
+  - "{\"delivery\":{\"city\":\"인천\"}}"
+  - "{\"delivery\":{\"city\":\"서울\"}}"
+  - "{\"city\":\"인천\"}"
+  - "인천"
+  answer: 0
+  explanation: "배송 도시를 복사본에서 인천으로 바꾼 뒤 JSON 문자열로 만든다. delivery 안에 city가 들어 있는 구조는 유지된다."
+  source:
+    quote: "받은 주문을 객체로 읽고 복사본의 도시만 바꿨다."

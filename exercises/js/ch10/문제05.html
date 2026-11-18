@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>제출할 때 입력값 읽기</title>
+</head>
+<body>
+  <h1>제출할 때 입력값 읽기</h1>
+  <p>폼의 기본 동작을 취소하고 입력칸 앞뒤의 공백을 잘라 대기 명단에 이름을 표시한다.</p>
+  <form id="list">
+    <label>이름 <input id="reader" name="reader" value=" 다온 "></label>
+    <button type="submit">등록</button>
+  </form>
+  <p id="status">대기</p>
+
+  <script type="module">
+    const form = document.querySelector('#list');
+    const reader = document.querySelector('#reader');
+    const status = document.querySelector('#status');
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.textContent = reader.value.trim() + ' 등록';
+    });
+    // === 끝 ===
+
+    // 점검기가 취소 여부를 읽고, 미완성 상태에서도 테스트 페이지를 유지한다.
+    let canceled;
+    form.addEventListener('submit', (event) => {
+      canceled = event.defaultPrevented;
+      event.preventDefault();
+    });
+
+    form.requestSubmit();
+    await check("취소와 이름 출력", [canceled, status.textContent], [true,"다온 등록"]);
+  </script>
+</body>
+</html>

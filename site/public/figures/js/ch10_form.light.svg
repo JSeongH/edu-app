@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="251" viewBox="0 0 576 251" role="img" aria-labelledby="title desc">
+<title id="title">폼이 제출될 때 화면에서 처리하는 순서</title>
+<desc id="desc">submit 이벤트를 받으면 preventDefault로 기본 동작을 취소한 다음 문자열을 읽고 결과 문구를 바꾼다.</desc>
+<rect width="576" height="251" rx="12" fill="#f4f7ff"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#5375a0"/></marker></defs>
+<g fill="#182848" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">폼이 제출될 때 화면에서 처리하는 순서</text>
+<rect x="20" y="50" width="536" height="33" rx="7" fill="#fff" stroke="#5375a0"/>
+<text x="35" y="72" >폼에서 submit 이벤트 받기</text>
+<path d="M 288 84 V 95" fill="none" stroke="#5375a0" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="99" width="536" height="33" rx="7" fill="#e0ebff" stroke="#5375a0"/>
+<text x="35" y="121" >event.preventDefault()로 기본 동작 취소</text>
+<path d="M 288 133 V 144" fill="none" stroke="#5375a0" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="148" width="536" height="33" rx="7" fill="#fff" stroke="#5375a0"/>
+<text x="35" y="170" >input.value에서 현재 입력값 읽기</text>
+<path d="M 288 182 V 193" fill="none" stroke="#5375a0" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="20" y="197" width="536" height="33" rx="7" fill="#fff" stroke="#5375a0"/>
+<text x="35" y="219" >결과 문구를 textContent로 표시</text>
+</g>
+</svg>

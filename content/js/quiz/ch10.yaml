@@ -1,0 +1,250 @@
+- id: ch10-i01
+  rev: 1
+  placement: inline
+  section: '10-2'
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "나중에 버튼을 클릭했을 때 reserveSeat를 실행하려면 어떤 줄을 쓰는가?"
+  choices:
+  - "button.addEventListener('click', reserveSeat())"
+  - "button.addEventListener('click', reserveSeat)"
+  - "button.addEventListener(reserveSeat, 'click')"
+  - "button.click(reserveSeat)"
+  answer: 1
+  explanation: "리스너에 함수 값을 넘기려면 이름만 적는다. reserveSeat()는 등록 전에 호출한다. 이벤트 이름은 첫째 인수로 전달하며, click()은 클릭을 실행하는 메서드다."
+  source:
+    quote: "`reserveSeat`라는 이름을 넘기면 나중에 호출할 함수를 등록한다."
+- id: ch10-i02
+  rev: 1
+  placement: inline
+  section: '10-3'
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "예제처럼 span의 label을 클릭했을 때 target.id와 currentTarget.id의 순서는?"
+  choices:
+  - "reserve, label"
+  - "label, label"
+  - "reserve, reserve"
+  - "label, reserve"
+  answer: 3
+  explanation: "target은 누른 span의 ID label, currentTarget은 리스너가 붙은 버튼의 ID reserve다. 순서를 바꾸거나 같은 ID를 두 번 쓰면 두 역할 중 하나를 잘못 읽은 것이다."
+  source:
+    quote: "리스너는 버튼에 등록했으므로 실행 중의 `currentTarget`은 버튼이다."
+- id: ch10-i03
+  rev: 1
+  placement: inline
+  section: '10-4'
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "10-4에서 버튼을 한 번 클릭한 콘솔 출력의 순서는?"
+  choices:
+  - "조상 캡처 → 대상 → 조상 버블링"
+  - "대상 → 조상 버블링 → 조상 캡처"
+  - "조상 버블링 → 대상 → 조상 캡처"
+  - "조상 캡처 → 조상 버블링 → 대상"
+  answer: 0
+  explanation: "캡처는 대상에 이르기 전에 실행하고 버블링은 대상에 도착한 뒤 실행한다. 따라서 대상을 첫째나 마지막에 놓거나 버블링을 첫째에 놓으면 순서가 틀린다."
+  source:
+    quote: "부모의 버블링 리스너를 먼저 등록했어도 출력은 캡처, 대상, 버블링 순이다."
+- id: ch10-i04
+  rev: 1
+  placement: inline
+  section: '10-5'
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "목록의 부모에 리스너를 등록한 뒤 넣은 버튼도 그 리스너로 처리할 수 있다."
+  answer: true
+  explanation: "버튼에서 발생한 click이 리스너가 붙은 목록까지 버블링한다."
+  source:
+    quote: "리스너가 달린 부모가 그대로라면 나중에 그 안에 붙인 항목의 클릭도 처리할 수 있다."
+- id: ch10-i05
+  rev: 1
+  placement: inline
+  section: '10-6'
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: "폼 제출의 기본 동작을 취소할 때 이벤트 객체에서 호출하는 메서드 이름을 쓰세요."
+  answer: ["preventDefault"]
+  explanation: "취소할 수 있는 submit 이벤트에서 preventDefault를 호출하면 폼 제출 기본 동작이 취소된다."
+  source:
+    quote: "`event.preventDefault()`를 호출하면 폼을 보내 페이지를 이동하는 기본 동작을 막을 수 있다."
+- id: ch10-i06
+  rev: 1
+  placement: inline
+  section: '10-7'
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "폼의 submit 리스너에서 preventDefault()를 호출하면 부모의 submit 리스너에 이벤트를 전달하지 않는다."
+  answer: false
+  explanation: "기본 동작 취소 후에도 이벤트는 조상으로 전달될 수 있다."
+  source:
+    quote: "`preventDefault()`를 호출한 뒤에도 이벤트는 조상으로 버블링할 수 있다."
+- id: ch10-i07
+  rev: 1
+  placement: inline
+  section: '10-8'
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: "남은 좌석이 2일 때 신청 가능 조건을 만족하는 입력값은?"
+  choices:
+  - "'0'"
+  - "'1.5'"
+  - "' 2 '"
+  - "'3'"
+  answer: 2
+  explanation: "공백을 뺀 2는 허용 범위의 정수다. 0은 최소값 미만이고, 1.5는 정수가 아니며, 3은 남은 좌석을 넘는다."
+  source:
+    quote: "수로 변환한 값이 정수이고 1 이상이며 남은 좌석 수 이하여야 신청 가능하다."
+- id: ch10-e01
+  rev: 1
+  placement: end
+  section: '10-2'
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "addEventListener('click', reserveSeat) 한 줄을 실행하면 그 자리에서 reserveSeat가 실행된다."
+  answer: false
+  explanation: "이 줄에서는 리스너를 등록하고 콜백은 클릭이 일어나면 호출된다."
+  source:
+    quote: "`reserveSeat`라는 이름을 넘기면 나중에 호출할 함수를 등록한다."
+- id: ch10-e02
+  rev: 1
+  placement: end
+  section: '10-2'
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "요소에 이벤트 이름과 처리 함수를 전달해 리스너를 등록하는 메서드 이름을 쓰세요."
+  answer: ["addEventListener"]
+  explanation: "addEventListener의 첫째 인수는 이벤트 이름이고 둘째 인수는 콜백이다."
+  source:
+    quote: "`addEventListener`에 이벤트 이름과 함수를 넘기면 해당 이벤트를 처리할 리스너(listener)가 등록된다."
+- id: ch10-e03
+  rev: 1
+  placement: end
+  section: '10-3'
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "div 안에 있는 span을 클릭했다. 조상인 div에 등록된 click 리스너에서 지금 처리 중인 div를 읽을 수 있는 속성은?"
+  choices:
+  - "event.type"
+  - "event.target"
+  - "event.currentTarget"
+  - "event.defaultPrevented"
+  answer: 2
+  explanation: "currentTarget이 리스너가 등록된 div를 가리킨다. target은 누른 span이고 type은 이벤트 이름이다. defaultPrevented는 기본 동작의 취소 여부다."
+  source:
+    quote: "`event.currentTarget`은 지금 실행 중인 리스너가 등록된 요소를 가리킨다."
+- id: ch10-e04
+  rev: 1
+  placement: end
+  section: '10-4'
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "조상 요소의 리스너를 캡처 단계에서 실행하려면 addEventListener의 세 번째 인수에 무엇을 넘기는가?"
+  choices:
+  - "{ capture: false }"
+  - "{ target: true }"
+  - "{ type: 'capture' }"
+  - "{ capture: true }"
+  answer: 3
+  explanation: "capture 옵션을 true로 주면 조상에서 대상으로 내려가는 단계에서 실행된다. false는 캡처를 선택하지 않으며, target과 type은 이 옵션의 이름이 아니다."
+  source:
+    quote: "`addEventListener`의 세 번째 인수로 `{ capture: true }`를 주면 조상의 캡처 단계에서 그 리스너가 실행된다."
+- id: ch10-e05
+  rev: 1
+  placement: end
+  section: '10-5'
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "목록의 버튼 안 span이 눌렸을 때 data-area가 있는 가장 가까운 버튼을 찾는 코드는?"
+  choices:
+  - "event.target.closest('button[data-area]')"
+  - "event.target.querySelector('button[data-area]')"
+  - "event.currentTarget.closest('button[data-area]')"
+  - "event.target.getAttribute('data-area')"
+  answer: 0
+  explanation: "target.closest는 눌린 span에서 조상 방향으로 버튼을 찾는다. querySelector는 아래를 탐색하고 currentTarget은 목록에서 시작한다. span의 getAttribute는 span 자신의 속성만 읽는다."
+  source:
+    quote: "요소의 `closest`는 자신부터 시작해 선택자와 일치하는 가장 가까운 조상까지 찾아간다."
+- id: ch10-e06
+  rev: 1
+  placement: end
+  section: '10-6'
+  objective: 5
+  type: mcq
+  difficulty: 1
+  prompt: "정상적인 입력으로 폼을 제출할 때 키보드 제출도 받으려면 어느 곳에 어떤 리스너를 등록하는가?"
+  choices:
+  - "제출 버튼에 click"
+  - "입력칸에 change"
+  - "폼에 submit"
+  - "결과 문단에 submit"
+  answer: 2
+  explanation: "폼의 submit 리스너는 폼의 실제 제출을 처리한다. 버튼의 click은 클릭을, 입력칸의 change는 입력값 변경을 받는다. 결과 문단은 폼 제출을 받는 곳이 아니다."
+  source:
+    quote: "`submit` 리스너는 제출 버튼이 속한 폼에 등록한다."
+- id: ch10-e07
+  rev: 1
+  placement: end
+  section: '10-6'
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: "input.value에서 읽은 값은 숫자처럼 보여도 문자열이다."
+  answer: true
+  explanation: "현재 입력칸 값은 문자열이다. 수로 계산할 때는 변환한다."
+  source:
+    quote: "`input.value`는 입력칸의 현재 값을 문자열로 돌려주고"
+- id: ch10-e08
+  rev: 1
+  placement: end
+  section: '10-7'
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "같은 요소의 나머지 리스너는 실행하도록 두면서 조상 요소로의 이벤트 전달을 막는 메서드 이름을 쓰세요."
+  answer: ["stopPropagation"]
+  explanation: "stopPropagation을 쓰면 이 단계 이후 다른 요소로 이벤트가 전달되지 않는다."
+  source:
+    quote: "이벤트가 다른 요소로 계속 전달되는 것을 막는 메서드는 `stopPropagation()`이다."
+- id: ch10-e09
+  rev: 1
+  placement: end
+  section: '10-8'
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: "신청 수량을 처리하는 아래 코드의 출력은?"
+  code: "function allowed(text, remaining) {\n  const cleaned = text.trim();\n  if (cleaned === '') return false;\n  const n = Number(cleaned);\n  return Number.isInteger(n) && n >= 1 && n <= remaining;\n}\nconsole.log(allowed(' 2 ', 2), allowed('1.5', 2));"
+  choices:
+  - "false true"
+  - "true false"
+  - "true true"
+  - "false false"
+  answer: 1
+  explanation: "공백을 뺀 2는 정수이고 한도 이하라 첫 값이 true다. 1.5는 범위 안이지만 정수가 아니므로 두 번째 값이 false다."
+  source:
+    quote: "수로 변환한 값이 정수이고 1 이상이며 남은 좌석 수 이하여야 신청 가능하다."
+- id: ch10-e10
+  rev: 1
+  placement: end
+  section: '10-5'
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "closest의 탐색은 호출한 요소 자신도 검사한다."
+  answer: true
+  explanation: "눌린 요소가 이미 버튼이면 그 버튼이 바로 반환될 수 있다."
+  source:
+    quote: "요소의 `closest`는 자신부터 시작해 선택자와 일치하는 가장 가까운 조상까지 찾아간다."

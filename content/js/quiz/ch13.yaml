@@ -1,0 +1,300 @@
+- id: ch13-i01
+  rev: 1
+  placement: inline
+  section: 13-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: 문자열의 앞뒤 공백을 지우는 메서드 이름은?
+  answer:
+  - trim
+  explanation: input.value에 trim을 적용한 값을 사용한다.
+  source:
+    quote: 폼에서 읽은 입력은 trim으로 앞뒤 공백을 없앤 뒤 확인한다.
+- id: ch13-i02
+  rev: 1
+  placement: inline
+  section: 13-3
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: 항목의 text가 같으면 두 항목을 구별할 수 없으므로 먼저 하나를 지워야 한다.
+  answer: false
+  explanation: 각 항목에 서로 다른 id가 있으면 같은 문구도 구별할 수 있다.
+  source:
+    quote: 같은 문구를 여러 번 추가해도 id가 다르면 별개의 항목이다.
+- id: ch13-i03
+  rev: 1
+  placement: inline
+  section: 13-4
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 같은 배열로 render를 두 번 호출해도 목록이 늘지 않는 이유는?
+  choices:
+  - id를 다시 정해서
+  - 그릴 때 이전 화면 목록을 비워서
+  - 배열의 내용을 지워서
+  - 첫 호출을 취소해서
+  answer: 1
+  explanation: 기존 DOM 요소를 비우고 배열에서 새 요소를 만든다.
+  source:
+    quote: replaceChildren()에 인수를 주지 않으면 이전 목록 요소를 비운다.
+- id: ch13-i04
+  rev: 1
+  placement: inline
+  section: 13-5
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const items = [{id: 1}, {id: 2}];
+
+    console.log(items.filter((item) => item.id !== 1)[0].id);'
+  choices:
+  - '1'
+  - '2'
+  - undefined
+  - '0'
+  answer: 1
+  explanation: id 1만 빠지고 id 2가 유일하게 남는다.
+  source:
+    quote: 완료나 삭제의 대상은 화면 문구 대신 항목의 id로 찾는다.
+- id: ch13-i05
+  rev: 1
+  placement: inline
+  section: 13-6
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: 목록을 저장 가능한 JSON 문자열로 변환하는 JSON 메서드 이름은?
+  answer:
+  - stringify
+  - JSON.stringify
+  explanation: 저장소에 넣기 전에 JSON.stringify로 배열을 문자열로 만든다.
+  source:
+    quote: 저장할 때 JSON.stringify로 문자열을 만들고 복원할 때 JSON.parse로 읽는다.
+- id: ch13-i06
+  rev: 1
+  placement: inline
+  section: 13-7
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: 요청을 시작하기 전에 사용자의 기존 목록을 지워야 기본 목록을 읽을 수 있다.
+  answer: false
+  explanation: 요청과 검사가 끝날 때까지 기존 목록을 유지한다.
+  source:
+    quote: 기본 목록의 상태와 형식 검사가 끝난 뒤에만 현재 목록에 반영한다.
+- id: ch13-i07
+  rev: 1
+  placement: inline
+  section: 13-8
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: 기본 목록 요청이 404이고 사용자가 이미 할 일을 추가했다면?
+  choices:
+  - 기존 목록을 지운다
+  - 오류를 표시하고 기존 목록을 유지한다
+  - 404를 항목 id로 추가한다
+  - JSON 본문을 무조건 사용한다
+  answer: 1
+  explanation: 실패 안내만 바꾸고 기존 상태를 보존한다.
+  source:
+    quote: 요청이 실패해도 이미 입력한 항목을 보존한다.
+- id: ch13-i08
+  rev: 1
+  placement: inline
+  section: 13-9
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'function clean(text) { return text.trim(); }
+
+    console.log(clean(''  복습  '').length);'
+  choices:
+  - '2'
+  - '4'
+  - '6'
+  - '0'
+  answer: 0
+  explanation: 공백을 없앤 두 글자의 길이는 2다.
+  source:
+    quote: 입력 검사, 상태 변경, 화면 표시를 구분하면 각 단계의 결과를 따로 확인할 수 있다.
+- id: ch13-e01
+  rev: 1
+  placement: end
+  section: 13-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 공백만 입력해도 trim 결과에는 공백 문자가 남는다.
+  answer: false
+  explanation: 앞뒤 공백만 있는 문자열을 trim하면 빈 문자열이다.
+  source:
+    quote: 폼에서 읽은 입력은 trim으로 앞뒤 공백을 없앤 뒤 확인한다.
+- id: ch13-e02
+  rev: 1
+  placement: end
+  section: 13-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const items = [{id: 1, text: ''복습''}, {id: 2, text: ''복습''}];
+
+    console.log(items[0].id, items[1].id);'
+  choices:
+  - 1 2
+  - 2 1
+  - 1 1
+  - 2 2
+  answer: 0
+  explanation: 같은 문구를 써도 각 객체의 id는 독립된 값이다.
+  source:
+    quote: 같은 문구를 여러 번 추가해도 id가 다르면 별개의 항목이다.
+- id: ch13-e03
+  rev: 1
+  placement: end
+  section: 13-4
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: 이전 목록 요소를 비울 때 쓰는 메서드 이름을 괄호 없이 쓰면?
+  answer:
+  - replaceChildren
+  explanation: 인수 없이 호출하면 기존 자식을 모두 없앤다.
+  source:
+    quote: replaceChildren()에 인수를 주지 않으면 이전 목록 요소를 비운다.
+- id: ch13-e04
+  rev: 1
+  placement: end
+  section: 13-5
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const items = [{id: 1, done: false}, {id: 2, done: false}];
+
+    items.find((item) => item.id === 2).done = true;
+
+    console.log(items[0].done, items[1].done);'
+  choices:
+  - true true
+  - false false
+  - true false
+  - false true
+  answer: 3
+  explanation: 찾은 두 번째 항목만 바뀐다.
+  source:
+    quote: 완료나 삭제의 대상은 화면 문구 대신 항목의 id로 찾는다.
+- id: ch13-e05
+  rev: 1
+  placement: end
+  section: 13-6
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: 저장된 JSON 문자열을 다시 목록으로 읽는 메서드는?
+  choices:
+  - JSON.stringify
+  - JSON.parse
+  - getItem
+  - setItem
+  answer: 1
+  explanation: getItem으로 읽은 문자열을 JSON.parse에 넘긴다.
+  source:
+    quote: 저장할 때 JSON.stringify로 문자열을 만들고 복원할 때 JSON.parse로 읽는다.
+- id: ch13-e06
+  rev: 1
+  placement: end
+  section: 13-7
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const response = new Response(''[]'');
+
+    const data = await response.json();
+
+    console.log(Array.isArray(data), data.length);'
+  choices:
+  - true 0
+  - false 0
+  - false 2
+  - true 2
+  answer: 0
+  explanation: 본문을 읽으면 빈 배열이 되므로 길이는 0이다.
+  source:
+    quote: 기본 목록의 상태와 형식 검사가 끝난 뒤에만 현재 목록에 반영한다.
+- id: ch13-e07
+  rev: 1
+  placement: end
+  section: 13-8
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: 요청이 실패했을 때는 사용자 입력을 보존하고 안내를 바꿀 수 있다.
+  answer: true
+  explanation: 오류 처리에서 기존 상태를 지우지 않는다.
+  source:
+    quote: 요청이 실패해도 이미 입력한 항목을 보존한다.
+- id: ch13-e08
+  rev: 1
+  placement: end
+  section: 13-9
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'function add(items, text) { return text.trim() ? [...items, text.trim()] : items; }
+
+    console.log(add([''복습''], ''   '').length);'
+  choices:
+  - '0'
+  - '1'
+  - '2'
+  - undefined
+  answer: 1
+  explanation: trim 결과가 비어 원래 한 항목을 그대로 돌려준다.
+  source:
+    quote: 입력 검사, 상태 변경, 화면 표시를 구분하면 각 단계의 결과를 따로 확인할 수 있다.
+- id: ch13-e09
+  rev: 1
+  placement: end
+  section: 13-6
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'const written = JSON.stringify([{done: false}]);
+
+    console.log(JSON.parse(written)[0].done);'
+  choices:
+  - 'true'
+  - undefined
+  - 'false'
+  - '0'
+  answer: 2
+  explanation: 문자열로 저장한 불리언 false가 구문 분석을 통해 같은 값으로 돌아온다.
+  source:
+    quote: 저장할 때 JSON.stringify로 문자열을 만들고 복원할 때 JSON.parse로 읽는다.
+- id: ch13-e10
+  rev: 1
+  placement: end
+  section: 13-7
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: 기본 목록을 현재 목록에 더하는 때는?
+  choices:
+  - 요청 직전
+  - 응답 상태와 목록 형식을 확인한 뒤
+  - 요청이 거부됐을 때
+  - JSON을 읽기 전
+  answer: 1
+  explanation: 응답과 본문 검사가 끝난 성공 경로에서만 현재 목록을 변경한다.
+  source:
+    quote: 기본 목록의 상태와 형식 검사가 끝난 뒤에만 현재 목록에 반영한다.

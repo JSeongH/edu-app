@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>부모와 자식 확인</title>
+</head>
+<body>
+  <h1>부모와 자식 확인</h1>
+  <p>목록을 읽어 부모 요소의 이름과 직접 자식 요소 수를 확인한다.</p>
+  <section id="board"><ul id="areas"><li>자료실</li><li>창가</li></ul></section>
+
+  <script type="module">
+    const list = document.querySelector('#areas');
+    // === 문제 ===
+    const parentTag = /* TODO */ null;
+    const childCount = /* TODO */ 0;
+    // === 해설 ===
+    const parentTag = list.parentElement.tagName;
+    const childCount = list.children.length;
+    // === 끝 ===
+
+    await check("부모 태그", parentTag, "SECTION");
+    await check("직접 자식", childCount, 2);
+  </script>
+</body>
+</html>

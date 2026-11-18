@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>
+// ── 점검 도구(자동으로 넣은 코드, 고치지 마세요) ──
+function __eduShow(v) {
+	if (v === undefined) return 'undefined';
+	if (typeof v === 'function') return '함수';
+	if (v instanceof Map) return 'Map(' + __eduShow([...v]) + ')';
+	if (v instanceof Set) return 'Set(' + __eduShow([...v]) + ')';
+	try {
+		const s = JSON.stringify(v);
+		return s === undefined ? String(v) : s;
+	} catch {
+		return String(v);
+	}
+}
+function __eduEq(a, b) {
+	if (Object.is(a, b)) return true;
+	if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+	if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+	if (a instanceof Map || a instanceof Set) return __eduEq([...a], [...b]);
+	const ka = Object.keys(a);
+	const kb = Object.keys(b);
+	return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && __eduEq(a[k], b[k]));
+}
+async function check(name, actual, expected) {
+	try {
+		const v = typeof actual === 'function' ? await actual() : await actual;
+		if (__eduEq(v, expected)) console.log('통과: ' + name);
+		else console.log('실패: ' + name + ' — 기대 ' + __eduShow(expected) + ', 실제 ' + __eduShow(v));
+	} catch (e) {
+		console.log('실패: ' + name + ' — 오류 ' + (e && e.message ? e.message : String(e)));
+	}
+}
+</script>
+  <meta charset="utf-8">
+  <title>제출할 때 입력값 읽기</title>
+</head>
+<body>
+  <h1>제출할 때 입력값 읽기</h1>
+  <p>폼의 기본 동작을 취소하고 입력칸 앞뒤의 공백을 잘라 대기 명단에 이름을 표시한다.</p>
+  <form id="list">
+    <label>이름 <input id="reader" name="reader" value=" 다온 "></label>
+    <button type="submit">등록</button>
+  </form>
+  <p id="status">대기</p>
+
+  <script type="module">
+    const form = document.querySelector('#list');
+    const reader = document.querySelector('#reader');
+    const status = document.querySelector('#status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      status.textContent = reader.value.trim() + ' 등록';
+    });
+
+    // 점검기가 취소 여부를 읽고, 미완성 상태에서도 테스트 페이지를 유지한다.
+    let canceled;
+    form.addEventListener('submit', (event) => {
+      canceled = event.defaultPrevented;
+      event.preventDefault();
+    });
+
+    form.requestSubmit();
+    await check("취소와 이름 출력", [canceled, status.textContent], [true,"다온 등록"]);
+  </script>
+</body>
+</html>
