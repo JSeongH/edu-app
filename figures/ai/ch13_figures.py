@@ -294,17 +294,21 @@ def nsmc_compare(g):
     fig, ax = g.plt.subplots(figsize=(7.6, 4.4), dpi=200)
     xs = list(range(len(NSMC)))
     colors = [g.MUTED, g.BLUE, g.GREEN, g.RED]
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
     for x, (name, va, te), c in zip(xs, NSMC, colors):
-        ax.bar(x, va, width=0.6, color=c, alpha=0.75, label="검증 정확도" if x == 0 else None)
-        ax.text(x, va + 0.03, f"검증 {va:.3f}", ha="center", fontsize=10, color=g.INK, fontweight="bold")
-        ax.scatter([x + 0.18], [te], color=g.INK, s=30, zorder=3, label="테스트 정확도" if x == 0 else None)
-        ax.text(x + 0.18, te - 0.08, f"{te:.3f}", ha="center", fontsize=9, color=g.INK)
+        ax.bar(x - 0.08, va, width=0.5, color=c, alpha=0.75)
+        ax.text(x - 0.08, va + 0.03, f"검증 {va:.3f}", ha="center", fontsize=10, color=g.INK, fontweight="bold")
+        ax.scatter([x + 0.3], [te], color=g.INK, s=30, zorder=3)       # 막대 바로 오른쪽: 테스트
+        ax.text(x + 0.3, te - 0.07, f"{te:.3f}", ha="center", fontsize=9, color=g.INK)
+    handles = [Patch(fc="none", ec=g.INK, lw=1.2, label="막대: 검증 정확도"),          # 색 없는 범례(막대 색과 무관)
+               Line2D([], [], marker="o", ls="none", color=g.INK, label="점: 테스트 정확도")]
     ax.axhline(0.5, color=g.MUTED, lw=1.3, ls="--")
-    ax.text(3.45, 0.52, "우연 수준 0.5", fontsize=9.5, color=g.MUTED, ha="right")
+    handles.append(Line2D([], [], ls="--", color=g.MUTED, lw=1.3, label="점선: 우연 수준 0.5"))
     ax.set_xticks(xs); ax.set_xticklabels([n for n, _, _ in NSMC], fontsize=10)
     ax.set_ylim(0, 1); ax.set_ylabel("정확도")
     ax.grid(True, axis="y", lw=0.6)
-    ax.legend(fontsize=9.5, loc="upper left")
+    ax.legend(handles=handles, fontsize=9.5, loc="upper left")
     ax.set_title("NSMC 감정 분류 (검증 2,000·테스트 10,000건, 시드 0, 작성 PC 실측)", fontsize=10)
     fig.tight_layout()
     g.save(fig, "ch13_NSMC비교")
