@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="236" viewBox="0 0 576 236" role="img" aria-labelledby="title">
+<title id="title">주문 객체의 속성과 값</title>
+<rect width="576" height="236" rx="12" fill="#172033"/>
+<g fill="#eef3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="32" font-weight="bold">주문 객체의 속성과 값</text>
+<rect x="20" y="49" width="263" height="34" rx="7" fill="#34496d" stroke="#7890c0"/>
+<text x="151.5" y="71" text-anchor="middle">속성 이름</text>
+<rect x="293" y="49" width="263" height="34" rx="7" fill="#34496d" stroke="#7890c0"/>
+<text x="424.5" y="71" text-anchor="middle">값</text>
+<rect x="20" y="95" width="263" height="34" rx="7" fill="#26334c" stroke="#7890c0"/>
+<text x="151.5" y="117" text-anchor="middle">product</text>
+<rect x="293" y="95" width="263" height="34" rx="7" fill="#26334c" stroke="#7890c0"/>
+<text x="424.5" y="117" text-anchor="middle">'연필'</text>
+<rect x="20" y="141" width="263" height="34" rx="7" fill="#26334c" stroke="#7890c0"/>
+<text x="151.5" y="163" text-anchor="middle">quantity</text>
+<rect x="293" y="141" width="263" height="34" rx="7" fill="#26334c" stroke="#7890c0"/>
+<text x="424.5" y="163" text-anchor="middle">3</text>
+<rect x="20" y="187" width="263" height="34" rx="7" fill="#26334c" stroke="#7890c0"/>
+<text x="151.5" y="209" text-anchor="middle">unitPrice</text>
+<rect x="293" y="187" width="263" height="34" rx="7" fill="#26334c" stroke="#7890c0"/>
+<text x="424.5" y="209" text-anchor="middle">500</text>
+</g>
+</svg>
