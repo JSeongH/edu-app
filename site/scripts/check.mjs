@@ -8,6 +8,16 @@ import { parseSummary } from './skip-count.mjs';
 import { subjectFromEnv } from './subjects.mjs';
 
 const fast = process.argv.includes('--fast');
+// Preview server port (default 4321). Each worktree uses its own port so runs never reuse
+// another worktree's server. Child tools (build, playwright, print-pdf) inherit it via env.
+const port = process.env.EDU_PORT || '4321';
+if (!/^\d{2,5}$/.test(port)) {
+	console.error(`[port error] EDU_PORT=${port}`);
+	process.exit(1);
+}
+process.env.EDU_PORT = port;
+process.env.SITE_URL ||= `http://localhost:${port}`;
+process.env.BASE_URL ||= `http://localhost:${port}`;
 const py = process.platform === 'win32' ? 'python' : 'python3';
 const subject = subjectFromEnv();
 const chapters = fs
@@ -74,8 +84,8 @@ if (!fast) {
 	await stepCounted('G2-2 노트북 실행', py, ['-I', '-u', '-X', 'utf8','../tools/run_notebooks.py', 'ch', '--expect', String(prefixes.length * 2)]);
 	step('빌드', 'npm', ['run', 'build']);
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)
-	const up = await fetch('http://localhost:4321/').then(() => true, () => false);
-	const server = up ? null : spawn('npx', ['astro', 'preview', '--port', '4321'], { shell: process.platform === 'win32', stdio: 'ignore' });
+	const up = await fetch(`http://localhost:${port}/`).then(() => true, () => false);
+	const server = up ? null : spawn('npx', ['astro', 'preview', '--port', port], { shell: process.platform === 'win32', stdio: 'ignore' });
 	if (server) await new Promise((r) => setTimeout(r, 4000));
 	step('G4-7·8, G5, G6, G7, G8-2~4, G9-8 화면 검사', 'npx', ['playwright', 'test']);
 	step('G10-1 PDF', 'node', ['scripts/print-pdf.mjs']);
