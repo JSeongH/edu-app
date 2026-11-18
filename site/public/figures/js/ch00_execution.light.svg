@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="234" viewBox="0 0 510 234">
+  <rect width="510" height="234" rx="14" fill="#f1f5f9"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="20" y="12" width="470" height="92" rx="10" fill="#fff" stroke="#315faa"/>
+    <text x="38" y="39" font-size="19" font-weight="700" fill="#10233e">Node에서 파일 실행</text>
+    <text x="38" y="66" font-size="18" fill="#10233e">터미널 → node hello.mjs</text>
+    <text x="38" y="90" font-size="16" fill="#2b4260">console.log가 값을 표시</text>
+    <rect x="20" y="117" width="470" height="92" rx="10" fill="#fff" stroke="#315faa"/>
+    <text x="38" y="144" font-size="19" font-weight="700" fill="#10233e">브라우저 콘솔에서 확인</text>
+    <text x="38" y="171" font-size="18" fill="#10233e">개발자 도구 → 콘솔 → 2 + 3</text>
+    <text x="38" y="195" font-size="16" fill="#2b4260">입력한 식의 값 5를 확인</text>
+  </g>
+</svg>
