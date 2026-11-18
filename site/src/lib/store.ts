@@ -3,7 +3,7 @@ import { clear, get, set as idbSet, update as idbUpdate } from 'idb-keyval';
 import type { Attempt } from './srs';
 
 export interface Progress {
-	pageId: string; // 장 id(ch04)
+	pageId: string; // 진도 키(src/lib/subject.ts의 pageKey: ai는 ch04, 다른 과목은 js:ch06)
 	completed: boolean;
 	lastPosition: string | null; // 마지막으로 본 절의 앵커
 	updatedAt: string;

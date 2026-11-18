@@ -12,20 +12,23 @@ hero:
       icon: right-arrow
 ---
 
-import { getCollection } from 'astro:content';
 import Dashboard from '../../components/Dashboard';
+import { builtSubjects } from '../../lib/catalog';
 
-export const live = (await getCollection('docs', (e) => /^ai\/ch\d\d$/.test(e.id))).length;
+export const subjects = await builtSubjects();
+export const blurb = { ai: 'AI의 흐름 → 데이터 → 고전 머신러닝 → 딥러닝 → LLM 활용. 장마다 확인 문제와 실습 노트북.' };
 
-<Dashboard client:load liveChapters={live} firstPath="/ai/ch00/" />
+<Dashboard client:load subjects={subjects.map((s) => ({ id: s.id, label: s.label, home: s.home, first: s.first, chapters: s.chapters.length }))} />
 
 ## 과목
 
 <div class="subject-cards not-content">
-  <a class="subject-card" href="/ai/">
-    <strong>AI 기초</strong>
-    <span>AI의 흐름 → 데이터 → 고전 머신러닝 → 딥러닝 → LLM 활용. 장마다 확인 문제와 실습 노트북.</span>
-  </a>
+  {subjects.map((s) => (
+    <a class="subject-card" href={s.home}>
+      <strong>{s.label}</strong>
+      <span>{blurb[s.id] ?? `웹에 올라간 장 ${s.chapters.length}개. 장마다 확인 문제.`}</span>
+    </a>
+  ))}
   <div class="subject-card is-off">
     <strong>수학 · SQL · C · Django · HTML</strong>
     <span>준비 중</span>

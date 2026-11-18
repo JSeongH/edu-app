@@ -1,7 +1,11 @@
-// sync-content가 만든 퀴즈 JSON(src/generated/quiz/<과목>)을 읽고 채점한다.
-// 지금은 AI 과목만 읽는다. 장 id(chNN)와 문항 id(chNN-iNN)가 과목마다 겹치므로 다른 과목을 섞을 때는 키를 나눠야 한다(J3).
+// sync-content가 만든 퀴즈 JSON(src/generated/quiz/<과목>/chNN.json)을 읽고 채점한다.
+// 문항 id(chNN-iNN)는 과목마다 겹치므로 기록에는 key(과목 키, src/lib/subject.ts)를 쓴다. AI 문항의 key는 id와 같다.
+import { questionKey } from './subject';
+
 export interface Question {
-	id: string;
+	id: string; // 과목 안 id(ch04-i01). 화면·인쇄에 보인다
+	subject: string; // 과목(ai, js…)
+	key: string; // 기록 키: ai는 id 그대로, 다른 과목은 '<과목>:<id>'
 	rev: number;
 	placement: 'inline' | 'end';
 	section: string;
@@ -14,21 +18,39 @@ export interface Question {
 	docs: string | null;
 }
 
-const files = import.meta.glob<{ default: Question[] }>('../generated/quiz/ai/*.json', { eager: true });
+const files = import.meta.glob<{ default: Omit<Question, 'subject' | 'key'>[] }>('../generated/quiz/*/*.json', { eager: true });
 
-export const questionsByChapter: Record<string, Question[]> = Object.fromEntries(
-	Object.entries(files).map(([p, m]) => [p.match(/(ch\d\d)\.json$/)![1], m.default]),
-);
-
-export const allQuestions: Question[] = Object.values(questionsByChapter).flat();
-
-export function findQuestion(id: string): Question {
-	const q = allQuestions.find((x) => x.id === id);
-	if (!q) throw new Error(`퀴즈 문항 ${id}가 없다`);
-	return q;
+// 과목 → 장 → 문항. 과목 이름이 키라서 일반 객체({})를 쓰면 constructor 같은 상속 속성과 부딪힌다(Map을 쓴다).
+// 과목 이름은 기록 키 규칙(src/lib/subject.ts)을 따라야 한다. 어긋나면(__proto__, toString 등) 빌드가 멈춘다.
+export function buildQuizIndex(entries: Record<string, { default: Omit<Question, 'subject' | 'key'>[] }>) {
+	const bySubject = new Map<string, Map<string, Question[]>>();
+	for (const [p, m] of Object.entries(entries)) {
+		const [, subject, ch] = p.match(/quiz\/([^/]+)\/(ch\d\d)\.json$/)!;
+		const qs = m.default.map((q) => ({ ...q, subject, key: questionKey(subject, q.id) }));
+		if (!bySubject.has(subject)) bySubject.set(subject, new Map());
+		bySubject.get(subject)!.set(ch, qs);
+	}
+	const all: Question[] = [...bySubject.keys()]
+		.sort()
+		.flatMap((s) => [...bySubject.get(s)!.keys()].sort().flatMap((ch) => bySubject.get(s)!.get(ch)!));
+	return {
+		all,
+		chapter: (subject: string, chapter: string): Question[] => bySubject.get(subject)?.get(chapter) ?? [],
+		find: (subject: string, id: string): Question => {
+			const q = all.find((x) => x.subject === subject && x.id === id);
+			if (!q) throw new Error(`퀴즈 문항 ${subject}/${id}가 없다`);
+			return q;
+		},
+	};
 }
 
-export const currentRevs = () => new Map(allQuestions.map((q) => [q.id, q.rev]));
+const index = buildQuizIndex(files);
+export const allQuestions: Question[] = index.all;
+export const chapterQuestions = index.chapter;
+export const findQuestion = index.find;
+
+// 기록 키 → 현재 판(rev)
+export const currentRevs = () => new Map(allQuestions.map((q) => [q.key, q.rev]));
 
 // 빈칸: 앞뒤 공백, 대소문자, 따옴표 종류만 같게 본다
 export function normalizeBlank(s: string): string {

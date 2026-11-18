@@ -11,6 +11,8 @@ export default function SyncAgent() {
 		if (!syncEnabled()) return;
 		let t: ReturnType<typeof setTimeout>;
 		const now = () => syncNow().catch(() => {});
+		// 이용자가 누른 동기화는 서버가 거부한 새 과목 기록도 기다리지 않고 다시 보낸다(sync.ts KEYS_RETRY_MS)
+		const forced = () => syncNow(true).catch(() => {});
 		const later = () => {
 			clearTimeout(t);
 			t = setTimeout(now, 1500);
@@ -18,11 +20,11 @@ export default function SyncAgent() {
 		now();
 		window.addEventListener('online', later);
 		window.addEventListener(PENDING, later);
-		window.addEventListener(SYNC_REQUEST, now);
+		window.addEventListener(SYNC_REQUEST, forced);
 		return () => {
 			window.removeEventListener('online', later);
 			window.removeEventListener(PENDING, later);
-			window.removeEventListener(SYNC_REQUEST, now);
+			window.removeEventListener(SYNC_REQUEST, forced);
 		};
 	}, []);
 	return null;

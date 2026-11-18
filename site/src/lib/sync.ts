@@ -3,6 +3,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { clearNotice, SYNC_FAILED, SYNCED } from './notice';
 import type { Attempt } from './srs';
 import { absorb, bindTo, boundUser, clearDevice, freezeDevice, guestSummary, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
+import { isPrefixedKey } from './subject';
 
 const url = import.meta.env.PUBLIC_SUPABASE_URL as string | undefined;
 const key = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY as string | undefined;
@@ -60,6 +61,7 @@ export async function forgetDevice() {
 	}
 	sessionStorage.removeItem('returnTo');
 	localStorage.removeItem(LAST_SYNC);
+	localStorage.removeItem(KEYS_HOLD);
 	clearNotice();
 	await clearDevice();
 }
@@ -120,13 +122,118 @@ export async function resolveSession(askMerge?: (g: GuestSummary) => boolean | P
 }
 
 const BATCH = 100;
-// 서버 한도: 하루 1,000개(0002_limits.sql), 계정 전체 50,000개(0003_total_limit.sql). 걸리면 남은 풀이는 대기열에 둔다.
+// 서버 한도: 하루 1,000개(0002_limits.sql), 계정 전체 50,000개(0003_total_limit.sql), 진도 400행(0004_subject_keys.sql).
+// 걸리면 남은 풀이는 대기열에 둔다.
 const LIMIT_TEXT = {
 	daily: '하루에 올릴 수 있는 풀이 수(1,000개)를 넘었다. 남은 기록은 내일 다시 올린다.',
 	total: '이 계정에 저장할 수 있는 풀이 수(50,000개)를 넘었다. 남은 기록은 이 기기에만 남는다.',
+	progress: '이 계정에 저장할 수 있는 진도 수(400개)를 넘었다. 새 장의 진도는 이 기기에만 남는다.',
 };
-const limitOf = (e: { message?: string }): keyof typeof LIMIT_TEXT | null =>
-	e.message?.includes('attempts daily limit exceeded') ? 'daily' : e.message?.includes('attempts total limit exceeded') ? 'total' : null;
+type Limit = keyof typeof LIMIT_TEXT;
+type DbError = { code?: string; message?: string };
+const limitOf = (e: DbError): Limit | null =>
+	e.message?.includes('attempts daily limit exceeded')
+		? 'daily'
+		: e.message?.includes('attempts total limit exceeded')
+			? 'total'
+			: e.message?.includes('progress total limit exceeded')
+				? 'progress'
+				: null;
+
+// 과목 접두 키(js:ch06, js:ch06-i01)는 서버에 0004_subject_keys.sql을 적용해야 받는다. 적용 전 서버는 형식 검사 위반(23514)으로
+// 거부한다. 그때 AI 기록(접두 없음)까지 막히지 않게 접두 키는 따로 보내고, 거부되면 대기열에 두고 KEYS_RETRY_MS 동안 다시 보내지 않는다
+// (페이지를 열 때마다 같은 요청을 되풀이하지 않게 localStorage에 둔다). 이용자가 다시 시도를 누르면 기다리지 않고 보낸다.
+export const KEYS_TEXT = '서버가 아직 새 과목의 기록을 받지 않는다(서버 갱신 전). 그 과목 기록은 이 기기에 남기고 나중에 다시 올린다.';
+export const KEYS_RETRY_MS = 10 * 60_000;
+const KEYS_HOLD = 'edu-keys-hold';
+export const keyRejected = (e: DbError) => e.code === '23514' && /(question_id|page_id)_check/.test(e.message ?? '');
+function holdUntil(): number {
+	try {
+		return Number(localStorage.getItem(KEYS_HOLD)) || 0;
+	} catch {
+		return 0;
+	}
+}
+function setHold(until: number | null) {
+	try {
+		if (until) localStorage.setItem(KEYS_HOLD, String(until));
+		else localStorage.removeItem(KEYS_HOLD);
+	} catch {}
+}
+
+// 풀이 올리기. AI 키(접두 없음)를 먼저, 접두 키를 나중에 묶음으로 보낸다. 성공한 묶음만 대기열에서 뺀다.
+// 반환: 한도에 걸렸는지(걸리면 남은 풀이는 모두 대기열에 둔다), 접두 키가 형식 검사로 거부됐는지.
+export async function uploadAttempts(
+	sb: SupabaseClient,
+	user: string,
+	out: Attempt[],
+	sendPrefixed: boolean,
+): Promise<{ limited: Limit | null; keysRejected: boolean }> {
+	const groups = [out.filter((a) => !isPrefixedKey(a.questionId)), sendPrefixed ? out.filter((a) => isPrefixedKey(a.questionId)) : []];
+	for (const [g, list] of groups.entries()) {
+		for (let i = 0; i < list.length; i += BATCH) {
+			const part = list.slice(i, i + BATCH);
+			const rows = part.map((a) => ({
+				id: a.id,
+				user_id: user,
+				question_id: a.questionId,
+				question_rev: a.rev,
+				correct: a.correct,
+				answer: clipAnswer(a.answer),
+				answered_at: a.answeredAt,
+			}));
+			const { error } = await sb.from('attempts').upsert(rows, { onConflict: 'id', ignoreDuplicates: true });
+			const limited = error ? limitOf(error) : null;
+			if (limited) return { limited, keysRejected: false };
+			if (error && g === 1 && keyRejected(error)) return { limited: null, keysRejected: true };
+			if (error) throw error;
+			await markSent(user, part.map((a) => a.id));
+		}
+	}
+	return { limited: null, keysRejected: false };
+}
+
+// 진도 올리기. 서버 행과 합친 값을 AI 키 한 번, 접두 키 한 번으로 나눠 보낸다(접두 키 거부가 AI 진도를 막지 않게).
+export async function uploadProgress(
+	sb: SupabaseClient,
+	user: string,
+	prog: Progress[],
+	remoteP: { page_id: string; completed: boolean; last_position: string | null; updated_at: string }[],
+	sendPrefixed: boolean,
+): Promise<{ limited: Limit | null; keysRejected: boolean }> {
+	const remoteById = new Map(remoteP.map((r) => [r.page_id, r]));
+	const rows = prog.map((p) => {
+		const r = remoteById.get(p.pageId);
+		const newer = !r || p.updatedAt > r.updated_at;
+		return {
+			user_id: user,
+			page_id: p.pageId,
+			completed: p.completed || !!r?.completed,
+			last_position: newer ? p.lastPosition : r!.last_position,
+			updated_at: newer ? p.updatedAt : r!.updated_at,
+		};
+	});
+	const groups = [rows.filter((r) => !isPrefixedKey(r.page_id)), sendPrefixed ? rows.filter((r) => isPrefixedKey(r.page_id)) : []];
+	const send = async (list: typeof rows) => (await sb.from('progress').upsert(list, { onConflict: 'user_id,page_id' })).error;
+	let limited: Limit | null = null;
+	let keysRejected = false;
+	for (const [g, list] of groups.entries()) {
+		if (!list.length) continue;
+		let error = await send(list);
+		// 진도 행 상한(400)은 문장 단위라 새 행이 하나라도 섞이면 기존 행 갱신(완료 표시 등)까지 되돌아간다.
+		// 서버에 이미 있는 행만 다시 보내 갱신은 반영한다. 새 행은 기기에 남아 다음 동기화 때 다시 보낸다.
+		if (error && limitOf(error)) {
+			limited = limitOf(error);
+			const existing = list.filter((r) => remoteById.has(r.page_id));
+			error = existing.length && existing.length < list.length ? await send(existing) : null;
+		}
+		if (!error) continue;
+		if (limitOf(error)) limited = limitOf(error);
+		else if (g === 1 && keyRejected(error)) keysRejected = true;
+		else throw error;
+	}
+	return { limited, keysRejected };
+}
 
 // 서버는 한 번에 최대 1,000행만 돌려준다(Supabase 기본 Max rows). 키 순서로 나눠 받아 전부 모은다.
 // 건너뛰기(offset) 대신 마지막 키 다음부터 받는다. 받는 사이 다른 기기가 행을 넣어도 밀리거나 빠지지 않는다.
@@ -158,7 +265,10 @@ export function clipAnswer(answer: unknown): unknown {
 // 동기화 중에 다시 요청되면(그 사이 새 풀이가 생기면) 끝난 뒤 한 번 더 돈다. 그냥 합치면 새 풀이가 대기열에 남는다.
 let running: Promise<void> | null = null;
 let again = false;
-export function syncNow(): Promise<void> {
+let forceNext = false;
+// force: 이용자가 누른 동기화. 접두 키 거부 뒤 기다리는 시간(KEYS_RETRY_MS)을 무시하고 다시 보낸다.
+export function syncNow(force = false): Promise<void> {
+	if (force) forceNext = true;
 	if (running) {
 		again = true;
 		return running;
@@ -193,42 +303,24 @@ async function doSync(): Promise<boolean> {
 
 	// 나눠 보내고 성공한 묶음만 보낸 것으로 친다. 서버 한도에 걸리면 남은 풀이는 대기열에 두고
 	// 진도·조회는 계속한다. 한 번에 다 보내면 한도를 넘는 순간 묶음 전체가 되돌아가 매번 실패한다.
-	let limited: keyof typeof LIMIT_TEXT | null = null;
+	const force = forceNext;
+	forceNext = false;
+	const sendPrefixed = force || Date.now() >= holdUntil();
 	const out = await queued(user);
-	for (let i = 0; i < out.length; i += BATCH) {
-		const part = out.slice(i, i + BATCH);
-		const rows = part.map((a) => ({
-			id: a.id,
-			user_id: user,
-			question_id: a.questionId,
-			question_rev: a.rev,
-			correct: a.correct,
-			answer: clipAnswer(a.answer),
-			answered_at: a.answeredAt,
-		}));
-		const { error } = await sb.from('attempts').upsert(rows, { onConflict: 'id', ignoreDuplicates: true });
-		if (error && (limited = limitOf(error))) break;
-		if (error) throw error;
-		await markSent(user, part.map((a) => a.id));
-	}
+	const up = await uploadAttempts(sb, user, out, sendPrefixed);
+	let limited = up.limited;
+	let keysRejected = up.keysRejected;
 	const prog = await progressOf(user);
 	if (prog.length) {
 		const remoteP = await fetchAll(sb, 'progress', 'page_id');
-		const remoteById = new Map(remoteP.map((r) => [r.page_id, r]));
-		const rows = prog.map((p) => {
-			const r = remoteById.get(p.pageId);
-			const newer = !r || p.updatedAt > r.updated_at;
-			return {
-				user_id: user,
-				page_id: p.pageId,
-				completed: p.completed || !!r?.completed,
-				last_position: newer ? p.lastPosition : r.last_position,
-				updated_at: newer ? p.updatedAt : r.updated_at,
-			};
-		});
-		const { error } = await sb.from('progress').upsert(rows, { onConflict: 'user_id,page_id' });
-		if (error) throw error;
+		const pr = await uploadProgress(sb, user, prog, remoteP, sendPrefixed);
+		limited ??= pr.limited;
+		keysRejected ||= pr.keysRejected;
 	}
+	if (keysRejected) setHold(Date.now() + KEYS_RETRY_MS);
+	else if (sendPrefixed) setHold(null);
+	// 기다리는 중이라 보내지 않은 접두 키가 남았으면 그 이유를 계속 보인다
+	const heldBack = !sendPrefixed && (out.some((a) => isPrefixedKey(a.questionId)) || prog.some((p) => isPrefixedKey(p.pageId)));
 
 	const ra = await fetchAll(sb, 'attempts', 'id');
 	const rp = await fetchAll(sb, 'progress', 'page_id');
@@ -251,5 +343,6 @@ async function doSync(): Promise<boolean> {
 	await absorb(user, remote, remoteProgress);
 	// 한도 때문에 다 올리지 못했으면 "동기화했다"로 치지 않는다(진도·받기는 위에서 끝냈다). 설정의 상태 줄에 이유가 보인다.
 	if (limited) throw new Error(LIMIT_TEXT[limited]);
+	if (keysRejected || heldBack) throw new Error(KEYS_TEXT);
 	return true;
 }

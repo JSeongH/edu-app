@@ -10,7 +10,7 @@ import { unified } from '@astrojs/markdown-remark';
 import { loadEnv } from 'vite';
 import cspInlineHashes from './scripts/csp-inline-hashes.mjs';
 import { resolveSite } from './scripts/site-url.mjs';
-import { SUBJECTS, hasSubject } from './scripts/subjects.mjs';
+import { subjectLabel, subjectsFromEnv } from './scripts/subjects.mjs';
 
 // .env의 Supabase 주소를 CSP connect-src에 넣는다(없으면 기기 저장만 하므로 추가 출처 없음)
 const { PUBLIC_SUPABASE_URL: supabaseUrl = '' } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
@@ -21,10 +21,12 @@ const notInSitemap = ['/print/', '/auth/', '/offline/', '/review/', '/settings/'
 
 const site = resolveSite(process.env);
 
-// 사이드바의 과목 묶음. content/<과목> 폴더가 있는 과목만 넣는다(지금은 ai만 있다).
-const subjectGroups = SUBJECTS.filter((s) => hasSubject(s.id)).map((s) => ({
-	label: s.label,
-	items: [...(s.home ? [{ label: '과목 홈', link: s.home }] : []), { autogenerate: { directory: s.id } }],
+// 빌드하는 과목: sync-content와 같은 규칙(EDU_SUBJECT, 없으면 subjects.mjs 목록 중 content/<과목>이 있는 것).
+// 사이드바의 과목 묶음과 서비스 워커가 미리 저장할 과목 홈을 여기서 정한다.
+const subjectIds = subjectsFromEnv().ids;
+const subjectGroups = subjectIds.map((id) => ({
+	label: subjectLabel(id),
+	items: [{ label: '과목 홈', link: `/${id}/` }, { autogenerate: { directory: id } }],
 }));
 
 export default defineConfig({
@@ -122,7 +124,7 @@ export default defineConfig({
 			buildSW: {
 				swSrc: 'src/sw.ts',
 				// 화면 틀(JS·CSS·글꼴)과 첫 화면·과목 홈·오프라인 안내만 미리 저장한다. 장은 열 때 저장한다.
-				globPatterns: ['**/*.{js,css,woff2}', 'index.html', 'ai/index.html', 'offline/index.html', 'favicon.svg'],
+				globPatterns: ['**/*.{js,css,woff2}', 'index.html', ...subjectIds.map((id) => `${id}/index.html`), 'offline/index.html', 'favicon.svg'],
 				globIgnores: ['pagefind/**'],
 			},
 			devOptions: { enabled: false },

@@ -30,6 +30,7 @@ function chapterResources(): string[] {
 	return [...urls];
 }
 
+// chapter: 진도 키(src/lib/subject.ts의 pageKey)
 export default function SaveBadge({ chapter }: { chapter: string }) {
 	const [status, setStatus] = useState<Status>('idle');
 

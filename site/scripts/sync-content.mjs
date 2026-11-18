@@ -20,7 +20,7 @@ import rehypeStringify from 'rehype-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import YAML from 'yaml';
 import { doubleDollarInline } from './math-delims.mjs';
-import { CONTENT_ROOT, SUBJECTS, subjectsFromEnv } from './subjects.mjs';
+import { CONTENT_ROOT, SUBJECTS, subjectLabel, subjectsFromEnv } from './subjects.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUIZ_ROOT = path.join(SITE, 'src/generated/quiz');
@@ -108,7 +108,8 @@ function convertChapter(p, file) {
 			if (node.type !== 'leafDirective') problems.push(`${node.name}: 한 줄 지시자(::)만 쓴다`);
 			const a = node.attributes ?? {};
 			let el;
-			if (node.name === 'quiz') el = jsx('InlineQuiz', { id: a.id });
+			// 문항 id(chNN-iNN)는 과목마다 겹치므로 과목을 함께 넘긴다(J3)
+			if (node.name === 'quiz') el = jsx('InlineQuiz', { subject: p.subject, id: a.id });
 			else if (node.name === 'interactive') el = jsx('Interactive', { name: a.name, fallback: a.fallback });
 			else problems.push(`알 수 없는 지시자 ${node.name}`);
 			if (el) {
@@ -120,7 +121,7 @@ function convertChapter(p, file) {
 		// 문단 하나에 그림 하나: 라이트·다크 SVG 두 벌을 고르는 Figure 컴포넌트로
 		if (node.type === 'paragraph' && node.children.length === 1 && node.children[0].type === 'image') {
 			const img = node.children[0];
-			parent.children[index] = jsx('Figure', { name: figureName(img.url), alt: img.alt ?? '' });
+			parent.children[index] = jsx('Figure', { subject: p.subject, name: figureName(img.url), alt: img.alt ?? '' });
 			used.add('Figure');
 			return SKIP;
 		}
@@ -129,7 +130,7 @@ function convertChapter(p, file) {
 	// 장 끝 퀴즈는 "실습과 문제" 절 바로 앞에 넣는다
 	const quizHeading = { type: 'heading', depth: 2, children: [{ type: 'text', value: '확인 문제' }] };
 	const at = tree.children.findIndex((n) => n.type === 'heading' && n.depth === 2 && JSON.stringify(n).includes('실습과 문제'));
-	const block = [quizHeading, jsx('ChapterQuiz', { chapter: id })];
+	const block = [quizHeading, jsx('ChapterQuiz', { subject: p.subject, chapter: id })];
 	if (at >= 0) tree.children.splice(at, 0, ...block);
 	else tree.children.push(...block);
 	used.add('ChapterQuiz');
@@ -174,6 +175,34 @@ function convertQuiz(p, file) {
 	fs.writeFileSync(path.join(p.quiz, `${id}.json`), JSON.stringify(out, null, 1));
 }
 
+// 과목 홈(/<과목>/). 손으로 쓴 src/content/docs/<과목>.mdx가 있으면(ai) 그것을 쓰고, 없으면 학습 지도만 있는 홈을 만든다.
+// 생성 폴더(src/content/docs/<과목>/) 안에 두므로 다음 동기화 때 지우고 다시 만든다. 사이드바에는 '과목 홈' 링크로 따로 나온다.
+function writeHome(p) {
+	if (fs.existsSync(path.join(SITE, 'src/content/docs', `${p.subject}.mdx`))) return false;
+	const front = { title: subjectLabel(p.subject), description: `${subjectLabel(p.subject)} 과목의 학습 지도`, prev: false, sidebar: { hidden: true } };
+	const mdx = `---\n${YAML.stringify(front)}---\n\nimport CourseMap from '${COMPONENTS}/CourseMap.astro';\n\n<CourseMap subject="${p.subject}" />\n`;
+	fs.writeFileSync(path.join(p.docs, 'index.mdx'), mdx);
+	return true;
+}
+
+// 이번에 올리지 않는 과목의 옛 생성물을 지운다. 남아 있으면 그 과목이 사이트(퀴즈 목록·인쇄 페이지)에 섞여 나온다.
+// 퀴즈 폴더는 전부 생성물이다. 문서 폴더는 생성물(chNN.mdx·index.mdx)만 든 과목 폴더만 지운다(손으로 쓴 파일이 있으면 둔다).
+function removeStale(ids) {
+	if (fs.existsSync(QUIZ_ROOT))
+		for (const e of fs.readdirSync(QUIZ_ROOT, { withFileTypes: true }))
+			if (e.isDirectory() && !ids.includes(e.name)) fs.rmSync(path.join(QUIZ_ROOT, e.name), { recursive: true, force: true });
+	const docsRoot = path.join(SITE, 'src/content/docs');
+	for (const e of fs.readdirSync(docsRoot, { withFileTypes: true })) {
+		if (!e.isDirectory() || ids.includes(e.name)) continue;
+		const dir = path.join(docsRoot, e.name);
+		const files = fs.readdirSync(dir);
+		if (files.length && files.every((f) => /^(ch\d\d|index)\.mdx$/.test(f))) {
+			fs.rmSync(dir, { recursive: true, force: true });
+			console.log(`sync-content: 이번에 올리지 않는 과목의 생성물 src/content/docs/${e.name}/를 지웠다`);
+		}
+	}
+}
+
 function syncSubject(subject) {
 	const p = paths(subject);
 	for (const dir of [p.docs, p.quiz]) {
@@ -200,6 +229,7 @@ function syncSubject(subject) {
 		fs.mkdirSync(path.join(SITE, 'public/notebooks', subject), { recursive: true });
 		fs.copyFileSync(path.resolve(SITE, '..', req), path.join(SITE, 'public/notebooks', subject, path.basename(req)));
 	}
+	if (writeHome(p)) console.log(`sync-content: [${subject}] 과목 홈 src/content/docs/${subject}/index.mdx를 만들었다`);
 	console.log(`sync-content: [${subject}] 장 ${done.length}개 (${done.join(', ')}), 퀴즈 ${quizzes.length}개`);
 }
 
@@ -210,6 +240,7 @@ function syncAll() {
 	// 과목 폴더로 나누기 전(J1 이전)의 src/generated/quiz/chNN.json이 남아 있으면 지운다
 	if (fs.existsSync(QUIZ_ROOT))
 		for (const e of fs.readdirSync(QUIZ_ROOT, { withFileTypes: true })) if (e.isFile()) fs.rmSync(path.join(QUIZ_ROOT, e.name));
+	removeStale(ids);
 	ids.forEach(syncSubject);
 }
 

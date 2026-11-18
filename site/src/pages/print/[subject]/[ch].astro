@@ -1,21 +1,26 @@
 ---
 // 장 인쇄용 페이지(PDF). 웹과 같은 MDX를 렌더한다: 절 중간 퀴즈는 문제만, 장 끝에 확인 문제, 정답은 부록.
-// 컴포넌트들은 Astro.url이 /print/로 시작하면 인쇄용으로 그린다.
+// 컴포넌트들은 Astro.url이 /print/로 시작하면 인쇄용으로 그린다. 주소: /print/<과목>/chNN/
 import { getCollection, render } from 'astro:content';
 import 'katex/dist/katex.min.css';
 import '../../../styles/print.css';
-import { questionsByChapter } from '../../../lib/quiz';
+import { subjectLabel } from '../../../../scripts/subjects.mjs';
+import { chapterQuestions } from '../../../lib/quiz';
 import { answerHtml } from '../../../lib/print';
+import { chapterEntry, chapterHref } from '../../../lib/subject';
 
 export async function getStaticPaths() {
-	const entries = await getCollection('docs', (e) => /^ai\/ch\d\d$/.test(e.id));
-	return entries.map((entry) => ({ params: { ch: entry.id.slice(3) }, props: { entry } }));
+	const entries = await getCollection('docs', (e) => chapterEntry(e.id) !== null);
+	return entries.map((entry) => {
+		const { subject, chapter } = chapterEntry(entry.id)!;
+		return { params: { subject, ch: chapter }, props: { entry } };
+	});
 }
 
 const { entry } = Astro.props;
+const { subject, ch } = Astro.params;
 const { Content } = await render(entry);
-const ch = entry.id.slice(3);
-const items = questionsByChapter[ch] ?? [];
+const items = chapterQuestions(subject, ch);
 const pad = String(entry.data.chapter).padStart(2, '0');
 ---
 
@@ -28,10 +33,10 @@ const pad = String(entry.data.chapter).padStart(2, '0');
 	</head>
 	<body>
 		<p class="print-help no-print">
-			인쇄용 보기다. 브라우저의 인쇄(Ctrl+P)에서 "PDF로 저장"을 고르면 PDF가 된다. <a href={`/ai/${ch}/`}>장 페이지로 돌아가기</a>
+			인쇄용 보기다. 브라우저의 인쇄(Ctrl+P)에서 "PDF로 저장"을 고르면 PDF가 된다. <a href={chapterHref(subject, ch)}>장 페이지로 돌아가기</a>
 		</p>
 		<header>
-			<p class="print-course">AI 기초 · {pad}장</p>
+			<p class="print-course">{subjectLabel(subject)} · {pad}장</p>
 			<h1>{entry.data.title}</h1>
 		</header>
 		<main class="sl-markdown-content">

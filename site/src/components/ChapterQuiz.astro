@@ -3,11 +3,13 @@
 import QuizItem from './QuizItem';
 import ChapterScore from './ChapterScore';
 import PrintQuiz from './PrintQuiz.astro';
-import { questionsByChapter } from '../lib/quiz';
+import { chapterQuestions } from '../lib/quiz';
+import { pageKey } from '../lib/subject';
 import { isPrint } from '../lib/print';
 
-const { chapter } = Astro.props;
-const items = (questionsByChapter[chapter] ?? []).filter((q) => q.placement === 'end');
+// subject: sync-content가 넣는다(J3 전 생성물에는 없어 ai로 본다)
+const { subject = 'ai', chapter } = Astro.props;
+const items = chapterQuestions(subject, chapter).filter((q) => q.placement === 'end');
 ---
 
 {
@@ -17,7 +19,7 @@ const items = (questionsByChapter[chapter] ?? []).filter((q) => q.placement === 
 		items.map((q, i) => <PrintQuiz q={q} label={`문제 ${i + 1}`} />)
 	) : (
 		<div class="chapter-quiz not-content">
-			<ChapterScore client:visible chapter={chapter} ids={items.map((q) => q.id)} revs={items.map((q) => q.rev)} />
+			<ChapterScore client:visible chapter={pageKey(subject, chapter)} ids={items.map((q) => q.key)} revs={items.map((q) => q.rev)} />
 			{items.map((q, i) => (
 				<QuizItem client:visible q={q} index={i} />
 			))}

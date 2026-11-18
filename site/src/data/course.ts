@@ -1,4 +1,4 @@
-// AI 기초 학습 지도. 제목은 계획서(교육자료/AI/계획서.md 3절) 기준. 웹에 올라간 장은 빌드 때 콘텐츠에서 확인한다.
+// 과목별 학습 지도. AI 기초 제목은 계획서(교육자료/AI/계획서.md 3절) 기준. 웹에 올라간 장은 빌드 때 콘텐츠에서 확인한다.
 export const parts = [
 	{ name: '1부 출발', chapters: [0, 1, 2, 3, 4, 5] },
 	{ name: '2부 고전 머신러닝', chapters: [6, 7, 8, 9] },
@@ -31,3 +31,15 @@ export const plannedTitles: Record<number, string> = {
 
 // 원고는 있지만 아직 웹 변환·검수를 마치지 않은 장
 export const draftedChapters = new Set([1, 2, 3, 5, 6, 7, 8, 9, 10, 11]);
+
+// 과목별 학습 지도(J3). 여기 없는 과목은 웹에 올라간 장만 순서대로 보인다(CourseMap).
+export interface Course {
+	parts: { name: string; chapters: number[] }[];
+	plannedTitles: Record<number, string>;
+	draftedChapters: Set<number>;
+}
+const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters } };
+// 과목 이름으로 찾는다. 자기 속성만 본다(constructor 같은 상속 속성을 학습 지도로 읽지 않게).
+export function courseOf(subject: string): Course | undefined {
+	return Object.hasOwn(courses, subject) ? courses[subject] : undefined;
+}

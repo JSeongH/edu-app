@@ -1,12 +1,17 @@
 ---
 // 과목 홈의 학습 지도. 웹에 올라간 장은 링크, 나머지는 상태만 표시한다. 완료 표시는 ProgressMarks가 붙인다.
+// 학습 지도(src/data/course.ts)가 없는 과목은 웹에 올라간 장만 순서대로 보인다.
 import { getCollection } from 'astro:content';
-import { draftedChapters, parts, plannedTitles } from '../data/course';
+import { courseOf } from '../data/course';
+import { chapterEntry, chapterHref, pageKey } from '../lib/subject';
 import ProgressMarks from './ProgressMarks';
 
+const { subject = 'ai' } = Astro.props;
 const live = new Map(
-	(await getCollection('docs', (e) => /^ai\/ch\d\d$/.test(e.id))).map((e) => [e.data.chapter!, e]),
+	(await getCollection('docs', (e) => chapterEntry(e.id)?.subject === subject)).map((e) => [Number(chapterEntry(e.id)!.chapter.slice(2)), e]),
 );
+const course = courseOf(subject);
+const parts = course?.parts ?? [{ name: '장 목록', chapters: [...live.keys()].sort((a, b) => a - b) }];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -19,8 +24,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 					{p.chapters.map((n) => {
 						const e = live.get(n);
 						return e ? (
-							<li class="ch-live" data-chapter={`ch${pad(n)}`}>
-								<a href={`/ai/ch${pad(n)}/`}>
+							<li class="ch-live" data-chapter={pageKey(subject, `ch${pad(n)}`)}>
+								<a href={chapterHref(subject, `ch${pad(n)}`)}>
 									<span class="ch-num">{pad(n)}</span>
 									<span class="ch-title">{e.data.title}</span>
 								</a>
@@ -29,8 +34,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 						) : (
 							<li class="ch-off">
 								<span class="ch-num">{pad(n)}</span>
-								<span class="ch-title">{plannedTitles[n]}</span>
-								<span class="ch-state">{draftedChapters.has(n) ? '웹 준비 중' : '작성 예정'}</span>
+								<span class="ch-title">{course?.plannedTitles[n]}</span>
+								<span class="ch-state">{course?.draftedChapters.has(n) ? '웹 준비 중' : '작성 예정'}</span>
 							</li>
 						);
 					})}

@@ -2,7 +2,7 @@
 export interface Attempt {
 	id: string;
 	owner: string;
-	questionId: string;
+	questionId: string; // 문항 기록 키(src/lib/subject.ts의 questionKey: ai는 ch04-i01, 다른 과목은 js:ch06-i01)
 	rev: number;
 	correct: boolean;
 	answer: unknown;

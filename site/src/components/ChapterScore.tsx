@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { attemptsOf, CHANGED, currentOwner, saveProgress } from '../lib/store';
 
+// chapter: 진도 키, ids: 문항 기록 키(둘 다 src/lib/subject.ts로 만든 값)
 export default function ChapterScore({ chapter, ids, revs }: { chapter: string; ids: string[]; revs: number[] }) {
 	const [done, setDone] = useState(0);
 	const [right, setRight] = useState(0);

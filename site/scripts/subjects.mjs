@@ -6,13 +6,20 @@ import { fileURLToPath } from 'node:url';
 
 export const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../content');
 
-// home: 과목 홈 주소(사이드바 첫 항목). requirements: 이 과목 실습 폴더(public/notebooks/<id>/)에 복사할 파일(저장소 기준)
+// 과목 홈은 모두 /<id>/다(J3). ai는 손으로 쓴 src/content/docs/ai.mdx, 나머지는 sync-content가 만든다.
+// requirements: 이 과목 실습 폴더(public/notebooks/<id>/)에 복사할 파일(저장소 기준)
 export const SUBJECTS = [
-	{ id: 'ai', label: 'AI 기초', home: '/ai/', requirements: 'requirements.txt' },
-	{ id: 'js', label: 'JavaScript' }, // 과목 홈(/js/)은 사이트 공사(J3)에서 만든다
+	{ id: 'ai', label: 'AI 기초', requirements: 'requirements.txt' },
+	{ id: 'js', label: 'JavaScript' },
 ];
 
-const NAME = /^[a-z][a-z0-9_-]*$/;
+// 과목 이름표. 목록에 없는 과목(EDU_SUBJECT로만 켠 시험 과목 등)은 id를 그대로 쓴다.
+export function subjectLabel(id) {
+	return SUBJECTS.find((s) => s.id === id)?.label ?? id;
+}
+
+// 과목 이름은 기록 키 접두가 되므로 서버 형식 검사(0004_subject_keys.sql)·src/lib/subject.ts와 같게 16자까지
+const NAME = /^[a-z][a-z0-9_-]{0,15}$/;
 
 export function hasSubject(id) {
 	try {
@@ -28,7 +35,7 @@ function fail(msg) {
 }
 
 function checked(id) {
-	if (!NAME.test(id)) fail(`[과목 오류] EDU_SUBJECT=${JSON.stringify(id)}: 과목 이름은 영문 소문자·숫자·-·_만 쓴다`);
+	if (!NAME.test(id)) fail(`[과목 오류] EDU_SUBJECT=${JSON.stringify(id)}: 과목 이름은 영문 소문자로 시작하고 소문자·숫자·-·_로 16자까지 쓴다`);
 	if (!hasSubject(id)) fail(`[과목 없음] EDU_SUBJECT=${id}: content/${id} 폴더가 없다`);
 	return id;
 }

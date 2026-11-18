@@ -5,7 +5,7 @@ import PrintQuiz from './PrintQuiz.astro';
 import { findQuestion } from '../lib/quiz';
 import { isPrint } from '../lib/print';
 
-const q = findQuestion(Astro.props.id);
+const q = findQuestion(Astro.props.subject ?? 'ai', Astro.props.id);
 ---
 
 {

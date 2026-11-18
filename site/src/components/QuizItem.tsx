@@ -19,7 +19,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 		// 이 문항(현재 rev)의 가장 최근 기록. 다시 방문했을 때 이미 푼 문항인지 보이게 한다.
 		async function load() {
 			const now = Date.now();
-			const mine = (await attempts()).filter((a) => a.questionId === q.id && a.rev === q.rev);
+			const mine = (await attempts()).filter((a) => a.questionId === q.key && a.rev === q.rev);
 			if (!mine.length) return setLast(null);
 			const a = mine.reduce((x, y) => (effectiveTime(y, now) >= effectiveTime(x, now) ? y : x));
 			setLast({ correct: a.correct, day: seoulDay(effectiveTime(a, now)) });
@@ -27,7 +27,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 		load();
 		window.addEventListener(CHANGED, load);
 		return () => window.removeEventListener(CHANGED, load);
-	}, [q.id, q.rev]);
+	}, [q.key, q.rev]);
 
 	const options: { value: number | boolean; html: string }[] =
 		q.type === 'ox'
@@ -45,7 +45,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 		if (!ready || result !== null) return;
 		const ok = isCorrect(q, given as number | boolean | string);
 		setResult(ok);
-		await record(q.id, q.rev, ok, given);
+		await record(q.key, q.rev, ok, given); // 기록 키(과목 접두, src/lib/subject.ts)
 	}
 
 	function retry() {
@@ -55,7 +55,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 	}
 
 	return (
-		<form className="quiz" data-qid={q.id} onSubmit={submit} aria-labelledby={`${name}-p`}>
+		<form className="quiz" data-qid={q.key} onSubmit={submit} aria-labelledby={`${name}-p`}>
 			<p className="quiz-meta">
 				{index !== undefined && <span>문제 {index + 1} · </span>}
 				{TYPE_LABEL[q.type]}
