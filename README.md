@@ -45,7 +45,7 @@ AI 교육자료를 웹에서 읽고, 퀴즈로 확인하고, 간격 반복으로
 | 배포·분석 | Cloudflare Pages, Cloudflare Web Analytics |
 | 검사 | Playwright, axe-core(WCAG 2.2 AA), Vitest, Lighthouse, Python 검사 도구 |
 | 원고·실습 | Python 3.12, NumPy, pandas, scikit-learn, PyTorch, matplotlib |
-| 개발 도구 | Claude Code(제작), Codex CLI(독립 검수) |
+| 개발 도구 | Claude Code(AI 과목), Codex(JS 과목) |
 
 ## 4. 저장소 구조
 
@@ -65,18 +65,7 @@ review/              검수 기록(log.md), 장별 지적(issues/)
 
 ## 5. 개발 과정
 
-**단계와 승인**
-- ① 설계·품질 기준 → ② 시제품(ch00·ch04) → ③ 나머지 장 → ④ 배포 순서로 진행했다.
-- 단계가 바뀔 때만 직접 승인했다.
-
-**장별 작업 순서**
-1. 원고 변환
-2. 개념·문장 검수(Codex)
-3. 퀴즈 작성
-4. 격리 풀이: Codex가 정답을 보지 않고 풀어서 문항이 애매한지 확인
-5. 그림 제작
-6. 최종 검수 → 고친 곳 재검수
-7. 자동 검사 → 커밋
+작업 공간과 과목 분담은 [운영 기준](docs/05_AI과목_운영_재설계.md)을 따른다. JavaScript 교재는 [JS 제작 계획](review/js/design/첫적용_제작계획.md)을 참고한다.
 
 **판단 기준**
 - 근거의 우선순위는 실행 결과 > 공식 문서 > 반례 순이다.
