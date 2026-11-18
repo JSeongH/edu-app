@@ -138,3 +138,17 @@
 - {term: 최대 풀링, english: max pooling, defined_in: ch12}
 - {term: 특성 맵, english: feature map, defined_in: ch12}
 - {term: 데이터 증강, english: data augmentation, defined_in: ch12}
+- {term: 시퀀스, english: sequence, defined_in: ch13}
+- {term: 임베딩, english: embedding, defined_in: ch13}
+- {term: 은닉 상태, english: hidden state, defined_in: ch13}
+- {term: 순환 층, english: recurrent layer, defined_in: ch13}
+- {term: 순환 신경망, english: RNN, defined_in: ch01, taught_in: ch13}
+- {term: 가중치 공유, english: weight sharing, defined_in: ch13}
+- {term: 시간 방향 역전파, english: backpropagation through time, defined_in: ch13}
+- {term: 게이트, english: gate, defined_in: ch13}
+- {term: 장단기 메모리, english: long short-term memory, defined_in: ch13}
+- {term: 셀 상태, english: cell state, defined_in: ch13}
+- {term: 입력 게이트, english: input gate, defined_in: ch13}
+- {term: 망각 게이트, english: forget gate, defined_in: ch13}
+- {term: 출력 게이트, english: output gate, defined_in: ch13}
+- {term: 기울기 클리핑, english: gradient clipping, defined_in: ch13}
