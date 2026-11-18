@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="178" viewBox="0 0 576 178" role="img" aria-labelledby="title">
+<title id="title">검사 함수가 던진 에러를 호출한 쪽에서 받는다</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#93b0e5"/></marker></defs>
+<rect width="576" height="178" rx="12" fill="#141e32"/>
+<g fill="#edf3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">검사 함수가 던진 에러를 호출한 쪽에서 받는다</text>
+<rect x="20" y="65" rx="7" width="210" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="32" y="88">호출하는 쪽 · try / catch</text>
+<rect x="326" y="65" rx="7" width="230" height="36" fill="#293e65" stroke="#93b0e5"/><text x="338" y="88">검사 함수 · requireDays</text>
+<path d="M230 83H325" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="260" y="72" font-size="13">0</text>
+<path d="M440 101V128H125V102" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="246" y="149" font-size="13">던진 RangeError가 catch로 전달</text>
+</g>
+</svg>

@@ -1,0 +1,262 @@
+- id: "ch08-i01"
+  rev: 1
+  placement: "inline"
+  section: "8-2"
+  objective: 2
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "let order = '시작';\ntry {\n  JSON.parse('{');\n  order += ' 성공';\n} catch (error) { order += ' 문제'; }\nconsole.log(order + ' 끝');"
+  choices:
+  - "시작 끝"
+  - "성공 끝"
+  - "시작 성공"
+  - "시작 문제 끝"
+  answer: 3
+  explanation: "order에 시작을 담은 뒤 JSON.parse가 실패한다. 성공을 건너뛰고 catch에서 문제를 추가한다. 마지막 줄에서 끝을 붙여 출력한다."
+  source:
+    quote: "`try` 안에서 예외가 발생하면 그 뒤의 `try` 문장을 건너뛰고 `catch`로 이동한다."
+- id: "ch08-i02"
+  rev: 1
+  placement: "inline"
+  section: "8-3"
+  objective: 1
+  type: "mcq"
+  difficulty: 1
+  prompt: "이미 선언한 문자열에 함수처럼 괄호를 붙여 호출하면 이 장의 예제에서는 어떤 에러가 나는가?"
+  choices:
+  - "SyntaxError"
+  - "RangeError"
+  - "TypeError"
+  - "ReferenceError"
+  answer: 2
+  explanation: "문자열은 호출할 수 없어 TypeError가 난다. 코드 문법은 유효하고, 검사할 숫자 범위가 없으며, 문자열 변수 이름은 이미 선언되었다."
+  source:
+    quote: "`TypeError` | 문자열에 함수처럼 괄호를 붙였다."
+- id: "ch08-i03"
+  rev: 1
+  placement: "inline"
+  section: "8-4"
+  objective: 3
+  type: "blank"
+  difficulty: 1
+  prompt: "만든 에러 객체를 호출한 쪽으로 던질 때 new RangeError(...) 앞에 쓰는 키워드는?"
+  answer:
+  - "throw"
+  explanation: "throw가 에러 값을 던져 현재 실행 경로를 중단한다."
+  source:
+    quote: "`throw`는 값을 던지고 현재 실행 경로를 중단한다."
+- id: "ch08-i04"
+  rev: 1
+  placement: "inline"
+  section: "8-5"
+  objective: 4
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "let order = '';\nfunction run() {\n  try { return '접수'; }\n  finally { order += '정리'; }\n}\nconst status = run();\nconsole.log(order, status);"
+  choices:
+  - "접수"
+  - "접수 정리"
+  - "정리"
+  - "정리 접수"
+  answer: 3
+  explanation: "finally가 order에 정리를 담은 뒤 호출한 쪽에서 접수를 받는다. 마지막 줄에서 두 값을 순서대로 출력한다."
+  source:
+    quote: "`try`에서 `return`으로 나가려는 경우에도 `finally`를 먼저 실행한다."
+- id: "ch08-i05"
+  rev: 1
+  placement: "inline"
+  section: "8-6"
+  objective: 5
+  type: "ox"
+  difficulty: 1
+  prompt: "passes.mjs에서 내보내지 않은 isAllowed를 main.mjs가 import { isAllowed }로 가져올 수 있다."
+  answer: false
+  explanation: "isAllowed는 passes.mjs 내부에서만 사용한다. 예제에서 밖으로 보낸 이름은 requireDays다."
+  source:
+    quote: "`isAllowed`는 `export`에 포함하지 않아 `passes.mjs` 내부에서만 사용한다."
+- id: "ch08-i06"
+  rev: 1
+  placement: "inline"
+  section: "8-7"
+  objective: 5
+  type: "mcq"
+  difficulty: 1
+  prompt: "label.mjs가 표시 함수를 기본 내보내기로 제공한다. 그 함수를 describe라는 이름으로 가져오는 문장은?"
+  choices:
+  - "import { describe } from './label.mjs';"
+  - "import describe from './label.mjs';"
+  - "import { formatDays } from './label.mjs';"
+  - "export default describe;"
+  answer: 1
+  explanation: "기본 내보내기는 중괄호 없이 새 이름으로 가져온다. 두 중괄호 보기는 이름 있는 내보내기를 찾고, export는 현재 모듈에서 값을 내보낸다."
+  source:
+    quote: "기본 내보내기는 중괄호 없이 가져오고 가져오는 쪽에서 사용할 이름을 정한다."
+- id: "ch08-e01"
+  rev: 1
+  placement: "end"
+  section: "8-3"
+  objective: 1
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "try { console.log(missingRequest); }\ncatch (error) { console.log(error.name); }"
+  choices:
+  - "TypeError"
+  - "SyntaxError"
+  - "ReferenceError"
+  - "RangeError"
+  answer: 2
+  explanation: "접근할 수 있는 missingRequest 이름이 없어 ReferenceError가 난다. 변수에 든 값의 사용 문제, 코드나 JSON 문법 문제, 숫자 범위 문제와 다르다."
+  source:
+    quote: "`ReferenceError` | 접근할 수 있는 `missingDays` 이름을 찾지 못했다."
+- id: "ch08-e02"
+  rev: 1
+  placement: "end"
+  section: "8-3"
+  objective: 1
+  type: "mcq"
+  difficulty: 1
+  prompt: "05장처럼 JSON.parse를 쓰는 상황에서 try 안에 적은 JSON.parse('{')가 던지는 에러 이름은?"
+  choices:
+  - "SyntaxError"
+  - "ReferenceError"
+  - "RangeError"
+  - "TypeError"
+  answer: 0
+  explanation: "JSON 문자열 문법을 읽을 수 없어 SyntaxError가 난다. JSON.parse라는 이름과 호출은 유효하며, 인수는 문자열이고 숫자의 범위를 검사하는 호출이 아니다."
+  source:
+    quote: "`SyntaxError` | `JSON.parse`가 입력 문자열의 JSON 문법을 읽지 못했다."
+- id: "ch08-e03"
+  rev: 1
+  placement: "end"
+  section: "8-3"
+  objective: 1
+  type: "blank"
+  difficulty: 1
+  prompt: "이 장의 에러 객체에서 상황을 설명하는 문장이 들어 있는 속성 이름은?"
+  answer:
+  - "message"
+  explanation: "message에서 상황을 설명하는 문장을 읽고 name에서 에러 종류를 읽는다."
+  source:
+    quote: "일반적인 에러 객체의 `name`에는 종류, `message`에는 상황을 설명하는 문장이 있다."
+- id: "ch08-e04"
+  rev: 1
+  placement: "end"
+  section: "8-2"
+  objective: 2
+  type: "ox"
+  difficulty: 1
+  prompt: "try가 정상적으로 끝나면 이어지는 catch 블록도 실행된다."
+  answer: false
+  explanation: "catch는 try 실행 중 처리되지 않은 예외가 생길 때 실행된다."
+  source:
+    quote: "JSON을 완성한 `'{\"days\": 2}'`로 바꾸면 `대여 일수 2`가 출력되고 `catch` 블록은 건너뛴다."
+- id: "ch08-e05"
+  rev: 1
+  placement: "end"
+  section: "8-4"
+  objective: 3
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "function accept() { throw new Error('실패'); return '통과'; }\ntry { console.log('대상', accept()); }\ncatch (error) { console.log(error.message); }"
+  choices:
+  - "통과"
+  - "대상"
+  - "대상 통과"
+  - "실패"
+  answer: 3
+  explanation: "accept의 throw가 실행되고 return에는 도달하지 않는다. console.log의 인수 계산이 중단되어 그 호출도 실행되지 않는다. catch가 에러 메시지 실패를 출력한다."
+  source:
+    quote: "함수 안에서 던진 예외는 처리하는 `catch`를 만날 때까지 호출한 쪽으로 전파된다."
+- id: "ch08-e06"
+  rev: 1
+  placement: "end"
+  section: "8-4"
+  objective: 3
+  type: "mcq"
+  difficulty: 1
+  prompt: "본문의 requireDays가 숫자 0을 받으면 직접 던지도록 만든 에러는?"
+  choices:
+  - "TypeError"
+  - "SyntaxError"
+  - "RangeError"
+  - "ReferenceError"
+  answer: 2
+  explanation: "0은 숫자라 TypeError 조건을 지나지만 일수의 최솟값 1보다 작다. 구문 오류나 선언되지 않은 이름과 관련된 실패는 없다."
+  source:
+    quote: "종류가 맞더라도 허용 범위를 벗어나거나 정수 조건을 충족하지 않으면 이 예에서는 `RangeError`를 쓴다."
+- id: "ch08-e07"
+  rev: 1
+  placement: "end"
+  section: "8-5"
+  objective: 4
+  type: "predict"
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: "let order = '진입';\ntry { throw new Error(); }\ncatch (error) { order += ' 처리'; }\nfinally { order += ' 정리'; }\nconsole.log(order);"
+  choices:
+  - "진입 정리 처리"
+  - "진입 처리"
+  - "처리 정리"
+  - "진입 처리 정리"
+  answer: 3
+  explanation: "try에서 진입을 붙이고 예외가 나면 catch에서 처리를 붙인다. finally는 마지막에 정리를 붙인다. try 앞부분과 finally는 둘 다 실행된다."
+  source:
+    quote: "위처럼 `catch`에서 예외를 처리하면 `catch` 다음에 실행한다."
+- id: "ch08-e08"
+  rev: 1
+  placement: "end"
+  section: "8-5"
+  objective: 4
+  type: "ox"
+  difficulty: 1
+  prompt: "try/finally에서 finally가 정상적으로 끝나면 try에서 던진 에러가 자동으로 처리된다."
+  answer: false
+  explanation: "finally가 정리를 수행한 뒤 예외가 호출한 쪽으로 전파된다."
+  source:
+    quote: "`try/finally`만 사용하면 예외가 나더라도 정리를 마친 뒤 그 예외가 바깥으로 전파된다."
+- id: "ch08-e09"
+  rev: 1
+  placement: "end"
+  section: "8-6"
+  objective: 5
+  type: "mcq"
+  difficulty: 1
+  prompt: "main.mjs가 './passes.mjs'에서 가져온다. './' 기준으로 사용하는 위치는?"
+  choices:
+  - "main.mjs가 들어 있는 폴더"
+  - "Node가 설치된 폴더"
+  - "사용자 홈 폴더"
+  - "main.mjs를 실행하는 터미널의 현재 폴더"
+  answer: 0
+  explanation: "상대 경로는 import 문장이 있는 main.mjs를 기준으로 해석한다. 홈이나 Node 설치 폴더에 연결되는 표기가 아니고 터미널 위치는 실행 파일을 찾을 때 관련된다."
+  source:
+    quote: "`./passes.mjs`의 `./`는 `import` 문장이 작성된 파일이 들어 있는 폴더를 기준으로 한다."
+- id: "ch08-e10"
+  rev: 1
+  placement: "end"
+  section: "8-7"
+  objective: 5
+  type: "blank"
+  difficulty: 1
+  prompt: "import { unit ___ dayUnit } from './label.mjs';에서 unit을 dayUnit이라는 이름으로 쓰려면 빈칸에 무엇을 적는가?"
+  answer:
+  - "as"
+  explanation: "as 뒤에 가져오는 모듈에서 사용하는 이름을 적는다."
+  source:
+    quote: "다른 이름으로 쓰고 싶을 때는 `import { unit as dayUnit } from './label.mjs';`처럼 `as`를 붙인다."
+- id: "ch08-e11"
+  rev: 1
+  placement: "end"
+  section: "8-7"
+  objective: 5
+  type: "ox"
+  difficulty: 1
+  prompt: "한 모듈에서 기본 내보내기와 이름 있는 내보내기를 각각 선언해 함께 제공할 수 있다."
+  answer: true
+  explanation: "label.mjs처럼 기본 내보내기 하나와 이름 있는 값을 함께 제공할 수 있다."
+  source:
+    quote: "기본 내보내기와 이름 있는 내보내기를 한 문장으로 가져올 때는 기본 내보내기 쪽 이름을 먼저 쓴다."
