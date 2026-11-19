@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="185" viewBox="0 0 576 185" role="img" aria-labelledby="title">
+<title id="title">같은 폴더의 파일 사이에서 기능 가져오기</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#93b0e5"/></marker></defs>
+<rect width="576" height="185" rx="12" fill="#141e32"/>
+<g fill="#edf3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">같은 폴더의 파일 사이에서 기능 가져오기</text>
+<text x="20" y="68" font-size="13">main.mjs</text>
+<rect x="20" y="75" rx="7" width="216" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="32" y="98">import { requireDays }</text>
+<text x="316" y="68" font-size="13">passes.mjs</text>
+<rect x="316" y="75" rx="7" width="240" height="36" fill="#293e65" stroke="#93b0e5"/><text x="328" y="98">export function requireDays</text>
+<path d="M236 93H315" stroke="#93b0e5" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="237" y="83" font-size="13">./passes.mjs</text>
+<rect x="316" y="124" rx="7" width="240" height="36" fill="#1f2e48" stroke="#93b0e5"/><text x="328" y="147">isAllowed · 내부에서 사용</text>
+</g>
+</svg>

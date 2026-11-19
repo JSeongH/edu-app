@@ -8,14 +8,20 @@ export const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.
 
 // 과목 홈은 모두 /<id>/다(J3). ai는 손으로 쓴 src/content/docs/ai.mdx, 나머지는 sync-content가 만든다.
 // requirements: 이 과목 실습 폴더(public/notebooks/<id>/)에 복사할 파일(저장소 기준)
+// lang: 원고 코드 언어(웹 코드 라벨·검사 도구가 고른다). tools/check_quiz.py의 LANG 표와 같게 둔다.
 export const SUBJECTS = [
-	{ id: 'ai', label: 'AI 기초', requirements: 'requirements.txt' },
-	{ id: 'js', label: 'JavaScript' },
+	{ id: 'ai', label: 'AI 기초', requirements: 'requirements.txt', lang: 'python' },
+	{ id: 'js', label: 'JavaScript', lang: 'js' },
 ];
 
 // 과목 이름표. 목록에 없는 과목(EDU_SUBJECT로만 켠 시험 과목 등)은 id를 그대로 쓴다.
 export function subjectLabel(id) {
 	return SUBJECTS.find((s) => s.id === id)?.label ?? id;
+}
+
+// 과목 언어. 목록에 없는 시험 과목은 js(ai 다음 과목들의 규칙)
+export function subjectLang(id) {
+	return SUBJECTS.find((s) => s.id === id)?.lang ?? 'js';
 }
 
 // 과목 이름은 기록 키 접두가 되므로 서버 형식 검사(0004_subject_keys.sql)·src/lib/subject.ts와 같게 16자까지

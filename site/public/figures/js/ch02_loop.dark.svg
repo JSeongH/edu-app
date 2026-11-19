@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="196" viewBox="0 0 576 196" role="img" aria-labelledby="title">
+<title id="title">반복 실행을 추적한다</title>
+<rect width="576" height="196" rx="12" fill="#172033"/>
+<g fill="#eef3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">반복 실행을 추적한다</text>
+<rect x="20" y="55" width="536" height="34" rx="7" fill="#26334c" stroke="#7890c0"/><text x="36" y="77">조건: 번호가 3 이하인가?</text>
+<rect x="20" y="99" width="536" height="34" rx="7" fill="#26334c" stroke="#7890c0"/><text x="36" y="121">참: 번호 출력 → 1 더하기 → 조건으로</text>
+<rect x="20" y="143" width="536" height="34" rx="7" fill="#26334c" stroke="#7890c0"/><text x="36" y="165">거짓: 출력 없이 종료</text>
+</g>
+</svg>

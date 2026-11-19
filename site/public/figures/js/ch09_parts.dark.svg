@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="232" viewBox="0 0 576 232" role="img" aria-labelledby="title desc">
+<title id="title">안내판 요소에서 읽고 바꾸는 값</title>
+<desc id="desc">문구는 textContent, 구역은 data-area 속성, 이용 상태는 classList로 읽거나 쓴다.</desc>
+<rect width="576" height="232" rx="12" fill="#172339"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#a5bdeb"/></marker></defs>
+<g fill="#eff5ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">안내판 요소에서 읽고 바꾸는 값</text>
+<rect x="20" y="51" width="536" height="37" rx="7" fill="#294b76" stroke="#a5bdeb"/>
+<text x="36" y="75" >&lt;p class="seat open" data-area="B"&gt;좌석 안내&lt;/p&gt;</text>
+<rect x="20" y="101" width="536" height="32" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="36" y="123" >문구</text>
+<text x="206" y="123" >textContent</text>
+<text x="416" y="123" >좌석 안내</text>
+<rect x="20" y="141" width="536" height="32" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="36" y="163" >구역값</text>
+<text x="206" y="163" >getAttribute</text>
+<text x="416" y="163" >B</text>
+<rect x="20" y="181" width="536" height="32" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="36" y="203" >클래스 목록</text>
+<text x="206" y="203" >classList</text>
+<text x="416" y="203" >seat · open</text>
+</g>
+</svg>

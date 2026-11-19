@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="192" viewBox="0 0 540 192">
+<rect width="540" height="192" rx="16" fill="#18253c"/>
+<g fill="#eef4ff" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="30" y="47" font-size="24" font-weight="700">호출 방식을 따라 this 찾기</text>
+<text x="30" y="82" font-size="19">new → 새 객체 또는 TypeError</text>
+<text x="30" y="116" font-size="19">화살표 → 바깥 this</text>
+<text x="30" y="150" font-size="19">일반 함수 → bind · call · 메서드 · 일반 호출 확인</text>
+</g>
+</svg>

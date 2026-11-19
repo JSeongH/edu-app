@@ -20,7 +20,7 @@ import rehypeStringify from 'rehype-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import YAML from 'yaml';
 import { doubleDollarInline } from './math-delims.mjs';
-import { CONTENT_ROOT, SUBJECTS, subjectLabel, subjectsFromEnv } from './subjects.mjs';
+import { CONTENT_ROOT, SUBJECTS, subjectLabel, subjectLang, subjectsFromEnv } from './subjects.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUIZ_ROOT = path.join(SITE, 'src/generated/quiz');
@@ -36,14 +36,52 @@ function paths(subject) {
 	};
 }
 
-// 원고 코드 태그 → (Expressive Code 언어, 제목). PDF 라벨과 같다.
+// 원고 코드 태그 → (Expressive Code 언어, 제목). 과목 언어(subjects.mjs lang)마다 표가 따로다. python은 PDF 라벨과 같다.
+// 표에 없는 태그(python·js 아닌 것)는 그대로 둔다. js 과목의 태그 규칙은 tools/check_js_snippets.mjs 머리 주석.
 const CODE_TAGS = {
-	output: ['text', '출력'],
-	pc: ['text', '출력 (작성 PC 결과, 환경마다 다름)'],
-	text: ['text', '출력 (작성 PC 모델 결과)'],
-	sample: ['text', '출력 (실행마다 다름)'],
-	bash: ['bash', '터미널 (Git Bash)'],
+	python: {
+		'python norun': ['python', '실행하지 않는 코드'],
+		output: ['text', '출력'],
+		pc: ['text', '출력 (작성 PC 결과, 환경마다 다름)'],
+		text: ['text', '출력 (작성 PC 모델 결과)'],
+		sample: ['text', '출력 (실행마다 다름)'],
+		bash: ['bash', '터미널 (Git Bash)'],
+	},
+	js: {
+		js: ['js', 'JavaScript'],
+		'js norun': ['js', 'JavaScript (실행하지 않는 코드)'],
+		'js dom': ['js', 'JavaScript (브라우저 DOM 예제)'],
+		html: ['html', 'HTML'],
+		console: ['text', '브라우저 콘솔'],
+		output: ['text', '출력'],
+		sample: ['text', '출력 (실행마다 다름)'],
+		bash: ['bash', '터미널'],
+	},
 };
+
+// 앞서 가는 참조 태그 "개념(→16장)"(docs/04_팀운영.md 12절 6): 그 장이 이 과목에 올라와 있으면 /<과목>/chNN/ 링크로 바꾼다.
+// 아직 없는 장이면 글자 그대로 둔다(깨진 링크를 만들지 않는다). 장 번호·순서 검사는 tools/check_terms.py가 한다.
+const FORWARD_REF = /\(→(\d{1,2})장\)/g;
+function linkForwardRefs(tree, subject, published) {
+	visit(tree, (node, index, parent) => {
+		if (node.type === 'link' || node.type === 'linkReference') return SKIP;
+		if (node.type !== 'text' || !parent) return;
+		const parts = [];
+		let last = 0;
+		for (const m of node.value.matchAll(FORWARD_REF)) {
+			const ch = `ch${m[1].padStart(2, '0')}`;
+			if (!published.has(ch)) continue;
+			parts.push({ type: 'text', value: node.value.slice(last, m.index) + '(' });
+			parts.push({ type: 'link', url: `/${subject}/${ch}/`, children: [{ type: 'text', value: `→${Number(m[1])}장` }] });
+			last = m.index + m[0].length - 1; // 닫는 괄호는 다음 글자로 남긴다
+		}
+		if (!parts.length) return;
+		parts.push({ type: 'text', value: node.value.slice(last) });
+		const kept = parts.filter((n) => n.type !== 'text' || n.value !== '');
+		parent.children.splice(index, 1, ...kept);
+		return [SKIP, index + kept.length];
+	});
+}
 
 // singleTilde: false — 원고의 범위 표기(0~1000)가 한 줄에 두 번 나오면 취소선(~글자~)으로 읽히는 것을 막는다.
 // 쓸 때는 남은 ~를 \~로 이스케이프하므로 Astro도 취소선으로 읽지 않는다.
@@ -81,7 +119,8 @@ function figureName(url) {
 	return path.basename(decodeURI(url)).replace(/\.(png|svg)$/, '');
 }
 
-function convertChapter(p, file) {
+function convertChapter(p, file, published) {
+	const tags = CODE_TAGS[subjectLang(p.subject)] ?? {};
 	const text = fs.readFileSync(path.join(p.src, file), 'utf8');
 	const [fm, body] = splitFrontmatter(text, file);
 	const lineOf = (n) => n.position.start.line + text.slice(0, text.length - body.length).split('\n').length - 1; // 원고 파일의 행
@@ -94,11 +133,8 @@ function convertChapter(p, file) {
 	visit(tree, (node, index, parent) => {
 		if (node.type === 'code') {
 			const tag = (node.lang ?? '') + (node.meta ? ' ' + node.meta : '');
-			if (tag === 'python norun') {
-				node.lang = 'python';
-				node.meta = 'title="실행하지 않는 코드"';
-			} else if (CODE_TAGS[tag]) {
-				const [lang, title] = CODE_TAGS[tag];
+			if (Object.hasOwn(tags, tag)) {
+				const [lang, title] = tags[tag];
 				node.lang = lang;
 				node.meta = `title="${title}"`;
 			}
@@ -110,7 +146,8 @@ function convertChapter(p, file) {
 			let el;
 			// 문항 id(chNN-iNN)는 과목마다 겹치므로 과목을 함께 넘긴다(J3)
 			if (node.name === 'quiz') el = jsx('InlineQuiz', { subject: p.subject, id: a.id });
-			else if (node.name === 'interactive') el = jsx('Interactive', { name: a.name, fallback: a.fallback });
+			// 인터랙티브 그림 이름도 과목마다 따로다(과목, 이름). 대체 그림도 그 과목 그림 폴더에서 찾는다
+			else if (node.name === 'interactive') el = jsx('Interactive', { subject: p.subject, name: a.name, fallback: a.fallback });
 			else problems.push(`알 수 없는 지시자 ${node.name}`);
 			if (el) {
 				used.add(el.name);
@@ -126,6 +163,8 @@ function convertChapter(p, file) {
 			return SKIP;
 		}
 	});
+
+	linkForwardRefs(tree, p.subject, published);
 
 	// 장 끝 퀴즈는 "실습과 문제" 절 바로 앞에 넣는다
 	const quizHeading = { type: 'heading', depth: 2, children: [{ type: 'text', value: '확인 문제' }] };
@@ -215,7 +254,8 @@ function syncSubject(subject) {
 		.filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(path.join(p.src, f), 'utf8').startsWith('---'));
 	// 원고가 하나도 없으면 빈 사이트가 '성공'으로 빌드되지 않게 멈춘다
 	if (!chapters.length) throw new Error(`sync-content: ${p.src}에서 웹 변환을 마친 장을 찾지 못했다`);
-	const done = chapters.map((f) => convertChapter(p, f));
+	const published = new Set(chapters.map((f) => f.slice(0, 4)));
+	const done = chapters.map((f) => convertChapter(p, f, published));
 	const quizDir = path.join(p.src, 'quiz');
 	const quizzes = fs.existsSync(quizDir) ? fs.readdirSync(quizDir).filter((f) => /^ch\d\d\.yaml$/.test(f)) : [];
 	quizzes.forEach((f) => convertQuiz(p, f));

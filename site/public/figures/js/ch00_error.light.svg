@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="444" viewBox="0 0 510 444">
+  <rect width="510" height="444" rx="14" fill="#f1f5f9"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="20" y="12" width="470" height="92" rx="10" fill="#fff" stroke="#315faa"/>
+    <text x="38" y="39" font-size="19" font-weight="700" fill="#10233e">① 위치</text>
+    <text x="38" y="66" font-size="18" fill="#10233e">calc.mjs:2</text>
+    <text x="38" y="90" font-size="16" fill="#2b4260">편집기에서 2번째 줄 열기</text>
+    <rect x="20" y="117" width="470" height="92" rx="10" fill="#fff" stroke="#315faa"/>
+    <text x="38" y="144" font-size="19" font-weight="700" fill="#10233e">② 표시된 코드</text>
+    <text x="38" y="171" font-size="18" fill="#10233e">console.log(totl)</text>
+    <text x="38" y="195" font-size="16" fill="#2b4260">밑에 표시된 이름 확인</text>
+    <rect x="20" y="222" width="470" height="92" rx="10" fill="#fff" stroke="#315faa"/>
+    <text x="38" y="249" font-size="19" font-weight="700" fill="#10233e">③ 이름과 메시지</text>
+    <text x="38" y="276" font-size="18" fill="#10233e">ReferenceError</text>
+    <text x="38" y="300" font-size="16" fill="#2b4260">찾을 수 없는 이름 확인</text>
+    <rect x="20" y="327" width="470" height="92" rx="10" fill="#fff" stroke="#315faa"/>
+    <text x="38" y="354" font-size="19" font-weight="700" fill="#10233e">④ 스택 추적</text>
+    <text x="38" y="381" font-size="18" fill="#10233e">calc.mjs:2:13</text>
+    <text x="38" y="405" font-size="16" fill="#2b4260">2번째 줄, 13번째 칸</text>
+  </g>
+</svg>

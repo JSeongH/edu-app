@@ -68,6 +68,7 @@ async function solve(page: Page, q: Q, key: string) {
 	await form.scrollIntoViewIfNeeded();
 	await expect(form.getByRole('button', { name: '채점' })).toBeVisible(); // 아일랜드가 붙을 때까지
 	if (q.type === 'ox') await form.getByRole('radio').nth(q.answer ? 0 : 1).check();
+	else if (q.type === 'blank') await form.getByRole('textbox').fill((q.answer as string[])[0]);
 	else await form.getByRole('radio').nth(q.answer as number).check();
 	await form.getByRole('button', { name: '채점' }).click();
 	await expect(form.locator('.quiz-verdict')).toHaveText('정답이다.');

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="206" viewBox="0 0 576 206" role="img" aria-labelledby="title desc">
+<title id="title">클릭 리스너 등록과 실행</title>
+<desc id="desc">모듈은 버튼에 리스너를 등록한다. 사용자가 버튼을 클릭하면 브라우저가 함수를 호출하고 함수가 남은 좌석의 문구를 갱신한다.</desc>
+<rect width="576" height="206" rx="12" fill="#172339"/>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#a5bdeb"/></marker></defs>
+<g fill="#eff5ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">클릭 리스너 등록과 실행</text>
+<rect x="20" y="57" width="155" height="90" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="35" y="83" font-weight="bold">1. 모듈 실행</text>
+<text x="35" y="112" >리스너 등록</text>
+<rect x="210" y="57" width="155" height="90" rx="7" fill="#243650" stroke="#a5bdeb"/>
+<text x="225" y="83" font-weight="bold">2. 버튼 클릭</text>
+<text x="225" y="112" >click 이벤트 발생</text>
+<rect x="400" y="57" width="156" height="90" rx="7" fill="#294b76" stroke="#a5bdeb"/>
+<text x="415" y="83" font-weight="bold">3. 함수 실행</text>
+<text x="415" y="112" >좌석 문구 갱신</text>
+<path d="M 181 101 H 203" fill="none" stroke="#a5bdeb" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M 371 101 H 393" fill="none" stroke="#a5bdeb" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="20" y="178" >남은 좌석 2석  →  남은 좌석 1석</text>
+</g>
+</svg>

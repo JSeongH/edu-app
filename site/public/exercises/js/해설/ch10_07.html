@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>
+// ── 점검 도구(자동으로 넣은 코드, 고치지 마세요) ──
+function __eduShow(v) {
+	if (v === undefined) return 'undefined';
+	if (typeof v === 'function') return '함수';
+	if (v instanceof Map) return 'Map(' + __eduShow([...v]) + ')';
+	if (v instanceof Set) return 'Set(' + __eduShow([...v]) + ')';
+	try {
+		const s = JSON.stringify(v);
+		return s === undefined ? String(v) : s;
+	} catch {
+		return String(v);
+	}
+}
+function __eduEq(a, b) {
+	if (Object.is(a, b)) return true;
+	if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+	if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+	if (a instanceof Map || a instanceof Set) return __eduEq([...a], [...b]);
+	const ka = Object.keys(a);
+	const kb = Object.keys(b);
+	return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && __eduEq(a[k], b[k]));
+}
+async function check(name, actual, expected) {
+	try {
+		const v = typeof actual === 'function' ? await actual() : await actual;
+		if (__eduEq(v, expected)) console.log('통과: ' + name);
+		else console.log('실패: ' + name + ' — 기대 ' + __eduShow(expected) + ', 실제 ' + __eduShow(v));
+	} catch (e) {
+		console.log('실패: ' + name + ' — 오류 ' + (e && e.message ? e.message : String(e)));
+	}
+}
+</script>
+  <meta charset="utf-8">
+  <title>폼 입력에 따라 문구 갱신</title>
+</head>
+<body>
+  <h1>폼 입력에 따라 문구 갱신</h1>
+  <p>제출을 처리해 입력값이 빈 문자열이면 입력을 요청하고, 이름이 있으면 구역 신청 문구를 표시한다.</p>
+  <form id="reserve">
+    <label>구역 <input id="area" name="area"></label>
+    <button type="submit">신청</button>
+  </form>
+  <p id="status">대기</p>
+
+  <script type="module">
+    const form = document.querySelector('#reserve');
+    const area = document.querySelector('#area');
+    const status = document.querySelector('#status');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const value = area.value.trim();
+      status.textContent = value === '' ? '구역을 입력하세요.' : value + ' 신청';
+    });
+
+    area.value = '  ';
+    form.requestSubmit();
+    await check("공백 입력", status.textContent, "구역을 입력하세요.");
+    area.value = '  창가 ';
+    form.requestSubmit();
+    await check("구역 이름", status.textContent, "창가 신청");
+  </script>
+</body>
+</html>

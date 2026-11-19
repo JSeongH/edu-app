@@ -1,4 +1,4 @@
-"""용어 표기 검사(G1-2): content/<과목>/glossary.yaml 기준(과목마다 따로 둔다).
+"""용어 표기 검사(G1-2): content/<과목>/glossary.yaml 기준(과목마다 따로 둔다). 앞서 가는 참조 태그 (→NN장)의 장 순서도 본다.
 
     python -I -X utf8 tools/check_terms.py            # 웹 변환을 마친 모든 장과 퀴즈
     EDU_SUBJECT=js python -I -X utf8 tools/check_terms.py   # 과목(기본 ai). content/<과목>이 없으면 멈춘다
@@ -51,5 +51,26 @@ for t in terms:
     if ch in texts and not re.search(rf"{re.escape(t['term'])}\**\s*\({re.escape(t['english'])}", texts[ch], re.I):
         fails += 1
         print(f"[정의 없음] {ch}에 '{t['term']}({t['english']}' 형태가 없다")
-print(f"용어 {len(terms)}개, 장 {len(files)}개, 실패 {fails}건")
+
+# 앞서 가는 참조 태그 "개념(→16장)"(docs/04_팀운영.md 12절 6): 가리키는 장이 지금 장보다 뒤여야 하고,
+# 태그 바로 앞 낱말이 사전 용어면 그 용어의 taught_in(없으면 defined_in)과 장이 같아야 한다.
+# 사이트는 sync-content.mjs가 그 장이 올라와 있으면 /<과목>/chNN/ 링크로 바꾼다.
+by_len = sorted(terms, key=lambda t: -len(t["term"]))
+refs = 0
+for ch, text in texts.items():
+    for m in re.finditer(r"\(→(\d{1,2})장\)", text):
+        refs += 1
+        target = f"ch{int(m.group(1)):02d}"
+        line = text[:m.start()].count("\n") + 1
+        if not re.fullmatch(r"ch\d\d", ch) or target <= ch:
+            fails += 1
+            print(f"[앞서 가는 참조] {ch} {line}줄 '(→{m.group(1)}장)': 지금 장보다 뒤 장이어야 한다")
+            continue
+        before = text[:m.start()].rstrip(" *`")
+        t = next((t for t in by_len if before.endswith(t["term"])), None)
+        want = t and (t.get("taught_in") or t.get("defined_in"))
+        if want and want != target:
+            fails += 1
+            print(f"[앞서 가는 참조] {ch} {line}줄 '{t['term']}(→{m.group(1)}장)': 용어 사전은 {want}")
+print(f"용어 {len(terms)}개, 장 {len(files)}개, 앞서 가는 참조 {refs}개, 실패 {fails}건")
 sys.exit(1 if fails else 0)

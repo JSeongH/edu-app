@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="142" viewBox="0 0 576 142" role="img" aria-labelledby="title">
+<title id="title">수량과 단가를 곱한다</title>
+<rect width="576" height="142" rx="12" fill="#172033"/>
+<g fill="#eef3ff" font-family="sans-serif" font-size="16">
+<text x="18" y="35" font-weight="bold">수량과 단가를 곱한다</text>
+<rect x="18" y="64" width="154" height="54" rx="8" fill="#26334c" stroke="#7890c0"/>
+<text x="95" y="96" text-anchor="middle">수량: 3</text>
+<rect x="211" y="64" width="154" height="54" rx="8" fill="#26334c" stroke="#7890c0"/>
+<text x="288" y="96" text-anchor="middle">단가: 500원</text>
+<rect x="404" y="64" width="154" height="54" rx="8" fill="#26334c" stroke="#7890c0"/>
+<text x="481" y="96" text-anchor="middle">합계: 1500원</text>
+<text x="184" y="97">×</text><text x="377" y="97">=</text>
+</g>
+</svg>

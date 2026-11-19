@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="339" viewBox="0 0 510 339">
+  <rect width="510" height="339" rx="14" fill="#101a2b"/>
+  <g font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+    <rect x="20" y="12" width="470" height="92" rx="10" fill="#192942" stroke="#86b2ff"/>
+    <text x="38" y="39" font-size="19" font-weight="700" fill="#f3f6ff">① 문제 준비</text>
+    <text x="38" y="66" font-size="18" fill="#f3f6ff">문제본 내려받기</text>
+    <text x="38" y="90" font-size="16" fill="#c6d7f5">TODO 줄에 답을 넣고 저장</text>
+    <rect x="20" y="117" width="470" height="92" rx="10" fill="#192942" stroke="#86b2ff"/>
+    <text x="38" y="144" font-size="19" font-weight="700" fill="#f3f6ff">② 실행</text>
+    <text x="38" y="171" font-size="18" fill="#f3f6ff">node ch00_01.mjs</text>
+    <text x="38" y="195" font-size="16" fill="#c6d7f5">통과·실패 메시지 읽기</text>
+    <rect x="20" y="222" width="470" height="92" rx="10" fill="#192942" stroke="#86b2ff"/>
+    <text x="38" y="249" font-size="19" font-weight="700" fill="#f3f6ff">③ 비교</text>
+    <text x="38" y="276" font-size="18" fill="#f3f6ff">실패: 기대값과 실제값 비교</text>
+    <text x="38" y="300" font-size="16" fill="#c6d7f5">통과: 해설본과 풀이 비교</text>
+  </g>
+</svg>

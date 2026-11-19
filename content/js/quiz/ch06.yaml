@@ -1,0 +1,336 @@
+- id: ch06-i01
+  rev: 1
+  placement: inline
+  section: 6-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 블록 안에 같은 이름이 선언돼 있으면 블록 안의 출력에서 어느 선언을 읽나?
+  choices:
+  - 가장 가까운 안쪽 선언
+  - 항상 제일 바깥 선언
+  - 호출하는 곳의 선언
+  - 마지막으로 실행된 선언
+  answer: 0
+  explanation: 안쪽 선언이 같은 이름의 바깥 선언을 가린다.
+  source:
+    quote: 블록 안에서는 더 가까운 안쪽 선언을 읽는다.
+- id: ch06-i02
+  rev: 1
+  placement: inline
+  section: 6-3
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 다음 코드를 .mjs에서 실행하면?
+  code: "function run() {\n  if (true) { var x = 4; const y = 8; }\n  console.log(typeof x, typeof y);\n\
+    }\nrun();"
+  choices:
+  - number number
+  - undefined undefined
+  - number undefined
+  - undefined number
+  answer: 2
+  explanation: var는 안쪽 블록에 갇히지 않지만 const는 해당 블록에 묶인다.
+  source:
+    quote: 함수 안에서 쓴 `var`는 안쪽 블록을 넘어서 같은 함수 안에서 접근할 수 있다.
+- id: ch06-i03
+  rev: 1
+  placement: inline
+  section: 6-4
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드가 표시하는 값은?
+  code: 'const label = ''outer'';
+
+    function read() { return label; }
+
+    function run() { const label = ''inner''; return read(); }
+
+    console.log(run());'
+  choices:
+  - outer
+  - inner
+  - undefined
+  - 오류가 난다
+  answer: 0
+  explanation: read는 정의된 위치의 label을 읽는다.
+  source:
+    quote: 함수가 **정의된 위치**에서 바깥쪽으로 이름을 찾는다.
+- id: ch06-i04
+  rev: 1
+  placement: inline
+  section: 6-5
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: 예제에서 반환된 next는 makeCounter가 끝난 뒤에도 그 호출의 count를 갱신할 수 있다.
+  answer: true
+  explanation: 반환된 함수가 같은 변수에 접근한다.
+  source:
+    quote: 그 호출에서 만든 `count`에 계속 접근한다.
+- id: ch06-i05
+  rev: 1
+  placement: inline
+  section: 6-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 반복이 끝난 뒤 호출한 첫째 함수의 결과는?
+  code: 'const results = [];
+
+    for (var i = 0; i < 2; i += 1) results.push(() => i * 10);
+
+    console.log(results[0]());'
+  choices:
+  - '0'
+  - '10'
+  - '20'
+  - 오류가 난다
+  answer: 2
+  explanation: var를 쓴 함수들이 같은 i를 읽는다. 반복 종료 뒤 i는 2다.
+  source:
+    quote: 호출할 때는 반복이 끝나 `i`가 3이다.
+- id: ch06-i06
+  rev: 1
+  placement: inline
+  section: 6-7
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 다음 코드를 .mjs에서 실행하면?
+  code: "const dog = {\n  name: '보리',\n  bark() { return this === undefined ? '없음' : this.name; },\n};\n\
+    const detached = dog.bark;\nconsole.log(dog.bark(), detached());"
+  choices:
+  - 보리 보리
+  - 보리 없음
+  - 없음 보리
+  - 오류가 난다
+  answer: 1
+  explanation: 메서드 호출은 dog를 전달하고, 분리 호출은 객체를 넘기지 않는다.
+  source:
+    quote: 엄격 모드 일반 함수의 `this`는 `undefined`다.
+- id: ch06-i07
+  rev: 1
+  placement: inline
+  section: 6-7
+  objective: 5
+  type: mcq
+  difficulty: 1
+  prompt: desk.drawer.open()에서 일반 메서드 open이 받는 this는?
+  choices:
+  - desk
+  - desk.drawer
+  - open
+  - undefined
+  answer: 1
+  explanation: 메서드를 직접 꺼내는 객체는 desk.drawer다.
+  source:
+    quote: 마지막 메서드를 꺼내는 객체를 찾는다.
+- id: ch06-i08
+  rev: 1
+  placement: inline
+  section: 6-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 어느 줄이 출력되는가?
+  code: 'function tag(prefix) { return prefix + this.id; }
+
+    const tagged = tag.bind({ id: 1 });
+
+    console.log(tagged(''#''), tagged.call({ id: 2 }, ''@''));'
+  choices:
+  - '#1 @2'
+  - '#2 @2'
+  - '#1 @1'
+  - 오류가 난다
+  answer: 2
+  explanation: bind가 만든 함수의 객체는 나중에 call을 해도 일반 호출에서 바뀌지 않는다.
+  source:
+    quote: 원래 함수의 `this`를 바꾸지 않는다.
+- id: ch06-i09
+  rev: 1
+  placement: inline
+  section: 6-9
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: 메서드 안에서 만들어진 화살표 함수는 나중에 불러도 그 메서드가 받은 this를 쓸 수 있다.
+  answer: true
+  explanation: 화살표 함수는 정의한 곳의 this를 사용한다.
+  source:
+    quote: 바깥에서 잡은 `this`를 이어 쓴다.
+- id: ch06-i10
+  rev: 1
+  placement: inline
+  section: 6-10
+  objective: 6
+  type: mcq
+  difficulty: 1
+  prompt: repeat(store.save)에서 repeat가 받은 콜백을 fn()으로 부른다면 객체를 유지할 방법은?
+  choices:
+  - repeat(() => store.save())
+  - repeat(store.save)
+  - repeat(store.save.call)
+  - repeat(() => store.save)
+  answer: 0
+  explanation: 화살표 안에서 실제 메서드 호출을 한다. 마지막 보기는 함수 값만 반환한다.
+  source:
+    quote: 콜백이 실행될 때 `counter.increment()`를 다시 쓴다.
+- id: ch06-e01
+  rev: 1
+  placement: end
+  section: 6-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 같은 함수의 if 블록 안에 선언한 const와 var 중, 블록을 나온 뒤 접근할 수 있는 것은?
+  choices:
+  - 둘 다
+  - const만
+  - var만
+  - 둘 다 접근할 수 없다
+  answer: 2
+  explanation: const는 블록에 묶이고 var는 같은 함수 안에서 읽을 수 있다.
+  source:
+    quote: '`let`과 `const`는 블록 안에 선언하면 그 블록 안에서 쓴다.'
+- id: ch06-e02
+  rev: 1
+  placement: end
+  section: 6-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 다음 코드의 출력은?
+  code: 'function Box() { this.size = 3; }
+
+    const box = new Box();
+
+    console.log(box.size);'
+  choices:
+  - '3'
+  - undefined
+  - Point
+  - 오류가 난다
+  answer: 0
+  explanation: new가 만든 새 객체를 함수가 this로 받아 값을 채운다.
+  source:
+    quote: '`new`가 만든 객체를 결과로 받는다.'
+- id: ch06-e03
+  rev: 1
+  placement: end
+  section: 6-9
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 마지막 줄의 출력은?
+  code: "const board = {\n  label: 'B',\n  list() { return [1, 2].map(value => this.label + value); },\n\
+    };\nconsole.log(...board.list());"
+  choices:
+  - B1 B2
+  - 1 2
+  - undefined undefined
+  - 오류가 난다
+  answer: 0
+  explanation: map의 화살표는 list 호출이 받은 board를 계속 쓴다.
+  source:
+    quote: 화살표 함수는 호출할 때 쓸 자체 `this`를 만들지 않는다.
+- id: ch06-e04
+  rev: 1
+  placement: end
+  section: 6-4
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: 일반 변수 이름을 찾을 때 함수 호출 위치의 지역 변수가 함수의 정의 위치보다 우선이다.
+  answer: false
+  explanation: 이름을 찾는 시작점은 함수 정의 위치다.
+  source:
+    quote: 이름 찾기의 기준이다.
+- id: ch06-e05
+  rev: 1
+  placement: end
+  section: 6-5
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: makeCounter()를 두 번 호출하면 두 카운터가 같은 count를 공유한다.
+  answer: false
+  explanation: 각 호출에서 count가 따로 만들어진다.
+  source:
+    quote: 그 호출에서 만든 `count`에 계속 접근한다.
+- id: ch06-e06
+  rev: 1
+  placement: end
+  section: 6-9
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: 화살표 함수의 this는 call의 첫 번째 인수로 바꿀 수 있다.
+  answer: false
+  explanation: 화살표 함수가 사용할 this는 바깥에서 정해진다.
+  source:
+    quote: 바깥에서 잡은 `this`를 이어 쓴다.
+- id: ch06-e07
+  rev: 1
+  placement: end
+  section: 6-6
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: for 문의 머리에서 let으로 선언한 반복 변수는 반복마다 별도 바인딩을 가질 수 있다.
+  answer: true
+  explanation: 이 예의 함수들은 각각 자신이 만들어진 반복의 j를 읽는다.
+  source:
+    quote: 반복마다 바인딩, 즉 이름과 값의 연결이 따로 생긴다.
+- id: ch06-e08
+  rev: 1
+  placement: end
+  section: 6-8
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: 지정한 객체를 this로 사용하는 새 함수를 돌려주는 메서드 이름은?
+  answer:
+  - bind
+  - .bind
+  - bind()
+  explanation: bind는 기존 함수를 바로 실행하지 않고 묶인 새 함수를 돌려준다.
+  source:
+    quote: 뒤에 불렀을 때 쓸 객체를 정한 새 함수를 반환한다.
+- id: ch06-e09
+  rev: 1
+  placement: end
+  section: 6-10
+  objective: 6
+  type: mcq
+  difficulty: 1
+  prompt: 모듈 최상위에서 정의한 store의 메서드를 콜백으로 전달하려 한다. 객체를 유지할 수 없는 수정은?
+  choices:
+  - () => store.save()를 전달한다
+  - store.save.bind(store)를 전달한다
+  - 콜백 호출부에서 store.save()를 호출한다
+  - 최상위 객체의 save를 () => this.items를 읽는 화살표로 바꾼다
+  answer: 3
+  explanation: 최상위 화살표의 this는 모듈 최상위에서 결정된다. 다른 선택은 메서드 호출 또는 bind로 객체를 전달한다.
+  source:
+    quote: 객체에서 메서드를 꺼내 전달해도 그 객체까지 전달되지는 않는다.
+- id: ch06-e10
+  rev: 1
+  placement: end
+  section: 6-12
+  objective: 7
+  type: mcq
+  difficulty: 1
+  prompt: 잔액을 밖에서 직접 바꾸지 못하게 하면서 입금 함수로 갱신하려면?
+  choices:
+  - 잔액은 바깥 함수의 지역 변수에 두고 그 변수를 읽고 쓰는 함수만 반환한다
+  - 매번 새 객체를 복사해서 잔액을 공개한다
+  - 잔액을 전역 객체에 둔다
+  - 함수를 화살표로만 바꾼다
+  answer: 0
+  explanation: 클로저로 외부에 공개할 연산만 반환할 수 있다.
+  source:
+    quote: 반환한 함수가 호출 시 만든 변수를 계속 읽고 쓸 수 있다.

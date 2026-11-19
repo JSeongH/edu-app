@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- 실습 03. DOM에 항목 표시 -->
+<!-- 브라우저로 연다. ul에 li를 하나 넣고 textContent를 지정한다. -->
+<html lang="ko"><head><meta charset="utf-8"><title>목록 그리기</title></head><body><ul id="items"></ul>
+<!-- === 문제 === -->
+<script>/* TODO */</script>
+<!-- === 해설 === -->
+<script>
+const row = document.createElement('li');
+row.textContent = '복습';
+document.querySelector('#items').append(row);
+</script>
+<!-- === 끝 === -->
+<script>globalThis.check('표시 문구', document.querySelector('#items').textContent, '복습');</script></body></html>

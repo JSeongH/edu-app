@@ -1,5 +1,5 @@
 // 사용법: node tools/selftest_js_tools.mjs
-//   JS 과목 검사 도구(check_js_snippets·run_js_dom·build_js_exercises·run_js_exercises)를 임시 폴더의 가짜 과목 zztest로 시험한다.
+//   JS 과목 검사 도구(check_js_snippets·run_js_dom·build_js_exercises·run_js_exercises·run_js_predict·build_svg_figures)를 임시 폴더의 가짜 과목 zztest로 시험한다.
 //   임시 폴더는 스스로 만들고 끝나면 지운다(저장소에는 아무것도 남기지 않는다). 시간 초과 시험 때문에 30초쯤 걸린다.
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -246,6 +246,64 @@ try {
 	fs.writeFileSync(path.join(SRC, 'ch06', '문제01.mjs'), ex1('return 0;').replace('\treturn /* TODO */;', '\treturn 0;'));
 	r = build();
 	check('J4 문제 구간에 TODO가 없으면 빌드 형식 오류', r.code === 1 && /\[형식 오류\] ch06\/문제01\.mjs:3: 문제 구간에 \/\* TODO \*\/가 없다/.test(r.out), show(r));
+
+	// ── J6: run_js_predict(check_quiz.py가 JS predict를 돌리는 실행기) ──
+	const predict = (codes) => {
+		const p = spawnSync(process.execPath, [path.join(TOOLS, 'run_js_predict.mjs')], { input: JSON.stringify(codes), encoding: 'utf8', timeout: 120_000, windowsHide: true });
+		const last = (p.stdout ?? '').trim().split('\n').pop();
+		try {
+			return { code: p.status, res: JSON.parse(last), out: p.stdout + p.stderr };
+		} catch {
+			return { code: p.status, res: null, out: p.stdout + p.stderr };
+		}
+	};
+	const pr = predict([
+		'console.log([1, 2].map((x) => x * 3));',
+		'function f() { return this; }\nconsole.log(f(), typeof this);',
+		'const n = 1;\nn = 2;',
+		"await fetch('https://example.com/');",
+		'while (true) {}',
+	]);
+	const [a1, a2, a3, a4, a5] = pr.res ?? [];
+	check(
+		'J6 predict 실행기: .mjs 모듈 출력(this undefined), 오류 이름 줄, 외부 주소 거부, 무한 루프 시간 초과',
+		pr.code === 0 && a1?.status === 0 && a1.out === '[ 3, 6 ]' && a2?.out === 'undefined undefined' && a3?.status !== 0 && /^TypeError/.test(a3?.err) &&
+			a4?.blocked === true && a5?.timedOut === true,
+		JSON.stringify(pr.res) + '\n' + pr.out,
+	);
+
+	// ── J6: build_svg_figures(손으로 쓴 SVG → 라이트·다크 두 벌) ──
+	const FIG = path.join(BASE, 'figures', 'zztest');
+	const FOUT = path.join(BASE, 'public', 'figures', 'zztest');
+	fs.mkdirSync(FIG, { recursive: true });
+	const svg = (fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="${fill}" stroke="#1f2d3a"/><text fill="#1f2d3a">글</text></svg>\n`;
+	fs.writeFileSync(path.join(FIG, '상자.svg'), svg('#bee3f8'));
+	const svgBuild = (args = []) => tool('build_svg_figures.mjs', ['--src', FIG, '--out', FOUT, ...args]);
+	r = svgBuild();
+	const dark = fs.existsSync(path.join(FOUT, '상자.dark.svg')) ? fs.readFileSync(path.join(FOUT, '상자.dark.svg'), 'utf8') : '';
+	check(
+		'J6 SVG 두 벌: 라이트는 원본 그대로, 다크는 팔레트 짝으로(INK·GRAY처럼 겹치는 값도 한 번에)',
+		r.code === 0 && fs.readFileSync(path.join(FOUT, '상자.light.svg'), 'utf8') === svg('#bee3f8') && dark.includes('fill="#1e3a5f"') && dark.includes('stroke="#e2e8f0"') && !dark.includes('#1f2d3a'),
+		show(r),
+	);
+	r = svgBuild(['--check']);
+	check('J6 SVG --check: 맞으면 통과', r.code === 0, show(r));
+	fs.writeFileSync(path.join(FIG, '상자.svg'), svg('#c6f6d5'));
+	r = svgBuild(['--check']);
+	check('J6 SVG --check: 원본을 고치고 다시 만들지 않으면 실패', r.code === 1 && /\[다시 만들어야 함\]/.test(r.out), show(r));
+	fs.writeFileSync(path.join(FIG, '상자.svg'), svg('red'));
+	r = svgBuild();
+	check('J6 SVG 팔레트 밖 색은 형식 오류', r.code === 1 && /팔레트 밖 색 fill="red"/.test(r.out), show(r));
+	const { PALETTE } = await import(new URL('./build_svg_figures.mjs', import.meta.url));
+	const py = fs.readFileSync(path.join(TOOLS, '..', 'figures', 'ai', 'figures.py'), 'utf8');
+	const pyColors = (theme) => [...py.matchAll(new RegExp(`"${theme}": dict\\(([^)]*)\\)`, 'g'))].flatMap((m) => [...m[1].matchAll(/"(#[0-9a-f]{6})"/g)].map((x) => x[1]));
+	const lightPy = pyColors('light');
+	const darkPy = pyColors('dark');
+	check(
+		'J6 SVG 팔레트가 AI 그림(figures/ai/figures.py THEMES·FILLS)과 같다',
+		lightPy.length === 12 && JSON.stringify(Object.keys(PALETTE)) === JSON.stringify(lightPy) && JSON.stringify(Object.values(PALETTE)) === JSON.stringify(darkPy),
+		JSON.stringify({ lightPy, darkPy }),
+	);
 } finally {
 	fs.rmSync(BASE, { recursive: true, force: true });
 	if (fs.existsSync(BASE)) console.log(`[경고] 임시 폴더를 지우지 못했다: ${BASE}`);

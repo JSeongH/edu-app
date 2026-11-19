@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="196" viewBox="0 0 576 196" role="img" aria-labelledby="title">
+<title id="title">함수를 인수로 전달한다</title>
+<rect width="576" height="196" rx="12" fill="#f4f7ff"/>
+<g fill="#182848" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">함수를 인수로 전달한다</text>
+<rect x="20" y="55" width="536" height="34" rx="7" fill="#fff" stroke="#899fc8"/><text x="36" y="77">전달: 가격 1500과 할인 함수</text>
+<rect x="20" y="99" width="536" height="34" rx="7" fill="#fff" stroke="#899fc8"/><text x="36" y="121">호출: 할인 함수에 1500을 넘김</text>
+<rect x="20" y="143" width="536" height="34" rx="7" fill="#fff" stroke="#899fc8"/><text x="36" y="165">반환: 할인 결과 1400</text>
+</g>
+</svg>

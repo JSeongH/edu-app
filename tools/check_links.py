@@ -3,7 +3,8 @@
     python -I -X utf8 tools/check_links.py
     EDU_SUBJECT=js python -I -X utf8 tools/check_links.py   # 과목(기본 ai). content/<과목>이 없으면 멈춘다
 """
-import os, re, sys, urllib.error, urllib.request
+import ipaddress, os, re, sys, urllib.error, urllib.request
+from urllib.parse import urlsplit
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -25,11 +26,21 @@ CONTENT = ROOT / "content" / subject()
 URL = re.compile(r"https?://[^\s<>()\"'`\]]+")
 HEADERS = {"User-Agent": "Mozilla/5.0 (edu-app link check)", "Accept": "text/html,*/*"}
 
+def is_loopback(url):
+    try:
+        host = urlsplit(url).hostname
+        return host == "localhost" or ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
+
+
 urls = {}
 files = [p for p in CONTENT.glob("ch*.md") if p.read_text(encoding="utf-8").startswith("---")]
 for p in sorted(files) + sorted((CONTENT / "quiz").glob("ch*.yaml")):
     for u in URL.findall(p.read_text(encoding="utf-8")):
-        urls.setdefault(u.rstrip(".,;:"), set()).add(p.name[:4])
+        url = u.rstrip(".,;:")
+        if not is_loopback(url):
+            urls.setdefault(url, set()).add(p.name[:4])
 
 
 def fetch(url):

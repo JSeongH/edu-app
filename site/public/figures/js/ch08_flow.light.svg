@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="203" viewBox="0 0 576 203" role="img" aria-labelledby="title">
+<title id="title">정상 처리와 에러 처리에서 정리까지</title>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#637eae"/></marker></defs>
+<rect width="576" height="203" rx="12" fill="#f4f7ff"/>
+<g fill="#182848" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">정상 처리와 에러 처리에서 정리까지</text>
+<rect x="20" y="54" rx="7" width="229" height="36" fill="#ffffff" stroke="#637eae"/><text x="32" y="77">try · 요청 검사</text>
+<path d="M249 72H319" stroke="#637eae" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="256" y="63" font-size="13">예외</text>
+<rect x="320" y="54" rx="7" width="236" height="36" fill="#ffffff" stroke="#637eae"/><text x="332" y="77">catch · 실패 이유 처리</text>
+<path d="M134 90V121H238V142" stroke="#637eae" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="47" y="112" font-size="13">정상 종료</text>
+<path d="M438 90V121H340V142" stroke="#637eae" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="156" y="142" rx="7" width="264" height="36" fill="#e2edff" stroke="#637eae"/><text x="168" y="165">finally · 처리 중 표시 지우기</text>
+</g>
+</svg>

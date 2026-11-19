@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="196" viewBox="0 0 576 196" role="img" aria-labelledby="title">
+<title id="title">조건을 위에서 아래로 읽는다</title>
+<rect width="576" height="196" rx="12" fill="#f4f7ff"/>
+<g fill="#182848" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">조건을 위에서 아래로 읽는다</text>
+<rect x="20" y="55" width="536" height="34" rx="7" fill="#fff" stroke="#899fc8"/><text x="36" y="77">10 이상 → 묶음 주문</text>
+<rect x="20" y="99" width="536" height="34" rx="7" fill="#fff" stroke="#899fc8"/><text x="36" y="121">그 외 1 이상 → 일반 주문</text>
+<rect x="20" y="143" width="536" height="34" rx="7" fill="#fff" stroke="#899fc8"/><text x="36" y="165">두 조건 모두 거짓 → 수량 확인</text>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="196" viewBox="0 0 576 196" role="img" aria-labelledby="title">
+<title id="title">값이 없을 때만 대체한다</title>
+<rect width="576" height="196" rx="12" fill="#172033"/>
+<g fill="#eef3ff" font-family="sans-serif" font-size="16">
+<text x="20" y="34" font-weight="bold">값이 없을 때만 대체한다</text>
+<rect x="20" y="55" width="536" height="34" rx="7" fill="#26334c" stroke="#7890c0"/><text x="36" y="77">입력 0 → 그대로 0</text>
+<rect x="20" y="99" width="536" height="34" rx="7" fill="#26334c" stroke="#7890c0"/><text x="36" y="121">입력 undefined → 기본값 1</text>
+<rect x="20" y="143" width="536" height="34" rx="7" fill="#26334c" stroke="#7890c0"/><text x="36" y="165">입력 null → 기본값 1</text>
+</g>
+</svg>

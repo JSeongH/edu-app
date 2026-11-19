@@ -1,0 +1,150 @@
+<!doctype html>
+<!-- 실습 08. 할 일 앱 완성 -->
+<!-- 브라우저로 연다. 폼 처리기의 TODO를 채워 항목을 추가한 뒤 다시 화면에 그린다. 기본 목록 사용은 본문의 로컬 실행 안내를 따른다. -->
+<html lang="ko"><head><script>
+// ── 점검 도구(자동으로 넣은 코드, 고치지 마세요) ──
+function __eduShow(v) {
+	if (v === undefined) return 'undefined';
+	if (typeof v === 'function') return '함수';
+	if (v instanceof Map) return 'Map(' + __eduShow([...v]) + ')';
+	if (v instanceof Set) return 'Set(' + __eduShow([...v]) + ')';
+	try {
+		const s = JSON.stringify(v);
+		return s === undefined ? String(v) : s;
+	} catch {
+		return String(v);
+	}
+}
+function __eduEq(a, b) {
+	if (Object.is(a, b)) return true;
+	if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+	if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+	if (a instanceof Map || a instanceof Set) return __eduEq([...a], [...b]);
+	const ka = Object.keys(a);
+	const kb = Object.keys(b);
+	return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && __eduEq(a[k], b[k]));
+}
+async function check(name, actual, expected) {
+	try {
+		const v = typeof actual === 'function' ? await actual() : await actual;
+		if (__eduEq(v, expected)) console.log('통과: ' + name);
+		else console.log('실패: ' + name + ' — 기대 ' + __eduShow(expected) + ', 실제 ' + __eduShow(v));
+	} catch (e) {
+		console.log('실패: ' + name + ' — 오류 ' + (e && e.message ? e.message : String(e)));
+	}
+}
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>할 일 목록</title></head><body><main><h1>할 일 목록</h1><form id="entry"><label for="task">할 일</label><input id="task" required><button type="submit">추가</button></form>
+<p id="status" role="status"></p><button id="starter" type="button">기본 할 일 추가</button><ul id="tasks" aria-label="할 일"></ul></main>
+<script>
+const form = document.querySelector('#entry');
+const input = document.querySelector('#task');
+const list = document.querySelector('#tasks');
+const status = document.querySelector('#status');
+const starter = document.querySelector('#starter');
+const storeKey = 'edu-js-ch13-tasks';
+let items = [];
+try {
+  const saved = localStorage.getItem(storeKey);
+  const parsed = saved === null ? [] : JSON.parse(saved);
+  if (Array.isArray(parsed) && parsed.every((item) =>
+    item && Number.isSafeInteger(item.id) && item.id > 0 && typeof item.text === 'string' && typeof item.done === 'boolean')) {
+    items = parsed;
+  } else {
+    status.textContent = '저장한 목록을 읽을 수 없습니다.';
+  }
+} catch {
+  status.textContent = '저장한 목록을 읽을 수 없습니다.';
+}
+let nextId = items.reduce((largest, item) => Math.max(largest, item.id), 0) + 1;
+function save() {
+  try {
+    localStorage.setItem(storeKey, JSON.stringify(items));
+    return true;
+  } catch {
+    status.textContent = '목록을 브라우저에 저장할 수 없습니다.';
+    return false;
+  }
+}
+function render() {
+  list.replaceChildren();
+  for (const item of items) {
+    const row = document.createElement('li');
+    const label = document.createElement('span');
+    label.textContent = (item.done ? '완료: ' : '할 일: ') + item.text;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.textContent = item.done ? '다시 열기' : '완료';
+    toggle.setAttribute('aria-label', toggle.textContent + ' — ' + item.text);
+    toggle.addEventListener('click', () => {
+      item.done = !item.done;
+      save();
+      render();
+    });
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = '삭제';
+    remove.setAttribute('aria-label', '삭제 — ' + item.text);
+    remove.addEventListener('click', () => {
+      items = items.filter((candidate) => candidate.id !== item.id);
+      save();
+      render();
+    });
+    row.append(label, ' ', toggle, ' ', remove);
+    list.append(row);
+  }
+}
+function add(text) {
+  items.push({ id: nextId, text, done: false });
+  nextId += 1;
+}
+render();
+starter.addEventListener('click', async () => {
+  starter.disabled = true;
+  status.textContent = '기본 목록을 읽는 중입니다.';
+  try {
+    const response = await fetch('./starter.json');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const rows = await response.json();
+    if (!Array.isArray(rows) || !rows.every((text) => typeof text === 'string')) throw new Error('목록 형식 오류');
+    for (const text of rows) {
+      const trimmed = text.trim();
+      if (trimmed) add(trimmed);
+    }
+    if (save()) status.textContent = '기본 목록을 추가했습니다.';
+    render();
+  } catch {
+    status.textContent = '기본 목록을 읽지 못했습니다. 다시 시도할 수 있습니다.';
+  } finally {
+    starter.disabled = false;
+  }
+});
+</script>
+<script>
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) {
+    status.textContent = '할 일을 입력하세요.';
+    return;
+  }
+  add(text);
+  if (save()) status.textContent = '할 일을 추가했습니다.';
+  input.value = '';
+  render();
+  input.focus();
+});
+</script>
+<script>
+const testMode = location.href === 'about:blank';
+if (testMode) {
+  input.value = '  복습  ';
+  form.requestSubmit();
+  globalThis.check('항목 추가', list.children.length, 1);
+  const toggle = list.querySelector('button');
+  toggle?.click();
+  globalThis.check('완료 표시', list.querySelector('span')?.textContent, '완료: 복습');
+  list.querySelector('button[aria-label^="삭제"]')?.click();
+  globalThis.check('항목 삭제', Boolean(toggle) && list.children.length === 0, true);
+}
+</script></body></html>

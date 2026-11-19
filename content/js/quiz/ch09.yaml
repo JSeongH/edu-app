@@ -1,0 +1,255 @@
+- id: ch09-i01
+  rev: 1
+  placement: inline
+  section: '9-2'
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "예제에서 ul 안의 두 li는 서로 어떤 관계인가?"
+  choices:
+  - "부모와 자식"
+  - "형제"
+  - "문서와 제목"
+  - "같은 요소"
+  answer: 1
+  explanation: "두 li는 같은 ul을 직접 부모로 두는 형제다. 부모와 자식은 ul과 li의 관계다. 두 li는 각각 독립 요소이며 문서와 제목의 관계도 아니다."
+  source:
+    quote: "두 `li`는 같은 부모를 둔 형제다."
+- id: ch09-i02
+  rev: 1
+  placement: inline
+  section: '9-3'
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: "querySelector가 선택자에 맞는 요소를 찾지 못하면 반환하는 값은?"
+  answer: ["null"]
+  explanation: "하나를 찾는 호출의 결과가 없을 때는 null이다."
+  source:
+    quote: "일치하는 요소가 없으면 `null`을 반환한다."
+- id: ch09-i03
+  rev: 1
+  placement: inline
+  section: '9-4'
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "9-4의 예제에서 1층의 이용 가능한 항목만 모두 찾는 코드는?"
+  choices:
+  - "document.querySelectorAll('.open')"
+  - "floor.querySelector('.open')"
+  - "floor.querySelectorAll('.open')"
+  - "floor.querySelectorAll('li')"
+  answer: 2
+  explanation: "floor.querySelectorAll('.open')은 floor 안의 open 요소만 모두 찾는다. document에서 시작하면 2층도 포함한다. querySelector는 한 요소만 고르고, li 선택자는 닫힌 구역까지 고른다."
+  source:
+    quote: "`floor`에서 시작하면 1층 목록 안으로 탐색 범위를 좁힌다."
+- id: ch09-i04
+  rev: 1
+  placement: inline
+  section: '9-5'
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "textContent에 대입한 문자열이 <strong> 모양을 포함하면 강조 요소가 만들어진다."
+  answer: false
+  explanation: "대입한 문자열 전체가 텍스트로 들어간다."
+  source:
+    quote: "대입한 문자열의 태그 모양도 일반 글자로 들어간다."
+- id: ch09-i05
+  rev: 1
+  placement: inline
+  section: '9-6'
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "9-6에서 상태를 closed에서 open으로 바꿨을 때 계속 남는 클래스는?"
+  choices:
+  - "seat"
+  - "closed"
+  - "B"
+  - "data-area"
+  answer: 0
+  explanation: "remove에 준 closed만 제거하고 open을 추가하므로 seat는 남는다. B는 속성값이고 data-area는 속성 이름이다."
+  source:
+    quote: "`classList.add`와 `classList.remove`는 지정한 클래스만 바꾸고 나머지 클래스는 유지한다."
+- id: ch09-i06
+  rev: 1
+  placement: inline
+  section: '9-7'
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "새로 만든 li를 list의 끝에 붙이는 코드는?"
+  choices:
+  - "item.remove()"
+  - "document.createElement('li')"
+  - "item.append(list)"
+  - "list.append(item)"
+  answer: 3
+  explanation: "부모 목록에서 append를 호출하고 새 항목을 전달한다. createElement는 요소를 만들기만 하고 remove는 요소를 떼어 낸다. item.append(list)는 붙이는 방향이 뒤집혀 있다."
+  source:
+    quote: "문구를 채우고 `append`로 목록 끝에 붙인다."
+- id: ch09-i07
+  rev: 1
+  placement: inline
+  section: '9-8'
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "안내판 반복문에서 항목마다 새 li를 만들고 board에 붙이는 까닭은?"
+  choices:
+  - "선택자가 문자열을 반환하게 하려고"
+  - "데이터 한 건을 요소 한 개에 담으려고"
+  - "문서를 반복해서 새로 읽으려고"
+  - "기존 li 한 개를 계속 옮기려고"
+  answer: 1
+  explanation: "데이터마다 독립된 목록 항목을 남기기 위해 새 요소를 만든다. 문구는 seatLabel이 만들고, 문서를 다시 불러올 필요는 없다. 같은 li를 옮기면 앞 항목이 별도로 남지 않는다."
+  source:
+    quote: "목록을 채우는 반복문에서는 배열의 각 항목마다 새 요소를 만들고 문구를 대입한다."
+- id: ch09-e01
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "children.length로 자식 요소를 세면 HTML 줄 사이의 들여쓰기 텍스트도 센다."
+  answer: false
+  explanation: "children에는 요소만 들어가므로 들여쓰기 텍스트는 대상이 아니다."
+  source:
+    quote: "`children`에는 바로 아래 자식 요소만 들어간다."
+- id: ch09-e02
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "바로 위 부모 요소를 가리키는 속성 이름은?"
+  answer: ["parentElement"]
+  explanation: "parentElement에서 바로 위 부모 요소를 읽는다."
+  source:
+    quote: "`parentElement`는 바로 위 부모 요소를 가리킨다."
+- id: ch09-e03
+  rev: 1
+  placement: end
+  section: '9-3'
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "ID가 notice인 요소를 찾는 CSS 선택자는?"
+  choices:
+  - "notice"
+  - ".notice"
+  - "#notice"
+  - "notice()"
+  answer: 2
+  explanation: "ID 앞에는 #을 붙인다. 점은 클래스를 가리키고, notice처럼 이름만 쓰면 태그 이름을 찾는다. notice()는 여기서 선택자 표기가 아니다."
+  source:
+    quote: "`#note`는 ID가 `note`인 요소를"
+- id: ch09-e04
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "querySelectorAll의 결과가 비어 있는지 확인하려면 무엇을 검사하는가?"
+  choices:
+  - "result.length === 0"
+  - "result === null"
+  - "result === ''"
+  - "result.length === 1"
+  answer: 0
+  explanation: "일치 결과가 없으면 NodeList의 길이가 0이다. null이나 빈 문자열이 반환되는 경우가 아니며, 길이 1은 일치 결과가 하나 있다는 뜻이다."
+  source:
+    quote: "일치하는 요소가 없으면 길이가 0인 `NodeList`가 반환된다."
+- id: ch09-e05
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "querySelectorAll('.open')의 결과를 변수에 담은 뒤 open인 요소를 추가하면, 그 변수의 목록에 새 요소가 자동 추가된다."
+  answer: false
+  explanation: "기존 목록은 앞서 조회한 요소를 담는다. 새 요소를 포함하려면 다시 조회한다."
+  source:
+    quote: "`querySelectorAll`의 결과는 호출 시점에 일치한 요소들의 목록이다."
+- id: ch09-e06
+  rev: 1
+  placement: end
+  section: '9-5'
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "문단 안의 strong 요소를 유지한 상태로 강조 문구만 바꾸려면?"
+  choices:
+  - "문단 전체의 textContent를 바꾼다."
+  - "strong을 골라 textContent를 바꾼다."
+  - "strong을 제거한 다음 문단에 문자열을 넣는다."
+  - "문단의 data-area 속성을 바꾼다."
+  answer: 1
+  explanation: "strong의 textContent를 바꾸면 strong 자체는 부모에 남는다. 문단 전체의 텍스트를 바꾸거나 strong을 제거하면 강조 요소가 사라진다. 속성 변경으로는 강조 문구가 바뀌지 않는다."
+  source:
+    quote: "강조 요소를 유지해야 한다면 그 `strong`을 선택해 텍스트만 바꾼다."
+- id: ch09-e07
+  rev: 1
+  placement: end
+  section: '9-6'
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "지정한 클래스가 있는지 확인할 때 classList에서 호출하는 메서드 이름은?"
+  answer: ["contains"]
+  explanation: "classList.contains에 클래스 이름을 넘기면 포함 여부가 나온다."
+  source:
+    quote: "`classList.contains`로 지정한 클래스가 있는지 확인한다."
+- id: ch09-e08
+  rev: 1
+  placement: end
+  section: '9-7'
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "createElement('li')를 호출하기만 해도 기존 ul에 자식 요소가 한 개 더 생긴다."
+  answer: false
+  explanation: "새 li를 목록에 표시하려면 ul에 append해야 한다."
+  source:
+    quote: "`createElement`로 만든 요소는 다른 요소에 붙이기 전까지 문서 트리에 들어 있지 않다."
+- id: ch09-e09
+  rev: 1
+  placement: end
+  section: '9-8'
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: "안내판에 붙일 두 구역의 문구를 확인한다. 아래 코드의 출력은?"
+  code: "function seatLabel(area, remaining) {\n  return remaining > 0 ? area + ' ' + remaining + '석' : area + ' 마감';\n}\nconsole.log(seatLabel('자료실', 0) + ' / ' + seatLabel('복도', 1));"
+  choices:
+  - "자료실 0석 / 복도 1석"
+  - "자료실 마감 / 복도 마감"
+  - "복도 1석 / 자료실 마감"
+  - "자료실 마감 / 복도 1석"
+  answer: 3
+  explanation: "자료실의 좌석 수가 0이면 0석 대신 마감이라는 문구를 만든다. 복도는 좌석이 남아 1석을 표시한다. 두 문구는 호출한 순서대로 자료실, 복도를 배치한다."
+  source:
+    quote: "`seatLabel`은 받은 구역과 좌석 수로 표시할 문자열을 반환한다."
+- id: ch09-e10
+  rev: 1
+  placement: end
+  section: '9-7'
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "목록에 li가 한 개 있다. 같은 새 li 객체에 대해 list.append(item)을 두 번 연속 호출하면 목록의 항목 수는?"
+  choices:
+  - "0개"
+  - "1개"
+  - "2개"
+  - "3개"
+  answer: 2
+  explanation: "처음부터 항목이 한 개 있고 첫 호출에서 새 항목이 붙어 두 개가 된다. 두 번째는 같은 요소를 옮기므로 복제되어 세 개가 되거나 항목이 사라지는 일이 없다."
+  source:
+    quote: "같은 요소 객체를 다시 `append`하면 그 요소가 옮겨지고"

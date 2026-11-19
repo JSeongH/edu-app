@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>
+// ── 점검 도구(자동으로 넣은 코드, 고치지 마세요) ──
+function __eduShow(v) {
+	if (v === undefined) return 'undefined';
+	if (typeof v === 'function') return '함수';
+	if (v instanceof Map) return 'Map(' + __eduShow([...v]) + ')';
+	if (v instanceof Set) return 'Set(' + __eduShow([...v]) + ')';
+	try {
+		const s = JSON.stringify(v);
+		return s === undefined ? String(v) : s;
+	} catch {
+		return String(v);
+	}
+}
+function __eduEq(a, b) {
+	if (Object.is(a, b)) return true;
+	if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
+	if (Object.getPrototypeOf(a) !== Object.getPrototypeOf(b)) return false;
+	if (a instanceof Map || a instanceof Set) return __eduEq([...a], [...b]);
+	const ka = Object.keys(a);
+	const kb = Object.keys(b);
+	return ka.length === kb.length && ka.every((k) => Object.prototype.hasOwnProperty.call(b, k) && __eduEq(a[k], b[k]));
+}
+async function check(name, actual, expected) {
+	try {
+		const v = typeof actual === 'function' ? await actual() : await actual;
+		if (__eduEq(v, expected)) console.log('통과: ' + name);
+		else console.log('실패: ' + name + ' — 기대 ' + __eduShow(expected) + ', 실제 ' + __eduShow(v));
+	} catch (e) {
+		console.log('실패: ' + name + ' — 오류 ' + (e && e.message ? e.message : String(e)));
+	}
+}
+</script>
+  <meta charset="utf-8">
+  <title>좌석 버튼에 리스너 등록</title>
+</head>
+<body>
+  <h1>좌석 버튼에 리스너 등록</h1>
+  <p>클릭할 때 남은 좌석을 한 자리씩 줄이는 함수를 등록한다. 좌석 수의 최솟값은 0이다.</p>
+  <button id="reserve" type="button">신청</button>
+  <p id="status">3석</p>
+
+  <script type="module">
+    const button = document.querySelector('#reserve');
+    const status = document.querySelector('#status');
+    let remaining = 3;
+    function reserveSeat() {
+      if (remaining > 0) remaining -= 1;
+      status.textContent = remaining + '석';
+    }
+    button.addEventListener('click', reserveSeat);
+
+    button.click();
+    button.click();
+    await check("두 번 누른 뒤", status.textContent, "1석");
+    button.click();
+    button.click();
+    await check("두 번 더 누른 뒤", status.textContent, "0석");
+  </script>
+</body>
+</html>

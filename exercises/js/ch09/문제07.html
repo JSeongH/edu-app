@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>마감 항목 지우기</title>
+</head>
+<body>
+  <h1>마감 항목 지우기</h1>
+  <p>closed 클래스를 가진 항목을 모두 제거하고 나머지 이름을 순서대로 남긴다.</p>
+  <ul id="areas"><li class="closed">창가</li><li>자료실</li><li class="closed">복도</li><li>입구</li></ul>
+
+  <script type="module">
+    const list = document.querySelector('#areas');
+    // === 문제 ===
+    /* TODO */
+    // === 해설 ===
+    for (const closed of list.querySelectorAll('.closed')) {
+      closed.remove();
+    }
+    // === 끝 ===
+
+    await check("남은 구역", Array.from(list.children, (item) => item.textContent), ["자료실","입구"]);
+  </script>
+</body>
+</html>
