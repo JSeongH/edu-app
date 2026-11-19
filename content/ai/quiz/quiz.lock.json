@@ -1226,5 +1226,129 @@
  "ch13-i14": {
   "rev": 2,
   "hash": "778b55a258a1b938"
+ },
+ "ch14-e01": {
+  "rev": 1,
+  "hash": "0d79aba9a497e2a8"
+ },
+ "ch14-e02": {
+  "rev": 1,
+  "hash": "fedb492d5ae4405d"
+ },
+ "ch14-e03": {
+  "rev": 1,
+  "hash": "d2ac50e7da35d151"
+ },
+ "ch14-e04": {
+  "rev": 1,
+  "hash": "ddc4e37f713837c3"
+ },
+ "ch14-e05": {
+  "rev": 1,
+  "hash": "6036a695f2d25dd0"
+ },
+ "ch14-e06": {
+  "rev": 1,
+  "hash": "2df75111f61e2554"
+ },
+ "ch14-e07": {
+  "rev": 1,
+  "hash": "a33b670713dea510"
+ },
+ "ch14-e08": {
+  "rev": 1,
+  "hash": "99e7d7101de837fd"
+ },
+ "ch14-e09": {
+  "rev": 1,
+  "hash": "4619794d6bf4ad39"
+ },
+ "ch14-e10": {
+  "rev": 1,
+  "hash": "bba086fdbd1da9a6"
+ },
+ "ch14-e11": {
+  "rev": 1,
+  "hash": "4187f6860a28d1ad"
+ },
+ "ch14-i01": {
+  "rev": 1,
+  "hash": "f77b541131dd7c3f"
+ },
+ "ch14-i02": {
+  "rev": 1,
+  "hash": "a5fe204b074a7d6b"
+ },
+ "ch14-i03": {
+  "rev": 1,
+  "hash": "21c7d7b4d1c9b24f"
+ },
+ "ch14-i04": {
+  "rev": 1,
+  "hash": "b15c9d25851455b0"
+ },
+ "ch14-i05": {
+  "rev": 1,
+  "hash": "c1a4529e14b4f2bc"
+ },
+ "ch14-i06": {
+  "rev": 1,
+  "hash": "da16ab8bd939aea2"
+ },
+ "ch14-i07": {
+  "rev": 1,
+  "hash": "ec425e8eb55d954d"
+ },
+ "ch14-i08": {
+  "rev": 1,
+  "hash": "c82831886248090f"
+ },
+ "ch14-i09": {
+  "rev": 1,
+  "hash": "3ba58cf0a21f1618"
+ },
+ "ch14-i10": {
+  "rev": 1,
+  "hash": "caaa1b8896e0c2a1"
+ },
+ "ch14-i11": {
+  "rev": 1,
+  "hash": "a142a4ec57f63466"
+ },
+ "ch14-i12": {
+  "rev": 1,
+  "hash": "c89d134f768714b3"
+ },
+ "ch14-i13": {
+  "rev": 1,
+  "hash": "cc43590bb32aa249"
+ },
+ "ch14-i14": {
+  "rev": 1,
+  "hash": "0be966baa8923150"
+ },
+ "ch14-i15": {
+  "rev": 1,
+  "hash": "29ff90279c26778a"
+ },
+ "ch14-i16": {
+  "rev": 1,
+  "hash": "2747e699920ef8b5"
+ },
+ "ch14-i17": {
+  "rev": 1,
+  "hash": "a8277db53ba7814e"
+ },
+ "ch14-i18": {
+  "rev": 1,
+  "hash": "a9f3a2f4214c19cb"
+ },
+ "ch14-i19": {
+  "rev": 1,
+  "hash": "7b54b372381f5365"
+ },
+ "ch14-i20": {
+  "rev": 1,
+  "hash": "92c8c6123b0c3022"
  }
 }
