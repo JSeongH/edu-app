@@ -12,6 +12,7 @@ export const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.
 export const SUBJECTS = [
 	{ id: 'ai', label: 'AI 기초', requirements: 'requirements.txt', lang: 'python' },
 	{ id: 'js', label: 'JavaScript', lang: 'js' },
+	{ id: 'c', label: 'C 언어', lang: 'c' },
 ];
 
 // 과목 이름표. 목록에 없는 과목(EDU_SUBJECT로만 켠 시험 과목 등)은 id를 그대로 쓴다.

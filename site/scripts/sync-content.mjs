@@ -39,6 +39,13 @@ function paths(subject) {
 // 원고 코드 태그 → (Expressive Code 언어, 제목). 과목 언어(subjects.mjs lang)마다 표가 따로다. python은 PDF 라벨과 같다.
 // 표에 없는 태그(python·js 아닌 것)는 그대로 둔다. js 과목의 태그 규칙은 tools/check_js_snippets.mjs 머리 주석.
 const CODE_TAGS = {
+	c: {
+		c: ['c', 'C'],
+		'c norun': ['c', 'C (실행하지 않는 코드)'],
+		output: ['text', '출력'],
+		bash: ['bash', '터미널'],
+		powershell: ['powershell', 'PowerShell'],
+	},
 	python: {
 		'python norun': ['python', '실행하지 않는 코드'],
 		output: ['text', '출력'],

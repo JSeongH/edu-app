@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 222" role="img" aria-labelledby="title">
+  <title id="title">초기화와 대입에 따른 count의 값</title>
+  <rect width="440" height="222" rx="16" fill="#232a35"/>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <rect x="23" y="79" width="150" height="76" rx="10" fill="#1e3a5f"/>
+    <rect x="267" y="79" width="150" height="76" rx="10" fill="#1c4532"/>
+    <path d="M187 117h66m-8-7 8 7-8 7" fill="none"/>
+  </g>
+  <g fill="#e2e8f0" text-anchor="middle" font-family="system-ui, Malgun Gothic, sans-serif">
+    <text x="220" y="33" font-size="19" font-weight="700">같은 변수의 값이 바뀐다</text>
+    <text x="98" y="64" font-size="16">초기화</text>
+    <text x="342" y="64" font-size="16">대입 후</text>
+    <text x="98" y="185" font-size="15">첫 출력에서 읽은 값</text>
+    <text x="342" y="185" font-size="15">다음 출력에서 읽은 값</text>
+    <g font-family="ui-monospace, Consolas, monospace">
+      <text x="98" y="109" font-size="17">count</text>
+      <text x="98" y="137" font-size="22" font-weight="700">3</text>
+      <text x="342" y="109" font-size="17">count</text>
+      <text x="342" y="137" font-size="22" font-weight="700">5</text>
+      <text x="220" y="102" font-size="13">count = 5;</text>
+    </g>
+  </g>
+</svg>

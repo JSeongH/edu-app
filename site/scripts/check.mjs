@@ -71,25 +71,34 @@ if (subject === 'js') {
 	// JS 과목: Node로 js 블록 대조, DOM 예제는 헤드리스 Chromium(tools/check_js_snippets.mjs·run_js_dom.mjs)
 	for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, process.execPath, ['../tools/check_js_snippets.mjs', `../content/${subject}/${f}`]);
 	if (chapters.length) await stepCounted('G2-1 DOM 예제', process.execPath, ['../tools/run_js_dom.mjs', ...chapters.map((f) => `../content/${subject}/${f}`)]);
+} else if (subject === 'c') {
+	for (const f of chapters) step(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-X', 'utf8', '../tools/check_c_snippets.py', `../content/${subject}/${f}`], { shell: false });
 } else for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-u', '-X', 'utf8', '../tools/check_snippets.py', `../content/${subject}/${f}`]);
 step('G1-2 용어 표기', py, ['-I', '-X', 'utf8', '../tools/check_terms.py']);
 step('G7-3 그림 대체 텍스트·설명·두 벌', py, ['-I', '-X', 'utf8', '../tools/check_figures.py']);
 step('G4-1~4 퀴즈', py, ['-I', '-X', 'utf8', '../tools/check_quiz.py']);
 step('G9-2·그림 계산 단위 시험', 'npx', ['vitest', 'run']);
 
-if (!fast) {
+if (!fast && subject !== 'c') {
 	const prefixes = chapters.map((f) => f.slice(0, 4));
 	// G2-3: 노트북을 다시 만들어도 커밋한 것과 같은지(git이 있으면 diff로 본다)
 	for (const ch of prefixes) spawnSync(py, ['-I', '-X', 'utf8', '../tools/build.py', ch], { stdio: 'ignore' });
 	step('G2-3 노트북 재생성 차이 0', 'git', ['diff', '--exit-code', '--', `public/notebooks/${subject}`]);
 	await stepCounted('G2-2 노트북 실행', py, ['-I', '-u', '-X', 'utf8','../tools/run_notebooks.py', 'ch', '--expect', String(prefixes.length * 2)]);
-	step('빌드', 'npm', ['run', 'build']);
+}
+if (!fast) {
+	const buildEnv = { ...process.env };
+	// Include AI and JS to exercise cross-subject isolation in the C checks.
+	if (subject === 'c') delete buildEnv.EDU_SUBJECT;
+	step('빌드', 'npm', ['run', 'build'], { env: buildEnv });
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)
 	const up = await fetch(`http://localhost:${port}/`).then(() => true, () => false);
 	const server = up ? null : spawn('npx', ['astro', 'preview', '--port', port], { shell: process.platform === 'win32', stdio: 'ignore' });
 	if (server) await new Promise((r) => setTimeout(r, 4000));
 	step('G4-7·8, G5, G6, G7, G8-2~4, G9-8 화면 검사', 'npx', ['playwright', 'test']);
-	step('G10-1 PDF', 'node', ['scripts/print-pdf.mjs']);
+	const pdfEnv = { ...process.env };
+	if (subject === 'c') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/c';
+	step('G10-1 PDF', 'node', ['scripts/print-pdf.mjs'], { env: pdfEnv });
 	if (server) {
 		server.kill();
 		spawnSync('npx', ['astro', 'preview', 'stop'], { shell: process.platform === 'win32', stdio: 'ignore' });

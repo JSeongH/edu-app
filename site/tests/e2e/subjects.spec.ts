@@ -16,7 +16,9 @@ const builtChapters = (s: string) => (fs.existsSync(`dist/${s}`) ? fs.readdirSyn
 const pick = (() => {
 	const ai = new Set(builtChapters('ai'));
 	const others = fs.existsSync(QUIZ) ? fs.readdirSync(QUIZ).filter((s) => s !== 'ai' && fs.existsSync(`dist/${s}`)) : [];
-	for (const s of others) for (const ch of builtChapters(s).sort()) if (ai.has(ch) && read(s, ch).length && read('ai', ch).length) return { S: s, CH: ch };
+	const preferred = process.env.EDU_SUBJECT || 'js';
+	const candidates = others.includes(preferred) ? [preferred, ...others.filter((s) => s !== preferred)] : others;
+	for (const s of candidates) for (const ch of builtChapters(s).sort()) if (ai.has(ch) && read(s, ch).length && read('ai', ch).length) return { S: s, CH: ch };
 	return null;
 })();
 const S = pick?.S ?? '';

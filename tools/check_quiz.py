@@ -6,14 +6,14 @@
 
 검사
 - 형식: id(chNN-iNN/eNN)·중복, type별 choices·answer, 해설·근거 유무
-- 분량: 절 중간 문항은 절마다 2개 이하, 과목 언어 코드(ai는 ```python, 그 밖은 ```js·js norun·js dom)가 있는 절마다 1개 이상.
+- 분량: 절 중간 문항은 절마다 2개 이하, 과목 언어 코드가 있는 절마다 1개 이상.
   장 끝은 8~12개, mcq·ox·blank·predict 각 1개 이상
 - 자리: 절 중간 문항마다 원고에 ::quiz{id="…"}가 그 절 안에 정확히 한 번. 원고의 지시자는 모두 문항이 있어야 한다
 - 근거: source.quote가 section 절 안에 글자 그대로 있다
 - predict: code를 새 프로세스에서 실행한 출력이 정답 보기와 같고, 다른 보기와는 다르다("오류가 난다"는 예외 발생).
-  ai는 Python, 그 밖의 과목은 tools/run_js_predict.mjs가 Node .mjs 모듈로 격리 실행(10초, 네트워크 차단)
-- 목표: 프런트매터 objectives 중 check: quiz는 문항 1개 이상, check: notebook(ai)은 실습 노트북에 빈칸 셀이 있다,
-  check: exercise(js 등)는 exercises/<과목>/chNN/문제NN.(mjs|js|html)이 있고 파일마다 /* TODO */가 있다(count: N이면 정확히 N개)
+  AI는 Python, C는 C17로 빌드한 실행 파일, JS는 tools/run_js_predict.mjs에서 실행한다.
+- 목표: 프런트매터 objectives 중 check: quiz는 문항 1개 이상, check: notebook(ai)은 실습 노트북에 빈칸 셀이 있다.
+  check: exercise는 문제 파일마다 /* TODO */가 있다(count: N이면 정확히 N개).
 - rev: quiz.lock.json과 내용 해시가 다른데 rev가 그대로면 실패. rev를 올리면 잠금을 갱신한다
 
 과목은 환경 변수 EDU_SUBJECT(기본 ai)로 고른다: content/<과목>, site/public/notebooks/<과목>/문제.
@@ -44,11 +44,16 @@ QUIZ = CONTENT / "quiz"
 LOCK = QUIZ / "quiz.lock.json"
 NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / SUBJECT / "문제"
 # 과목 언어: site/scripts/subjects.mjs의 lang과 같다(ai만 python, 목록에 없는 시험 과목은 js)
-LANG = {"ai": "python", "js": "js"}.get(SUBJECT, "js")
-# 절에 코드가 있는지: ai는 예전 그대로 "```python" 글자, js는 ```js로 시작하는 펜스(js·js norun·js dom, 들여쓴 것 포함)
-CODE_FENCE = re.compile(r"```python" if LANG == "python" else r"^[ \t]*```js(?:[ \t]|$)", re.M)
-EXERCISES = ROOT / "exercises" / SUBJECT
-EXERCISE_FILE = re.compile(r"^문제\d+\.(mjs|js|html)$")
+LANG = {"ai": "python", "c": "c"}.get(SUBJECT, "js")
+if LANG == "c":
+    # Python's isolated mode excludes the script directory from imports.
+    sys.path.insert(0, str(ROOT / "tools"))
+    from check_c_snippets import run_c
+
+CODE_FENCE = re.compile(r"```python" if LANG == "python" else rf"^[ \t]*```{LANG}(?:[ \t]|$)", re.M)
+EXERCISES = (ROOT / "site" / "public" if LANG == "c" else ROOT) / "exercises" / SUBJECT
+EXERCISE_EXTENSIONS = "c" if LANG == "c" else "mjs|js|html"
+EXERCISE_FILE = re.compile(rf"^문제\d+\.({EXERCISE_EXTENSIONS})$")
 TYPES = {"mcq", "ox", "blank", "predict"}
 ERROR_CHOICE = "오류가 난다"
 NO_INLINE = ("목표", "선택 기준표", "실습과 문제", "공식 문서", "자주 나는 문제")
@@ -125,12 +130,12 @@ def judge_predict(ch, qid, choices, ans, code, out, err, why=None):
 
 
 def check_exercise(ch, i, o):
-    """check: exercise — 실습 원본 exercises/<과목>/chNN/문제NN.(mjs|js|html)이 있고 파일마다 /* TODO */가 있다."""
+    """Check that each exercise template exists and has a TODO marker."""
     d = EXERCISES / ch
     rel = d.relative_to(ROOT).as_posix()
     files = sorted(p for p in d.iterdir() if EXERCISE_FILE.match(p.name)) if d.is_dir() else []
     if not files:
-        bad(ch, f"목표 {i}: 실습 원본 {rel}/문제NN.(mjs|js|html)이 없다")
+        bad(ch, f"목표 {i}: 실습 원본 {rel}/문제NN.({EXERCISE_EXTENSIONS})이 없다")
         return
     want = o.get("count")
     if want is not None and (not isinstance(want, int) or len(files) != want):
@@ -201,9 +206,12 @@ def check(ch, lock, accept):
             elif sec in sections and marker not in sections[sec]:
                 bad(ch, f"{qid}: {marker}가 {sec}절 밖에 있다")
 
-        if t == "predict" and q.get("code") and isinstance(ans, int) and isinstance(choices, list) and ans < len(choices):
+        if t == "predict" and q.get("code") and isinstance(ans, int) and isinstance(choices, list) and 0 <= ans < len(choices):
             if LANG == "python":
                 judge_predict(ch, qid, choices, ans, *run_predict(q["code"]))
+            elif LANG == "c":
+                status, output, errors, failure = run_c(q["code"])
+                judge_predict(ch, qid, choices, ans, status, output.strip(), errors, failure)
             else:
                 js_pending.append((qid, choices, ans, q["code"]))
 
@@ -250,7 +258,7 @@ def check(ch, lock, accept):
                 bad(ch, f"목표 {i}: 실습 노트북 {nb.name}에 빈칸 셀이 없다")
         if o.get("check") == "exercise":
             if LANG == "python":
-                bad(ch, f"목표 {i}: check: exercise는 js 과목만 쓴다. 이 과목은 check: notebook")
+                bad(ch, f"목표 {i}: 이 과목은 check: notebook을 쓴다")
             else:
                 check_exercise(ch, i, o)
     print(f"[{ch}] 문항 {len(items)}개(절 중간 {len(inline)}, 장 끝 {len(end)}), predict {sum(q.get('type') == 'predict' for q in items)}개 실행")

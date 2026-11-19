@@ -1,0 +1,151 @@
+- id: ch00-i01
+  rev: 1
+  placement: inline
+  section: '0-2'
+  objective: 1
+  type: mcq
+  prompt: 터미널에서 GCC가 호출되는지 확인하려면 어떤 명령을 쓰는가?
+  choices: ['`gcc --version`', '`./hello`', '`hello.c`']
+  answer: 0
+  explanation: '`gcc --version`은 GCC의 버전 정보를 출력한다. `./hello`는 이미 만든 실행 파일을 시작하고, `hello.c`는 소스 파일 이름이다.'
+  source:
+    quote: '`gcc --version`은 GCC가 터미널에서 호출되는지 확인하는 명령이다.'
+- id: ch00-i02
+  rev: 1
+  placement: inline
+  section: '0-3'
+  objective: 1
+  type: ox
+  prompt: 소스 파일에 적힌 인사말을 바꾸고 저장하면 이전 실행 파일을 실행했을 때 새 인사말이 출력된다.
+  answer: false
+  explanation: 소스를 저장하면 원본만 바뀐다. 새 인사말을 보려면 다시 빌드한 실행 파일을 시작해야 한다.
+  source:
+    quote: 소스 파일을 저장해도 이전 실행 파일은 그대로 남는다.
+- id: ch00-i03
+  rev: 1
+  placement: inline
+  section: '0-4'
+  objective: 2
+  type: mcq
+  prompt: 예제에서 `red`와 `blue`가 한 줄에 놓이는 이유는 무엇인가?
+  choices:
+    - 처음 호출에 줄바꿈이 없어서 두 번째 호출이 이어서 쓴다.
+    - 두 번째 호출에는 앞 공백이 있어서 줄을 바꿀 수 없다.
+    - 프로그램에 출력 호출이 두 개라면 항상 한 줄만 나온다.
+  answer: 0
+  explanation: 첫 호출은 `red`만 쓴다. 앞 공백은 글자 하나를 더할 뿐이고, 호출 개수와 줄 수는 별개다.
+  source:
+    quote: '`printf`는 호출할 때마다 자동으로 줄을 바꾸지 않는다.'
+- id: ch00-i04
+  rev: 1
+  placement: inline
+  section: '0-5'
+  objective: 3
+  type: mcq
+  prompt: 세미콜론 진단이 `return`을 가리킬 때 어디를 함께 살펴야 하는가?
+  choices: [바로 앞의 출력 문장, 이전 실행 파일의 이름, GCC의 버전 숫자]
+  answer: 0
+  explanation: '컴파일러가 다음 토큰에서야 앞 문장의 끝이 빠졌음을 발견할 수 있다. 실행 파일 이름과 GCC 버전 숫자를 바꿔도 소스의 세미콜론은 추가되지 않는다.'
+  source:
+    quote: 위치가 `return`을 가리킨다면 그 앞줄도 확인한다.
+- id: ch00-e01
+  rev: 1
+  placement: end
+  section: '0-1'
+  objective: 1
+  type: mcq
+  prompt: 처음 만든 C 프로그램을 실행하는 순서는 무엇인가?
+  choices: [저장 → 빌드 → 실행, 실행 → 저장 → 빌드, 빌드 → 실행 → 저장]
+  answer: 0
+  explanation: 저장한 소스를 빌드하고 결과를 실행한다. 처음에는 실행 파일이 없고, 저장 전 빌드에는 방금 작성한 내용이 들어가지 않는다.
+  source:
+    quote: 터미널(terminal)에서 컴파일러(compiler)를 호출해 실행 파일(executable)을 만들고, 그 실행 파일을 시작한다.
+- id: ch00-e02
+  rev: 1
+  placement: end
+  section: '0-3'
+  objective: 1
+  type: blank
+  prompt: GCC 명령에서 만들 실행 파일의 이름 앞에 붙이는 옵션은 `___`이다.
+  answer: ['-o']
+  explanation: '`-o hello.exe`처럼 `-o` 뒤에 출력 파일의 이름을 적는다.'
+  source:
+    quote: '`-o` 뒤에는 만들 실행 파일의 이름을 적는다.'
+- id: ch00-e03
+  rev: 1
+  placement: end
+  section: '0-3'
+  objective: 1
+  type: ox
+  prompt: 이 장의 프로그램에서 `return 0;`은 정상 종료를 실행 환경에 알린다.
+  answer: true
+  explanation: '`main`이 0을 반환하면 프로그램이 성공적으로 끝났다는 종료 상태를 전달한다.'
+  source:
+    quote: '`return 0;`은 프로그램이 정상 종료했음을 실행 환경에 알린다.'
+- id: ch00-e04
+  rev: 1
+  placement: end
+  section: '0-4'
+  objective: 2
+  type: predict
+  prompt: 이 프로그램이 출력하는 한 줄을 고른다.
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        printf("A");
+        printf("B\n");
+        return 0;
+    }
+  choices: ['AB', 'A B', 'BA']
+  answer: 0
+  explanation: 첫 호출의 A 뒤에 공백이나 줄바꿈이 없다. 이어서 B와 줄바꿈이 나온다. 두 호출의 순서도 그대로다.
+  source:
+    quote: '`printf`는 호출할 때마다 자동으로 줄을 바꾸지 않는다.'
+- id: ch00-e05
+  rev: 1
+  placement: end
+  section: '0-4'
+  objective: 2
+  type: blank
+  prompt: C 문자열에서 줄바꿈을 나타내는 두 글자를 적는다.
+  answer: ['\n']
+  explanation: '역슬래시와 소문자 n을 붙여 쓴 `\n`이 줄바꿈을 뜻한다.'
+  source:
+    quote: '`\n`은 줄바꿈(newline)을 나타낸다.'
+- id: ch00-e06
+  rev: 1
+  placement: end
+  section: '0-5'
+  objective: 3
+  type: mcq
+  prompt: 컴파일이 실패했는데 실행 명령은 이전 인사말을 보여 준다. 무엇을 먼저 하는가?
+  choices: [소스의 진단 위치와 앞줄을 보고 고친 뒤 다시 빌드한다., 실행 명령을 두 번 더 입력한다., 편집기를 닫고 이전 실행 파일만 다시 연다.]
+  answer: 0
+  explanation: 실행 명령을 반복하거나 편집기를 닫으면 기존 실행 파일이 시작된다. 현재 소스를 확인하려면 수정하고 빌드에 성공해야 한다.
+  source:
+    quote: 빌드가 실패하면 이전 실행 파일이 남아 있을 수 있으므로 실행은 빌드 성공을 확인한 뒤에 한다.
+- id: ch00-e07
+  rev: 1
+  placement: end
+  section: '0-3'
+  objective: 2
+  type: mcq
+  prompt: 화면에 `Hello, C!`를 쓰는 줄은 어느 것인가?
+  choices: ['`printf("Hello, C!\n");`', '`#include <stdio.h>`', '`return 0;`']
+  answer: 0
+  explanation: '`printf`가 문자를 쓴다. `#include`는 선언을 가져오고, `return 0;`은 정상 종료 상태를 알린다.'
+  source:
+    quote: 화면에 문자를 쓰는 줄은 `printf` 호출이다.
+- id: ch00-e08
+  rev: 1
+  placement: end
+  section: '0-6'
+  objective: 4
+  type: ox
+  prompt: 실습 파일을 수정한 결과가 `Build` 한 줄이면 두 줄 출력 목표를 달성했다.
+  answer: false
+  explanation: '첫 줄은 이미 문제 파일에서 출력한다. 두 번째 줄 `Run`까지 출력해야 실습을 마친다.'
+  source:
+    quote: 첫 줄은 `Build`, 둘째 줄은 `Run`이어야 한다.

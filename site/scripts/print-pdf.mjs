@@ -1,5 +1,5 @@
 // 장 PDF 출력과 검사(G10-1). 미리보기 서버가 떠 있어야 한다(npx astro preview).
-//   node scripts/print-pdf.mjs            → ../review/tmp/pdf/chNN.pdf, chNN-print.png
+//   node scripts/print-pdf.mjs            → ../review/tmp/pdf/chNN.pdf, chNN-print.png (EDU_PDF_OUT으로 폴더 지정)
 //   과목은 EDU_SUBJECT(기본 ai): /<과목>/chNN/과 /print/<과목>/chNN/을 비교한다. content/<과목>이나 dist/print/<과목>이 없으면 멈춘다.
 // 검사: 인쇄 페이지의 그림 수·수식 수가 웹 장과 같고, 이미지 로드 실패 0, 퀴즈는 장 끝·정답은 부록.
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { subjectFromEnv } from './subjects.mjs';
 
 const BASE = process.env.BASE_URL ?? `http://localhost:${process.env.EDU_PORT || '4321'}`;
 const subject = subjectFromEnv();
-const OUT = path.resolve('../review/tmp/pdf');
+const OUT = path.resolve(process.env.EDU_PDF_OUT || '../review/tmp/pdf');
 if (!fs.existsSync(`dist/print/${subject}`)) {
 	console.error(`[과목 없음] EDU_SUBJECT=${subject}: 인쇄 페이지 dist/print/${subject}가 없다(빌드했는지, 과목 인쇄 페이지가 있는지 확인)`);
 	process.exit(1);

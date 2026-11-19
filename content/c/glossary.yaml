@@ -1,0 +1,14 @@
+- {term: 소스 파일, english: source file, defined_in: ch00}
+- {term: 터미널, english: terminal, defined_in: ch00}
+- {term: 컴파일러, english: compiler, defined_in: ch00}
+- {term: 실행 파일, english: executable, defined_in: ch00}
+- {term: 줄바꿈, english: newline, defined_in: ch00}
+- {term: 값, english: value, defined_in: ch01}
+- {term: 변수, english: variable, defined_in: ch01}
+- {term: 자료형, english: type, defined_in: ch01}
+- {term: 선언, english: declaration, defined_in: ch01}
+- {term: 초기화, english: initialization, defined_in: ch01}
+- {term: 대입, english: assignment, defined_in: ch01}
+- {term: 부동소수점, english: floating point, defined_in: ch01}
+- {term: 서식 지정자, english: format specifier, defined_in: ch01}
+- {term: 인수, english: argument, defined_in: ch01}

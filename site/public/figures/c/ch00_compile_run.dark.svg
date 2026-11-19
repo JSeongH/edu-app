@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 200" role="img" aria-labelledby="title">
+  <title id="title">소스 파일에서 화면 출력까지</title>
+  <rect width="440" height="200" rx="16" fill="#232a35"/>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <rect x="16" y="63" width="118" height="74" rx="10" fill="#1e3a5f"/>
+    <rect x="161" y="63" width="118" height="74" rx="10" fill="#1c4532"/>
+    <rect x="306" y="63" width="118" height="74" rx="10" fill="#4a4220"/>
+    <path d="M138 100h18m-6-5 6 5-6 5m133-5h18m-6-5 6 5-6 5" fill="none"/>
+  </g>
+  <g fill="#e2e8f0" text-anchor="middle" font-family="system-ui, Malgun Gothic, sans-serif">
+    <text x="220" y="35" font-size="19" font-weight="700">소스 파일에서 화면 출력까지</text>
+    <g font-size="16" font-weight="700">
+      <text x="75" y="95">저장</text>
+      <text x="220" y="95">빌드</text>
+      <text x="365" y="95">실행</text>
+    </g>
+    <g font-size="15" font-family="ui-monospace, Consolas, monospace">
+      <text x="75" y="119">hello.c</text>
+      <text x="220" y="119">hello.exe</text>
+      <text x="365" y="119">Hello, C!</text>
+    </g>
+    <text x="220" y="172" font-size="15">문장을 바꾸면 저장한 뒤 다시 빌드한다.</text>
+  </g>
+</svg>

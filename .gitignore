@@ -3,6 +3,7 @@ site/dist/
 site/.astro/
 site/src/content/docs/ai/
 site/src/content/docs/js/
+site/src/content/docs/c/
 site/src/generated/
 .env
 .env.*

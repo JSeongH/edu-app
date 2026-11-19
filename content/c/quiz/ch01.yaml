@@ -1,0 +1,206 @@
+- id: ch01-i01
+  rev: 1
+  placement: inline
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: '`int count = 3;` 다음에 `count = 5;`를 실행했다. 어느 설명이 맞는가?'
+  choices: [두 문장이 모두 새 변수를 만든다., 첫 문장이 변수를 만들고 둘째 문장이 값을 바꾼다., 두 문장 뒤에도 값은 3이다.]
+  answer: 1
+  explanation: 첫 문장은 `count`를 만들면서 3을 넣는다. 둘째 문장은 같은 변수에 5를 대입한다.
+  source:
+    quote: 예제의 `count = 5;`는 이미 있는 변수에 새 값을 넣는 대입(assignment)이다.
+- id: ch01-i02
+  rev: 1
+  placement: inline
+  section: '1-3'
+  objective: 2
+  type: blank
+  prompt: '`double` 값 2.5를 `2.50`으로 출력하는 지정자를 적는다.'
+  answer: ['%.2f']
+  explanation: '`f`는 소수점 형태로 표시하고, `.2`가 소수점 뒤에 두 자리를 표시하게 한다.'
+  source:
+    quote: '`%.2f`는 `double` 값을 소수점 아래 두 자리까지 표시한다.'
+- id: ch01-i03
+  rev: 1
+  placement: inline
+  section: '1-4'
+  objective: 2
+  type: ox
+  prompt: '`printf("zone=%c stock=%d\n", zone, stock);`에서 두 인수는 각 서식에 적힌 순서로 대응한다.'
+  answer: true
+  explanation: 첫 인수 `zone`은 `%c`, 다음 인수 `stock`은 `%d`에 대응한다.
+  source:
+    quote: '`printf`는 서식이 나타나는 순서대로 뒤에 적은 인수를 사용한다.'
+- id: ch01-i04
+  rev: 1
+  placement: inline
+  section: '1-5'
+  objective: 3
+  type: mcq
+  prompt: 수량 3, 단가 4로 합계 12를 저장했다. 단가만 5로 바꾼 직후 합계 변수의 값은 무엇인가?
+  choices: ['15', '5', '12']
+  answer: 2
+  explanation: 합계 변수에는 계산할 당시의 12가 남는다. 15를 얻으려면 새 단가로 계산해 대입해야 한다. 5는 합계가 아니라 새 단가다.
+  source:
+    quote: 아래의 `total`도 계산할 당시의 결과를 보관한다.
+- id: ch01-i05
+  rev: 1
+  placement: inline
+  section: '1-6'
+  objective: 3
+  type: mcq
+  prompt: '`double weight = 2.5;`를 소수점 아래 두 자리로 출력하려면 `%d`를 무엇으로 고치는가?'
+  choices: ['`%c`', '`%.2f`', '`%d` 그대로']
+  answer: 1
+  explanation: '`%.2f`는 `double`에 맞고 소수점 아래 두 자리를 표시한다. `%c`는 문자용이고, `%d`는 `int`용 서식이다.'
+  source:
+    quote: '`double` 값을 출력할 때는 `%f` 계열을 선택한다.'
+- id: ch01-e01
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: predict
+  prompt: 이 프로그램에서 출력되는 한 줄을 고른다.
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int count = 7;
+        count = 0;
+        printf("count=%d\n", count);
+        return 0;
+    }
+  choices: ['count=7', 'count=0', 'count=70']
+  answer: 1
+  explanation: '`printf` 직전에 0을 대입했다. 초기값 7을 출력하거나 두 값을 이어서 출력하는 호출은 없다.'
+  source:
+    quote: '`printf`는 그 호출을 실행하는 시점의 값을 읽는다.'
+- id: ch01-e02
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: blank
+  prompt: 변수를 만들면서 첫 값을 주는 일을 무엇이라고 하는가?
+  answer: [초기화]
+  explanation: '`int count = 3;`처럼 변수를 만들 때 첫 값을 주는 일은 초기화다.'
+  source:
+    quote: 초기화(initialization)는 변수를 만들 때 첫 값을 주는 일이다.
+- id: ch01-e03
+  rev: 1
+  placement: end
+  section: '1-3'
+  objective: 2
+  type: mcq
+  prompt: 이 장의 기준으로 무게 2.5 kg을 담을 자료형은 무엇인가?
+  choices: ['`char`', '`int`', '`double`']
+  answer: 2
+  explanation: 소수 부분이 있는 측정값에는 부동소수점 자료형인 `double`을 쓴다. `int`는 정수이고, 이 장의 `char`는 한 글자 표식을 담는다.
+  source:
+    quote: 개수에는 `int`, 소수 부분이 있는 측정값에는 `double`, 한 글자 표식에는 `char`를 쓸 수 있다.
+- id: ch01-e04
+  rev: 1
+  placement: end
+  section: '1-3'
+  objective: 2
+  type: ox
+  prompt: '`printf`가 `2.50`을 출력하면 `weight` 변수에 새 값을 대입한 것이다.'
+  answer: false
+  explanation: '`%.2f`는 출력 모양을 지정한다. 출력 호출은 이 예제의 `weight`에 새 값을 저장하지 않는다.'
+  source:
+    quote: 여기서 `2.50`은 출력 형식이다.
+- id: ch01-e05
+  rev: 1
+  placement: end
+  section: '1-4'
+  objective: 2
+  type: predict
+  prompt: 이 프로그램에서 출력되는 한 줄을 고른다.
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int stock = 9;
+        char zone = 'D';
+        printf("stock=%d zone=%c\n", stock, zone);
+        return 0;
+    }
+  choices: ['stock=D zone=9', 'zone=D stock=9', 'stock=9 zone=D']
+  answer: 2
+  explanation: '`stock=`은 먼저 적은 일반 문자다. `%d` 자리에는 9가, `zone=` 다음의 `%c` 자리에는 D가 들어간다.'
+  source:
+    quote: 수량을 먼저 보이고 싶다면 서식과 값의 순서를 함께 바꿔 `printf("stock=%d zone=%c\n", stock, zone);`로 적는다.
+- id: ch01-e06
+  rev: 1
+  placement: end
+  section: '1-5'
+  objective: 3
+  type: predict
+  prompt: 이 프로그램에서 출력되는 한 줄을 고른다.
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int current = 4;
+        int saved = current;
+        current = 7;
+        printf("%d %d\n", saved, current);
+        return 0;
+    }
+  choices: ['4 7', '7 7', '7 4']
+  answer: 0
+  explanation: '`saved`에는 복사할 때의 4가 남고 `current`에는 나중에 대입한 7이 들어 있다. 서식은 `saved`부터 읽는다.'
+  source:
+    quote: '`current`를 나중에 바꿔도 `saved`에는 복사한 값이 남는다.'
+- id: ch01-e07
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 3
+  type: ox
+  prompt: '`main` 안에서 `int count;`를 선언한 직후, 초기값이나 대입 없이 `count`를 0으로 가정해 읽어도 된다.'
+  answer: false
+  explanation: 이 예제의 지역 변수에는 0을 보장하는 초기화가 없다. 값을 주고 나서 읽어야 한다.
+  source:
+    quote: '`main` 안에서 `int count;`처럼 초기값을 쓰지 않았으면 값을 대입한 뒤 읽는다.'
+- id: ch01-e08
+  rev: 1
+  placement: end
+  section: '1-3'
+  objective: 2
+  type: mcq
+  prompt: 구역 문자 B 한 글자를 작은따옴표로 적은 표기는 어느 것인가?
+  choices: ['`"B"`', "`'B'`", '`B`']
+  answer: 1
+  explanation: 작은따옴표가 문자를 표시한다. 큰따옴표는 문자열이고, 따옴표 없는 B는 이름으로 해석된다.
+  source:
+    quote: 문자 하나를 적을 때는 `'B'`처럼 작은따옴표를 쓴다.
+- id: ch01-e09
+  rev: 1
+  placement: end
+  section: '1-7'
+  objective: 4
+  type: mcq
+  prompt: 문제 03을 풀고 새 단가를 처음 단가와 같은 값으로 바꿨다. 어떤 변화가 예상되는가?
+  choices: [두 합계 출력이 같아진다., 저장된 첫 합계가 없어졌다., 합계가 항상 0이 된다.]
+  answer: 0
+  explanation: 수량과 단가가 같은 상태에서 합계를 두 번 계산하므로 결과가 같다. 첫 출력은 남고 곱셈이 저절로 0이 되지 않는다.
+  source:
+    quote: 두 합계가 같아지는 이유를 각각의 계산 시점으로 설명한다.
+- id: ch01-e10
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 3
+  type: mcq
+  prompt: GCC가 `%d`와 `double`이 맞지 않는다고 진단했는데 실행 파일은 생겼다. 무엇을 먼저 하는가?
+  choices: [실행 파일을 여러 번 돌려 가장 자주 나온 값을 고른다., 해당 서식과 인수를 맞춘 뒤 다시 빌드한다., 파일 이름만 바꿔 실행한다.]
+  answer: 1
+  explanation: 실행 파일이 생성되더라도 서식 불일치는 남아 있다. 반복 실행이나 이름 변경으로 고쳐지지 않으므로 서식과 인수를 먼저 맞춘다.
+  source:
+    quote: 컴파일에 성공했다는 메시지나 실행 파일이 있어도 경고가 나왔다면 먼저 경고를 해결하고 출력을 확인한다.
