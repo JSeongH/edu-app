@@ -12,7 +12,8 @@ const chapterFields = z.object({
 		.optional(),
 	prerequisites: z.array(z.number().int()).optional(),
 	objectives: z
-		.array(z.object({ text: z.string(), check: z.enum(['quiz', 'notebook']) }))
+		// notebook은 ai(실습 노트북), exercise는 js 등(exercises/<과목>/chNN 실습 파일, count는 문제 수). 검사는 tools/check_quiz.py
+		.array(z.object({ text: z.string(), check: z.enum(['quiz', 'notebook', 'exercise']), count: z.number().int().optional() }))
 		.optional(),
 });
 

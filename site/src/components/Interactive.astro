@@ -1,21 +1,24 @@
 ---
-// 원고의 ::interactive{name="…" fallback="…"} 자리. JS가 없으면 정적 그림(fallback)이 보인다.
-// Astro는 하이드레이션할 컴포넌트를 변수로 고를 수 없어서, 그림마다 한 줄씩 적는다.
+// 원고의 ::interactive{name="…" fallback="…"} 자리.
+// 이름은 과목마다 따로다: (과목, 이름) = "ai/lr-steps". 대체 그림은 그 과목 그림 폴더(public/figures/<과목>/)에서 찾는다.
+// Astro는 하이드레이션할 컴포넌트를 변수로 고를 수 없어서, 그림마다 KNOWN에 키를 더하고 아래에 한 줄씩 적는다.
 import Figure from './Figure.astro';
 import LrSteps from './interactive/LrSteps';
 import JsTrace from './interactive/JsTrace';
 import ThisRules from './interactive/ThisRules';
 import { isPrint } from '../lib/print';
 
-const { name, fallback, subject = 'ai' } = Astro.props;
-const known = ['lr-steps', 'this-rules', 'call-stack', 'event-loop', 'event-propagation'];
-if (!known.includes(name)) throw new Error(`인터랙티브 그림 없음: ${name}`);
+const { subject = 'ai', name, fallback } = Astro.props;
+const traces = ['js/call-stack', 'js/event-loop', 'js/event-propagation'];
+const KNOWN = ['ai/lr-steps', 'js/this-rules', ...traces];
+const key = `${subject}/${name}`;
+if (!KNOWN.includes(key)) throw new Error(`인터랙티브 그림 없음: ${key} (과목 ${subject}에 ${name} 그림이 등록되지 않았다)`);
 ---
 
 {/* 인쇄용 페이지에는 그리지 않는다(같은 내용의 정적 그림이 원고에 있다) */}
 {!isPrint(Astro.url) && <div class="interactive not-content" data-interactive={name}>
-	{name === 'lr-steps' && <noscript><Figure subject={subject} name={fallback} alt="" /></noscript>}
-	{name === 'lr-steps' && <LrSteps client:visible />}
-	{name === 'this-rules' && <ThisRules client:only="react" />}
-	{(name === 'call-stack' || name === 'event-loop' || name === 'event-propagation') && <JsTrace mode={name} client:only="react" />}
+	{key === 'ai/lr-steps' && <noscript><Figure subject={subject} name={fallback} alt="" /></noscript>}
+	{key === 'ai/lr-steps' && <LrSteps client:visible />}
+	{key === 'js/this-rules' && <ThisRules client:only="react" />}
+	{traces.includes(key) && <JsTrace mode={name} client:only="react" />}
 </div>}

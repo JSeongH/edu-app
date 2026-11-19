@@ -63,6 +63,7 @@ if (subject === 'js') {
 	if (chapters.length) await stepCounted('G2-1 DOM 예제', process.execPath, ['../tools/run_js_dom.mjs', ...chapters.map((f) => `../content/${subject}/${f}`)]);
 } else for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-u', '-X', 'utf8', '../tools/check_snippets.py', `../content/${subject}/${f}`]);
 step('G1-2 용어 표기', py, ['-I', '-X', 'utf8', '../tools/check_terms.py']);
+step('G7-3 그림 대체 텍스트·설명·두 벌', py, ['-I', '-X', 'utf8', '../tools/check_figures.py']);
 step('G4-1~4 퀴즈', py, ['-I', '-X', 'utf8', '../tools/check_quiz.py']);
 step('G9-2·그림 계산 단위 시험', 'npx', ['vitest', 'run']);
 

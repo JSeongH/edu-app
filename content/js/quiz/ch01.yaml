@@ -123,6 +123,35 @@
   explanation: 문자열의 뜻을 해석하지 않는다. 글자가 있으므로 true다.
   source:
     quote: '`Boolean`은 빈 문자열을 `false`로, 글자가 있는 문자열을 `true`로 바꾼다.'
+- id: ch01-i09
+  rev: 1
+  placement: inline
+  section: 1-9
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: 수량을 텍스트로 받아 단가와 곱했다. 출력되는 두 줄은?
+  code: |
+    const quantity = Number('5');
+    console.log(typeof quantity);
+    console.log(quantity * 400);
+  choices:
+  - |-
+    number
+    2000
+  - |-
+    string
+    2000
+  - |-
+    number
+    5400
+  - |-
+    string
+    5400
+  answer: 0
+  explanation: Number('5')의 결과는 숫자 5다. 숫자 5와 단가 400을 곱하면 2000이다.
+  source:
+    quote: 입력은 문자열 '3', 계산에 쓰는 수량은 숫자 3, 마지막 출력은 합계를 담은 문장이다.
 - id: ch01-e01
   rev: 1
   placement: end

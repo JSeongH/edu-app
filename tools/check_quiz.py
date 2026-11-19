@@ -6,17 +6,20 @@
 
 검사
 - 형식: id(chNN-iNN/eNN)·중복, type별 choices·answer, 해설·근거 유무
-- 분량: 절 중간 문항은 절마다 2개 이하, python 코드가 있는 절마다 1개 이상. 장 끝은 8~12개, mcq·ox·blank·predict 각 1개 이상
+- 분량: 절 중간 문항은 절마다 2개 이하, 과목 언어 코드(ai는 ```python, 그 밖은 ```js·js norun·js dom)가 있는 절마다 1개 이상.
+  장 끝은 8~12개, mcq·ox·blank·predict 각 1개 이상
 - 자리: 절 중간 문항마다 원고에 ::quiz{id="…"}가 그 절 안에 정확히 한 번. 원고의 지시자는 모두 문항이 있어야 한다
 - 근거: source.quote가 section 절 안에 글자 그대로 있다
-- predict: code를 새 프로세스에서 실행한 출력이 정답 보기와 같고, 다른 보기와는 다르다("오류가 난다"는 예외 발생)
-- 목표: 프런트매터 objectives 중 check: quiz는 문항 1개 이상, check: notebook은 실습 노트북에 빈칸 셀이 있다
+- predict: code를 새 프로세스에서 실행한 출력이 정답 보기와 같고, 다른 보기와는 다르다("오류가 난다"는 예외 발생).
+  ai는 Python, 그 밖의 과목은 tools/run_js_predict.mjs가 Node .mjs 모듈로 격리 실행(10초, 네트워크 차단)
+- 목표: 프런트매터 objectives 중 check: quiz는 문항 1개 이상, check: notebook(ai)은 실습 노트북에 빈칸 셀이 있다,
+  check: exercise(js 등)는 exercises/<과목>/chNN/문제NN.(mjs|js|html)이 있고 파일마다 /* TODO */가 있다(count: N이면 정확히 N개)
 - rev: quiz.lock.json과 내용 해시가 다른데 rev가 그대로면 실패. rev를 올리면 잠금을 갱신한다
 
 과목은 환경 변수 EDU_SUBJECT(기본 ai)로 고른다: content/<과목>, site/public/notebooks/<과목>/문제.
 content/<과목>이 없으면 멈춘다.
 """
-import hashlib, json, os, re, subprocess, sys
+import hashlib, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 import yaml
@@ -40,6 +43,12 @@ CONTENT = ROOT / "content" / SUBJECT
 QUIZ = CONTENT / "quiz"
 LOCK = QUIZ / "quiz.lock.json"
 NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / SUBJECT / "문제"
+# 과목 언어: site/scripts/subjects.mjs의 lang과 같다(ai만 python, 목록에 없는 시험 과목은 js)
+LANG = {"ai": "python", "js": "js"}.get(SUBJECT, "js")
+# 절에 코드가 있는지: ai는 예전 그대로 "```python" 글자, js는 ```js로 시작하는 펜스(js·js norun·js dom, 들여쓴 것 포함)
+CODE_FENCE = re.compile(r"```python" if LANG == "python" else r"^[ \t]*```js(?:[ \t]|$)", re.M)
+EXERCISES = ROOT / "exercises" / SUBJECT
+EXERCISE_FILE = re.compile(r"^문제\d+\.(mjs|js|html)$")
 TYPES = {"mcq", "ox", "blank", "predict"}
 ERROR_CHOICE = "오류가 난다"
 NO_INLINE = ("목표", "선택 기준표", "실습과 문제", "공식 문서", "자주 나는 문제")
@@ -77,15 +86,58 @@ def content_hash(q):
 
 
 def run_predict(code):
-    if SUBJECT == "js":
-        command = ["node", "--input-type=module", "-"]
-        source = code
-    else:
-        command = [sys.executable, "-I", "-X", "utf8", "-c", code]
-        source = None
-    r = subprocess.run(command, input=source, capture_output=True, text=True,
+    r = subprocess.run([sys.executable, "-I", "-X", "utf8", "-c", code], capture_output=True, text=True,
                        encoding="utf-8", timeout=120)
     return r.returncode, r.stdout.strip(), r.stderr.strip().splitlines()[-1:] if r.stderr else []
+
+
+def run_predict_js(codes):
+    """JS 과목: 코드 목록을 tools/run_js_predict.mjs에 한 번에 넘긴다(Node .mjs 모듈 격리 실행, check_js_snippets와 같은 조건).
+    반환: 코드마다 (종료 코드 또는 None, 출력, [오류 줄], 실패 사유 또는 None)."""
+    node = shutil.which("node")
+    if not node:
+        sys.exit("[node 없음] JS 과목 predict 실행에는 PATH의 node가 필요하다")
+    r = subprocess.run([node, str(ROOT / "tools" / "run_js_predict.mjs")], input=json.dumps(codes), capture_output=True,
+                       text=True, encoding="utf-8", timeout=60 + 15 * len(codes))
+    lines = [l for l in r.stdout.splitlines() if l.strip()]
+    if r.returncode != 0 or not lines:
+        sys.exit(f"[predict 실행기 오류] 종료 {r.returncode}\n{r.stdout}{r.stderr}")
+    out = []
+    for x in json.loads(lines[-1]):
+        why = x["err"] if x["blocked"] else "시간 초과(10초 안에 끝나지 않음)" if x["timedOut"] else None
+        out.append((x["status"], x["out"].strip(), [x["err"]] if x["err"] else [], why))
+    return out
+
+
+def judge_predict(ch, qid, choices, ans, code, out, err, why=None):
+    want = str(choices[ans]).strip()
+    if why:
+        bad(ch, f"{qid}: 실행 실패 {why}")
+    elif want == ERROR_CHOICE:
+        if code == 0:
+            bad(ch, f"{qid}: 정답이 '{ERROR_CHOICE}'인데 오류 없이 실행됨: {out}")
+    elif code != 0:
+        bad(ch, f"{qid}: 실행 오류 {err}")
+    elif out != want:
+        bad(ch, f"{qid}: 실행 출력 {out!r} ≠ 정답 보기 {want!r}")
+    elif sum(str(c).strip() == out for c in choices) != 1:
+        bad(ch, f"{qid}: 실행 출력과 같은 보기가 둘 이상")
+
+
+def check_exercise(ch, i, o):
+    """check: exercise — 실습 원본 exercises/<과목>/chNN/문제NN.(mjs|js|html)이 있고 파일마다 /* TODO */가 있다."""
+    d = EXERCISES / ch
+    rel = d.relative_to(ROOT).as_posix()
+    files = sorted(p for p in d.iterdir() if EXERCISE_FILE.match(p.name)) if d.is_dir() else []
+    if not files:
+        bad(ch, f"목표 {i}: 실습 원본 {rel}/문제NN.(mjs|js|html)이 없다")
+        return
+    want = o.get("count")
+    if want is not None and (not isinstance(want, int) or len(files) != want):
+        bad(ch, f"목표 {i}: 실습 문제 {len(files)}개 ≠ count {want}")
+    for p in files:
+        if "/* TODO */" not in p.read_text(encoding="utf-8"):
+            bad(ch, f"목표 {i}: 실습 원본 {rel}/{p.name}에 /* TODO */ 빈칸이 없다")
 
 
 def check(ch, lock, accept):
@@ -101,6 +153,7 @@ def check(ch, lock, accept):
 
     objectives = front.get("objectives") or []
     covered = set()
+    js_pending = []
     for q in items:
         qid = q.get("id", "?")
         if not re.fullmatch(rf"{ch}-[ie]\d\d", str(qid)):
@@ -149,17 +202,10 @@ def check(ch, lock, accept):
                 bad(ch, f"{qid}: {marker}가 {sec}절 밖에 있다")
 
         if t == "predict" and q.get("code") and isinstance(ans, int) and isinstance(choices, list) and ans < len(choices):
-            code, out, err = run_predict(q["code"])
-            want = str(choices[ans]).strip()
-            if want == ERROR_CHOICE:
-                if code == 0:
-                    bad(ch, f"{qid}: 정답이 '{ERROR_CHOICE}'인데 오류 없이 실행됨: {out}")
-            elif code != 0:
-                bad(ch, f"{qid}: 실행 오류 {err}")
-            elif out != want:
-                bad(ch, f"{qid}: 실행 출력 {out!r} ≠ 정답 보기 {want!r}")
-            elif sum(str(c).strip() == out for c in choices) != 1:
-                bad(ch, f"{qid}: 실행 출력과 같은 보기가 둘 이상")
+            if LANG == "python":
+                judge_predict(ch, qid, choices, ans, *run_predict(q["code"]))
+            else:
+                js_pending.append((qid, choices, ans, q["code"]))
 
         h = content_hash(q)
         old = lock.get(qid)
@@ -169,6 +215,10 @@ def check(ch, lock, accept):
             bad(ch, f"{qid}: 내용이 바뀌었는데 rev가 {old['rev']} 그대로다(뜻이 바뀌면 rev를 올리고, 표현만 고쳤으면 --accept-wording)")
         elif q.get("rev", 0) < old["rev"]:
             bad(ch, f"{qid}: rev가 줄었다")
+
+    if js_pending:
+        for (qid, choices, ans, _), res in zip(js_pending, run_predict_js([p[3] for p in js_pending]), strict=True):
+            judge_predict(ch, qid, choices, ans, *res)
 
     for m in re.finditer(r'::quiz\{id="([^"]+)"\}', body):
         if m.group(1) not in ids:
@@ -180,8 +230,8 @@ def check(ch, lock, accept):
         n = sum(1 for q in inline if str(q.get("section")) == sec)
         if n > 2:
             bad(ch, f"{sec}절 절 중간 문항 {n}개(2개 이하)")
-        if n == 0 and "```python" in text and not any(w in title for w in NO_INLINE):
-            bad(ch, f"{sec}절에 python 코드가 있는데 절 중간 문항이 없다")
+        if n == 0 and CODE_FENCE.search(text) and not any(w in title for w in NO_INLINE):
+            bad(ch, f"{sec}절에 {LANG} 코드가 있는데 절 중간 문항이 없다")
     end = [q for q in items if q.get("placement") == "end"]
     if not 8 <= len(end) <= 12:
         bad(ch, f"장 끝 문항 {len(end)}개(8~12)")
@@ -192,9 +242,17 @@ def check(ch, lock, accept):
         if o.get("check") == "quiz" and i not in covered:
             bad(ch, f"목표 {i} '{o.get('text')}'에 연결된 문항이 없다")
         if o.get("check") == "notebook":
+            if LANG != "python":
+                bad(ch, f"목표 {i}: check: notebook은 python 과목(ai)만 쓴다. 이 과목은 check: exercise")
+                continue
             nb = NOTEBOOKS / f"{path.stem}.ipynb"
             if not nb.exists() or "# 작성하세요" not in nb.read_text(encoding="utf-8"):
                 bad(ch, f"목표 {i}: 실습 노트북 {nb.name}에 빈칸 셀이 없다")
+        if o.get("check") == "exercise":
+            if LANG == "python":
+                bad(ch, f"목표 {i}: check: exercise는 js 과목만 쓴다. 이 과목은 check: notebook")
+            else:
+                check_exercise(ch, i, o)
     print(f"[{ch}] 문항 {len(items)}개(절 중간 {len(inline)}, 장 끝 {len(end)}), predict {sum(q.get('type') == 'predict' for q in items)}개 실행")
 
 
@@ -210,7 +268,7 @@ def main():
         print("\n".join(problems))
         print(f"\n실패 {len(problems)}건")
         sys.exit(1)
-    LOCK.write_text(json.dumps(dict(sorted(lock.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    LOCK.write_text(json.dumps(dict(sorted(lock.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     print("통과")
 
 
