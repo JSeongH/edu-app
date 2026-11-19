@@ -152,3 +152,18 @@
 - {term: 망각 게이트, english: forget gate, defined_in: ch13}
 - {term: 출력 게이트, english: output gate, defined_in: ch13}
 - {term: 기울기 클리핑, english: gradient clipping, defined_in: ch13}
+- {term: 어텐션, english: attention, defined_in: ch01, taught_in: ch14}
+- {term: 트랜스포머, english: Transformer, defined_in: ch01, taught_in: ch14}
+- {term: 질의, english: query, defined_in: ch14}
+- {term: 키, english: key, defined_in: ch14}
+- {term: 값, english: value, defined_in: ch14}
+- {term: 어텐션 가중치, english: attention weight, defined_in: ch14}
+- {term: 자기 어텐션, english: self-attention, defined_in: ch14}
+- {term: 다중 헤드 어텐션, english: multi-head attention, defined_in: ch14}
+- {term: 패딩 마스크, english: padding mask, defined_in: ch14}
+- {term: 인과 마스크, english: causal mask, defined_in: ch14}
+- {term: 위치 인코딩, english: positional encoding, defined_in: ch14}
+- {term: 잔차 연결, english: residual connection, defined_in: ch14}
+- {term: 레이어 정규화, english: layer normalization, defined_in: ch14, forbid: [층 정규화, 레이어정규화]}
+- {term: 피드포워드 층, english: feed-forward layer, defined_in: ch14}
+- {term: 인코더 블록, english: encoder block, defined_in: ch14}
