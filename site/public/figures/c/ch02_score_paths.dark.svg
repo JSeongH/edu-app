@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 252" role="img" aria-labelledby="title">
+  <title id="title">점수 범위를 확인한 뒤 합격 여부를 판정하는 흐름</title>
+  <rect width="340" height="252" rx="16" fill="#232a35"/>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <rect x="54" y="22" width="144" height="42" rx="8" fill="#1e3a5f"/>
+    <rect x="54" y="108" width="144" height="42" rx="8" fill="#1e3a5f"/>
+    <rect x="250" y="22" width="76" height="42" rx="8" fill="#5a2626"/>
+    <rect x="12" y="202" width="94" height="36" rx="8" fill="#1c4532"/>
+    <rect x="146" y="202" width="94" height="36" rx="8" fill="#1c4532"/>
+    <path d="M198 43h50m-7-5 7 5-7 5 M126 64v42m-5-7 5 7 5-7 M86 150v30H59v20m-5-7 5 7 5-7 M166 150v30h27v20m-5-7 5 7 5-7" fill="none"/>
+  </g>
+  <g fill="#e2e8f0" text-anchor="middle" font-family="system-ui, Malgun Gothic, sans-serif">
+    <text x="126" y="49" font-size="17">범위 밖인가?</text>
+    <text x="126" y="135" font-size="17">70점 이상인가?</text>
+    <text x="224" y="34" font-size="14">예</text>
+    <text x="156" y="91" font-size="14">아니요</text>
+    <text x="72" y="171" font-size="14">예</text>
+    <text x="191" y="171" font-size="14">아니요</text>
+    <g font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700">
+      <text x="288" y="49">invalid</text>
+      <text x="59" y="225">pass</text>
+      <text x="193" y="225">retry</text>
+    </g>
+  </g>
+</svg>

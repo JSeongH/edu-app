@@ -12,3 +12,9 @@
 - {term: 부동소수점, english: floating point, defined_in: ch01}
 - {term: 서식 지정자, english: format specifier, defined_in: ch01}
 - {term: 인수, english: argument, defined_in: ch01}
+- {term: 연산자, english: operator, defined_in: ch02}
+- {term: 피연산자, english: operand, defined_in: ch02}
+- {term: 정수 승격, english: integer promotion, defined_in: ch02}
+- {term: 논리 연산자, english: logical operator, defined_in: ch02}
+- {term: 단락 평가, english: short-circuit evaluation, defined_in: ch02}
+- {term: 조건문, english: conditional statement, defined_in: ch02}

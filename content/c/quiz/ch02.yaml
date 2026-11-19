@@ -1,0 +1,210 @@
+- id: ch02-i01
+  rev: 1
+  placement: inline
+  section: '2-2'
+  objective: 1
+  type: mcq
+  prompt: "`int items = 17, capacity = 4;`일 때 `4.25`를 구하는 식은 무엇인가?"
+  choices: ["`(double)(items / capacity)`","`(double)items / capacity`","`items % capacity`"]
+  answer: 1
+  explanation: "`(double)items`가 나눗셈 전에 값을 변환한다. 첫 식은 정수 몫 4를 `4.0`으로 바꾸고, 마지막 식은 나머지 1을 구한다."
+  source:
+    quote: "`(double)items / capacity`에서는 `capacity`도 계산에 쓰일 때 `double`로 변환된다."
+- id: ch02-i02
+  rev: 1
+  placement: inline
+  section: '2-3'
+  objective: 2
+  type: mcq
+  prompt: "`score`가 70일 때 `score > 70`과 `score >= 70`의 결과를 순서대로 고른다."
+  choices: ["`1, 1`","`0, 0`","`0, 1`"]
+  answer: 2
+  explanation: "`>`는 70을 제외하고 `>=`는 70을 포함한다. 두 결과가 같다고 고르면 이 경계의 차이가 빠진다."
+  source:
+    quote: "`<`와 `>`는 경계값을 제외하고 `<=`와 `>=`는 포함한다."
+- id: ch02-i03
+  rev: 1
+  placement: inline
+  section: '2-4'
+  objective: 2
+  type: ox
+  prompt: "`capacity`가 0일 때도 `capacity != 0 && items % capacity == 0`은 오른쪽 나머지를 계산한다."
+  answer: false
+  explanation: "왼쪽 `capacity != 0`이 거짓이어서 식의 값이 0으로 정해진다. 오른쪽 나머지는 평가하지 않는다."
+  source:
+    quote: "`&&`는 왼쪽이 거짓이면 오른쪽을 평가하지 않는다."
+- id: ch02-i04
+  rev: 1
+  placement: inline
+  section: '2-5'
+  objective: 3
+  type: mcq
+  prompt: "2-5의 점수 판정 예제에서 `score`를 101로 바꾸면 무엇을 출력하는가?"
+  choices: ["`pass`","`invalid`","`invalid`와 `pass`"]
+  answer: 1
+  explanation: "첫 번째 조건이 참이므로 `invalid`만 출력한다. `score >= 70`인 값이어도 이 분기에서는 두 번째 조건을 검사하지 않는다."
+  source:
+    quote: "점수가 101이면 첫 번째 조건이 참이다."
+- id: ch02-i05
+  rev: 1
+  placement: inline
+  section: '2-6'
+  objective: 3
+  type: mcq
+  prompt: "`score`가 42다. `if (score = 70)`을 검사한 직후 변수 값과 블록 실행 여부를 고른다."
+  choices: ["42, 건너뜀","70, 건너뜀","70, 실행함"]
+  answer: 2
+  explanation: "`=`를 실행해 `score`가 70으로 바뀐다. 대입식 값 70은 0이 아니므로 블록도 실행한다."
+  source:
+    quote: "`if (score = 70)`이라고 쓰면 `score`에 70을 대입하고 대입식의 값 70으로 참과 거짓을 판단한다."
+- id: ch02-e01
+  rev: 1
+  placement: end
+  section: '2-2'
+  objective: 1
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int items = 15;
+        int capacity = 4;
+        printf("%d %d\n", items / capacity, items % capacity);
+        return 0;
+    }
+  choices: ["4 3","3 3","3 4"]
+  answer: 1
+  explanation: "15를 4로 정수 나눗셈한 몫과 나머지는 모두 3이다. 몫을 반올림하면 4가 되지만 C는 소수 부분을 버린다. 나머지 4는 상자 하나를 더 채울 수 있는 수량이다."
+  source:
+    quote: "두 `int` 값을 `/`로 나누면 몫에서 소수 부분을 버린다."
+- id: ch02-e02
+  rev: 1
+  placement: end
+  section: '2-2'
+  objective: 1
+  type: blank
+  prompt: "`9 - 2 * 3`을 계산한 값을 정수로 적는다."
+  answer: ["3"]
+  explanation: "`2 * 3`이 묶여 `9 - 6`이 된다."
+  source:
+    quote: "`*`, `/`, `%`는 `+`, `-`보다 먼저 묶인다."
+- id: ch02-e03
+  rev: 1
+  placement: end
+  section: '2-2'
+  objective: 1
+  type: ox
+  prompt: "`(double)(17 / 4)`로 변환해도 정수 나눗셈에서 버린 소수 부분은 돌아오지 않는다."
+  answer: true
+  explanation: "괄호 안에서 먼저 `17 / 4`의 정수 몫 4를 구한다. 변환은 그 몫에 적용되어 `4.0`이 된다."
+  source:
+    quote: "`(double)(items / capacity)`에서는 정수 나눗셈을 먼저 하므로 이 예에서 결과는 `4.0`이다."
+- id: ch02-e04
+  rev: 1
+  placement: end
+  section: '2-2'
+  objective: 1
+  type: mcq
+  prompt: "`-19 / 4`의 결과는 무엇인가?"
+  choices: ["`-5`","`-4`","`-4.75`"]
+  answer: 1
+  explanation: "소수 부분을 버리면 `-4`다. `-5`는 더 작은 정수로 내림한 값이고 `-4.75`는 실수 몫이다."
+  source:
+    quote: "두 `int` 값을 `/`로 나누면 몫에서 소수 부분을 버린다."
+- id: ch02-e05
+  rev: 1
+  placement: end
+  section: '2-4'
+  objective: 2
+  type: mcq
+  prompt: "`temperature`가 18 이상 26 이하인지 검사하는 식은 무엇인가?"
+  choices: ["`18 <= temperature <= 26`","`temperature >= 18 || temperature <= 26`","`temperature >= 18 && temperature <= 26`"]
+  answer: 2
+  explanation: "하한과 상한을 모두 만족해야 한다. 연쇄 비교의 두 번째 비교는 0 또는 1을 26과 비교한다. `||`를 쓰면 17도 오른쪽 비교를 만족해 통과한다."
+  source:
+    quote: "`0 <= score && score <= 100`은 0과 100을 모두 포함한다."
+- id: ch02-e06
+  rev: 1
+  placement: end
+  section: '2-4'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int temperature = 27;
+        printf("%d %d\n", temperature < 18 || temperature > 26, !temperature);
+        return 0;
+    }
+  choices: ["1 0","0 1","1 1"]
+  answer: 0
+  explanation: "27은 26보다 크므로 `||`의 결과는 1이다. `!27`은 0이 아닌 값에 `!`를 적용하므로 0이다."
+  source:
+    quote: "`!`는 0에 적용하면 1, 0이 아닌 값에 적용하면 0을 낸다."
+- id: ch02-e07
+  rev: 1
+  placement: end
+  section: '2-4'
+  objective: 2
+  type: ox
+  prompt: "`capacity`가 0일 때 `capacity == 0 || items % capacity == 0`은 오른쪽을 건너뛰고 1을 낸다."
+  answer: true
+  explanation: "왼쪽이 참이라 `||`의 결과는 1로 정해진다. 정수 나머지 연산을 실행하지 않는다."
+  source:
+    quote: "`||`는 왼쪽이 참이면 오른쪽을 평가하지 않는다."
+- id: ch02-e08
+  rev: 1
+  placement: end
+  section: '2-5'
+  objective: 3
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int score = 95;
+        if (score >= 70) {
+            printf("mid\n");
+        } else if (score >= 90) {
+            printf("high\n");
+        } else {
+            printf("low\n");
+        }
+        return 0;
+    }
+  choices: ["low","high","mid"]
+  answer: 2
+  explanation: "95는 첫 번째 조건인 `score >= 70`을 만족해 `mid`를 출력한다. `high`와 `low` 블록은 건너뛴다."
+  source:
+    quote: "`else if`로 조건을 더 붙이면 앞 조건이 거짓일 때만 그다음 조건을 검사한다."
+- id: ch02-e09
+  rev: 1
+  placement: end
+  section: '2-6'
+  objective: 3
+  type: mcq
+  prompt: "`score`가 95일 때 독립된 `if (score >= 90)`과 `if (score >= 70)`을 차례로 실행한다. 각 블록에 출력이 한 번씩 있다면 몇 줄이 출력되는가?"
+  choices: ["두 줄","한 줄","출력 없음"]
+  answer: 0
+  explanation: "두 비교가 모두 참이고 각각의 `if`에서 검사하므로 두 블록이 모두 실행된다. 이어진 `else if`라면 첫 조건이 참일 때 한 블록만 실행한다."
+  source:
+    quote: "독립된 `if` 두 개는 각각 검사하므로 95점에 대해 두 블록을 모두 실행할 수 있다."
+- id: ch02-e10
+  rev: 1
+  placement: end
+  section: '2-7'
+  objective: 4
+  type: mcq
+  prompt: "실습 문제 03에서 89점과 90점의 출력은 각각 무엇인가?"
+  choices: ["`high`, `high`","`mid`, `high`","`mid`, `mid`"]
+  answer: 1
+  explanation: "89점은 `mid` 범위의 끝이고 90점은 `high` 범위의 시작이다. 두 값의 출력이 같다면 경계를 다시 확인해야 한다."
+  source:
+    quote: "-1과 101은 `invalid`, 0과 69는 `low`, 70과 89는 `mid`, 90과 100은 `high`"
