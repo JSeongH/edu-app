@@ -152,3 +152,27 @@
 - {term: 망각 게이트, english: forget gate, defined_in: ch13}
 - {term: 출력 게이트, english: output gate, defined_in: ch13}
 - {term: 기울기 클리핑, english: gradient clipping, defined_in: ch13}
+- {term: 토큰, english: token, defined_in: ch01, taught_in: ch16}
+- {term: 언어 모델, english: language model, defined_in: ch16}
+- {term: 확률의 연쇄 규칙, english: chain rule of probability, defined_in: ch16}
+- {term: 바이그램, english: bigram, defined_in: ch16}
+- {term: 서브워드, english: subword, defined_in: ch16}
+- {term: 토크나이저, english: tokenizer, defined_in: ch16}
+- {term: 바이트 쌍 인코딩, english: byte pair encoding, defined_in: ch16}
+- {term: 바이트 단위 BPE, english: byte-level BPE, defined_in: ch16}
+- {term: 특수 토큰, english: special token, defined_in: ch16}
+- {term: 문맥 길이, english: context length, defined_in: ch16}
+- {term: 디코딩, english: decoding, defined_in: ch16}
+- {term: 그리디 디코딩, english: greedy decoding, defined_in: ch16}
+- {term: 샘플링, english: sampling, defined_in: ch16}
+- {term: 온도, english: temperature, defined_in: ch16}
+- {term: top-k 샘플링, english: top-k sampling, defined_in: ch16}
+- {term: top-p 샘플링, english: top-p sampling, defined_in: ch16}
+- {term: 자기회귀, english: autoregressive, defined_in: ch16}
+- {term: 반복 벌점, english: repetition penalty, defined_in: ch16}
+- {term: 키·값 캐시, english: KV cache, defined_in: ch16}
+- {term: 빔 탐색, english: beam search, defined_in: ch16}
+- {term: 지시 따르기 모델, english: instruction-tuned model, defined_in: ch16}
+- {term: 대화 템플릿, english: chat template, defined_in: ch16}
+- {term: 환각, english: hallucination, defined_in: ch16}
+- {term: 퍼플렉시티, english: perplexity, defined_in: ch16}

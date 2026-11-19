@@ -1,0 +1,512 @@
+# 16장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch16-i01
+  rev: 1
+  placement: inline
+  section: 16-2
+  objective: 1
+  type: predict
+  difficulty: 1
+  prompt: 토큰 ID 9개로 된 문장 하나를 한 칸 밀어 (입력, 정답)을 만든다. 아래 코드의 출력은?
+  code: |
+    import torch
+    x = torch.tensor([5, 9, 2, 7, 3, 8, 1, 4, 6])
+    inputs, targets = x[:-1], x[1:]
+    print(len(targets), targets[0].item())
+  choices:
+  - '9 5'
+  - '8 5'
+  - '8 9'
+  - '7 9'
+  answer: 2
+  explanation: |
+    정답 `x[1:]`은 첫 토큰을 뺀 8개이고 첫 원소는 원래 두 번째 토큰 9다. 길이 L인 토큰열에서 예시는 L − 1개가 나오고, 입력 위치 0(토큰 5)의 정답이 토큰 9다.
+    오답 해설: `9 5`는 아무것도 빼지 않고 원래 `x`를 본 값이다. `8 5`는 개수는 맞지만 정답의 첫 원소를 입력의 첫 원소로 착각했다. `7 9`는 앞뒤를 하나씩 모두 뺀 것으로 센 값이다.
+  source:
+    quote: 길이 L = 7인 문장 하나에서 (앞부분, 다음 토큰) 예시가 L − 1 = 6개 나온다.
+
+- id: ch16-i02
+  rev: 1
+  placement: inline
+  section: 16-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: '바이그램 확률표에서 `P(오늘 | <s>) = 1/2`, `P(비가 | 오늘) = 2/3`, `P(온다 | 비가) = 3/4`, `P(</s> | 온다) = 1`이다. 문장 "오늘 비가 온다"의 확률은?'
+  choices:
+  - '0.25'
+  - '0.5'
+  - '0.639'
+  - '2.917'
+  answer: 0
+  explanation: |
+    연쇄 규칙과 바이그램 근사로 문장 확률은 다음 단어 확률들의 곱이다. $\frac{1}{2} \cdot \frac{2}{3} \cdot \frac{3}{4} \cdot 1 = 0.25$다. 시작 `<s>` 뒤 첫 단어와 끝 `</s>`가 올 확률도 곱에 들어간다.
+    오답 해설: 0.5는 첫 단어의 확률 `P(오늘 | <s>)`을 빼고 곱한 값이다. 0.639는 앞 세 확률의 평균이고, 2.917은 네 확률을 더한 값이다. 확률은 곱해야 하며 문장 확률은 1을 넘을 수 없다.
+  source:
+    quote: 연쇄 규칙의 각 항을 표에서 찾아 곱한다.
+
+- id: ch16-i03
+  rev: 1
+  placement: inline
+  section: 16-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: '단어와 횟수가 `{"사과즙": 5, "사과": 2, "포도즙": 4}`인 말뭉치에서 글자 단위로 시작해 BPE 병합을 한 번 한다. 첫 병합 쌍은?'
+  choices:
+  - '("과", "즙")'
+  - '("포", "도")'
+  - '("도", "즙")'
+  - '("사", "과")'
+  answer: 3
+  explanation: |
+    쌍의 횟수는 그 쌍이 들어 있는 단어의 횟수를 모두 더한다. ("사", "과")는 "사과즙" 5회와 "사과" 2회에 들어 있어 7회로 가장 많다.
+    오답 해설: ("과", "즙")은 가장 자주 나온 단어 "사과즙"에 있지만 그 단어에서만 나와 5회다. ("포", "도")와 ("도", "즙")은 "포도즙"에서만 나와 각각 4회다. 단어 하나의 횟수가 아니라 말뭉치 전체의 쌍 횟수를 본다.
+  source:
+    quote: 말뭉치 전체에서 이웃한 두 조각 쌍의 횟수를 센다.
+
+- id: ch16-i04
+  rev: 1
+  placement: inline
+  section: 16-3
+  objective: 2
+  type: predict
+  difficulty: 1
+  prompt: 한글 두 글자와 영문자 두 글자를 UTF-8 바이트로 바꾼다. 아래 코드의 출력은?
+  code: |
+    print(len("가나".encode("utf-8")), len("ab".encode("utf-8")))
+  choices:
+  - '6 2'
+  - '2 2'
+  - '4 2'
+  - '6 4'
+  answer: 0
+  explanation: |
+    UTF-8에서 한글 한 글자는 3바이트, 영문자는 1바이트다. "가나"는 6바이트, "ab"는 2바이트다. 바이트 단위 BPE는 이 바이트들에서 시작하므로 처음 보는 글자도 나눌 수 있다.
+    오답 해설: `2 2`는 바이트가 아니라 글자 수를 센 값이다. `4 2`는 한글을 2바이트로 본 값이다. `6 4`는 영문자도 2바이트로 본 값이다.
+  source:
+    quote: 영문자는 1바이트, 한글 한 글자는 UTF-8에서 3바이트, 이모지는 4바이트다.
+  docs: https://docs.python.org/3/library/stdtypes.html#str.encode
+
+- id: ch16-i05
+  rev: 1
+  placement: inline
+  section: 16-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 어휘 50개짜리 아주 작은 언어 모델을 흉내 낸다. 임베딩 뒤에 위치마다 어휘 점수를 내는 `Linear`를 붙였다. 입력 `(B, L) = (3, 6)`일 때 아래 코드의 출력은?
+  code: |
+    import torch
+    from torch import nn
+    V, d = 50, 8
+    emb, head = nn.Embedding(V, d), nn.Linear(d, V)
+    ids = torch.zeros(3, 6, dtype=torch.long)
+    print(tuple(head(emb(ids)).shape))
+  choices:
+  - '(3, 6, 50)'
+  - '(3, 50)'
+  - '(3, 6, 8)'
+  - '(18, 50)'
+  answer: 0
+  explanation: |
+    임베딩이 `(3, 6)`을 `(3, 6, 8)`로 바꾸고, `Linear(8, 50)`은 마지막 축만 바꿔 `(3, 6, 50)`이 된다. 언어 모델의 `logits`가 `(B, L, V)`인 것과 같다. 위치마다 어휘 전체의 점수가 하나씩 있다.
+    오답 해설: `(3, 50)`은 마지막 위치만 고른 `logits[:, -1]`의 shape이다. `(3, 6, 8)`은 `Linear`를 거치기 전 임베딩 출력이다. `(18, 50)`은 배치와 위치 축을 합친 모양인데, `Linear`는 앞쪽 축을 그대로 둔다.
+  source:
+    quote: 입력 `(B, L) = (1, 7)`에서 `logits`는 `(B, L, V) = (1, 7, 151936)`이다.
+
+- id: ch16-i06
+  rev: 1
+  placement: inline
+  section: 16-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: '어떤 토크나이저가 만드는 토큰 ID는 0~49,999(5만 개)이고, 짝이 되는 모델의 입력 임베딩 표는 `(50304, 768)`이다. 이 조합으로 문장을 넣어도 행 수 때문에 오류가 나지는 않는다.'
+  answer: true
+  explanation: |
+    임베딩은 ID 번째 행을 조회하므로, 모든 ID가 행 수보다 작으면 조회할 행이 있다. 남는 304개 행은 토크나이저가 만들지 않는 ID라 쓰이지 않을 뿐이다. Qwen도 토크나이저 ID 151,665개보다 많은 151,936개 행을 둔다. 반대로 토크나이저 ID가 행 수 이상이면 조회할 행이 없어 오류가 난다.
+  source:
+    quote: 행이 더 많은 것은 오류가 아니다.
+
+- id: ch16-i07
+  rev: 3
+  placement: inline
+  section: 16-5
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 'float32 로짓 `z = [800., 790., 0.]`에 `torch.exp(z) / torch.exp(z).sum()`을 그대로 썼더니 `nan`이 나왔다. `z`의 모든 원소에서 같은 수를 빼거나 모든 원소를 같은 수로 나누어 같은 식을 다시 쓴다면, 원래 의도한 확률을 넘침 없이 얻는 것은?'
+  choices:
+  - '평균 약 530을 빼서 `[270, 260, -530]`으로 만든 뒤 계산한다'
+  - '최댓값 800을 빼서 `[0, -10, -800]`으로 만든 뒤 계산한다'
+  - '최솟값 0을 빼서 `[800, 790, 0]` 그대로 계산한다'
+  - '800으로 나눠 `[1, 0.9875, 0]`으로 만든 뒤 계산한다'
+  answer: 1
+  explanation: |
+    모든 점수에서 같은 값 $c$를 빼면 분자와 분모에 같은 $e^{-c}$가 곱해져 약분되므로 확률은 그대로다. 최댓값을 빼면 가장 큰 지수가 $e^0 = 1$이라 넘치지 않는다. 결과는 약 `[0.99995, 0.0000454, 0]`이다.
+    오답 해설: 평균을 빼도 확률은 같아야 하지만, 남은 270은 float32 `exp`의 한계(약 88)를 넘어 다시 `inf`가 된다. 최솟값 0을 빼는 것은 아무것도 빼지 않은 것과 같다. 800으로 나누는 것은 온도 800을 준 것과 같아서 넘치지는 않지만, 1·2등이 0.42·0.42로 거의 같아지는 등 원래 확률(약 0.99995)과 크게 달라진다. 나누기는 소프트맥스 결과를 바꾸고, 빼기만 결과를 지킨다.
+  source:
+    quote: 모든 점수에서 같은 값 $c$를 빼도 소프트맥스 결과는 같다.
+
+- id: ch16-i08
+  rev: 1
+  placement: inline
+  section: 16-6
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 로짓 `[1.5, 1.2, 0.3]`에 온도 $T$를 적용해 $\mathrm{softmax}(z / T)$로 확률을 구한다. $T$를 0에 아주 가깝게(예를 들어 0.01) 줄이면 일어나는 일은?
+  choices:
+  - 세 토큰의 확률이 1/3씩 같아져 균등 분포에 가까워진다
+  - 1등과 2등의 로짓이 가까워 두 토큰의 순서가 뒤바뀐다
+  - '`temperature=0.0`을 주어 샘플링하면 그리디가 그대로 실행된다'
+  - 첫 토큰의 확률이 1에 가까워져 그리디와 같은 선택이 된다
+  answer: 3
+  explanation: |
+    $T$가 작으면 로짓 차이가 $1/T$배로 커진다. 1등과 2등의 차이 0.3도 $T = 0.01$이면 30이 되어, 1등 토큰이 거의 확률 1을 가진다. 그리디와 같은 선택이다.
+    오답 해설: 확률이 고르게 퍼지는 것은 $T$가 클 때다. 온도는 로짓의 순서를 바꾸지 않는다. transformers에서 `do_sample=True, temperature=0.0`은 0으로 나누게 되므로 `ValueError`가 나고, 그리디가 필요하면 `do_sample=False`를 쓴다.
+  source:
+    quote: $T \to 0$이면 1등이 확률 1을 가져 그리디와 같아진다($T = 0.1$).
+
+- id: ch16-i09
+  rev: 1
+  placement: inline
+  section: 16-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: '이미 큰 순서로 정렬한 확률표에 원고의 `top_p_filter`와 같은 규칙(자기 앞까지의 누적 확률이 p 미만이면 남긴다)으로 top-p = 0.8을 적용한다. 아래 코드의 출력은?'
+  code: |
+    import torch
+    p = torch.tensor([0.45, 0.25, 0.15, 0.10, 0.05])
+    before = torch.cumsum(p, dim=0) - p
+    print(int((before < 0.8).sum()))
+  choices:
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  answer: 1
+  explanation: |
+    누적합은 0.45, 0.70, 0.85, …이다. 두 번째 토큰까지 0.70으로 0.8에 못 미치므로, 누적합이 처음 0.8 이상이 되는 세 번째 토큰까지 3개를 남긴다. 자기 앞까지의 누적(0, 0.45, 0.70, 0.85, 0.95) 중 0.8 미만인 것이 세 개다.
+    오답 해설: 2는 누적합이 0.8 이하인 토큰만 남겨 경계를 넘는 토큰을 뺀 값이다. 그러면 남은 확률 합이 0.70으로 p보다 작아진다. 4는 누적합 0.85를 넘는 토큰까지 하나 더 넣은 값이고, 5는 아무것도 자르지 않은 값이다.
+  source:
+    quote: 경계를 넘는 토큰을 포함하기 때문에 남은 토큰의 원래 확률 합은 p 이상이다.
+
+- id: ch16-i10
+  rev: 3
+  placement: inline
+  section: 16-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: '어떤 모델 M의 `generation_config`가 `do_sample=True, temperature=0.6, top_k=40, top_p=0.9, repetition_penalty=1.2`다. 매번 argmax를 붙이는 직접 만든 루프(루프도 `generate`와 같은 끝 토큰 목록에서 멈춘다)와 `generate`의 결과를 `torch.equal`로 맞추려 한다. 결과를 맞추는 데 필요한 가장 적은 설정은? (경고 문구는 신경 쓰지 않는다)'
+  choices:
+  - '`do_sample=False`'
+  - '`repetition_penalty=1.0`'
+  - '`do_sample=False, repetition_penalty=1.0`'
+  - '`temperature=1.0, top_k=0, top_p=1.0`'
+  answer: 2
+  explanation: |
+    샘플링을 끄는 `do_sample=False`가 있어야 무작위 추출이 없어진다. 그래도 따로 주지 않은 반복 벌점 1.2는 샘플링 여부와 관계없이 로짓을 깎으므로 `repetition_penalty=1.0`도 함께 준다. `temperature`·`top_k`·`top_p`는 샘플링을 끄면 쓰이지 않아 결과에 영향이 없다(남겨 두면 경고만 난다).
+    오답 해설: `do_sample=False`만 주면 반복 벌점 1.2가 남는다. `repetition_penalty=1.0`만 주면 기본값 `do_sample=True`가 남아 샘플링한다. 온도·top-k·top-p를 끄는 값만 주면 여전히 원래 분포에서 무작위로 뽑고, 반복 벌점도 남는다.
+  source:
+    quote: 반복 벌점까지 1.0으로 끈 `gen_b`는 루프와 정확히 같다(`True`).
+
+- id: ch16-i11
+  rev: 2
+  placement: inline
+  section: 16-7
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: '같은 실습 노트북을 집 PC와 학교 PC에서 실행했다. 두 PC 모두 생성 직전에 `torch.manual_seed(0)`을 부르고 같은 샘플링 설정을 주었는데 생성 문장이 서로 달랐다. 이것만으로 둘 중 한 PC의 코드나 설정에 실수가 있었다고 판단할 수 있다.'
+  answer: false
+  explanation: |
+    같은 시드로 같은 문장이 나오는 것은 같은 PC, 같은 버전에서의 이야기다. PC나 PyTorch·transformers 버전이 다르면 난수 생성 방식이나 로짓의 소수 끝자리가 달라 다른 토큰이 뽑힐 수 있다. 문장이 다르다는 사실만으로는 실수를 가려낼 수 없고, 같은 PC에서 같은 시드로 두 번 돌려 같은지를 먼저 본다.
+  source:
+    quote: 다른 PC나 다른 버전의 PyTorch·transformers에서는 난수 생성 방식이나 로짓의 소수 끝자리가 달라 같은 시드로도 다른 문장이 나올 수 있다.
+
+- id: ch16-i12
+  rev: 2
+  placement: inline
+  section: 16-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: '같은 질문을 (가) `tok(q, return_tensors="pt")`로, (나) `tok.apply_chat_template(..., add_generation_prompt=True, return_dict=True, return_tensors="pt")`로 넣고 같은 그리디 설정으로 생성했다. (가)는 `max_new_tokens=40`을 다 채워 글을 이어 갔고, (나)는 9토큰 뒤에 151645를 내고 멈췄다. 이 차이를 가장 잘 설명하는 것은?'
+  choices:
+  - '(가)는 그리디, (나)는 샘플링으로 생성되어 생성 길이가 달라진다'
+  - '(나)만 학습 때의 대화 형식이라 답을 쓰고 차례를 끝내는 토큰을 낼 상황이 된다'
+  - '(나)는 `add_generation_prompt=True`가 `max_new_tokens`를 9로 줄여 일찍 끝난다'
+  - '(가)는 토크나이저가 끝 토큰 151645를 어휘에서 빼므로 그 토큰을 낼 수 없다'
+  answer: 1
+  explanation: |
+    지시 따르기 모델은 `<|im_start|>역할 … <|im_end|>` 형식의 대화로 미세조정되었다. (나)는 그 형식이고 끝에 도우미 차례 표시가 붙어 있으므로, 모델은 답을 쓴 뒤 차례를 닫는 `<|im_end|>`(151645)를 내고 생성이 멈춘다. (가)는 형식이 없어 앞 글을 이어 쓰는 사전학습 때의 동작에 가까워진다.
+    오답 해설: 두 경우 모두 같은 그리디 설정이다. `add_generation_prompt`는 입력 문자열 끝에 표시를 붙일 뿐 생성 길이 설정을 바꾸지 않는다. 토크나이저는 입력에 따라 어휘를 바꾸지 않으며, 151645는 두 경우 모두 모델이 낼 수 있는 토큰이다.
+  source:
+    quote: 대화 형식이 없으니 질문 글 뒤에 올 법한 글을 이어 쓰는 사전학습 때의 동작에 가깝다.
+
+- id: ch16-i13
+  rev: 1
+  placement: inline
+  section: 16-9
+  objective: 7
+  type: predict
+  difficulty: 2
+  prompt: 어휘 1,000개에 늘 같은 확률 1/1000을 주는 균등 분포 모델로 예측 5개의 퍼플렉시티를 계산한다. 아래 코드의 출력은?
+  code: |
+    import math
+    V = 1000
+    nll = [-math.log(1 / V)] * 5
+    print(round(math.exp(sum(nll) / len(nll))))
+  choices:
+  - '7'
+  - '5000'
+  - '1'
+  - '1000'
+  answer: 3
+  explanation: |
+    정답이 무엇이든 음의 로그확률은 $\log V \approx 6.908$이다. 평균도 $\log V$이고 퍼플렉시티는 $e^{\log V} = V = 1000$이다. 매번 1,000개 중 하나를 찍는 불확실성이다.
+    오답 해설: 7은 지수를 씌우기 전 평균 음의 로그확률(약 6.908)을 반올림한 값이다. 5000은 평균이 아니라 예측 수를 곱한 것으로 착각한 값이다. 1은 모든 예측의 확률이 1인, 가장 좋은 모델의 퍼플렉시티다.
+  source:
+    quote: 균등 분포 모델의 퍼플렉시티는 모델이 점수를 내는 칸 수(임베딩 행 수) 151,936과 같다.
+
+- id: ch16-i14
+  rev: 4
+  placement: inline
+  section: 16-9
+  objective: 7
+  type: mcq
+  difficulty: 3
+  prompt: '같은 영어 기사 2,000자를 두 모델로 같은 범위에서 채점했다. 모델 A는 토큰 2,000개(예측 1,999개)에서 퍼플렉시티 3, 모델 B는 토큰 500개(예측 499개)에서 퍼플렉시티 60이었다. 글자당 음의 로그확률로 비교한 결론은? (첫 토큰이 차지한 글자 수의 차이는 무시한다)'
+  choices:
+  - 'A가 낫다: 토큰당 ln 3 ≈ 1.10나트가 B의 ln 60 ≈ 4.09나트보다 작다'
+  - 'A가 낫다: 퍼플렉시티를 토큰당 글자 수로 나누면 A는 3 ÷ 1 = 3, B는 60 ÷ 4 = 15다'
+  - 'B가 낫다: 약 2,043나트 ÷ 2,000자 ≈ 1.02나트로 A의 약 1.10나트보다 작다'
+  - '둘이 같다: 두 모델 모두 글자당 약 1.10나트(ln 3)로 차이가 없다'
+  answer: 2
+  explanation: |
+    퍼플렉시티의 로그에 예측 수를 곱하면 총 음의 로그확률이다. A는 $1999 \times \ln 3 \approx 2196$, B는 $499 \times \ln 60 \approx 2043$나트다. 같은 2,000자로 나누면 B의 글자당 값(약 1.02나트)이 A(약 1.10나트)보다 작으므로 B가 이 기사를 더 잘 예측했다. 토크나이저가 다르면 토큰당 값인 퍼플렉시티를 그대로 비교할 수 없다.
+    오답 해설: ln 3과 ln 60은 토큰당 값이라 토크나이저가 다르면 그대로 비교할 수 없다. A의 퍼플렉시티가 작은 것은 예측 하나가 글자 하나 정도만 맞히면 되기 때문이다. 퍼플렉시티는 로그를 풀어 지수로 올린 값이라 토큰당 글자 수로 나눠도 글자당 값이 되지 않는다. 글자당 환산은 로그 단위(음의 로그확률)의 총합을 글자 수로 나눠서 한다. 같은 글을 채점해도 모델마다 총 음의 로그확률이 다르므로 B도 1.10나트일 이유가 없다.
+  source:
+    quote: 토크나이저가 다른 두 모델의 퍼플렉시티는 그대로 비교할 수 없다.
+  docs: https://huggingface.co/docs/transformers/perplexity
+
+- id: ch16-e01
+  rev: 2
+  placement: end
+  section: 16-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: '토큰 네 개 문장 "나 는 밥 먹다"의 확률을 연쇄 규칙으로 근사 없이 곱으로 썼다. 곱의 마지막(네 번째) 항으로 알맞은 것은?'
+  choices:
+  - '`P(먹다 | 밥)`'
+  - '`P(먹다 | 나, 는, 밥)`'
+  - '`P(먹다)`'
+  - '`P(나, 는, 밥 | 먹다)`'
+  answer: 1
+  explanation: |
+    연쇄 규칙은 각 토큰을 그 앞의 토큰 전부로 조건 지은 확률을 곱한다. 네 번째 토큰 "먹다"의 항은 앞 세 토큰을 모두 조건으로 둔 `P(먹다 | 나, 는, 밥)`이다. 이 등식은 근사 없이 늘 성립한다.
+    오답 해설: `P(먹다 | 밥)`은 바로 앞 하나만 보는 바이그램 근사다. `P(먹다)`는 앞부분과 독립이라고 가정한 근사다. 마지막 보기는 조건의 방향이 거꾸로라 연쇄 규칙의 항이 아니다.
+  source:
+    quote: 근사가 아니라 항상 성립하는 등식이다.
+
+- id: ch16-e02
+  rev: 2
+  placement: end
+  section: 16-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: '토큰 12개 문장을 넣어 `logits (1, 12, V)`를 얻었다. 이 문장의 7번째 토큰(인덱스 6)을 모델이 얼마나 잘 맞혔는지 보려면 `logits[0, ____]`의 확률에서 그 토큰의 칸을 읽는다. 빈칸에 들어갈 정수(0부터 센 위치)는?'
+  answer: ["5"]
+  explanation: |
+    한 칸 밀기로 학습했으므로 위치 i의 로짓은 토큰 i+1의 점수다. 인덱스 6인 토큰은 위치 5의 로짓이 예측한다. 위치 6의 로짓으로 읽으면 한 칸 어긋난 계산이 되어, 오류 없이 엉뚱한 값이 나온다.
+  source:
+    quote: 위치 i의 로짓은 토큰 i+1에 대한 점수
+
+- id: ch16-e03
+  rev: 2
+  placement: end
+  section: 16-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: '한글과 영문만 든 같은 말뭉치로 토크나이저 두 개를 만들었다. A는 글자에서 시작한 BPE, B는 UTF-8 바이트에서 시작한 BPE다. 말뭉치에 없던 글자 "뷁"과 "🦖"가 든 문장을 넣으면 어떻게 되나?'
+  choices:
+  - 'A와 B 모두 두 글자를 `<unk>`로 바꾼다. 말뭉치에 없던 글자는 어떤 BPE도 나눌 수 없다'
+  - 'A는 두 글자를 비슷한 한글 글자로 바꾸고, B는 두 글자를 공백 토큰으로 바꾸어 넣는다'
+  - 'B만 `<unk>`가 필요하다. 바이트는 글자보다 작아서 처음 보는 바이트 조합을 나타낼 수 없다'
+  - 'A는 두 글자에 `<unk>`가 필요하지만, B는 두 글자를 바이트 조각들로 나눠 되돌릴 수도 있다'
+  answer: 3
+  explanation: |
+    글자에서 시작한 BPE의 처음 어휘는 말뭉치에 나온 글자뿐이라 "뷁"·"🦖"를 나타낼 조각이 없어 `<unk>`가 필요하다. 바이트에서 시작한 BPE는 처음 어휘에 바이트 256개가 모두 있으므로, 어떤 글자도 UTF-8 바이트 조각으로 나눌 수 있고 전체를 `decode`하면 원래 글자로 돌아온다. 대신 토큰 수가 늘어난다.
+    오답 해설: 바이트 단위 BPE는 처음 보는 글자도 나눌 수 있다. 토크나이저는 글자를 비슷한 글자나 공백으로 바꾸지 않는다. 처음 보는 글자라도 바이트는 0~255 중 하나라 바이트 어휘로 늘 나타낼 수 있다.
+  source:
+    quote: 처음 보는 글자도 최소한 바이트 조각으로는 나눌 수 있고, `<unk>`가 필요 없다.
+
+- id: ch16-e04
+  rev: 1
+  placement: end
+  section: 16-3
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 서브워드 토크나이저를 쓰면 "친구가", "선생님을"처럼 조사가 붙은 한국어 단어에서 조사는 늘 앞말과 다른 토큰으로 떨어진다.
+  answer: false
+  explanation: |
+    BPE는 말뭉치에서 자주 붙어 나온 쌍을 합칠 뿐, 단어와 조사의 경계를 알지 못한다. 원고의 손계산에서는 "학교에"가 조사까지 한 토큰이 되었고, Qwen은 "철수가"를 `철`·`수가`로 나눠 조사 `가`가 앞 음절에 붙었다. 조사가 떨어지는 경우가 많은 것은 Qwen이 한국어를 대부분 음절 단위로 자르기 때문이다.
+  source:
+    quote: 서브워드가 조사 문제를 모두 해결하지는 않는다.
+
+- id: ch16-e05
+  rev: 1
+  placement: end
+  section: 16-4
+  objective: 3
+  type: predict
+  difficulty: 3
+  prompt: 출력 층이 입력 임베딩 표를 그대로 다시 쓰는(가중치를 공유하는) 작은 모델의 매개변수 메모리를 float32 기준 바이트로 센다. 아래 코드의 출력은?
+  code: |
+    from torch import nn
+    emb = nn.Embedding(1000, 64)
+    head = nn.Linear(64, 1000, bias=False)
+    head.weight = emb.weight                     # 입력 임베딩 표를 출력 층에 다시 쓴다
+    model = nn.Sequential(emb, head)
+    n = sum(p.numel() for p in model.parameters())
+    print(n * 4)
+  choices:
+  - '512000'
+  - '64000'
+  - '256000'
+  - '128000'
+  answer: 2
+  explanation: |
+    두 층이 같은 텐서 `(1000, 64)`를 쓰므로 `parameters()`는 그것을 한 번만 돌려준다. 매개변수는 64,000개이고 float32는 4바이트라 256,000바이트다. Qwen의 494,032,768개도 같은 방식으로 셌고, 출력 층을 따로 세지 않는다.
+    오답 해설: 512,000은 공유된 표를 두 번 센 값이다. 64,000은 바이트가 아니라 매개변수 개수다. 128,000은 2바이트 자료형(float16)으로 계산한 값이다.
+  source:
+    quote: 두 층이 같은 텐서이므로 `model.parameters()`는 한 번만 센다.
+
+- id: ch16-e06
+  rev: 1
+  placement: end
+  section: 16-6
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 다음 토큰 확률이 큰 순서로 `[0.90, 0.04, 0.03, 0.02, 0.01]`이다. top-k = 3과 top-p = 0.8을 각각 따로 적용할 때 맞는 설명은?
+  choices:
+  - top-k는 3개, top-p는 1개를 남긴다. top-p는 분포가 뾰족하면 적게 남긴다
+  - 둘 다 3개를 남긴다. 누적합 0.97까지가 두 방법의 공통 경계다
+  - top-k는 3개를 남기고, top-p는 누적합이 0.8 이하인 토큰이 없어 0개를 남긴다
+  - top-k는 3개를 남기지만 확률 합이 0.97이라 다시 정규화하지 않는다
+  answer: 0
+  explanation: |
+    top-k는 분포와 관계없이 늘 k개를 남긴다. top-p는 누적합이 처음 p 이상이 되는 토큰까지 남기는데, 첫 토큰만으로 0.90이라 1개만 남는다. 같은 p라도 분포가 납작하면 많이 남는다.
+    오답 해설: top-p의 경계는 분포에 따라 달라지므로 top-k와 같을 이유가 없다. 경계를 넘는 토큰을 포함하므로 top-p가 0개를 남기는 일은 없다. 잘라 낸 뒤에는 남은 토큰끼리 합이 1이 되게 다시 정규화한다.
+  source:
+    quote: 분포가 뾰족하면 몇 개만, 납작하면 많이 남는다.
+
+- id: ch16-e07
+  rev: 1
+  placement: end
+  section: 16-6
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 로짓 `[3.0, 1.0, 0.0]`에 온도 0.5와 2를 각각 적용해 $\mathrm{softmax}(z / T)$로 확률을 구했다. 맞는 설명은?
+  choices:
+  - 두 온도 모두 첫 토큰이 1등이고, 1등의 확률은 온도 2에서 더 크다
+  - 온도 0.5에서는 로짓 차이가 커져 셋째 토큰이 1등으로 바뀐다
+  - 두 온도 모두 첫 토큰이 1등이고, 1등의 확률은 온도 0.5에서 더 크다
+  - 온도 2에서는 세 토큰의 확률이 정확히 1/3씩으로 같아진다
+  answer: 2
+  explanation: |
+    온도 0.5는 로짓을 `[6, 2, 0]`으로, 온도 2는 `[1.5, 0.5, 0]`으로 바꾼다. 차이가 커지면 분포가 뾰족해져 1등의 확률이 커지고(약 0.98), 차이가 줄면 납작해진다(약 0.63). 온도는 양수로 나누는 것이라 순서는 그대로다.
+    오답 해설: 1등의 확률이 커지는 쪽은 낮은 온도다. 온도는 순서를 바꾸지 않는다. 온도가 커질수록 균등 분포에 가까워질 뿐, 유한한 온도 2에서 정확히 같아지지는 않는다.
+  source:
+    quote: 온도는 순서를 바꾸지 않는다.
+
+- id: ch16-e08
+  rev: 2
+  placement: end
+  section: 16-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: '그리디 생성 루프의 한 바퀴를 코드로 썼다. `ids`가 `(1, L)`일 때, 앞부분 전체를 보고 고른 다음 토큰이 위치 L에 붙어 `(1, L + 1)`이 되는 코드는?'
+  choices:
+  - '`nxt = model(input_ids=ids).logits[0].argmax(dim=-1).reshape(1, -1)` 뒤 `ids = torch.cat([ids, nxt], dim=1)`'
+  - '`nxt = model(input_ids=ids[:, -1:]).logits[0, -1].argmax().reshape(1, 1)` 뒤 `ids = torch.cat([ids, nxt], dim=1)`'
+  - '`nxt = model(input_ids=ids).logits[0, -1].argmax().reshape(1, 1)` 뒤 `ids = torch.cat([nxt, ids], dim=1)`'
+  - '`nxt = model(input_ids=ids).logits[0, -1].argmax().reshape(1, 1)` 뒤 `ids = torch.cat([ids, nxt], dim=1)`'
+  answer: 3
+  explanation: |
+    지금까지의 토큰 전체를 넣고, 다음 토큰의 점수인 마지막 위치 로짓 `[0, -1]`에서 하나를 고른 뒤, 뒤에 붙인다(`torch.cat([ids, nxt], dim=1)`). 한 바퀴에 토큰이 하나 늘어난다.
+    오답 해설: 모든 위치에서 argmax를 하면 이미 있는 토큰들의 예측 L개가 한꺼번에 붙어 `(1, 2L)`이 된다. 마지막 토큰 하나만 넣으면(캐시 없이) 앞부분을 보지 못한 예측이 된다. `torch.cat([nxt, ids])`는 고른 토큰을 맨 앞에 붙인다.
+  source:
+    quote: ③ 그 토큰을 뒤에 붙인 뒤, ④ 멈출 조건이 아니면 ①로 돌아간다.
+
+- id: ch16-e09
+  rev: 2
+  placement: end
+  section: 16-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: '사용자 질문 하나를 담은 `messages`로 Qwen 토크나이저의 `apply_chat_template(messages, tokenize=False)`를 두 번 불렀다. S1은 `add_generation_prompt=False`, S2는 `True`로 만든 문자열이다. `S2[len(S1):]`의 값과 그 쓰임으로 맞는 것은?'
+  choices:
+  - '`"<|im_end|>"`: 사용자 차례를 닫아 모델이 질문을 이어 쓰지 않게 한다'
+  - '`"<|im_start|>assistant\n"`: 모델이 이 뒤에 도우미의 답을 이어 쓰게 한다'
+  - '`"<|im_start|>system\n…"`: 기본 시스템 문장을 붙여 모델에 역할을 알린다'
+  - '`""`(빈 문자열): 이 옵션은 토큰 ID로 만들 때만 효과가 있는 설정이다'
+  answer: 1
+  explanation: |
+    `add_generation_prompt=True`는 문자열 끝에 도우미 차례의 시작 `<|im_start|>assistant` 줄을 더한다. 모델은 이 뒤를 이어 써서 답을 만든다. 원고에서 두 문자열의 차이가 정확히 `'<|im_start|>assistant\n'`이었다.
+    오답 해설: 사용자 차례를 닫는 `<|im_end|>`는 옵션과 관계없이 S1에도 들어 있다. 기본 시스템 문장도 옵션과 관계없이 템플릿이 맨 앞에 넣는다. 이 옵션은 문자열을 만들 때도 효과가 있어 빈 문자열이 아니다.
+  source:
+    quote: 마지막 줄 `<|im_start|>assistant`는 `add_generation_prompt=True`가 붙인 것이다.
+  docs: https://huggingface.co/docs/transformers/chat_templating
+
+- id: ch16-e10
+  rev: 2
+  placement: end
+  section: 16-9
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: '한 모델로 두 문장을 채점했더니 (가) "물은 100도에서 언다."는 퍼플렉시티 25, (나) "물은 0도에서 언다."는 40이었다. 맞는 해석은?'
+  choices:
+  - '이 모델에게 (가)가 더 예측하기 쉬운 글이라는 것이고, 사실 여부는 따로 확인한다'
+  - '(가)가 더 낮으므로, 이 모델이 아는 지식으로는 (가)를 사실로 보아도 된다'
+  - '두 문장 모두 어휘 크기보다 훨씬 낮으므로, 둘 다 모델이 사실로 아는 내용이다'
+  - '두 문장의 토큰 수가 다를 수 있으므로, 같은 모델로 잰 두 값도 비교할 수 없다'
+  answer: 0
+  explanation: |
+    퍼플렉시티는 모델이 그 글의 다음 토큰들에 준 확률을 평균해 잴 뿐, 사실성은 재지 않는다. 원고에서도 틀린 문장 "한글을 만든 왕은 김종일입니다."가 맞는 문장보다 퍼플렉시티가 낮았다. 물은 0도에서 언다.
+    오답 해설: 퍼플렉시티가 낮다고 사실이 되지 않는다. 어휘 크기보다 낮다는 것은 균등 분포보다 낫다는 뜻일 뿐이다. 같은 모델(같은 토크나이저)로 여러 글이 얼마나 자연스러운지 비교하는 것은 퍼플렉시티의 쓰임이다. 토크나이저가 다른 모델끼리의 비교와 혼동하지 않는다.
+  source:
+    quote: 퍼플렉시티가 낮은 모델이 쓴 답이 사실이라는 보장은 없고, 질문에 쓸모 있는 답이라는 보장도 없다.
+
+- id: ch16-e11
+  rev: 2
+  placement: end
+  section: 16-12
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: '서술형 답안을 작은 LLM으로 채점하는 스크립트를 같은 PC에서 다시 돌려도 같은 결과가 나와야 한다. 모델의 `generation_config`는 `do_sample=True, temperature=0.7, top_p=0.8, repetition_penalty=1.05`다. 시드는 따로 정하지 않는다. 목적에 맞는 호출은?'
+  choices:
+  - '`model.generate(**enc, temperature=0.0, repetition_penalty=1.0)`'
+  - '`model.generate(**enc, top_p=1.0, repetition_penalty=1.0)`'
+  - '`model.generate(**enc, temperature=0.1, top_p=0.5)`'
+  - '`model.generate(**enc, do_sample=False, repetition_penalty=1.0)`'
+  answer: 3
+  explanation: |
+    같은 입력에 늘 같은 답이 필요하면 `do_sample=False`로 그리디를 쓴다. 시드 없이도 결정적이다. 반복 벌점도 1.0으로 적어 두면 모델의 기본값에 기대지 않으므로, 다른 모델로 바꾸거나 직접 만든 루프와 비교할 때도 같은 조건이 된다.
+    오답 해설: `do_sample`의 기본값 `True`가 남은 채 `temperature=0.0`을 주면 `ValueError`가 난다. `top_p=1.0`은 top-p만 끌 뿐 샘플링은 그대로라, 시드가 없으면 실행마다 결과가 달라질 수 있다. 낮은 온도와 작은 top-p는 다양성을 줄이지만 여전히 샘플링이라 같은 결과가 보장되지 않는다.
+  source:
+    quote: 그리디(`do_sample=False`)와 기본값 무력화(`repetition_penalty=1.0` 등)를 명시
