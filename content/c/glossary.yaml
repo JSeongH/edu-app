@@ -18,3 +18,7 @@
 - {term: 논리 연산자, english: logical operator, defined_in: ch02}
 - {term: 단락 평가, english: short-circuit evaluation, defined_in: ch02}
 - {term: 조건문, english: conditional statement, defined_in: ch02}
+- {term: 반복문, english: loop, defined_in: ch03}
+- {term: 반복, english: iteration, defined_in: ch03}
+- {term: 종료 조건, english: termination condition, defined_in: ch03}
+- {term: 누적, english: accumulation, defined_in: ch03}

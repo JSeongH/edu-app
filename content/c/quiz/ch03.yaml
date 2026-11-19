@@ -1,0 +1,207 @@
+- id: ch03-i01
+  rev: 1
+  placement: inline
+  section: '3-1'
+  objective: 1
+  type: mcq
+  prompt: "`n`이 5다. `while (n > 2)`의 본문에서 `n = n - 2`를 실행한다. 조건이 거짓이 되는 검사에 쓰이는 `n`은 얼마인가?"
+  choices: ["`1`", "`2`", "`3`"]
+  answer: 0
+  explanation: "5와 3에서는 조건이 참이다. 3에서 2를 빼면 1이 되고, 다음 검사에서 `1 > 2`는 거짓이다."
+  source:
+    quote: "조건이 참이면 본문을 실행하고, 본문이 끝나면 조건을 다시 검사한다."
+- id: ch03-i02
+  rev: 1
+  placement: inline
+  section: '3-2'
+  objective: 1
+  type: blank
+  prompt: "`total`이 8이고 `n`이 5일 때 `total = total + n`을 한 번 실행한다. 새 `total`을 정수로 적는다."
+  answer: ["13"]
+  explanation: "이전 합 8에 현재 값 5를 더한 13을 `total`에 저장한다."
+  source:
+    quote: "`total = total + n`은 오른쪽에서 이전 `total`과 현재 `n`을 더한 뒤 왼쪽 `total`에 새 합을 저장한다."
+- id: ch03-i03
+  rev: 1
+  placement: inline
+  section: '3-3'
+  objective: 2
+  type: mcq
+  prompt: "`for (n = 1; n < 8; n = n + 3)`의 본문에서는 `n`을 출력한다. 7을 출력한 직후에는 무엇을 실행하는가?"
+  choices: ["`n = 1`", "`n < 8` 검사", "`n = n + 3`"]
+  answer: 2
+  explanation: "본문 뒤의 갱신으로 `n`은 10이 된다. 그 뒤 `10 < 8`을 검사하고 반복을 끝낸다."
+  source:
+    quote: "본문이 끝나면 `n = n + 2`를 실행한 뒤 조건을 다시 검사한다."
+- id: ch03-i04
+  rev: 1
+  placement: inline
+  section: '3-4'
+  objective: 3
+  type: ox
+  prompt: "`n`이 9일 때 `do { n = n + 2; } while (n < 9);`를 실행하면 본문은 0번 실행된다."
+  answer: false
+  explanation: "본문에서 `n`이 먼저 11이 된다. 첫 검사인 `11 < 9`에서 거짓이므로 본문은 한 번 실행된다."
+  source:
+    quote: "`do while`은 본문을 먼저 실행한 뒤 조건을 검사한다."
+- id: ch03-e01
+  rev: 1
+  placement: end
+  section: '3-1'
+  objective: 1
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int n = 8;
+        int steps = 0;
+
+        while (n > 3) {
+            n = n - 2;
+            steps = steps + 1;
+        }
+        printf("%d %d\n", n, steps);
+        return 0;
+    }
+  choices: ["4 2", "2 3", "3 3"]
+  answer: 1
+  explanation: "검사에 쓰이는 `n`은 8, 6, 4, 2 순서다. 앞의 세 검사만 참이어서 `steps`는 3이다."
+  source:
+    quote: "조건이 참이면 본문을 실행하고, 본문이 끝나면 조건을 다시 검사한다."
+- id: ch03-e02
+  rev: 1
+  placement: end
+  section: '3-3'
+  objective: 2
+  type: blank
+  prompt: "`for (n = 2; n < 10; n = n + 3)`의 본문은 `n`을 바꾸지 않는다. 본문 실행 횟수를 정수로 적는다."
+  answer: ["3"]
+  explanation: "`n`이 2, 5, 8일 때 본문을 실행한다. 다음 값 11은 10보다 작지 않으므로 멈춘다."
+  source:
+    quote: "본문이 끝나면 `n = n + 2`를 실행한 뒤 조건을 다시 검사한다."
+- id: ch03-e03
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 3
+  type: ox
+  prompt: "`for (n = 5; n < 5; n = n + 1)`에서는 초기화는 실행되고 본문과 갱신식은 건너뛴다."
+  answer: true
+  explanation: "`n = 5`를 실행한 다음 `5 < 5`를 검사한다. 거짓이므로 본문으로 들어가지 않고 갱신식에도 도달하지 않는다."
+  source:
+    quote: "처음 검사부터 거짓이면 `while`과 `for`의 본문은 0번 실행된다."
+- id: ch03-e04
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 3
+  type: mcq
+  prompt: "`n`이 6에서 2씩 줄어든다. 본문에서 6, 4, 2를 출력한 뒤 끝내려면 어떤 조건이 맞는가?"
+  choices: ["`n > 2`", "`n >= 0`", "`n >= 2`"]
+  answer: 2
+  explanation: "2를 포함하고 다음 값 0을 제외해야 한다. `n > 2`는 2를 빼고 `n >= 0`은 0까지 포함한다."
+  source:
+    quote: "반복문을 쓰고 나면 시작값, 마지막으로 처리할 값, 그다음 검사에 쓸 값을 적는다."
+- id: ch03-e05
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 1
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int n = 2;
+        int total = 0;
+
+        while (n < 6) {
+            total = total + n;
+            n = n + 2;
+        }
+        printf("%d %d\n", total, n);
+        return 0;
+    }
+  choices: ["6 6", "12 8", "6 4"]
+  answer: 0
+  explanation: "2와 4를 더한다. 두 번째 본문 뒤 `n`은 6이 된다. `6 < 6`이 거짓이어서 6은 합에 더하지 않는다."
+  source:
+    quote: "본문은 `n`을 늘리기 전에 현재 `n`을 한 번 더한다."
+- id: ch03-e06
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 3
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        int boxes = 2;
+
+        do {
+            boxes = boxes + 2;
+        } while (boxes < 5);
+
+        printf("%d\n", boxes);
+        return 0;
+    }
+  choices: ["4", "5", "6"]
+  answer: 2
+  explanation: "첫 실행 뒤 4는 5보다 작아 다시 실행한다. 두 번째 실행 뒤 6은 5보다 작지 않으므로 6을 출력한다."
+  source:
+    quote: "`do while`은 본문을 먼저 실행한 뒤 조건을 검사한다."
+- id: ch03-e07
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 3
+  type: mcq
+  prompt: "`n`이 1이다. `while (n < 4)`의 본문에서 `n`을 출력하고 `n = 1`을 실행한다. 1, 2, 3을 출력한 뒤 끝내려면 어떤 줄로 바꿔야 하는가?"
+  choices: ["`n = n + 1`", "`n = n + 2`", "`n = 4`"]
+  answer: 0
+  explanation: "1씩 늘리면 1, 2, 3을 출력한 뒤 4에서 멈춘다. 2씩 늘리면 2를 건너뛰고 4를 바로 대입하면 2와 3을 건너뛴다."
+  source:
+    quote: "조건이 계속 참이면 반복이 끝나지 않는다."
+- id: ch03-e08
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 1
+  type: mcq
+  prompt: "`total`을 0으로 시작해 5를 더하고 다음 반복에서 7을 더한다. 각 반복에서 `total = n`을 썼다면 마지막 `total`은 무엇인가?"
+  choices: ["`12`", "`7`", "`0`"]
+  answer: 1
+  explanation: "`total = n`은 이전 합을 현재 값으로 덮어쓴다. 두 번째에 7을 저장한다. `total = total + n`을 쓰면 12를 얻는다."
+  source:
+    quote: "`total = total + n`은 오른쪽에서 이전 `total`과 현재 `n`을 더한 뒤 왼쪽 `total`에 새 합을 저장한다."
+- id: ch03-e09
+  rev: 1
+  placement: end
+  section: '3-5'
+  objective: 3
+  type: blank
+  prompt: "추적 표의 합 계산에서 조건만 `n < 3`으로 바꾼다. 반복문이 끝났을 때 `total`을 정수로 적는다."
+  answer: ["3"]
+  explanation: "`n`이 1과 2일 때만 더한다. `n`이 3인 검사에서 바로 멈추므로 합은 3이다."
+  source:
+    quote: "3-2에서 비교를 `n < 3`으로 바꾸면 어느 검사에서 멈추는지 표시한다."
+- id: ch03-e10
+  rev: 1
+  placement: end
+  section: '3-6'
+  objective: 4
+  type: mcq
+  prompt: "문제 03을 완성한 뒤 `(first, last)`를 `(1, 2)`로 설정한다. 마지막에 출력되는 한 줄은 무엇인가?"
+  choices: ["`rows=1`", "`rows=2`", "`2 4`"]
+  answer: 1
+  explanation: "1과 2의 제곱을 각각 한 줄씩 출력하고 마지막에 두 행을 셌다는 `rows=2`를 출력한다."
+  source:
+    quote: "문제 03은 본문에서 한 줄씩 출력하고 반복문을 빠져나온 뒤 행 수를 출력한다."
