@@ -7,7 +7,7 @@ import path from 'node:path';
 import { chromium } from '@playwright/test';
 import { subjectFromEnv } from './subjects.mjs';
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:4321';
+const BASE = process.env.BASE_URL ?? `http://localhost:${process.env.EDU_PORT || '4321'}`;
 const subject = subjectFromEnv();
 const OUT = path.resolve('../review/tmp/pdf');
 if (!fs.existsSync(`dist/print/${subject}`)) {
