@@ -554,7 +554,8 @@ assert p9.startswith("<|im_start|>system\\n"), "Qwen 템플릿은 기본 시스�
 a9 = ask(q9)
 assert isinstance(a9, str) and a9.strip(), "생성한 답을 문자열로 return 하세요"
 assert "<|im_end|>" not in a9 and "<|im_start|>" not in a9, "skip_special_tokens=True로 특수 토큰을 뺍니다"
-assert q9 not in a9 and "system" not in a9, "입력 부분을 빼고 새로 생성한 부분만 decode합니다"
+assert not a9.startswith("<|im_start|>") and not a9.startswith("system"), "입력 부분을 빼고 새로 생성한 부분만 decode합니다"
+assert len(tok(a9)["input_ids"]) <= 40 + 2, "새로 생성한 토큰(최대 max_new_tokens개)만 decode합니다"
 print(repr(a9))
 print("통과(형식만 점검. 답이 사실인지는 직접 확인해 보세요)")
 """),
@@ -626,7 +627,7 @@ print(f"예측 {n10}, 평균 {mean10:.4f}, PPL {ppl10:.1f}, 글자당 {c10:.3f}�
 """ + f"""check("q10", q10, "{H('GSCR')}")
 """),
 ("sol", """
-1. 퍼플렉시티는 평균 음의 로그확률의 지수이고, transformers의 `labels=` 손실이 바로 그 평균이다. Qwen은 시작 토큰이 없어 첫 토큰을 채점하지 않으므로 예측 수는 토큰 수 − 1이다. 균등 분포 모델의 퍼플렉시티는 어휘 크기 V이고, 낮을수록 그 글을 잘 예측한 것이다. 다만 사실성이나 유용성은 재지 않는다.
+1. 퍼플렉시티는 평균 음의 로그확률의 지수이고, transformers의 `labels=` 손실이 바로 그 평균이다. Qwen은 시작 토큰이 없어 첫 토큰을 채점하지 않으므로 예측 수는 토큰 수 − 1이다. 균등 분포 모델의 퍼플렉시티는 모델이 점수를 내는 칸 수 V(임베딩 행 수)이고, 낮을수록 그 글을 잘 예측한 것이다. 다만 사실성이나 유용성은 재지 않는다.
 2. 토큰당 평균은 분모가 토크나이저에 달려 있어, 토크나이저가 다른 모델끼리는 그대로 비교할 수 없다. 같은 글을 같은 범위로 채점해 글자 수(또는 바이트 수)로 나누면 분모가 토크나이저와 무관해진다.
 3. (a) 같은 입력에 같은 답 → `G`(모델의 `generation_config`가 반복 벌점 등을 켜 둘 수 있으므로 명시한다). (b) 다양한 문장 → `S`. (c) 토크나이저가 다르다 → `C`. (d) 사실을 정확히 → `R`(확률이 높은 글이 사실은 아니다, 17장).
 """),

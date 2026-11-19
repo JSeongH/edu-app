@@ -1296,8 +1296,8 @@
   "hash": "d52143055985a265"
  },
  "ch16-i07": {
-  "rev": 2,
-  "hash": "ec4a0b36263a1b8a"
+  "rev": 3,
+  "hash": "a954401d02c4a14b"
  },
  "ch16-i08": {
   "rev": 1,
@@ -1308,8 +1308,8 @@
   "hash": "dc0ebea5e1de5910"
  },
  "ch16-i10": {
-  "rev": 2,
-  "hash": "2bd1049a63d4e8c5"
+  "rev": 3,
+  "hash": "d31034c10b659ba5"
  },
  "ch16-i11": {
   "rev": 2,
@@ -1324,7 +1324,7 @@
   "hash": "797425b826b8d6e1"
  },
  "ch16-i14": {
-  "rev": 2,
-  "hash": "f71b76bffb1eccdb"
+  "rev": 3,
+  "hash": "8a15497c4bdc7ced"
  }
 }
