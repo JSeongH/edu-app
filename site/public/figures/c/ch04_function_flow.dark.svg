@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 318" role="img" aria-labelledby="title desc">
+  <title id="title">main에서 add_one을 호출하고 반환값을 받는 과정</title>
+  <desc id="desc">main과 add_one은 각 블록에서 자기 n을 사용한다. main의 n은 4다. main에서 add_one을 호출하면 값 4가 매개변수 n에 전달된다. add_one은 자기 n에 5를 저장하고 그 값을 돌려준다. main은 반환값 5로 result를 초기화한다.</desc>
+  <rect width="364" height="318" rx="16" fill="#232a35"/>
+  <g stroke="#e2e8f0" stroke-width="2">
+    <rect x="16" y="14" width="332" height="104" rx="8" fill="#1e3a5f"/>
+    <rect x="16" y="200" width="332" height="104" rx="8" fill="#1c4532"/>
+    <path d="M40 118v80m-6-8 6 8 6-8 M324 200v-80m-6 8 6-8 6 8" fill="none" stroke-linejoin="round"/>
+  </g>
+  <g fill="#e2e8f0" font-family="system-ui, Malgun Gothic, sans-serif" font-size="16">
+    <text x="32" y="40" font-weight="700">main 블록</text>
+    <text x="32" y="226" font-weight="700">add_one 블록</text>
+    <text x="54" y="164">인수 값 4</text>
+    <text x="310" y="164" text-anchor="end">반환값 5</text>
+  </g>
+  <g fill="#e2e8f0" font-family="ui-monospace, Consolas, monospace" font-size="16">
+    <text x="32" y="70">n = 4</text>
+    <text x="32" y="96">result = add_one(n)</text>
+    <text x="32" y="256">n = 4</text>
+    <text x="32" y="282">n = n + 1</text>
+    <text x="236" y="96">result = 5</text>
+    <text x="204" y="282">return n</text>
+  </g>
+</svg>

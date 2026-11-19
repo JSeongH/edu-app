@@ -1,0 +1,212 @@
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: '4-1'
+  objective: 1
+  type: mcq
+  prompt: "4-1 예제에서 함수 호출은 어느 것인가?"
+  choices: ["`int square(int number)`와 그 바로 뒤의 블록", "`square(5)`", "`int number`"]
+  answer: 1
+  explanation: "`square(5)`는 인수 5로 함수를 호출한다. 첫 보기는 본문이 있는 함수 정의다. `int number`는 매개변수 선언이다."
+  source:
+    quote: "`square(3)`과 같이 함수 이름 뒤의 괄호에 인수(argument)를 넣어 함수를 호출한다."
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: '4-2'
+  objective: 2
+  type: blank
+  prompt: "4-2의 `main`에서 `n`의 초기값을 7로 바꾼다. 호출이 끝난 뒤 `main`의 `n` 값을 정수로 적는다."
+  answer: ["7"]
+  explanation: "`add_one`이 전달받은 7을 8로 바꾸는 곳은 자기 매개변수다. `main`의 `n`은 7이다."
+  source:
+    quote: "함수 안에서 매개변수에 새 값을 대입해도 호출한 쪽의 정수 변수는 그대로다."
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: '4-4'
+  objective: 3
+  type: ox
+  prompt: "4-4 예제의 `main`에서 `if`의 닫는 중괄호 뒤에 있는 `printf`에서 `bonus`를 사용할 수 있다."
+  answer: false
+  explanation: "`bonus`를 선언한 `if` 블록이 끝나므로 그 뒤에서는 이름을 사용할 수 없다. `printf`는 바깥 블록에 선언한 `score`를 쓴다."
+  source:
+    quote: "`bonus`의 스코프는 `if` 블록을 닫는 중괄호에서 끝난다."
+- id: ch04-i04
+  rev: 1
+  placement: inline
+  section: '4-5'
+  objective: 1
+  type: mcq
+  prompt: "아래쪽에 정의한 `int triple(int n)`을 `main`에서 호출한다. `main` 위에 어떤 선언을 적는가?"
+  choices: ["`int triple(void);`", "`int triple(int);`", "`void triple(int);`"]
+  answer: 1
+  explanation: "`int triple(int);`은 정수 매개변수 하나와 정수 반환형을 명시한다. 괄호의 `void`는 매개변수가 없다는 뜻이다. 맨 앞의 `void`는 반환형이 `int`인 정의와 맞지 않는다."
+  source:
+    quote: "원형의 매개변수 이름은 생략할 수 있다."
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int reduce(int amount)
+    {
+        amount = amount - 3;
+        return amount;
+    }
+
+    int main(void)
+    {
+        int amount = 8;
+        int left = reduce(amount);
+
+        printf("%d %d\n", amount, left);
+        return 0;
+    }
+  choices: ["5 5", "8 8", "8 5"]
+  answer: 2
+  explanation: "`reduce`는 매개변수의 값 8을 5로 바꿔 반환한다. `main`의 `amount`는 8이고 `left`는 5다. `5 5`는 호출한 쪽 변수에도 대입됐다고 본 경우고, `8 8`은 반환값에 3을 빼기 전의 값을 쓴 경우다."
+  source:
+    quote: "함수 안에서 매개변수에 새 값을 대입해도 호출한 쪽의 정수 변수는 그대로다."
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 2
+  type: mcq
+  prompt: "매개변수가 `int start, int end`인 `gap`을 `gap(2 + 3, 8)`로 호출한다. 본문에서 처음의 `(start, end)`는 무엇인가?"
+  choices: ["`(5, 8)`", "`(8, 5)`", "`(2, 3)`"]
+  answer: 0
+  explanation: "첫 인수 `2 + 3`을 평가한 값 5는 `start`에, 둘째 인수 8은 `end`에 전달된다. `(8, 5)`는 두 위치를 바꾼 경우다. `(2, 3)`은 덧셈식을 두 인수로 나눈 경우다."
+  source:
+    quote: "매개변수가 두 개라면 첫 인수의 값은 첫 매개변수에, 둘째 인수의 값은 둘째 매개변수에 전달된다."
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 2
+  type: ox
+  prompt: "`int main(void)`에서 괄호 안의 `void`는 `main`에 매개변수가 없다는 뜻이다."
+  answer: true
+  explanation: "괄호 안의 `void`는 매개변수가 없음을 나타낸다. 맨 앞의 `int`가 반환형이다."
+  source:
+    quote: "괄호 안의 `void`는 매개변수가 없다는 뜻이다."
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int twice(int number)
+    {
+        return 2 * number;
+    }
+
+    int main(void)
+    {
+        int number = 6;
+        int result = twice(number + 1) + 2;
+
+        printf("result=%d\n", result);
+        return 0;
+    }
+  choices: ["result=14", "result=16", "result=18"]
+  answer: 1
+  explanation: "`twice`에 인수의 값 7을 전달한다. 호출식의 값 14에 바깥의 2를 더해 16을 얻는다. 14는 반환값에 2를 더하기 전 값이다. 18은 바깥의 2까지 인수에 더한 뒤 곱하는 경우다."
+  source:
+    quote: "돌려준 값이 호출식의 값이 된다."
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 3
+  type: blank
+  prompt: "4-4 예제에서 `if` 블록 안에 `printf`를 넣어 `bonus`를 출력하려고 한다. `bonus`를 선언하기 전과 뒤 중 어디에 넣어야 하는가? ‘전’ 또는 ‘뒤’를 적는다."
+  answer: ["뒤"]
+  explanation: "`bonus`를 선언한 뒤라야 그 이름을 사용할 수 있으며, 값을 출력하려면 초기화까지 끝나야 한다."
+  source:
+    quote: "이 장의 지역 변수는 선언에서 이름이 나타난 직후부터 그 블록을 닫는 중괄호까지 쓸 수 있다."
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 3
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int starting_score(void)
+    {
+        int score = 10;
+        return score;
+    }
+
+    int main(void)
+    {
+        int score = 8;
+        int other = starting_score();
+
+        printf("%d %d\n", other, score);
+        return 0;
+    }
+  choices: ["10 8", "10 10", "8 8"]
+  answer: 0
+  explanation: "`starting_score`가 자기 `score`의 값 10을 반환하므로 `other`는 10이다. 두 함수의 변수가 하나라면 `10 10`으로, `starting_score`가 `main`의 값을 읽는다면 `8 8`로 생각할 수 있다. 각 함수는 자기 블록의 `score`를 사용하므로 두 경우 모두 해당하지 않는다."
+  source:
+    quote: "`base_score`의 `score`와 `main`의 `score`는 서로 다른 변수다."
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: '4-5'
+  objective: 1
+  type: ox
+  prompt: "`main`보다 아래에 함수를 정의해도 `main` 앞에 그 함수의 원형을 두면 `main`에서 호출할 수 있다."
+  answer: true
+  explanation: "호출할 때 원형이 보이므로 컴파일러가 함수 이름과 자료형을 안다. 함수 본문은 `main` 뒤에서 정의할 수 있다."
+  source:
+    quote: "함수 정의를 호출 뒤에 두려면 호출 앞에 원형을 선언한다."
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: '4-5'
+  objective: 1
+  type: mcq
+  prompt: "함수 원형이 `int rectangle_area(int width, int height);`일 때 인수의 개수가 맞는 호출은 무엇인가?"
+  choices: ["`rectangle_area(4)`", "`rectangle_area(2, 3, 4)`", "`rectangle_area(2, 4)`"]
+  answer: 2
+  explanation: "원형에는 두 매개변수가 있으므로 두 인수를 전달한다. 첫 보기는 인수가 하나 부족하고, 두 번째 보기는 하나 더 많다."
+  source:
+    quote: "컴파일러는 원형을 보고 호출에 쓰인 두 인수가 매개변수에 대응하는지 검사할 수 있다."
+- id: ch04-e09
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 2
+  type: blank
+  prompt: "정수 함수 `get_points`가 `return 6;`을 실행한다. `int total = 3 + get_points();`에서 `total`의 초기값을 정수로 적는다."
+  answer: ["9"]
+  explanation: "`get_points()`의 값 6을 3에 더한 뒤 그 결과로 `total`을 초기화한다."
+  source:
+    quote: "돌려준 값이 호출식의 값이 된다."
+- id: ch04-e10
+  rev: 1
+  placement: end
+  section: '4-6'
+  objective: 4
+  type: mcq
+  prompt: "문제 03을 완성한 뒤 `(first, last)`를 `(3, 8)`로 바꾼다. 무엇을 출력하는가?"
+  choices: ["`count=2`", "`count=3`", "`count=6`"]
+  answer: 1
+  explanation: "두 끝값을 포함하면 짝수는 4, 6, 8이다. 2는 끝값 8을 뺀 개수이고, 6은 구간의 모든 정수를 센 개수다."
+  source:
+    quote: "`count_even`에서 `first`와 `last`를 둘 다 포함해 짝수를 센다."

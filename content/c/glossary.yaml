@@ -22,3 +22,9 @@
 - {term: 반복, english: iteration, defined_in: ch03}
 - {term: 종료 조건, english: termination condition, defined_in: ch03}
 - {term: 누적, english: accumulation, defined_in: ch03}
+- {term: 함수, english: function, defined_in: ch04}
+- {term: 매개변수, english: parameter, defined_in: ch04}
+- {term: 반환값, english: return value, defined_in: ch04}
+- {term: 지역 변수, english: local variable, defined_in: ch04}
+- {term: 스코프, english: scope, defined_in: ch04}
+- {term: 함수 원형, english: function prototype, defined_in: ch04}
