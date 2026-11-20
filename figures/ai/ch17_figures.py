@@ -149,7 +149,7 @@ def mean_pool(g):
                                      ec=g.INK, lw=0.8))
     ax.text(xv + cols * cw / 2, top - POOL_L * rh / 2 + 0.4, f"문장 벡터 ({POOL_D},)", ha="center", fontsize=10,
             fontweight="bold", color=g.INK)
-    ax.text(0.2, -0.15, f"패딩까지 {POOL_L}로 나누면(단순 평균) 패딩 칸 수에 따라 값이 달라진다. "
+    ax.text(0.2, -0.15, f"패딩 칸 벡터까지 더해 {POOL_L}로 나누면(단순 평균) 패딩 칸 수에 따라 값이 달라진다. "
                        f"마스크 합({POOL_REAL})으로 나누면 패딩을 몇 칸 붙여도 같다.", fontsize=10, color=g.INK)
     ax.set_ylim(-0.4, 6.1)
     g.save(fig, "ch17_평균풀링")
