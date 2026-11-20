@@ -28,3 +28,7 @@
 - {term: 지역 변수, english: local variable, defined_in: ch04}
 - {term: 스코프, english: scope, defined_in: ch04}
 - {term: 함수 원형, english: function prototype, defined_in: ch04}
+- {term: 배열, english: array, defined_in: ch05}
+- {term: 원소, english: element, defined_in: ch05}
+- {term: 인덱스, english: index, defined_in: ch05}
+- {term: 범위를 벗어난 접근, english: out-of-bounds access, defined_in: ch05}
