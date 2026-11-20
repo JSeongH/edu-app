@@ -176,3 +176,19 @@
 - {term: 대화 템플릿, english: chat template, defined_in: ch16}
 - {term: 환각, english: hallucination, defined_in: ch16}
 - {term: 퍼플렉시티, english: perplexity, defined_in: ch16}
+- {term: 검색 증강 생성, english: retrieval-augmented generation, defined_in: ch17}
+- {term: 청크, english: chunk, defined_in: ch17}
+- {term: 청킹, english: chunking, defined_in: ch17}
+- {term: 겹침, english: overlap, defined_in: ch17}
+- {term: 웹 API, english: web API, defined_in: ch17}
+- {term: JSON, english: JavaScript Object Notation, defined_in: ch17}
+- {term: 평가 세트, english: evaluation set, defined_in: ch17}
+- {term: 상위 k 적중률, english: top-k hit rate, defined_in: ch17}
+- {term: 문장 임베딩, english: sentence embedding, defined_in: ch17}
+- {term: 평균 풀링, english: mean pooling, defined_in: ch17}
+- {term: 접두어, english: prefix, defined_in: ch17}
+- {term: 임베딩 검색, english: embedding search, defined_in: ch17}
+- {term: 밀집 검색, english: dense retrieval, defined_in: ch17}
+- {term: 하이브리드 검색, english: hybrid search, defined_in: ch17}
+- {term: 재순위, english: reranking, defined_in: ch17}
+- {term: 거절, english: refusal, defined_in: ch17}
