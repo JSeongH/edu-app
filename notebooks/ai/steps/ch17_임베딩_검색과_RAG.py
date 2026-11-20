@@ -226,6 +226,7 @@ def hit_rate(ranked, golds, k):
 r3 = [contains_answer(t, ["751"]) for t in ["751년", "1751년", "서기 751", "7510명", "1751년과 751년"]]
 assert r3 == [True, False, True, False, True], f"{r3}. 앞뒤 글자가 숫자가 아닐 때만, 모든 자리를 확인합니다"
 assert contains_answer("해발 1,947.06m", ["1,950", "1,947"]) is True, "허용 목록 중 하나만 있어도 True"
+# 출처: 한국어 위키백과 「한라산」(판 42689884), CC BY-SA 4.0, 청크로 나누고 줄임
 assert contains_answer("두 다리", ["두 사람"]) is False
 ranked3 = [["측우기", "세종", "장영실"], ["세종", "한글날", "훈민정음"], ["제주도", "한라산", "독도"], ["김치", "비빔밥", "제주도"]]
 golds3 = ["측우기", "한글날", "한라산", "판소리"]
@@ -559,6 +560,7 @@ def error_table(retrieved, correct):
 assert grade("[1] 1441년", ["1441"]) is True and grade("14410년", ["1441"]) is False
 assert grade("자료에 없음", None) is True and grade("현대입니다.", None) is False, "자료에 없는 질문은 '자료에 없음'이 정답"
 assert grade("주심 1명과 부심 2명", ["두 사람"]) is False
+# 출처: 한국어 위키백과 「씨름」(판 42447424), CC BY-SA 4.0, 청크로 나누고 줄임
 t10 = error_table([True, True, False, True], [True, False, False, True])
 assert t10 is not None and set(t10) == {(True, True), (True, False), (False, True), (False, False)}, "키 네 개"
 assert t10 == {(True, True): [0, 3], (True, False): [1], (False, True): [], (False, False): [2]}, f"{t10}"
