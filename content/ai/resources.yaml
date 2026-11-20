@@ -38,8 +38,8 @@
 
 - id: ko-wiki-docs
   kind: dataset
-  source: 한국어 위키백과 문서 20~30개(공식 API, 실행 때 받아 EDU_DATA_DIR에 저장)
-  size_mb: 1  # 추정(미확인). 문서를 고른 뒤 실측해 갱신한다
+  source: 한국어 위키백과 문서 25개(공식 API TextExtracts, 실행 때 받아 EDU_DATA_DIR에 저장, revid 기록)
+  size_mb: 0.5  # 실측(2026-11-20): 본문 합계 471,213바이트. 최신 판을 받으므로 받는 날에 따라 조금 다르다
   license: CC BY-SA 4.0 (출처 표시 필요, 저장소에는 넣지 않음)
   check: ko-wiki-docs/docs.jsonl
   used_by: [ch17]
@@ -47,7 +47,8 @@
 - id: e5-small
   kind: hf-model
   source: intfloat/multilingual-e5-small
-  size_mb: 493.3
+  size_mb: 493.3  # 실측 캐시 492MB(설정·토크나이저·safetensors, 2026-11-20)
+  license: MIT (모델 카드 태그와 README, 2026-11-20 설계 검수에서 확인)
   check: intfloat/multilingual-e5-small
   used_by: [ch17]
 
