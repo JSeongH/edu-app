@@ -167,3 +167,43 @@
 - {term: 레이어 정규화, english: layer normalization, defined_in: ch14, forbid: [층 정규화, 레이어정규화]}
 - {term: 피드포워드 층, english: feed-forward layer, defined_in: ch14}
 - {term: 인코더 블록, english: encoder block, defined_in: ch14}
+- {term: 토큰, english: token, defined_in: ch01, taught_in: ch16}
+- {term: 언어 모델, english: language model, defined_in: ch16}
+- {term: 확률의 연쇄 규칙, english: chain rule of probability, defined_in: ch16}
+- {term: 바이그램, english: bigram, defined_in: ch16}
+- {term: 서브워드, english: subword, defined_in: ch16}
+- {term: 토크나이저, english: tokenizer, defined_in: ch16}
+- {term: 바이트 쌍 인코딩, english: byte pair encoding, defined_in: ch16}
+- {term: 바이트 단위 BPE, english: byte-level BPE, defined_in: ch16}
+- {term: 특수 토큰, english: special token, defined_in: ch16}
+- {term: 문맥 길이, english: context length, defined_in: ch16}
+- {term: 디코딩, english: decoding, defined_in: ch16}
+- {term: 그리디 디코딩, english: greedy decoding, defined_in: ch16}
+- {term: 샘플링, english: sampling, defined_in: ch16}
+- {term: 온도, english: temperature, defined_in: ch16}
+- {term: top-k 샘플링, english: top-k sampling, defined_in: ch16}
+- {term: top-p 샘플링, english: top-p sampling, defined_in: ch16}
+- {term: 자기회귀, english: autoregressive, defined_in: ch16}
+- {term: 반복 벌점, english: repetition penalty, defined_in: ch16}
+- {term: 키·값 캐시, english: KV cache, defined_in: ch16}
+- {term: 빔 탐색, english: beam search, defined_in: ch16}
+- {term: 지시 따르기 모델, english: instruction-tuned model, defined_in: ch16}
+- {term: 대화 템플릿, english: chat template, defined_in: ch16}
+- {term: 환각, english: hallucination, defined_in: ch16}
+- {term: 퍼플렉시티, english: perplexity, defined_in: ch16}
+- {term: 검색 증강 생성, english: retrieval-augmented generation, defined_in: ch17}
+- {term: 청크, english: chunk, defined_in: ch17}
+- {term: 청킹, english: chunking, defined_in: ch17}
+- {term: 겹침, english: overlap, defined_in: ch17}
+- {term: 웹 API, english: web API, defined_in: ch17}
+- {term: JSON, english: JavaScript Object Notation, defined_in: ch17}
+- {term: 평가 세트, english: evaluation set, defined_in: ch17}
+- {term: 상위 k 적중률, english: top-k hit rate, defined_in: ch17}
+- {term: 문장 임베딩, english: sentence embedding, defined_in: ch17}
+- {term: 평균 풀링, english: mean pooling, defined_in: ch17}
+- {term: 접두어, english: prefix, defined_in: ch17}
+- {term: 임베딩 검색, english: embedding search, defined_in: ch17}
+- {term: 밀집 검색, english: dense retrieval, defined_in: ch17}
+- {term: 하이브리드 검색, english: hybrid search, defined_in: ch17}
+- {term: 재순위, english: reranking, defined_in: ch17}
+- {term: 거절, english: refusal, defined_in: ch17}
