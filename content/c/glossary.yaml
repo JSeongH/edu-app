@@ -42,3 +42,8 @@
 - {term: 역참조, english: indirection, defined_in: ch07}
 - {term: 널 포인터, english: null pointer, defined_in: ch07}
 - {term: 포인터 산술, english: pointer arithmetic, defined_in: ch07}
+- {term: 구조체, english: structure, defined_in: ch08}
+- {term: 구조체 멤버, english: member, defined_in: ch08}
+- {term: 구조체 태그, english: tag, defined_in: ch08}
+- {term: 열거형, english: enumeration, defined_in: ch08}
+- {term: 열거 상수, english: enumeration constant, defined_in: ch08}
