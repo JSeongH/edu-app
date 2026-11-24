@@ -37,3 +37,8 @@
 - {term: 널 종료, english: null-terminated, defined_in: ch06}
 - {term: 입력 버퍼, english: input buffer, defined_in: ch06}
 - {term: 표준 입력, english: standard input, defined_in: ch06}
+- {term: 포인터, english: pointer, defined_in: ch07}
+- {term: 주소, english: address, defined_in: ch07}
+- {term: 역참조, english: indirection, defined_in: ch07}
+- {term: 널 포인터, english: null pointer, defined_in: ch07}
+- {term: 포인터 산술, english: pointer arithmetic, defined_in: ch07}

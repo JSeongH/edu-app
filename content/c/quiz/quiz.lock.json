@@ -342,5 +342,69 @@
  "ch06-i06": {
   "rev": 1,
   "hash": "7ef9bec653c99e98"
+ },
+ "ch07-e01": {
+  "rev": 1,
+  "hash": "d74f54be8409100e"
+ },
+ "ch07-e02": {
+  "rev": 1,
+  "hash": "abb2d04219c96f1f"
+ },
+ "ch07-e03": {
+  "rev": 1,
+  "hash": "a3254790123bbbe0"
+ },
+ "ch07-e04": {
+  "rev": 1,
+  "hash": "7aa3d80ebb06692f"
+ },
+ "ch07-e05": {
+  "rev": 1,
+  "hash": "d9e22983be0d4f27"
+ },
+ "ch07-e06": {
+  "rev": 1,
+  "hash": "4cfad1441d45b568"
+ },
+ "ch07-e07": {
+  "rev": 1,
+  "hash": "cfafde70b99f05bc"
+ },
+ "ch07-e08": {
+  "rev": 1,
+  "hash": "1bab12d1e8438f7e"
+ },
+ "ch07-e09": {
+  "rev": 1,
+  "hash": "576c3a7176518568"
+ },
+ "ch07-e10": {
+  "rev": 1,
+  "hash": "4a42f2695f253584"
+ },
+ "ch07-i01": {
+  "rev": 1,
+  "hash": "2e6336f989f8ca16"
+ },
+ "ch07-i02": {
+  "rev": 1,
+  "hash": "dc3c865a36eef0c8"
+ },
+ "ch07-i03": {
+  "rev": 1,
+  "hash": "3e598f43179f74b0"
+ },
+ "ch07-i04": {
+  "rev": 1,
+  "hash": "6d068879fd237180"
+ },
+ "ch07-i05": {
+  "rev": 1,
+  "hash": "feba2cb115d69e58"
+ },
+ "ch07-i06": {
+  "rev": 1,
+  "hash": "be8ac3bec8ef10bb"
  }
 }

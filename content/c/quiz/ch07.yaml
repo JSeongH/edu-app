@@ -1,0 +1,225 @@
+- id: ch07-i01
+  rev: 1
+  placement: inline
+  section: '7-1'
+  objective: 1
+  type: mcq
+  prompt: "정수 변수 `score`의 주소를 구하는 식 `&score`의 형식은 무엇인가?"
+  choices: ["`int`", "`int *`", "`char *`"]
+  answer: 1
+  explanation: "`score`는 `int` 객체이므로 그 주소의 형식은 `int`를 가리키는 포인터인 `int *`다."
+  source:
+    quote: "정수 변수 `score`의 주소를 구한 식 `&score`의 자료형은 `int`를 가리키는 포인터다."
+- id: ch07-i02
+  rev: 1
+  placement: inline
+  section: '7-2'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 값을 고른다."
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int value = 6;
+        int *p = &value;
+        *p = *p + 3;
+        printf("%d %d\n", value, *p);
+        return 0;
+    }
+  choices: ["6 9", "9 9", "9 6"]
+  answer: 1
+  explanation: "`p`가 `value`를 가리키므로 `*p`에 3을 더하면 `value`가 9가 되고, 두 출력값은 모두 9다."
+  source:
+    quote: "식에서 `*p`는 포인터가 가리키는 객체를 나타낸다."
+- id: ch07-i03
+  rev: 1
+  placement: inline
+  section: '7-3'
+  objective: 2
+  type: blank
+  prompt: "`int n = 4; int *p = &n; *p = 11;` 실행 뒤 `n`의 값은? 정수로 적는다."
+  answer: ["11"]
+  explanation: "`p`는 `n`을 가리키므로 `*p`에 11을 대입하면 `n`의 값이 바뀐다."
+  source:
+    quote: "`*p`를 읽으면 그 객체의 값을 읽고, `*p`에 대입하면 그 객체의 값이 바뀐다."
+- id: ch07-i04
+  rev: 1
+  placement: inline
+  section: '7-4'
+  objective: 3
+  type: predict
+  prompt: "프로그램이 출력하는 값을 고른다."
+  code: |
+    #include <stdio.h>
+    void set_value(int *p) { *p = 20; }
+    int main(void)
+    {
+        int value = 5;
+        set_value(&value);
+        printf("%d\n", value);
+        return 0;
+    }
+  choices: ["5", "20", "`&value`의 주소"]
+  answer: 1
+  explanation: "호출자가 `value`의 주소를 넘기고 함수가 `*p`를 바꾸므로 호출 뒤 `value`는 20이다."
+  source:
+    quote: "호출할 때 `&score`로 주소를 넘기고, 함수에서는 `int *score`로 그 주소를 받는다."
+- id: ch07-i05
+  rev: 1
+  placement: inline
+  section: '7-5'
+  objective: 2
+  type: mcq
+  prompt: "`int a[3] = {2, 4, 6}; int *p = a;`일 때 `*(p + 1)`의 값은 무엇인가?"
+  choices: ["`2`", "`4`", "`6`"]
+  answer: 1
+  explanation: "`p`는 첫 원소를 가리킨다. `p + 1`은 다음 원소를 가리키므로 그 값을 읽으면 4다."
+  source:
+    quote: "`p[1]`은 `*(p + 1)`과 같은 원소를 나타낸다."
+- id: ch07-i06
+  rev: 1
+  placement: inline
+  section: '7-6'
+  objective: 4
+  type: ox
+  prompt: "포인터가 `NULL`인지 확인하기 전에 `*p`를 읽어도 안전하다."
+  answer: false
+  explanation: "널 포인터는 유효한 객체를 가리키지 않으므로 역참조하기 전에 검사해야 한다."
+  source:
+    quote: "`NULL`을 확인하지 않고 `*target`에 접근하면 안 된다."
+- id: ch07-e01
+  rev: 1
+  placement: end
+  section: '7-1'
+  objective: 1
+  type: mcq
+  prompt: "`int score`의 주소를 저장할 포인터 형식은 무엇인가?"
+  choices: ["`int *`", "`int`", "`char *`"]
+  answer: 0
+  explanation: "포인터가 가리키는 자료형을 맞춰 `double *`로 선언한다."
+  source:
+    quote: "정수 변수 `score`의 주소를 구한 식 `&score`의 자료형은 `int`를 가리키는 포인터다."
+- id: ch07-e02
+  rev: 1
+  placement: end
+  section: '7-2'
+  objective: 2
+  type: mcq
+  prompt: "`int n = 8; int *p = &n;`에서 `p`와 `*p`를 바르게 설명한 것은?"
+  choices: ["둘 다 n의 주소다", "p는 주소이고 *p는 n의 값이다", "p는 n의 값이고 *p는 주소다"]
+  answer: 1
+  explanation: "포인터 변수 p가 주소를 보관하고, 역참조한 *p는 그 주소의 객체를 나타낸다."
+  source:
+    quote: "`p`는 주소를 보관하고 `*p`는 그 주소의 객체다."
+- id: ch07-e03
+  rev: 1
+  placement: end
+  section: '7-3'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 값을 고른다."
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int value = 3;
+        int *p = &value;
+        *p = *p * 2;
+        printf("%d\n", value);
+        return 0;
+    }
+  choices: ["3", "5", "6"]
+  answer: 2
+  explanation: "`*p`와 `value`는 같은 객체를 가리키므로 두 배인 6이 저장된다."
+  source:
+    quote: "`p`가 `score`를 가리키므로 `*p = *p + 5;`는 `score = score + 5;`와 같은 객체를 바꾼다."
+- id: ch07-e04
+  rev: 1
+  placement: end
+  section: '7-4'
+  objective: 3
+  type: ox
+  prompt: "C 함수에 정수 변수 자체를 값으로 전달하면 함수 안의 매개변수 대입이 호출자의 변수를 바꾼다."
+  answer: false
+  explanation: "정수 값을 전달하면 매개변수는 별도 값이다. 호출자 객체를 바꾸려면 주소를 전달하고 포인터를 역참조한다."
+  source:
+    quote: "C 함수의 인수는 값으로 전달된다."
+- id: ch07-e05
+  rev: 1
+  placement: end
+  section: '7-4'
+  objective: 3
+  type: predict
+  prompt: "프로그램이 출력하는 값을 고른다."
+  code: |
+    #include <stdio.h>
+    void add_one(int *p) { *p = *p + 1; }
+    int main(void)
+    {
+        int count = 9;
+        add_one(&count);
+        printf("%d\n", count);
+        return 0;
+    }
+  choices: ["9", "10", "1"]
+  answer: 1
+  explanation: "주소를 받은 함수가 가리키는 객체에 1을 더해 호출자의 count가 10이 된다."
+  source:
+    quote: "호출할 때 `&score`로 주소를 넘기고, 함수에서는 `int *score`로 그 주소를 받는다."
+- id: ch07-e06
+  rev: 1
+  placement: end
+  section: '7-5'
+  objective: 2
+  type: blank
+  prompt: "`int a[3] = {5, 7, 9}; int *p = a;`에서 `p[2]`의 값은? 정수로 적는다."
+  answer: ["9"]
+  explanation: "`p`는 첫 원소를 가리키므로 `p[2]`는 세 번째 원소 `a[2]`를 읽는다."
+  source:
+    quote: "그래서 배열을 함수에 전달하면 함수 매개변수에서 첫 원소를 가리키는 포인터로 다룰 수 있다."
+- id: ch07-e07
+  rev: 1
+  placement: end
+  section: '7-5'
+  objective: 4
+  type: ox
+  prompt: "원소가 세 개인 배열에서 마지막 원소 다음 위치를 가리키는 포인터는 역참조해도 된다."
+  answer: false
+  explanation: "마지막 다음 위치 포인터는 범위를 표시할 수 있지만 원소를 가리키지 않으므로 역참조하면 안 된다."
+  source:
+    quote: "마지막 다음 위치는 범위를 표시하는 용도로만 쓰고 역참조할 수 없다."
+- id: ch07-e08
+  rev: 1
+  placement: end
+  section: '7-6'
+  objective: 4
+  type: mcq
+  prompt: "아직 가리킬 객체가 없는 `int *p`를 안전하게 초기화하는 값은 무엇인가?"
+  choices: ["`NULL`", "`0.0`", "`&NULL`"]
+  answer: 0
+  explanation: "`NULL`은 널 포인터 상수이며, 포인터가 유효한 객체를 가리키지 않음을 나타낸다."
+  source:
+    quote: "아직 가리킬 객체가 없다는 것을 나타낼 때 `NULL`로 초기화한다."
+- id: ch07-e09
+  rev: 1
+  placement: end
+  section: '7-6'
+  objective: 4
+  type: ox
+  prompt: "함수가 끝나 지역 변수의 수명이 종료되어도 그 변수의 주소를 계속 역참조할 수 있다."
+  answer: false
+  explanation: "지역 변수의 수명이 끝난 뒤 그 주소로 객체에 접근할 수 없다."
+  source:
+    quote: "포인터가 가리키던 지역 변수의 수명이 끝난 뒤에도 그 주소를 사용하면 안 된다."
+- id: ch07-e10
+  rev: 1
+  placement: end
+  section: '7-6'
+  objective: 4
+  type: blank
+  prompt: "포인터를 역참조하기 전에 유효한 객체를 가리키는지 확인하는 대표적인 널 포인터 표기는 무엇인가?"
+  answer: ["NULL", "null"]
+  explanation: "`NULL`과 비교해 널 포인터인지 확인하고, 널이 아닐 때만 역참조한다."
+  source:
+    quote: "사용하기 전에 널인지 확인하고, 널이 아닐 때만 역참조한다."
