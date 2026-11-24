@@ -8,7 +8,7 @@
   answer: ["4"]
   explanation: "눈에 보이는 문자 c, a, t 세 칸에 문자열 끝을 표시할 널 문자 한 칸을 더한다."
   source:
-    quote: "문자열 \"cat\"은 눈에 보이는 문자 세 개 뒤에 널 문자 하나가 더 필요하다."
+    quote: "문자열 `\"cat\"`은 눈에 보이는 문자 세 개 뒤에 널 문자 하나가 더 필요하다."
 - id: ch06-i02
   rev: 1
   placement: inline
@@ -20,7 +20,7 @@
   answer: 1
   explanation: "%c는 문자 하나를 출력한다. %s는 널 종료 문자열에 사용한다."
   source:
-    quote: "printf에서 %c는 문자 하나, %s는 널 종료 문자열을 출력한다."
+    quote: "`printf`에서 `%c`는 문자 하나, `%s`는 널 종료 문자열을 출력한다."
 - id: ch06-i03
   rev: 1
   placement: inline
@@ -34,16 +34,17 @@
   source:
     quote: "버퍼 크기, 입력 위치, 입력 흐름을 차례로 인수로 준다."
 - id: ch06-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: '6-4'
-  objective: 3
-  type: ox
-  prompt: "fgets가 NULL을 돌려주면 입력 배열을 문자열로 출력해도 된다."
-  answer: false
-  explanation: "NULL은 읽기 실패를 뜻하므로 입력 결과를 사용하기 전에 실패를 처리해야 한다."
+  objective: 4
+  type: mcq
+  prompt: "strcspn(text, \"\\n\")에서 text가 \"cat\"이면 반환값은 무엇인가?"
+  choices: ["0", "3", "4"]
+  answer: 1
+  explanation: "text에 줄바꿈이 없으므로 strcspn은 널 문자 앞까지의 문자열 길이 3을 반환한다."
   source:
-    quote: "strcspn이 돌려준 인덱스에 널 문자를 쓰면 줄바꿈이 문자열 끝으로 바뀐다."
+    quote: "입력에 줄바꿈이 없으면 이 함수는 기존 문자열의 길이를 돌려준다."
 - id: ch06-i05
   rev: 1
   placement: inline
@@ -54,7 +55,7 @@
   answer: ["\\0", "0"]
   explanation: "줄바꿈 위치에 널 문자를 기록하면 문자열이 그 자리에서 끝난다."
   source:
-    quote: "실제 fgets 입력이 버퍼에 다 들어오지 않으면 줄바꿈이 저장되지 않을 수 있고, 입력의 나머지 부분은 표준 입력에 남는다."
+    quote: "실제 `fgets` 입력이 버퍼에 다 들어오지 않으면 줄바꿈이 저장되지 않을 수 있고, 입력의 나머지 부분은 표준 입력에 남는다."
 - id: ch06-i06
   rev: 1
   placement: inline
@@ -79,7 +80,7 @@
   answer: 0
   explanation: "줄바꿈 앞의 문자 수는 2다. 인덱스 2에 널 문자를 써서 줄바꿈을 제거한 뒤 Hi를 출력한다."
   source:
-    quote: "입력 결과가 다르면 먼저 배열 크기를 확인한다. 그 다음 fgets의 반환값을 검사했는지, strcspn이 찾은 위치에 '\\0'을 썼는지 살펴본다."
+    quote: "입력 결과가 다르면 먼저 배열 크기를 확인한다. 그 다음 `fgets`의 반환값을 검사했는지, `strcspn`이 찾은 위치에 `'\\0'`을 썼는지 살펴본다."
 - id: ch06-e01
   rev: 1
   placement: end
@@ -91,7 +92,7 @@
   answer: 1
   explanation: "세 글자 뒤에 문자열을 끝내는 널 문자 한 칸이 필요하다."
   source:
-    quote: "문자열 \"cat\"은 눈에 보이는 문자 세 개 뒤에 널 문자 하나가 더 필요하다."
+    quote: "문자열 `\"cat\"`은 눈에 보이는 문자 세 개 뒤에 널 문자 하나가 더 필요하다."
 - id: ch06-e02
   rev: 1
   placement: end
@@ -102,7 +103,7 @@
   answer: false
   explanation: "숫자 문자 '0'은 화면에 보이는 숫자고, 널 문자는 문자열의 끝을 나타내는 값이 0인 문자다."
   source:
-    quote: "숫자 문자 '0'과는 다르다."
+    quote: "숫자 문자 `'0'`과는 다르다."
 - id: ch06-e03
   rev: 1
   placement: end
@@ -114,14 +115,14 @@
   answer: 1
   explanation: "%s는 널 문자를 만날 때까지 문자열을 출력한다."
   source:
-    quote: "%s는 널 문자를 만날 때까지 배열 원소를 읽으므로 널 종료가 필요하다."
+    quote: "`%s`는 널 문자를 만날 때까지 배열 원소를 읽으므로 널 종료가 필요하다."
 - id: ch06-e04
-  rev: 1
+  rev: 2
   placement: end
   section: '6-3'
   objective: 3
   type: predict
-  prompt: "배열 크기가 12일 때 fgets가 읽을 수 있는 최대 문자 수를 고른다. 널 문자는 제외한다."
+  prompt: "char 배열 크기가 12일 때 fgets가 입력에서 저장할 수 있는 최대 char 원소 수를 고른다. 끝의 널 문자는 제외한다."
   code: |
     #include <stdio.h>
     int main(void)
@@ -134,7 +135,7 @@
   answer: 0
   explanation: "배열의 한 칸은 널 종료에 남겨 두므로 최대 입력 문자 수는 12 - 1이다."
   source:
-    quote: "fgets는 name의 크기에서 널 문자 한 칸을 뺀 최대 31개 문자를 읽고, 끝에 널 문자를 붙인다."
+    quote: "`fgets`는 `name` 배열의 크기에서 널 문자 한 칸을 뺀 최대 31개의 `char` 원소를 읽고, 끝에 널 문자를 붙인다."
 - id: ch06-e05
   rev: 1
   placement: end
@@ -145,7 +146,7 @@
   answer: ["NULL"]
   explanation: "fgets는 입력을 읽지 못하면 NULL을 돌려준다."
   source:
-    quote: "읽기에 성공하면 전달한 배열의 주소를 돌려주고, 입력을 읽지 못하면 NULL을 돌려준다."
+    quote: "읽기에 성공하면 전달한 배열의 주소를 돌려주고, 입력을 읽지 못하면 `NULL`을 돌려준다."
 - id: ch06-e06
   rev: 1
   placement: end
@@ -156,7 +157,7 @@
   answer: true
   explanation: "fgets는 공백에서 멈추지 않고 버퍼 크기 안에서 줄을 읽는다."
   source:
-    quote: "fgets는 공백을 포함해 한 줄을 읽는다."
+    quote: "`fgets`는 공백을 포함해 한 줄을 읽는다."
 - id: ch06-e07
   rev: 1
   placement: end
@@ -178,7 +179,7 @@
   answer: 0
   explanation: "strcspn은 첫 줄바꿈의 인덱스를 찾고 그 자리에 널 문자를 써서 문자열을 red에서 끝낸다."
   source:
-    quote: "두 번째 문자열을 \"\\n\"으로 주면 입력에 줄바꿈이 있을 때 그 위치를 찾는다."
+    quote: "두 번째 문자열을 `\"\\n\"`으로 주면 입력에 줄바꿈이 있을 때 그 위치를 찾는다."
 - id: ch06-e08
   rev: 1
   placement: end
@@ -190,7 +191,7 @@
   answer: 0
   explanation: "배열의 8칸 안에서 입력 문자와 널 종료 문자가 공간을 나누어 사용한다."
   source:
-    quote: "char name[32]는 총 32칸이며, 문자열의 끝을 표시하는 널 문자도 이 안에 들어간다."
+    quote: "`char name[32]`는 `char` 원소 32개를 담으며, 문자열 끝의 널 문자도 이 안에 들어간다."
 - id: ch06-e09
   rev: 1
   placement: end
@@ -201,7 +202,7 @@
   answer: true
   explanation: "버퍼가 가득 차면 fgets는 줄바꿈까지 읽지 못하고 나머지를 입력 흐름에 남길 수 있다."
   source:
-    quote: "실제 fgets 입력이 버퍼에 다 들어오지 않으면 줄바꿈이 저장되지 않을 수 있고, 입력의 나머지 부분은 표준 입력에 남는다."
+    quote: "실제 `fgets` 입력이 버퍼에 다 들어오지 않으면 줄바꿈이 저장되지 않을 수 있고, 입력의 나머지 부분은 표준 입력에 남는다."
 - id: ch06-e10
   rev: 1
   placement: end
@@ -212,4 +213,4 @@
   answer: ["\\0", "0"]
   explanation: "널 문자를 쓰면 printf의 %s가 그 자리에서 문자열 출력을 멈춘다."
   source:
-    quote: "strcspn이 찾은 위치에 '\\0'을 썼는지 살펴본다."
+    quote: "`strcspn`이 찾은 위치에 `'\\0'`을 썼는지 살펴본다."
