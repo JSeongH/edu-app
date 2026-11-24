@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290" role="img" aria-labelledby="title desc">
+  <title id="title">할당된 배열과 해제</title>
+  <desc id="desc">malloc으로 얻은 배열의 원래 포인터 values가 10, 20, 30 원소를 가리킨다. free 뒤에는 그 포인터로 원소에 접근하지 않는다.</desc>
+  <rect width="720" height="290" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a" text-anchor="middle">
+    <text x="360" y="38" font-size="20" font-weight="700">malloc(count * sizeof *values)</text>
+    <rect x="52" y="76" width="190" height="84" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="147" y="110" font-size="20">values : int *</text>
+    <text x="147" y="140" font-size="16">할당 주소</text>
+    <g stroke="#1f2d3a" stroke-width="2">
+      <rect x="388" y="76" width="280" height="84" rx="10" fill="#c6f6d5"/>
+      <path d="M481 76 v84 M575 76 v84"/>
+    </g>
+    <text x="434" y="111" font-size="13" fill="#718096">values[0]</text>
+    <text x="528" y="111" font-size="13" fill="#718096">values[1]</text>
+    <text x="622" y="111" font-size="13" fill="#718096">values[2]</text>
+    <text x="434" y="143" font-size="20">10</text>
+    <text x="528" y="143" font-size="20">20</text>
+    <text x="622" y="143" font-size="20">30</text>
+    <path d="M242 118 C294 118 332 118 380 118" fill="none" stroke="#2b6cb0" stroke-width="4"/>
+    <path d="M380 118 l-13 -9 v18 z" fill="#2b6cb0"/>
+    <text x="360" y="202" font-size="18" font-weight="700">free(values);</text>
+    <text x="360" y="235" font-size="16" fill="#c53030">해제한 뒤에는 values로 읽거나 쓰지 않는다.</text>
+    <text x="360" y="265" font-size="14" fill="#718096">필요한 작업을 마친 뒤 할당한 원래 포인터를 한 번 해제한다.</text>
+  </g>
+</svg>

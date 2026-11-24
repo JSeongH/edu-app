@@ -47,3 +47,8 @@
 - {term: 구조체 태그, english: tag, defined_in: ch08}
 - {term: 열거형, english: enumeration, defined_in: ch08}
 - {term: 열거 상수, english: enumeration constant, defined_in: ch08}
+- {term: 동적 메모리, english: dynamic memory, defined_in: ch09}
+- {term: 동적 할당, english: dynamic allocation, defined_in: ch09}
+- {term: 할당 실패, english: allocation failure, defined_in: ch09}
+- {term: 메모리 누수, english: memory leak, defined_in: ch09}
+- {term: 해제, english: deallocation, defined_in: ch09}
