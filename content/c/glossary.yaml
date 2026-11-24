@@ -52,3 +52,8 @@
 - {term: 할당 실패, english: allocation failure, defined_in: ch09}
 - {term: 메모리 누수, english: memory leak, defined_in: ch09}
 - {term: 해제, english: deallocation, defined_in: ch09}
+- {term: 파일, english: file, defined_in: ch10}
+- {term: 스트림, english: stream, defined_in: ch10}
+- {term: 파일 모드, english: file mode, defined_in: ch10}
+- {term: 파일 끝 표시, english: end-of-file indicator, defined_in: ch10}
+- {term: 스트림 오류 표시, english: error indicator, defined_in: ch10}
