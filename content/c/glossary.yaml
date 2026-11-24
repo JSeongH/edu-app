@@ -32,3 +32,8 @@
 - {term: 원소, english: element, defined_in: ch05}
 - {term: 인덱스, english: index, defined_in: ch05}
 - {term: 범위를 벗어난 접근, english: out-of-bounds access, defined_in: ch05}
+- {term: 문자열, english: string, defined_in: ch06}
+- {term: 널 문자, english: null character, defined_in: ch06}
+- {term: 널 종료, english: null-terminated, defined_in: ch06}
+- {term: 입력 버퍼, english: input buffer, defined_in: ch06}
+- {term: 표준 입력, english: standard input, defined_in: ch06}

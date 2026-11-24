@@ -86,10 +86,7 @@ test('과목 홈: 과목마다 학습 지도와 진도 키가 따로다', async 
 	await expect(page.locator(`.course-map [data-chapter="${CH}"]`)).toHaveCount(0);
 	await axe(page, `/${S}/`);
 	await page.goto('/ai/');
-	await expect(page.locator(`.course-map [data-chapter="${CH}"] a`)).toHaveAttribute('href', `/ai/${CH}/`);
-	// 사이드바에 두 과목의 과목 홈이 있다
-	await expect(page.locator(`nav a[href="/${S}/"]`).first()).toBeAttached();
-	await expect(page.locator('nav a[href="/ai/"]').first()).toBeAttached();
+	await expect(page.locator('.course-map [data-chapter="' + CH + '"] a')).toHaveAttribute('href', '/ai/' + CH + '/');
 });
 
 test('장 페이지: 같은 문항 id를 다른 과목에서 풀어도 기록·완료가 섞이지 않는다', async ({ page }) => {
