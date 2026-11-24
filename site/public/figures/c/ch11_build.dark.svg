@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
+<title id="title">두 소스의 컴파일과 링크</title><desc id="desc">공통 헤더를 포함한 main.c와 study.c를 목적 파일로 만들고 링크해 실행 파일을 만든다.</desc>
+<rect width="760" height="260" fill="#17181c"/>
+<g font-family="sans-serif" text-anchor="middle" fill="#e2e8f0" font-size="19">
+<rect x="20" y="80" width="130" height="100" rx="8" fill="#4a4220" stroke="#a0aec0"/><text x="85" y="125">study.h</text><text x="85" y="152" font-size="16">공통 선언</text>
+<rect x="200" y="25" width="135" height="65" rx="8" fill="#1e3a5f"/><text x="268" y="65">main.c</text>
+<rect x="200" y="170" width="135" height="65" rx="8" fill="#1e3a5f"/><text x="268" y="210">study.c</text>
+<rect x="400" y="25" width="135" height="65" rx="8" fill="#1c4532"/><text x="468" y="65">main.o</text>
+<rect x="400" y="170" width="135" height="65" rx="8" fill="#1c4532"/><text x="468" y="210">study.o</text>
+<rect x="620" y="95" width="125" height="70" rx="8" fill="#4a4220"/><text x="683" y="137">study.exe</text>
+<text x="368" y="125" font-size="16">컴파일</text><text x="580" y="125" font-size="16">링크</text>
+</g><g fill="none" stroke="#63b3ed" stroke-width="3"><path d="M150 110 L200 58 M150 150 L200 203 M335 58 H400 M335 203 H400 M535 58 L620 110 M535 203 L620 150"/></g></svg>

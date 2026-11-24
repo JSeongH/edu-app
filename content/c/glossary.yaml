@@ -57,3 +57,11 @@
 - {term: 파일 모드, english: file mode, defined_in: ch10}
 - {term: 파일 끝 표시, english: end-of-file indicator, defined_in: ch10}
 - {term: 스트림 오류 표시, english: error indicator, defined_in: ch10}
+- {term: 헤더 파일, english: header file, defined_in: ch11}
+- {term: 포함 방지, english: include guard, defined_in: ch11}
+- {term: 전처리, english: preprocessing, defined_in: ch11}
+- {term: 번역 단위, english: translation unit, defined_in: ch11}
+- {term: 목적 파일, english: object file, defined_in: ch11}
+- {term: 링크, english: linking, defined_in: ch11}
+- {term: 디버깅, english: debugging, defined_in: ch11}
+- {term: 논리 오류, english: logic error, defined_in: ch11}

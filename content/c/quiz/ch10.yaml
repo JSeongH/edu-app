@@ -1,10 +1,10 @@
 - id: ch10-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: 10-1
   objective: 1
   type: mcq
-  prompt: fopen(path, r)가 실패하면 무엇을 반환하는가?
+  prompt: fopen(path, "r")가 실패하면 무엇을 반환하는가?
   choices:
   - 'NULL'
   - EOF
@@ -25,13 +25,16 @@
   source:
     quote: fclose를 호출한 뒤에는 반환값이 실패여도 같은 스트림을 다시 닫지 않는다.
 - id: ch10-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 10-3
   objective: 3
   type: predict
   prompt: 기록에 name 12가 있을 때 출력은?
-  code: "#include <stdio.h>\nint main(void) {\n    char word[10]; int n;\n    if (sscanf(\"name 12\", \"%9s %d\", word, &n) == 2)\n        printf(\"%s %d\\n\", word, n);\n    return 0;\n}\n"
+  code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
+    \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"name 12\\n\") < 0) { fclose(f); return\
+    \ 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    if (result == 2) printf(\"\
+    %s %d\\n\", name, n);\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n"
   choices:
   - name 12
   - name 0
@@ -81,7 +84,7 @@
 - id: ch10-e01
   rev: 1
   placement: end
-  section: 10-2
+  section: 10-1
   objective: 1
   type: mcq
   prompt: 기존 파일 내용을 비우고 쓰는 모드는?
@@ -92,7 +95,7 @@
   answer: 1
   explanation: w 모드는 기존 파일 내용을 지우고 쓴다.
   source:
-    quote: fprintf는 printf처럼 서식을 지정하되 첫 인수로 출력 스트림을 받는다.
+    quote: '"w"는 기존 내용을 지우므로 보존해야 할 파일에는 주의한다.'
 - id: ch10-e02
   rev: 1
   placement: end
@@ -105,20 +108,21 @@
   source:
     quote: fprintf는 printf처럼 서식을 지정하되 첫 인수로 출력 스트림을 받는다.
 - id: ch10-e03
-  rev: 1
+  rev: 2
   placement: end
   section: 10-3
   objective: 3
   type: predict
   prompt: 문자열과 정수 두 항목을 모두 읽으면 fscanf 반환값은?
-  code: '#include <stdio.h>
-
-    int main(void) { int n; int r = sscanf("x 8", "%*s %d", &n); printf("%d\n", r); return 0; }'
+  code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
+    \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"x 8\\n\") < 0) { fclose(f); return\
+    \ 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%d\\n\", result);\n\
+    \    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n"
   choices:
   - '0'
   - '1'
   - '2'
-  answer: 1
+  answer: 2
   explanation: 성공적으로 대입한 항목 수는 2다.
   source:
     quote: fscanf의 반환값은 성공해 대입한 항목 수다.
@@ -150,15 +154,16 @@
   source:
     quote: 기대 항목 수보다 작은 값은 형식 오류나 일부만 읽힌 기록일 수 있다.
 - id: ch10-e06
-  rev: 1
+  rev: 2
   placement: end
   section: 10-4
   objective: 3
   type: predict
   prompt: 첫 변환 전에 입력 실패가 발생할 때 fscanf가 반환할 수 있는 값은?
-  code: '#include <stdio.h>
-
-    int main(void) { int n; int r = sscanf("", "%d", &n); printf("%s\n", r == EOF ? "EOF" : "other"); return 0; }'
+  code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
+    \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"\") < 0) { fclose(f); return 1; }\n\
+    \    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%s\\n\", result == EOF\
+    \ ? \"EOF\" : \"other\");\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n"
   choices:
   - EOF
   - '0'
@@ -194,21 +199,23 @@
   source:
     quote: 열린 스트림은 성공 경로와 실패 경로 모두 닫는다.
 - id: ch10-e09
-  rev: 1
+  rev: 2
   placement: end
   section: 10-5
-  objective: 2
+  objective: 3
   type: predict
-  prompt: 3과 4의 합은?
-  code: '#include <stdio.h>
-
-    int main(void) { int a = 3, b = 4; printf("%d\n", a + b); return 0; }'
+  prompt: 파일에 쓴 두 기록을 다시 읽어 누적한 출력은?
+  code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
+    \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"a 3\\nb 4\\n\") < 0) { fclose(f);\
+    \ return 1; }\n    rewind(f);\n    int total = 0;\n    while ((result = fscanf(f, \"%19s %d\", name,\
+    \ &n)) == 2) total += n;\n    if (result != EOF || ferror(f)) { fclose(f); return 1; }\n    printf(\"\
+    %d\\n\", total);\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n"
   choices:
   - '6'
   - '7'
   - '8'
   answer: 1
-  explanation: 3과 4를 더하면 7이다.
+  explanation: 파일에서 읽은 두 정수 3과 4를 누적하므로 7이다.
   source:
     quote: 먼저 파일을 쓰기 모드로 열어 두 줄을 기록하고 닫은 뒤, 읽기 모드로 다시 열어 읽는다.
 - id: ch10-e10
