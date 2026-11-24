@@ -167,6 +167,11 @@
 - {term: 레이어 정규화, english: layer normalization, defined_in: ch14, forbid: [층 정규화, 레이어정규화]}
 - {term: 피드포워드 층, english: feed-forward layer, defined_in: ch14}
 - {term: 인코더 블록, english: encoder block, defined_in: ch14}
+- {term: 전이학습, english: transfer learning, defined_in: ch15, forbid: [전이 학습]}
+- {term: 특징 추출, english: feature extraction, defined_in: ch15}
+- {term: 대조군, english: control, defined_in: ch15}
+- {term: 사전학습 통계, english: pre-training statistics, defined_in: ch15}
+- {term: 선택 편향, english: selection bias, defined_in: ch15}
 - {term: 토큰, english: token, defined_in: ch01, taught_in: ch16}
 - {term: 언어 모델, english: language model, defined_in: ch16}
 - {term: 확률의 연쇄 규칙, english: chain rule of probability, defined_in: ch16}
