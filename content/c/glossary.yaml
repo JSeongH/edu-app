@@ -65,3 +65,7 @@
 - {term: 링크, english: linking, defined_in: ch11}
 - {term: 디버깅, english: debugging, defined_in: ch11}
 - {term: 논리 오류, english: logic error, defined_in: ch11}
+- {term: 영속성, english: persistence, defined_in: ch12}
+- {term: 입력 검증, english: input validation, defined_in: ch12}
+- {term: 명령행 인수, english: command-line argument, defined_in: ch12}
+- {term: 경계값, english: boundary value, defined_in: ch12}

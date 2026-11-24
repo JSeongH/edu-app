@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" role="img" aria-labelledby="title desc">
+<title id="title">지출 기록기 처리 흐름</title><desc id="desc">입력을 검사하고 기존 파일을 읽은 뒤 추가하거나 합계를 조회한다. 처리 후 스트림을 닫는다.</desc>
+<rect width="760" height="230" fill="#17181c"/>
+<g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#e2e8f0">
+<rect x="15" y="65" width="145" height="85" rx="10" fill="#1e3a5f"/><text x="88" y="100">명령·금액 검사</text><text x="88" y="127" font-size="15">형식과 범위</text>
+<rect x="205" y="65" width="145" height="85" rx="10" fill="#1c4532"/><text x="278" y="100">기존 파일 읽기</text><text x="278" y="127" font-size="15">구조체 배열</text>
+<rect x="395" y="65" width="145" height="85" rx="10" fill="#4a4220"/><text x="468" y="100">추가 / 목록</text><text x="468" y="127" font-size="15">용량 / 합계</text>
+<rect x="585" y="65" width="155" height="85" rx="10" fill="#1e3a5f"/><text x="663" y="100">결과 확인</text><text x="663" y="127" font-size="15">닫기·종료 코드</text>
+<text x="380" y="198" font-size="16">검증 실패 → 오류 알림, 새 기록을 쓰기 전에 중단</text>
+</g><g stroke="#63b3ed" stroke-width="3" fill="#63b3ed"><path d="M160 108 H200 M350 108 H390 M540 108 H580"/><path d="M200 108 l-8 -5 v10 z M390 108 l-8 -5 v10 z M580 108 l-8 -5 v10 z"/></g></svg>
