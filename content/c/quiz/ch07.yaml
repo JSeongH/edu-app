@@ -78,16 +78,16 @@
   source:
     quote: "`p[1]`은 `*(p + 1)`과 같은 원소를 나타낸다."
 - id: ch07-i06
-  rev: 1
+  rev: 2
   placement: inline
   section: '7-6'
   objective: 4
   type: ox
-  prompt: "포인터가 `NULL`인지 확인하기 전에 `*p`를 읽어도 안전하다."
+  prompt: "포인터가 `NULL`이 아니라면, 가리키던 객체의 수명이 끝나도 역참조해도 안전하다."
   answer: false
-  explanation: "널 포인터는 유효한 객체를 가리키지 않으므로 역참조하기 전에 검사해야 한다."
+  explanation: "널이 아니라는 사실만으로 유효한 객체를 가리킨다고 보장할 수 없다. 객체의 수명이 끝난 뒤에는 이전 포인터를 역참조하면 안 된다."
   source:
-    quote: "`NULL`을 확인하지 않고 `*target`에 접근하면 안 된다."
+    quote: "다만 널이 아니라는 사실만으로 포인터의 유효성이 보장되지는 않는다."
 - id: ch07-e01
   rev: 1
   placement: end
@@ -97,7 +97,7 @@
   prompt: "`int score`의 주소를 저장할 포인터 형식은 무엇인가?"
   choices: ["`int *`", "`int`", "`char *`"]
   answer: 0
-  explanation: "포인터가 가리키는 자료형을 맞춰 `double *`로 선언한다."
+  explanation: "`score`는 `int`이므로 주소를 저장할 포인터는 `int *`로 선언한다."
   source:
     quote: "정수 변수 `score`의 주소를 구한 식 `&score`의 자료형은 `int`를 가리키는 포인터다."
 - id: ch07-e02
@@ -213,13 +213,13 @@
   source:
     quote: "포인터가 가리키던 지역 변수의 수명이 끝난 뒤에도 그 주소를 사용하면 안 된다."
 - id: ch07-e10
-  rev: 1
+  rev: 2
   placement: end
   section: '7-6'
   objective: 4
   type: blank
-  prompt: "포인터를 역참조하기 전에 유효한 객체를 가리키는지 확인하는 대표적인 널 포인터 표기는 무엇인가?"
-  answer: ["NULL", "null"]
-  explanation: "`NULL`과 비교해 널 포인터인지 확인하고, 널이 아닐 때만 역참조한다."
+  prompt: "이 장에서 포인터가 아직 가리킬 객체가 없음을 나타낼 때 사용하는 표준 매크로 이름을 대문자로 적는다."
+  answer: ["NULL"]
+  explanation: "`NULL`은 널 포인터를 나타내는 매크로다. 널 검사만으로 객체의 수명이나 쓰기 가능 여부까지 확인할 수는 없다."
   source:
     quote: "사용하기 전에 널인지 확인하고, 널이 아닐 때만 역참조한다."

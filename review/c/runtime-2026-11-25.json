@@ -1,0 +1,974 @@
+{
+  "mode": "MSVC legacy (NOT C17)",
+  "compiler": "C:\\Program Files (x86)\\Microsoft Visual Studio\\2017\\WDExpress\\VC\\Tools\\MSVC\\14.16.27023\\bin\\HostX86\\x64\\cl.EXE",
+  "results": [
+    {
+      "name": "ch00_학습안내와_첫_프로그램:63",
+      "passed": true,
+      "detail": "(0, 'Hello, C!\\n', '')"
+    },
+    {
+      "name": "ch00_학습안내와_첫_프로그램:111",
+      "passed": true,
+      "detail": "(0, 'red blue\\n', '')"
+    },
+    {
+      "name": "ch01_값과_변수와_자료형:43",
+      "passed": true,
+      "detail": "(0, 'before=3\\nafter=5\\n', '')"
+    },
+    {
+      "name": "ch01_값과_변수와_자료형:84",
+      "passed": true,
+      "detail": "(0, 'stock=7\\nweight=2.50 kg\\nzone=B\\n', '')"
+    },
+    {
+      "name": "ch01_값과_변수와_자료형:114",
+      "passed": true,
+      "detail": "(0, 'zone=B stock=7\\n', '')"
+    },
+    {
+      "name": "ch01_값과_변수와_자료형:138",
+      "passed": true,
+      "detail": "(0, 'saved=12\\nupdated=15\\n', '')"
+    },
+    {
+      "name": "ch02_연산자와_조건문:41",
+      "passed": true,
+      "detail": "(0, '14 20\\nboxes=4\\nleft=1\\nratio=4.25\\n', '')"
+    },
+    {
+      "name": "ch02_연산자와_조건문:74",
+      "passed": true,
+      "detail": "(0, '0 1\\n1 0\\n', '')"
+    },
+    {
+      "name": "ch02_연산자와_조건문:111",
+      "passed": true,
+      "detail": "(0, 'exact=0\\n', '')"
+    },
+    {
+      "name": "ch02_연산자와_조건문:137",
+      "passed": true,
+      "detail": "(0, 'pass\\n', '')"
+    },
+    {
+      "name": "ch03_반복문:28",
+      "passed": true,
+      "detail": "(0, '1\\n2\\n3\\n', '')"
+    },
+    {
+      "name": "ch03_반복문:57",
+      "passed": true,
+      "detail": "(0, 'total=6\\n', '')"
+    },
+    {
+      "name": "ch03_반복문:86",
+      "passed": true,
+      "detail": "(0, '2\\n4\\n6\\nnext=8\\n', '')"
+    },
+    {
+      "name": "ch03_반복문:124",
+      "passed": true,
+      "detail": "(0, 'attempts=1\\n', '')"
+    },
+    {
+      "name": "ch04_함수와_스코프:28",
+      "passed": true,
+      "detail": "(0, '9 25\\n', '')"
+    },
+    {
+      "name": "ch04_함수와_스코프:60",
+      "passed": true,
+      "detail": "(0, 'n=4 result=5\\n', '')"
+    },
+    {
+      "name": "ch04_함수와_스코프:99",
+      "passed": true,
+      "detail": "(0, 'score=12\\n', '')"
+    },
+    {
+      "name": "ch04_함수와_스코프:135",
+      "passed": true,
+      "detail": "(0, 'area=12\\n', '')"
+    },
+    {
+      "name": "ch05_배열:35",
+      "passed": true,
+      "detail": "(0, '72 85 91 68\\n', '')"
+    },
+    {
+      "name": "ch05_배열:55",
+      "passed": true,
+      "detail": "(0, '3 1 0 0\\n', '')"
+    },
+    {
+      "name": "ch05_배열:79",
+      "passed": true,
+      "detail": "(0, '90 68\\n', '')"
+    },
+    {
+      "name": "ch05_배열:108",
+      "passed": true,
+      "detail": "(0, 'index=0 value=4\\nindex=1 value=7\\nindex=2 value=2\\nindex=3 value=9\\n', '')"
+    },
+    {
+      "name": "ch05_배열:139",
+      "passed": true,
+      "detail": "(0, 'sum=22\\n', '')"
+    },
+    {
+      "name": "ch05_배열:179",
+      "passed": true,
+      "detail": "(0, 'max=9\\n', '')"
+    },
+    {
+      "name": "ch06_문자열과_입력:37",
+      "passed": true,
+      "detail": "(0, 'cat\\n', '')"
+    },
+    {
+      "name": "ch06_문자열과_입력:61",
+      "passed": true,
+      "detail": "(0, 'A A\\n', '')"
+    },
+    {
+      "name": "ch06_문자열과_입력:112",
+      "passed": true,
+      "detail": "(0, '[Ada Lovelace]\\n', '')"
+    },
+    {
+      "name": "ch06_문자열과_입력:141",
+      "passed": true,
+      "detail": "(0, 'length=2\\n[Hi]\\n', '')"
+    },
+    {
+      "name": "ch07_포인터:37",
+      "passed": true,
+      "detail": "(0, 'score=72\\nhas-address=1\\n', '')"
+    },
+    {
+      "name": "ch07_포인터:63",
+      "passed": true,
+      "detail": "(0, 'score=72\\nthrough-pointer=72\\n', '')"
+    },
+    {
+      "name": "ch07_포인터:90",
+      "passed": true,
+      "detail": "(0, 'score=77\\n', '')"
+    },
+    {
+      "name": "ch07_포인터:116",
+      "passed": true,
+      "detail": "(0, 'score=77\\n', '')"
+    },
+    {
+      "name": "ch07_포인터:146",
+      "passed": true,
+      "detail": "(0, '8 12\\n', '')"
+    },
+    {
+      "name": "ch07_포인터:173",
+      "passed": true,
+      "detail": "(0, 'score=80\\nsafe-call=1\\n', '')"
+    },
+    {
+      "name": "ch08_구조체와_열거형:37",
+      "passed": true,
+      "detail": "(0, 'C 30\\n', '')"
+    },
+    {
+      "name": "ch08_구조체와_열거형:66",
+      "passed": true,
+      "detail": "(0, 'C 45\\n', '')"
+    },
+    {
+      "name": "ch08_구조체와_열거형:96",
+      "passed": true,
+      "detail": "(0, 'today=30 backup=45\\n', '')"
+    },
+    {
+      "name": "ch08_구조체와_열거형:127",
+      "passed": true,
+      "detail": "(0, 'total=75\\n', '')"
+    },
+    {
+      "name": "ch08_구조체와_열거형:163",
+      "passed": true,
+      "detail": "(0, 'C: done\\n', '')"
+    },
+    {
+      "name": "ch08_구조체와_열거형:210",
+      "passed": true,
+      "detail": "(0, 'done=2\\n', '')"
+    },
+    {
+      "name": "ch09_동적_메모리:37",
+      "passed": true,
+      "detail": "(0, '10 20 30\\n', '')"
+    },
+    {
+      "name": "ch09_동적_메모리:74",
+      "passed": true,
+      "detail": "(0, 'total=10\\n', '')"
+    },
+    {
+      "name": "ch09_동적_메모리:113",
+      "passed": true,
+      "detail": "(0, 'start=0\\ntotal=12\\n', '')"
+    },
+    {
+      "name": "ch09_동적_메모리:154",
+      "passed": true,
+      "detail": "(0, 'value=25\\nreleased=1\\n', '')"
+    },
+    {
+      "name": "ch09_동적_메모리:189",
+      "passed": true,
+      "detail": "(0, '10 20 30 40\\n', '')"
+    },
+    {
+      "name": "ch09_동적_메모리:233",
+      "passed": true,
+      "detail": "(0, 'total=45\\n', '')"
+    },
+    {
+      "name": "ch10_파일_입출력:39",
+      "passed": true,
+      "detail": "(0, 'opened\\n', '')"
+    },
+    {
+      "name": "ch10_파일_입출력:65",
+      "passed": true,
+      "detail": "(0, 'written\\n', '')"
+    },
+    {
+      "name": "ch10_파일_입출력:92",
+      "passed": true,
+      "detail": "(0, 'arrays 25\\n', '')"
+    },
+    {
+      "name": "ch10_파일_입출력:128",
+      "passed": true,
+      "detail": "(0, 'arrays 25\\npointers 30\\nend of file\\n', '')"
+    },
+    {
+      "name": "ch10_파일_입출력:173",
+      "passed": true,
+      "detail": "(0, 'arrays: 25 minutes\\npointers: 30 minutes\\n', '')"
+    },
+    {
+      "name": "ch11_헤더와_분할_컴파일과_디버깅:39",
+      "passed": true,
+      "detail": "(0, 'total=60\\n', '')"
+    },
+    {
+      "name": "ch11_헤더와_분할_컴파일과_디버깅:178",
+      "passed": true,
+      "detail": "(0, 'i=0 total=10\\ni=1 total=30\\ni=2 total=60\\n', '')"
+    },
+    {
+      "name": "ch12_종합_실습:94",
+      "passed": true,
+      "detail": "(0, 'total=2000\\n', '')"
+    },
+    {
+      "name": "ch12_종합_실습:125",
+      "passed": true,
+      "detail": "(0, 'ok=0 amount=7\\nok=1 amount=1200\\n', '')"
+    },
+    {
+      "name": "quiz schema/source/revision and 44 predictions",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "solution ch00/1",
+      "passed": true,
+      "detail": "(0, 'Build\\nRun\\n', '')"
+    },
+    {
+      "name": "solution ch01/1",
+      "passed": true,
+      "detail": "(0, 'before=4\\nafter=6\\n', '')"
+    },
+    {
+      "name": "solution ch01/2",
+      "passed": true,
+      "detail": "(0, 'zone=C weight=1.25 kg\\n', '')"
+    },
+    {
+      "name": "solution ch01/3",
+      "passed": true,
+      "detail": "(0, 'saved=12\\nupdated=18\\n', '')"
+    },
+    {
+      "name": "solution ch02/1",
+      "passed": true,
+      "detail": "(0, 'boxes=4 left=1\\n', '')"
+    },
+    {
+      "name": "solution ch02/2",
+      "passed": true,
+      "detail": "(0, 'in range\\n', '')"
+    },
+    {
+      "name": "solution ch02/3",
+      "passed": true,
+      "detail": "(0, 'high\\n', '')"
+    },
+    {
+      "name": "solution ch03/1",
+      "passed": true,
+      "detail": "(0, 'total=10\\n', '')"
+    },
+    {
+      "name": "solution ch03/2",
+      "passed": true,
+      "detail": "(0, 'total=9\\n', '')"
+    },
+    {
+      "name": "solution ch03/3",
+      "passed": true,
+      "detail": "(0, '2 4\\n3 9\\n4 16\\nrows=3\\n', '')"
+    },
+    {
+      "name": "solution ch04/1",
+      "passed": true,
+      "detail": "(0, 'total=15\\n', '')"
+    },
+    {
+      "name": "solution ch04/2",
+      "passed": true,
+      "detail": "(0, 'perimeter=14\\n', '')"
+    },
+    {
+      "name": "solution ch04/3",
+      "passed": true,
+      "detail": "(0, 'count=3\\n', '')"
+    },
+    {
+      "name": "solution ch05/1",
+      "passed": true,
+      "detail": "(0, 'Build\\nRun\\nsum=22\\n', '')"
+    },
+    {
+      "name": "solution ch05/2",
+      "passed": true,
+      "detail": "(0, 'Build\\nRun\\nmax=-3\\n', '')"
+    },
+    {
+      "name": "solution ch05/3",
+      "passed": true,
+      "detail": "(0, 'Build\\nRun\\nsum=9\\nmax=3\\n', '')"
+    },
+    {
+      "name": "solution ch06/1",
+      "passed": true,
+      "detail": "(0, 'Build\\nname=Mina\\n', '')"
+    },
+    {
+      "name": "solution ch06/2",
+      "passed": true,
+      "detail": "(0, 'Build\\nread=Min Seo\\n', '')"
+    },
+    {
+      "name": "ch06/2 EOF",
+      "passed": true,
+      "detail": "(1, 'Build\\n입력을 읽지 못했습니다.\\n', '')"
+    },
+    {
+      "name": "solution ch06/3",
+      "passed": true,
+      "detail": "(0, 'Build\\nname=[Min Seo]\\n', '')"
+    },
+    {
+      "name": "ch06/3 EOF",
+      "passed": true,
+      "detail": "(1, 'Build\\n입력을 읽지 못했습니다.\\n', '')"
+    },
+    {
+      "name": "solution ch07/1",
+      "passed": true,
+      "detail": "(0, 'Build\\nvalue=15\\n', '')"
+    },
+    {
+      "name": "solution ch07/2",
+      "passed": true,
+      "detail": "(0, 'Build\\nscore=77\\n', '')"
+    },
+    {
+      "name": "solution ch07/3",
+      "passed": true,
+      "detail": "(0, 'Build\\nvalue=30\\nempty=1\\n', '')"
+    },
+    {
+      "name": "solution ch08/1",
+      "passed": true,
+      "detail": "(0, 'Build\\nC 30\\n', '')"
+    },
+    {
+      "name": "solution ch08/2",
+      "passed": true,
+      "detail": "(0, 'Build\\ntotal=75\\n', '')"
+    },
+    {
+      "name": "solution ch08/3",
+      "passed": true,
+      "detail": "(0, 'Build\\ndone=2\\n', '')"
+    },
+    {
+      "name": "solution ch09/1",
+      "passed": true,
+      "detail": "(0, 'Build\\ntotal=60\\n', '')"
+    },
+    {
+      "name": "solution ch09/2",
+      "passed": true,
+      "detail": "(0, 'Build\\nstart=0\\ntotal=6\\n', '')"
+    },
+    {
+      "name": "solution ch09/3",
+      "passed": true,
+      "detail": "(0, 'Build\\n10 20 30 40\\n', '')"
+    },
+    {
+      "name": "solution ch10/1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ch10 written file",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "solution ch10/2",
+      "passed": true,
+      "detail": "(0, 'Ada 87\\n', '')"
+    },
+    {
+      "name": "solution ch10/3",
+      "passed": true,
+      "detail": "(0, 'count=1 total=87\\n', '')"
+    },
+    {
+      "name": "solution ch11/1",
+      "passed": true,
+      "detail": "(0, 'total=60\\n', '')"
+    },
+    {
+      "name": "solution ch11/2",
+      "passed": true,
+      "detail": "(0, 'total=60\\n', '')"
+    },
+    {
+      "name": "solution ch11/3",
+      "passed": true,
+      "detail": "(0, 'total=60\\n', '')"
+    },
+    {
+      "name": "solution ch12/1",
+      "passed": true,
+      "detail": "(0, 'ok=0 value=9\\nok=1 value=2500\\n', '')"
+    },
+    {
+      "name": "solution ch12/2",
+      "passed": true,
+      "detail": "(0, 'total=2000\\n', '')"
+    },
+    {
+      "name": "solution ch12/3",
+      "passed": true,
+      "detail": "(0, 'count=2 total=2000\\n', '')"
+    },
+    {
+      "name": "allocation example:37 call 1",
+      "passed": true,
+      "detail": "(1, 'allocation failed\\n', '')"
+    },
+    {
+      "name": "allocation example:74 call 1",
+      "passed": true,
+      "detail": "(1, 'allocation failed\\n', '')"
+    },
+    {
+      "name": "allocation example:113 call 1",
+      "passed": true,
+      "detail": "(1, 'allocation failed\\n', '')"
+    },
+    {
+      "name": "allocation example:154 call 1",
+      "passed": true,
+      "detail": "(1, 'allocation failed\\n', '')"
+    },
+    {
+      "name": "allocation example:189 call 1",
+      "passed": true,
+      "detail": "(1, 'allocation failed\\n', '')"
+    },
+    {
+      "name": "allocation example:189 call 2",
+      "passed": true,
+      "detail": "(1, 'resize failed\\n', '')"
+    },
+    {
+      "name": "allocation example:233 call 1",
+      "passed": true,
+      "detail": "(1, 'allocation failed\\n', '')"
+    },
+    {
+      "name": "allocation 해설01.c call 1",
+      "passed": true,
+      "detail": "(1, 'Build\\nallocation failed\\n', '')"
+    },
+    {
+      "name": "allocation 해설02.c call 1",
+      "passed": true,
+      "detail": "(1, 'Build\\nallocation failed\\n', '')"
+    },
+    {
+      "name": "allocation 해설03.c call 1",
+      "passed": true,
+      "detail": "(1, 'Build\\nallocation failed\\n', '')"
+    },
+    {
+      "name": "allocation 해설03.c call 2",
+      "passed": true,
+      "detail": "(1, 'Build\\nresize failed\\n', '')"
+    },
+    {
+      "name": "ledger missing",
+      "passed": true,
+      "detail": "(1, '', 'file error; run init first or check access\\n')"
+    },
+    {
+      "name": "ledger init",
+      "passed": true,
+      "detail": "(0, 'ready\\n', '')"
+    },
+    {
+      "name": "ledger empty",
+      "passed": true,
+      "detail": "(0, 'count=0 total=0\\n', '')"
+    },
+    {
+      "name": "ledger add1",
+      "passed": true,
+      "detail": "(0, 'added\\n', '')"
+    },
+    {
+      "name": "ledger add2",
+      "passed": true,
+      "detail": "(0, 'added\\n', '')"
+    },
+    {
+      "name": "ledger restart",
+      "passed": true,
+      "detail": "(0, 'food 1200\\nbus 800\\ncount=2 total=2000\\n', '')"
+    },
+    {
+      "name": "ledger init preserves",
+      "passed": true,
+      "detail": "(0, 'ready\\n', '')"
+    },
+    {
+      "name": "ledger reject amount ''",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '0'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '-1'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '+1'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '1.2'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '1,200'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '1200x'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount ' 1'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '1 '",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '1000001'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject amount '9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject label ''",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject label 'aaaaaaaaaaaaaaaaaaaa'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject label 'a1'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject label 'a b'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger reject label '가'",
+      "passed": true,
+      "detail": "(2, '', 'label: 1..19 ASCII letters; amount: 1..1000000\\n')"
+    },
+    {
+      "name": "ledger boundary 1",
+      "passed": true,
+      "detail": "(0, 'added\\n', '')"
+    },
+    {
+      "name": "ledger boundary 1000000",
+      "passed": true,
+      "detail": "(0, 'added\\n', '')"
+    },
+    {
+      "name": "ledger bad file 0",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 1",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 2",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 3",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 4",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 5",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 6",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 7",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 8",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 9",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 10",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger bad file 11",
+      "passed": true,
+      "detail": "(1, '', 'invalid record\\n')"
+    },
+    {
+      "name": "ledger CRLF",
+      "passed": true,
+      "detail": "(0, 'food 1\\nbus 2\\ncount=2 total=3\\n', '')"
+    },
+    {
+      "name": "ledger 99 to 100",
+      "passed": true,
+      "detail": "(0, 'added\\n', '')"
+    },
+    {
+      "name": "ledger full",
+      "passed": true,
+      "detail": "(1, '', 'record limit reached\\n')"
+    },
+    {
+      "name": "ledger max total",
+      "passed": true,
+      "detail": "(0, 'food 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\nfood 1000000\\ncount=100 total=100000000\\n', '')"
+    },
+    {
+      "name": "ledger oversize file",
+      "passed": true,
+      "detail": "(1, '', 'record limit reached\\n')"
+    },
+    {
+      "name": "ch10/1 injected open:1",
+      "passed": true,
+      "detail": "(1, '', '')"
+    },
+    {
+      "name": "ch10/1 injected write:1",
+      "passed": true,
+      "detail": "(1, '', '')"
+    },
+    {
+      "name": "ch10/1 injected close:1",
+      "passed": true,
+      "detail": "(1, '', '')"
+    },
+    {
+      "name": "ch10/2 injected open:1",
+      "passed": true,
+      "detail": "(1, '', '')"
+    },
+    {
+      "name": "ch10/2 injected read:1",
+      "passed": true,
+      "detail": "(1, 'read error\\n', '')"
+    },
+    {
+      "name": "ch10/2 injected partial:1",
+      "passed": true,
+      "detail": "(1, 'read error\\n', '')"
+    },
+    {
+      "name": "ch10/2 injected close:1",
+      "passed": true,
+      "detail": "(1, 'Ada 87\\n', '')"
+    },
+    {
+      "name": "ch10/3 injected open:1",
+      "passed": true,
+      "detail": "(1, '', '')"
+    },
+    {
+      "name": "ch10/3 injected read:1",
+      "passed": true,
+      "detail": "(1, 'read error\\n', '')"
+    },
+    {
+      "name": "ch10/3 injected read:2",
+      "passed": true,
+      "detail": "(1, 'read error\\n', '')"
+    },
+    {
+      "name": "ch10/3 injected partial:1",
+      "passed": true,
+      "detail": "(1, 'read error\\n', '')"
+    },
+    {
+      "name": "ch10/3 injected close:1",
+      "passed": true,
+      "detail": "(1, 'count=1 total=87\\n', '')"
+    },
+    {
+      "name": "ledger load injected open:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger load injected read:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger load injected read:2",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger load injected close:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected open:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected read:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected read:2",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected close:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected open:2",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected write:1",
+      "passed": true,
+      "detail": "(0, '', '')"
+    },
+    {
+      "name": "ledger add injected close:2",
+      "passed": true,
+      "detail": "(0, '', '')"
+    }
+  ],
+  "hashes": {
+    "content\\c\\ch00_학습안내와_첫_프로그램.md": "3899073dc0385eca7c624b7b7ddb311388ae63a7299b4a4063dd259eff20c2e2",
+    "content\\c\\ch01_값과_변수와_자료형.md": "344390dd9186c3cd2b947c8aa8a37af9b30dc94a9473800e1aa79d30f3881440",
+    "content\\c\\ch02_연산자와_조건문.md": "4eb26fa41b6af5131d6b773c9ccd4abe2086d453e219d4a76167d154ee92e6e7",
+    "content\\c\\ch03_반복문.md": "d0ea641ea456c32598d44bc85c1e49d29a748dee81320054e45dd0660ab7fd49",
+    "content\\c\\ch04_함수와_스코프.md": "e6ddf31836e31fb277c3721cecb9b822504818a961323f9a02b0505d2dd5db88",
+    "content\\c\\ch05_배열.md": "1b41def87750c8d321161161edcc40ee60941bb5745ef8e3e8868eeff6c3b637",
+    "content\\c\\ch06_문자열과_입력.md": "c15f4b46fdda8f82e8e5002f277b0c2593b702d4289511fdb1192a19267237bb",
+    "content\\c\\ch07_포인터.md": "3e30f3d08210880906aec941410baf3130d6658ae5018757089125a51edcb2d5",
+    "content\\c\\ch08_구조체와_열거형.md": "39a2204279cd76dd3d2d1562a598c3ee61ccca6cf0777611955ee196bd6dae5d",
+    "content\\c\\ch09_동적_메모리.md": "95ca98cd14adc1a01a9f14b8ce9281bf753dd29622932ac5d19b0067df2a2c8d",
+    "content\\c\\ch10_파일_입출력.md": "fd43c576169790062542ef622948569706b5cddb802f8e658328a6dca9611e38",
+    "content\\c\\ch11_헤더와_분할_컴파일과_디버깅.md": "b91e19813053a31d9c8ac1058cfa36c454dcfa24feb25fa4b7abbf03dc059f6d",
+    "content\\c\\ch12_종합_실습.md": "d7ba759b4df54b91510b12aece066e156369f9c04f710162cb39dca15d2ba2aa",
+    "content\\c\\quiz\\ch00.yaml": "d39d8121d7dd9796da58eebe95de1ee8884c05985ea348f290e73ba87eea548a",
+    "content\\c\\quiz\\ch01.yaml": "2be0500ea4e3394f48934de472133d8cdfd49fdf96a94ea7d46c330b5ffffc6d",
+    "content\\c\\quiz\\ch02.yaml": "fad41c264c0d5bc58554822dcabc1586d9160d3e0c2a9d448a86597c36852d20",
+    "content\\c\\quiz\\ch03.yaml": "35ddcb372d659e7d00c4aae810263aa0527169133193187447fae6cffb02492f",
+    "content\\c\\quiz\\ch04.yaml": "e44f02405dd02ad3945499345c55b15418744a188b4338f617780e5f69effaa0",
+    "content\\c\\quiz\\ch05.yaml": "8fef7ae97e7a561899c6a9693c6ee2a60f0b77079c00ee451f7d458d95d11835",
+    "content\\c\\quiz\\ch06.yaml": "f58c6a2794b184868795d7d452e60d358777c44ce6f69c39fd0cbeb8565f5bf3",
+    "content\\c\\quiz\\ch07.yaml": "5687bb43d3f27f0ea1526c0ca637eb420b1f0cd9c8b2fcd56ca0c88ab80a2335",
+    "content\\c\\quiz\\ch08.yaml": "d6b56f2ac9f9362ba909a65585719e793cf060909c972a9e095353caa4916a03",
+    "content\\c\\quiz\\ch09.yaml": "a04d7e78b538562ecc2592058de6e958018ccf44cdd9cb5148bcc788497cfe8b",
+    "content\\c\\quiz\\ch10.yaml": "bdba4349c968c0354548eb09a879cd6686fba86c5d6010405b3ddd74241b3c8f",
+    "content\\c\\quiz\\ch11.yaml": "2356196f38ada654957e8b604657ad70d0b77c1b79d7a76aee0870741f3bcbeb",
+    "content\\c\\quiz\\ch12.yaml": "129d272f12b78c7f22bf53179a9abe9fc9f221cb65d8cf3609d9baadf20148a0",
+    "site\\public\\exercises\\c\\ch00\\문제01.c": "5c64e6588ac4f044999985d1b1cb56978d74ec7a0c957ec45ea1b52730cd3f30",
+    "site\\public\\exercises\\c\\ch00\\해설01.c": "b4ca0a5d1dbeb9ccaab43755f9e2d93c9a8717cc348db01e737752364783d931",
+    "site\\public\\exercises\\c\\ch01\\문제01.c": "1a943ae5e855542909c417f8189ac76c45bb5b34f4c8c6c44cab43170a24c96d",
+    "site\\public\\exercises\\c\\ch01\\문제02.c": "dec2a41d2e55990c6c5f9fe935a86469b76467d96277bb715b363df7c79927a2",
+    "site\\public\\exercises\\c\\ch01\\문제03.c": "0bef6bd1e814c9bb1107f1746b1991ef22ed77f77abb3250a6c44dc6ec4c890e",
+    "site\\public\\exercises\\c\\ch01\\해설01.c": "966b19542d5dddb421bd67ccb8e3d63a34e09c212161ccf60fdfa9fbbdd66171",
+    "site\\public\\exercises\\c\\ch01\\해설02.c": "4ff113c853ca0bf576e60c338a21eefd5abf36647d2bb7301b1286b4fa606a53",
+    "site\\public\\exercises\\c\\ch01\\해설03.c": "19464da230e47da94d7da7a96cfe5c775abcf642f9da36023912ab572cc40281",
+    "site\\public\\exercises\\c\\ch02\\문제01.c": "6227fc5f8d0a1a88d1e596ffb9830ee8d21c3293969d3d1c335bc5cbe5a5156a",
+    "site\\public\\exercises\\c\\ch02\\문제02.c": "5d92cdbd3f173812be287aa7668d0119be5393726532b7c854781421c1ac5cf5",
+    "site\\public\\exercises\\c\\ch02\\문제03.c": "080d6cb4250ea532d55ac6695aebeafd83269b86cb50f0111dd1fe3bf7a97d72",
+    "site\\public\\exercises\\c\\ch02\\해설01.c": "780b374b550949b0690323714bbbf8e0facace72a26c73e9976fb31587c64265",
+    "site\\public\\exercises\\c\\ch02\\해설02.c": "c0ae2d33435a53c60a4f5631944b81373c9e7b6d26fc633c0e2ccad8cff729ab",
+    "site\\public\\exercises\\c\\ch02\\해설03.c": "6ec55faaeef047888604f4a7e8c2ee34f87a087419305e79f902913c4430a60f",
+    "site\\public\\exercises\\c\\ch03\\문제01.c": "c2f8775aa99d81897843de22bb31613c05122867de4a18915b1e829dc412e8db",
+    "site\\public\\exercises\\c\\ch03\\문제02.c": "6f72434042751af0d7d16b9aaebe1f8a3cd7b789fdbfc727b689b9cfffc5799f",
+    "site\\public\\exercises\\c\\ch03\\문제03.c": "51de8ab007472e94722003d37a048d265be2725e16e4b93cd016332235f538c1",
+    "site\\public\\exercises\\c\\ch03\\해설01.c": "4e1699c94e5918e1b3a129da4f2a36509d72a135d8b839807730b5eb8f4f3b46",
+    "site\\public\\exercises\\c\\ch03\\해설02.c": "ddaa3c3c089827504fed1c156deb07ff3c52616df986b4ba37b5d4d29d03743d",
+    "site\\public\\exercises\\c\\ch03\\해설03.c": "535d1299454d19d5f46564bb1fce1c9852cb0500c7b543c4323e8e359b4a8802",
+    "site\\public\\exercises\\c\\ch04\\문제01.c": "62d57c8c1315beebaae5055e82c306399302d09869daf4cd26517f5c68a1aca8",
+    "site\\public\\exercises\\c\\ch04\\문제02.c": "07f750456d08a94e2a613ef91a1f82b56710b1b56558db62c0318ea60f6abeb4",
+    "site\\public\\exercises\\c\\ch04\\문제03.c": "f352b14a85060b6888bec5d47330c6129970972bf3c2944186b329311a746c7c",
+    "site\\public\\exercises\\c\\ch04\\해설01.c": "d84a75a0379468bfb27cb8d79c291d3eb55dcc75af38540cef71b318eb616fcf",
+    "site\\public\\exercises\\c\\ch04\\해설02.c": "a348b52751486052f48c2dae9a35ca8f1407a8e9479d96ef811ae4c39d41e3df",
+    "site\\public\\exercises\\c\\ch04\\해설03.c": "f8b3715a3243f63c68eb128ffe5521eb21b8cb424bd667c00bae046ca488ce63",
+    "site\\public\\exercises\\c\\ch05\\문제01.c": "7c2d3ed8a5631c665c60b1f38f11c2fec49e26c7061b46791fb2a4360253a2ff",
+    "site\\public\\exercises\\c\\ch05\\문제02.c": "35a760104b58b6f7619319ae682493a643654110f06633daab40ff43434ed442",
+    "site\\public\\exercises\\c\\ch05\\문제03.c": "e983079fd97f4ffb332fce23331ceb20c1f2df44d90026e8b5f8b91641a2dc4f",
+    "site\\public\\exercises\\c\\ch05\\해설01.c": "9bee4ec85c9866c5a8e9b9451a85364330413c304a76d36afe2988575f2056e8",
+    "site\\public\\exercises\\c\\ch05\\해설02.c": "49f593e8856f3c63c21e57ae07357a12cb6e7c0a44add612a24bec0e13358ea9",
+    "site\\public\\exercises\\c\\ch05\\해설03.c": "51fbcf747cd9e93f94f26029869d27202c428ef6513b2c1a14ac5d5a8618ef92",
+    "site\\public\\exercises\\c\\ch06\\문제01.c": "aff6a7f0e895063535f7a0af2d31669c0e4d80114f2ab464b447ca7472e46b50",
+    "site\\public\\exercises\\c\\ch06\\문제02.c": "ed86cc6b03404a56a15b93202a774a6c33a3e8fb638d716fd98427fa3aa8a28b",
+    "site\\public\\exercises\\c\\ch06\\문제03.c": "b9595067d2702af0d72167228e708a000c6e8521eeae4a2f8ad4e5c91168105e",
+    "site\\public\\exercises\\c\\ch06\\해설01.c": "8691dd11ebda268bae8ed9168ed6399aec2c57208ec13aec62affb64d81597bb",
+    "site\\public\\exercises\\c\\ch06\\해설02.c": "80293c4ac592b3d60b6120d13fa4c22e90b913ed77fdfc83f23ff40dd9543b6b",
+    "site\\public\\exercises\\c\\ch06\\해설03.c": "2542bdb5d573ee94ab4d0d50519266a9c4f059a89ee3fd57e6261c402afebc03",
+    "site\\public\\exercises\\c\\ch07\\문제01.c": "2dad8c124c53040803a9cd0a6526cc85de602a678c5b415810e3669db562a1e6",
+    "site\\public\\exercises\\c\\ch07\\문제02.c": "a046ef908e726b2d10442454b4cfecb54438b50885d4214aa51e7a2eaf99c456",
+    "site\\public\\exercises\\c\\ch07\\문제03.c": "0cebffdca3df23135cdc7abf925fc83f88beb3d1eeeb98ac8b50d62897a69d6e",
+    "site\\public\\exercises\\c\\ch07\\해설01.c": "05cedaabe0a844d0f0f0aeb03e3daa9c6b6108c889b44552d6b1e97558245731",
+    "site\\public\\exercises\\c\\ch07\\해설02.c": "d3d854130de91e60d675588957349f1877b54a3ee99176889d477adf6c5e2f5f",
+    "site\\public\\exercises\\c\\ch07\\해설03.c": "efe1219bcbea6dc666d6c165360da2d9c6733175712c9a32d5b41b4d946eea4a",
+    "site\\public\\exercises\\c\\ch08\\문제01.c": "457cf0c885fb54b031bf23e0b9c860b352f6015d0cd6cb26014eb853d2219c33",
+    "site\\public\\exercises\\c\\ch08\\문제02.c": "07dcb52f70db00396fd3624e040fa867a7fd0195fa8a520d0c3efa9eb7901119",
+    "site\\public\\exercises\\c\\ch08\\문제03.c": "d784d835f491f7040c7e07ade133e45dfa9566340a723a6ca8799f3bd893ae84",
+    "site\\public\\exercises\\c\\ch08\\해설01.c": "0133b07ada3ba1c5c8276280b765b9e695ea21530a685581b3eac063cd8437c3",
+    "site\\public\\exercises\\c\\ch08\\해설02.c": "783b52f0de1ec8c37be2d3d06905864fc7eed8939764bc9460381363ce23f703",
+    "site\\public\\exercises\\c\\ch08\\해설03.c": "bc2ef2fbbeca6e974646de5e4bc57c5e2cd0bd95c402c449bfaca6729de4563d",
+    "site\\public\\exercises\\c\\ch09\\문제01.c": "8a06b65ea6e421c677649e7cde55523155dc8c80d6fbafe60d0ba432b08589ab",
+    "site\\public\\exercises\\c\\ch09\\문제02.c": "5a79aa93356cacb8f1989a31930265b6ddfdb5928b09788584a2d3a974762086",
+    "site\\public\\exercises\\c\\ch09\\문제03.c": "0c733de3f9d0db3b812bec8cadbc6c4cb04ae48e045ffef856883323f7f9065c",
+    "site\\public\\exercises\\c\\ch09\\해설01.c": "5262120f84bbae41eb08b206c0d5c1756381929a14d41a2bcf6e20edd2482e73",
+    "site\\public\\exercises\\c\\ch09\\해설02.c": "1b7e488f802976a287dbddba69ec67d50f3f68623a2f4792b38e1c131368f71a",
+    "site\\public\\exercises\\c\\ch09\\해설03.c": "aa3649caa0120712c50e696c3fe05262d70bafec84808ac73c0cd87066a4e64d",
+    "site\\public\\exercises\\c\\ch10\\문제01.c": "761ad74a3ce05f2677c30f98cd7a6500ba5bf7a710f5de2a91a1152c5a7a87ba",
+    "site\\public\\exercises\\c\\ch10\\문제02.c": "d55649c2b5e654425e1f10ba8d7a3f1ce40a152f9b2d20d4c4aca8857b7070ad",
+    "site\\public\\exercises\\c\\ch10\\문제03.c": "06c28405160219abcf2cba8e4b646f20e00419883ab748a509bdec253005191c",
+    "site\\public\\exercises\\c\\ch10\\해설01.c": "b565cab83e78f63b70f66e010dd04c1d453aca05025bfb3565de2dd9e97e0b08",
+    "site\\public\\exercises\\c\\ch10\\해설02.c": "e83a36ab742f265b35397f82e6febfa7420e298d67534e44018be1334f7c84bd",
+    "site\\public\\exercises\\c\\ch10\\해설03.c": "2aa1e7299b6a491bc8410c93d929d8f960ebbf29fc6a9ba746f37438b101e419",
+    "site\\public\\exercises\\c\\ch11\\문제01.c": "166bf9b77212d99cb103c2e0511e73fb5b1c39a2cd1cb3b4a47cb424f538edee",
+    "site\\public\\exercises\\c\\ch11\\문제02.c": "7b28eaf5fee2976cc998d5178c3f7d234c16cbd5ae77d1084f8cedd5938674f4",
+    "site\\public\\exercises\\c\\ch11\\문제03.c": "e00505ffb3984b20f2e7bf7e7a4a3f6b25db1585f03eef0b045f8d8f41ca1cc9",
+    "site\\public\\exercises\\c\\ch11\\해설01.c": "d0038e71c021a1ad8407ced424680d5ee1c10346e4eae8804b45281415c19762",
+    "site\\public\\exercises\\c\\ch11\\해설02.c": "b366f2b6659a8a2be1de185d698765207fd58cdcc2cc636a3b0cbdc02dc07395",
+    "site\\public\\exercises\\c\\ch11\\해설03.c": "d0038e71c021a1ad8407ced424680d5ee1c10346e4eae8804b45281415c19762",
+    "site\\public\\exercises\\c\\ch12\\문제01.c": "00555bb04ef708c8c1d68a3d9abab78a270f1c6102495b479157f170a0454bca",
+    "site\\public\\exercises\\c\\ch12\\문제02.c": "c61d3c2b85f33b29c8b7f378739113418209120e2d610baf06db38d4f01f006d",
+    "site\\public\\exercises\\c\\ch12\\문제03.c": "0ee007b1279e405724fe47756538cf23f08a7d8dc12a34cb44aa1f0fe72287a8",
+    "site\\public\\exercises\\c\\ch12\\해설01.c": "d6e9e4023f55f46f6613063397a92bea41c5dc1a008027d1009a1ee7be3b4d53",
+    "site\\public\\exercises\\c\\ch12\\해설02.c": "bcd13b9c624054a3747b013d5c729f834db0b0e4e18e0458bf7c8d9275d8b448",
+    "site\\public\\exercises\\c\\ch12\\해설03.c": "0199a05fd98986d3b5e1b63c920abb944c31482e670fed2c292d633e9640a52d",
+    "site\\public\\exercises\\c\\shared\\ch11\\main.c": "d0038e71c021a1ad8407ced424680d5ee1c10346e4eae8804b45281415c19762",
+    "site\\public\\exercises\\c\\shared\\ch11\\study.c": "b366f2b6659a8a2be1de185d698765207fd58cdcc2cc636a3b0cbdc02dc07395",
+    "site\\public\\exercises\\c\\shared\\ch12\\ledger.c": "df065cade1948d40376e1d533cd86af3e7094411426d596186c9d22ff805932f",
+    "site\\public\\exercises\\c\\shared\\ch12\\main.c": "b85133200e81c9d22d04c3cb70740ea5b8aaf465e72c3d88f9c265a7e9a81779",
+    "site\\public\\exercises\\c\\shared\\ch11\\study.h": "f05c85e7e1540c10498578e136056268dee02dcad5131ab2765903d9998fddf0",
+    "site\\public\\exercises\\c\\shared\\ch12\\ledger.h": "91b2d0c11c78c1a29e10e3972b25d047448faeff6e75c8f37ccde60c99139703"
+  }
+}

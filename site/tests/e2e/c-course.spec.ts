@@ -7,6 +7,27 @@ const chapters = existsSync('dist/c')
 	: [];
 test.skip(chapters.length === 0, 'C 과목이 빌드되지 않았다');
 
+for (const javaScriptEnabled of [true, false]) {
+	test.describe(`C 출력 보기 줄바꿈 (JavaScript ${javaScriptEnabled})`, () => {
+		test.use({ javaScriptEnabled });
+		test('웹과 인쇄 보기에 실제 출력의 두 줄이 유지된다', async ({ page }) => {
+			for (const [chapter, id, output] of [
+				['ch05', 'ch05-i03', '3 9\n6'],
+				['ch06', 'ch06-i06', '2\n[Hi]'],
+			]) {
+				await page.goto(`/c/${chapter}/`);
+				const choice = page.locator(`[data-qid="c:${id}"] .quiz-choice pre code`).first();
+				await expect(choice).toBeVisible();
+				expect(await choice.textContent()).toBe(output);
+				await page.goto(`/print/c/${chapter}/`);
+				const printed = page.locator(`[data-qid="${id}"] li pre code`).first();
+				await expect(printed).toBeVisible();
+				expect(await printed.textContent()).toBe(output);
+			}
+		});
+	});
+}
+
 for (const chapter of chapters) {
 	test(`${chapter}의 소스 파일과 반응형 화면`, async ({ page, request }) => {
 		await page.goto(`/c/${chapter}/`);

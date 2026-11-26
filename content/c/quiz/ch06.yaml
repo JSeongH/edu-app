@@ -32,7 +32,7 @@
   answer: 0
   explanation: "첫 번째 인수는 입력을 저장할 배열, 두 번째는 배열 용량, 세 번째는 입력 흐름이다."
   source:
-    quote: "버퍼 크기, 입력 위치, 입력 흐름을 차례로 인수로 준다."
+    quote: "입력을 저장할 배열, 배열의 크기, 입력 스트림을 차례로 인수로 준다."
 - id: ch06-i04
   rev: 2
   placement: inline
@@ -46,18 +46,18 @@
   source:
     quote: "입력에 줄바꿈이 없으면 이 함수는 기존 문자열의 길이를 돌려준다."
 - id: ch06-i05
-  rev: 1
+  rev: 2
   placement: inline
   section: '6-5'
   objective: 4
   type: blank
   prompt: "strcspn(text, \"\\n\")이 찾은 위치에 기록해 줄바꿈을 제거할 문자를 적는다."
-  answer: ["\\0", "0"]
+  answer: ["\\0", "0", "'\\0'", "널 문자"]
   explanation: "줄바꿈 위치에 널 문자를 기록하면 문자열이 그 자리에서 끝난다."
   source:
     quote: "실제 `fgets` 입력이 버퍼에 다 들어오지 않으면 줄바꿈이 저장되지 않을 수 있고, 입력의 나머지 부분은 표준 입력에 남는다."
 - id: ch06-i06
-  rev: 1
+  rev: 2
   placement: inline
   section: '6-6'
   objective: 4
@@ -76,7 +76,7 @@
         printf("[%s]\n", text);
         return 0;
     }
-  choices: ["2 / [Hi]", "3 / [Hi]", "2 / [Hi\n]"]
+  choices: ["2\n[Hi]", "3\n[Hi]", "2\n[Hi\n]"]
   answer: 0
   explanation: "줄바꿈 앞의 문자 수는 2다. 인덱스 2에 널 문자를 써서 줄바꿈을 제거한 뒤 Hi를 출력한다."
   source:
@@ -204,13 +204,13 @@
   source:
     quote: "실제 `fgets` 입력이 버퍼에 다 들어오지 않으면 줄바꿈이 저장되지 않을 수 있고, 입력의 나머지 부분은 표준 입력에 남는다."
 - id: ch06-e10
-  rev: 1
+  rev: 2
   placement: end
   section: '6-6'
   objective: 4
   type: blank
   prompt: "strcspn이 찾은 줄바꿈 위치에 어떤 문자를 쓰면 문자열이 끝나는가?"
-  answer: ["\\0", "0"]
+  answer: ["\\0", "0", "'\\0'", "널 문자"]
   explanation: "널 문자를 쓰면 printf의 %s가 그 자리에서 문자열 출력을 멈춘다."
   source:
     quote: "`strcspn`이 찾은 위치에 `'\\0'`을 썼는지 살펴본다."

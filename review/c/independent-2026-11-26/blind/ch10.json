@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ch10-i01",
+    "type": "mcq",
+    "prompt": "fopen(path, \"r\")가 실패하면 무엇을 반환하는가?",
+    "choices": [
+      "NULL",
+      "EOF",
+      "빈 파일"
+    ]
+  },
+  {
+    "id": "ch10-i02",
+    "type": "ox",
+    "prompt": "fclose가 실패하면 같은 스트림을 다시 닫는다."
+  },
+  {
+    "id": "ch10-i03",
+    "type": "predict",
+    "prompt": "기록에 name 12가 있을 때 출력은?",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"name 12\\n\") < 0) { fclose(f); return 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    if (result == 2) printf(\"%s %d\\n\", name, n);\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n",
+    "choices": [
+      "name 12",
+      "name 0",
+      "출력 없음"
+    ]
+  },
+  {
+    "id": "ch10-i04",
+    "type": "mcq",
+    "prompt": "feof가 확인하는 것은?",
+    "choices": [
+      "스트림의 파일 끝 표시",
+      "다음 읽기가 성공할지",
+      "스트림을 닫았는지"
+    ]
+  },
+  {
+    "id": "ch10-i05",
+    "type": "blank",
+    "prompt": "스트림의 읽기 오류 표시를 검사하는 함수 이름은?"
+  },
+  {
+    "id": "ch10-i06",
+    "type": "ox",
+    "prompt": "fopen이 실패해 NULL을 반환해도 fclose를 호출한다."
+  },
+  {
+    "id": "ch10-e01",
+    "type": "mcq",
+    "prompt": "기존 파일 내용을 비우고 쓰는 모드는?",
+    "choices": [
+      "r",
+      "w",
+      "a"
+    ]
+  },
+  {
+    "id": "ch10-e02",
+    "type": "ox",
+    "prompt": "fprintf는 출력 스트림을 첫 인수로 받는다."
+  },
+  {
+    "id": "ch10-e03",
+    "type": "predict",
+    "prompt": "문자열과 정수 두 항목을 모두 읽으면 fscanf 반환값은?",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"x 8\\n\") < 0) { fclose(f); return 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%d\\n\", result);\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n",
+    "choices": [
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  {
+    "id": "ch10-e04",
+    "type": "blank",
+    "prompt": "20칸 배열의 문자열을 안전하게 읽을 %s 폭은?"
+  },
+  {
+    "id": "ch10-e05",
+    "type": "mcq",
+    "prompt": "기대 항목보다 적게 읽은 경우 어떻게 하는가?",
+    "choices": [
+      "같은 읽기를 반복",
+      "잘못된 기록으로 처리하고 중단",
+      "항상 EOF로 처리"
+    ]
+  },
+  {
+    "id": "ch10-e06",
+    "type": "predict",
+    "prompt": "첫 변환 전에 입력 실패가 발생할 때 fscanf가 반환할 수 있는 값은?",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"\") < 0) { fclose(f); return 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%s\\n\", result == EOF ? \"EOF\" : \"other\");\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n",
+    "choices": [
+      "EOF",
+      "0",
+      "2"
+    ]
+  },
+  {
+    "id": "ch10-e07",
+    "type": "ox",
+    "prompt": "feof는 스트림의 파일 끝 표시를 확인한다."
+  },
+  {
+    "id": "ch10-e08",
+    "type": "mcq",
+    "prompt": "열기 성공 뒤 스트림을 어떻게 정리하는가?",
+    "choices": [
+      "한 번 닫는다",
+      "두 번 닫는다",
+      "닫지 않는다"
+    ]
+  },
+  {
+    "id": "ch10-e09",
+    "type": "predict",
+    "prompt": "파일에 쓴 두 기록을 다시 읽어 누적한 출력은?",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"a 3\\nb 4\\n\") < 0) { fclose(f); return 1; }\n    rewind(f);\n    int total = 0;\n    while ((result = fscanf(f, \"%19s %d\", name, &n)) == 2) total += n;\n    if (result != EOF || ferror(f)) { fclose(f); return 1; }\n    printf(\"%d\\n\", total);\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n",
+    "choices": [
+      "6",
+      "7",
+      "8"
+    ]
+  },
+  {
+    "id": "ch10-e10",
+    "type": "ox",
+    "prompt": "fclose는 성공 시 0을 반환한다."
+  }
+]

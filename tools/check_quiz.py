@@ -50,7 +50,7 @@ if LANG == "c":
     sys.path.insert(0, str(ROOT / "tools"))
     from check_c_snippets import run_c
 
-CODE_FENCE = re.compile(r"```python" if LANG == "python" else rf"^[ \t]*```{LANG}(?:[ \t]|$)", re.M)
+CODE_FENCE = re.compile(rf"^ {{0,3}}(?:`{{3,}}|~{{3,}}){LANG}(?:[ \t]|$)", re.M)
 EXERCISES = (ROOT / "site" / "public" if LANG == "c" else ROOT) / "exercises" / SUBJECT
 EXERCISE_EXTENSIONS = "c" if LANG == "c" else "mjs|js|html"
 EXERCISE_FILE = re.compile(rf"^문제\d+\.({EXERCISE_EXTENSIONS})$")

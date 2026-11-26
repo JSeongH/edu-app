@@ -72,12 +72,21 @@ if (subject === 'js') {
 	for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, process.execPath, ['../tools/check_js_snippets.mjs', `../content/${subject}/${f}`]);
 	if (chapters.length) await stepCounted('G2-1 DOM 예제', process.execPath, ['../tools/run_js_dom.mjs', ...chapters.map((f) => `../content/${subject}/${f}`)]);
 } else if (subject === 'c') {
+	step('G4 C 코드 블록 문항 누락 회귀 검사', py,
+		['-X', 'utf8', '../tools/selftest_c_quiz.py'], { shell: false });
 	for (const f of chapters) step(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-X', 'utf8', '../tools/check_c_snippets.py', `../content/${subject}/${f}`], { shell: false });
 } else for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, py, ['-I', '-u', '-X', 'utf8', '../tools/check_snippets.py', `../content/${subject}/${f}`]);
 step('G1-2 용어 표기', py, ['-I', '-X', 'utf8', '../tools/check_terms.py']);
 step('G7-3 그림 대체 텍스트·설명·두 벌', py, ['-I', '-X', 'utf8', '../tools/check_figures.py']);
 step('G4-1~4 퀴즈', py, ['-I', '-X', 'utf8', '../tools/check_quiz.py']);
 step('G9-2·그림 계산 단위 시험', 'npx', ['vitest', 'run']);
+
+if (!fast && subject === 'c') {
+	step('G2-2 C 실습·경계값·실패 경로', py,
+		['-I', '-X', 'utf8', '../tools/check_c_runtime.py',
+			'--phase', 'solutions', '--phase', 'allocation', '--phase', 'ledger', '--phase', 'io'],
+		{ shell: false });
+}
 
 if (!fast && subject !== 'c') {
 	const prefixes = chapters.map((f) => f.slice(0, 4));

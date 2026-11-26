@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ch11-i01",
+    "type": "mcq",
+    "prompt": "함수 몸체를 제공하는 것은?",
+    "choices": [
+      "선언만 있는 원형",
+      "함수 정의",
+      "호출식"
+    ]
+  },
+  {
+    "id": "ch11-i02",
+    "type": "ox",
+    "prompt": "include guard는 여러 소스에 생긴 외부 함수 중복 정의를 해결한다."
+  },
+  {
+    "id": "ch11-i03",
+    "type": "mcq",
+    "prompt": "study.c도 study.h를 포함하는 이유는?",
+    "choices": [
+      "선언과 정의의 형식 확인",
+      "main을 복사하기",
+      "자동으로 링크하기"
+    ]
+  },
+  {
+    "id": "ch11-i04",
+    "type": "blank",
+    "prompt": "GCC에서 링크 없이 목적 파일까지만 만드는 옵션은?"
+  },
+  {
+    "id": "ch11-i05",
+    "type": "mcq",
+    "prompt": "main.c만 빌드해 total_minutes 정의를 찾지 못했다. 먼저 할 일은?",
+    "choices": [
+      "함수 원형을 한 번 더 작성",
+      "study.c 또는 study.o를 링크 입력에 포함",
+      "경고를 끄기"
+    ]
+  },
+  {
+    "id": "ch11-i06",
+    "type": "predict",
+    "prompt": "다음 프로그램의 출력은?",
+    "code": "#include <stdio.h>\nint main(void) { int a[3]={10,20,30}; int i, total=0; for(i=0;i<2;i++) total+=a[i]; printf(\"%d\\n\",total); return 0; }\n",
+    "choices": [
+      "60",
+      "30",
+      "0"
+    ]
+  },
+  {
+    "id": "ch11-e01",
+    "type": "ox",
+    "prompt": "함수 원형만 작성하면 함수의 계산 코드도 생긴다."
+  },
+  {
+    "id": "ch11-e02",
+    "type": "blank",
+    "prompt": "같은 번역 단위에서 헤더 내용이 반복 처리되지 않도록 두는 장치는?"
+  },
+  {
+    "id": "ch11-e03",
+    "type": "mcq",
+    "prompt": "구현 소스가 포함할 공통 파일은?",
+    "choices": [
+      "study.h",
+      "main.o",
+      "study.exe"
+    ]
+  },
+  {
+    "id": "ch11-e04",
+    "type": "ox",
+    "prompt": "gcc -c main.c만 실행하면 링크까지 끝난다."
+  },
+  {
+    "id": "ch11-e05",
+    "type": "mcq",
+    "prompt": "함수 선언이 있는데 링크에서 정의를 못 찾으면 무엇을 확인하는가?",
+    "choices": [
+      "정의가 있는 목적 파일의 링크 포함",
+      "printf의 줄바꿈",
+      "배열 초기값"
+    ]
+  },
+  {
+    "id": "ch11-e06",
+    "type": "predict",
+    "prompt": "반복 범위를 3으로 고친 코드의 출력은?",
+    "code": "#include <stdio.h>\nint main(void) { int a[3]={10,20,30}; int i, total=0; for(i=0;i<3;i++) total+=a[i]; printf(\"%d\\n\",total); return 0; }\n",
+    "choices": [
+      "0",
+      "30",
+      "60"
+    ]
+  },
+  {
+    "id": "ch11-e07",
+    "type": "predict",
+    "prompt": "첫 원소만 누적하는 다음 코드의 출력은?",
+    "code": "#include <stdio.h>\nint main(void) { int a[3]={10,20,30}; int i, total=0; for(i=0;i<1;i++) total+=a[i]; printf(\"%d\\n\",total); return 0; }\n",
+    "choices": [
+      "10",
+      "30",
+      "60"
+    ]
+  },
+  {
+    "id": "ch11-e08",
+    "type": "mcq",
+    "prompt": "study.h의 선언을 바꾼 뒤 재컴파일할 소스는?",
+    "choices": [
+      "study.c만",
+      "main.c만",
+      "main.c와 study.c 모두"
+    ]
+  },
+  {
+    "id": "ch11-e09",
+    "type": "ox",
+    "prompt": "컴파일과 링크에 성공했으면 계산 결과도 항상 맞다."
+  },
+  {
+    "id": "ch11-e10",
+    "type": "blank",
+    "prompt": "진단에 파일 이름과 줄 번호가 있으면 몇 번째 원인부터 고치는가?"
+  }
+]

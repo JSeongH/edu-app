@@ -185,12 +185,12 @@
   source:
     quote: "`else if`로 조건을 더 붙이면 앞 조건이 거짓일 때만 그다음 조건을 검사한다."
 - id: ch02-e09
-  rev: 1
+  rev: 2
   placement: end
   section: '2-6'
   objective: 3
   type: mcq
-  prompt: "`score`가 95일 때 독립된 `if (score >= 90)`과 `if (score >= 70)`을 차례로 실행한다. 각 블록에 출력이 한 번씩 있다면 몇 줄이 출력되는가?"
+  prompt: "`score`가 95일 때 독립된 두 `if`의 각 블록이 `printf(\"조건 참\\n\")`을 실행한다. 두 조건을 차례로 검사하면 몇 줄이 출력되는가?"
   choices: ["두 줄","한 줄","출력 없음"]
   answer: 0
   explanation: "두 비교가 모두 참이고 각각의 `if`에서 검사하므로 두 블록이 모두 실행된다. 이어진 `else if`라면 첫 조건이 참일 때 한 블록만 실행한다."

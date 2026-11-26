@@ -1,0 +1,134 @@
+[
+  {
+    "id": "ch12-i01",
+    "type": "mcq",
+    "prompt": "허용하는 금액 문자열은?",
+    "choices": [
+      "0",
+      "1200",
+      "-3"
+    ]
+  },
+  {
+    "id": "ch12-i02",
+    "type": "predict",
+    "prompt": "두 지출의 합계 출력은?",
+    "code": "#include <stdio.h>\ntypedef struct { long amount; } Expense;\nlong total(const Expense items[], int count)\n{\n    int i;\n    long sum = 0;\n    for (i = 0; i < count; i++) sum += items[i].amount;\n    return sum;\n}\nint main(void)\n{\n    Expense items[] = {{1200}, {800}};\n    printf(\"total=%ld\\n\", total(items, 2));\n    return 0;\n}\n",
+    "choices": [
+      "total=2000",
+      "total=1200",
+      "total=800"
+    ]
+  },
+  {
+    "id": "ch12-i03",
+    "type": "mcq",
+    "prompt": "parse_amount가 실패하면 out이 가리키는 값은?",
+    "choices": [
+      "항상 0",
+      "부분 변환 결과",
+      "호출 전 값 유지"
+    ]
+  },
+  {
+    "id": "ch12-i04",
+    "type": "ox",
+    "prompt": "빈 파일은 반드시 형식 오류로 처리한다."
+  },
+  {
+    "id": "ch12-i05",
+    "type": "blank",
+    "prompt": "기존 파일 끝에 기록을 추가할 fopen 모드 문자열은?"
+  },
+  {
+    "id": "ch12-i06",
+    "type": "mcq",
+    "prompt": "프로그램을 종료한 뒤 기록을 유지하는 곳은?",
+    "choices": [
+      "expenses.txt",
+      "이전 프로세스의 지역 배열",
+      "argc"
+    ]
+  },
+  {
+    "id": "ch12-e01",
+    "type": "ox",
+    "prompt": "금액 1000001은 허용 범위 안이다."
+  },
+  {
+    "id": "ch12-e02",
+    "type": "blank",
+    "prompt": "배열 중 실제 기록 수를 나타내는 멤버 이름은?"
+  },
+  {
+    "id": "ch12-e03",
+    "type": "predict",
+    "prompt": "검증 실패와 성공 후 출력은?",
+    "code": "#include <stdio.h>\n#include <stdlib.h>\n#include <errno.h>\n#define MAX_AMOUNT 1000000L\n\nint parse_amount(const char *text, long *out)\n{\n    const char *p;\n    char *end;\n    long value;\n    if (*text == '\\0') return 0;\n    for (p = text; *p != '\\0'; p++) {\n        if (*p < '0' || *p > '9') return 0;\n    }\n    errno = 0;\n    value = strtol(text, &end, 10);\n    if (errno == ERANGE || *end != '\\0' ||\n        value < 1 || value > MAX_AMOUNT) return 0;\n    *out = value;\n    return 1;\n}\n\nint main(void)\n{\n    long amount = 7;\n    int ok = parse_amount(\"1200x\", &amount);\n    printf(\"ok=%d amount=%ld\\n\", ok, amount);\n    ok = parse_amount(\"1200\", &amount);\n    printf(\"ok=%d amount=%ld\\n\", ok, amount);\n    return 0;\n}\n",
+    "choices": [
+      "ok=0 amount=7\nok=1 amount=1200",
+      "ok=0 amount=0\nok=1 amount=1200"
+    ]
+  },
+  {
+    "id": "ch12-e04",
+    "type": "mcq",
+    "prompt": "strtol 전 errno를 0으로 만드는 이유는?",
+    "choices": [
+      "금액을 0으로 초기화",
+      "이전 오류 상태를 지우기",
+      "파일을 비우기"
+    ]
+  },
+  {
+    "id": "ch12-e05",
+    "type": "ox",
+    "prompt": "정상인 앞부분만 읽었으면 뒤에 형식 오류가 있어도 호출자의 Ledger를 갱신한다."
+  },
+  {
+    "id": "ch12-e06",
+    "type": "mcq",
+    "prompt": "이미 기록이 100건일 때 add는?",
+    "choices": [
+      "101번째 원소에 저장",
+      "첫 기록을 덮어쓰기",
+      "쓰기를 시작하지 않고 실패"
+    ]
+  },
+  {
+    "id": "ch12-e07",
+    "type": "ox",
+    "prompt": "init을 다시 실행하면 기존 파일을 비운다."
+  },
+  {
+    "id": "ch12-e08",
+    "type": "mcq",
+    "prompt": "금액 경계값 검증에 적절한 묶음은?",
+    "choices": [
+      "0, 1, 1000000, 1000001",
+      "100, 200, 300",
+      "1200만"
+    ]
+  },
+  {
+    "id": "ch12-e09",
+    "type": "predict",
+    "prompt": "정책상 최대 합계를 계산한 출력은?",
+    "code": "#include <stdio.h>\nint main(void) { printf(\"%ld\\n\",100L * 1000000L); return 0; }\n",
+    "choices": [
+      "1000000",
+      "100000000",
+      "1000000000"
+    ]
+  },
+  {
+    "id": "ch12-e10",
+    "type": "mcq",
+    "prompt": "fprintf 또는 fclose의 실패를 보고해야 하는 이유는?",
+    "choices": [
+      "저장 완료를 보장할 수 없으므로",
+      "파일 크기는 항상 0이므로",
+      "오류가 나면 파일이 자동 복구되므로"
+    ]
+  }
+]

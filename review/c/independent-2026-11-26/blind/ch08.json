@@ -1,0 +1,138 @@
+[
+  {
+    "id": "ch08-i01",
+    "type": "mcq",
+    "prompt": "`struct StudyLog { int minutes; };`에서 구조체 태그는 무엇인가?",
+    "choices": [
+      "`minutes`",
+      "`StudyLog`",
+      "`struct`"
+    ]
+  },
+  {
+    "id": "ch08-i02",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 값을 고른다.",
+    "code": "#include <stdio.h>\nstruct Log { int minutes; };\nint main(void)\n{\n    struct Log today = {30};\n    today.minutes = today.minutes + 10;\n    printf(\"%d\\n\", today.minutes);\n    return 0;\n}\n",
+    "choices": [
+      "30",
+      "40",
+      "10"
+    ]
+  },
+  {
+    "id": "ch08-i03",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 값을 고른다.",
+    "code": "#include <stdio.h>\nstruct Log { int minutes; };\nint main(void)\n{\n    struct Log first = {25};\n    struct Log copy = first;\n    copy.minutes = 40;\n    printf(\"%d %d\\n\", first.minutes, copy.minutes);\n    return 0;\n}\n",
+    "choices": [
+      "25 40",
+      "40 40",
+      "25 25"
+    ]
+  },
+  {
+    "id": "ch08-i04",
+    "type": "blank",
+    "prompt": "한 기록의 minutes가 20이고 다른 기록의 minutes가 15다. 두 기록의 분을 합하면 얼마인가? 정수로 적는다."
+  },
+  {
+    "id": "ch08-i05",
+    "type": "mcq",
+    "prompt": "`enum Status`에서 완료 상태를 나타내도록 선언한 열거 상수는 무엇인가?",
+    "choices": [
+      "`STATUS_DONE`",
+      "`enum`",
+      "`status`"
+    ]
+  },
+  {
+    "id": "ch08-i06",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 완료 기록 수를 고른다.",
+    "code": "#include <stdio.h>\nenum Status { PLANNED, DONE };\nstruct Log { enum Status status; };\nint main(void)\n{\n    struct Log logs[3] = {{DONE}, {PLANNED}, {DONE}};\n    int i, count = 0;\n    for (i = 0; i < 3; i = i + 1) {\n        if (logs[i].status == DONE) count = count + 1;\n    }\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
+    "choices": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "ch08-e01",
+    "type": "mcq",
+    "prompt": "`struct Book { int pages; };` 다음에 `struct Book novel;`로 선언한 것은 무엇인가?",
+    "choices": [
+      "구조체 형식만 선언했다",
+      "Book 형식의 변수 novel을 선언했다",
+      "pages라는 정수 변수를 선언했다"
+    ]
+  },
+  {
+    "id": "ch08-e02",
+    "type": "ox",
+    "prompt": "구조체 변수 `today`의 `minutes` 멤버에 접근할 때 `today.minutes`라고 쓴다."
+  },
+  {
+    "id": "ch08-e03",
+    "type": "predict",
+    "prompt": "프로그램의 출력은 무엇인가?",
+    "code": "#include <stdio.h>\nstruct Point { int x; int y; };\nint main(void)\n{\n    struct Point a = {2, 3};\n    struct Point b = a;\n    b.x = 9;\n    printf(\"%d %d\\n\", a.x, b.x);\n    return 0;\n}\n",
+    "choices": [
+      "2 9",
+      "9 9",
+      "2 2"
+    ]
+  },
+  {
+    "id": "ch08-e04",
+    "type": "blank",
+    "prompt": "`logs[1].minutes`에서 `1`은 배열의 몇 번째 원소를 가리키는가? 서수로 답한다."
+  },
+  {
+    "id": "ch08-e05",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 합계를 고른다.",
+    "code": "#include <stdio.h>\nstruct Log { int minutes; };\nint main(void)\n{\n    struct Log logs[3] = {{5}, {10}, {15}};\n    int i, total = 0;\n    for (i = 0; i < 3; i = i + 1) total += logs[i].minutes;\n    printf(\"%d\\n\", total);\n    return 0;\n}\n",
+    "choices": [
+      "20",
+      "30",
+      "35"
+    ]
+  },
+  {
+    "id": "ch08-e06",
+    "type": "mcq",
+    "prompt": "열거형의 상태를 분기할 때 가장 읽기 쉬운 비교는 무엇인가?",
+    "choices": [
+      "`status == STATUS_DONE`",
+      "`status == 1`",
+      "`status == 'D'`"
+    ]
+  },
+  {
+    "id": "ch08-e07",
+    "type": "ox",
+    "prompt": "열거형의 정수 크기와 값 표현은 모든 C 구현에서 반드시 같다."
+  },
+  {
+    "id": "ch08-e08",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 단어를 고른다.",
+    "code": "#include <stdio.h>\nenum Status { PLANNED, DONE };\nint main(void)\n{\n    enum Status status = PLANNED;\n    switch (status) {\n    case PLANNED: printf(\"planned\\n\"); break;\n    case DONE: printf(\"done\\n\"); break;\n    default: printf(\"unknown\\n\"); break;\n    }\n    return 0;\n}\n",
+    "choices": [
+      "planned",
+      "done",
+      "unknown"
+    ]
+  },
+  {
+    "id": "ch08-e09",
+    "type": "blank",
+    "prompt": "세 기록의 상태가 DONE, PLANNED, DONE일 때 완료 상태의 기록 수는? 정수로 적는다."
+  },
+  {
+    "id": "ch08-e10",
+    "type": "ox",
+    "prompt": "`logs`가 구조체 배열이면 `logs[i].status`로 i번째 구조체의 status 멤버에 접근할 수 있다."
+  }
+]

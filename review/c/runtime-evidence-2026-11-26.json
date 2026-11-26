@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-26",
+  "source_report": "review\\c\\runtime-2026-11-25.json",
+  "source_mode": "MSVC legacy (NOT C17)",
+  "checks": 172,
+  "failed": 0,
+  "hashed_files": 106,
+  "mismatches": [],
+  "runtime_reexecuted": false
+}

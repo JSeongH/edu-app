@@ -139,18 +139,18 @@
   source:
     quote: '%19s는 title[20]에 널 문자를 포함할 자리를 남긴다.'
 - id: ch10-e05
-  rev: 1
+  rev: 2
   placement: end
   section: 10-3
   objective: 3
   type: mcq
-  prompt: 기대 항목보다 적게 읽은 경우 어떻게 하는가?
+  prompt: fscanf가 첫 항목만 변환해 반환값 1을 돌려줬다. 기대 항목이 둘이라면 어떻게 하는가?
   choices:
   - 같은 읽기를 반복
   - 잘못된 기록으로 처리하고 중단
   - 항상 EOF로 처리
   answer: 1
-  explanation: 입력 위치가 그대로일 수 있어 반복을 멈춘다.
+  explanation: 첫 항목만 읽힌 부분 기록은 기대 형식과 다르므로 형식 오류로 처리하고 반복을 멈춘다. 첫 항목 전에 정상 EOF가 난 경우와는 다르다.
   source:
     quote: 기대 항목 수보다 작은 값은 형식 오류나 일부만 읽힌 기록일 수 있다.
 - id: ch10-e06

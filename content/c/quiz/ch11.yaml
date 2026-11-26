@@ -99,7 +99,7 @@
   source:
     quote: 선언은 함수의 이름과 반환형, 매개변수형을 알려 주고 정의는 실행할 함수 몸체를 제공한다.
 - id: ch11-e02
-  rev: 1
+  rev: 2
   placement: end
   section: 11-2
   objective: 1
@@ -107,8 +107,7 @@
   prompt: 같은 번역 단위에서 헤더 내용이 반복 처리되지 않도록 두는 장치는?
   answer:
   - include guard
-  - 포함 방지
-  explanation: include guard가 반복 포함을 막는다.
+  explanation: include guard(포함 방지)는 조건부 전처리 지시문으로 헤더 내용을 한 번만 처리하게 한다. ‘헤더 가드’도 같은 개념을 가리키지만 이 입력란에서는 지정한 영어 용어를 쓴다.
   source:
     quote: 포함 방지(include guard)는 같은 번역 단위 안에서 헤더 내용이 반복 처리되는 것을 막는다.
 - id: ch11-e03
@@ -221,17 +220,17 @@
   source:
     quote: 세 원소를 더해야 하는데 i < 2로 반복하면 합계는 30이다.
 - id: ch11-e10
-  rev: 1
+  rev: 2
   placement: end
   section: 11-5
   objective: 3
   type: blank
-  prompt: 진단에 파일 이름과 줄 번호가 있으면 몇 번째 원인부터 고치는가?
+  prompt: 진단 목록에 파일 이름과 줄 번호가 위에서 아래로 나열되어 있다. 이 장의 절차에서는 어느 항목부터 확인하는가?
   answer:
   - 첫
   - 첫 번째
   - 첫번째
   - '1'
-  explanation: 첫 원인을 고치고 다시 빌드한다.
+  explanation: 진단 목록의 첫 항목을 먼저 확인하고, 원인을 고친 뒤 다시 빌드한다. 목록 순서가 실제 원인의 인과 순서를 항상 보장한다는 뜻은 아니다.
   source:
     quote: 파일 이름과 줄 번호가 있으면 해당 위치를 읽고 첫 원인부터 고친 뒤 다시 빌드한다.

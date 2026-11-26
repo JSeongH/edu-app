@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ch06-i01",
+    "type": "blank",
+    "prompt": "문자열 \"cat\"을 담을 배열에 필요한 최소 칸 수를 정수로 적는다."
+  },
+  {
+    "id": "ch06-i02",
+    "type": "mcq",
+    "prompt": "문자 하나를 출력하는 printf 서식은 무엇인가?",
+    "choices": [
+      "%s",
+      "%c",
+      "%d"
+    ]
+  },
+  {
+    "id": "ch06-i03",
+    "type": "mcq",
+    "prompt": "fgets(name, sizeof name, stdin)의 각 인수 역할을 올바르게 설명한 것은?",
+    "choices": [
+      "문자 배열, 읽을 수 있는 크기, 표준 입력",
+      "읽을 수 있는 크기, 문자 배열, 표준 출력",
+      "문자열 길이, 배열 인덱스, 표준 입력"
+    ]
+  },
+  {
+    "id": "ch06-i04",
+    "type": "mcq",
+    "prompt": "strcspn(text, \"\\n\")에서 text가 \"cat\"이면 반환값은 무엇인가?",
+    "choices": [
+      "0",
+      "3",
+      "4"
+    ]
+  },
+  {
+    "id": "ch06-i05",
+    "type": "blank",
+    "prompt": "strcspn(text, \"\\n\")이 찾은 위치에 기록해 줄바꿈을 제거할 문자를 적는다."
+  },
+  {
+    "id": "ch06-i06",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 두 줄을 고른다.",
+    "code": "#include <stdio.h>\n#include <string.h>\n\nint main(void)\n{\n    char text[] = \"Hi\\n\";\n    size_t position = strcspn(text, \"\\n\");\n    printf(\"%zu\\n\", position);\n    text[position] = '\\0';\n    printf(\"[%s]\\n\", text);\n    return 0;\n}\n",
+    "choices": [
+      "2\n[Hi]",
+      "3\n[Hi]",
+      "2\n[Hi\n]"
+    ]
+  },
+  {
+    "id": "ch06-e01",
+    "type": "mcq",
+    "prompt": "문자열 \"sun\"을 담는 데 필요한 최소 char 배열 크기는?",
+    "choices": [
+      "3",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "id": "ch06-e02",
+    "type": "ox",
+    "prompt": "문자 '0'과 널 문자 '\\0'은 같은 문자다."
+  },
+  {
+    "id": "ch06-e03",
+    "type": "mcq",
+    "prompt": "널 종료 문자열 word를 출력할 서식 지정자는?",
+    "choices": [
+      "%c",
+      "%s",
+      "%zu"
+    ]
+  },
+  {
+    "id": "ch06-e04",
+    "type": "predict",
+    "prompt": "char 배열 크기가 12일 때 fgets가 입력에서 저장할 수 있는 최대 char 원소 수를 고른다. 끝의 널 문자는 제외한다.",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    char line[12];\n    printf(\"%zu\\n\", sizeof line - 1);\n    return 0;\n}\n",
+    "choices": [
+      "11",
+      "12",
+      "13"
+    ]
+  },
+  {
+    "id": "ch06-e05",
+    "type": "blank",
+    "prompt": "fgets로 파일 끝이나 입력 실패를 확인할 때 비교하는 반환값을 적는다."
+  },
+  {
+    "id": "ch06-e06",
+    "type": "ox",
+    "prompt": "fgets는 공백이 있는 한 줄도 읽을 수 있다."
+  },
+  {
+    "id": "ch06-e07",
+    "type": "predict",
+    "prompt": "프로그램의 출력은?",
+    "code": "#include <stdio.h>\n#include <string.h>\nint main(void)\n{\n    char text[] = \"red\\nblue\";\n    text[strcspn(text, \"\\n\")] = '\\0';\n    printf(\"%s\\n\", text);\n    return 0;\n}\n",
+    "choices": [
+      "red",
+      "redblue",
+      "red\\nblue"
+    ]
+  },
+  {
+    "id": "ch06-e08",
+    "type": "mcq",
+    "prompt": "char line[8]에서 문자열 끝을 표시하는 널 문자는 무엇에 포함되는가?",
+    "choices": [
+      "배열 8칸 안에 포함된다",
+      "배열 크기와 별도로 자동으로 추가된다",
+      "개행 문자와 같은 칸을 항상 쓴다"
+    ]
+  },
+  {
+    "id": "ch06-e09",
+    "type": "ox",
+    "prompt": "fgets가 줄바꿈을 저장하지 않았다면 입력이 버퍼보다 길었을 가능성이 있다."
+  },
+  {
+    "id": "ch06-e10",
+    "type": "blank",
+    "prompt": "strcspn이 찾은 줄바꿈 위치에 어떤 문자를 쓰면 문자열이 끝나는가?"
+  }
+]

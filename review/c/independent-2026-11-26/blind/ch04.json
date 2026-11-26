@@ -1,0 +1,115 @@
+[
+  {
+    "id": "ch04-i01",
+    "type": "mcq",
+    "prompt": "4-1 예제에서 함수 호출은 어느 것인가?",
+    "choices": [
+      "`int square(int number)`와 그 바로 뒤의 블록",
+      "`square(5)`",
+      "`int number`"
+    ]
+  },
+  {
+    "id": "ch04-i02",
+    "type": "blank",
+    "prompt": "4-2의 `main`에서 `n`의 초기값을 7로 바꾼다. 호출이 끝난 뒤 `main`의 `n` 값을 정수로 적는다."
+  },
+  {
+    "id": "ch04-i03",
+    "type": "ox",
+    "prompt": "4-4 예제의 `main`에서 `if`의 닫는 중괄호 뒤에 있는 `printf`에서 `bonus`를 사용할 수 있다."
+  },
+  {
+    "id": "ch04-i04",
+    "type": "mcq",
+    "prompt": "아래쪽에 정의한 `int triple(int n)`을 `main`에서 호출한다. `main` 위에 어떤 선언을 적는가?",
+    "choices": [
+      "`int triple(void);`",
+      "`int triple(int);`",
+      "`void triple(int);`"
+    ]
+  },
+  {
+    "id": "ch04-e01",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 한 줄을 고른다.",
+    "code": "#include <stdio.h>\n\nint reduce(int amount)\n{\n    amount = amount - 3;\n    return amount;\n}\n\nint main(void)\n{\n    int amount = 8;\n    int left = reduce(amount);\n\n    printf(\"%d %d\\n\", amount, left);\n    return 0;\n}\n",
+    "choices": [
+      "5 5",
+      "8 8",
+      "8 5"
+    ]
+  },
+  {
+    "id": "ch04-e02",
+    "type": "mcq",
+    "prompt": "매개변수가 `int start, int end`인 `gap`을 `gap(2 + 3, 8)`로 호출한다. 본문에서 처음의 `(start, end)`는 무엇인가?",
+    "choices": [
+      "`(5, 8)`",
+      "`(8, 5)`",
+      "`(2, 3)`"
+    ]
+  },
+  {
+    "id": "ch04-e03",
+    "type": "ox",
+    "prompt": "`int main(void)`에서 괄호 안의 `void`는 `main`에 매개변수가 없다는 뜻이다."
+  },
+  {
+    "id": "ch04-e04",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 한 줄을 고른다.",
+    "code": "#include <stdio.h>\n\nint twice(int number)\n{\n    return 2 * number;\n}\n\nint main(void)\n{\n    int number = 6;\n    int result = twice(number + 1) + 2;\n\n    printf(\"result=%d\\n\", result);\n    return 0;\n}\n",
+    "choices": [
+      "result=14",
+      "result=16",
+      "result=18"
+    ]
+  },
+  {
+    "id": "ch04-e05",
+    "type": "blank",
+    "prompt": "4-4 예제에서 `if` 블록 안에 `printf`를 넣어 `bonus`를 출력하려고 한다. `bonus`를 선언하기 전과 뒤 중 어디에 넣어야 하는가? ‘전’ 또는 ‘뒤’를 적는다."
+  },
+  {
+    "id": "ch04-e06",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 한 줄을 고른다.",
+    "code": "#include <stdio.h>\n\nint starting_score(void)\n{\n    int score = 10;\n    return score;\n}\n\nint main(void)\n{\n    int score = 8;\n    int other = starting_score();\n\n    printf(\"%d %d\\n\", other, score);\n    return 0;\n}\n",
+    "choices": [
+      "10 8",
+      "10 10",
+      "8 8"
+    ]
+  },
+  {
+    "id": "ch04-e07",
+    "type": "ox",
+    "prompt": "`main`보다 아래에 함수를 정의해도 `main` 앞에 그 함수의 원형을 두면 `main`에서 호출할 수 있다."
+  },
+  {
+    "id": "ch04-e08",
+    "type": "mcq",
+    "prompt": "함수 원형이 `int rectangle_area(int width, int height);`일 때 인수의 개수가 맞는 호출은 무엇인가?",
+    "choices": [
+      "`rectangle_area(4)`",
+      "`rectangle_area(2, 3, 4)`",
+      "`rectangle_area(2, 4)`"
+    ]
+  },
+  {
+    "id": "ch04-e09",
+    "type": "blank",
+    "prompt": "정수 함수 `get_points`가 `return 6;`을 실행한다. `int total = 3 + get_points();`에서 `total`의 초기값을 정수로 적는다."
+  },
+  {
+    "id": "ch04-e10",
+    "type": "mcq",
+    "prompt": "문제 03을 완성한 뒤 `(first, last)`를 `(3, 8)`로 바꾼다. 무엇을 출력하는가?",
+    "choices": [
+      "`count=2`",
+      "`count=3`",
+      "`count=6`"
+    ]
+  }
+]

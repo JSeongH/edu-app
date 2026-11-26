@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ch01-i01",
+    "type": "mcq",
+    "prompt": "`int count = 3;` 다음에 `count = 5;`를 실행했다. 어느 설명이 맞는가?",
+    "choices": [
+      "두 문장이 모두 새 변수를 만든다.",
+      "첫 문장이 변수를 만들고 둘째 문장이 값을 바꾼다.",
+      "두 문장 뒤에도 값은 3이다."
+    ]
+  },
+  {
+    "id": "ch01-i02",
+    "type": "blank",
+    "prompt": "`double` 값 2.5를 `2.50`으로 출력하는 지정자를 적는다."
+  },
+  {
+    "id": "ch01-i03",
+    "type": "ox",
+    "prompt": "`printf(\"zone=%c stock=%d\\n\", zone, stock);`에서 두 인수는 각 서식에 적힌 순서로 대응한다."
+  },
+  {
+    "id": "ch01-i04",
+    "type": "mcq",
+    "prompt": "수량 3, 단가 4로 합계 12를 저장했다. 단가만 5로 바꾼 직후 합계 변수의 값은 무엇인가?",
+    "choices": [
+      "15",
+      "5",
+      "12"
+    ]
+  },
+  {
+    "id": "ch01-i05",
+    "type": "mcq",
+    "prompt": "`double weight = 2.5;`를 소수점 아래 두 자리로 출력하려면 `%d`를 무엇으로 고치는가?",
+    "choices": [
+      "`%c`",
+      "`%.2f`",
+      "`%d` 그대로"
+    ]
+  },
+  {
+    "id": "ch01-e01",
+    "type": "predict",
+    "prompt": "이 프로그램에서 출력되는 한 줄을 고른다.",
+    "code": "#include <stdio.h>\n\nint main(void)\n{\n    int count = 7;\n    count = 0;\n    printf(\"count=%d\\n\", count);\n    return 0;\n}\n",
+    "choices": [
+      "count=7",
+      "count=0",
+      "count=70"
+    ]
+  },
+  {
+    "id": "ch01-e02",
+    "type": "blank",
+    "prompt": "변수를 만들면서 첫 값을 주는 일을 무엇이라고 하는가?"
+  },
+  {
+    "id": "ch01-e03",
+    "type": "mcq",
+    "prompt": "이 장의 기준으로 무게 2.5 kg을 담을 자료형은 무엇인가?",
+    "choices": [
+      "`char`",
+      "`int`",
+      "`double`"
+    ]
+  },
+  {
+    "id": "ch01-e04",
+    "type": "ox",
+    "prompt": "`printf`가 `2.50`을 출력하면 `weight` 변수에 새 값을 대입한 것이다."
+  },
+  {
+    "id": "ch01-e05",
+    "type": "predict",
+    "prompt": "이 프로그램에서 출력되는 한 줄을 고른다.",
+    "code": "#include <stdio.h>\n\nint main(void)\n{\n    int stock = 9;\n    char zone = 'D';\n    printf(\"stock=%d zone=%c\\n\", stock, zone);\n    return 0;\n}\n",
+    "choices": [
+      "stock=D zone=9",
+      "zone=D stock=9",
+      "stock=9 zone=D"
+    ]
+  },
+  {
+    "id": "ch01-e06",
+    "type": "predict",
+    "prompt": "이 프로그램에서 출력되는 한 줄을 고른다.",
+    "code": "#include <stdio.h>\n\nint main(void)\n{\n    int current = 4;\n    int saved = current;\n    current = 7;\n    printf(\"%d %d\\n\", saved, current);\n    return 0;\n}\n",
+    "choices": [
+      "4 7",
+      "7 7",
+      "7 4"
+    ]
+  },
+  {
+    "id": "ch01-e07",
+    "type": "ox",
+    "prompt": "`main` 안에서 `int count;`를 선언한 직후, 초기값이나 대입 없이 `count`를 0으로 가정해 읽어도 된다."
+  },
+  {
+    "id": "ch01-e08",
+    "type": "mcq",
+    "prompt": "구역 문자 B 한 글자를 작은따옴표로 적은 표기는 어느 것인가?",
+    "choices": [
+      "`\"B\"`",
+      "`'B'`",
+      "`B`"
+    ]
+  },
+  {
+    "id": "ch01-e09",
+    "type": "mcq",
+    "prompt": "문제 03을 풀고 새 단가를 처음 단가와 같은 값으로 바꿨다. 어떤 변화가 예상되는가?",
+    "choices": [
+      "두 합계 출력이 같아진다.",
+      "저장된 첫 합계가 없어졌다.",
+      "합계가 항상 0이 된다."
+    ]
+  },
+  {
+    "id": "ch01-e10",
+    "type": "mcq",
+    "prompt": "GCC가 `%d`와 `double`이 맞지 않는다고 진단했는데 실행 파일은 생겼다. 무엇을 먼저 하는가?",
+    "choices": [
+      "실행 파일을 여러 번 돌려 가장 자주 나온 값을 고른다.",
+      "해당 서식과 인수를 맞춘 뒤 다시 빌드한다.",
+      "파일 이름만 바꿔 실행한다."
+    ]
+  }
+]

@@ -212,7 +212,13 @@ function convertQuiz(p, file) {
 		type: q.type,
 		promptHtml: html(q.prompt),
 		code: q.code ?? null,
-		choicesHtml: (q.choices ?? []).map((c) => html(String(c))),
+		// C output choices are literal output: preserve newlines and characters
+		// such as < and backticks in web, no-JS and print views alike.
+		choicesHtml: (q.choices ?? []).map((c) =>
+			p.subject === 'c' && q.type === 'predict'
+				? `<pre><code>${String(c).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`
+				: html(String(c)),
+		),
 		answer: q.answer,
 		// "오답 해설:" 줄은 따로 문단으로
 		explanationHtml: html(String(q.explanation ?? '').replace(/\n오답 해설:/, '\n\n**오답 해설:**')),

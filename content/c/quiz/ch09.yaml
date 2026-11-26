@@ -27,7 +27,7 @@
   section: '9-3'
   objective: 2
   type: predict
-  prompt: "프로그램이 출력하는 두 줄을 고른다."
+  prompt: "할당이 성공했을 때 프로그램이 출력하는 한 줄을 고른다."
   code: |
     #include <stdio.h>
     #include <stdlib.h>
@@ -97,15 +97,15 @@
   source:
     quote: "`logs`가 가리키는 공간은 `StudyLog` 원소 두 개를 담는다."
 - id: ch09-e01
-  rev: 1
+  rev: 2
   placement: end
   section: '9-2'
   objective: 1
   type: mcq
-  prompt: "정수 5개를 할당할 때 각 원소 크기를 구하는 식으로 알맞은 것은?"
-  choices: ["`sizeof *values`", "`sizeof values`만", "`sizeof values[5]`"]
+  prompt: "`values`가 `int *`일 때, 정수 한 원소의 크기를 구하는 식은?"
+  choices: ["`sizeof *values`", "`sizeof values`", "`sizeof values[5]`"]
   answer: 0
-  explanation: "`values`의 자료형이 `int *`이므로 `sizeof *values`는 int 원소 하나의 크기다."
+  explanation: "`values`가 포인터이므로 `sizeof values`는 포인터 자체의 크기다. `values[5]`는 유효 범위를 벗어난 첨자다. `sizeof` 피연산자에서 평가되지 않는 경우도 있지만, 초급 문항에서는 유효한 원소 식 `*values`를 사용한다."
   source:
     quote: "`sizeof *values`는 포인터가 가리키는 정수 원소 하나의 크기를 구한다."
 - id: ch09-e02

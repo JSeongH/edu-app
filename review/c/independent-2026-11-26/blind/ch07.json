@@ -1,0 +1,131 @@
+[
+  {
+    "id": "ch07-i01",
+    "type": "mcq",
+    "prompt": "정수 변수 `score`의 주소를 구하는 식 `&score`의 형식은 무엇인가?",
+    "choices": [
+      "`int`",
+      "`int *`",
+      "`char *`"
+    ]
+  },
+  {
+    "id": "ch07-i02",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 값을 고른다.",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    int value = 6;\n    int *p = &value;\n    *p = *p + 3;\n    printf(\"%d %d\\n\", value, *p);\n    return 0;\n}\n",
+    "choices": [
+      "6 9",
+      "9 9",
+      "9 6"
+    ]
+  },
+  {
+    "id": "ch07-i03",
+    "type": "blank",
+    "prompt": "`int n = 4; int *p = &n; *p = 11;` 실행 뒤 `n`의 값은? 정수로 적는다."
+  },
+  {
+    "id": "ch07-i04",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 값을 고른다.",
+    "code": "#include <stdio.h>\nvoid set_value(int *p) { *p = 20; }\nint main(void)\n{\n    int value = 5;\n    set_value(&value);\n    printf(\"%d\\n\", value);\n    return 0;\n}\n",
+    "choices": [
+      "5",
+      "20",
+      "`&value`의 주소"
+    ]
+  },
+  {
+    "id": "ch07-i05",
+    "type": "mcq",
+    "prompt": "`int a[3] = {2, 4, 6}; int *p = a;`일 때 `*(p + 1)`의 값은 무엇인가?",
+    "choices": [
+      "`2`",
+      "`4`",
+      "`6`"
+    ]
+  },
+  {
+    "id": "ch07-i06",
+    "type": "ox",
+    "prompt": "포인터가 `NULL`이 아니라면, 가리키던 객체의 수명이 끝나도 역참조해도 안전하다."
+  },
+  {
+    "id": "ch07-e01",
+    "type": "mcq",
+    "prompt": "`int score`의 주소를 저장할 포인터 형식은 무엇인가?",
+    "choices": [
+      "`int *`",
+      "`int`",
+      "`char *`"
+    ]
+  },
+  {
+    "id": "ch07-e02",
+    "type": "mcq",
+    "prompt": "`int n = 8; int *p = &n;`에서 `p`와 `*p`를 바르게 설명한 것은?",
+    "choices": [
+      "둘 다 n의 주소다",
+      "p는 주소이고 *p는 n의 값이다",
+      "p는 n의 값이고 *p는 주소다"
+    ]
+  },
+  {
+    "id": "ch07-e03",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 값을 고른다.",
+    "code": "#include <stdio.h>\nint main(void)\n{\n    int value = 3;\n    int *p = &value;\n    *p = *p * 2;\n    printf(\"%d\\n\", value);\n    return 0;\n}\n",
+    "choices": [
+      "3",
+      "5",
+      "6"
+    ]
+  },
+  {
+    "id": "ch07-e04",
+    "type": "ox",
+    "prompt": "C 함수에 정수 변수 자체를 값으로 전달하면 함수 안의 매개변수 대입이 호출자의 변수를 바꾼다."
+  },
+  {
+    "id": "ch07-e05",
+    "type": "predict",
+    "prompt": "프로그램이 출력하는 값을 고른다.",
+    "code": "#include <stdio.h>\nvoid add_one(int *p) { *p = *p + 1; }\nint main(void)\n{\n    int count = 9;\n    add_one(&count);\n    printf(\"%d\\n\", count);\n    return 0;\n}\n",
+    "choices": [
+      "9",
+      "10",
+      "1"
+    ]
+  },
+  {
+    "id": "ch07-e06",
+    "type": "blank",
+    "prompt": "`int a[3] = {5, 7, 9}; int *p = a;`에서 `p[2]`의 값은? 정수로 적는다."
+  },
+  {
+    "id": "ch07-e07",
+    "type": "ox",
+    "prompt": "원소가 세 개인 배열에서 마지막 원소 다음 위치를 가리키는 포인터는 역참조해도 된다."
+  },
+  {
+    "id": "ch07-e08",
+    "type": "mcq",
+    "prompt": "아직 가리킬 객체가 없는 `int *p`를 안전하게 초기화하는 값은 무엇인가?",
+    "choices": [
+      "`NULL`",
+      "`0.0`",
+      "`&NULL`"
+    ]
+  },
+  {
+    "id": "ch07-e09",
+    "type": "ox",
+    "prompt": "함수가 끝나 지역 변수의 수명이 종료되어도 그 변수의 주소를 계속 역참조할 수 있다."
+  },
+  {
+    "id": "ch07-e10",
+    "type": "blank",
+    "prompt": "이 장에서 포인터가 아직 가리킬 객체가 없음을 나타낼 때 사용하는 표준 매크로 이름을 대문자로 적는다."
+  }
+]

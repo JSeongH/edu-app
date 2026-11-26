@@ -51,7 +51,7 @@ static int parse_line(char *line, Expense *out)
 
 LedgerResult ledger_load(const char *path, Ledger *out)
 {
-    FILE *file = fopen(path, "r");
+    FILE *file = fopen(path, "rb");
     Ledger temp = {0};
     LedgerResult result = LEDGER_OK;
     char line[80];

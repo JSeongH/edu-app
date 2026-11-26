@@ -1,0 +1,1296 @@
+{
+  "reader": "gpt-6.2-sol",
+  "read_files": [
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch00.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch01.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch02.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch03.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch04.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch05.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch06.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch07.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch08.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch09.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch10.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch11.json",
+    "C:/Users/SSAFY/Desktop/edu-app/review/c/independent-2026-11-26/blind/ch12.json"
+  ],
+  "answers": [
+    {
+      "id": "ch00-i01",
+      "answer": 0,
+      "reason": "GCC를 호출해 버전 정보를 요청한다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-i02",
+      "answer": false,
+      "reason": "소스를 저장해도 이미 생성된 실행 파일에는 반영되지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-i03",
+      "answer": 0,
+      "reason": "첫 호출에 줄바꿈이 없으면 출력 위치가 바뀌지 않아 다음 호출이 뒤를 잇는다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 인용한 예제 코드가 없어 실제 호출 내용을 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch00-i04",
+      "answer": 0,
+      "reason": "바로 앞 문장의 세미콜론 누락이 다음 토큰인 return에서 발견될 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e01",
+      "answer": 0,
+      "reason": "저장한 소스를 빌드해 실행 파일을 만들고 이를 실행한다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e02",
+      "answer": "-o",
+      "reason": "GCC의 -o 옵션에 출력 파일 이름을 넘긴다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e03",
+      "answer": true,
+      "reason": "main에서 0을 반환하면 성공 종료 상태가 전달된다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e04",
+      "answer": 0,
+      "reason": "첫 printf는 A를 쓰고 둘째 printf가 같은 줄에 B와 줄바꿈을 쓴다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e05",
+      "answer": "\\n",
+      "reason": "백슬래시와 n으로 이루어진 줄바꿈 이스케이프다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e06",
+      "answer": 0,
+      "reason": "현재 소스에 대한 진단을 고치고 다시 빌드해야 새 실행 파일을 얻는다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e07",
+      "answer": 0,
+      "reason": "printf 호출이 지정된 문자열과 줄바꿈을 표준 출력에 쓴다.",
+      "issues": []
+    },
+    {
+      "id": "ch00-e08",
+      "answer": false,
+      "reason": "Build 한 줄로는 두 줄을 내는 목표를 충족하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-i01",
+      "answer": 1,
+      "reason": "선언은 count를 3으로 초기화하고 다음 대입은 같은 변수에 5를 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-i02",
+      "answer": "%.2f",
+      "reason": "f 변환에 정밀도 2를 지정하면 소수점 아래 두 자리로 출력한다.",
+      "issues": [
+        "printf에서 %.2lf도 같은 결과를 내고, 플래그나 폭을 부가한 서식도 같은 출력이 가능하다."
+      ]
+    },
+    {
+      "id": "ch01-i03",
+      "answer": true,
+      "reason": "첫 변환 %c가 zone을, 다음 변환 %d가 stock을 받는다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-i04",
+      "answer": 2,
+      "reason": "합계를 다시 계산해 대입할 때까지 이전에 저장한 12가 남는다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-i05",
+      "answer": 1,
+      "reason": "%.2f는 double을 소수점 아래 두 자리로 출력한다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e01",
+      "answer": 1,
+      "reason": "출력 전에 count에 0을 대입했다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e02",
+      "answer": "초기화",
+      "reason": "변수의 첫 값을 선언 시 정하는 것이 초기화다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e03",
+      "answer": 2,
+      "reason": "double은 소수 부분이 있는 수를 담을 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e04",
+      "answer": false,
+      "reason": "printf는 전달받은 값을 포맷해 출력하고 weight에 대입하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e05",
+      "answer": 2,
+      "reason": "stock은 %d로 9, zone은 %c로 D가 된다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e06",
+      "answer": 0,
+      "reason": "saved는 대입 당시 current의 값인 4를 보관하며 current만 7로 바뀐다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e07",
+      "answer": false,
+      "reason": "초기화하지 않은 자동 지역 변수의 값은 0으로 보장되지 않으며 이 상황에서 읽으면 정의되지 않은 동작이다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e08",
+      "answer": 1,
+      "reason": "작은따옴표로 둘러싼 'B'가 문자 상수다.",
+      "issues": []
+    },
+    {
+      "id": "ch01-e09",
+      "answer": 0,
+      "reason": "수량과 계산식이 같고 새 단가가 처음과 같으면 계산한 두 합계가 같다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 참조한 문제 03이 없어 수량과 계산식이 동일하다는 전제를 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch01-e10",
+      "answer": 1,
+      "reason": "변환 지정자와 실제 인수 타입을 일치시킨 뒤 새 실행 파일을 만든다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-i01",
+      "answer": 1,
+      "reason": "나눗셈 전에 items를 double로 바꾸면 capacity도 double로 변환되어 4.25를 계산한다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-i02",
+      "answer": 2,
+      "reason": "70은 70보다 크지 않고 70 이상이다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-i03",
+      "answer": false,
+      "reason": "&&의 왼쪽이 거짓이므로 오른쪽을 평가하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-i04",
+      "answer": 1,
+      "reason": "일반적인 0~100 범위 검사를 앞에 둔 if-else 판정이라면 101은 invalid 분기만 거친다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 2-5 코드가 없어 범위 검사와 분기 순서 및 독립 여부를 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch02-i05",
+      "answer": 2,
+      "reason": "대입식이 score에 70을 저장하고 식의 값도 70이므로 조건은 참이다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e01",
+      "answer": 1,
+      "reason": "15를 4로 나누면 정수 몫 3과 나머지 3이 나온다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e02",
+      "answer": "3",
+      "reason": "곱셈을 먼저 하므로 9에서 6을 빼 3이다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e03",
+      "answer": true,
+      "reason": "정수 나눗셈으로 이미 4를 얻은 뒤 double로 변환하므로 4.0이다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e04",
+      "answer": 1,
+      "reason": "C99 이후 정수 몫은 0 방향으로 잘라 -4가 된다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e05",
+      "answer": 2,
+      "reason": "두 경계 조건이 모두 참이어야 하므로 &&를 쓴다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e06",
+      "answer": 0,
+      "reason": "27은 범위 밖이므로 첫 식은 1이고, 27이 0이 아니므로 !27은 0이다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e07",
+      "answer": true,
+      "reason": "||의 왼쪽이 참이면 결과는 1이고 오른쪽은 평가하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e08",
+      "answer": 2,
+      "reason": "첫 조건이 참이므로 mid를 출력하고 else if는 검사하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch02-e09",
+      "answer": 0,
+      "reason": "95는 두 조건을 모두 만족하고 두 if는 독립적이다.",
+      "issues": [
+        "각 출력이 줄바꿈을 낸다는 설명이나 코드가 있어야 정확히 두 줄임을 보장한다."
+      ]
+    },
+    {
+      "id": "ch02-e10",
+      "answer": 1,
+      "reason": "90을 high의 하한으로 둔 단계별 분류라면 89는 mid, 90은 high다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 참조한 실습 문제 03이 없어 점수 경계와 분기 순서를 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch03-i01",
+      "answer": 0,
+      "reason": "본문을 두 번 거치면 n은 5에서 3, 다시 1이 되고 1 > 2가 거짓이다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-i02",
+      "answer": "13",
+      "reason": "8과 5를 더한 13을 total에 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-i03",
+      "answer": 2,
+      "reason": "for 본문을 마치면 갱신식을 실행한 뒤 조건을 다시 검사한다.",
+      "issues": [
+        "출력문이 본문 마지막이고 별도의 제어 이전이 없다는 통상적인 해석을 썼다."
+      ]
+    },
+    {
+      "id": "ch03-i04",
+      "answer": false,
+      "reason": "do-while은 본문을 먼저 한 번 실행한 뒤 조건을 검사한다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e01",
+      "answer": 1,
+      "reason": "n이 8에서 6, 4, 2로 바뀌고 세 번째 실행 후 조건이 거짓이다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e02",
+      "answer": "3",
+      "reason": "조건을 만족하는 n은 2, 5, 8이다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e03",
+      "answer": true,
+      "reason": "초기화 직후 첫 조건인 5 < 5가 거짓이어서 본문과 갱신식을 건너뛴다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e04",
+      "answer": 2,
+      "reason": "6, 4, 2에서는 참이고 다음 값인 0에서는 거짓이다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e05",
+      "answer": 0,
+      "reason": "2와 4를 더해 total은 6이고 n이 6에서 반복이 끝난다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e06",
+      "answer": 2,
+      "reason": "첫 본문 뒤 boxes는 4여서 한 번 더 실행하며, 6이면 조건이 거짓이다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e07",
+      "answer": 0,
+      "reason": "1씩 늘리면 1, 2, 3을 차례로 출력하고 n이 4일 때 멈춘다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e08",
+      "answer": 1,
+      "reason": "total = n은 누적 대신 덮어쓰므로 마지막 n인 7이 남는다.",
+      "issues": []
+    },
+    {
+      "id": "ch03-e09",
+      "answer": "3",
+      "reason": "n이 1에서 시작해 매회 1씩 증가하고 total이 0에서 n을 더한다면 1 + 2가 남는다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 참조한 추적 표가 없어 시작값, 갱신식, 누적식을 확인할 수 없으며 답은 추정이다."
+      ]
+    },
+    {
+      "id": "ch03-e10",
+      "answer": 1,
+      "reason": "first와 last를 모두 포함해 한 값당 한 행을 센다면 1과 2의 두 행이다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 문제 03이 없어 범위 포함 여부와 마지막 출력식을 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch04-i01",
+      "answer": 1,
+      "reason": "함수 이름 뒤 괄호에 인수 5를 넘기는 square(5)가 호출식이다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-i02",
+      "answer": "7",
+      "reason": "n 값을 일반 매개변수에 복사해서 함수가 매개변수만 수정하면 main의 n은 7이다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 4-2 예제 코드가 없어 실제 호출, 포인터 전달, 반환값 재대입 여부를 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch04-i03",
+      "answer": false,
+      "reason": "bonus가 if 본문에서 선언된 지역 변수라면 블록을 닫는 중괄호 바깥에서 그 이름을 사용할 수 없다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 4-4 코드가 없어 bonus의 선언 위치와 바깥에 동명 변수가 있는지를 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch04-i04",
+      "answer": 1,
+      "reason": "int를 하나 받아 int를 반환하는 원형은 int triple(int);이다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e01",
+      "answer": 2,
+      "reason": "매개변수 amount의 복사본이 5가 되며 main의 amount는 8, 반환값을 받은 left는 5이다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e02",
+      "answer": 0,
+      "reason": "첫 인수 2 + 3은 5로 계산되어 start가 되고, 둘째 인수 8은 end가 된다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e03",
+      "answer": true,
+      "reason": "매개변수 목록의 void는 매개변수가 없음을 지정한다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e04",
+      "answer": 1,
+      "reason": "number + 1인 7을 두 배로 만든 14에 2를 더한다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e05",
+      "answer": "뒤",
+      "reason": "블록 지역 변수는 선언한 뒤 해당 블록 안에서 이름을 쓸 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e06",
+      "answer": 0,
+      "reason": "함수는 자기 지역 변수의 10을 반환하고 main의 score는 8로 남는다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e07",
+      "answer": true,
+      "reason": "호출 지점에서 함수 원형이 보이면 정의를 소스의 아래쪽에 둘 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e08",
+      "answer": 2,
+      "reason": "원형의 매개변수가 둘이므로 호출에도 인수가 둘이어야 한다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e09",
+      "answer": "9",
+      "reason": "반환된 6을 3에 더한 9로 초기화한다.",
+      "issues": []
+    },
+    {
+      "id": "ch04-e10",
+      "answer": 1,
+      "reason": "3부터 8까지 포함한 짝수 개수를 센다면 4, 6, 8 세 개다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 문제 03이 없어 개수를 세는 조건과 범위 포함 여부를 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch05-i01",
+      "answer": 2,
+      "reason": "명시적으로 초기화되지 않은 나머지 정수 원소에는 0을 넣는다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-i02",
+      "answer": "12",
+      "reason": "인덱스 1의 원래 값 8에 4를 더해 12를 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-i03",
+      "answer": 0,
+      "reason": "배열 길이는 3, 마지막 원소는 9, 인덱스 1의 값은 6이다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-i04",
+      "answer": 0,
+      "reason": "일반 배열 매개변수에는 포인터로 전달되므로 원소 수를 별도 인수로 넘긴다.",
+      "issues": [
+        "센티널, 고정 길이 계약 또는 포인터-배열형을 쓰는 설계도 있고, 바이트 수로 개수를 얻는 API도 가능하다."
+      ]
+    },
+    {
+      "id": "ch05-i05",
+      "answer": false,
+      "reason": "모든 원소가 음수라면 어느 원소도 0을 넘지 않아 잘못된 0을 반환한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-i06",
+      "answer": "13",
+      "reason": "배열이 {4, 7, 2, 9}이고 인덱스 2 원소를 더한 직후라면 4 + 7 + 2가 13이다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 참조한 추적 표가 없어 배열과 행의 기록 시점을 확인할 수 없으며 답은 추정이다."
+      ]
+    },
+    {
+      "id": "ch05-e01",
+      "answer": 1,
+      "reason": "초기화 목록 뒤 남은 원소들은 0이 된다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-e02",
+      "answer": "17",
+      "reason": "a[0]의 10에 갱신한 a[2]의 7을 더한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-e03",
+      "answer": 0,
+      "reason": "i가 1과 3인 두 반복에서 1과 2를 더한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-e04",
+      "answer": true,
+      "reason": "0, 1, 2, 3은 모두 i < 4를 만족한다.",
+      "issues": [
+        "0부터 1씩 증가하는 통상적인 순회를 전제로 한다. 조건만으로 초기화와 갱신 방식은 정해지지 않는다."
+      ]
+    },
+    {
+      "id": "ch05-e05",
+      "answer": 1,
+      "reason": "values는 함수 매개변수에서 포인터이므로 length 인수로 원소 수를 전달한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-e06",
+      "answer": 1,
+      "reason": "최댓값은 -6으로 시작하여 -2에서 갱신되고 -9는 이를 넘지 못한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-e07",
+      "answer": "1",
+      "reason": "첫 원소 4를 초기 최댓값으로 두면 인덱스 1의 7에서 처음 갱신한다.",
+      "issues": [
+        "첫 원소를 초기화에 쓰는 일반적인 풀이를 전제로 한다. 문제에 초기값이 직접 명시되지 않았다."
+      ]
+    },
+    {
+      "id": "ch05-e08",
+      "answer": 0,
+      "reason": "합계는 덧셈 항등원인 0, 최댓값은 배열에 실제로 있는 첫 원소로 시작한다.",
+      "issues": []
+    },
+    {
+      "id": "ch05-e09",
+      "answer": true,
+      "reason": "합계를 0으로 시작하고 i < length로 순회한다면 length가 0일 때 그대로 0을 반환한다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. sum_values 구현이 주어지지 않아 초기값, 반복 조건, 반환식을 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch05-e10",
+      "answer": 2,
+      "reason": "원소가 네 개면 유효 인덱스는 0부터 3까지다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-i01",
+      "answer": "4",
+      "reason": "c, a, t 세 문자와 종료 널 문자 한 칸이 필요하다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-i02",
+      "answer": 1,
+      "reason": "%c는 문자 하나를 출력하는 printf 변환이다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-i03",
+      "answer": 0,
+      "reason": "첫 인수는 저장할 버퍼, 둘째는 종료 널을 포함한 크기 한도, 셋째는 표준 입력 스트림이다.",
+      "issues": [
+        "보기의 ‘읽을 수 있는 크기’는 읽어 저장하는 입력 문자 수가 최대 둘째 인수에서 1을 뺀 값이라는 점을 명시하지 않는다."
+      ]
+    },
+    {
+      "id": "ch06-i04",
+      "answer": 1,
+      "reason": "줄바꿈이 없어 세 문자가 모두 제외 문자 집합에 속하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-i05",
+      "answer": "'\\0'",
+      "reason": "찾은 위치에 널 문자를 써 문자열을 그 자리에서 끝낸다.",
+      "issues": [
+        "C 문자 상수 '\\0' 외에 이스케이프 표기 \\0이나 ‘널 문자’도 같은 문자를 가리킨다."
+      ]
+    },
+    {
+      "id": "ch06-i06",
+      "answer": 0,
+      "reason": "줄바꿈의 인덱스 2를 출력하고 해당 문자를 널로 바꾸면 [Hi]가 출력된다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e01",
+      "answer": 1,
+      "reason": "글자 세 칸과 종료 널 문자 한 칸을 합쳐 네 칸이다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e02",
+      "answer": false,
+      "reason": "'0'은 숫자 기호 문자이고 '\\0'은 값 0인 종료 문자다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e03",
+      "answer": 1,
+      "reason": "%s는 널 종료 문자열을 출력하는 변환 지정자다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e04",
+      "answer": 0,
+      "reason": "크기 12에서 널 종료용 한 칸을 빼면 입력에서 가져올 수 있는 문자는 최대 11개다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e05",
+      "answer": "NULL",
+      "reason": "fgets는 읽기 오류 또는 아무 문자도 읽기 전 EOF일 때 널 포인터를 반환한다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e06",
+      "answer": true,
+      "reason": "fgets는 공백에서 멈추지 않으며 줄바꿈, 크기 한도, EOF 등의 조건까지 읽는다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e07",
+      "answer": 0,
+      "reason": "첫 줄바꿈을 널로 바꾸므로 %s에 보이는 문자열은 red까지다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e08",
+      "answer": 0,
+      "reason": "종료 널 문자도 char 원소 하나를 차지하며 8칸 안에 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e09",
+      "answer": true,
+      "reason": "크기 한도에 먼저 이르면 줄바꿈까지 저장하지 못할 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch06-e10",
+      "answer": "'\\0'",
+      "reason": "그 위치에 널 문자를 저장하면 C 문자열이 거기서 끝난다.",
+      "issues": [
+        "C 문자 상수 '\\0' 외에 이스케이프 표기 \\0이나 ‘널 문자’도 같은 문자를 가리킨다."
+      ]
+    },
+    {
+      "id": "ch07-i01",
+      "answer": 1,
+      "reason": "int 객체의 주소를 취한 식의 타입은 int *다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-i02",
+      "answer": 1,
+      "reason": "p가 value를 가리켜 *p에 쓴 9를 두 식에서 모두 읽는다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-i03",
+      "answer": "11",
+      "reason": "*p를 대입 대상으로 쓰면 p가 가리키는 n에 11을 쓴다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-i04",
+      "answer": 1,
+      "reason": "함수에 value의 주소를 전달해 해당 객체에 20을 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-i05",
+      "answer": 1,
+      "reason": "p는 a[0]을 가리키므로 p + 1을 역참조하면 a[1]인 4를 읽는다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-i06",
+      "answer": false,
+      "reason": "객체 수명이 끝난 뒤 그 객체를 역참조하면 정의되지 않은 동작이다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e01",
+      "answer": 0,
+      "reason": "int 객체를 가리킬 포인터 타입은 int *다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e02",
+      "answer": 1,
+      "reason": "p는 n의 주소이고 *p는 n을 지정하므로 값으로 읽으면 8이다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e03",
+      "answer": 2,
+      "reason": "*p에 기존 값의 두 배인 6을 저장하면 value가 6이 된다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e04",
+      "answer": false,
+      "reason": "매개변수에는 정수의 복사본이 들어가므로 그 매개변수에 대입해도 호출자의 변수는 바뀌지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e05",
+      "answer": 1,
+      "reason": "함수가 주소를 통해 count의 값 9를 1만큼 증가시킨다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e06",
+      "answer": "9",
+      "reason": "p[2]는 *(p + 2), 즉 a[2]인 9를 읽는다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e07",
+      "answer": false,
+      "reason": "끝 다음 포인터 값을 만들 수 있지만 그 위치에는 역참조할 배열 원소가 없다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e08",
+      "answer": 0,
+      "reason": "NULL은 널 포인터 상수로 객체를 가리키지 않는 포인터를 초기화할 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch07-e09",
+      "answer": false,
+      "reason": "자동 저장 기간 지역 변수의 수명이 끝나면 그 주소를 통해 객체에 접근할 수 없다.",
+      "issues": [
+        "지역 변수에는 static 지역 변수도 포함된다. 이 문제는 함수 종료로 수명이 끝난다는 조건을 명시했으므로 자동 지역 변수로 해석했다."
+      ]
+    },
+    {
+      "id": "ch07-e10",
+      "answer": "NULL",
+      "reason": "표준 헤더가 제공하는 널 포인터 상수 매크로 이름은 NULL이다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-i01",
+      "answer": 1,
+      "reason": "struct 뒤에 오는 StudyLog가 태그이고 minutes는 멤버 이름이다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-i02",
+      "answer": 1,
+      "reason": "초기값 30에 10을 더해 같은 멤버에 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-i03",
+      "answer": 0,
+      "reason": "구조체 값이 다른 객체에 복사되므로 copy만 40으로 바뀐다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-i04",
+      "answer": "35",
+      "reason": "20분과 15분을 더하면 35분이다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-i05",
+      "answer": 0,
+      "reason": "보기 중 완료 상태의 열거 상수로 적합한 이름은 STATUS_DONE이다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 열거형의 선언 전체가 없어 STATUS_DONE이 실제로 선언됐는지는 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch08-i06",
+      "answer": 1,
+      "reason": "인덱스 0과 2가 DONE이므로 count가 두 번 증가한다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e01",
+      "answer": 1,
+      "reason": "struct Book 타입으로 novel이라는 객체를 선언한다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e02",
+      "answer": true,
+      "reason": "구조체 객체의 멤버는 점 연산자로 지정한다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e03",
+      "answer": 0,
+      "reason": "b는 a의 복사본이므로 b.x에 9를 쓰면 a.x는 2로 남는다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e04",
+      "answer": "두 번째",
+      "reason": "인덱스가 0부터 시작하므로 인덱스 1은 두 번째 원소다.",
+      "issues": [
+        "‘둘째’, ‘2번째’도 같은 서수를 나타낸다."
+      ]
+    },
+    {
+      "id": "ch08-e05",
+      "answer": 1,
+      "reason": "모든 minutes를 더하면 5 + 10 + 15 = 30이다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e06",
+      "answer": 0,
+      "reason": "완료 상태를 뜻하는 열거 상수 이름을 쓰면 비교의 의미가 드러난다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e07",
+      "answer": false,
+      "reason": "열거형과 호환되는 정수 타입은 구현에 따라 달라질 수 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e08",
+      "answer": 0,
+      "reason": "status의 PLANNED 값에 해당하는 case에서 planned를 출력한 뒤 break로 나간다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e09",
+      "answer": "2",
+      "reason": "첫 기록과 셋째 기록이 DONE이다.",
+      "issues": []
+    },
+    {
+      "id": "ch08-e10",
+      "answer": true,
+      "reason": "logs[i]로 구조체 원소를 선택하고 점 연산자로 그 멤버에 접근한다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-i01",
+      "answer": 0,
+      "reason": "할당 요청에 실패한 malloc은 널 포인터를 반환한다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-i02",
+      "answer": false,
+      "reason": "malloc으로 얻는 공간은 0으로 초기화되지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-i03",
+      "answer": 0,
+      "reason": "calloc 성공 시 values[0]은 0이고 values[1]은 4로 대입된다.",
+      "issues": [
+        "질문은 두 줄을 요구하지만 성공 시 출력은 한 줄이다. 할당 실패 시 출력 없이 종료한다."
+      ]
+    },
+    {
+      "id": "ch09-i04",
+      "answer": 0,
+      "reason": "아직 해제하지 않은 동적 할당의 시작 포인터를 free에 넘길 수 있다.",
+      "issues": [
+        "보기의 포인터가 여전히 유효해야 한다. 별도로 NULL도 허용되지만 보기에 없다."
+      ]
+    },
+    {
+      "id": "ch09-i05",
+      "answer": "tmp",
+      "reason": "임시 포인터라는 설명에 부합하는 흔한 변수 이름인 tmp를 추정했다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 예제 코드가 없어 실제 변수 이름을 알 수 없다."
+      ]
+    },
+    {
+      "id": "ch09-i06",
+      "answer": 1,
+      "reason": "할당 성공 시 두 minutes를 각각 12, 18로 대입하고 그 합 30을 출력한다.",
+      "issues": [
+        "할당 실패 때는 출력 없이 종료하므로 출력 선택은 성공을 전제로 한다."
+      ]
+    },
+    {
+      "id": "ch09-e01",
+      "answer": 0,
+      "reason": "정수 포인터 values의 대상 타입 크기를 sizeof *values로 얻는다.",
+      "issues": [
+        "values가 int *라면 sizeof values[5]도 피연산자를 평가하지 않아 같은 값을 낸다. 두 보기가 문항의 요구를 만족한다."
+      ]
+    },
+    {
+      "id": "ch09-e02",
+      "answer": false,
+      "reason": "malloc은 값의 초기화를 수행하지 않아 초기 값을 0으로 사용할 수 없다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-e03",
+      "answer": 1,
+      "reason": "할당 성공 시 2, 3, 4를 각각 저장하고 누적해 9를 출력한다.",
+      "issues": [
+        "할당 실패 때는 출력 없이 종료하므로 출력 선택은 성공을 전제로 한다."
+      ]
+    },
+    {
+      "id": "ch09-e04",
+      "answer": "0",
+      "reason": "calloc은 할당 공간을 모든 비트가 0인 상태로 만든다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-e05",
+      "answer": true,
+      "reason": "널 포인터를 free에 넘기면 아무 동작도 하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-e06",
+      "answer": 0,
+      "reason": "양수 크기의 재할당 요청이 실패하면 기존 할당은 유지되므로 임시 포인터를 먼저 검사한다.",
+      "issues": [
+        "크기 0인 realloc 호출은 C 버전에 따라 별도 규칙이 적용된다. 요청 크기가 양수라는 전제를 사용했다."
+      ]
+    },
+    {
+      "id": "ch09-e07",
+      "answer": 0,
+      "reason": "두 할당이 성공하면 처음 두 원소의 7과 8이 유지되고 새 원소에 9를 쓴다.",
+      "issues": [
+        "malloc 또는 realloc 실패 때는 출력 없이 종료하므로 출력 선택은 성공을 전제로 한다."
+      ]
+    },
+    {
+      "id": "ch09-e08",
+      "answer": "메모리 누수",
+      "reason": "동적으로 얻은 공간을 해제하지 못한 채 접근할 방법을 잃으면 메모리 누수다.",
+      "issues": []
+    },
+    {
+      "id": "ch09-e09",
+      "answer": 1,
+      "reason": "할당 성공 시 (i + 1) * 5로 새로 저장한 5, 10, 15를 더해 30이다.",
+      "issues": [
+        "할당 실패 때는 출력 없이 종료하므로 출력 선택은 성공을 전제로 한다."
+      ]
+    },
+    {
+      "id": "ch09-e10",
+      "answer": false,
+      "reason": "realloc으로 늘어난 부분은 자동으로 0 초기화되지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-i01",
+      "answer": 0,
+      "reason": "fopen은 열기에 실패하면 널 포인터를 반환한다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-i02",
+      "answer": false,
+      "reason": "fclose가 오류를 반환해도 해당 스트림은 파일과의 연관이 끝나 재사용하거나 재차 닫을 수 없다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-i03",
+      "answer": 0,
+      "reason": "정상적으로 파일을 쓰고 되감으면 name과 12가 읽혀 반환값이 2가 되고 그대로 출력한다.",
+      "issues": [
+        "임시 파일 생성, 쓰기, 위치 이동, 읽기가 성공한다는 전제에서의 출력이다."
+      ]
+    },
+    {
+      "id": "ch10-i04",
+      "answer": 0,
+      "reason": "feof는 이미 설정된 파일 끝 표시를 검사한다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-i05",
+      "answer": "ferror",
+      "reason": "ferror(stream)는 스트림의 오류 표시가 설정됐는지 확인한다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-i06",
+      "answer": false,
+      "reason": "실패한 fopen의 반환값은 유효한 FILE 포인터가 아니므로 fclose에 넘기면 안 된다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e01",
+      "answer": 1,
+      "reason": "w 모드는 기존 파일에 대한 열기가 성공하면 내용을 비운다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e02",
+      "answer": true,
+      "reason": "fprintf의 첫 인수는 출력을 보낼 FILE 포인터다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e03",
+      "answer": 2,
+      "reason": "두 변환으로 name과 n에 모두 성공적으로 대입하면 fscanf는 2를 돌려준다.",
+      "issues": [
+        "코드의 파일 생성이나 쓰기가 실패하면 아무것도 출력하지 않을 수 있다. 질문은 두 항목을 읽었다는 조건을 둔다."
+      ]
+    },
+    {
+      "id": "ch10-e04",
+      "answer": "19",
+      "reason": "20칸 중 널 종료에 한 칸이 필요해 최대 19문자를 읽는다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e05",
+      "answer": 1,
+      "reason": "예상한 개수의 변환이 성공하지 않았다면 해당 데이터를 완전한 기록으로 처리하지 않는다.",
+      "issues": [
+        "첫 항목 전 정상 EOF, 스트림 오류, 부분 기록을 구분해야 한다. 정상 EOF는 잘못된 기록이 아니므로 조건이 넓게 적혀 있다."
+      ]
+    },
+    {
+      "id": "ch10-e06",
+      "answer": 0,
+      "reason": "첫 변환이 성공하기 전 입력 실패가 나면 fscanf는 EOF를 반환하고 예제는 EOF라는 글자를 출력한다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e07",
+      "answer": true,
+      "reason": "feof는 스트림의 EOF 표시가 설정됐는지 확인한다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e08",
+      "answer": 0,
+      "reason": "열기에 성공해 얻은 스트림에 대해 닫는 호출을 한 번 수행한다.",
+      "issues": []
+    },
+    {
+      "id": "ch10-e09",
+      "answer": 1,
+      "reason": "두 기록에서 3과 4를 읽어 더하고 정상 EOF에서 7을 출력한다.",
+      "issues": [
+        "정상 출력은 임시 파일 입출력이 성공한다는 전제가 필요하다."
+      ]
+    },
+    {
+      "id": "ch10-e10",
+      "answer": true,
+      "reason": "fclose의 성공 반환값은 0이다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-i01",
+      "answer": 1,
+      "reason": "함수 정의에는 구현을 적은 함수 몸체가 포함된다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-i02",
+      "answer": false,
+      "reason": "인클루드 가드는 단일 번역 단위에서 중복 포함을 막으므로 서로 다른 번역 단위의 외부 함수 중복 정의를 해결하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-i03",
+      "answer": 0,
+      "reason": "구현 소스가 공통 헤더를 포함하면 컴파일러가 함수 선언과 정의의 형식이 일치하는지 검사한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-i04",
+      "answer": "-c",
+      "reason": "GCC의 -c 옵션은 링크를 건너뛰고 각 소스를 목적 파일로 만든다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-i05",
+      "answer": 1,
+      "reason": "함수 정의가 들어 있는 소스 또는 목적 파일을 링크 입력에 추가한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-i06",
+      "answer": 1,
+      "reason": "i가 0, 1일 때 10과 20을 누적해 합이 30이다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e01",
+      "answer": false,
+      "reason": "함수 원형은 선언으로 계산을 수행할 함수 몸체를 제공하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e02",
+      "answer": "인클루드 가드",
+      "reason": "일반적으로 조건부 전처리 매크로로 같은 번역 단위에서 헤더의 중복 처리를 막는다.",
+      "issues": [
+        "‘헤더 가드’, ‘include guard’도 같은 장치의 이름이다. 묻는 범위를 기능 일반으로 보면 지원 환경의 #pragma once도 같은 효과를 낸다."
+      ]
+    },
+    {
+      "id": "ch11-e03",
+      "answer": 0,
+      "reason": "공통 인터페이스 선언이 들어 있는 study.h를 구현 소스에서 포함한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e04",
+      "answer": false,
+      "reason": "-c 옵션을 주면 목적 파일 생성까지만 진행한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e05",
+      "answer": 0,
+      "reason": "정의가 들어 있는 목적 파일이 해당 링크 명령에 포함되었는지 확인한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e06",
+      "answer": 2,
+      "reason": "세 원소 전부를 더하면 10 + 20 + 30 = 60이다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e07",
+      "answer": 0,
+      "reason": "조건 i < 1이 참인 인덱스 0의 값 10만 누적한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e08",
+      "answer": 2,
+      "reason": "두 소스가 선언을 쓰므로 변경한 헤더의 내용이 양쪽 목적 파일에 반영되도록 한다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e09",
+      "answer": false,
+      "reason": "컴파일과 링크 성공은 실행 결과의 논리적 정확성을 검증하지 않는다.",
+      "issues": []
+    },
+    {
+      "id": "ch11-e10",
+      "answer": "첫 번째",
+      "reason": "선행 구문 오류 때문에 후속 진단이 연이어 나올 수 있어 먼저 나타난 원인을 고치는 것이 통상적인 절차다.",
+      "issues": [
+        "‘몇 번째 원인’의 기준이 명시되지 않아 진단 목록의 첫 번째 문제를 뜻하는 것으로 해석했다. 파일과 줄 번호만으로 항상 원인 순서를 정할 수는 없다."
+      ]
+    },
+    {
+      "id": "ch12-i01",
+      "answer": 1,
+      "reason": "같은 장의 parse_amount 구현은 숫자로만 이루어진 1~1000000 범위의 문자열을 받으므로 1200만 해당한다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-i02",
+      "answer": 0,
+      "reason": "두 항목의 amount 값 1200과 800을 더하면 2000이다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-i03",
+      "answer": 2,
+      "reason": "같은 장의 parse_amount 코드에서 모든 실패 경로는 *out에 대입하기 전에 반환한다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-i04",
+      "answer": false,
+      "reason": "항목이 없는 정상 초기 상태라면 빈 파일은 형식 오류가 아니다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 빈 파일을 유효하다고 규정하는 파일 형식 명세나 읽기 구현이 문제에 없다."
+      ]
+    },
+    {
+      "id": "ch12-i05",
+      "answer": "a",
+      "reason": "fopen의 a 모드는 기존 파일에 쓰는 내용을 파일 끝에 추가한다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-i06",
+      "answer": 0,
+      "reason": "파일에 저장된 기록은 프로세스가 끝나도 남는다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 실제 파일 이름은 코드로 확인할 수 없지만 보기 중 영속 저장소를 가리키는 답은 expenses.txt다."
+      ]
+    },
+    {
+      "id": "ch12-e01",
+      "answer": false,
+      "reason": "같은 장의 MAX_AMOUNT는 1000000이라 1000001은 상한을 넘는다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-e02",
+      "answer": "count",
+      "reason": "기록 수를 나타내는 멤버 이름으로 count를 추정했다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. Ledger 구조체 선언이 제공되지 않아 실제 멤버 이름을 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch12-e03",
+      "answer": 0,
+      "reason": "문자 x 때문에 첫 변환은 대입 전에 실패하여 amount가 7이고, 두 번째 변환은 성공해 1200을 저장한다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-e04",
+      "answer": 1,
+      "reason": "strtol이 범위 오류를 표시했는지 확인하려면 호출 전에 이전 errno 값을 지운다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-e05",
+      "answer": false,
+      "reason": "완전한 검증 뒤에만 호출자의 Ledger에 대입하는 구현이면 뒤에 오류가 있을 때 기존 값이 유지된다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. 파일 읽기 계약이나 구현이 제시되지 않아 실패 시 호출자 갱신 여부를 독립적으로 확정할 수 없다."
+      ]
+    },
+    {
+      "id": "ch12-e06",
+      "answer": 2,
+      "reason": "최대 100건이면 새 기록을 담을 공간이 없으므로 쓰기 전에 실패해야 한다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. add의 실제 용량 검사와 파일 쓰기 순서가 제시되지 않아 구현의 동작은 확인할 수 없다."
+      ]
+    },
+    {
+      "id": "ch12-e07",
+      "answer": false,
+      "reason": "기존 기록을 보존하는 초기화라면 이미 있는 파일은 비우지 않는다.",
+      "issues": [
+        "격리 자료에 참조 표/예제 없음. init 구현이 제공되지 않았다. 추가 모드나 존재 확인을 쓰면 거짓이고, w 모드로 다시 열면 참이다."
+      ]
+    },
+    {
+      "id": "ch12-e08",
+      "answer": 0,
+      "reason": "0과 1이 하한 바로 밖과 안에 있고, 1000000과 1000001이 상한 안과 바로 밖에 있다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-e09",
+      "answer": 1,
+      "reason": "long 값 100과 1000000을 곱하면 100000000이다.",
+      "issues": []
+    },
+    {
+      "id": "ch12-e10",
+      "answer": 0,
+      "reason": "fprintf나 fclose가 실패하면 버퍼링된 기록까지 제대로 저장되었는지 보장할 수 없다.",
+      "issues": []
+    }
+  ]
+}
