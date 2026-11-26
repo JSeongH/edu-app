@@ -202,12 +202,12 @@
   source:
     quote: "아직 가리킬 객체가 없다는 것을 나타낼 때 `NULL`로 초기화한다."
 - id: ch07-e09
-  rev: 1
+  rev: 2
   placement: end
   section: '7-6'
   objective: 4
   type: ox
-  prompt: "함수가 끝나 지역 변수의 수명이 종료되어도 그 변수의 주소를 계속 역참조할 수 있다."
+  prompt: "함수가 끝나 자동 지역 변수의 수명이 종료되어도 그 변수의 주소를 계속 역참조할 수 있다."
   answer: false
   explanation: "지역 변수의 수명이 끝난 뒤 그 주소로 객체에 접근할 수 없다."
   source:
