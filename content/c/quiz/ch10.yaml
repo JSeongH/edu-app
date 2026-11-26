@@ -25,12 +25,12 @@
   source:
     quote: fclose를 호출한 뒤에는 반환값이 실패여도 같은 스트림을 다시 닫지 않는다.
 - id: ch10-i03
-  rev: 2
+  rev: 3
   placement: inline
   section: 10-3
   objective: 3
   type: predict
-  prompt: 기록에 name 12가 있을 때 출력은?
+  prompt: 임시 파일 열기·쓰기·되감기가 성공하고 기록에 name 12가 있을 때 출력은?
   code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
     \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"name 12\\n\") < 0) { fclose(f); return\
     \ 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    if (result == 2) printf(\"\
@@ -108,12 +108,12 @@
   source:
     quote: fprintf는 printf처럼 서식을 지정하되 첫 인수로 출력 스트림을 받는다.
 - id: ch10-e03
-  rev: 2
+  rev: 3
   placement: end
   section: 10-3
   objective: 3
   type: predict
-  prompt: 문자열과 정수 두 항목을 모두 읽으면 fscanf 반환값은?
+  prompt: 임시 파일 열기·쓰기·되감기가 성공하고 문자열과 정수 두 항목을 모두 읽으면 fscanf 반환값은?
   code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
     \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"x 8\\n\") < 0) { fclose(f); return\
     \ 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%d\\n\", result);\n\
@@ -199,12 +199,12 @@
   source:
     quote: 열린 스트림은 성공 경로와 실패 경로 모두 닫는다.
 - id: ch10-e09
-  rev: 2
+  rev: 3
   placement: end
   section: 10-5
   objective: 3
   type: predict
-  prompt: 파일에 쓴 두 기록을 다시 읽어 누적한 출력은?
+  prompt: 임시 파일 작업이 모두 성공할 때 두 기록을 다시 읽어 누적한 출력은?
   code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
     \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"a 3\\nb 4\\n\") < 0) { fclose(f);\
     \ return 1; }\n    rewind(f);\n    int total = 0;\n    while ((result = fscanf(f, \"%19s %d\", name,\

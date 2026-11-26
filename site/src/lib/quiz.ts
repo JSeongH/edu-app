@@ -58,7 +58,12 @@ export function normalizeBlank(s: string): string {
 }
 
 export function isCorrect(q: Question, given: number | boolean | string): boolean {
-	if (q.type === 'blank') return (q.answer as string[]).some((a) => normalizeBlank(a) === normalizeBlank(String(given)));
+	if (q.type === 'blank') {
+		const normalize = (text: string) => q.subject === 'c'
+			? text.trim().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
+			: normalizeBlank(text);
+		return (q.answer as string[]).some((answer) => normalize(answer) === normalize(String(given)));
+	}
 	return q.answer === given;
 }
 

@@ -22,12 +22,12 @@
   source:
     quote: "`total = total + n`은 오른쪽에서 이전 `total`과 현재 `n`을 더한 뒤 왼쪽 `total`에 새 합을 저장한다."
 - id: ch03-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: '3-3'
   objective: 2
   type: mcq
-  prompt: "`for (n = 1; n < 8; n = n + 3)`의 본문에서는 `n`을 출력한다. 7을 출력한 직후에는 무엇을 실행하는가?"
+  prompt: "`for (n = 1; n < 8; n = n + 3)`의 본문은 `printf(\"%d\\n\", n);`을 실행한다. 7을 출력한 직후에는 무엇을 실행하는가?"
   choices: ["`n = 1`", "`n < 8` 검사", "`n = n + 3`"]
   answer: 2
   explanation: "본문 뒤의 갱신으로 `n`은 10이 된다. 그 뒤 `10 < 8`을 검사하고 반복을 끝낸다."

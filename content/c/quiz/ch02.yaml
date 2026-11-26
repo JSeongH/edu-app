@@ -197,12 +197,12 @@
   source:
     quote: "독립된 `if` 두 개는 각각 검사하므로 95점에 대해 두 블록을 모두 실행할 수 있다."
 - id: ch02-e10
-  rev: 1
+  rev: 2
   placement: end
   section: '2-7'
   objective: 4
   type: mcq
-  prompt: "실습 문제 03에서 89점과 90점의 출력은 각각 무엇인가?"
+  prompt: "실습 문제 03에서 등급 판정 결과는 89점과 90점에 대해 각각 무엇인가? 점수 자체 출력은 제외한다."
   choices: ["`high`, `high`","`mid`, `high`","`mid`, `mid`"]
   answer: 1
   explanation: "89점은 `mid` 범위의 끝이고 90점은 `high` 범위의 시작이다. 두 값의 출력이 같다면 경계를 다시 확인해야 한다."

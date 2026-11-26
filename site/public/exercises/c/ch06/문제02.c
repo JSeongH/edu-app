@@ -2,7 +2,7 @@
 
 int main(void)
 {
-    char line[32];
+    char line[32] = "";
 
     printf("Build\n");
     /* TODO */

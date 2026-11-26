@@ -11,6 +11,7 @@ int main(void)
     int values[] = {4, 7, 2, 9};
     size_t length = sizeof values / sizeof values[0];
     printf("Build\n");
+    printf("Run\n");
     printf("sum=%d\n", sum_values(values, length));
     return 0;
 }

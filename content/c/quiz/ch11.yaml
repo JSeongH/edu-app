@@ -107,7 +107,9 @@
   prompt: 같은 번역 단위에서 헤더 내용이 반복 처리되지 않도록 두는 장치는?
   answer:
   - include guard
-  explanation: include guard(포함 방지)는 조건부 전처리 지시문으로 헤더 내용을 한 번만 처리하게 한다. ‘헤더 가드’도 같은 개념을 가리키지만 이 입력란에서는 지정한 영어 용어를 쓴다.
+  - 인클루드 가드
+  - 헤더 가드
+  explanation: include guard(포함 방지)는 조건부 전처리 지시문으로 헤더 내용을 한 번만 처리하게 한다. 헤더 가드와 인클루드 가드도 같은 용어다.
   source:
     quote: 포함 방지(include guard)는 같은 번역 단위 안에서 헤더 내용이 반복 처리되는 것을 막는다.
 - id: ch11-e03

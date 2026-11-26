@@ -5,35 +5,7 @@
   "missing": [],
   "unexpected": [],
   "duplicates": [],
-  "mismatches": [
-    {
-      "id": "ch06-i05",
-      "given": "'\\0'",
-      "expected": [
-        "\\0",
-        "0"
-      ],
-      "reason": "찾은 위치에 널 문자를 써 문자열을 그 자리에서 끝낸다."
-    },
-    {
-      "id": "ch06-e10",
-      "given": "'\\0'",
-      "expected": [
-        "\\0",
-        "0"
-      ],
-      "reason": "그 위치에 널 문자를 저장하면 C 문자열이 거기서 끝난다."
-    },
-    {
-      "id": "ch11-e02",
-      "given": "인클루드 가드",
-      "expected": [
-        "include guard",
-        "포함 방지"
-      ],
-      "reason": "일반적으로 조건부 전처리 매크로로 같은 번역 단위에서 헤더의 중복 처리를 막는다."
-    }
-  ],
+  "mismatches": [],
   "solver_issues": [
     {
       "id": "ch01-i02",
@@ -192,7 +164,17 @@
       ]
     }
   ],
-  "changed_sources": [],
+  "changed_sources": [
+    "content/c/quiz/ch01.yaml",
+    "content/c/quiz/ch02.yaml",
+    "content/c/quiz/ch05.yaml",
+    "content/c/quiz/ch06.yaml",
+    "content/c/quiz/ch07.yaml",
+    "content/c/quiz/ch08.yaml",
+    "content/c/quiz/ch09.yaml",
+    "content/c/quiz/ch10.yaml",
+    "content/c/quiz/ch11.yaml"
+  ],
   "declared_outside_reads": [],
   "isolation_method": "fresh context; allowlisted blind files; procedural, not filesystem sandbox"
 }
