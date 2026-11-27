@@ -6,7 +6,7 @@
   type: mcq
   prompt: 함수 몸체를 제공하는 것은?
   answer: 1
-  explanation: 정의에 함수의 실행 코드가 들어간다.
+  explanation: "정의에 함수의 실행 코드(몸체)가 들어간다. 선언만 있는 원형은 이름·반환형·매개변수형만 알리고 몸체가 없으며, 호출식은 이미 있는 함수를 사용할 뿐 몸체를 제공하지 않는다."
   source:
     quote: 선언은 함수의 이름과 반환형, 매개변수형을 알려 주고 정의는 실행할 함수 몸체를 제공한다.
   choices:
@@ -32,7 +32,7 @@
   type: mcq
   prompt: study.c도 study.h를 포함하는 이유는?
   answer: 0
-  explanation: 공통 원형과 구현의 형식 일치를 검사한다.
+  explanation: "study.c도 study.h를 포함하면 정의와 공통 원형의 형식이 어긋날 때 컴파일러가 찾아 준다. main은 main.c에 있으므로 복사할 이유가 없고, 링크는 헤더 포함이 아니라 링크 단계에서 목적 파일을 합쳐 이루어진다."
   source:
     quote: study.c도 study.h를 포함하면 함수 정의와 공통 선언의 형식이 맞는지 컴파일러가 확인할 수 있다.
   choices:
@@ -59,7 +59,7 @@
   type: mcq
   prompt: main.c만 빌드해 total_minutes 정의를 찾지 못했다. 먼저 할 일은?
   answer: 1
-  explanation: 정의를 담은 소스를 함께 빌드하거나 목적 파일을 링크한다.
+  explanation: "링크에 정의를 담은 study.c 또는 study.o를 포함해야 한다. 원형은 이미 있으므로 한 번 더 써도 정의가 생기지 않고, 경고를 꺼도 정의가 없는 사실은 그대로다."
   source:
     quote: 함수 선언이 있어 컴파일은 될 수 있지만 total_minutes의 정의가 링크되지 않아 실행 파일을 완성하지 못한다.
   choices:
@@ -74,7 +74,7 @@
   type: predict
   prompt: 다음 프로그램의 출력은?
   answer: 1
-  explanation: 첫 두 원소만 더해 30이다.
+  explanation: "반복 조건이 i<2라 첫 두 원소 10과 20만 더해 30이다. 60은 세 원소를 모두 더했을 때의 값이고, 0은 total이 한 번도 갱신되지 않을 때의 값인데 반복은 두 번 실행된다."
   source:
     quote: 세 원소를 더해야 하는데 i < 2로 반복하면 합계는 30이다.
   choices:
@@ -109,6 +109,7 @@
   - include guard
   - 인클루드 가드
   - 헤더 가드
+  - 포함 방지
   explanation: include guard(포함 방지)는 조건부 전처리 지시문으로 헤더 내용을 한 번만 처리하게 한다. 헤더 가드와 인클루드 가드도 같은 용어다.
   source:
     quote: 포함 방지(include guard)는 같은 번역 단위 안에서 헤더 내용이 반복 처리되는 것을 막는다.
@@ -120,7 +121,7 @@
   type: mcq
   prompt: 구현 소스가 포함할 공통 파일은?
   answer: 0
-  explanation: 같은 원형을 공유해 형식 불일치를 찾는다.
+  explanation: "구현 소스가 헤더 study.h를 포함해 같은 원형을 공유하면 형식 불일치를 찾을 수 있다. main.o와 study.exe는 컴파일·링크로 만든 결과물이라 #include로 포함할 소스 헤더가 아니다."
   source:
     quote: study.c도 study.h를 포함하면 함수 정의와 공통 선언의 형식이 맞는지 컴파일러가 확인할 수 있다.
   choices:
@@ -146,7 +147,7 @@
   type: mcq
   prompt: 함수 선언이 있는데 링크에서 정의를 못 찾으면 무엇을 확인하는가?
   answer: 0
-  explanation: 정의가 들어 있는 목적 파일이 링크에 전달되어야 한다.
+  explanation: "정의가 들어 있는 목적 파일이 링크 입력에 전달되어야 한다. printf의 줄바꿈이나 배열 초기값은 실행 결과에 관한 것이라 정의를 찾지 못하는 링크 오류와 관계가 없다."
   source:
     quote: 함수 선언이 있어 컴파일은 될 수 있지만 total_minutes의 정의가 링크되지 않아 실행 파일을 완성하지 못한다.
   choices:
@@ -161,7 +162,7 @@
   type: predict
   prompt: 반복 범위를 3으로 고친 코드의 출력은?
   answer: 2
-  explanation: 10+20+30은 60이다.
+  explanation: "반복 범위가 3이므로 10+20+30은 60이다. 0은 total 초기값이라 합이 반영되지 않은 값이고, 30은 i<2로 두 원소만 더했을 때의 값이다."
   source:
     quote: i < 1이면 인덱스 0만 더해 10이고, i < 3이면 세 원소를 더해 60이다.
   choices:
@@ -182,7 +183,7 @@
   type: predict
   prompt: 첫 원소만 누적하는 다음 코드의 출력은?
   answer: 0
-  explanation: 조건 i<1이므로 인덱스 0만 사용한다.
+  explanation: "조건 i<1이므로 인덱스 0만 사용해 10이다. 30은 두 원소(i<2)를 더한 값이고, 60은 세 원소를 모두 더한 값이다."
   source:
     quote: i < 1이면 인덱스 0만 더해 10이고, i < 3이면 세 원소를 더해 60이다.
   choices:
@@ -203,7 +204,7 @@
   type: mcq
   prompt: study.h의 선언을 바꾼 뒤 재컴파일할 소스는?
   answer: 2
-  explanation: 헤더를 사용하는 소스를 모두 다시 컴파일한다.
+  explanation: "헤더를 사용하는 main.c와 study.c 모두 다시 컴파일해야 한다. study.c만 하면 main.c가 옛 선언을 쓰고, main.c만 하면 study.c의 정의가 새 선언과 맞는지 확인하지 못한다."
   source:
     quote: study.h의 선언을 바꾸면 그 헤더를 사용하는 두 소스를 모두 다시 컴파일한다.
   choices:
@@ -222,17 +223,17 @@
   source:
     quote: 세 원소를 더해야 하는데 i < 2로 반복하면 합계는 30이다.
 - id: ch11-e10
-  rev: 2
+  rev: 3
   placement: end
   section: 11-5
   objective: 3
-  type: blank
-  prompt: 진단 목록에 파일 이름과 줄 번호가 위에서 아래로 나열되어 있다. 이 장의 절차에서는 어느 항목부터 확인하는가?
-  answer:
-  - 첫
-  - 첫 번째
-  - 첫번째
-  - '1'
-  explanation: 진단 목록의 첫 항목을 먼저 확인하고, 원인을 고친 뒤 다시 빌드한다. 목록 순서가 실제 원인의 인과 순서를 항상 보장한다는 뜻은 아니다.
+  type: mcq
+  prompt: 진단이 여러 개 나왔을 때 이 장의 절차는 무엇을 먼저 하라고 하는가?
+  choices:
+  - 첫 원인부터 고친 뒤 다시 빌드한다
+  - 마지막 진단부터 고친다
+  - 모든 진단을 한 번에 고치고 한 번만 빌드한다
+  answer: 0
+  explanation: 하나의 원인에서 여러 후속 오류가 나올 수 있으므로 첫 원인을 고친 뒤 다시 빌드해 남은 진단을 확인한다. 마지막 진단부터 고치면 후속 오류를 원인으로 오해할 수 있고, 한 번에 모두 고치면 어느 수정이 어떤 진단을 없앴는지 알 수 없다.
   source:
     quote: 파일 이름과 줄 번호가 있으면 해당 위치를 읽고 첫 원인부터 고친 뒤 다시 빌드한다.

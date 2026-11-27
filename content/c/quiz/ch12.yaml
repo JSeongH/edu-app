@@ -6,7 +6,7 @@
   type: mcq
   prompt: 허용하는 금액 문자열은?
   answer: 1
-  explanation: 범위 안의 숫자 문자열만 받는다.
+  explanation: "1부터 1000000 사이의 숫자 문자열만 받으므로 1200이 허용된다. 0은 최솟값 1보다 작고, -3은 부호 문자가 숫자가 아니며 음수라 범위 밖이다."
   source:
     quote: 금액은 원 단위의 정수이며 1부터 1000000까지 허용한다.
   choices:
@@ -21,7 +21,7 @@
   type: predict
   prompt: 두 지출의 합계 출력은?
   answer: 0
-  explanation: 1200과 800의 합은 2000이다.
+  explanation: "1200과 800을 더해 total=2000이다. 1200은 첫 원소만, 800은 둘째 원소만 더한 값인데 count가 2이므로 둘 다 누적한다."
   source:
     quote: 합계는 실제 기록 수만큼만 누적한다.
   choices:
@@ -40,7 +40,7 @@
   type: mcq
   prompt: parse_amount가 실패하면 out이 가리키는 값은?
   answer: 2
-  explanation: 검증 성공 뒤에만 값을 대입한다.
+  explanation: "검증에 성공한 뒤에만 *out에 값을 대입하므로 실패하면 호출 전 값이 유지된다. 실패 때 0으로 바꾸는 코드는 없고, 부분 변환 결과는 검증 전에 대입하지 않으므로 남지 않는다."
   source:
     quote: parse_amount는 성공할 때만 *out에 값을 대입한다.
   choices:
@@ -64,7 +64,7 @@
   section: 12-5
   objective: 3
   type: blank
-  prompt: 기존 파일 끝에 기록을 추가할 fopen 모드 문자열은?
+  prompt: 읽기 기호와 b를 붙이지 않고, 기존 파일 끝에 기록을 추가할 fopen 모드 문자열은?
   answer:
   - a
   - '"a"'
@@ -79,7 +79,7 @@
   type: mcq
   prompt: 프로그램을 종료한 뒤 기록을 유지하는 곳은?
   answer: 0
-  explanation: 새 프로세스는 같은 파일에서 다시 읽는다.
+  explanation: "새 프로세스는 같은 expenses.txt를 다시 읽으므로 기록이 유지된다. 이전 프로세스의 지역 배열은 종료와 함께 사라지고, argc는 실행 때 받은 인수 개수일 뿐 기록을 담지 않는다."
   source:
     quote: 각 실행은 새 프로세스이지만 같은 expenses.txt를 사용한다.
   choices:
@@ -103,7 +103,7 @@
   section: 12-2
   objective: 2
   type: blank
-  prompt: 배열 중 실제 기록 수를 나타내는 멤버 이름은?
+  prompt: Ledger 구조체에서 실제 기록 수를 담는 멤버 이름은?
   answer:
   - count
   explanation: count개의 원소만 합계에 포함한다.
@@ -117,7 +117,7 @@
   type: predict
   prompt: 검증 실패와 성공 후 출력은?
   answer: 0
-  explanation: 첫 호출은 실패해 7을 보존하고 두 번째 호출은 1200을 저장한다.
+  explanation: "첫 호출은 \"1200x\"의 x가 숫자가 아니라 실패하고 out에 대입하지 않아 amount=7이 남는다. 실패 때 amount가 0이 된다는 답은 틀렸고, 두 번째 호출은 성공해 1200을 저장한다."
   source:
     quote: parse_amount는 성공할 때만 *out에 값을 대입한다.
   choices:
@@ -143,7 +143,7 @@
   type: mcq
   prompt: strtol 전 errno를 0으로 만드는 이유는?
   answer: 1
-  explanation: 이전 오류 값이 이번 변환의 범위 오류로 오인되지 않게 한다.
+  explanation: "이전 오류 값이 이번 변환의 범위 오류(ERANGE)로 오인되지 않게 errno를 지운다. errno는 금액 변수와 무관해 금액을 0으로 만들지 않고, 파일 내용도 건드리지 않는다."
   source:
     quote: 이후 errno를 0으로 만들고 strtol을 호출해 ERANGE와 변환 끝, 허용 범위를 확인한다.
   choices:
@@ -169,7 +169,7 @@
   type: mcq
   prompt: 이미 기록이 100건일 때 add는?
   answer: 2
-  explanation: 용량을 확인하고 쓰기 전에 실패한다.
+  explanation: "기록이 100건이면 용량을 확인하고 쓰기 전에 실패한다. 101번째 원소에 저장하면 배열 범위를 넘고, 첫 기록을 덮어쓰면 기존 데이터를 잃는다."
   source:
     quote: 기존 파일이 잘못되었거나 100건이면 쓰기를 시작하지 않는다.
   choices:
@@ -195,7 +195,7 @@
   type: mcq
   prompt: 금액 경계값 검증에 적절한 묶음은?
   answer: 0
-  explanation: 최솟값과 최댓값, 바로 바깥을 확인한다.
+  explanation: "최솟값 1과 최댓값 1000000, 바로 바깥의 0과 1000001이 경계값이다. 100, 200, 300은 범위 한가운데 값이라 경계를 확인하지 못하고, 1200만은 숫자만 허용하는 검증의 실패 사례일 뿐 경계값이 아니다."
   source:
     quote: 금액 0, 1, 1000000, 1000001을 확인한다.
   choices:
@@ -210,7 +210,7 @@
   type: predict
   prompt: 정책상 최대 합계를 계산한 출력은?
   answer: 1
-  explanation: 100건 각각 1000000이면 100000000이다.
+  explanation: "100L*1000000L은 100000000이다. 1000000은 한 건의 최대 금액이고, 1000000000은 0이 하나 더 많아 10배 큰 값이다."
   source:
     quote: 최대 합계는 100 곱하기 1000000인 100000000이며 표준 C의 long이 보장하는 범위 안이다.
   choices:
@@ -230,7 +230,7 @@
   type: mcq
   prompt: fprintf 또는 fclose의 실패를 보고해야 하는 이유는?
   answer: 0
-  explanation: 버퍼 반영과 쓰기 단계에서 오류가 발생할 수 있다.
+  explanation: "fprintf나 fclose에서 버퍼 반영과 쓰기 오류가 날 수 있어 성공을 확인하지 않으면 저장 완료를 보장할 수 없다. 파일 크기가 항상 0인 것은 아니고, 오류가 나도 파일이 자동 복구되지는 않는다."
   source:
     quote: fprintf가 음수이거나 fclose가 EOF이면 저장 실패로 알린다.
   choices:

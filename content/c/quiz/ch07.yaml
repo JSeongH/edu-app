@@ -7,7 +7,7 @@
   prompt: "정수 변수 `score`의 주소를 구하는 식 `&score`의 형식은 무엇인가?"
   choices: ["`int`", "`int *`", "`char *`"]
   answer: 1
-  explanation: "`score`는 `int` 객체이므로 그 주소의 형식은 `int`를 가리키는 포인터인 `int *`다."
+  explanation: "`score`는 `int` 객체이므로 그 주소의 형식은 `int`를 가리키는 포인터인 `int *`다. `int`는 값 자체의 형식이고, `char *`는 `char`를 가리키는 포인터라 형식이 맞지 않는다."
   source:
     quote: "정수 변수 `score`의 주소를 구한 식 `&score`의 자료형은 `int`를 가리키는 포인터다."
 - id: ch07-i02
@@ -29,7 +29,7 @@
     }
   choices: ["6 9", "9 9", "9 6"]
   answer: 1
-  explanation: "`p`가 `value`를 가리키므로 `*p`에 3을 더하면 `value`가 9가 되고, 두 출력값은 모두 9다."
+  explanation: "`p`가 `value`를 가리키므로 `*p`에 3을 더하면 `value`가 9가 되고, 두 출력값은 모두 9다. `6 9`와 `9 6`은 `value`와 `*p`가 같은 객체임을 놓쳐 한쪽이 바뀌지 않는다고 본 것이다."
   source:
     quote: "식에서 `*p`는 포인터가 가리키는 객체를 나타낸다."
 - id: ch07-i03
@@ -62,7 +62,7 @@
     }
   choices: ["5", "20", "`&value`의 주소"]
   answer: 1
-  explanation: "호출자가 `value`의 주소를 넘기고 함수가 `*p`를 바꾸므로 호출 뒤 `value`는 20이다."
+  explanation: "호출자가 `value`의 주소를 넘기고 함수가 `*p`를 바꾸므로 호출 뒤 `value`는 20이다. 5는 값이 복사된다고 보아 변경이 반영되지 않는다고 착각한 것이고, `%d`는 `value`의 값을 출력할 뿐 주소를 출력하지 않는다."
   source:
     quote: "호출할 때 `&score`로 주소를 넘기고, 함수에서는 `int *score`로 그 주소를 받는다."
 - id: ch07-i05
@@ -74,7 +74,7 @@
   prompt: "`int a[3] = {2, 4, 6}; int *p = a;`일 때 `*(p + 1)`의 값은 무엇인가?"
   choices: ["`2`", "`4`", "`6`"]
   answer: 1
-  explanation: "`p`는 첫 원소를 가리킨다. `p + 1`은 다음 원소를 가리키므로 그 값을 읽으면 4다."
+  explanation: "`p`는 첫 원소를 가리킨다. `p + 1`은 다음 원소를 가리키므로 그 값을 읽으면 4다. 2는 `*p`인 첫 원소이고, 6은 `*(p + 2)`인 세 번째 원소이다."
   source:
     quote: "`p[1]`은 `*(p + 1)`과 같은 원소를 나타낸다."
 - id: ch07-i06
@@ -97,7 +97,7 @@
   prompt: "`int score`의 주소를 저장할 포인터 형식은 무엇인가?"
   choices: ["`int *`", "`int`", "`char *`"]
   answer: 0
-  explanation: "`score`는 `int`이므로 주소를 저장할 포인터는 `int *`로 선언한다."
+  explanation: "`score`는 `int`이므로 주소를 저장할 포인터는 `int *`로 선언한다. `int`는 주소가 아닌 정수 값을 담는 형식이고, `char *`는 `char`를 가리키는 포인터라 `int`의 주소를 저장하는 형식이 아니다."
   source:
     quote: "정수 변수 `score`의 주소를 구한 식 `&score`의 자료형은 `int`를 가리키는 포인터다."
 - id: ch07-e02
@@ -109,7 +109,7 @@
   prompt: "`int n = 8; int *p = &n;`에서 `p`와 `*p`를 바르게 설명한 것은?"
   choices: ["둘 다 n의 주소다", "p는 주소이고 *p는 n의 값이다", "p는 n의 값이고 *p는 주소다"]
   answer: 1
-  explanation: "포인터 변수 p가 주소를 보관하고, 역참조한 *p는 그 주소의 객체를 나타낸다."
+  explanation: "포인터 변수 p가 주소를 보관하고, 역참조한 *p는 그 주소의 객체를 나타낸다. 둘 다 주소라는 보기는 *p가 값이라는 점을 놓쳤고, 마지막 보기는 p와 *p의 역할이 뒤바뀌었다."
   source:
     quote: "`p`는 주소를 보관하고 `*p`는 그 주소의 객체다."
 - id: ch07-e03
@@ -131,7 +131,7 @@
     }
   choices: ["3", "5", "6"]
   answer: 2
-  explanation: "`*p`와 `value`는 같은 객체를 가리키므로 두 배인 6이 저장된다."
+  explanation: "`*p`와 `value`는 같은 객체를 가리키므로 두 배인 6이 저장된다. 3은 대입이 반영되지 않았다고 본 것이고, 5는 곱셈이 아니라 2를 더한 값이다."
   source:
     quote: "`p`가 `score`를 가리키므로 `*p = *p + 5;`는 `score = score + 5;`와 같은 객체를 바꾼다."
 - id: ch07-e04
@@ -164,7 +164,7 @@
     }
   choices: ["9", "10", "1"]
   answer: 1
-  explanation: "주소를 받은 함수가 가리키는 객체에 1을 더해 호출자의 count가 10이 된다."
+  explanation: "주소를 받은 함수가 가리키는 객체에 1을 더해 호출자의 count가 10이 된다. 9는 변경이 호출자에 반영되지 않는다고 본 것이고, 1은 더한 값만 남는다고 착각한 것이다."
   source:
     quote: "호출할 때 `&score`로 주소를 넘기고, 함수에서는 `int *score`로 그 주소를 받는다."
 - id: ch07-e06
@@ -177,7 +177,7 @@
   answer: ["9"]
   explanation: "`p`는 첫 원소를 가리키므로 `p[2]`는 세 번째 원소 `a[2]`를 읽는다."
   source:
-    quote: "그래서 배열을 함수에 전달하면 함수 매개변수에서 첫 원소를 가리키는 포인터로 다룰 수 있다."
+    quote: "`p[1]`은 `*(p + 1)`과 같은 원소를 나타낸다."
 - id: ch07-e07
   rev: 1
   placement: end
@@ -198,7 +198,7 @@
   prompt: "아직 가리킬 객체가 없는 `int *p`를 안전하게 초기화하는 값은 무엇인가?"
   choices: ["`NULL`", "`0.0`", "`&NULL`"]
   answer: 0
-  explanation: "`NULL`은 널 포인터 상수이며, 포인터가 유효한 객체를 가리키지 않음을 나타낸다."
+  explanation: "`NULL`은 널 포인터 상수이며, 포인터가 유효한 객체를 가리키지 않음을 나타낸다. `0.0`은 실수 상수이고 널 포인터 상수가 아니며, `&NULL`은 객체가 아닌 매크로의 주소를 구하려는 잘못된 식이다."
   source:
     quote: "아직 가리킬 객체가 없다는 것을 나타낼 때 `NULL`로 초기화한다."
 - id: ch07-e09
@@ -222,4 +222,4 @@
   answer: ["NULL"]
   explanation: "`NULL`은 널 포인터를 나타내는 매크로다. 널 검사만으로 객체의 수명이나 쓰기 가능 여부까지 확인할 수는 없다."
   source:
-    quote: "사용하기 전에 널인지 확인하고, 널이 아닐 때만 역참조한다."
+    quote: "아직 가리킬 객체가 없다는 것을 나타낼 때 `NULL`로 초기화한다."
