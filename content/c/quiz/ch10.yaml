@@ -40,7 +40,7 @@
   - name 0
   - 출력 없음
   answer: 0
-  explanation: 문자열과 정수 두 항목이 모두 대입되어 name 12를 출력한다. name 0은 정수 12가 읽히지 않았을 때의 값이고, 출력 없음은 result가 2가 아닐 때의 결과다.
+  explanation: 문자열과 정수 두 항목이 모두 대입되어 name 12를 출력한다. name 0은 n이 0이라고 본 것인데 두 항목이 모두 대입되면 n은 12다. 출력 없음은 result가 2가 아닐 때의 결과인데 이 입력은 두 항목이 모두 읽힌다.
   source:
     quote: 문자열과 정수를 모두 읽었을 때만 아래 예제에서 2다.
 - id: ch10-i04
@@ -108,24 +108,18 @@
   source:
     quote: fprintf는 printf처럼 서식을 지정하되 첫 인수로 출력 스트림을 받는다.
 - id: ch10-e03
-  rev: 3
+  rev: 4
   placement: end
-  section: 10-3
+  section: "10-3"
   objective: 3
   type: predict
-  prompt: 임시 파일 열기·쓰기·되감기가 성공하고 문자열과 정수 두 항목을 모두 읽으면 fscanf 반환값은?
-  code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int\
-    \ n, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"x 8\\n\") < 0) { fclose(f); return\
-    \ 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%d\\n\", result);\n\
-    \    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n"
-  choices:
-  - '0'
-  - '1'
-  - '2'
-  answer: 2
-  explanation: 성공적으로 대입한 항목 수는 2다. 0은 첫 항목부터 변환에 실패한 경우이고, 1은 첫 항목만 대입한 경우다.
+  prompt: "임시 파일 열기·쓰기·되감기가 성공하고 기록이 `x oops`일 때, 문자열은 읽히지만 정수 변환은 실패한다. 프로그램의 출력은?"
+  code: "#include <stdio.h>\nint main(void)\n{\n    FILE *f = tmpfile();\n    char name[20];\n    int n = 0, result;\n    if (f == NULL) return 1;\n    if (fprintf(f, \"x oops\\n\") < 0) { fclose(f); return 1; }\n    rewind(f);\n    result = fscanf(f, \"%19s %d\", name, &n);\n    printf(\"%d\\n\", result);\n    if (fclose(f) == EOF) return 1;\n    return 0;\n}\n"
+  choices: ["0", "1", "2"]
+  answer: 1
+  explanation: "`%19s`가 `x`를 읽어 항목 하나를 대입한 뒤 `%d`가 `o`에서 실패하므로 반환값은 1이다. 0은 첫 항목도 읽지 못했을 때, 2는 두 항목을 모두 읽었을 때의 값이다."
   source:
-    quote: fscanf의 반환값은 성공해 대입한 항목 수다.
+    quote: "기대 항목 수보다 작은 값은 형식 오류나 일부만 읽힌 기록일 수 있다."
 - id: ch10-e04
   rev: 1
   placement: end
@@ -195,7 +189,7 @@
   - 두 번 닫는다
   - 닫지 않는다
   answer: 0
-  explanation: 열린 스트림은 한 번 닫는다. 두 번 닫으면 fclose 뒤 FILE 포인터가 유효하지 않아 다시 쓰는 것이 되어 동작이 정의되지 않고, 닫지 않으면 버퍼된 출력이 손실되고 자원이 남는다.
+  explanation: 열린 스트림은 한 번 닫는다. 두 번 닫으면 fclose 뒤 FILE 포인터가 유효하지 않아 다시 쓰는 것이 되어 동작이 정의되지 않고, 닫지 않으면 자원이 남고 fclose의 실패를 확인할 기회도 사라진다.
   source:
     quote: 열린 스트림은 성공 경로와 실패 경로 모두 닫는다.
 - id: ch10-e09
@@ -228,4 +222,4 @@
   answer: true
   explanation: 성공 시 0이고 실패 시 EOF다.
   source:
-    quote: fclose는 버퍼를 반영하고 스트림을 닫으며, 실패하면 EOF를 반환한다.
+    quote: fclose는 버퍼를 반영하고 스트림을 닫으며, 성공하면 0, 실패하면 EOF를 반환한다.

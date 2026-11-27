@@ -58,14 +58,14 @@
   source:
     quote: "`free`에는 할당 함수가 돌려준 원래 포인터 또는 NULL을 전달한다."
 - id: ch09-i05
-  rev: 1
+  rev: 2
   placement: inline
-  section: '9-5'
+  section: "9-5"
   objective: 4
   type: blank
-  prompt: "`realloc` 결과를 원래 포인터에 덮어쓰기 전에 임시로 받을 포인터 변수 이름은 예제에서 무엇인가?"
-  answer: ["grown"]
-  explanation: "임시 포인터로 성공 여부를 확인하면 realloc 실패 시 기존 할당을 계속 해제할 수 있다."
+  prompt: "`realloc`은 실패하면 값을 반환하며 기존 공간은 유지한다. 결과를 임시 포인터에 받아 먼저 어떤 값과 비교해 실패를 확인하는가?"
+  answer: ["NULL", "널 포인터"]
+  explanation: "`realloc`이 실패하면 NULL을 반환하고 기존 공간은 그대로 남는다. 결과를 원래 포인터에 바로 덮어쓰면 실패 때 원래 공간의 주소를 잃는다."
   source:
     quote: "그러므로 결과를 원래 포인터에 바로 덮어쓰지 말고 임시 포인터로 확인한다."
 - id: ch09-i06
@@ -109,16 +109,16 @@
   source:
     quote: "`sizeof *values`는 포인터가 가리키는 정수 원소 하나의 크기를 구한다."
 - id: ch09-e02
-  rev: 1
+  rev: 2
   placement: end
-  section: '9-2'
-  objective: 2
+  section: "9-4"
+  objective: 3
   type: ox
-  prompt: "`malloc`으로 할당한 값을 초기화하지 않고 읽어도 그 값은 0이다."
+  prompt: "`free(values)`를 호출한 뒤에도 `values`로 원래 공간의 값을 계속 읽을 수 있다."
   answer: false
-  explanation: "malloc이 반환한 공간의 값은 미정이므로 먼저 대입해야 한다."
+  explanation: "`free` 호출 뒤에는 그 공간의 수명이 끝났으므로 이전 주소로 읽거나 쓰면 안 된다. 같은 값이 우연히 남아 있어 보여도 의존할 수 없다."
   source:
-    quote: "할당에 성공해도 `malloc` 공간의 값은 초기화되어 있지 않다."
+    quote: "`free` 호출 뒤에는 그 공간의 수명이 끝난 것으로 보고 이전 주소를 사용하지 않는다."
 - id: ch09-e03
   rev: 2
   placement: end
