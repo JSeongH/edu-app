@@ -1,0 +1,21 @@
+- term: 자료구조
+  english: data structure
+  defined_in: ch00
+- term: 알고리즘
+  english: algorithm
+  defined_in: ch00
+- term: 입력 크기
+  english: input size
+  defined_in: ch01
+- term: 빅오 표기법
+  english: Big O notation
+  defined_in: ch01
+- term: 선형 탐색
+  english: linear search
+  defined_in: ch02
+- term: 이진 탐색
+  english: binary search
+  defined_in: ch02
+- term: 탐색 구간
+  english: search interval
+  defined_in: ch02

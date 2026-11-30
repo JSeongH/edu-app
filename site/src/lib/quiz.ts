@@ -59,7 +59,7 @@ export function normalizeBlank(s: string): string {
 
 export function isCorrect(q: Question, given: number | boolean | string): boolean {
 	if (q.type === 'blank') {
-		const normalize = (text: string) => q.subject === 'c'
+		const normalize = (text: string) => q.subject === 'c' || q.subject === 'dsa'
 			? text.trim().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
 			: normalizeBlank(text);
 		return (q.answer as string[]).some((answer) => normalize(answer) === normalize(String(given)));

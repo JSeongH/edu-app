@@ -44,7 +44,7 @@ QUIZ = CONTENT / "quiz"
 LOCK = QUIZ / "quiz.lock.json"
 NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / SUBJECT / "문제"
 # 과목 언어: site/scripts/subjects.mjs의 lang과 같다(ai만 python, 목록에 없는 시험 과목은 js)
-LANG = {"ai": "python", "c": "c"}.get(SUBJECT, "js")
+LANG = {"ai": "python", "c": "c", "dsa": "c"}.get(SUBJECT, "js")
 if LANG == "c":
     # Python's isolated mode excludes the script directory from imports.
     sys.path.insert(0, str(ROOT / "tools"))
