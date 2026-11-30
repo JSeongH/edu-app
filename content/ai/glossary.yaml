@@ -226,3 +226,5 @@
 - {term: LoRA, english: low-rank adaptation, defined_in: ch18}
 - {term: 어댑터, english: adapter, defined_in: ch18}
 - {term: 분포 밖 평가, english: out-of-distribution evaluation, defined_in: ch18}
+- {term: 수치 정밀도, english: numerical precision, defined_in: ch18}
+- {term: 풀랭크, english: full rank, defined_in: ch18}
