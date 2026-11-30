@@ -133,7 +133,7 @@
 - id: ch05-e07
   rev: 1
   placement: end
-  section: '5-3'
+  section: '5-4'
   objective: 3
   type: predict
   prompt: "빈 큐에서 `dequeue`를 호출했을 때 성공 여부와 size는 무엇인가?"

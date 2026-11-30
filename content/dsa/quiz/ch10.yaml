@@ -96,7 +96,7 @@
 - id: ch10-e03
   rev: 1
   placement: end
-  section: '10-1'
+  section: '10-2'
   objective: 1
   type: blank
   prompt: "정점 0의 인접 목록에서 먼저 확인하는 이웃 번호를 적는다."
@@ -166,7 +166,7 @@
   answer: 0
   explanation: "0에서 2로 내려가고 2에서 3, 3에서 1로 이어진다. 이미 방문한 정점은 다시 방문하지 않는다."
   source:
-    quote: "DFS는 한 이웃을 따라 더 내려갈 수 없을 때까지 방문한 뒤 돌아온다."
+    quote: "깊이 우선 탐색(depth-first search, DFS)은 한 이웃을 따라 더 내려갈 수 없을 때까지 방문한 뒤 돌아온다."
 - id: ch10-e08
   rev: 1
   placement: end
@@ -181,7 +181,7 @@
 - id: ch10-e09
   rev: 1
   placement: end
-  section: '10-4'
+  section: '10-1'
   objective: 4
   type: mcq
   prompt: "간선이 적은 희소 그래프에서 인접 리스트가 아낄 수 있는 것은 무엇인가?"

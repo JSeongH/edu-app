@@ -165,7 +165,7 @@
 - id: ch04-e08
   rev: 1
   placement: end
-  section: '4-3'
+  section: '4-2'
   objective: 3
   type: blank
   prompt: "이 장의 스택 함수에서 연산 성공을 나타내는 반환값을 적는다."

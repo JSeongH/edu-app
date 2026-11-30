@@ -75,7 +75,7 @@
   answer: 0
   explanation: "역순으로 저장한 정점을 뒤에서부터 출력하면 0, 2, 3, 4이고 목적지까지 거리는 3이다."
   source:
-    quote: "경로가 있으면 역순 배열에 출발지까지 저장한 다음, 반대 순서로 출력한다."
+    quote: "distance=3 route=Gate->Cafe->Lab->Dorm"
 - id: ch12-i05
   rev: 1
   placement: inline
@@ -161,7 +161,7 @@
 - id: ch12-e06
   rev: 1
   placement: end
-  section: '12-4'
+  section: '12-6'
   objective: 4
   type: blank
   prompt: "인접 리스트 BFS의 시간 복잡도를 적는다."

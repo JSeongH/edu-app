@@ -181,14 +181,14 @@
 - id: ch03-e08
   rev: 1
   placement: end
-  section: '3-3'
+  section: '3-4'
   objective: 3
   type: blank
   prompt: "중간 삽입의 최악 시간 증가율을 적는다."
   answer: ["O(n)"]
   explanation: "삽입 위치가 앞쪽이면 뒤의 원소 대부분을 옮겨야 하므로 최악에 n에 비례하는 작업을 한다."
   source:
-    quote: "중간 삽입과 삭제는 최악에 원소 대부분을 옮기므로 $O(n)$이다."
+    quote: '중간 삽입과 삭제는 최악에 원소 대부분을 옮기므로 $O(n)$이다.'
 - id: ch03-e09
   rev: 1
   placement: end

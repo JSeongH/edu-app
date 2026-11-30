@@ -72,7 +72,7 @@
   answer: 0
   explanation: "두 정렬 구간의 앞 값을 비교해 작은 값부터 옮기면 2, 3, 5, 6, 7 순서가 된다."
   source:
-    quote: "병합 정렬(merge sort)은 배열을 절반으로 나누어 정렬하고, 정렬된 두 구간을 임시 배열에 합친다."
+    quote: "병합 정렬(merge sort)은 배열을 절반으로 나누어 각각 정렬하고, 정렬된 두 구간을 임시 배열에 합친다."
 - id: ch07-i04
   rev: 1
   placement: inline

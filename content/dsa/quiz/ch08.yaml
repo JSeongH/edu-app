@@ -125,7 +125,7 @@
 - id: ch08-e04
   rev: 1
   placement: end
-  section: '8-2'
+  section: '8-3'
   objective: 3
   type: predict
   prompt: "루트 5, 왼쪽 자식 2, 오른쪽 자식 8에서 2와 7을 탐색한 결과는 무엇인가?"

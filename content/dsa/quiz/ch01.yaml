@@ -33,7 +33,7 @@
   answer: ["9"]
   explanation: "바깥 반복 3회마다 안쪽 반복이 3회 실행되어 3 × 3 = 9회다."
   source:
-    quote: "따라서 증가·비교 같은 안쪽 기본 작업은 $n \times n$번 일어난다."
+    quote: '따라서 증가·비교 같은 안쪽 기본 작업은 $n \times n$번 일어난다.'
 - id: ch01-i03
   rev: 1
   placement: inline
@@ -139,7 +139,7 @@
   answer: ["15"]
   explanation: "두 반복 횟수가 다르면 곱은 3 × 5 = 15다."
   source:
-    quote: "입력이 두 배열처럼 서로 다른 크기 $n$과 $m$으로 정해진다면 횟수는 $n \times m$으로 세어야 한다."
+    quote: '입력이 두 배열처럼 서로 다른 크기 $n$과 $m$으로 정해진다면 횟수는 $n \times m$으로 세어야 한다.'
 - id: ch01-e07
   rev: 1
   placement: end

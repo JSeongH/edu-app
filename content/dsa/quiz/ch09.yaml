@@ -145,7 +145,7 @@
   answer: 0
   explanation: "연결법은 한 버킷에 연결 리스트를 두어 충돌한 키를 모두 보관한다."
   source:
-    quote: "이 장에서는 각 배열 칸인 버킷(bucket)에 연결 리스트를 두는 연결법(separate chaining)을 구현한다."
+    quote: "새 키를 삽입할 때는 해당 버킷을 먼저 훑어 중복 키인지 확인하고, 없다면 새 노드를 머리에 연결한다."
 - id: ch09-e06
   rev: 1
   placement: end
@@ -180,7 +180,7 @@
   answer: 0
   explanation: "a.next가 b.next인 NULL로 바뀌므로 키 12만 남고 다음 노드는 없다."
   source:
-    quote: "`previous->next`를 `current->next`로 바꾼다."
+    quote: "버킷 머리를 삭제하면 버킷 칸을 바꾸고, 중간 노드를 삭제하면 앞 노드의 `next`를 바꾼다."
 - id: ch09-e08
   rev: 1
   placement: end
