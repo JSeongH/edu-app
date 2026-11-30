@@ -1,0 +1,198 @@
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: '4-2'
+  objective: 2
+  type: predict
+  prompt: "10, 20, 30 순서로 넣고 한 번 꺼냈을 때 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int data[4] = {0}, size = 0;
+        data[size++] = 10;
+        data[size++] = 20;
+        data[size++] = 30;
+        --size;
+        printf("%d %d\n", data[size], size);
+        return 0;
+    }
+  choices: ["10 2", "20 2", "30 2"]
+  answer: 2
+  explanation: "스택은 마지막에 넣은 값을 먼저 꺼낸다. 마지막 값 30을 꺼내면 남은 길이는 2다."
+  source:
+    quote: "`pop`은 마지막으로 넣은 30을 꺼낸다."
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: '4-3'
+  objective: 3
+  type: predict
+  prompt: "용량 2인 스택에 세 번째 값을 넣을 때 성공 여부와 길이는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int data[2], size = 0;
+        data[size++] = 4;
+        data[size++] = 7;
+        int success = 0;
+        if (size < 2) { data[size++] = 9; success = 1; }
+        printf("%d %d\n", success, size);
+        return 0;
+    }
+  choices: ["1 3", "0 2", "0 1"]
+  answer: 1
+  explanation: "길이와 용량이 모두 2라 추가에 실패한다. 실패한 연산은 스택을 바꾸지 않으므로 길이는 2다."
+  source:
+    quote: "실패한 `push`는 스택을 바꾸지 않고, 실패한 `pop`과 `peek`은 결과 값이나 길이를 바꾸지 않는다."
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: '4-4'
+  objective: 4
+  type: mcq
+  prompt: "마지막으로 저장한 상태부터 되돌려야 하는 기능에 알맞은 구조는 무엇인가?"
+  choices: ["스택", "큐", "정렬 배열만 사용"]
+  answer: 0
+  explanation: "되돌리기는 가장 최근 상태를 먼저 처리하므로 후입선출인 스택이 알맞다. 큐는 먼저 들어온 값부터 처리한다."
+  source:
+    quote: "스택은 함수 호출의 실행 순서, 괄호 짝 검사, 되돌리기, 깊이 우선 탐색처럼 가장 최근 상태부터 처리해야 할 때 유용하다."
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: '4-1'
+  objective: 1
+  type: mcq
+  prompt: "스택의 기본 처리 순서는 무엇인가?"
+  choices: ["먼저 넣은 값을 먼저 꺼낸다", "마지막에 넣은 값을 먼저 꺼낸다", "가장 작은 값을 먼저 꺼낸다"]
+  answer: 1
+  explanation: "스택은 후입선출 구조라 가장 나중에 들어온 값을 먼저 꺼낸다. 먼저 들어온 순서로 꺼내는 것은 큐의 동작이다."
+  source:
+    quote: "후입선출(last in, first out)은 나중에 들어온 원소가 먼저 나간다는 뜻이다."
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: '4-1'
+  objective: 1
+  type: ox
+  prompt: "`push(4)`, `push(7)`, `push(9)` 뒤 두 번 `pop()`하면 9, 7 순서로 나온다."
+  answer: true
+  explanation: "마지막에 넣은 9가 먼저 나오고, 그다음 7이 나온다. 4는 스택에 남는다."
+  source:
+    quote: "`push(4)`, `push(7)`, `push(9)` 순서로 넣으면 꼭대기는 9다."
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: '4-1'
+  objective: 1
+  type: blank
+  prompt: "`push(4)`, `push(7)`, `push(9)` 뒤 한 번 `pop()`한 값은 무엇인가?"
+  answer: ["9"]
+  explanation: "가장 마지막에 넣은 값 9가 꼭대기에 있으므로 먼저 꺼내진다."
+  source:
+    quote: "`push(4)`, `push(7)`, `push(9)` 순서로 넣으면 꼭대기는 9다."
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 2
+  type: predict
+  prompt: "10, 20, 30을 넣고 두 번 꺼내 출력하는 값은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int a[4] = {0}, size = 0;
+        a[size++] = 10;
+        a[size++] = 20;
+        a[size++] = 30;
+        int first = a[--size];
+        int second = a[--size];
+        printf("%d %d\n", first, second);
+        return 0;
+    }
+  choices: ["10 20", "30 20", "30 10"]
+  answer: 1
+  explanation: "먼저 마지막 원소 30을 꺼내고, 다음으로 20을 꺼낸다."
+  source:
+    quote: "`pop`은 마지막으로 넣은 30을 꺼낸다."
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 3
+  type: mcq
+  prompt: "고정 용량 스택이 가득 찼을 때 `push`가 해야 할 일은 무엇인가?"
+  choices: ["실패를 알리고 스택을 바꾸지 않는다", "첫 원소를 덮어쓴다", "길이만 늘린다"]
+  answer: 0
+  explanation: "가득 찬 상태에서 쓰면 배열 경계를 벗어날 수 있다. 연산은 실패를 알리고 기존 스택을 보존해야 한다."
+  source:
+    quote: "고정 용량 스택에 원소를 더 넣을 공간이 없으면 `push`는 실패를 알려야 한다."
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 3
+  type: ox
+  prompt: "`peek`은 꼭대기 원소를 읽은 뒤 스택 길이를 줄인다."
+  answer: false
+  explanation: "`peek`은 읽기만 하고 길이를 바꾸지 않는다. 꺼내고 길이를 줄이는 연산은 `pop`이다."
+  source:
+    quote: "`peek`은 값을 읽기만 하고 `size`를 바꾸지 않는다."
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 3
+  type: predict
+  prompt: "빈 스택에서 `pop`을 호출한 뒤 성공 여부와 길이는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int data[2], size = 0, out = 99;
+        int success = 0;
+        if (size > 0) { out = data[--size]; success = 1; }
+        printf("%d %d %d\n", success, size, out);
+        return 0;
+    }
+  choices: ["0 0 99", "1 0 99", "0 1 0"]
+  answer: 0
+  explanation: "빈 스택에서는 제거를 하지 않고 실패를 돌려준다. 길이와 출력 인수는 바뀌지 않아 각각 0과 99다."
+  source:
+    quote: "실패한 `pop`과 `peek`은 결과 값이나 길이를 바꾸지 않는다."
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 3
+  type: blank
+  prompt: "이 장의 스택 함수에서 연산 성공을 나타내는 반환값을 적는다."
+  answer: ["1"]
+  explanation: "예제의 반환값 1은 성공, 0은 실패를 뜻한다."
+  source:
+    quote: "반환값 1은 연산 성공, 0은 실패를 나타낸다."
+- id: ch04-e09
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 4
+  type: mcq
+  prompt: "고정 용량 배열 스택에서 `push`, `pop`, `peek`의 시간 비용은 각각 무엇인가?"
+  choices: ["모두 O(1)", "모두 O(n)", "push만 O(log n)"]
+  answer: 0
+  explanation: "각 연산은 꼭대기 한 칸만 확인하거나 바꾸므로 모두 O(1)이다."
+  source:
+    quote: "고정 용량 배열 스택의 `push`, `pop`, `peek`은 모두 $O(1)$이다."
+- id: ch04-e10
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 4
+  type: ox
+  prompt: "동적 배열을 기반으로 한 스택도 재할당이 일어나는 `push` 한 번의 최악 비용은 O(1)이다."
+  answer: false
+  explanation: "재할당 때 기존 원소를 옮길 수 있어 그 한 번은 O(n) 작업이 될 수 있다. 여러 번 추가한 분할 상환 비용과 개별 최악 비용을 구분한다."
+  source:
+    quote: "재할당이 일어나는 `push` 한 번은 $O(n)$일 수 있다."

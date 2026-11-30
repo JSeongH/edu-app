@@ -34,3 +34,15 @@
 - term: 분할 상환 분석
   english: amortized analysis
   defined_in: ch03
+- term: 스택
+  english: stack
+  defined_in: ch04
+- term: 후입선출
+  english: last in, first out
+  defined_in: ch04
+- term: 오버플로
+  english: overflow
+  defined_in: ch04
+- term: 언더플로
+  english: underflow
+  defined_in: ch04
