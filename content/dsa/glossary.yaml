@@ -79,6 +79,21 @@
 - term: 재귀
   english: recursion
   defined_in: ch07
+- term: 이진 탐색 트리
+  english: binary search tree
+  defined_in: ch08
+- term: 루트
+  english: root
+  defined_in: ch08
+- term: 리프
+  english: leaf
+  defined_in: ch08
+- term: 중위 순회
+  english: inorder traversal
+  defined_in: ch08
+- term: 높이
+  english: height
+  defined_in: ch08
 - term: 선택 정렬
   english: selection sort
   defined_in: ch07
