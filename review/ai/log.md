@@ -197,3 +197,4 @@ f62332ca4b82  *ch11_PyTorch_학습_루프.md
 | 2026-11-30 | ch19 | 원고·퀴즈·그림·노트북 제작(Opus 하위 1개, 약 49만 토큰) | fcf899c | — | 원고 약 1,060줄·퀴즈 22·그림 4·노트북 10·용어 7·대응 파일 85줄. 설계 0-A·0-B와 수치·판정 동일. threadpoolctl 1스레드 지연으로 HGB 여유가 1.7~2.5배 → 카드 A는 크기로 거름 |
 | 2026-11-30 | ch19 | 원고 독립 검수(새 문맥 Opus) + 퀴즈 격리 풀이(Sonnet) | fcf899c | 중요 3·사소 11(수용 14) / 22/22 | REQUEST_CHANGES → 반영(c62da50, 사용량 한도로 한 번 중단 후 이어 받음). 19-2 요약 44줄 전수 재대조로 추가 7곳 수정, 코드 주석 한국어(팀장 지시 정정), 퀴즈 9문항 rev 2 |
 | 2026-11-30 | ch19 | 고친 곳 최종 재검수(같은 검수자) | c62da50 | 사소 2(수용 2) | PASS. check_snippets ch19 실패 0(output 18·sample 3), check_quiz 22, check_terms, check_figures 4, 노트북 해설 통과, check_rows PASS. Codex 호출 0회 |
+| 2026-11-30 | ch19 | 사이트 검사(팀장, `edu-app-ai`, EDU_PORT=4322, Playwright workers 2) | 22b3fc6 | — | vitest 77 통과, 빌드 통과(생성 mdx에서 ch00·ch11 "부록" 0건, FIN-19-02 해소), Playwright 131 통과·1 실패·31 건너뜀(실패는 알려진 `subjects.spec.ts:82` JS 사이드바, AI 무관), PDF ch19 통과(그림 4·수식 36·문항 22) |
