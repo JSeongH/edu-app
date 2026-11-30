@@ -109,6 +109,39 @@
 - term: 적재율
   english: load factor
   defined_in: ch09
+- term: 정점
+  english: vertex
+  defined_in: ch10
+- term: 그래프
+  english: graph
+  defined_in: ch10
+- term: 간선
+  english: edge
+  defined_in: ch10
+- term: 인접 리스트
+  english: adjacency list
+  defined_in: ch10
+- term: 너비 우선 탐색
+  english: breadth-first search
+  defined_in: ch10
+- term: 깊이 우선 탐색
+  english: depth-first search
+  defined_in: ch10
+- term: 정점
+  english: vertex
+  defined_in: ch10
+- term: 간선
+  english: edge
+  defined_in: ch10
+- term: 인접 리스트
+  english: adjacency list
+  defined_in: ch10
+- term: 너비 우선 탐색
+  english: breadth-first search
+  defined_in: ch10
+- term: 깊이 우선 탐색
+  english: depth-first search
+  defined_in: ch10
 - term: 선택 정렬
   english: selection sort
   defined_in: ch07
