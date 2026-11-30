@@ -55,3 +55,12 @@
 - term: 원형 큐
   english: circular queue
   defined_in: ch05
+- term: 연결 리스트
+  english: linked list
+  defined_in: ch06
+- term: 노드
+  english: node
+  defined_in: ch06
+- term: 머리
+  english: head
+  defined_in: ch06
