@@ -46,3 +46,12 @@
 - term: 언더플로
   english: underflow
   defined_in: ch04
+- term: 큐
+  english: queue
+  defined_in: ch05
+- term: 선입선출
+  english: first in, first out
+  defined_in: ch05
+- term: 원형 큐
+  english: circular queue
+  defined_in: ch05

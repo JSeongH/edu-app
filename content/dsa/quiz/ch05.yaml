@@ -1,0 +1,193 @@
+- id: ch05-i01
+  rev: 1
+  placement: inline
+  section: '5-2'
+  objective: 2
+  type: mcq
+  prompt: "단순 배열 큐에서 `rear`가 배열 끝에 도달했지만 앞쪽 칸은 비어 있다. 빈 칸을 재사용하지 않으면 어떤 문제가 생기는가?"
+  choices: ["빈 칸이 있어도 새 원소 삽입이 실패할 수 있다", "앞 원소가 자동으로 뒤로 이동한다", "큐의 순서가 스택 순서로 바뀐다"]
+  answer: 0
+  explanation: "앞에서 꺼낸 칸을 재사용하지 않고 rear만 이동하면 배열 끝에 도달한 뒤 빈 칸이 있어도 추가할 수 없다."
+  source:
+    quote: "실제 큐에는 빈 칸이 있어도 인덱스를 재사용하지 못하는 것이다."
+- id: ch05-i02
+  rev: 1
+  placement: inline
+  section: '5-3'
+  objective: 3
+  type: predict
+  prompt: "head가 1이고 size가 3일 때 용량 4 원형 큐의 다음 삽입 인덱스는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int head = 1, size = 3, capacity = 4;
+        int tail = (head + size) % capacity;
+        printf("%d\n", tail);
+        return 0;
+    }
+  choices: ["0", "3", "4"]
+  answer: 0
+  explanation: "(1 + 3) % 4는 0이다. 배열 끝 다음 인덱스를 0으로 되돌려 빈 칸을 사용한다."
+  source:
+    quote: "새 값 40은 인덱스 3에, 50은 배열 끝을 돌아 인덱스 0에 저장된다."
+- id: ch05-i03
+  rev: 1
+  placement: inline
+  section: '5-4'
+  objective: 4
+  type: ox
+  prompt: "고정 용량 원형 큐에서 `dequeue`는 한 원소만 읽고 head를 한 칸 옮기므로 O(1)이다."
+  answer: true
+  explanation: "삭제 때 나머지 원소를 이동하지 않는다. 앞 원소를 읽고 head와 size를 한 번씩 갱신한다."
+  source:
+    quote: "각 연산은 인덱스 하나를 계산하거나 갱신하고, 원소 한 개만 읽거나 쓴다."
+- id: ch05-e01
+  rev: 1
+  placement: end
+  section: '5-1'
+  objective: 1
+  type: mcq
+  prompt: "큐에서 먼저 `enqueue`한 값은 언제 나오는가?"
+  choices: ["나중에 넣은 모든 값 뒤에", "다른 값보다 먼저 `dequeue`된다", "항상 가장 작은 값일 때"]
+  answer: 1
+  explanation: "큐는 선입선출 구조라 먼저 들어온 값이 먼저 나온다."
+  source:
+    quote: "선입선출(first in, first out)은 먼저 들어온 원소가 먼저 나간다는 뜻이다."
+- id: ch05-e02
+  rev: 1
+  placement: end
+  section: '5-1'
+  objective: 1
+  type: ox
+  prompt: "`enqueue(4)`, `enqueue(7)`, `enqueue(9)` 뒤 두 번 `dequeue()`하면 4, 7 순서로 나온다."
+  answer: true
+  explanation: "먼저 넣은 4가 앞에 있고, 그다음 7이 나온다. 9는 남는다."
+  source:
+    quote: "`dequeue()`를 두 번 하면 4, 7 순서로 나오고 9가 남는다."
+- id: ch05-e03
+  rev: 1
+  placement: end
+  section: '5-1'
+  objective: 1
+  type: blank
+  prompt: "`enqueue(4)`, `enqueue(7)`, `enqueue(9)` 뒤 한 번 `dequeue()`하면 나오는 값은 무엇인가?"
+  answer: ["4"]
+  explanation: "큐의 앞에는 가장 먼저 넣은 4가 있다."
+  source:
+    quote: "`enqueue(4)`, `enqueue(7)`, `enqueue(9)`를 실행하면 앞에는 4가 있다."
+- id: ch05-e04
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 3
+  type: predict
+  prompt: "원형 큐에서 10을 꺼낸 뒤 40과 50을 넣고 차례로 꺼내면 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int a[4], head = 0, size = 0, value;
+        a[(head + size++) % 4] = 10;
+        a[(head + size++) % 4] = 20;
+        a[(head + size++) % 4] = 30;
+        value = a[head]; head = (head + 1) % 4; --size;
+        a[(head + size++) % 4] = 40;
+        a[(head + size++) % 4] = 50;
+        while (size > 0) {
+            value = a[head];
+            printf("%d%s", value, size == 1 ? "\n" : " ");
+            head = (head + 1) % 4;
+            --size;
+        }
+        return 0;
+    }
+  choices: ["10 20 30 40", "20 30 40 50", "50 40 30 20"]
+  answer: 1
+  explanation: "10을 꺼내고 나면 20과 30이 남는다. 40과 50은 뒤에 추가되므로 큐 순서는 20, 30, 40, 50이다."
+  source:
+    quote: "꺼내는 순서는 저장 위치와 관계없이 20, 30, 40, 50이다."
+- id: ch05-e05
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 3
+  type: mcq
+  prompt: "`head = 1`, `size = 3`, 용량 4인 원형 큐에서 다음 삽입 위치를 구하는 식은 무엇인가?"
+  choices: ["(head + size) % capacity", "(head - size) % capacity", "head + size + 1"]
+  answer: 0
+  explanation: "뒤 인덱스는 head에서 현재 원소 수만큼 이동한 뒤 용량으로 나눈 나머지다. 나머지 연산이 배열 끝에서 0으로 돌아가게 한다."
+  source:
+    quote: "뒤에 넣을 인덱스는 `(head + size) % QUEUE_CAPACITY`로 계산한다."
+- id: ch05-e06
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 3
+  type: ox
+  prompt: "원형 큐가 가득 찬 상태에서 `enqueue`가 실패하면 기존 원소들은 유지된다."
+  answer: true
+  explanation: "가득 찬 경우 함수는 배열에 쓰기 전에 실패를 반환하므로 큐의 기존 데이터와 인덱스 상태를 바꾸지 않는다."
+  source:
+    quote: "큐가 가득 찼을 때는 `enqueue`가 실패하고, 비었을 때 `dequeue`는 실패한다."
+- id: ch05-e07
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 3
+  type: predict
+  prompt: "빈 큐에서 `dequeue`를 호출했을 때 성공 여부와 size는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int data[3], head = 0, size = 0, out = 99;
+        int success = 0;
+        if (size > 0) {
+            out = data[head];
+            head = (head + 1) % 3;
+            --size;
+            success = 1;
+        }
+        printf("%d %d %d\n", success, size, out);
+        return 0;
+    }
+  choices: ["1 0 99", "0 0 99", "0 1 0"]
+  answer: 1
+  explanation: "빈 큐에서는 삭제하지 않고 실패를 반환한다. size와 출력 인수도 바뀌지 않아 0과 99가 유지된다."
+  source:
+    quote: "가득 찬 삽입과 빈 큐의 삭제는 실패를 알리고 큐 상태를 바꾸지 않는다."
+- id: ch05-e08
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 4
+  type: blank
+  prompt: "고정 용량 원형 큐의 `enqueue` 시간 비용을 빅오로 적는다."
+  answer: ["O(1)"]
+  explanation: "삽입은 뒤 인덱스를 계산하고 한 원소를 쓰므로 O(1)이다."
+  source:
+    quote: "고정 용량 원형 큐의 `enqueue`, `dequeue`, `peek`은 모두 $O(1)$이다."
+- id: ch05-e09
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 4
+  type: mcq
+  prompt: "원형 인덱스로 앞쪽 빈 칸을 재사용하면 얻는 이점은 무엇인가?"
+  choices: ["앞의 원소를 매번 옮기지 않아도 된다", "큐가 자동으로 정렬된다", "용량 제한이 사라진다"]
+  answer: 0
+  explanation: "head가 이동하고 인덱스가 끝에서 처음으로 돌아가므로 비어 있는 배열 칸을 다시 쓸 수 있다."
+  source:
+    quote: "원형 인덱스를 사용하면 앞의 원소를 매번 옮기지 않고 빈 공간을 재사용할 수 있다."
+- id: ch05-e10
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 4
+  type: ox
+  prompt: "원형 큐에서 `head == tail`만 기록하면, 추가 상태 없이 빈 큐와 가득 찬 큐를 항상 구별할 수 있다."
+  answer: false
+  explanation: "두 인덱스가 같은 모양이 빈 상태와 가득 찬 상태 모두에서 나올 수 있다. 이 구현은 size를 추가로 저장해 구별한다."
+  source:
+    quote: "`head == tail`만으로 빈 상태와 가득 찬 상태를 모두 표현하면 구분이 모호해질 수 있다."
