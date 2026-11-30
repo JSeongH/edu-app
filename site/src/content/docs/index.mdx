@@ -19,6 +19,7 @@ export const subjects = await builtSubjects();
 export const blurb = {
   ai: 'AI의 흐름 → 데이터 → 고전 머신러닝 → 딥러닝 → LLM 활용. 장마다 확인 문제와 실습 노트북.',
   dsa: 'C17로 배열·연결 구조·트리·그래프를 구현하며 탐색과 정렬 알고리즘을 익힌다.',
+  'terminal-git': 'Git Bash로 파일을 찾고, Git으로 변경을 기록하고, 안전한 협업 흐름을 익힌다.',
 };
 
 <Dashboard client:load subjects={subjects.map((s) => ({ id: s.id, label: s.label, home: s.home, first: s.first, chapters: s.chapters.length }))} />

@@ -1,0 +1,24 @@
+- term: 터미널
+  english: terminal
+  defined_in: ch00
+- term: 셸
+  english: shell
+  defined_in: ch00
+- term: 커밋
+  english: commit
+  defined_in: ch00
+- term: 브랜치
+  english: branch
+  defined_in: ch00
+- term: 원격 저장소
+  english: remote repository
+  defined_in: ch00
+- term: 현재 작업 폴더
+  english: current working directory
+  defined_in: ch01
+- term: 절대 경로
+  english: absolute path
+  defined_in: ch01
+- term: 상대 경로
+  english: relative path
+  defined_in: ch01

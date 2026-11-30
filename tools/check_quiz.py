@@ -44,15 +44,18 @@ QUIZ = CONTENT / "quiz"
 LOCK = QUIZ / "quiz.lock.json"
 NOTEBOOKS = ROOT / "site" / "public" / "notebooks" / SUBJECT / "문제"
 # 과목 언어: site/scripts/subjects.mjs의 lang과 같다(ai만 python, 목록에 없는 시험 과목은 js)
-LANG = {"ai": "python", "c": "c", "dsa": "c"}.get(SUBJECT, "js")
-if LANG == "c":
+LANG = {"ai": "python", "c": "c", "dsa": "c", "terminal-git": "bash"}.get(SUBJECT, "js")
+if LANG in {"c", "bash"}:
     # Python's isolated mode excludes the script directory from imports.
     sys.path.insert(0, str(ROOT / "tools"))
-    from check_c_snippets import run_c
+    if LANG == "c":
+        from check_c_snippets import run_c
+    else:
+        from check_bash_snippets import run_bash_predict
 
 CODE_FENCE = re.compile(rf"^ {{0,3}}(?:`{{3,}}|~{{3,}}){LANG}(?:[ \t]|$)", re.M)
 EXERCISES = (ROOT / "site" / "public" if LANG == "c" else ROOT) / "exercises" / SUBJECT
-EXERCISE_EXTENSIONS = "c" if LANG == "c" else "mjs|js|html"
+EXERCISE_EXTENSIONS = "c" if LANG == "c" else "sh" if LANG == "bash" else "mjs|js|html"
 EXERCISE_FILE = re.compile(rf"^문제\d+\.({EXERCISE_EXTENSIONS})$")
 TYPES = {"mcq", "ox", "blank", "predict"}
 ERROR_CHOICE = "오류가 난다"
@@ -141,7 +144,8 @@ def check_exercise(ch, i, o):
     if want is not None and (not isinstance(want, int) or len(files) != want):
         bad(ch, f"목표 {i}: 실습 문제 {len(files)}개 ≠ count {want}")
     for p in files:
-        if "/* TODO */" not in p.read_text(encoding="utf-8"):
+        todo = "# TODO" if LANG == "bash" else "/* TODO */"
+        if todo not in p.read_text(encoding="utf-8"):
             bad(ch, f"목표 {i}: 실습 원본 {rel}/{p.name}에 /* TODO */ 빈칸이 없다")
 
 
@@ -212,6 +216,8 @@ def check(ch, lock, accept):
             elif LANG == "c":
                 status, output, errors, failure = run_c(q["code"])
                 judge_predict(ch, qid, choices, ans, status, output.strip(), errors, failure)
+            elif LANG == "bash":
+                judge_predict(ch, qid, choices, ans, *run_bash_predict(q["code"]))
             else:
                 js_pending.append((qid, choices, ans, q["code"]))
 

@@ -64,6 +64,10 @@ const CODE_TAGS = {
 		sample: ['text', '출력 (실행마다 다름)'],
 		bash: ['bash', '터미널'],
 	},
+	bash: {
+		bash: ['bash', 'Git Bash'],
+		output: ['text', '출력'],
+	},
 };
 
 // 앞서 가는 참조 태그 "개념(→16장)"(docs/04_팀운영.md 12절 6): 그 장이 이 과목에 올라와 있으면 /<과목>/chNN/ 링크로 바꾼다.
@@ -215,7 +219,7 @@ function convertQuiz(p, file) {
 		// C output choices are literal output: preserve newlines and characters
 		// such as < and backticks in web, no-JS and print views alike.
 		choicesHtml: (q.choices ?? []).map((c) =>
-			['c', 'dsa'].includes(p.subject) && q.type === 'predict'
+			['c', 'dsa', 'terminal-git'].includes(p.subject) && q.type === 'predict'
 				? `<pre><code>${String(c).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`
 				: html(String(c)),
 		),

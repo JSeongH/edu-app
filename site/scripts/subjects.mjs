@@ -14,6 +14,7 @@ export const SUBJECTS = [
 	{ id: 'js', label: 'JavaScript', lang: 'js' },
 	{ id: 'c', label: 'C 언어', lang: 'c' },
 	{ id: 'dsa', label: '자료구조와 알고리즘', lang: 'c' },
+	{ id: 'terminal-git', label: '터미널과 Git', lang: 'bash' },
 ];
 
 // 과목 이름표. 목록에 없는 과목(EDU_SUBJECT로만 켠 시험 과목 등)은 id를 그대로 쓴다.
