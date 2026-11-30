@@ -212,3 +212,17 @@
 - {term: 하이브리드 검색, english: hybrid search, defined_in: ch17}
 - {term: 재순위, english: reranking, defined_in: ch17}
 - {term: 거절, english: refusal, defined_in: ch17}
+- {term: float16, english: half precision, defined_in: ch18}
+- {term: bfloat16, english: brain floating point, defined_in: ch18}
+- {term: 오버플로, english: overflow, defined_in: ch18}
+- {term: 언더플로, english: underflow, defined_in: ch18}
+- {term: 양자화, english: quantization, defined_in: ch18}
+- {term: 역양자화, english: dequantization, defined_in: ch18}
+- {term: 양자화 스케일, english: quantization scale, defined_in: ch18}
+- {term: 가짜 양자화, english: fake quantization, defined_in: ch18}
+- {term: 랭크, english: rank, defined_in: ch18}
+- {term: 저랭크 근사, english: low-rank approximation, defined_in: ch18}
+- {term: 특잇값 분해, english: singular value decomposition, defined_in: ch18}
+- {term: LoRA, english: low-rank adaptation, defined_in: ch18}
+- {term: 어댑터, english: adapter, defined_in: ch18}
+- {term: 분포 밖 평가, english: out-of-distribution evaluation, defined_in: ch18}

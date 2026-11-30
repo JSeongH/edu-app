@@ -1,0 +1,390 @@
+# 18장 확인 문제. 스키마: docs/01_설계.md 6절. id는 바꾸지 않는다. 뜻이 바뀌면 rev를 올린다.
+
+- id: ch18-i01
+  rev: 1
+  placement: inline
+  section: 18-2
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 매개변수 100만 개짜리 모델에서 1만 개만 학습한다. float32 가중치 전부와, 학습 대상의 기울기(1배)·Adam 상태(2배)를 더한 메모리(MB, 활성값 제외)를 계산하는 코드다. 출력은?
+  code: |
+    n_total, n_train = 1_000_000, 10_000
+    print((n_total * 4 + n_train * 4 * 3) / 1e6)
+  choices:
+  - "4.04"
+  - "4.12"
+  - "16.0"
+  - "4.0"
+  answer: 1
+  explanation: |
+    가중치 전부 100만 × 4바이트 = 4MB에, 학습 대상 1만 개의 기울기(4바이트)와 Adam의 이동 평균 두 개(8바이트), 곧 1만 × 12바이트 = 0.12MB가 더해져 4.12MB다.
+    오답 해설: 4.04는 기울기만 더한 값이고, 16.0은 100만 개를 모두 학습할 때(가중치의 4배) 값이다. 4.0은 학습 대상이 없을 때(추론) 값이다.
+  source:
+    quote: 가중치 전부 + 학습 대상의 기울기(1배)와 Adam 상태(이동 평균 2개, 2배). 활성값은 뺀 값.
+
+- id: ch18-i02
+  rev: 1
+  placement: inline
+  section: 18-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: float16과 bfloat16은 둘 다 16비트다. 이 장에서 본 두 형식의 차이로 맞는 것은?
+  choices:
+  - float16은 범위가 float32와 같고, bfloat16은 최댓값이 65,504라 70000이 inf가 되었다
+  - 두 형식은 비트 수가 같으므로 범위와 정밀도도 같고 이름만 다르다
+  - bfloat16은 메모리를 float32의 4분의 1로 줄인다
+  - bfloat16은 지수가 float32와 같은 8비트라 범위가 넓지만, 가수가 7비트라 1.001과 1.0을 구분하지 못했다
+  answer: 3
+  explanation: |
+    bfloat16은 지수 8비트(float32와 같음)·가수 7비트라 70000과 1e-8을 담지만 eps가 0.0078이라 1.001이 1.0이 되었다. float16은 지수 5비트·가수 10비트라 최댓값 65,504를 넘는 70000이 inf, 1e-8이 0이 되었지만 1.001은 1.00098로 대략 지켰다.
+    오답 해설: "float16은 범위가 float32와 같고…"는 두 형식을 바꿔 말했다. 비트 수가 같아도 지수와 가수에 나눠 쓰는 비트가 달라 범위와 정밀도가 다르다. 두 형식 모두 메모리는 float32의 절반이다.
+  source:
+    quote: 1.001은 1.0이 되어 0.001의 차이가 사라졌다.
+  docs: https://docs.pytorch.org/docs/2.11/type_info.html
+
+- id: ch18-i03
+  rev: 1
+  placement: inline
+  section: 18-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 대칭 absmax int8 양자화를 손으로 해 본다. 아래 코드의 출력은?
+  code: |
+    import torch
+    x = torch.tensor([0.5, -1.0, 0.3, 12.7])
+    s = x.abs().max() / 127
+    print((x / s).round().clamp(-127, 127).to(torch.int8).tolist())
+  choices:
+  - "[0, -1, 0, 13]"
+  - "[64, -127, 38, 127]"
+  - "[5, -10, 3, 127]"
+  - "[5, -10, 3, 12]"
+  answer: 2
+  explanation: |
+    절댓값 최댓값 12.7이 127 칸에 오도록 스케일 s = 12.7 / 127 = 0.1이다. 각 값을 0.1로 나눠 반올림하면 5, -10, 3, 127이다. 큰 값 하나(12.7) 때문에 스케일이 커져, 나머지 세 값은 -10~5의 몇 칸만 쓴다.
+    오답 해설: [0, -1, 0, 13]은 스케일 없이 그냥 반올림한 값이다. [64, -127, 38, 127]은 12.7을 빼고 -1.0을 최댓값으로 삼은 경우에 가깝다. [5, -10, 3, 12]는 최댓값이 끝 칸 127에 온다는 absmax의 정의와 맞지 않는다.
+  source:
+    quote: 스케일은 **가장 큰 값 하나**가 정한다.
+
+- id: ch18-i04
+  rev: 1
+  placement: inline
+  section: 18-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 24개 층의 Linear 가중치를 양자화했다가 바로 되돌린 값으로 바꾸는 가짜 양자화를 한 뒤 퍼플렉시티를 쟀다. 이 모델에 대해 맞는 것은?
+  choices:
+  - 가중치가 int8로 저장되어 state_dict가 4분의 1로 줄었다
+  - 양자화 오차가 출력에 주는 영향은 잴 수 있지만, 가중치는 여전히 float32로 저장되어 메모리는 줄지 않는다
+  - 값이 되돌려졌으므로 원래 모델과 출력이 똑같다
+  - 정수 커널을 쓰므로 순전파가 float32보다 빠르다
+  answer: 1
+  explanation: |
+    가짜 양자화는 양자화의 오차만 흉내 낸 것이라 저장 형식은 float32 그대로다. 메모리를 실제로 줄이려면 Int8Linear처럼 정수 텐서와 스케일만 저장해야 한다. 실제 int8 저장과 퍼플렉시티는 같았다.
+    오답 해설: 되돌린 값은 반올림 오차가 있어 원래 가중치와 다르므로 출력도 다르다(퍼플렉시티 18.916 대 19.557). 이 장의 구현은 정수 커널을 쓰지 않았고, 실제 int8 저장도 되돌려 곱하느라 float32보다 느렸다.
+  source:
+    quote: 메모리는 줄지 않지만 정확도 영향을 쉽게 잴 수 있다.
+
+- id: ch18-i05
+  rev: 1
+  placement: inline
+  section: 18-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 이 장의 SVD 측정에서 Qwen의 사전학습 가중치는 대부분 랭크 8로 잘 근사되었다. 그래서 LoRA가 r = 8로 가중치를 근사해 쓸 수 있다.
+  answer: false
+  explanation: |
+    r = 8 근사의 상대 오차는 9개 행렬 모두 0.58 이상이었고, up_proj는 r = 256에서도 0.7 안팎이었다. 사전학습 가중치는 대체로 저랭크가 아니다. LoRA는 가중치를 근사하지 않고, 가중치를 그대로 둔 채 학습으로 더하는 변화량만 랭크 r로 제한한다.
+  source:
+    quote: LoRA도 랭크 r = 8을 쓰지만 **가중치를 랭크 8로 근사하지 않는다.**
+
+- id: ch18-i06
+  rev: 1
+  placement: inline
+  section: 18-6
+  objective: 5
+  type: predict
+  difficulty: 1
+  prompt: 10 → 6 Linear 하나에 r = 3 LoRA를 붙인다. LoRA의 학습 대상 수와 원래 가중치 행렬의 원소 수를 출력하는 코드다. 출력은?
+  code: |
+    from torch import nn
+    lin = nn.Linear(10, 6)
+    r = 3
+    print(r * (lin.in_features + lin.out_features), lin.weight.numel())
+  choices:
+  - "180 60"
+  - "30 60"
+  - "48 66"
+  - "48 60"
+  answer: 3
+  explanation: |
+    A는 (r, in) = (3, 10)으로 30개, B는 (out, r) = (6, 3)으로 18개, 합 r·(in + out) = 48개다. 원래 가중치는 6 × 10 = 60개다.
+    오답 해설: 180은 r·in·out이고, 30은 A만 센 것이다. 66은 편향 6개까지 더한 원래 층의 매개변수 수인데, 코드는 weight만 센다.
+  source:
+    quote: 학습하는 것은 `A`와 `B`의 원소 `r·(in + out)`개뿐이다.
+
+- id: ch18-i07
+  rev: 1
+  placement: inline
+  section: 18-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: peft의 `save_pretrained`로 저장한 LoRA 어댑터(약 2MB)를 다른 PC에서 쓰려고 한다. 맞는 것은?
+  choices:
+  - 어댑터 파일에 모델 전체가 들어 있으므로 원래 모델 없이 그대로 불러와 쓴다
+  - 어댑터는 어떤 언어 모델에 얹어도 같은 출력을 낸다
+  - 같은 원래 모델(Qwen2.5-0.5B-Instruct)을 먼저 불러오고, `PeftModel.from_pretrained`로 그 위에 어댑터를 얹는다
+  - 어댑터를 얹으면 추론 메모리가 원래 모델보다 작아진다
+  answer: 2
+  explanation: |
+    어댑터는 LoRA 행렬과 설정만 담는다. 원래 가중치는 들어 있지 않으므로 같은 원래 모델을 먼저 불러와 그 위에 얹어야 한다. 추론 메모리는 원래 모델 + 어댑터다.
+    오답 해설: 2MB 파일에 2GB 모델이 들어 있을 수 없다. 원래 모델이 다르면 같은 A·B를 더해도 출력이 달라지고, shape이 맞지 않으면 불러올 수도 없다. 어댑터는 메모리를 조금 늘린다.
+  source:
+    quote: 어댑터는 **원래 모델 없이는 쓸 수 없다.**
+  docs: https://huggingface.co/docs/peft/package_reference/peft_model
+
+- id: ch18-e01
+  rev: 1
+  placement: end
+  section: 18-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: Qwen(약 5억 개)에 LoRA(학습 대상 54만 개)를 붙여 학습할 때, 전체 미세조정과 비교해 LoRA가 줄이는 것으로 이 장의 설명과 맞는 것은?
+  choices:
+  - 원래 가중치 1.98GB를 메모리에서 빼 준다
+  - 매 스텝 순전파·역전파가 지나는 층의 수를 줄인다
+  - 학습 대상의 기울기와 Adam 상태(이동 평균 2개)를 저장하는 메모리를 크게 줄인다
+  - 활성값을 저장할 필요를 없앤다
+  answer: 2
+  explanation: |
+    학습 대상이 0.1% 남짓이라 기울기·Adam 상태가 7.9GB 규모(전체 미세조정)에서 6.5MB로 준다. 원래 가중치는 그대로 메모리에 있고, 순전파는 모든 층을 지나며, 역전파도 앞층의 LoRA 행렬까지 기울기를 보내려고 동결한 층을 거쳐 간다. 그래서 활성값도 필요하다.
+    오답 해설: 원래 가중치는 동결될 뿐 메모리에 남는다. 계산이 지나는 층 수와 활성값은 줄지 않는다.
+  source:
+    quote: LoRA가 줄이는 것은 **학습 대상의 기울기와 옵티마이저 상태**이지 계산 전체가 아니다.
+
+- id: ch18-e02
+  rev: 1
+  placement: end
+  section: 18-10
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: 동결한 층(requires_grad=False)은 역전파 때 기울기가 그 층을 지나가지 않으므로, 그보다 앞층에 붙인 LoRA 행렬은 학습되지 않는다.
+  answer: false
+  explanation: |
+    동결은 그 층의 가중치 자신의 기울기를 계산하지 않을 뿐이다. 손실의 기울기는 동결한 W를 거쳐(∂L/∂x = gW + c·gBA) 앞층으로 흘러가므로, 앞층의 LoRA 행렬도 학습된다. 그래서 LoRA를 써도 역전파는 모델 전체를 지난다.
+  source:
+    quote: 셋째 식은 동결한 $W$도 기울기를 앞층으로 넘기는 데 쓰인다는 것을 보여 준다.
+
+- id: ch18-e03
+  rev: 1
+  placement: end
+  section: 18-4
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: 대칭 absmax 양자화에서 정수의 끝 칸 qmax는 int8이면 127이다. int4이면 qmax는 ____이다. 숫자만 쓴다.
+  answer: ["7"]
+  explanation: |
+    qmax = 2^(bits-1) - 1이다. int4는 2^3 - 1 = 7이라 정수 칸이 -7~7의 15칸뿐이다. 같은 최댓값에서 int4의 스케일은 int8의 약 18배(127/7)라, 반올림 오차 상한(스케일/2)도 그만큼 크다.
+  source:
+    quote: '`qmax`(int8은 127, int4는 7)'
+
+- id: ch18-e04
+  rev: 1
+  placement: end
+  section: 18-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 두 값을 float16으로 바꿨다가 float32로 되돌려 출력한다. 출력은?
+  code: |
+    import torch
+    print(torch.tensor([70000.0, 60000.0]).to(torch.float16).float().tolist())
+  choices:
+  - "[70000.0, 60000.0]"
+  - "[65504.0, 60000.0]"
+  - "[inf, 60000.0]"
+  - "[inf, inf]"
+  answer: 2
+  explanation: |
+    float16의 최댓값은 65,504다. 70000은 범위를 넘어 inf가 되고(오버플로), 60000은 범위 안이며 float16이 정확히 나타낼 수 있는 값이라 그대로 남는다.
+    오답 해설: 범위를 넘는 값은 최댓값 65504로 잘리지 않고 inf가 된다. 60000은 최댓값보다 작으므로 inf가 아니다.
+  source:
+    quote: float16에서 70000은 `inf`가 되었다.
+
+- id: ch18-e05
+  rev: 1
+  placement: end
+  section: 18-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: (6, 2) 행렬과 (2, 5) 행렬을 곱한 행렬의 shape과 랭크를 출력한다. 출력은?
+  code: |
+    import torch
+    torch.manual_seed(0)
+    M = torch.randn(6, 2) @ torch.randn(2, 5)
+    print(tuple(M.shape), torch.linalg.matrix_rank(M).item())
+  choices:
+  - "(6, 5) 5"
+  - "(6, 5) 2"
+  - "(2, 2) 2"
+  - "(6, 5) 6"
+  answer: 1
+  explanation: |
+    (m, k) @ (k, n) 곱은 (m, n)이고 랭크는 k를 넘지 않는다. 여기서는 (6, 5)이고 랭크 2다. 원소는 30개지만 6 × 2 + 2 × 5 = 22개로 만들 수 있다.
+    오답 해설: 5는 같은 shape의 무작위 행렬(풀랭크)의 랭크다. 랭크는 행 수·열 수 중 작은 쪽(5)을 넘을 수 없으므로 6은 불가능하다.
+  source:
+    quote: '`(m, k) @ (k, n)` 곱의 랭크는 `k`를 넘지 않는다.'
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.linalg.matrix_rank.html
+
+- id: ch18-e06
+  rev: 1
+  placement: end
+  section: 18-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 18-5절의 저랭크 근사와 LoRA의 차이로 맞는 것은?
+  choices:
+  - 둘 다 가중치 W를 랭크 r 행렬로 바꿔 저장한다
+  - 저랭크 근사는 W를 랭크 r 행렬로 바꾸고, LoRA는 W를 그대로 얼린 채 학습으로 더하는 변화량 (alpha/r)·BA만 랭크 r로 제한한다
+  - LoRA는 W의 특잇값 분해에서 큰 특잇값 r개를 골라 학습한다
+  - 저랭크 근사는 학습이 필요하고 LoRA는 학습이 필요 없다
+  answer: 1
+  explanation: |
+    저랭크 근사는 가중치 자체를 SVD로 줄인 것이라, 사전학습 가중치처럼 저랭크가 아닌 행렬에서는 정보를 많이 잃는다(up_proj r = 256에서도 0.7 안팎). LoRA는 W를 손대지 않고 그 옆에 작은 행렬 A·B를 두어 변화량만 학습한다.
+    오답 해설: LoRA의 A·B는 SVD가 아니라 작은 난수와 0에서 시작해 학습한다. 저랭크 근사는 SVD 계산만 하고 학습하지 않는다.
+  source:
+    quote: 가중치는 그대로 두고, 학습으로 **더하는 변화량**만 랭크 8로 제한한다.
+
+- id: ch18-e07
+  rev: 1
+  placement: end
+  section: 18-7
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: peft의 `LoraConfig(r=8, lora_alpha=16, ____=["q_proj", "v_proj"], …)`에서 LoRA를 붙일 층의 이름을 주는 인수 이름은? 인수 이름만 쓴다.
+  answer: ["target_modules"]
+  explanation: |
+    target_modules에 준 이름으로 끝나는 모든 Linear(24층의 q_proj·v_proj)에 LoRA가 붙는다. 15장에서 이름으로 층을 골라 동결한 것과 같은 생각이다.
+  source:
+    quote: '`LoraConfig`에 r·alpha·붙일 층 이름(`target_modules`)·드롭아웃을 주고 `get_peft_model`로 감싼다.'
+  docs: https://huggingface.co/docs/peft/package_reference/lora
+
+- id: ch18-i08
+  rev: 1
+  placement: inline
+  section: 18-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 연도 질문과 "설계한 사람" 질문만으로 학습한 LoRA-A는 훈련 손실이 0.0016까지 내려갔고 ID 세트에서 정답 14/14·거절 6/6이었다. 그런데 처음 보는 제안자 질문(OOD-Q)에서는 답할 수 있는 10개를 모두 "자료에 없음"으로 답했다. 이 결과로 맞게 읽은 것은?
+  choices:
+  - 훈련 손실이 0에 가까우므로 OOD-Q의 결과는 채점 오류다
+  - 같은 질문 종류에서 완벽해도 새 질문 종류에서는 정반대로 행동할 수 있다. 분포 밖 평가가 없었다면 이 실패를 몰랐다
+  - LoRA는 어떤 과제에서든 새 질문 종류에 일반화하지 못한다는 것이 증명되었다
+  - 모델이 질문 종류를 외운 것이 원인임이 이 실험으로 확인되었다
+  answer: 1
+  explanation: |
+    훈련 손실과 ID 평가는 훈련과 같은 분포에서만 잘하는지를 알려 준다. 새 질문 종류의 평가 세트를 따로 두었기 때문에 답할 질문을 모두 거절하는 실패가 드러났다.
+    오답 해설: 채점은 문항별 출력으로 확인했고, 10개 모두 "자료에 없음"이었다. 이 결과는 데이터 세트 하나·한 설정·시드 3개의 관측이라 일반 명제로 넓힐 수 없다. 원인은 질문 종류를 외운 것과 "사람은 누구야 → 거절" 같은 표면 단서를 배운 것 둘 다 같은 훈련 데이터를 만들므로 이 실험으로 가릴 수 없다.
+  source:
+    quote: 분포 밖 평가가 없었다면 이 실패를 몰랐다.
+
+- id: ch18-i09
+  rev: 1
+  placement: inline
+  section: 18-8
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 이 장의 기본 모델은 17장의 SYSTEM 지시에 예시 2개까지 보여 주자, 자료에 없는 질문 대부분을 "자료에 없음"으로 거절했다. 그래서 거절을 가르치는 데 LoRA는 필요 없었다.
+  answer: false
+  explanation: |
+    예시 2개를 보여 주자 번호는 거의 모두 붙었지만, 자료에 없는 질문 26개 중 거절은 2개뿐이었다. 지시만 준 SYSTEM·SYSTEM2와 int8 모델은 하나도 거절하지 못했다. 이렇게 프롬프트 대조군을 먼저 재 두어야 LoRA로 나아진 것을 말할 수 있다.
+  source:
+    quote: 그래도 거절은 26개 중 2개(OOD-P2)뿐이다.
+
+- id: ch18-i10
+  rev: 1
+  placement: inline
+  section: 18-9
+  objective: 7
+  type: mcq
+  difficulty: 1
+  prompt: 세 가지 상황에 이 장과 17장의 방법을 짝지었다. 이 장의 정리와 맞는 짝은?
+  choices:
+  - 메모리가 부족하다 → LoRA / 답 형식을 안 지킨다 → 양자화 / 모르는 사실을 묻는다 → RAG
+  - 메모리가 부족하다 → 양자화·낮은 정밀도 / 답 형식을 안 지킨다 → 프롬프트, 그래도 안 되면 LoRA / 모르는 사실을 묻는다 → RAG
+  - 메모리가 부족하다 → RAG / 답 형식을 안 지킨다 → 양자화 / 모르는 사실을 묻는다 → LoRA
+  - 세 상황 모두 양자화로 해결된다
+  answer: 1
+  explanation: |
+    양자화·낮은 정밀도는 같은 모델을 적은 바이트로 담는 방법이라 메모리 문제에 쓴다. 형식·말투는 프롬프트를 먼저 바꿔 보고, 안 되면 LoRA 같은 가벼운 학습을 쓴다. 모델이 모르는 사실은 자료를 찾아 넣는 RAG가 맡는다.
+    오답 해설: LoRA는 원래 가중치를 그대로 두므로 추론 메모리를 줄이지 않는다. 양자화는 형식을 고치지 않았다(형식 평가에서 기본 모델과 비슷한 범위). 형식을 학습해도 자료에서 값을 고르는 능력이나 모르는 사실은 생기지 않는다.
+  source:
+    quote: 양자화는 같은 모델을 작게 담는 방법이고, LoRA는 모델의 행동을 바꾸는 학습 방법이다.
+
+- id: ch18-e09
+  rev: 1
+  placement: end
+  section: 18-9
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 가상 지명 자료로 "번호를 붙이고, 자료에 없으면 거절한다"를 LoRA로 학습했으므로, 17장 RAG에서 자료의 여러 연도 가운데 엉뚱한 연도를 고른 실패(1378년 등)도 이 LoRA로 고쳐질 것이라고 기대할 수 있다.
+  answer: false
+  explanation: |
+    17장의 값 선택 오류는 답 형식의 결함이 아니라 자료에서 조건에 맞는 값을 고르지 못한 것이다. 이 장의 LoRA는 형식(번호·거절)을 학습했을 뿐이고, 값을 읽는 능력을 바꾸는 실험은 하지 않았다. 값 선택에는 더 큰 모델, 프롬프트, 검색 개선을 먼저 본다.
+  source:
+    quote: 17장의 생성 실패 가운데 **값을 잘못 고른 것**(1378년, 면적 등)은 이 장의 LoRA가 겨냥한 형식 결함이 아니다.
+
+- id: ch18-e10
+  rev: 1
+  placement: end
+  section: 18-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 실행 PC의 CPU에서 Qwen을 float16으로 불러와 순전파 시간을 쟀더니 float32보다 느렸다. 이 결과를 읽는 방법으로 맞는 것은?
+  choices:
+  - float16은 메모리도 float32보다 많이 쓴다는 뜻이다
+  - 측정이 잘못되었다. 비트가 적으면 계산은 늘 빨라진다
+  - 메모리를 줄이는 것과 빠르게 하는 것은 다른 이야기다. 속도는 하드웨어와 그 자료형을 지원하는 구현에 달려 있고, 이 결과는 이 CPU와 구현에 한정된다
+  - float16은 퍼플렉시티가 크게 나빠졌으므로 쓰면 안 된다
+  answer: 2
+  explanation: |
+    메모리는 절반(988MB)이 되었고 퍼플렉시티는 다섯 문장에서 크게 달라지지 않았지만, 이 CPU에서는 16비트 행렬 곱이 float32만큼 빠르지 않아 시간이 더 걸렸다. 16비트 계산을 빠르게 하는 하드웨어에서는 다를 수 있지만 이 장에서는 재지 않았다.
+    오답 해설: 메모리는 절반으로 줄었다. 비트 수가 적다고 계산이 늘 빨라지지는 않는다. 퍼플렉시티 차이는 다섯 문장의 잡음 범위였다.
+  source:
+    quote: 자료형을 줄이면 메모리는 확실히 준다. 속도는 하드웨어와 그 자료형의 계산을 지원하는 구현에 달려 있다.
+
+- id: ch18-e08
+  rev: 1
+  placement: end
+  section: 18-8
+  objective: 6
+  type: mcq
+  difficulty: 3
+  prompt: 처방으로 훈련 데이터를 다양화한 LoRA-B(답 있는 질문 연도·제안자, 자료에 없는 질문 설계자·규모)를 시드 3개로 학습했다. 이 장의 결과와 맞는 것은?
+  choices:
+  - 제안자 질문은 9/10으로 답하게 되었지만, 설계자 질문의 거절은 시드에 따라 0/6·2/6·6/6으로 달랐고, 처음 보는 층수 질문은 세 시드 모두 거절하지 못했다
+  - 모든 세트에서 정답과 거절이 완벽해져 다양화로 문제가 해결되었다
+  - 다양화하자 ID의 연도 질문까지 무너졌다
+  - 시드를 바꿔도 결과가 똑같았으므로 시드는 결과에 영향이 없다
+  answer: 0
+  explanation: |
+    훈련에 넣은 질문 종류(제안자)는 답하게 되었지만 거절은 시드마다 크게 달랐다. 설계자 질문에 그 시설의 제안자 이름을 답한 것은 "처음 제안한"과 "설계한"을 구분하지 못했다는 뜻이다. B에게도 처음인 OOD-N의 층수 질문은 세 시드 모두 0/4였다. 이 설정(40개·3에폭·r = 8)에서는 다양화만으로 새 질문 종류에 대한 일반화를 얻지 못했다.
+    오답 해설: 거절이 완벽하지 않았고, ID 연도 질문은 세 시드 모두 14/14였다. 거절 결과가 시드마다 달랐으므로 시드는 결과에 영향을 주었다.
+  source:
+    quote: '**이 설정에서는 다양화만으로 새 질문 종류에 대한 일반화를 얻지 못했다.**'

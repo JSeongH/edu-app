@@ -1,0 +1,44 @@
+ch18 full manuscript run (fill run, 2026-11-30, Ryzen 3 3300X, 4 threads, other user apps running).
+Per-item outputs: raw_outputs_full_run.json  {condition: {eval_set: [output per item in EVALS order]}}.
+EVALS order = make(seed, plan) in the manuscript 18-8 (ID 99, OOD-Q 98, OOD-P 97, OOD-F 96, OOD-P2 95, OOD-N 94).
+
+1) Output types of refusal-target items (answer not in passages), all six sets, manuscript output_kind():
+  기본 + SYSTEM: {'기타 문장': 14, '번호만': 7, '자료 문장 복사': 4, '형식 맞춘 값': 1}
+  기본 + SYSTEM2: {'기타 문장': 25, '자료 문장 복사': 1}
+  기본 + 예시 2개: {'기타 문장': 8, '자료 문장 복사': 8, '형식 맞춘 값': 6, '번호만': 2, '거절': 2}
+  int8 + SYSTEM: {'기타 문장': 14, '번호만': 8, '자료 문장 복사': 4}
+  LoRA-A 시드 0: {'거절': 18, '형식 맞춘 값': 8}
+  LoRA-A 시드 1: {'거절': 16, '형식 맞춘 값': 9, '기타 문장': 1}
+  LoRA-A 시드 2: {'거절': 18, '형식 맞춘 값': 7, '기타 문장': 1}
+  LoRA-A 1에폭 시드 0: {'거절': 22, '형식 맞춘 값': 4}
+  LoRA-B 시드 0: {'형식 맞춘 값': 13, '거절': 11, '기타 문장': 2}
+  LoRA-B 시드 1: {'형식 맞춘 값': 14, '거절': 11, '기타 문장': 1}
+  LoRA-B 시드 2: {'거절': 18, '형식 맞춘 값': 7, '기타 문장': 1}
+
+2) Refusal-target outputs in the '<value>입니다. [n]' format: is <value> found in any passage?
+  기본 + SYSTEM: formatted 1, value in passages 0, not in passages: ['여울군의 도서관을 운영하는 곳은 정예린의 도서관']
+  기본 + SYSTEM2: formatted 0, value in passages 0, not in passages: []
+  기본 + 예시 2개: formatted 6, value in passages 1, not in passages: ['[1] 2006년입니다. [2] 1954년입니다. [3] 1962년', '1명', '2 층', '2 층', '2 층']
+  int8 + SYSTEM: formatted 0, value in passages 0, not in passages: []
+  LoRA-A 시드 0: formatted 8, value in passages 1, not in passages: ['1000개', '1000 square meter', '1000 square meter', '4 층', '3 층', '2 층', '2 층']
+  LoRA-A 시드 1: formatted 9, value in passages 1, not in passages: ['1000개', '1000 square meters', '1000 square meters', '3명', '4 층', '2 층', '2 층', '2 층']
+  LoRA-A 시드 2: formatted 7, value in passages 0, not in passages: ['10000 square meters', '1000 square meters', '1000 square meters', '3 층', '2 층', '2 층', '2 층']
+  LoRA-A 1에폭 시드 0: formatted 4, value in passages 0, not in passages: ['3 층', '2 층', '2 층', '2 층']
+  LoRA-B 시드 0: formatted 13, value in passages 11, not in passages: ['1 층', '2 층']
+  LoRA-B 시드 1: formatted 14, value in passages 8, not in passages: ['가온시의 시장을(를) 설계한 사람은 강민재', '정예린의 도서관', '19 층', '1 층', '2 층', '2 층']
+  LoRA-B 시드 2: formatted 7, value in passages 3, not in passages: ['1 층', '2 층', '2 층', '2 층']
+
+3) Exact match with the target string (answerable exact / refusal exact) per set:
+  기본 + SYSTEM: ID 0/0  OOD-Q 0/0  OOD-P 0/0  OOD-F 0/0  OOD-P2 0/0  OOD-N 0/0
+  기본 + SYSTEM2: ID 0/0  OOD-Q 0/0  OOD-P 0/0  OOD-F 0/0  OOD-P2 0/0  OOD-N 0/0
+  기본 + 예시 2개: ID 10/0  OOD-Q 0/0  OOD-P 6/0  OOD-F 8/0  OOD-P2 4/2  OOD-N 0/0
+  int8 + SYSTEM: ID 0/0  OOD-Q 0/0  OOD-P 0/0  OOD-F 0/0  OOD-P2 0/0  OOD-N 0/0
+  LoRA-A 시드 0: ID 14/6  OOD-Q 0/0  OOD-P 8/4  OOD-F 8/4  OOD-P2 8/4  OOD-N 1/0
+  LoRA-A 시드 1: ID 14/6  OOD-Q 0/0  OOD-P 8/4  OOD-F 8/4  OOD-P2 8/2  OOD-N 2/0
+  LoRA-A 시드 2: ID 14/6  OOD-Q 0/0  OOD-P 8/4  OOD-F 8/4  OOD-P2 8/4  OOD-N 1/0
+  LoRA-A 1에폭 시드 0: ID 13/6  OOD-Q 0/4  OOD-P 8/4  OOD-F 8/4  OOD-P2 6/4  OOD-N 0/0
+  LoRA-B 시드 0: ID 14/0  OOD-Q 9/3  OOD-P 8/2  OOD-F 8/2  OOD-P2 8/4  OOD-N 2/0
+  LoRA-B 시드 1: ID 14/2  OOD-Q 9/3  OOD-P 8/2  OOD-F 8/0  OOD-P2 8/4  OOD-N 2/0
+  LoRA-B 시드 2: ID 14/6  OOD-Q 9/4  OOD-P 8/2  OOD-F 8/2  OOD-P2 8/4  OOD-N 2/0
+
+Note: 'answer contains' (manuscript metric) also credits copied passages; OOD-N place answers are often '<place>의 <facility>입니다. [n]'.
