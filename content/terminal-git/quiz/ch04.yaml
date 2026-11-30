@@ -1,29 +1,29 @@
 - id: ch04-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '4-1'
   objective: 1
   type: mcq
   prompt: "명령의 진단 메시지가 기본으로 전달되는 통로는 무엇인가?"
-  choices: ["표준 오류", "표준 입력", "작업 트리"]
-  answer: 0
+  choices: ["표준 입력", "표준 오류", "작업 트리"]
+  answer: 1
   explanation: "진단 메시지는 일반적으로 표준 오류로 전달된다."
   source:
     quote: "진단 메시지를 표준 오류(stderr)에 보낸다."
 - id: ch04-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '4-2'
   objective: 2
   type: mcq
   prompt: "기존 파일 끝에 출력을 덧붙이는 기호는 무엇인가?"
-  choices: [">>", ">", "|"]
-  answer: 0
+  choices: [">", "|", ">>"]
+  answer: 2
   explanation: ">>는 기존 내용 뒤에 출력을 추가한다."
   source:
     quote: "`>>`는 기존 파일의 끝에 내용을 덧붙인다."
 - id: ch04-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: '4-3'
   objective: 2
@@ -57,26 +57,26 @@
   source:
     quote: "두 흐름은 기본적으로 터미널 화면에 함께 보이지만 서로 다른 통로다."
 - id: ch04-e02
-  rev: 1
+  rev: 2
   placement: end
   section: '4-1'
   objective: 1
   type: mcq
   prompt: "없는 파일을 cat으로 열 때 보이는 진단 메시지는 보통 어느 흐름인가?"
-  choices: ["표준 오류", "표준 출력", "파이프 입력"]
-  answer: 0
+  choices: ["표준 출력", "표준 오류", "파이프 입력"]
+  answer: 1
   explanation: "파일 열기 실패 진단은 표준 오류로 출력된다."
   source:
     quote: "없는 파일을 열지 못했다는 메시지는 오류 출력이다."
 - id: ch04-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '4-2'
   objective: 2
   type: mcq
   prompt: "대상 파일이 이미 있을 때 >의 동작은 무엇인가?"
-  choices: ["기존 내용을 덮어쓴다", "기존 내용 뒤에 덧붙인다", "파일 이름을 바꾼다"]
-  answer: 0
+  choices: ["기존 내용 뒤에 덧붙인다", "파일 이름을 바꾼다", "기존 내용을 덮어쓴다"]
+  answer: 2
   explanation: ">는 파일을 새로 만들거나 기존 내용을 바꾼다."
   source:
     quote: "있으면 기존 내용을 덮어쓴다."
@@ -92,7 +92,7 @@
   source:
     quote: "`>>`는 기존 파일의 끝에 내용을 덧붙인다."
 - id: ch04-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '4-3'
   objective: 2
@@ -102,7 +102,7 @@
   answer: 0
   explanation: "파이프는 기본적으로 왼쪽 명령의 표준 출력을 전달한다."
   source:
-    quote: "파이프는 왼쪽 명령의 표준 출력을 오른쪽 명령의 표준 입력으로 전달한다."
+    quote: "왼쪽 명령의 표준 출력을 오른쪽 명령의 표준 입력으로 전달한다."
 - id: ch04-e06
   rev: 1
   placement: end
@@ -115,25 +115,25 @@
   source:
     quote: "파이프는 왼쪽 명령의 표준 오류까지 자동으로 전달하지 않는다."
 - id: ch04-e07
-  rev: 1
+  rev: 2
   placement: end
   section: '4-4'
   objective: 3
   type: mcq
   prompt: "관례상 종료 상태 0은 무엇을 뜻하는가?"
-  choices: ["성공", "항상 파일이 비어 있음", "검색 결과가 여러 개임"]
-  answer: 0
+  choices: ["항상 파일이 비어 있음", "성공", "검색 결과가 여러 개임"]
+  answer: 1
   explanation: "일반적으로 0은 성공을, 0이 아닌 값은 문제를 뜻한다."
   source:
     quote: "관례상 0은 성공, 0이 아닌 값은 어떤 문제가 있었음을 뜻한다."
 - id: ch04-e08
-  rev: 1
+  rev: 2
   placement: end
   section: '4-4'
   objective: 3
-  type: ox
-  prompt: "직전 명령의 종료 상태는 다음 명령을 실행해도 계속 유지된다."
-  answer: false
+  type: blank
+  prompt: "Bash에서 직전 명령의 종료 상태를 담는 변수를 적는다."
+  answer: ["$?"]
   explanation: "$?는 다음 명령 실행 후 그 명령의 상태로 갱신된다."
   source:
     quote: "이 값은 다음 명령을 실행하면 갱신되므로 바로 확인한다."

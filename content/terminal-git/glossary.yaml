@@ -6,13 +6,13 @@
   defined_in: ch00
 - term: 커밋
   english: commit
-  defined_in: ch00
+  defined_in: ch05
 - term: 브랜치
   english: branch
-  defined_in: ch00
+  defined_in: ch08
 - term: 원격 저장소
   english: remote repository
-  defined_in: ch00
+  defined_in: ch09
 - term: 현재 작업 폴더
   english: current working directory
   defined_in: ch01
@@ -29,10 +29,10 @@
   english: wildcard
   defined_in: ch02
 - term: 표준 출력
-  english: standard output
+  english: stdout
   defined_in: ch04
 - term: 표준 오류
-  english: standard error
+  english: stderr
   defined_in: ch04
 - term: 스테이징 영역
   english: staging area

@@ -1,5 +1,5 @@
 - id: ch10-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '10-1'
   objective: 1
@@ -9,16 +9,16 @@
   answer: 0
   explanation: "올바른 연습 폴더에서 작업하는지 먼저 확인한다."
   source:
-    quote: "먼저 작업할 상위 폴더에서 `pwd`를 확인한다."
+    quote: "`pwd`와 `git status`로 위치를 확인한다."
 - id: ch10-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '10-2'
   objective: 2
   type: mcq
   prompt: "커밋하기 전에 스테이징한 문서 내용을 확인하는 명령은 무엇인가?"
-  choices: ["git diff --staged", "git remote -v", "git init"]
-  answer: 0
+  choices: ["git remote -v", "git diff --staged", "git init"]
+  answer: 1
   explanation: "스테이징된 diff를 읽고 커밋 내용을 확인한다."
   source:
     quote: "`git diff --staged`로 커밋에 들어갈 내용을 확인한다."
@@ -32,7 +32,7 @@
   answer: ["git merge docs/usage"]
   explanation: "기본 브랜치로 이동한 다음 기능 브랜치를 병합한다."
   source:
-    quote: "그 브랜치로 이동한 뒤 기능 브랜치를 병합한다."
+    quote: "작업 트리가 깨끗한지 확인하고 기본 브랜치가 `main`인 연습 저장소에서 main으로 이동한다."
 - id: ch10-i04
   rev: 1
   placement: inline
@@ -43,32 +43,32 @@
   answer: true
   explanation: "원격 공유는 선택 사항이며 로컬 저장소에서 실습을 끝낼 수 있다."
   source:
-    quote: "원격 저장소는 선택 사항이며, 원격 없이도 로컬 브랜치와 병합까지 마칠 수 있다."
+    quote: "아직 원격이 없으면 이 시점에서 실습을 마쳐도 된다."
 - id: ch10-e01
-  rev: 1
+  rev: 2
   placement: end
   section: '10-1'
   objective: 1
   type: mcq
   prompt: "연습 폴더 이름이 이미 있을 때 어떻게 하는가?"
-  choices: ["새 이름을 정하고 다시 확인한다", "안의 파일을 모두 지운다", "그대로 초기화한다"]
-  answer: 0
+  choices: ["안의 파일을 모두 지운다", "그대로 초기화한다", "새 이름을 정하고 다시 확인한다"]
+  answer: 2
   explanation: "기존 폴더의 내용을 건드리지 않도록 다른 이름으로 연습 폴더를 만든다."
   source:
     quote: "폴더가 이미 있다면 새 이름을 정하고 다시 확인한다."
 - id: ch10-e02
-  rev: 1
+  rev: 2
   placement: end
   section: '10-1'
   objective: 1
   type: blank
-  prompt: "현재 저장소의 기본 브랜치 이름을 확인하는 명령을 적는다."
+  prompt: "현재 작업 중인 브랜치 이름을 확인하는 명령을 적는다."
   answer: ["git branch --show-current"]
-  explanation: "기본 브랜치 이름은 설정마다 다를 수 있어 실제 이름을 확인한다."
+  explanation: "git branch --show-current는 현재 체크아웃된 브랜치 이름을 출력한다."
   source:
-    quote: "사용 중인 브랜치 이름을 `git branch --show-current`로 기록해 둔다."
+    quote: "`git branch --show-current`가 main을 출력하는지 확인한다."
 - id: ch10-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '10-2'
   objective: 2
@@ -89,19 +89,19 @@
   answer: true
   explanation: "이 명령은 커밋 요약과 브랜치 표시를 함께 보여 준다."
   source:
-    quote: "`git log --oneline --decorate`"
+    quote: "git log --oneline --decorate"
 - id: ch10-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '10-3'
   objective: 2
   type: mcq
   prompt: "기능 브랜치를 병합하기 전에 어디에 있어야 하는가?"
-  choices: ["변경을 받을 기본 브랜치", "기능 브랜치만", "임의의 다른 저장소"]
-  answer: 0
+  choices: ["기능 브랜치만", "변경을 받을 기본 브랜치", "임의의 다른 저장소"]
+  answer: 1
   explanation: "git merge를 실행한 현재 브랜치가 병합 결과를 받는다."
   source:
-    quote: "그 브랜치로 이동한 뒤 기능 브랜치를 병합한다."
+    quote: "작업 트리가 깨끗한지 확인하고 기본 브랜치가 `main`인 연습 저장소에서 main으로 이동한다."
 - id: ch10-e06
   rev: 1
   placement: end
@@ -112,21 +112,21 @@
   answer: true
   explanation: "저장소의 기본 브랜치 이름은 main과 다를 수 있다."
   source:
-    quote: "기본 브랜치가 `main`이 아니면 `git switch main`에서 실제 이름을 사용한다."
+    quote: "다른 저장소에서 실습해 기본 브랜치가 다르면 그 이름으로 이동한 뒤, 기능 브랜치 이름이 정확한지 확인한다."
 - id: ch10-e07
-  rev: 1
+  rev: 2
   placement: end
   section: '10-4'
   objective: 3
   type: mcq
   prompt: "원격 저장소로 공유하기 전에 점검할 항목은 무엇인가?"
-  choices: ["비밀번호나 토큰이 포함됐는지", "터미널 색상", "화면 글꼴"]
-  answer: 0
+  choices: ["터미널 색상", "화면 글꼴", "비밀번호나 토큰이 포함됐는지"]
+  answer: 2
   explanation: "비밀값이 커밋에 포함되지 않았는지 확인한 뒤 공유한다."
   source:
     quote: "비밀번호, 토큰, 개인 키가 파일이나 커밋에 들어 있지 않은가?"
 - id: ch10-e08
-  rev: 1
+  rev: 2
   placement: end
   section: '10-4'
   objective: 3
@@ -136,4 +136,4 @@
   answer: 0
   explanation: "원격 공유는 선택 사항이며 로컬 병합까지 진행할 수 있다."
   source:
-    quote: "원격 저장소는 선택 사항이며, 원격 없이도 로컬 브랜치와 병합까지 마칠 수 있다."
+    quote: "아직 원격이 없으면 이 시점에서 실습을 마쳐도 된다."

@@ -77,7 +77,7 @@ async function solve(page: Page, q: Q, key: string) {
 }
 
 const day = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString();
-const att = (questionId: string, correct: boolean, answeredAt = day(1)) => ({ id: crypto.randomUUID(), owner: 'guest', questionId, rev: 1, correct, answer: 0, answeredAt });
+const att = (questionId: string, rev: number, correct: boolean, answeredAt = day(1)) => ({ id: crypto.randomUUID(), owner: 'guest', questionId, rev, correct, answer: 0, answeredAt });
 
 test('과목 홈: 과목마다 학습 지도와 진도 키가 따로다', async ({ page }) => {
 	await page.goto(`/${S}/`);
@@ -128,7 +128,7 @@ test('장 페이지: 같은 문항 id를 다른 과목에서 풀어도 기록·�
 
 test('복습: 같은 id의 두 과목 문항이 따로 나오고 과목으로 고를 수 있다', async ({ page }) => {
 	const id = sq().find((q) => aq().some((a) => a.id === q.id))?.id ?? sq()[0].id;
-	await seed(page, { 'attempts:guest': [att(id, false), att(`${S}:${id}`, true)] }); // 어제 풂 → 오늘 복습
+	await seed(page, { 'attempts:guest': [att(id, aq().find((q) => q.id === id)?.rev ?? 1, false), att(`${S}:${id}`, sq().find((q) => q.id === id)?.rev ?? 1, true)] }); // 어제 풂 → 오늘 복습
 	await page.goto('/review/');
 	await expect(page.getByRole('button', { name: '오늘 복습 2' })).toBeVisible();
 	await expect(page.locator(`[data-qid="${id}"]`)).toBeVisible();
@@ -151,7 +151,7 @@ test('복습: 같은 id의 두 과목 문항이 따로 나오고 과목으로 �
 test('대시보드: 과목별 진도와 복습 수', async ({ page }) => {
 	const id = sq()[0].id;
 	await seed(page, {
-		'attempts:guest': [att(`${S}:${id}`, true)],
+		'attempts:guest': [att(`${S}:${id}`, sq().find((q) => q.id === id)?.rev ?? 1, true)],
 		'progress:guest': [{ pageId: `${S}:${CH}`, completed: true, lastPosition: null, updatedAt: day(0) }],
 	});
 	await page.goto('/');

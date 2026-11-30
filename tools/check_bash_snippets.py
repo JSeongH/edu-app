@@ -14,8 +14,7 @@ from tempfile import TemporaryDirectory
 
 
 FENCE = re.compile(r"^ {0,3}((?:\x60){3,}|~{3,})(.*)$")
-LITERAL = r"'(?:[^'\\]|\\.)*'"
-PRINTF_LINE = re.compile(rf"\s*printf(?:\s+{LITERAL})+\s*")
+PRINTF_LINE = re.compile(r"^\s*printf(?P<args>(?:\s+'[^'\n]*')+)\s*$")
 
 
 def find_bash():
@@ -86,13 +85,34 @@ def run_bash_predict(source):
     if not bash:
         return None, "", [], "Bash를 찾지 못했다. EDU_BASH로 실행 파일을 지정할 수 있다."
     lines = [line for line in source.splitlines() if line.strip()]
-    if not lines or any(not PRINTF_LINE.fullmatch(line) for line in lines):
-        return None, "", ["허용된 명령은 작은따옴표 인수만 사용하는 printf뿐이다."], "안전한 printf 문항이 아니다."
+    if len(lines) != 1:
+        return None, "", ["printf 예측은 한 줄 명령 하나만 허용한다."], "안전한 printf 문항이 아니다."
+    arguments = []
+    for line in lines:
+        match = PRINTF_LINE.fullmatch(line)
+        if not match:
+            return None, "", ["허용된 명령은 작은따옴표 인수만 사용하는 printf뿐이다."], "안전한 printf 문항이 아니다."
+        tail = match.group("args")
+        line_arguments = []
+        position = 0
+        while position < len(tail):
+            while position < len(tail) and tail[position].isspace():
+                position += 1
+            if position == len(tail) or tail[position] != "'":
+                return None, "", [], "안전한 printf 문항이 아니다."
+            end = tail.find("'", position + 1)
+            if end < 0:
+                return None, "", [], "안전한 printf 문항이 아니다."
+            line_arguments.append(tail[position + 1:end])
+            position = end + 1
+        if not line_arguments:
+            return None, "", [], "안전한 printf 문항이 아니다."
+        arguments.extend(line_arguments)
     with TemporaryDirectory(prefix="edu-bash-predict-") as folder:
         env = {"PATH": os.environ.get("PATH", ""), "LC_ALL": "C", "LANG": "C"}
         try:
             result = subprocess.run(
-                [bash, "--noprofile", "--norc", "-e", "-u", "-o", "pipefail", "-c", source],
+                [bash, "--noprofile", "--norc", "-e", "-u", "-o", "pipefail", "-c", 'printf "$@"', "edu-bash-predict", *arguments],
                 cwd=folder,
                 env=env,
                 capture_output=True,

@@ -1,5 +1,5 @@
 - id: ch09-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '9-1'
   objective: 1
@@ -11,29 +11,29 @@
   source:
     quote: "`git remote -v`는 저장소에 등록된 원격 이름과 주소를 보여 준다."
 - id: ch09-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '9-2'
   objective: 2
   type: mcq
   prompt: "원격 새 커밋 정보를 가져오되 현재 브랜치에 자동 병합하지 않는 명령은 무엇인가?"
-  choices: ["git fetch", "git pull", "git push"]
-  answer: 0
+  choices: ["git pull", "git fetch", "git push"]
+  answer: 1
   explanation: "fetch는 원격 정보를 가져오지만 현재 브랜치에 자동으로 합치지 않는다."
   source:
     quote: "`git fetch`로 원격의 새 커밋 정보를 받아오되 현재 작업 브랜치에 자동으로 합치지는 않는다."
 - id: ch09-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: '9-3'
   objective: 2
   type: mcq
   prompt: "원격 변경을 가져와 현재 브랜치에 통합하는 명령은 무엇인가?"
-  choices: ["git pull", "git fetch", "git remote"]
-  answer: 0
+  choices: ["git fetch", "git remote", "git pull"]
+  answer: 2
   explanation: "pull은 원격 변경을 가져와 현재 브랜치에 통합한다."
   source:
-    quote: "`git pull`은 원격의 변경을 가져와 현재 브랜치에 통합하는 명령이다."
+    quote: "`git pull --ff-only`는 원격 변경이 현재 이력의 다음 단계로 이어질 때만 현재 브랜치를 이동한다."
 - id: ch09-i04
   rev: 1
   placement: inline
@@ -68,7 +68,7 @@
   source:
     quote: "주소에 토큰이나 비밀번호를 직접 넣으면 기록이나 화면에 노출될 수 있다."
 - id: ch09-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '9-2'
   objective: 2
@@ -78,7 +78,7 @@
   answer: 0
   explanation: "git clone은 원격의 파일과 이력을 로컬 폴더에 가져온다."
   source:
-    quote: "`git clone <주소>`는 원격 저장소의 파일과 이력을 새 폴더에 복사하고 원격 연결도 설정한다."
+    quote: "`git clone`은 파일과 이력을 새 폴더에 복사하고 원격 연결도 설정한다."
 - id: ch09-e04
   rev: 1
   placement: end
@@ -91,37 +91,37 @@
   source:
     quote: "가져온 변경을 현재 브랜치에 합칠지 결정하기 전에 이력과 작업 상태를 살핀다."
 - id: ch09-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '9-3'
   objective: 2
   type: mcq
   prompt: "pull 전에 로컬 변경이 남아 있으면 어떻게 하는가?"
-  choices: ["먼저 커밋하거나 안전하게 보존한다", "강제 푸시한다", "무조건 삭제한다"]
-  answer: 0
+  choices: ["강제 푸시한다", "먼저 커밋하거나 안전하게 보존한다", "무조건 삭제한다"]
+  answer: 1
   explanation: "로컬 변경이 유실되지 않도록 먼저 상태를 정리한다."
   source:
     quote: "로컬 변경이 있으면 먼저 커밋하거나 안전하게 보존한다."
 - id: ch09-e06
-  rev: 1
+  rev: 2
   placement: end
   section: '9-3'
   objective: 2
   type: ox
-  prompt: "pull 결과로 충돌이 생기면 충돌 파일을 해결해야 할 수 있다."
+  prompt: "`git pull --ff-only`는 이력이 갈라지면 자동 병합을 시작하지 않고 멈춘다."
   answer: true
-  explanation: "원격 변경을 통합할 때 내용이 겹치면 충돌이 생길 수 있다."
+  explanation: "--ff-only는 이력이 갈라지면 멈추므로 팀의 통합 절차를 확인한다."
   source:
-    quote: "pull 결과로 충돌이 생기면 08장에서 배운 방법으로 파일을 해결한다."
+    quote: "`--ff-only`는 이력이 갈라진 경우 병합이나 충돌 해결을 시작하지 않고 멈춘다."
 - id: ch09-e07
-  rev: 1
+  rev: 2
   placement: end
   section: '9-4'
   objective: 3
   type: mcq
   prompt: "로컬 커밋을 원격 저장소로 보내는 명령은 무엇인가?"
-  choices: ["git push", "git pull", "git fetch"]
-  answer: 0
+  choices: ["git pull", "git fetch", "git push"]
+  answer: 2
   explanation: "git push는 로컬 커밋을 원격 저장소에 보낸다."
   source:
     quote: "`git push`는 로컬 커밋을 원격 저장소에 보낸다."

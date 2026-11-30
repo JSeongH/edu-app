@@ -5,8 +5,8 @@ import { pages } from './pages';
 
 for (const theme of ['light', 'dark']) {
 	test(`접근성 ${theme}`, async ({ page }) => {
-		// 모든 페이지를 axe로 도는 검사라 단독으로도 약 1분, 다른 검사와 병렬이면 90초를 넘길 수 있다
-		test.setTimeout(180_000);
+		// axe 검사에는 모든 AI 및 terminal-git 장이 포함되므로 제한을 넉넉하게 둔다.
+		test.setTimeout(600_000);
 		await page.addInitScript((t) => localStorage.setItem('starlight-theme', t), theme);
 		for (const url of pages) {
 			await page.goto(url);

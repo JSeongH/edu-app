@@ -1,24 +1,24 @@
 - id: ch02-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '2-1'
   objective: 1
   type: mcq
   prompt: "현재 폴더의 항목 목록을 보는 명령은 무엇인가?"
-  choices: ["ls", "cd", "mkdir"]
-  answer: 0
+  choices: ["cd", "ls", "mkdir"]
+  answer: 1
   explanation: "ls는 현재 폴더의 파일과 디렉터리 목록을 보여 준다."
   source:
     quote: "pwd로 현재 위치를 확인하고, ls로 그 안의 파일과 디렉터리를 본다."
 - id: ch02-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '2-2'
   objective: 2
   type: mcq
   prompt: "빈 파일을 만드는 명령은 무엇인가?"
-  choices: ["touch", "rmdir", "pwd"]
-  answer: 0
+  choices: ["rmdir", "pwd", "touch"]
+  answer: 2
   explanation: "touch는 지정한 이름의 빈 파일을 만든다."
   source:
     quote: "mkdir은 디렉터리를 만들고 touch는 빈 파일을 만든다."
@@ -67,12 +67,12 @@
   source:
     quote: "숨김 항목을 포함한 목록은 ls -a로 확인한다."
 - id: ch02-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '2-2'
   objective: 2
   type: predict
-  prompt: "아래 명령이 출력하는 두 줄은 무엇인가?"
+  prompt: "아래 명령이 출력하는 문자열은 무엇인가?"
   code: |
     printf '%s\n' '첫 메모'
   choices: ["첫 메모", "첫", "메모"]
@@ -81,31 +81,31 @@
   source:
     quote: "printf는 형식에 맞춰 글자를 출력한다."
 - id: ch02-e04
-  rev: 1
+  rev: 2
   placement: end
   section: '2-2'
   objective: 2
   type: mcq
-  prompt: "파일에 처음 내용을 쓰고 싶을 때 출력 리다이렉션 기호는 무엇인가?"
-  choices: [">", ">>", "|"]
-  answer: 0
+  prompt: "기존 파일의 내용을 바꾸어 새 출력으로 덮어쓰는 기호는 무엇인가?"
+  choices: [">>", ">", "|"]
+  answer: 1
   explanation: ">는 파일을 새로 쓰거나 기존 내용을 바꾸며, >>는 기존 내용 뒤에 덧붙인다."
   source:
     quote: "왼쪽 명령의 출력을 오른쪽 파일에 쓴다."
 - id: ch02-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '2-3'
   objective: 2
   type: mcq
   prompt: "원본을 유지하면서 복사본을 만드는 명령은 무엇인가?"
-  choices: ["cp", "mv", "rm"]
-  answer: 0
+  choices: ["mv", "rm", "cp"]
+  answer: 2
   explanation: "cp는 복사본을 만들고 원본은 그대로 둔다."
   source:
     quote: "cp는 원본을 남겨 두고 복사본을 만든다."
 - id: ch02-e06
-  rev: 1
+  rev: 2
   placement: end
   section: '2-3'
   objective: 2

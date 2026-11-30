@@ -1,17 +1,17 @@
 - id: ch06-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '6-1'
   objective: 1
   type: mcq
   prompt: "기본 git diff가 주로 보여 주는 변경은 무엇인가?"
-  choices: ["아직 스테이징하지 않은 변경", "모든 원격 브랜치", "커밋 작성자 설정"]
-  answer: 0
+  choices: ["모든 원격 브랜치", "커밋 작성자 설정", "아직 스테이징하지 않은 변경"]
+  answer: 2
   explanation: "기본 git diff는 작업 트리의 unstaged 변경을 비교한다."
   source:
-    quote: "`git diff`를 실행하면 아직 스테이징하지 않은 변경을 볼 수 있다."
+    quote: "아직 스테이징하지 않은 변경을 볼 수 있다."
 - id: ch06-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '6-2'
   objective: 1
@@ -23,14 +23,14 @@
   source:
     quote: "`git diff --staged`를 실행하면 다음 커밋에 들어갈 스테이징된 내용을 비교한다."
 - id: ch06-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: '6-3'
   objective: 2
   type: mcq
   prompt: "한 파일의 변경 조각을 선택적으로 스테이징하는 명령은 무엇인가?"
-  choices: ["git add -p", "git commit -a", "git log -p"]
-  answer: 0
+  choices: ["git commit -a", "git add -p", "git log -p"]
+  answer: 1
   explanation: "git add -p는 변경 조각을 하나씩 검토하고 선택하게 한다."
   source:
     quote: "`git add -p README.md`로 변경 조각(hunk)을 하나씩 살펴 스테이징할 수 있다."
@@ -46,14 +46,14 @@
   source:
     quote: "`git commit -m`으로 짧은 메시지를 붙여 기록한다."
 - id: ch06-e01
-  rev: 1
+  rev: 2
   placement: end
   section: '6-1'
   objective: 1
   type: mcq
   prompt: "diff 출력에서 +로 시작하는 줄은 무엇을 나타내는가?"
-  choices: ["새 내용", "이전 내용", "파일 권한만"]
-  answer: 0
+  choices: ["이전 내용", "파일 권한만", "새 내용"]
+  answer: 2
   explanation: "+ 줄은 추가된 새 내용을 표시한다."
   source:
     quote: "`+`로 시작하는 줄은 새 내용이다."
@@ -69,7 +69,7 @@
   source:
     quote: "새 파일은 아직 추적되지 않아 일반 diff에 나타나지 않을 수 있다."
 - id: ch06-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '6-2'
   objective: 1
@@ -103,26 +103,26 @@
   source:
     quote: "`git add -p README.md`로 변경 조각(hunk)을 하나씩 살펴 스테이징할 수 있다."
 - id: ch06-e06
-  rev: 1
+  rev: 2
   placement: end
   section: '6-3'
   objective: 2
   type: mcq
   prompt: "선택한 조각이 다음 커밋에 들어갈지 최종 확인하는 명령은 무엇인가?"
-  choices: ["git diff --staged", "git init", "git fetch"]
-  answer: 0
+  choices: ["git init", "git diff --staged", "git fetch"]
+  answer: 1
   explanation: "스테이징된 diff를 검토하면 선택 결과를 확인할 수 있다."
   source:
     quote: "마지막 `git diff --staged`로 선택 결과를 확인한다."
 - id: ch06-e07
-  rev: 1
+  rev: 2
   placement: end
   section: '6-4'
   objective: 3
   type: mcq
   prompt: "한 줄 요약으로 커밋 이력을 확인하는 명령은 무엇인가?"
-  choices: ["git log --oneline", "git status", "git add"]
-  answer: 0
+  choices: ["git status", "git add", "git log --oneline"]
+  answer: 2
   explanation: "git log --oneline은 커밋마다 한 줄 요약으로 이력을 보여 준다."
   source:
     quote: "`git log`는 커밋 이력을 보여 준다."

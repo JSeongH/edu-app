@@ -7,7 +7,7 @@
 검사
 - 형식: id(chNN-iNN/eNN)·중복, type별 choices·answer, 해설·근거 유무
 - 분량: 절 중간 문항은 절마다 2개 이하, 과목 언어 코드가 있는 절마다 1개 이상.
-  장 끝은 8~12개, mcq·ox·blank·predict 각 1개 이상
+  장 끝은 8~12개, mcq·ox·blank 각 1개 이상. Bash는 제한된 실행기 특성상 predict 선택 가능
 - 자리: 절 중간 문항마다 원고에 ::quiz{id="…"}가 그 절 안에 정확히 한 번. 원고의 지시자는 모두 문항이 있어야 한다
 - 근거: source.quote가 section 절 안에 글자 그대로 있다
 - predict: code를 새 프로세스에서 실행한 출력이 정답 보기와 같고, 다른 보기와는 다르다("오류가 난다"는 예외 발생).
@@ -19,7 +19,7 @@
 과목은 환경 변수 EDU_SUBJECT(기본 ai)로 고른다: content/<과목>, site/public/notebooks/<과목>/문제.
 content/<과목>이 없으면 멈춘다.
 """
-import hashlib, json, os, re, shutil, subprocess, sys
+import hashlib, html, json, os, re, shutil, subprocess, sys
 from pathlib import Path
 
 import yaml
@@ -132,6 +132,14 @@ def judge_predict(ch, qid, choices, ans, code, out, err, why=None):
         bad(ch, f"{qid}: 실행 출력과 같은 보기가 둘 이상")
 
 
+def normalize_source(text):
+    """Compare quote text while ignoring Markdown/HTML inline presentation."""
+    text = html.unescape(text)
+    text = re.sub(r"</?code[^>]*>", "", text, flags=re.I)
+    text = text.replace("`", "")
+    return re.sub(r"\s+", " ", text).strip()
+
+
 def check_exercise(ch, i, o):
     """Check that each exercise template exists and has a TODO marker."""
     d = EXERCISES / ch
@@ -194,7 +202,7 @@ def check(ch, lock, accept):
         quote = (q.get("source") or {}).get("quote", "")
         if sec not in sections:
             bad(ch, f"{qid}: 절 {sec}이 원고에 없다")
-        elif quote not in sections[sec]:
+        elif normalize_source(quote) not in normalize_source(sections[sec]):
             bad(ch, f"{qid}: 근거 문장이 {sec}절 안에 글자 그대로 없다: {quote[:40]}…")
 
         obj = q.get("objective")
@@ -217,7 +225,8 @@ def check(ch, lock, accept):
                 status, output, errors, failure = run_c(q["code"])
                 judge_predict(ch, qid, choices, ans, status, output.strip(), errors, failure)
             elif LANG == "bash":
-                judge_predict(ch, qid, choices, ans, *run_bash_predict(q["code"]))
+                code, output, errors, failure = run_bash_predict(q["code"])
+                judge_predict(ch, qid, choices, ans, code, output.strip(), errors, failure)
             else:
                 js_pending.append((qid, choices, ans, q["code"]))
 
@@ -249,7 +258,8 @@ def check(ch, lock, accept):
     end = [q for q in items if q.get("placement") == "end"]
     if not 8 <= len(end) <= 12:
         bad(ch, f"장 끝 문항 {len(end)}개(8~12)")
-    for t in sorted(TYPES - {q.get("type") for q in end}):
+    required_end_types = TYPES - {"predict"} if LANG == "bash" else TYPES
+    for t in sorted(required_end_types - {q.get("type") for q in end}):
         bad(ch, f"장 끝에 {t} 문항이 없다")
 
     for i, o in enumerate(objectives, 1):
