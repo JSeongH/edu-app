@@ -1,0 +1,15 @@
+ch18 timing samples (sample blocks; Ryzen 3 3300X, torch.set_num_threads(4)). Seconds.
+Run 1 = partial fill run through 18-7 (part1, 492 s total, no heavy foreground app observed).
+Run 2 = full fill run (8,128 s total; other user apps incl. a game running).
+Run 3 = tools/check_snippets.py --require-resources full run (sum of block times 7,729.4 s; same conditions as run 2). Log: check_snippets_run.txt.
+
+18-3 perplexity forward of 5 sentences, min of 3 (float32 / float16 / bfloat16, ratio to float32):
+  run 1: 1.57 / 4.57 / 5.19  -> fp16 2.9x, bf16 3.3x
+  run 2: 2.69 / 6.12 / 7.52  -> fp16 2.3x, bf16 2.8x
+  run 3: 3.47 / 9.84 / 7.83  -> fp16 2.8x, bf16 2.3x
+18-4 Int8Linear (row-wise int8 storage) vs float32, same measurement:
+  run 1: 3.17 vs 1.57 -> 2.0x
+  run 2: 5.40 vs 2.69 -> 2.0x
+  run 3: 8.35 vs 3.47 -> 2.4x
+LoRA-A seed 0 training, 3 epochs (120 steps): run 1 377 s, run 2 687 s, run 3 732 s.
+Generation, one batch of 8 ID items (separate timing script, after smoke run): base SYSTEM 54.2 s, base + 2 examples 77.5 s, Int8Linear 157.5 s.
