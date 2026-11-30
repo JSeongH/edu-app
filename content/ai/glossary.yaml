@@ -228,3 +228,10 @@
 - {term: 분포 밖 평가, english: out-of-distribution evaluation, defined_in: ch18}
 - {term: 수치 정밀도, english: numerical precision, defined_in: ch18}
 - {term: 풀랭크, english: full rank, defined_in: ch18}
+- {term: 지연 시간, english: latency, defined_in: ch19}
+- {term: 합격 기준, english: acceptance criteria, defined_in: ch19}
+- {term: 예산, english: budget, defined_in: ch19}
+- {term: 짝지은 비교, english: paired comparison, defined_in: ch19}
+- {term: 채점표, english: rubric, defined_in: ch19}
+- {term: 직렬화, english: serialization, defined_in: ch19}
+- {term: 호출 비용, english: call overhead, defined_in: ch19}

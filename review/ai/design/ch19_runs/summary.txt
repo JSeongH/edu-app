@@ -1,0 +1,45 @@
+ch19 manuscript runs (writer subagent, 2026-11-30). Raw data: run1.json (per method/n/seed metrics incl. 300 one-image latency samples each), run1_log.txt (stdout of the fill run), check_snippets_run2.txt / check_snippets_run3.txt (verification runs).
+Env: Ryzen 3 3300X, 15.9GB RAM, Windows 10, torch 2.11.0+cpu, sklearn 1.9.0, numpy 2.5.1. Training 4 threads; latency 1 thread (torch.set_num_threads(1) + threadpoolctl threadpool_limits(1) for numpy/sklearn), warmup 20 + 300 reps, median.
+Other programs may have been running on this PC during the runs (shared home PC); latency/time values are 'sample'.
+
+Validation accuracy / shirt recall (2,000 selection-validation images; identical in run1, run2 and design probe v2):
+  n= 100 logistic: acc [0.789, 0.8005, 0.789] shirt [0.51, 0.58, 0.48] bytes [32165, 32165, 32165] lat1_ms [0.14, 0.152, 0.127] batch_ms [0.00118, 0.0013, 0.00117] train_s [3.4, 2.6, 4.0]
+  n= 100      HGB: acc [0.7945, 0.788, 0.791] shirt [0.455, 0.475, 0.43] bytes [2312084, 2108179, 2471233] lat1_ms [3.524, 2.596, 4.007] batch_ms [0.09337, 0.07317, 0.11445] train_s [19.1, 15.6, 20.8]
+  n= 100      MLP: acc [0.7875, 0.796, 0.7915] shirt [0.615, 0.6, 0.585] bytes [409309, 409309, 409309] lat1_ms [0.064, 0.07, 0.048] batch_ms [0.00316, 0.0031, 0.00332] train_s [0.6, 0.3, 0.3]
+  n= 100      CNN: acc [0.7915, 0.796, 0.805] shirt [0.43, 0.47, 0.455] bytes [39189, 39189, 39189] lat1_ms [0.288, 0.273, 0.221] batch_ms [0.12088, 0.11789, 0.10998] train_s [3.0, 2.5, 2.3]
+  n=1000 logistic: acc [0.8355, 0.8325, 0.845] shirt [0.585, 0.56, 0.625] bytes [32165, 32165, 32165] lat1_ms [0.137, 0.181, 0.17] batch_ms [0.00166, 0.00117, 0.00149] train_s [35.7, 25.3, 22.7]
+  n=1000      HGB: acc [0.8605, 0.858, 0.8625] shirt [0.6, 0.62, 0.635] bytes [2827970, 2788009, 2682790] lat1_ms [4.574, 5.031, 4.25] batch_ms [0.10456, 0.09926, 0.09276] train_s [41.4, 44.4, 40.0]
+  n=1000      MLP: acc [0.857, 0.8465, 0.862] shirt [0.665, 0.465, 0.715] bytes [409309, 409309, 409309] lat1_ms [0.039, 0.051, 0.039] batch_ms [0.00298, 0.00314, 0.00302] train_s [3.1, 2.9, 3.6]
+  n=1000      CNN: acc [0.8805, 0.88, 0.884] shirt [0.755, 0.67, 0.655] bytes [39189, 39189, 39189] lat1_ms [0.214, 0.176, 0.245] batch_ms [0.11515, 0.11681, 0.11724] train_s [26.2, 23.6, 22.1]
+
+Judgement (symmetric p, T = 2*sqrt(2)*SE, r = |mean d| / T):
+  n= 100 CNN-logistic: d(pp) [0.25, -0.45, 1.6] mean +0.47 T 2.55 r 0.183 -> 차이 없음
+  n= 100 CNN-MLP: d(pp) [0.4, 0.0, 1.35] mean +0.58 T 2.56 r 0.228 -> 차이 없음
+  n= 100 CNN-HGB: d(pp) [-0.3, 0.8, 1.4] mean +0.63 T 2.56 r 0.248 -> 차이 없음
+  n= 100 HGB-logistic: d(pp) [0.55, -1.25, 0.2] mean -0.17 T 2.57 r 0.065 -> 차이 없음
+  n= 100 MLP-logistic: d(pp) [-0.15, -0.45, 0.25] mean -0.12 T 2.57 r 0.045 -> 차이 없음
+  n= 100 HGB-MLP: d(pp) [0.7, -0.8, -0.05] mean -0.05 T 2.57 r 0.019 -> 차이 없음
+  n=1000 CNN-logistic: d(pp) [4.5, 4.75, 3.9] mean +4.38 T 2.20 r 1.995 -> 차이 있음
+  n=1000 CNN-MLP: d(pp) [2.35, 3.35, 2.2] mean +2.63 T 2.14 r 1.231 -> 차이 있음
+  n=1000 CNN-HGB: d(pp) [2.0, 2.2, 2.15] mean +2.12 T 2.12 r 0.998 -> 경계
+  n=1000 HGB-logistic: d(pp) [2.5, 2.55, 1.75] mean +2.27 T 2.26 r 1.001 -> 경계
+  n=1000 MLP-logistic: d(pp) [2.15, 1.4, 1.7] mean +1.75 T 2.28 r 0.767 -> 차이 없음
+  n=1000 HGB-MLP: d(pp) [0.35, 1.15, 0.05] mean +0.52 T 2.21 r 0.234 -> 차이 없음
+  (차이 있음 = clear difference, 경계 = borderline, 차이 없음 = no difference) - all 12 rows; the 9 rows of design 0-B match exactly.
+
+Card choices: {'A': 'CNN', 'B': '로지스틱', 'C': '로지스틱'}  (A: CNN, B: logistic, C: logistic - same as design 4-2)
+Official test, seed-0 model of the chosen method, once per card:
+  card A: CNN n=1000 test acc 0.8620 shirt recall 0.700
+  card B: logistic n=1000 test acc 0.8305 shirt recall 0.538
+  card C: logistic n=100 test acc 0.7944 shirt recall 0.506
+
+Latency re-measurement (check_snippets run2, same PC, 1 thread, median, seed range):
+  logistic 100 0.125-0.161 / 1000 0.126-0.130 ms; HGB 100 2.831-3.525 / 1000 4.167-4.842 ms; MLP 0.039-0.065 ms; CNN 100 0.165-0.241 / 1000 0.179-0.252 ms
+  sklearn predict 0.126 ms vs NumPy matmul+argmax 0.0062 ms (run1: 0.137 vs 0.0081).
+Card A margins: CNN n=1000 one-image <= 0.252 ms vs 2 ms limit (about 8x, design expected about 10x); HGB n=1000 >= 4.17 ms (2.08-2.52x the limit, design expected >= 2x). Size alone (HGB 2.68-2.83 MB > 1 MB) already excludes HGB.
+Note: the design probe did not pin sklearn threads; this run does (threadpool_limits), so HGB one-image latency is lower (n=1000: 4.2-5.0 ms vs probe 6.3-6.6 ms) and HGB batch-per-image higher (0.07-0.11 ms vs 0.03-0.05 ms).
+
+Runtime / memory (whole chapter, one process): run1 505 s, run2 498 s, run3 433 s; peak working set 1.39 GB (psutil peak_wset) in all three. Design estimate was about 8.5 min and about 1 GB.
+Block times run1 (s): [[0, 6.0], [2, 0.6], [4, 0.0], [6, 0.0], [8, 0.0], [9, 75.6], [11, 209.9], [13, 81.9], [15, 96.7], [17, 0.1], [19, 39.1], [21, 0.0], [23, 0.0], [25, 0.0], [27, 0.0], [29, 0.0], [31, 0.0], [33, 0.7], [35, 0.0], [37, 0.0], [39, 0.0]]
+Run3 (check_snippets on final manuscript): 0 failures, 17 output blocks identical again. Latency: HGB n=1000 3.491-3.878 ms (1.75-1.94x the 2 ms limit -> the design's '>= 2x' margin FAILED on this re-measurement); CNN n=1000 0.166-0.188 ms; sklearn predict 0.200 ms vs NumPy 0.0061 ms. Manuscript card A text now says HGB is excluded by size (deterministic), not by latency.
+Run4 (check_snippets after round-2 review fixes, Korean comments, split sample block): 0 failures, 18 output blocks identical. Runtime 347 s, peak 1.39 GB. HGB n=1000 one-image 3.556-3.963 ms (1.78-1.98x limit), CNN n=1000 0.167-0.173 ms, sklearn predict 0.127 ms vs NumPy 0.0101 ms.

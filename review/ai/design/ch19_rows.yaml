@@ -1,0 +1,90 @@
+# 19장 19-2절 재구성 대응 파일(설계서 4-2 PLAN-19-08). 1~18장 4열 선택 기준표 85줄.
+# chapter·row: 장 번호와 그 장 기준표 안의 줄 번호(1부터). situation: 상황 칸 원문(표류 감지용).
+# axes: 여섯 축 {데이터 종류, 라벨 양, 라벨 유무, 설명 필요성, 지연, 비용} 또는 "작업 절차".
+# 검사: python -I -X utf8 review/ai/design/ch19_probe/check_rows.py
+
+- {chapter: 1, row: 1, situation: "판단 기준이 법·정책으로 정해져 있고 예외가 드물다", axes: [설명 필요성, 라벨 유무]}
+- {chapter: 1, row: 2, situation: "특성이 적고 기준값만 정하면 된다", axes: [설명 필요성]}
+- {chapter: 1, row: 3, situation: "입력이 많아 규칙을 쓰기 어렵고, 정답 달린 예시가 있다", axes: [라벨 유무]}
+- {chapter: 1, row: 4, situation: "정답이 없고 비슷한 것끼리 묶고 싶다", axes: [라벨 유무]}
+- {chapter: 1, row: 5, situation: "꼭 지켜야 할 조건 + 나머지는 패턴 판단", axes: [설명 필요성]}
+- {chapter: 2, row: 1, situation: "표 데이터를 모델에 넣는다", axes: [데이터 종류]}
+- {chapter: 2, row: 2, situation: "이미지를 모델에 넣는다", axes: [데이터 종류]}
+- {chapter: 2, row: 3, situation: "글을 분류하는데 단어 순서는 크게 중요하지 않다", axes: [데이터 종류]}
+- {chapter: 2, row: 4, situation: "표본마다 같은 계산을 반복한다", axes: [작업 절차]}
+- {chapter: 3, row: 1, situation: "숫자 열에 결측이 있다", axes: [작업 절차]}
+- {chapter: 3, row: 2, situation: "순서 없는 범주(도시·결제 수단)를 모델에 넣는다", axes: [작업 절차]}
+- {chapter: 3, row: 3, situation: "순서 있는 범주(등급·사이즈), 단계마다 효과가 비슷하다고 볼 수 있다", axes: [작업 절차]}
+- {chapter: 3, row: 4, situation: "범주 종류가 아주 많다(ID·우편번호)", axes: [작업 절차]}
+- {chapter: 3, row: 5, situation: "두 표를 합친다", axes: [작업 절차]}
+- {chapter: 4, row: 1, situation: "숫자를 예측하는 표 데이터의 첫 모델", axes: [데이터 종류, 작업 절차]}
+- {chapter: 4, row: 2, situation: "직접 만든 손실·모델을 학습시킨다", axes: [작업 절차]}
+- {chapter: 4, row: 3, situation: "경사하강법으로 학습하는 모델에 표 데이터를 넣는다", axes: [작업 절차]}
+- {chapter: 4, row: 4, situation: "특성과 정답이 곡선 관계로 보인다", axes: [데이터 종류]}
+- {chapter: 4, row: 5, situation: "손실이 줄지 않거나 `nan`·`inf`가 된다", axes: [작업 절차]}
+- {chapter: 5, row: 1, situation: "모델 성능을 잰다", axes: [작업 절차]}
+- {chapter: 5, row: 2, situation: "데이터가 수천 개 이하이거나 두 모델의 차이가 작다", axes: [라벨 양]}
+- {chapter: 5, row: 3, situation: "범주가 불균형한 분류", axes: [라벨 양, 작업 절차]}
+- {chapter: 5, row: 4, situation: "FN과 FP의 비용이 다르다", axes: [비용]}
+- {chapter: 5, row: 5, situation: "`fit`하는 전처리(스케일러·인코더·특성 선택)가 있다", axes: [작업 절차]}
+- {chapter: 6, row: 1, situation: "표 데이터 분류를 시작한다", axes: [데이터 종류, 작업 절차]}
+- {chapter: 6, row: 2, situation: "선형 모델에 정규화를 쓴다", axes: [작업 절차]}
+- {chapter: 6, row: 3, situation: "특성이 많고 쓸모 있는 것은 일부다", axes: [설명 필요성]}
+- {chapter: 6, row: 4, situation: "경계가 직선이 아니다", axes: [데이터 종류]}
+- {chapter: 7, row: 1, situation: "표 데이터에서 기준선보다 나은 모델", axes: [데이터 종류]}
+- {chapter: 7, row: 2, situation: "트리 하나를 쓴다", axes: [작업 절차]}
+- {chapter: 7, row: 3, situation: "부스팅을 쓴다", axes: [작업 절차]}
+- {chapter: 7, row: 4, situation: "특성 중요도를 보고한다", axes: [설명 필요성]}
+- {chapter: 7, row: 5, situation: "훈련 범위 밖 값을 예측한다", axes: [데이터 종류]}
+- {chapter: 8, row: 1, situation: "거리·유사도를 쓰는 모델(kNN·k-평균·PCA)", axes: [작업 절차]}
+- {chapter: 8, row: 2, situation: "kNN을 쓴다", axes: [작업 절차]}
+- {chapter: 8, row: 3, situation: "정답 없이 무리를 나눈다", axes: [라벨 유무]}
+- {chapter: 8, row: 4, situation: "차원을 줄인다", axes: [라벨 유무, 비용]}
+- {chapter: 8, row: 5, situation: "비슷한 문서·벡터를 찾는다", axes: [라벨 유무]}
+- {chapter: 9, row: 1, situation: "열마다 전처리가 다른 표 데이터", axes: [데이터 종류, 작업 절차]}
+- {chapter: 9, row: 2, situation: "문제를 처음 받았다", axes: [작업 절차]}
+- {chapter: 9, row: 3, situation: "정답이 양수이고 오른쪽으로 길게 치우친 회귀(가격·소득)", axes: [데이터 종류]}
+- {chapter: 9, row: 4, situation: "날짜·비율 같은 특성을 만든다", axes: [작업 절차]}
+- {chapter: 9, row: 5, situation: "하이퍼파라미터를 고른다", axes: [작업 절차]}
+- {chapter: 9, row: 6, situation: "제출 파일을 만든다", axes: [작업 절차]}
+- {chapter: 9, row: 7, situation: "모델을 저장해 다른 곳에서 쓴다", axes: [작업 절차]}
+- {chapter: 10, row: 1, situation: "경계가 휘었는데 어떤 특성을 만들지 모른다", axes: [데이터 종류]}
+- {chapter: 10, row: 2, situation: "은닉층 활성화를 고른다", axes: [작업 절차]}
+- {chapter: 10, row: 3, situation: "기울기·층을 직접 구현했다", axes: [작업 절차]}
+- {chapter: 10, row: 4, situation: "신경망 손실이 안 줄거나 이상하다", axes: [작업 절차]}
+- {chapter: 10, row: 5, situation: "신경망 결과를 비교한다", axes: [작업 절차]}
+- {chapter: 11, row: 1, situation: "신경망 옵티마이저를 처음 고른다", axes: [작업 절차]}
+- {chapter: 11, row: 2, situation: "배치 크기를 정한다", axes: [비용]}
+- {chapter: 11, row: 3, situation: "언제 멈출지 정한다", axes: [작업 절차]}
+- {chapter: 11, row: 4, situation: "학습 곡선이 이상하다", axes: [작업 절차]}
+- {chapter: 11, row: 5, situation: "학습한 신경망을 저장한다", axes: [작업 절차]}
+- {chapter: 11, row: 6, situation: "이진 분류 손실을 고른다", axes: [작업 절차]}
+- {chapter: 12, row: 1, situation: "입력이 이미지(격자)다", axes: [데이터 종류]}
+- {chapter: 12, row: 2, situation: "다중 분류 손실을 고른다", axes: [작업 절차]}
+- {chapter: 12, row: 3, situation: "이미지 데이터가 적다", axes: [라벨 양, 데이터 종류]}
+- {chapter: 13, row: 1, situation: "입력이 순서가 뜻을 바꾸는 짧은 시퀀스(문장, 센서 시계열)다", axes: [데이터 종류]}
+- {chapter: 13, row: 2, situation: "길이가 다른 문장을 묶는다", axes: [작업 절차]}
+- {chapter: 13, row: 3, situation: "순환 모델 학습이 요동치거나 손실이 비정상이다", axes: [작업 절차]}
+- {chapter: 13, row: 4, situation: "아주 긴 시퀀스·병렬 학습이 필요하다", axes: [데이터 종류, 비용]}
+- {chapter: 14, row: 1, situation: "먼 위치끼리의 관계가 중요한 시퀀스이고 길이가 수백 이하다", axes: [데이터 종류]}
+- {chapter: 14, row: 2, situation: "시퀀스가 아주 길다(수천 이상)", axes: [데이터 종류, 비용, 지연]}
+- {chapter: 14, row: 3, situation: "어텐션·트랜스포머 층에 패딩이 섞인 배치를 넣는다", axes: [작업 절차]}
+- {chapter: 14, row: 4, situation: "뒤 위치를 보면 안 되는 과제(다음 토큰 예측)", axes: [작업 절차]}
+- {chapter: 15, row: 1, situation: "라벨이 적고, 비슷한 도메인의 데이터로 사전학습한 가중치가 있다", axes: [라벨 양]}
+- {chapter: 15, row: 2, situation: "라벨이 늘어났다", axes: [라벨 양]}
+- {chapter: 15, row: 3, situation: "사전학습 가중치를 불러온다", axes: [작업 절차]}
+- {chapter: 16, row: 1, situation: "같은 입력에 늘 같은 답이 필요하다(채점, 추출, 비교 실험)", axes: [작업 절차]}
+- {chapter: 16, row: 2, situation: "다양한 문장이 필요하다(초안, 아이디어)", axes: [작업 절차]}
+- {chapter: 16, row: 3, situation: "지시 따르기 모델에 묻는다", axes: [작업 절차]}
+- {chapter: 16, row: 4, situation: "두 언어 모델의 퍼플렉시티를 비교한다", axes: [작업 절차]}
+- {chapter: 16, row: 5, situation: "사실을 정확히 답해야 한다", axes: [설명 필요성]}
+- {chapter: 17, row: 1, situation: "모델이 모르는 사실·내부 문서로 답해야 한다", axes: [라벨 유무, 설명 필요성]}
+- {chapter: 17, row: 2, situation: "검색 방법을 고른다", axes: [작업 절차]}
+- {chapter: 17, row: 3, situation: "질문이 문서의 낱말을 그대로 쓴다", axes: [데이터 종류]}
+- {chapter: 17, row: 4, situation: "질문이 같은 뜻을 다른 말로 쓴다", axes: [데이터 종류]}
+- {chapter: 17, row: 5, situation: "청크 크기·k를 정한다", axes: [작업 절차]}
+- {chapter: 17, row: 6, situation: "RAG 답이 틀린다", axes: [작업 절차]}
+- {chapter: 17, row: 7, situation: "문서가 수백만 개다", axes: [지연, 비용]}
+- {chapter: 18, row: 1, situation: "모델이 **메모리**에 안 들어간다", axes: [비용, 지연]}
+- {chapter: 18, row: 2, situation: "모델이 답 형식·말투를 안 따른다", axes: [라벨 양, 비용]}
+- {chapter: 18, row: 3, situation: "값이 틀리거나 지식이 없다", axes: [라벨 유무, 비용]}
