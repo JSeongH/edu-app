@@ -139,42 +139,9 @@
 - term: 최소 힙
   english: min-heap
   defined_in: ch11
-- term: 힙
-  english: heap
-  defined_in: ch11
-- term: 우선순위 큐
-  english: priority queue
-  defined_in: ch11
-- term: 완전 이진 트리
-  english: complete binary tree
-  defined_in: ch11
-- term: 최소 힙
-  english: min-heap
-  defined_in: ch11
-- term: 정점
-  english: vertex
-  defined_in: ch10
-- term: 간선
-  english: edge
-  defined_in: ch10
-- term: 인접 리스트
-  english: adjacency list
-  defined_in: ch10
-- term: 너비 우선 탐색
-  english: breadth-first search
-  defined_in: ch10
-- term: 깊이 우선 탐색
-  english: depth-first search
-  defined_in: ch10
-- term: 선택 정렬
-  english: selection sort
-  defined_in: ch07
-- term: 삽입 정렬
-  english: insertion sort
-  defined_in: ch07
-- term: 병합 정렬
-  english: merge sort
-  defined_in: ch07
-- term: 안정 정렬
-  english: stable sort
-  defined_in: ch07
+- term: 이전 정점
+  english: predecessor
+  defined_in: ch12
+- term: 최단 경로
+  english: shortest path
+  defined_in: ch12
