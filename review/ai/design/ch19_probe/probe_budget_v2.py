@@ -161,7 +161,7 @@ for n in [100, 1000]:
                      lat_batch_ms=round(per, 5), lat1_numpy_ms=round(np_one, 4), train_s=round(tt, 1),
                      n_iter=int(lr_.n_iter_.max()), conv_warn=any(issubclass(x.category, ConvergenceWarning) for x in w)))
 
-        # HGB: give it the same 20% early-stopping set by passing fit/es through validation_fraction
+        # HGB: same 20% ratio via validation_fraction, but HGB draws its own (different) sample
         t = time.perf_counter()
         hgb = HistGradientBoostingClassifier(random_state=seed, early_stopping=True, validation_fraction=0.2).fit(X_all, y_all)
         tt = time.perf_counter() - t
