@@ -98,5 +98,53 @@
  "ch01-i05": {
   "rev": 1,
   "hash": "fd161f5e11a6afca"
+ },
+ "ch02-e01": {
+  "rev": 1,
+  "hash": "f9ed0052be1e4a9f"
+ },
+ "ch02-e02": {
+  "rev": 1,
+  "hash": "49823d8d9b9c762d"
+ },
+ "ch02-e03": {
+  "rev": 1,
+  "hash": "be9fdf42509acf32"
+ },
+ "ch02-e04": {
+  "rev": 1,
+  "hash": "0c55ee44253fe884"
+ },
+ "ch02-e05": {
+  "rev": 1,
+  "hash": "17b3df580f7c64ff"
+ },
+ "ch02-e06": {
+  "rev": 1,
+  "hash": "311903291d243f90"
+ },
+ "ch02-e07": {
+  "rev": 1,
+  "hash": "551cf8a3b0e29679"
+ },
+ "ch02-e08": {
+  "rev": 1,
+  "hash": "9b4c5d28ca110019"
+ },
+ "ch02-i01": {
+  "rev": 1,
+  "hash": "23115a9e2fade500"
+ },
+ "ch02-i02": {
+  "rev": 1,
+  "hash": "69cc6a8adc19a051"
+ },
+ "ch02-i03": {
+  "rev": 1,
+  "hash": "2e88ba48bccc5319"
+ },
+ "ch02-i04": {
+  "rev": 1,
+  "hash": "eecea871911beb06"
  }
 }
