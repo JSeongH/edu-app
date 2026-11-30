@@ -127,6 +127,30 @@
 - term: 깊이 우선 탐색
   english: depth-first search
   defined_in: ch10
+- term: 힙
+  english: heap
+  defined_in: ch11
+- term: 우선순위 큐
+  english: priority queue
+  defined_in: ch11
+- term: 완전 이진 트리
+  english: complete binary tree
+  defined_in: ch11
+- term: 최소 힙
+  english: min-heap
+  defined_in: ch11
+- term: 힙
+  english: heap
+  defined_in: ch11
+- term: 우선순위 큐
+  english: priority queue
+  defined_in: ch11
+- term: 완전 이진 트리
+  english: complete binary tree
+  defined_in: ch11
+- term: 최소 힙
+  english: min-heap
+  defined_in: ch11
 - term: 정점
   english: vertex
   defined_in: ch10
