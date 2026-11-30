@@ -22,3 +22,27 @@
 - term: 상대 경로
   english: relative path
   defined_in: ch01
+- term: 디렉터리
+  english: directory
+  defined_in: ch02
+- term: 와일드카드
+  english: wildcard
+  defined_in: ch02
+- term: 표준 출력
+  english: standard output
+  defined_in: ch04
+- term: 표준 오류
+  english: standard error
+  defined_in: ch04
+- term: 스테이징 영역
+  english: staging area
+  defined_in: ch05
+- term: 작업 트리
+  english: working tree
+  defined_in: ch05
+- term: 저장소
+  english: repository
+  defined_in: ch05
+- term: 충돌
+  english: conflict
+  defined_in: ch08
