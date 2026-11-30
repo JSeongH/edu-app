@@ -1,0 +1,214 @@
+- id: ch03-i01
+  rev: 1
+  placement: inline
+  section: '3-1'
+  objective: 1
+  type: mcq
+  prompt: "동적 배열의 길이는 5이고 용량은 8이다. 현재 원소로 사용하는 인덱스 범위는 무엇인가?"
+  choices: ["0부터 4까지", "0부터 7까지", "1부터 5까지"]
+  answer: 0
+  explanation: "길이가 5이므로 현재 원소의 인덱스는 0부터 length - 1인 4까지다. 5부터 7까지는 확보했지만 아직 사용하지 않는 공간이다."
+  source:
+    quote: "유효한 원소 인덱스는 `0` 이상 `length - 1` 이하이며, `length`부터 `capacity - 1`까지는 아직 원소로 사용하지 않은 공간이다."
+- id: ch03-i02
+  rev: 1
+  placement: inline
+  section: '3-2'
+  objective: 2
+  type: predict
+  prompt: "빈 배열에 다섯 번 추가한 뒤 길이와 용량은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int length = 0, capacity = 0;
+        for (int i = 0; i < 5; ++i) {
+            if (length == capacity) capacity = capacity ? capacity * 2 : 4;
+            ++length;
+        }
+        printf("%d %d\n", length, capacity);
+        return 0;
+    }
+  choices: ["5 5", "4 8", "5 8"]
+  answer: 2
+  explanation: "첫 네 원소를 넣을 때 용량은 4다. 다섯 번째를 넣기 전 용량을 8로 늘리므로 마지막 길이와 용량은 5와 8이다."
+  source:
+    quote: "다섯 번째 원소를 넣기 전에 용량을 여덟 칸으로 늘린다."
+- id: ch03-i03
+  rev: 1
+  placement: inline
+  section: '3-3'
+  objective: 3
+  type: predict
+  prompt: "10, 20, 30의 인덱스 1에 15를 삽입하면 배열은 어떤 순서가 되는가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int a[4] = {10, 20, 30};
+        for (int i = 3; i > 1; --i) a[i] = a[i - 1];
+        a[1] = 15;
+        printf("%d %d %d %d\n", a[0], a[1], a[2], a[3]);
+        return 0;
+    }
+  choices: ["10 20 15 30", "10 15 20 30", "15 10 20 30"]
+  answer: 1
+  explanation: "인덱스 1부터 뒤의 값을 오른쪽으로 옮긴 뒤 그 자리에 15를 넣는다."
+  source:
+    quote: "중간에 원소를 삽입하려면 뒤쪽 원소를 한 칸씩 오른쪽으로 옮겨 빈자리를 만든다."
+- id: ch03-i04
+  rev: 1
+  placement: inline
+  section: '3-4'
+  objective: 4
+  type: blank
+  prompt: "두 배 확장 동적 배열에서 뒤 추가 한 번의 분할 상환 비용을 표기한다."
+  answer: ["O(1)"]
+  explanation: "여러 번 추가할 때 전체 이동량이 추가 횟수에 비례하므로 추가 한 번의 분할 상환 비용은 O(1)이다."
+  source:
+    quote: "이 합은 전체 추가 횟수에 비례하므로 추가 한 번의 분할 상환 비용은 $O(1)$이다."
+- id: ch03-e01
+  rev: 1
+  placement: end
+  section: '3-1'
+  objective: 1
+  type: mcq
+  prompt: "동적 배열에서 항상 지켜야 하는 길이와 용량의 관계는 무엇인가?"
+  choices: ["length <= capacity", "length >= capacity", "length == capacity"]
+  answer: 0
+  explanation: "길이는 현재 원소 수이고 용량은 확보한 칸 수이므로 길이는 용량보다 클 수 없다. 두 값은 항상 같을 필요는 없다."
+  source:
+    quote: "이 구현에서 항상 지킬 조건은 `length <= capacity`다."
+- id: ch03-e02
+  rev: 1
+  placement: end
+  section: '3-1'
+  objective: 1
+  type: ox
+  prompt: "길이가 3이고 용량이 8이면 인덱스 7의 칸도 현재 원소다."
+  answer: false
+  explanation: "현재 원소 인덱스는 0부터 length - 1인 2까지다. 인덱스 3부터 7까지는 확보만 하고 아직 원소로 사용하지 않은 공간이다."
+  source:
+    quote: "유효한 원소 인덱스는 `0` 이상 `length - 1` 이하이며, `length`부터 `capacity - 1`까지는 아직 원소로 사용하지 않은 공간이다."
+- id: ch03-e03
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 2
+  type: predict
+  prompt: "초기 용량 0인 동적 배열에 다섯 번 추가한 뒤 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int length = 0, capacity = 0;
+        for (int i = 0; i < 5; ++i) {
+            if (length == capacity) capacity = capacity ? capacity * 2 : 4;
+            ++length;
+        }
+        printf("length=%d capacity=%d\n", length, capacity);
+        return 0;
+    }
+  choices: ["length=5 capacity=5", "length=5 capacity=8", "length=4 capacity=8"]
+  answer: 1
+  explanation: "처음 네 원소는 용량 4에 들어간다. 다섯 번째 추가 직전에 용량을 8로 두 배 늘리므로 길이 5, 용량 8이다."
+  source:
+    quote: "처음에는 네 칸을 확보한다. 다섯 번째 원소를 넣기 전에 용량을 여덟 칸으로 늘린다."
+- id: ch03-e04
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 2
+  type: blank
+  prompt: "이 구현에서 빈 배열에 첫 원소를 추가할 때 확보하는 초기 용량을 적는다."
+  answer: ["4"]
+  explanation: "용량이 0이면 `reserve`는 초기 용량을 4로 정한다."
+  source:
+    quote: "처음에는 네 칸을 확보한다."
+- id: ch03-e05
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 2
+  type: mcq
+  prompt: "`realloc` 실패 시 기존 배열을 잃지 않으려면 반환값을 어떻게 다루는가?"
+  choices:
+    - "임시 포인터에 받고 성공했을 때만 구조체 포인터를 바꾼다"
+    - "기존 포인터에 바로 대입한다"
+    - "실패 여부를 확인하지 않는다"
+  answer: 0
+  explanation: "실패하면 `realloc`은 NULL을 돌려주고 기존 메모리는 그대로 유효하다. 기존 포인터에 바로 대입하면 그 주소를 잃을 수 있으므로 임시 포인터에서 성공을 확인한 뒤 갱신한다."
+  source:
+    quote: "`realloc`의 결과는 임시 포인터에 받는다."
+- id: ch03-e06
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 2
+  type: ox
+  prompt: "`realloc`이 실패해 NULL을 돌려주면 기존 메모리도 자동으로 해제된다."
+  answer: false
+  explanation: "실패하면 기존 메모리와 구조체 값이 그대로 남는다. 따라서 기존 포인터를 보존하고 실패를 호출자에게 알려야 한다."
+  source:
+    quote: "실패하면 기존 메모리와 구조체 값이 그대로 남고, 성공한 경우에만 포인터와 용량을 바꾼다."
+- id: ch03-e07
+  rev: 1
+  placement: end
+  section: '3-3'
+  objective: 3
+  type: predict
+  prompt: "삽입 뒤 인덱스 2의 값을 삭제했을 때 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int a[5] = {10, 20, 30};
+        int n = 3;
+        for (int i = n; i > 1; --i) a[i] = a[i - 1];
+        a[1] = 15;
+        ++n;
+        int removed = a[2];
+        for (int i = 2; i + 1 < n; ++i) a[i] = a[i + 1];
+        --n;
+        printf("%d %d %d removed=%d\n", a[0], a[1], a[2], removed);
+        return 0;
+    }
+  choices: ["10 20 30 removed=15", "10 15 30 removed=20", "10 15 20 removed=30"]
+  answer: 1
+  explanation: "15를 인덱스 1에 넣으면 배열은 10, 15, 20, 30이다. 인덱스 2에서 20을 저장하고 뒤의 30을 왼쪽으로 옮겨 10, 15, 30이 남는다."
+  source:
+    quote: "인덱스 2에서 삭제한 값은 20이다."
+- id: ch03-e08
+  rev: 1
+  placement: end
+  section: '3-3'
+  objective: 3
+  type: blank
+  prompt: "중간 삽입의 최악 시간 증가율을 적는다."
+  answer: ["O(n)"]
+  explanation: "삽입 위치가 앞쪽이면 뒤의 원소 대부분을 옮겨야 하므로 최악에 n에 비례하는 작업을 한다."
+  source:
+    quote: "중간 삽입과 삭제는 최악에 원소 대부분을 옮기므로 $O(n)$이다."
+- id: ch03-e09
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 4
+  type: mcq
+  prompt: "용량을 두 배씩 늘리는 동적 배열에 원소를 여러 번 뒤에 추가할 때, 추가 한 번의 분할 상환 비용은 무엇인가?"
+  choices: ["O(1)", "O(log n)", "O(n)"]
+  answer: 0
+  explanation: "일부 추가는 재할당과 원소 이동이 필요하지만, 여러 번의 총 이동량은 전체 추가 횟수에 비례한다. 따라서 한 번의 분할 상환 비용은 O(1)이다."
+  source:
+    quote: "이 합은 전체 추가 횟수에 비례하므로 추가 한 번의 분할 상환 비용은 $O(1)$이다."
+- id: ch03-e10
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 4
+  type: ox
+  prompt: "분할 상환 비용이 O(1)이므로 동적 배열의 모든 추가가 최악에도 O(1)이다."
+  answer: false
+  explanation: "용량이 가득 찬 추가는 더 큰 메모리를 할당하고 기존 원소를 옮길 수 있어 그 한 번의 작업은 O(n)이다. O(1)은 여러 번 추가한 장기 비용이다."
+  source:
+    quote: "그렇다고 모든 추가가 항상 한 번의 작업만 한다는 뜻은 아니다."

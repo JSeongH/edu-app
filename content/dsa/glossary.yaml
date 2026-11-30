@@ -19,3 +19,18 @@
 - term: 탐색 구간
   english: search interval
   defined_in: ch02
+- term: 동적 배열
+  english: dynamic array
+  defined_in: ch03
+- term: 길이
+  english: length
+  defined_in: ch03
+- term: 용량
+  english: capacity
+  defined_in: ch03
+- term: 재할당
+  english: reallocation
+  defined_in: ch03
+- term: 분할 상환 분석
+  english: amortized analysis
+  defined_in: ch03
