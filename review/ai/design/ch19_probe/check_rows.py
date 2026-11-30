@@ -10,7 +10,14 @@ Checks
    carries chapter numbers (e.g. "05", "06·09").
 4. Coverage: for each axis, every chapter that has a row on that axis is cited in a 19-2 axis-table line
    whose first cell is that axis; "작업 절차" rows are covered by the work-order table (first header "단계").
+5. Reverse: every chapter cited in an axis-table line has at least one row on that axis, and every chapter
+   cited in the work-order table has at least one "작업 절차" row (allowed extras: ch01, the 9-10 entry
+   point "방법", and ch19 itself).
 Exit 1 on any failure.
+
+Scope: this script checks presence and chapter attribution only. It does NOT check that the shortened
+summary text keeps the meaning, conditions and results of the source rows. That is a human review step
+(writer audit of all 19-2 lines against the source rows; then the independent manuscript review).
 """
 import re
 import sys
@@ -103,6 +110,7 @@ sec = section(ch19, "19-2")
 if not sec:
     fails.append("[19-2] section not found")
 cited = {}                                           # axis or PROCEDURE -> set of chapter numbers
+lines = []                                           # (axis or PROCEDURE, chapter numbers, table row)
 n_lines = 0
 for head, body in tables(sec):
     if head[-1] != "장":
@@ -117,16 +125,24 @@ for head, body in tables(sec):
         nums = {int(x) for x in chs.split("·")}
         if kind == "procedure":
             cited.setdefault(PROCEDURE, set()).update(nums)
+            lines.append((PROCEDURE, nums, row))
         elif kind == "axis":
             if row[0] not in AXES:
                 fails.append(f"[19-2] axis table first cell {row[0]!r} is not an axis")
             cited.setdefault(row[0], set()).update(nums)
+            lines.append((row[0], nums, row))
 if n_lines == 0:
     fails.append("[19-2] no summary table lines found")
 need = {}
 for e in entries:
     for a in e.get("axes") or []:
         need.setdefault(a, set()).add(e["chapter"])
+# 5. reverse: a cited chapter must have a row on that axis (or be an allowed extra)
+for a, nums, row in lines:
+    allowed = need.get(a, set()) | ({1, 19} if a == PROCEDURE else {19})
+    extra = sorted(nums - allowed)
+    if extra:
+        fails.append(f"[attribution] {a}: chapters {extra} have no row on this axis: {' | '.join(row)[:80]}")
 for a, chs in sorted(need.items()):
     missing = sorted(chs - cited.get(a, set()))
     if missing:

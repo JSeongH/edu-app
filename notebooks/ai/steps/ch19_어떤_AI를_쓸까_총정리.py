@@ -57,6 +57,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.exceptions import ConvergenceWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from threadpoolctl import threadpool_limits
 
 def check(name, value, digest):
     assert value is not None, f"{name}: 답을 적으세요"
@@ -83,7 +84,7 @@ def budget(n, seed):
     return np.concatenate([rng.permutation(idx_pool[labels[idx_pool] == k])[:n] for k in range(10)])
 
 AXES = {"데이터 종류", "라벨 양", "라벨 유무", "설명 필요성", "지연", "비용", "정확도"}
-# Fixed result table from the manuscript (19-5 accuracy, 19-6 size and latency): used by problems 7-9
+# 원고의 고정 결과 표(19-5 정확도, 19-6 크기·지연). 문제 7~9가 쓴다
 """ + f"FIXED = {FIXED!r}\n" + """METHODS_FIXED = list(FIXED[1000])
 print("준비 완료", len(idx_pool), len(idx_va), XS.shape)
 """),
@@ -321,7 +322,7 @@ print({m: f"{v / 1e3:,.1f}KB" for m, v in sizes.items()})
 print("통과")
 """),
 ("sol", """
-신경망과 로지스틱의 저장 크기는 매개변수 × 4바이트에 수 KB의 머리말(키 이름, 형식 정보)이 붙은 값이다. HGB는 매개변수가 아니라 트리 노드를 저장하므로, 원고에서는 n = 100에서도 2MB가 넘었다. 크기는 같은 모델이면 PC가 바뀌어도 같으므로(결정적), 카드 A의 1MB 한도는 흔들리지 않는다. pickle 파일은 열 때 임의 코드를 실행할 수 있으므로 믿을 수 있는 곳에서 받은 것만 연다(09장).
+신경망과 로지스틱의 저장 크기는 매개변수 × 4바이트에 1KB 안팎~수 KB의 머리말(키 이름, 형식 정보)이 붙은 값이다(원고: 로지스틱 765바이트, CNN 2,797바이트). HGB는 매개변수가 아니라 트리 노드를 저장하므로, 원고에서는 n = 100에서도 2MB가 넘었다. 크기는 같은 모델이면 PC가 바뀌어도 같으므로(결정적), 카드 A의 1MB 한도는 흔들리지 않는다. pickle 파일은 열 때 임의 코드를 실행할 수 있으므로 믿을 수 있는 곳에서 받은 것만 연다(09장).
 """),
 
 ("md", """
@@ -354,20 +355,20 @@ out = measure(lambda: calls.append(1), reps=7, warmup=3)
 assert isinstance(out, list), "리스트를 돌려주세요(중앙값은 밖에서)"
 assert len(out) == 7 and len(calls) == 10, "warmup번 + reps번 부르고, 잰 것은 reps개"
 assert all(isinstance(t, float) and t >= 0 for t in out), "초 단위 실수"
-torch.set_num_threads(1)
 x1 = X_va[:1]
-with torch.no_grad():
+f1 = x1.reshape(1, -1).numpy()
+torch.set_num_threads(1)                             # 원고 19-6절처럼 스레드 1개
+with threadpool_limits(limits=1), torch.no_grad():
     for m in ["MLP", "CNN"]:
         MY[m]["lat1_ms"] = float(np.median(measure(lambda: MODELS[m](x1))) * 1e3)
+    for m in ["로지스틱", "HGB"]:
+        MY[m]["lat1_ms"] = float(np.median(measure(lambda: MODELS[m].predict(f1))) * 1e3)
 torch.set_num_threads(4)
-for m in ["로지스틱", "HGB"]:
-    f1 = x1.reshape(1, -1).numpy()
-    MY[m]["lat1_ms"] = float(np.median(measure(lambda: MODELS[m].predict(f1))) * 1e3)
 print({m: f"{MY[m]['lat1_ms']:.3f}ms" for m in MODELS}, "(이 PC, 중앙값. 점검하지 않음)")
 print("통과")
 """),
 ("sol", """
-측정값을 리스트로 돌려주면 중앙값·최솟값·분포를 나중에 마음대로 볼 수 있다. 중앙값을 쓰는 이유는 다른 프로그램이 끼어든 몇 번의 긴 측정에 덜 흔들리고 "보통 걸리는 시간"을 나타내기 때문이다(원고 19-10절). 워밍업은 처음 몇 번의 준비 비용(메모리 할당, 캐시)을 빼기 위해서다. sklearn은 이 셀에서 스레드를 1개로 묶지 않았으므로 원고(`threadpool_limits`)와 조건이 조금 다르다. 숫자는 PC와 다른 프로그램에 따라 달라지므로 점검하지 않는다.
+측정값을 리스트로 돌려주면 중앙값·최솟값·분포를 나중에 마음대로 볼 수 있다. 중앙값을 쓰는 이유는 다른 프로그램이 끼어든 몇 번의 긴 측정에 덜 흔들리고 "보통 걸리는 시간"을 나타내기 때문이다(원고 19-10절). 워밍업은 처음 몇 번의 준비 비용(메모리 할당, 캐시)을 빼기 위해서다. 원고처럼 PyTorch는 `torch.set_num_threads(1)`, NumPy·sklearn은 `threadpool_limits(limits=1)`로 스레드를 1개로 묶었다. 숫자는 PC와 다른 프로그램에 따라 달라지므로 점검하지 않는다.
 """),
 
 ("md", """
@@ -425,7 +426,7 @@ assert within(FIXED[100], None, 0.1) == ["MLP"], "1장 0.1ms 이하"
 print("통과")
 """),
 ("sol", """
-크기 한도 1MB는 HGB(2MB 이상)를 떨어뜨린다. 크기는 결정적인 값이라 PC가 바뀌어도 결과가 같다. 지연 한도 2ms도 HGB를 떨어뜨리지만, 지연은 PC마다 달라지므로 원고는 한도와 측정값의 차이가 큰(10배·2배 이상) 경우에만 결론을 기댄다.
+크기 한도 1MB는 HGB(2MB 이상)를 떨어뜨린다. 크기는 결정적인 값이라 PC가 바뀌어도 결과가 같다. HGB는 크기(결정적인 값)로 걸러진다. 고정 표에서는 지연 한도 2ms도 HGB를 떨어뜨리지만, 원고에서 다시 잴 때 HGB의 지연은 한도의 약 1.7~2.5배로 움직였다. 이 정도 여유는 PC와 함께 도는 프로그램에 따라 뒤집힐 수 있다.
 """),
 
 ("md", """
