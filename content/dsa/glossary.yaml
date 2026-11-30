@@ -64,3 +64,30 @@
 - term: 머리
   english: head
   defined_in: ch06
+- term: 선택 정렬
+  english: selection sort
+  defined_in: ch07
+- term: 삽입 정렬
+  english: insertion sort
+  defined_in: ch07
+- term: 병합 정렬
+  english: merge sort
+  defined_in: ch07
+- term: 안정 정렬
+  english: stable sort
+  defined_in: ch07
+- term: 재귀
+  english: recursion
+  defined_in: ch07
+- term: 선택 정렬
+  english: selection sort
+  defined_in: ch07
+- term: 삽입 정렬
+  english: insertion sort
+  defined_in: ch07
+- term: 병합 정렬
+  english: merge sort
+  defined_in: ch07
+- term: 안정 정렬
+  english: stable sort
+  defined_in: ch07
