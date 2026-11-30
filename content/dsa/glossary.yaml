@@ -94,6 +94,21 @@
 - term: 높이
   english: height
   defined_in: ch08
+- term: 해시 테이블
+  english: hash table
+  defined_in: ch09
+- term: 해시 함수
+  english: hash function
+  defined_in: ch09
+- term: 충돌
+  english: collision
+  defined_in: ch09
+- term: 버킷
+  english: bucket
+  defined_in: ch09
+- term: 적재율
+  english: load factor
+  defined_in: ch09
 - term: 선택 정렬
   english: selection sort
   defined_in: ch07

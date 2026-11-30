@@ -1,0 +1,217 @@
+- id: ch09-i01
+  rev: 1
+  placement: inline
+  section: '9-1'
+  objective: 1
+  type: mcq
+  prompt: "버킷 수가 10일 때 키 12와 22에서 생기는 문제는 무엇인가?"
+  choices: ["두 키가 같은 버킷 인덱스 2로 간다", "두 키가 항상 정렬된다", "키 22가 저장되지 않는다"]
+  answer: 0
+  explanation: "12 % 10과 22 % 10은 모두 2라 같은 버킷에 배정된다. 서로 다른 키가 같은 버킷에 가는 것을 충돌이라고 한다."
+  source:
+    quote: "서로 다른 키 12와 22는 모두 인덱스 2로 가므로 충돌한다."
+- id: ch09-i02
+  rev: 1
+  placement: inline
+  section: '9-2'
+  objective: 2
+  type: predict
+  prompt: "12, 22를 넣고 25를 찾은 결과 버킷 2의 머리 키와 탐색 결과는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    typedef struct Node { unsigned int key; struct Node *next; } Node;
+    int main(void)
+    {
+        Node first = {12, NULL}, second = {22, &first};
+        Node *buckets[10] = {0};
+        buckets[12 % 10] = &second;
+        unsigned int target = 25;
+        Node *p = buckets[target % 10];
+        while (p != NULL && p->key != target) p = p->next;
+        printf("%u %d\n", buckets[2]->key, p != NULL);
+        return 0;
+    }
+  choices: ["12 0", "22 0", "22 1"]
+  answer: 1
+  explanation: "새 노드를 머리에 붙여 22가 먼저 보이지만, 버킷 안의 12와 22 모두 25와 다르므로 탐색은 실패한다."
+  source:
+    quote: "새 노드는 머리에 붙이므로 이 예제에서는 22가 먼저 보인다."
+- id: ch09-i03
+  rev: 1
+  placement: inline
+  section: '9-3'
+  objective: 3
+  type: predict
+  prompt: "버킷 2에서 키 22를 삭제한 뒤 남는 머리 키는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    typedef struct Node { unsigned int key; struct Node *next; } Node;
+    int main(void)
+    {
+        Node first = {12, NULL}, second = {22, NULL};
+        first.next = &second;
+        Node **link = &first.next;
+        if (*link != NULL && (*link)->key == 22) *link = (*link)->next;
+        printf("%u %d\n", first.key, first.next == NULL);
+        return 0;
+    }
+  choices: ["22 0", "12 1", "12 0"]
+  answer: 1
+  explanation: "첫 노드의 next가 삭제 대상 다음인 NULL을 가리키도록 바뀐다. 버킷에는 키 12가 남고 그 다음은 없다."
+  source:
+    quote: "`link`은 현재 노드를 가리키는 포인터 자체의 주소다."
+- id: ch09-i04
+  rev: 1
+  placement: inline
+  section: '9-4'
+  objective: 4
+  type: blank
+  prompt: "키 n개와 버킷 m개일 때 적재율 α를 식으로 적는다."
+  answer: ["n/m"]
+  explanation: "적재율은 저장된 키 수를 버킷 수로 나눈 값이다."
+  source:
+    quote: "키가 $n$개이고 버킷이 $m$개면 $\\alpha = n/m$이다."
+- id: ch09-e01
+  rev: 1
+  placement: end
+  section: '9-1'
+  objective: 1
+  type: mcq
+  prompt: "해시 함수가 하는 일은 무엇인가?"
+  choices: ["키를 버킷 인덱스로 바꾼다", "키를 항상 오름차순으로 정렬한다", "충돌을 불가능하게 만든다"]
+  answer: 0
+  explanation: "해시 함수는 키에서 버킷 위치를 계산한다. 서로 다른 키가 같은 위치에 갈 수 있으므로 충돌 처리는 별도로 필요하다."
+  source:
+    quote: "해시 함수는 키를 버킷 인덱스로 바꾼다."
+- id: ch09-e02
+  rev: 1
+  placement: end
+  section: '9-1'
+  objective: 1
+  type: ox
+  prompt: "서로 다른 키가 같은 버킷 인덱스로 가는 현상을 충돌이라고 한다."
+  answer: true
+  explanation: "서로 다른 키가 같은 해시 위치에 배정될 수 있으며 이를 충돌이라고 부른다."
+  source:
+    quote: "| 17 | 17 % 10 | 7 |"
+- id: ch09-e03
+  rev: 1
+  placement: end
+  section: '9-1'
+  objective: 1
+  type: blank
+  prompt: "키 17과 버킷 수 10에 `key % 10`을 적용한 버킷 인덱스는 무엇인가?"
+  answer: ["7"]
+  explanation: "17을 10으로 나눈 나머지는 7이다."
+  source:
+    quote: "| 17 | 17 % 10 | 7 |"
+- id: ch09-e04
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 2
+  type: predict
+  prompt: "12, 22, 17을 삽입하고 22와 25를 탐색한 결과는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    typedef struct Node { unsigned int key; struct Node *next; } Node;
+    int contains(Node *buckets[], unsigned int key)
+    {
+        Node *p = buckets[key % 10];
+        while (p != NULL && p->key != key) p = p->next;
+        return p != NULL;
+    }
+    int main(void)
+    {
+        Node n12 = {12, NULL}, n22 = {22, &n12}, n17 = {17, NULL};
+        Node *buckets[10] = {0};
+        buckets[2] = &n22; buckets[7] = &n17;
+        printf("%d %d\n", contains(buckets, 22), contains(buckets, 25));
+        return 0;
+    }
+  choices: ["1 0", "0 1", "1 1"]
+  answer: 0
+  explanation: "저장된 키 중 22는 있지만 25는 없으므로 탐색 결과는 각각 1과 0이다."
+  source:
+    quote: "탐색도 해시 함수로 정한 버킷 하나에서만 진행한다."
+- id: ch09-e05
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 2
+  type: mcq
+  prompt: "연결법에서 같은 버킷으로 온 새 키를 저장하는 방법은 무엇인가?"
+  choices: ["그 버킷의 연결 리스트에 노드를 연결한다", "기존 키를 덮어쓴다", "다른 버킷을 임의로 비운다"]
+  answer: 0
+  explanation: "연결법은 한 버킷에 연결 리스트를 두어 충돌한 키를 모두 보관한다."
+  source:
+    quote: "이 장에서는 각 배열 칸인 버킷(bucket)에 연결 리스트를 두는 연결법(separate chaining)을 구현한다."
+- id: ch09-e06
+  rev: 1
+  placement: end
+  section: '9-3'
+  objective: 3
+  type: ox
+  prompt: "충돌한 키를 연결 리스트에서 삭제할 때는 노드를 건너뛰도록 링크를 바꾼 뒤 해제한다."
+  answer: true
+  explanation: "링크를 먼저 갱신해야 나머지 노드에 계속 접근할 수 있고, 그 다음 삭제 대상 메모리를 해제한다."
+  source:
+    quote: "키를 찾으면 그 노드를 건너뛰도록 링크를 바꾼 뒤 노드를 해제한다."
+- id: ch09-e07
+  rev: 1
+  placement: end
+  section: '9-3'
+  objective: 3
+  type: predict
+  prompt: "12 다음에 연결된 22를 삭제한 뒤 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    typedef struct Node { int key; struct Node *next; } Node;
+    int main(void)
+    {
+        Node a = {12, NULL}, b = {22, NULL};
+        a.next = &b;
+        Node **link = &a.next;
+        *link = (*link)->next;
+        printf("%d %d\n", a.key, a.next == NULL);
+        return 0;
+    }
+  choices: ["12 1", "22 0", "12 0"]
+  answer: 0
+  explanation: "a.next가 b.next인 NULL로 바뀌므로 키 12만 남고 다음 노드는 없다."
+  source:
+    quote: "`previous->next`를 `current->next`로 바꾼다."
+- id: ch09-e08
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 4
+  type: blank
+  prompt: "해시 테이블에서 키 n개, 버킷 m개일 때 적재율 α의 식은 무엇인가?"
+  answer: ["n/m"]
+  explanation: "적재율 α는 키 수 n을 버킷 수 m으로 나눈 값이다."
+  source:
+    quote: "키가 $n$개이고 버킷이 $m$개면 $\\alpha = n/m$이다."
+- id: ch09-e09
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 4
+  type: mcq
+  prompt: "연결법의 평균 O(1 + α) 비용을 설명할 때 필요한 가정은 무엇인가?"
+  choices: ["해시 함수가 키를 버킷에 고르게 분산한다", "모든 키가 같은 버킷에 모인다", "버킷 수가 항상 1이다"]
+  answer: 0
+  explanation: "키가 고르게 분산된다는 가정 아래 평균 버킷 길이가 적재율에 비례한다."
+  source:
+    quote: "연결 리스트 방식에서 해시 함수가 키를 버킷에 고르게 분산한다고 가정하면, 한 버킷에서 확인할 키 수의 평균은 적재율에 비례한다."
+- id: ch09-e10
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 4
+  type: ox
+  prompt: "해시 테이블은 어떤 키 분포에서도 탐색 최악 비용이 O(1)이다."
+  answer: false
+  explanation: "모든 키가 한 버킷에 모이면 그 연결 리스트를 훑어야 해 최악 비용은 O(n)이다."
+  source:
+    quote: "모든 키가 한 버킷으로 몰리면 연결 리스트 길이가 $n$이 되어 탐색·삭제가 $O(n)$까지 늘어난다."
