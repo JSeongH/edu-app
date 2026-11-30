@@ -180,4 +180,5 @@ npm run build && npx astro preview --port 4321
 
 - 코드(`site/`, `tools/`, `supabase/`, `figures/`의 그림 생성 스크립트): [MIT](LICENSE)
 - 원고(`content/`), 퀴즈, 그림, 실습 노트북: © 2026 JSeongH. 무단 전재 금지. 교육 과정 내용을 바탕으로 한 부분의 공개 범위를 확인하기 전까지 권리를 유보한다.
+- 예외: AI 17장 원고에 실행 결과로 들어간 한국어 위키백과 문서 발췌는 위키백과 기여자들의 글이며 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)을 따른다. 문서별 출처와 판 번호는 17장 17-13절 "이 장이 쓴 위키백과 문서" 표에 있다. 이 발췌는 위의 권리 유보 대상이 아니다.
 - 개인정보 처리: https://edu-app.pages.dev/privacy/
