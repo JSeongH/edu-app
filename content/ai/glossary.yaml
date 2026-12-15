@@ -242,3 +242,8 @@
 - {term: 탐험, english: exploration, defined_in: ch21}
 - {term: 행동 가치, english: action value, defined_in: ch21}
 - {term: 탐욕 정책, english: greedy policy, defined_in: ch21}
+- {term: 상태 가치, english: state value, defined_in: ch22}
+- {term: 벨만 기대 방정식, english: Bellman expectation equation, defined_in: ch22}
+- {term: 벨만 최적 방정식, english: Bellman optimality equation, defined_in: ch22}
+- {term: 정책 반복, english: policy iteration, defined_in: ch22}
+- {term: 가치 반복, english: value iteration, defined_in: ch22}
