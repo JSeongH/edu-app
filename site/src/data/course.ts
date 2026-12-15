@@ -4,6 +4,7 @@ export const parts = [
 	{ name: '2부 고전 머신러닝', chapters: [6, 7, 8, 9] },
 	{ name: '3부 딥러닝', chapters: [10, 11, 12, 13, 14, 15] },
 	{ name: '4부 LLM 활용', chapters: [16, 17, 18, 19] },
+	{ name: '5부 강화학습', chapters: [20] },
 ];
 
 export const plannedTitles: Record<number, string> = {
@@ -27,6 +28,7 @@ export const plannedTitles: Record<number, string> = {
 	17: '임베딩·검색·RAG',
 	18: 'LLM을 맞추고 가볍게',
 	19: '어떤 AI를 쓸까: 총정리',
+	20: '강화학습 입문',
 };
 
 // 원고는 있지만 아직 웹 변환·검수를 마치지 않은 장

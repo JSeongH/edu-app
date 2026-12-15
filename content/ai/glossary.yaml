@@ -235,3 +235,6 @@
 - {term: 채점표, english: rubric, defined_in: ch19}
 - {term: 직렬화, english: serialization, defined_in: ch19}
 - {term: 호출 비용, english: call overhead, defined_in: ch19}
+- {term: 마르코프 결정 과정, english: Markov decision process, defined_in: ch20}
+- {term: 할인율, english: discount factor, defined_in: ch20}
+- {term: 에피소드, english: episode, defined_in: ch20}

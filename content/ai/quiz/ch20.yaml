@@ -1,0 +1,232 @@
+- id: ch20-i01
+  rev: 1
+  placement: inline
+  section: 20-1
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "두 길의 결과를 알고 직접 비교했다. 이 계산만으로 로봇이 경험에서 정책을 학습했다고 할 수 있다."
+  answer: false
+  explanation: "주어진 규칙으로 정책을 평가했다. 관측한 보상으로 정책을 바꾸는 단계는 없었다."
+  source:
+    quote: "규칙이 알려진 작은 환경"
+
+- id: ch20-i02
+  rev: 1
+  placement: inline
+  section: 20-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "S에서 매번 25% 확률로 먼 길을 고르는 규칙은 무엇인가?"
+  choices: ["행동","정책","보상","궤적"]
+  answer: 1
+  explanation: "선택 확률을 정한 규칙이 정책이다. 행동은 실제 선택, 보상은 받은 점수, 궤적은 한 번 지나간 기록이다."
+  source:
+    quote: "상태를 보고 행동을 고르는 규칙이다"
+
+- id: ch20-i03
+  rev: 1
+  placement: inline
+  section: 20-3
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "같은 상태와 행동에서 결과가 무작위라면 마르코프 성질을 만족할 수 없다."
+  answer: false
+  explanation: "과거가 추가 정보를 주지 않으면 된다. 결과가 하나로 정해져야 하는 조건은 없다."
+  source:
+    quote: "결과가 매번 같아야 한다는 뜻은 아니다"
+
+- id: ch20-i04
+  rev: 1
+  placement: inline
+  section: 20-4
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "할인율이 0.5이고 보상열이 [0, 0, 8]일 때 출발점 리턴을 정수로 쓰자."
+  answer: ["2"]
+  explanation: "첫 보상의 지수는 0이다. 8에 0.5를 두 번 곱하면 2다."
+  source:
+    quote: "기다린 간격은 두 번이다"
+
+- id: ch20-i05
+  rev: 1
+  placement: inline
+  section: 20-5
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "먼 길의 성공 확률만 75%로 바뀌었다. 할인율 0.8에서 먼 길의 기대 리턴은?"
+  choices: ["6","5.12","3.84","3.96"]
+  answer: 2
+  explanation: "5.12는 성공할 때의 리턴이고 6은 할인 전 기대 보상이다. 3.96은 두 길을 섞은 정책의 값이다. 5.12에 0.75를 곱하면 3.84다."
+  source:
+    quote: "먼 길의 기대 리턴은 0.75×5.12 + 0.25×0 = 3.84다"
+
+- id: ch20-i06
+  rev: 1
+  placement: inline
+  section: 20-6
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "연구자가 두 스텝에서 기록을 끊었다. 이 사실만으로 실제 배송에 실패했다고 판정할 수 있다."
+  answer: false
+  explanation: "관측이 중단되어 이후 보상을 모른다. 실제 배송 기한을 넘긴 경우와 구별한다."
+  source:
+    quote: "아직 최종 보상을 모른다"
+
+- id: ch20-i07
+  rev: 1
+  placement: inline
+  section: 20-7
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "오늘의 선택은 다음 선택지에 영향을 주지 않는다. 모르는 클릭 확률을 직접 상품을 노출하면서 알아가려면 어떤 문제로 먼저 볼까?"
+  choices: ["확률을 안다고 놓고 직접 비교","밴딧","고정된 정답을 이용한 지도 학습","여러 상태의 이동 경로 계획"]
+  answer: 1
+  explanation: "행동에 따라 즉시 피드백을 얻는 밴딧 문제다. 이미 확률을 안다고 볼 수 없고, 고정된 정답을 배우거나 미래 경로를 계획할 필요도 없다."
+  source:
+    quote: "지금 얻는 점수와 정보를 얻는 가치를 비교한다"
+
+- id: ch20-e01
+  rev: 1
+  placement: end
+  section: 20-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "출발부터 종료까지 한 시행을 가리키는 용어를 쓰자."
+  answer: ["에피소드","episode"]
+  explanation: "한 번의 행동과 전이는 스텝이고 전체 시행은 에피소드다."
+  source:
+    quote: "출발부터 종료까지의 한 시행"
+
+- id: ch20-e02
+  rev: 1
+  placement: end
+  section: 20-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "먼 길로 한 번 간 기록만으로는 다음에도 반드시 먼 길을 택할지 알 수 없다."
+  answer: true
+  explanation: "결정적 정책과 확률적 정책 모두 같은 첫 기록을 만들 수 있다."
+  source:
+    quote: "어느 확률을 썼는지 알 수 없다"
+
+- id: ch20-e03
+  rev: 1
+  placement: end
+  section: 20-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "배터리가 없으면 실패한다. 현재 화면에 위치만 보인다면 화면만으로 성공 확률을 판단하기 어려운 주된 이유는?"
+  choices: ["점수가 너무 크다","할인율이 작다","충전량 정보가 빠졌다","무작위 결과는 모델링할 수 없다"]
+  answer: 2
+  explanation: "충전량에 따라 같은 위치에서도 결과가 달라진다. 보상 크기나 할인율을 조절해도 관측 정보는 늘지 않고 무작위성 자체가 문제인 것도 아니다."
+  source:
+    quote: "같은 B에서도 충전량에 따라 결과가 달라진다"
+
+- id: ch20-e04
+  rev: 1
+  placement: end
+  section: 20-4
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "아래 계산에서 출력하는 출발점 리턴은?"
+  code: |
+    g = 0
+    for r in reversed([2, 1, 8]):
+        g = r + 0.5 * g
+    print(g)
+  choices: ["11","4.5","5","2.25"]
+  answer: 1
+  explanation: "마지막 8에서 시작해 1 + 4 = 5, 이어서 2 + 2.5 = 4.5다. 11은 단순 합이고 5는 중간값, 2.25는 한 번 더 할인한 값이다."
+  source:
+    quote: "마지막 상태 이후의 리턴을 0에서 시작해"
+
+- id: ch20-e05
+  rev: 1
+  placement: end
+  section: 20-4
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "보상열이 [3, 5, 9]일 때 할인율 0에서의 리턴은? 정수로 쓰자."
+  answer: ["3"]
+  explanation: "첫 보상은 그대로 받고 이후 항이 모두 사라진다."
+  source:
+    quote: "바로 받는 보상만 남는다"
+
+- id: ch20-e06
+  rev: 1
+  placement: end
+  section: 20-5
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "먼 길을 택할 확률이 1/2, 그 길에서 실패할 확률이 1/4이다. 가까운 길은 반드시 성공한다. 전체 실패 확률은?"
+  choices: ["1/2","1/4","3/8","1/8"]
+  answer: 3
+  explanation: "먼 길로 가고 실패해야 하므로 1/2×1/4이다. 1/2은 선택 확률, 1/4은 조건부 실패율, 3/8은 먼 길 성공 확률이다."
+  source:
+    quote: "실패 확률은 1/2 × 1/4 = 1/8"
+
+- id: ch20-e07
+  rev: 1
+  placement: end
+  section: 20-5
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: "확정 4점과 반반의 확률로 0점 또는 8점을 주는 경로는 기대값이 같으므로 실패 위험도 같다."
+  answer: false
+  explanation: "평균은 같지만 0점이 나올 확률은 각각 0과 1/2이다."
+  source:
+    quote: "평균 옆에 실패 확률을 함께 쓰는 이유다"
+
+- id: ch20-e08
+  rev: 1
+  placement: end
+  section: 20-6
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "시간 제한이 과제 규칙일 때, 위치가 같아도 기한 내 배송 가능성이 달라진다면 상태에 무엇을 더해야 할까?"
+  answer: ["남은 시간","남은시간","잔여 시간","잔여시간","남은 스텝 수","남은 스텝"]
+  explanation: "마감까지 가능한 행동 횟수가 미래 결과에 영향을 준다."
+  source:
+    quote: "남은 시간도 상태에 넣고"
+
+- id: ch20-e09
+  rev: 1
+  placement: end
+  section: 20-6
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "행동당 1분이다. 9분 동안 한 경로만 반복하며 가까운 길은 1분에 4점, 먼 길은 3분에 8점이다. 두 경로의 총점을 차례로 고르자."
+  choices: ["36과 24","4와 8","9와 3","36과 72"]
+  answer: 0
+  explanation: "9회와 3회를 각각 곱한다. 4와 8은 건당 점수, 9와 3은 횟수다. 72는 먼 길도 매분 끝난다고 잘못 가정한 결과다."
+  source:
+    quote: "주문당 점수와 분당 점수는 다른 결정을 낳는다"
+
+- id: ch20-e10
+  rev: 1
+  placement: end
+  section: 20-6
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "중복 방문에도 점수가 계속 쌓일 때 고유 주문 완료 수를 함께 기록하면 점수만 올리는 행동을 발견하는 데 도움이 된다."
+  answer: true
+  explanation: "방문 점수가 높아져도 새로 완료된 주문이 늘지 않는 경우를 확인할 수 있다."
+  source:
+    quote: "고유 주문 완료 수, 중복 방문, 미배송 건수도 기록해야 한다"
