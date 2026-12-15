@@ -56,5 +56,6 @@
   kind: hf-model
   source: Qwen/Qwen2.5-0.5B-Instruct
   size_mb: 999.6
+  license: Apache-2.0 (https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct)
   check: Qwen/Qwen2.5-0.5B-Instruct
   used_by: [ch16, ch17, ch18]

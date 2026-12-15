@@ -51,6 +51,8 @@ prerequisites: [0, 1, 2, 5, 6, 7, 11, 13, 14, 15]
 
 ## 16-2. 언어 모델: 다음 토큰의 확률
 
+**두 번에 나눠 읽기.** 16-2~5절의 목표는 짧은 문장에서 각 위치의 입력과 정답을 짝짓는 것이다. 16-6~10절에서는 같은 확률표를 두고 선택 규칙을 바꾸면 생성문이 어떻게 달라지는지 살핀다. 16-11절의 수식은 확률의 곱과 평균 로그 손실이 연결되지 않을 때 다시 펼쳐 보자.
+
 ### 문장의 확률을 다음 토큰의 확률로 쪼갠다
 
 문장을 **토큰**(token)의 나열 $x_1, x_2, \dots, x_L$로 본다. 토큰은 글을 자른 단위다(정확한 정의와 자르는 방법은 16-3절). 이 절에서는 띄어쓰기로 나눈 단어를 토큰으로 쓴다. 문장 전체의 확률은 05장의 조건부 확률을 이어 곱해 다음처럼 쓸 수 있다.
@@ -345,6 +347,22 @@ for ch in ["a", "é", "빨", "😀"]:
 
 ::quiz{id="ch16-i04"}
 
+### 14장의 블록에서 실제 언어 모델까지
+
+“나는 오늘 학교에 갔다”에서 ‘오늘’의 표현을 만들 때 ‘갔다’를 볼 수 있을까? **어느 위치를 볼 수 있는지**와 **무엇을 예측하는지**를 함께 보면 구조가 구별된다.
+
+| 구조 | 정보가 흐르는 방식 | 대표적인 학습 과제 |
+|---|---|---|
+| 인코더 전용(BERT) | 가리지 않은 왼쪽과 오른쪽 문맥을 모두 본다 | ‘나는 [빈칸] 학교에 갔다’에서 가린 토큰 복원 |
+| 디코더 전용(GPT, Qwen) | 각 위치가 자신과 앞쪽만 본다 | ‘나는 오늘’까지 읽고 다음 토큰 예측 |
+| 인코더–디코더(T5) | 인코더가 입력을 읽고 디코더가 앞서 생성한 토큰과 인코더 출력을 참조한다 | 한국어 원문 전체를 읽고 번역문을 한 토큰씩 생성 |
+
+세 번째 구조에서 출력 쪽 질의로 입력 쪽 키와 값을 읽는 연산을 **교차 어텐션**이라 한다. 번역할 원문 전체는 이미 주어졌으므로 읽어도 된다. 아직 생성하지 않은 번역문의 뒷부분은 가린다. 디코더 전용 모델도 번역할 수 있다. 이때는 원문과 지시를 먼저 넣고 그 뒤에 번역을 이어 쓴다.
+
+**심화 읽기.** 인과 마스크는 정보가 흐르는 방향을 설명한다. 실제 Qwen2.5에는 14장의 예제와 다른 설계도 들어간다. RoPE는 위치에 따라 질의와 키를 회전시켜 상대적 위치가 내적에 반영되게 한다. RMSNorm은 평균을 빼는 단계 없이 제곱평균의 제곱근을 이용해 크기를 조절한다. SwiGLU는 피드포워드 층에서 한 경로의 출력을 다른 경로의 값으로 조절한다. GQA는 여러 질의 헤드가 키와 값 헤드를 공유해 생성 중 저장할 키와 값의 양을 줄인다. 첫 독해에서는 ‘위치, 정규화, 피드포워드, 헤드 공유’ 중 무엇이 달라지는지만 짚고 넘어가자.
+
+참고 자료는 [BERT 논문](https://arxiv.org/abs/1810.04805), [T5 논문](https://arxiv.org/abs/1910.10683), [Qwen2.5 기술 보고서](https://arxiv.org/abs/2412.15115)다.
+
 ## 16-4. 사전학습 모델 불러오기
 
 ### 다시 짚기: 사전학습 가중치(15장)
@@ -487,7 +505,7 @@ print(f"임베딩 비중 {emb.numel() / n_params:.3f}")
 ```
 
 - 매개변수는 494,032,768개, float32로 약 1.98GB다. 00장의 어림셈(2GB)과 맞는다.
-- 14장의 블록에 인과 마스크를 건 디코더 블록이 24층 쌓였고, 블록 안의 벡터 길이는 896, 어텐션 헤드는 14개다. `max_position_embeddings` 32768은 이 모델 설정이 다룰 수 있는 위치 수, 곧 입력과 생성을 합친 **문맥 길이**(context length)의 상한이다. 14장에서 직접 학습한 작은 모델과 비교하면 이 모델은 층도 폭도 훨씬 크다.
+- 14장에서 배운 인과 마스크를 사용하는 디코더 블록이 24층 쌓였고, 블록 안의 벡터 길이는 896, 어텐션 헤드는 14개다. `max_position_embeddings` 32768은 이 모델 설정이 다룰 수 있는 위치 수, 곧 입력과 생성을 합친 **문맥 길이**(context length)의 상한이다. 14장에서 직접 학습한 작은 모델과 비교하면 이 모델은 층도 폭도 훨씬 크다.
 - 입력 임베딩 표는 `(151936, 896)`이다. 13장의 `nn.Embedding(V, E)`와 같은 조회 표이고, 행 수 151,936은 토크나이저가 만드는 ID 수 151,665보다 크다. 남는 271개 행은 토크나이저가 만들지 않는 ID라 쓰이지 않는 여분의 행이다. **행이 더 많은 것은 오류가 아니다.** 반대로 토크나이저 ID가 행 수보다 크면 조회할 행이 없어 오류가 난다.
 - `model.lm_head.weight is emb`가 `True`다. 마지막 `Linear(896, 151936)`이 입력 임베딩 표를 **그대로 다시 쓴다**(`tie_word_embeddings=True`). 두 층이 같은 텐서이므로 `model.parameters()`는 한 번만 센다. 13장의 시간 방향 "가중치 공유"와는 다른 이야기다. 임베딩 표 하나가 매개변수의 약 27.6%를 차지한다.
 
@@ -1326,6 +1344,6 @@ $$
 - `torch.softmax`·`torch.log_softmax`: <https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.softmax.html>, <https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.log_softmax.html>
 - `torch.topk`, `torch.sort`, `torch.cumsum`, `torch.cat`: <https://docs.pytorch.org/docs/stable/generated/torch.topk.html>, <https://docs.pytorch.org/docs/stable/generated/torch.sort.html>, <https://docs.pytorch.org/docs/stable/generated/torch.cumsum.html>, <https://docs.pytorch.org/docs/stable/generated/torch.cat.html>
 - 파이썬 `str.encode`(UTF-8): <https://docs.python.org/3/library/stdtypes.html#str.encode>
-- BPE 원 논문(Sennrich 외, 2016) "Neural Machine Translation of Rare Words with Subword Units": <https://arxiv.org/abs/1508.07909>
+- Gage(1994)의 압축 알고리즘 BPE를 기계번역용 서브워드 분할에 적용한 논문(Sennrich 외, 2016) "Neural Machine Translation of Rare Words with Subword Units": <https://arxiv.org/abs/1508.07909>
 - 바이트 단위 BPE(GPT-2, Radford 외, 2019) "Language Models are Unsupervised Multitask Learners": <https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf>
 - top-p(Holtzman 외, 2020) "The Curious Case of Neural Text Degeneration": <https://arxiv.org/abs/1904.09751>
