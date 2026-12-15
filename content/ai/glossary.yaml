@@ -251,3 +251,6 @@
 - {term: 몬테카를로 방법, english: Monte Carlo, defined_in: ch23}
 - {term: 시간차 학습, english: temporal-difference learning, defined_in: ch23}
 - {term: 부트스트래핑, english: bootstrapping, defined_in: ch23}
+- {term: 딥 Q 네트워크, english: deep Q-network, defined_in: ch24}
+- {term: 경험 재생, english: experience replay, defined_in: ch24}
+- {term: 타깃 네트워크, english: target network, defined_in: ch24}

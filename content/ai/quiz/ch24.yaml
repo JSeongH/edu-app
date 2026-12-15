@@ -1,0 +1,243 @@
+- id: ch24-i01
+  rev: 1
+  placement: inline
+  section: 24-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "막대 각도가 같아도 어느 쪽으로 기울어지는 중인지 구별하는 관측은?"
+  choices: ["수레 위치","수레 속도","막대 각속도","막대 각도"]
+  answer: 2
+  explanation: "각속도는 각도의 변화율이다. 수레 위치와 속도는 수레의 움직임이고 각도는 현재 기울기만 나타낸다."
+  source:
+    quote: "막대 각속도"
+
+- id: ch24-i02
+  rev: 1
+  placement: inline
+  section: 24-3
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "행동이 두 개인 DQN은 두 출력의 합이 반드시 1이어야 한다."
+  answer: false
+  explanation: "Q는 할인 리턴을 추정하므로 확률 합 제약이 없다."
+  source:
+    quote: "두 값의 합이 1일 필요가 없다"
+
+- id: ch24-i03
+  rev: 1
+  placement: inline
+  section: 24-4
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "현재 Q가 [4, 7]이고 실제 행동은 왼쪽 0번이다. 손실에 넣을 예측값을 정수로 쓰자."
+  answer: ["4"]
+  explanation: "실행한 0번의 4를 꺼낸다. 7은 선택하지 않은 행동의 값이다."
+  source:
+    quote: "두 번째 행에서 7을 고르면 실제로 해 보지 않은 오른쪽 행동을 왼쪽 행동의 결과로 채점하게 된다"
+
+- id: ch24-i04
+  rev: 1
+  placement: inline
+  section: 24-5
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "실패 없이 외부 제한에만 도달했다. 보상 1, 할인율 0.99, 다음 Q [3, 2]일 때 목표는?"
+  choices: ["1","2.97","3.97","4"]
+  answer: 2
+  explanation: "1 + 0.99×3 = 3.97이다. 1은 종료 처리, 2.97은 보상 누락, 4는 할인 누락이다."
+  source:
+    quote: "미래 가치 0.99×3을 포함한다"
+
+- id: ch24-i05
+  rev: 1
+  placement: inline
+  section: 24-6
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "한 배치에서 중복 없이 전이를 뽑으면 이후 배치에도 그 전이가 다시 나올 수 없다."
+  answer: false
+  explanation: "저장소에 남아 있는 전이는 다음 추첨에서 다시 뽑힐 수 있다."
+  source:
+    quote: "다음 배치에는 같은 전이가 다시 나올 수 있다"
+
+- id: ch24-i06
+  rev: 1
+  placement: inline
+  section: 24-7
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "6,000번 행동하고 2,873번 갱신했다. 최초 복사를 제외하고 타깃을 몇 번 동기화하는가? 정수로 쓰자."
+  answer: ["28"]
+  explanation: "100회 갱신마다 복사하므로 2800회까지 28번이다. 행동 수를 100으로 나누지 않는다."
+  source:
+    quote: "최초 복사를 제외한 동기화는 28회다"
+
+- id: ch24-i07
+  rev: 1
+  placement: inline
+  section: 24-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "무작위 재생과 최근 배치를 비교하려면 어떤 행을 비교해야 하는가?"
+  choices: ["첫째와 둘째","첫째와 셋째","둘째와 셋째"]
+  answer: 0
+  explanation: "첫째와 둘째만 별도 타깃을 유지하고 배치 선택을 바꾼다. 첫째와 셋째는 목표 계산이 다르고 둘째와 셋째는 두 조건이 다르다."
+  source:
+    quote: "첫 행과 둘째 행의 평균 차이는 125.2스텝"
+
+- id: ch24-i08
+  rev: 1
+  placement: inline
+  section: 24-9
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "온라인 Q [7, 5], 타깃 Q [4, 6]이다. Double DQN이 할인 전에 읽는 미래 값은?"
+  answer: ["4","4.0"]
+  explanation: "온라인에서 0번을 고르고 타깃에서 0번의 4를 읽는다."
+  source:
+    quote: "타깃의 0번 값 4를 읽는다"
+
+- id: ch24-e01
+  rev: 1
+  placement: end
+  section: 24-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "기본 CartPole-v1에서 실제 실패를 일으킨 마지막 행동도 1점을 받는다."
+  answer: true
+  explanation: "기본 보상은 종료 스텝도 포함한다."
+  source:
+    quote: "종료를 일으킨 행동까지 포함해 한 스텝당 1점이다"
+
+- id: ch24-e02
+  rev: 1
+  placement: end
+  section: 24-3
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "관측 네 성분을 각각 20구간으로 나누고 두 행동을 저장할 때 Q 표의 칸 수를 숫자로 쓰자."
+  answer: ["320000","320,000"]
+  explanation: "20의 네제곱에 행동 수 2를 곱한다."
+  source:
+    quote: "320,000칸이 필요하다"
+
+- id: ch24-e03
+  rev: 1
+  placement: end
+  section: 24-4
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "각 행에서 지정한 행동을 골랐다. 출력은?"
+  code: |
+    import torch
+    q = torch.tensor([[1, 9], [5, 8]])
+    a = torch.tensor([[1], [0]])
+    print(q.gather(1, a).squeeze(1).tolist())
+  choices: ["[9, 8]","[9, 5]","[1, 8]","[[9], [5]]"]
+  answer: 1
+  explanation: "첫 행 1번은 9, 둘째 행 0번은 5다. 두 최댓값을 고르면 9와 8이고 열 순서를 뒤집으면 1과 8이다. squeeze로 목록은 한 겹이다."
+  source:
+    quote: "행마다 하나를 꺼내고 열 축만 없앤다"
+
+- id: ch24-e04
+  rev: 1
+  placement: end
+  section: 24-5
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "실제 실패와 시간 제한이 동시에 참이고 보상은 1이다. 미래 항을 처리한 목표를 정수로 쓰자."
+  answer: ["1"]
+  explanation: "실제 종료가 우선하므로 보상만 남는다."
+  source:
+    quote: "실제 종료도 동시에 참이면 실제 종료를 우선한다"
+
+- id: ch24-e05
+  rev: 1
+  placement: end
+  section: 24-5
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "기본 Smooth L1에서 오차가 4인 한 항의 손실은?"
+  answer: ["3.5","3.50"]
+  explanation: "절댓값 4에서 0.5를 뺀다."
+  source:
+    quote: "첫 행은 3.5"
+
+- id: ch24-e06
+  rev: 1
+  placement: end
+  section: 24-6
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "두 행동마다 최근 32개 전이로만 갱신하면 연속 두 배치에서 몇 개가 겹치는가? 정수로 쓰자."
+  answer: ["30"]
+  explanation: "새 전이가 두 개 추가되므로 32개 중 30개가 남는다."
+  source:
+    quote: "두 배치에서 30개가 겹친다"
+
+- id: ch24-e07
+  rev: 1
+  placement: end
+  section: 24-7
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "온라인 모델 하나로만 목표를 계산해도 no_grad를 쓰면 다음 갱신까지 가중치가 고정된다."
+  answer: false
+  explanation: "기울기 추적을 끄더라도 온라인 모델은 옵티마이저가 갱신한다."
+  source:
+    quote: "같은 다음 관측의 목표도 매번 바뀔 수 있다"
+
+- id: ch24-e08
+  rev: 1
+  placement: end
+  section: 24-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "시드 세 개로 훈련하고 모델마다 열 번 평가했다. 조건당 별도로 학습한 모델 수는?"
+  choices: ["3","10","30","9"]
+  answer: 0
+  explanation: "학습 시드는 세 개다. 10은 평가 시작점 수, 30은 조건당 평가 시행 수, 9는 세 조건 전체 모델 수다."
+  source:
+    quote: "독립적으로 학습한 모델은 조건당 세 개다"
+
+- id: ch24-e09
+  rev: 1
+  placement: end
+  section: 24-8
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "최근 배치 조건의 점수가 낮았으므로 차이 전부를 표본 간 상관으로 설명할 수 있다."
+  answer: false
+  explanation: "경험의 나이와 배치가 겹치는 정도도 달라진다."
+  source:
+    quote: "차이 전부를 표본 간 상관 하나로 설명할 수 없다"
+
+- id: ch24-e10
+  rev: 1
+  placement: end
+  section: 24-9
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: "별도 타깃 모델만 있으면 기본 DQN도 자동으로 Double DQN이 된다."
+  answer: false
+  explanation: "다음 행동의 선택과 그 값을 읽는 모델을 나눠야 한다."
+  source:
+    quote: "온라인 모델이 다음 행동을 고르고 타깃 모델이 그 행동의 값을 읽는다"
