@@ -254,3 +254,6 @@
 - {term: 딥 Q 네트워크, english: deep Q-network, defined_in: ch24}
 - {term: 경험 재생, english: experience replay, defined_in: ch24}
 - {term: 타깃 네트워크, english: target network, defined_in: ch24}
+- {term: 정책 경사, english: policy gradient, defined_in: ch25}
+- {term: 어드밴티지, english: advantage, defined_in: ch25}
+- {term: 엔트로피 보너스, english: entropy bonus, defined_in: ch25}
