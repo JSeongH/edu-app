@@ -247,3 +247,7 @@
 - {term: 벨만 최적 방정식, english: Bellman optimality equation, defined_in: ch22}
 - {term: 정책 반복, english: policy iteration, defined_in: ch22}
 - {term: 가치 반복, english: value iteration, defined_in: ch22}
+- {term: 모델 프리 학습, english: model-free learning, defined_in: ch23}
+- {term: 몬테카를로 방법, english: Monte Carlo, defined_in: ch23}
+- {term: 시간차 학습, english: temporal-difference learning, defined_in: ch23}
+- {term: 부트스트래핑, english: bootstrapping, defined_in: ch23}

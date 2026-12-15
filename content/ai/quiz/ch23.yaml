@@ -1,0 +1,244 @@
+- id: ch23-i01
+  rev: 1
+  placement: inline
+  section: 23-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "운행 기록에서 B의 성공 한 건을 관측했으므로 B에서 성공할 확률은 반드시 1이다."
+  answer: false
+  explanation: "확률이 0.75여도 한 번 성공할 수 있다. 한 표본으로 참확률이 확정되지는 않는다."
+  source:
+    quote: "한 번의 성공만으로 알 수 없다"
+
+- id: ch23-i02
+  rev: 1
+  placement: inline
+  section: 23-3
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "S에서 두 번 관측한 리턴이 5.12와 0이다. 두 기록의 표본 평균을 소수로 쓰자."
+  answer: ["2.56","2.560"]
+  explanation: "두 값을 더해 방문 수 2로 나눈다."
+  source:
+    quote: "두 리턴의 표본 평균은 (5.12 + 0)/2 = 2.56이다"
+
+- id: ch23-i03
+  rev: 1
+  placement: inline
+  section: 23-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "보상 0, 할인율 0.8, 다음 상태 가치 5, 현재 가치 2, 학습률 0.25다. 비종료 전이의 새 가치는?"
+  choices: ["2","2.5","4","5"]
+  answer: 1
+  explanation: "목표는 4이고 오차는 2다. 기존 2에 0.5를 더한다. 5는 다음 상태의 값이다."
+  source:
+    quote: "V(S)를 2 + 0.25×2 = 2.5로 바꾼다"
+
+- id: ch23-i04
+  rev: 1
+  placement: inline
+  section: 23-5
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: "N에서 정확한 배송이 단독 1등이고 탐험 비율은 0.2다. 오배송 확률을 소수로 쓰자."
+  answer: ["0.1",".1","0.10"]
+  explanation: "탐험할 때 두 행동 중 절반이 1번이므로 0.2/2다."
+  source:
+    quote: "1번을 고를 확률은 0.2/2 = 0.1이다"
+
+- id: ch23-i05
+  rev: 1
+  placement: inline
+  section: 23-6
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "보상 0, 할인율 1, 다음 Q는 [6, −14]다. 다음 행동은 1번이다. SARSA와 Q-learning의 목표를 순서대로 고르자."
+  choices: ["6, −14","6, 6","−14, 6","−14, −14"]
+  answer: 2
+  explanation: "실제 선택은 −14이고 최댓값은 6이다. 두 수를 바꾸면 방법을 뒤집은 것이고 둘 다 6 또는 −14라면 같은 기준을 쓴 것이다."
+  source:
+    quote: "실제로 1번을 할 예정이어도 목표를 계산할 때는 0번의 6을 쓴다"
+
+- id: ch23-i06
+  rev: 1
+  placement: inline
+  section: 23-7
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "초기값이 모두 0이고 첫 보상이 0이다. 온라인 한 단계 TD에서 첫 주문의 마지막 성공이 이전에 갱신한 S에 자동으로 소급 적용된다."
+  answer: false
+  explanation: "첫 전이를 처리할 때는 다음 값이 아직 0이다. 이 실험에서는 그 전이를 다시 경험해야 갱신된다."
+  source:
+    quote: "앞쪽 전이를 다시 경험해야 했다"
+
+- id: ch23-i07
+  rev: 1
+  placement: inline
+  section: 23-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "학습이 끝난 뒤 같은 표의 고정 정책을 한 번만 평가해도 이 실험에서 충분한 이유는?"
+  choices: ["학습 시드가 100개라서","평가 경로가 결정적이라서","학습률이 작아서","두 행동 뒤에 끝나서"]
+  answer: 1
+  explanation: "환경·시작점·동점 규칙이 고정되어 같은 표에서는 매번 같은 결과다. 시드 수, 학습률, 행동 수 자체로는 한 번의 평가가 충분해지지 않는다."
+  source:
+    quote: "평가 정책과 시작 위치도 고정했다"
+
+- id: ch23-i08
+  rev: 1
+  placement: inline
+  section: 23-9
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: "N에서 정확한 배송이 단독 1등일 때 두 경로의 조건부 기대 보상이 같아지는 탐험 비율을 소수로 쓰자."
+  answer: ["0.1",".1","0.10"]
+  explanation: "6−10ε = 5를 풀면 ε = 0.1이다."
+  source:
+    quote: "넓은 길의 5와 같아지는 지점은 ε = 0.1이다"
+
+- id: ch23-e01
+  rev: 1
+  placement: end
+  section: 23-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "시뮬레이터 내부에 환경 규칙이 있으면 모델 프리 학습은 불가능하다."
+  answer: false
+  explanation: "학습자는 선택한 행동의 관측 결과만 받아도 된다."
+  source:
+    quote: "시뮬레이터 안에는 배송 규칙이 있어도 된다"
+
+- id: ch23-e02
+  rev: 1
+  placement: end
+  section: 23-3
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "외부 장치가 꺼져 마지막 보상을 보지 못했다. 관측한 앞부분만으로 완전한 MC 리턴을 계산했다고 할 수 있다."
+  answer: false
+  explanation: "마지막 결과가 알려지지 않았고 실제 종료도 아니다."
+  source:
+    quote: "마지막 보상은 아직 모른다"
+
+- id: ch23-e03
+  rev: 1
+  placement: end
+  section: 23-4
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "다음 상태의 추정값을 빌려 현재 추정값을 고치는 방식의 이름은?"
+  answer: ["부트스트래핑","bootstrapping"]
+  explanation: "관측한 뒤의 모든 보상을 기다리지 않고 다른 추정값을 이용한다."
+  source:
+    quote: "일부 미래를 현재의 추정값으로 대신해 다른 추정값을 고치는 방식"
+
+- id: ch23-e04
+  rev: 1
+  placement: end
+  section: 23-4
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "실제 종료 전이의 직후 보상이 −3이다. 종료 전 추정값이 어떻든 TD 목표를 정수로 쓰자."
+  answer: ["-3","−3"]
+  explanation: "실제 종료라 미래 항이 없고 마지막 보상은 포함한다."
+  source:
+    quote: "실제 종료라면 목표는 r 하나다"
+
+- id: ch23-e05
+  rev: 1
+  placement: end
+  section: 23-6
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: "다음 행동 1을 선택했다. 아래 SARSA 갱신의 출력은?"
+  code: |
+    q = 2
+    values = [6, -14]
+    q += 0.25 * (values[1] - q)
+    print(q)
+  choices: ["-2.0","3.0","-14","-16"]
+  answer: 0
+  explanation: "목표 −14와 기존 2의 차이는 −16이다. 4분의 1을 더하면 −2가 된다. 3은 최댓값을 쓴 결과이고 −14와 −16은 각각 목표와 오차다."
+  source:
+    quote: "2 + 0.25×(−16) = −2"
+
+- id: ch23-e06
+  rev: 1
+  placement: end
+  section: 23-6
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "다음 행동이 최댓값을 주는 행동이면 같은 비종료 전이에 대한 두 방법의 목표는 같다."
+  answer: true
+  explanation: "선택한 Q가 최대 Q와 같아지므로 같은 보상과 할인율에서 목표도 같다."
+  source:
+    quote: "실제 선택이 최댓값을 주는 행동이면 두 목표는 같아진다"
+
+- id: ch23-e07
+  rev: 1
+  placement: end
+  section: 23-7
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "N의 최선 Q가 1.5로 바뀌었다. S의 기존 Q는 0, 직후 보상 0, 할인율 1, 학습률 0.25다. Q-learning으로 한 번 갱신한 S의 새 값은?"
+  answer: ["0.375",".375"]
+  explanation: "0에서 1.5를 향해 차이의 4분의 1만큼 이동한다."
+  source:
+    quote: "0 + 0.25×1.5 = 0.375"
+
+- id: ch23-e08
+  rev: 1
+  placement: end
+  section: 23-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "방법마다 100개 시드에서 500건씩 학습했다. 학습 중 전체 오배송 비율의 분모는?"
+  choices: ["100","500","50000","100000"]
+  answer: 2
+  explanation: "주문 단위이므로 100×500이다. 100은 표 수, 500은 한 표의 주문 수, 100000은 총 행동 수다."
+  source:
+    quote: "방법마다 시드 0~99로 각각 500개 주문을 학습한다"
+
+- id: ch23-e09
+  rev: 1
+  placement: end
+  section: 23-8
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "실험에서 Q-learning의 고정 평가 점수가 높으므로 다른 모든 환경에서도 더 좋다."
+  answer: false
+  explanation: "특정 보상과 탐험 조건에서 얻은 결과이므로 일반화할 수 없다."
+  source:
+    quote: "이 실험은 특정 보상과 탐험 비율에서 나온 관찰이다"
+
+- id: ch23-e10
+  rev: 1
+  placement: end
+  section: 23-9
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "운행 중 현재 정책에서 실제로 뽑은 다음 행동의 가치를 한 단계 목표에 반영하는 방법은?"
+  choices: ["MC","SARSA","Q-learning","가치 반복"]
+  answer: 1
+  explanation: "SARSA는 다음 행동을 직접 쓴다. MC는 완료된 리턴, Q-learning은 다음 최대 Q, 가치 반복은 전이 모형을 이용한다."
+  source:
+    quote: "탐험 중의 다음 행동까지 가치에 반영한다"
