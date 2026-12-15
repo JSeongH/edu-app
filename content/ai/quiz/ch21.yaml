@@ -1,0 +1,231 @@
+- id: ch21-i01
+  rev: 1
+  placement: inline
+  section: 21-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "A만 보여 준 방문에서 B의 보상을 0으로 기록해도 된다."
+  answer: false
+  explanation: "보지 못한 결과다. 0은 보여 줬지만 클릭하지 않은 경우에 쓴다."
+  source:
+    quote: "고른 카드의 결과만 보인다"
+
+- id: ch21-i02
+  rev: 1
+  placement: inline
+  section: 21-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "B를 세 번 보여 준 결과가 0, 1, 1이다. 네 번째 결과가 0이면 새 평균은? 소수로 쓰자."
+  answer: ["0.5",".5","0.50"]
+  explanation: "네 번 중 두 번 성공했으므로 2/4다."
+  source:
+    quote: "새 관측을 넣기 전까지 n−1번의 평균"
+
+- id: ch21-i03
+  rev: 1
+  placement: inline
+  section: 21-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "첫 세 결과가 1, 0, 0이다. 이후 A가 다섯 번 실패했다. 탐욕 정책의 다음 선택은?"
+  choices: ["A","B","C","세 카드 중 균등 추첨"]
+  answer: 0
+  explanation: "A는 1/6이고 B와 C는 0이다. B와 C를 고를 근거가 없고 세 카드 동점도 아니다."
+  source:
+    quote: "평균은 1/6이다"
+
+- id: ch21-i04
+  rev: 1
+  placement: inline
+  section: 21-5
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "단독 1등이 A이고 ε=0.3이다. 세 카드 중 A가 뽑힐 확률은?"
+  choices: ["0.7","0.3","0.8","0.1"]
+  answer: 2
+  explanation: "활용 0.7에 탐험 몫 0.1을 더한다. 0.3은 탐험 확률이고 0.1은 각 카드의 탐험 몫이다."
+  source:
+    quote: "탐험 후보에 현재 1등도 포함한다"
+
+- id: ch21-i05
+  rev: 1
+  placement: inline
+  section: 21-6
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "참확률이 가장 높은 카드만 골라도 실제로 한 번도 클릭되지 않을 수 있다."
+  answer: true
+  explanation: "최선의 행동도 성공을 보장하지 않는다. 후회는 0이어도 클릭은 무작위다."
+  source:
+    quote: "실제 클릭에는 운이 섞이므로"
+
+- id: ch21-i06
+  rev: 1
+  placement: inline
+  section: 21-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "표의 후회 표준편차는 무엇의 흩어짐인가?"
+  choices: ["한 실행의 클릭 200개","반복한 실행의 최종 후회 100개","카드별 참확률 3개","평균의 표준오차"]
+  answer: 1
+  explanation: "한 시드의 방문이나 세 카드의 참값을 센 통계가 아니다. 평균의 표준오차는 추가로 표본 수의 제곱근으로 나눠야 한다."
+  source:
+    quote: "시드별 최종 후회 100개의 흩어짐이다"
+
+- id: ch21-i07
+  rev: 1
+  placement: inline
+  section: 21-8
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "같은 시점에 UCB1의 한 카드 노출 횟수가 다른 카드의 4배다. 그 카드의 탐험 보너스는 몇 배인가?"
+  answer: ["0.5","1/2","절반","0.5배","1/2배"]
+  explanation: "분모의 횟수가 제곱근 안에 있으므로 1/√4배다."
+  source:
+    quote: "n이 4배면 보너스는 절반이다"
+
+- id: ch21-e01
+  rev: 1
+  placement: end
+  section: 21-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "오늘의 추천이 내일의 관심사를 바꾼다. 이 장에서 사용한 독립 방문 가정을 그대로 적용할 수 있다."
+  answer: false
+  explanation: "오늘 행동이 다음 환경을 바꾸므로 순차적 영향을 고려해야 한다."
+  source:
+    quote: "다음 방문자의 분포는 바뀌지 않는다"
+
+- id: ch21-e02
+  rev: 1
+  placement: end
+  section: 21-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "낮게 평가한 카드를 더 알아보기 위해 시도하는 일을 무엇이라고 하는가?"
+  answer: ["탐험","exploration"]
+  explanation: "추정값이 높은 쪽을 쓰는 활용과 달리 새 정보를 얻는 목적이다."
+  source:
+    quote: "클릭률을 더 알아보려고 다른 카드를 시도하는 일"
+
+- id: ch21-e03
+  rev: 1
+  placement: end
+  section: 21-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "업데이트한 평균의 출력은?"
+  code: |
+    q = 0.5
+    q += (1-q)/3
+    print(round(q, 2))
+  choices: ["0.5","1","0.67","0.75"]
+  answer: 2
+  explanation: "이전 두 관측의 합은 1이다. 1을 더한 뒤 3으로 나눠 반올림한다. 0.5는 이전 평균, 1은 새 관측, 0.75는 분모가 2인 경우다."
+  source:
+    quote: "n은 방금 받은 결과까지 포함한 횟수다"
+
+- id: ch21-e04
+  rev: 1
+  placement: end
+  section: 21-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "전체 50번째 방문에서 처음 C를 보여 줬다. 평균 갱신식의 분모 n은? 정수로 쓰자."
+  answer: ["1"]
+  explanation: "현재 카드의 첫 관측이므로 분모는 1이다."
+  source:
+    quote: "처음 평균을 0으로 두고 시작해도 첫 갱신"
+
+- id: ch21-e05
+  rev: 1
+  placement: end
+  section: 21-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "첫 기록 1, 0, 0이 관측될 확률 9%는 탐욕 정책이 잘못된 선택에 머무를 전체 확률이다."
+  answer: false
+  explanation: "다른 시작에서도 더 나쁜 카드에 머물 수 있다."
+  source:
+    quote: "이 특정 첫 기록의 확률"
+
+- id: ch21-e06
+  rev: 1
+  placement: end
+  section: 21-5
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "A와 B가 공동 1등이고 C는 3등이다. ε=0.3일 때 B의 선택 확률은?"
+  answer: ["0.45",".45","45%"]
+  explanation: "활용에서 0.35, 탐험에서 0.1을 받는다."
+  source:
+    quote: "A와 B는 각각 0.7/2 + 0.3/3 = 0.45"
+
+- id: ch21-e07
+  rev: 1
+  placement: end
+  section: 21-6
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "A, B, C의 클릭률은 0.45, 0.60, 0.50이다. A를 두 번, C를 한 번 골랐다. 누적 후회는?"
+  choices: ["0.3","0.4","0.25","1.4"]
+  answer: 1
+  explanation: "A의 기회비용 0.15를 두 번, C의 0.1을 한 번 더한다. 0.3은 C를 생략했고 0.25는 A 한 번을 빠뜨렸다. 1.4는 선택한 카드의 기대 보상 합이다."
+  source:
+    quote: "최적 카드의 클릭률은 0.60이다"
+
+- id: ch21-e08
+  rev: 1
+  placement: end
+  section: 21-7
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "ε=1의 후회 표준편차가 가장 작으므로 평균 후회도 가장 작다."
+  answer: false
+  explanation: "변동이 작아도 평균은 높을 수 있다. 표에서 ε=1의 평균 후회가 가장 크다."
+  source:
+    quote: "후회의 변동은 작지만"
+
+- id: ch21-e09
+  rev: 1
+  placement: end
+  section: 21-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "두 정책에서 방문자별 잠재 결과를 맞추려면 어떻게 할까?"
+  choices: ["환경과 행동 난수를 분리하고 환경 시드와 방문 순서를 맞춘다","정책마다 환경 시드를 다르게 한다","좋은 정책에만 방문 수를 늘린다","정책에 실제 클릭률을 알려 준다"]
+  answer: 0
+  explanation: "환경 난수 흐름을 따로 두면 탐험 여부로 환경 난수가 밀리지 않는다. 서로 다른 시드나 방문 수는 비교 조건을 바꾸고 참값 공개는 문제 자체를 바꾼다."
+  source:
+    quote: "환경과 행동 선택의 난수 생성기를 분리"
+
+- id: ch21-e10
+  rev: 1
+  placement: end
+  section: 21-8
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "Beta(1, 1)에서 시작해 성공 세 번과 실패 한 번을 관측했다. 톰슨 샘플링에 쓸 분포는?"
+  choices: ["Beta(3, 1)","Beta(2, 4)","Beta(1, 1)","Beta(4, 2)"]
+  answer: 3
+  explanation: "각 초기값에 성공과 실패를 더한다. 3과 1은 초기값을 빠뜨렸고 2와 4는 순서가 반대다. 1과 1은 갱신 전이다."
+  source:
+    quote: "Beta(4, 2)가 된다"
