@@ -263,3 +263,4 @@
 - {term: 구조화 출력, english: structured output, defined_in: ch37}
 - {term: 도구 호출, english: tool calling, defined_in: ch38}
 - {term: MCP, english: Model Context Protocol, defined_in: ch38}
+- {term: 에이전트, english: agent, defined_in: ch41}

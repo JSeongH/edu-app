@@ -5,7 +5,7 @@ export const parts = [
 	{ name: '3부 딥러닝', chapters: [10, 11, 12, 13, 14, 15] },
 	{ name: '4부 LLM 활용', chapters: [16, 17, 18, 19] },
 	{ name: '5부 강화학습', chapters: [20, 21, 22, 23, 24, 25, 26] },
-	{ name: '8부 도구를 쓰는 학습 도우미', chapters: [37, 38, 39, 40] },
+	{ name: '8부 도구를 쓰는 학습 도우미', chapters: [37, 38, 39, 40, 41] },
 ];
 
 export const plannedTitles: Record<number, string> = {
@@ -40,6 +40,7 @@ export const plannedTitles: Record<number, string> = {
 	38: '도구 호출과 MCP의 역할',
 	39: '계획·관찰·상태·종료',
 	40: '재검색과 역할 분담',
+	41: '에이전트 평가와 안전',
 };
 
 // 원고는 있지만 아직 웹 변환·검수를 마치지 않은 장
