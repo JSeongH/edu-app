@@ -257,3 +257,5 @@
 - {term: 정책 경사, english: policy gradient, defined_in: ch25}
 - {term: 어드밴티지, english: advantage, defined_in: ch25}
 - {term: 엔트로피 보너스, english: entropy bonus, defined_in: ch25}
+- {term: 확률비, english: probability ratio, defined_in: ch26}
+- {term: 일반화 어드밴티지 추정, english: generalized advantage estimation, defined_in: ch26}
