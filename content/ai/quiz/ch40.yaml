@@ -1,0 +1,245 @@
+- id: ch40-i01
+  rev: 1
+  placement: inline
+  section: 40-1
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "목요일 음악의 R3만 전달됐다. 301호와 302호가 충돌한다는 결론에 필요한 정보는?"
+  choices: ["R3의 301호","R4의 302호","R5의 비고"]
+  answer: 1
+  explanation: "R4가 있어야 302호를 확인한다. R3을 다시 읽어도 두 번째 방은 나오지 않고 R5는 국어 수업이다."
+  source:
+    quote: "R3만 보고는 R4에 어떤 방이 적혀 있는지 알 수 없다"
+
+- id: ch40-i02
+  rev: 1
+  placement: inline
+  section: 40-2
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "재검색을 허용하면 여섯 질문에서 모두 두 번씩 검색한다."
+  answer: false
+  explanation: "더 볼 행이 있다고 표시된 Q4에서만 재검색한다. 허용 횟수와 실제 횟수가 다르다."
+  source:
+    quote: "원래 여섯 질문에서 재검색이 일어나는 질문은 Q4뿐이다"
+
+- id: ch40-i03
+  rev: 1
+  placement: inline
+  section: 40-2
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: "화요일 수학 505호를 추가했다. 월요일 101호를 첫 검색에서 얻고 화요일 505호를 두 번째에 얻었다. 최종 목록에 남기는 방 번호는?"
+  answer: ["505","505호"]
+  explanation: "요일과 과목을 모두 지정한 결과로 교체한다. 월요일 행을 합치면 다른 요일의 번호가 섞인다."
+  source:
+    quote: "그 결과로 첫 목록을 교체한다"
+
+- id: ch40-i04
+  rev: 1
+  placement: inline
+  section: 40-3
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "국어 수업의 R5에서 초안이 999를 골랐다. 같은 행을 받은 검토자가 확인할 값은?"
+  choices: ["강의실 401","비고 999","다른 행의 301"]
+  answer: 0
+  explanation: "강의실 열의 401이 근거다. 999는 비고의 숫자이고 301은 음악 수업의 번호다."
+  source:
+    quote: "요일과 과목이 모두 맞는 행에서 강의실 열만 읽어 답을 다시 계산하고 초안과 비교한다"
+
+- id: ch40-i05
+  rev: 1
+  placement: inline
+  section: 40-3
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "초안 검토자는 원본 시간표 전체를 열어 누락된 행을 추가로 찾는다."
+  answer: false
+  explanation: "검토자는 제공된 행에서 답을 다시 계산한다. 누락된 정보는 별도의 검색 단계가 가져와야 한다."
+  source:
+    quote: "원본 전체나 정답표는 볼 수 없고 추가 검색도 하지 않는다"
+
+- id: ch40-i06
+  rev: 1
+  placement: inline
+  section: 40-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "검토를 유지하면서 재검색만 추가한 효과를 보려면 어떤 두 조건을 비교하는가?"
+  choices: ["기본과 둘 다","재검색만과 둘 다","검토만과 둘 다"]
+  answer: 2
+  explanation: "검토만과 둘 다에서는 검토가 켜져 있다. 기본과 둘 다는 두 기능이 바뀌고, 재검색만과 둘 다는 검토가 바뀐다."
+  source:
+    quote: "검토를 켠 상태에서 재검색 효과를 보려면 ‘검토만’과 ‘둘 다’를 비교한다"
+
+- id: ch40-i07
+  rev: 1
+  placement: inline
+  section: 40-5
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "초안을 바꾸지 않은 검토는 이 실습에서 비용이 들지 않는다."
+  answer: false
+  explanation: "변경 여부와 관계없이 실행한 검토마다 2단위가 든다."
+  source:
+    quote: "검토는 초안을 바꾸지 않은 질문에도 비용이 든다"
+
+- id: ch40-i08
+  rev: 1
+  placement: inline
+  section: 40-5
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "검색 7번, 초안 6번, 검토 6번이다. 단가가 순서대로 1, 1, 2일 때 총비용을 숫자로 쓰자."
+  answer: ["25","25.0"]
+  explanation: "7 + 6 + 12 = 25다. 단순 합계 19는 검토 단가를 1로 놓은 값이다."
+  source:
+    quote: "둘 다 켜면 7 + 6 + 6 × 2 = 25단위다"
+
+- id: ch40-i09
+  rev: 1
+  placement: inline
+  section: 40-6
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "두 역할로 나누면 항상 정확해진다고 판단하기 전에 추가할 비교는?"
+  choices: ["검토자만 정답표를 본다","한 역할에 같은 자료와 규칙을 준다","두 역할에만 더 쉬운 질문을 준다"]
+  answer: 1
+  explanation: "규칙과 자료가 같아야 역할을 나눈 차이를 살필 수 있다. 한 조건에만 자료를 더 주거나 질문을 바꾸면 다른 요인이 섞인다."
+  source:
+    quote: "같은 자료와 같은 판정 규칙을 한 역할에 줬을 때도 실행해 보자"
+
+- id: ch40-i10
+  rev: 1
+  placement: inline
+  section: 40-7
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "검토자가 전달받은 행에서 화요일 수학을 찾지 못하면 전체 시간표에도 그 수업이 없다고 확정할 수 있다."
+  answer: false
+  explanation: "첫 행만 반환됐다면 보이지 않는 행에 답이 있을 수 있다. 505호를 추가한 사례에서 첫 행은 그대로다."
+  source:
+    quote: "검토자가 직접 받은 행은 같다"
+
+- id: ch40-e01
+  rev: 1
+  placement: end
+  section: 40-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "화요일 수학을 물었는데 월요일 수학 R1이 반환됐다. 첫 검색이 이 행을 반환한 이유는?"
+  choices: ["요일이 같아서","비고에 수학이라고 적혀서","과목이 같아서"]
+  answer: 2
+  explanation: "첫 검색은 과목만 사용하므로 수학이 일치한다. 요일은 다르고 비고는 검색 조건이 아니다."
+  source:
+    quote: "과목 이름으로 찾고 원래 순서에서 첫 행만 보여 준다"
+
+- id: ch40-e02
+  rev: 1
+  placement: end
+  section: 40-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "더 볼 행이 있는지에 따라 재검색한다. 원래 여섯 질문에서 첫 검색 여섯 번을 포함한 총 검색 횟수는?"
+  answer: ["7","7회","7번"]
+  explanation: "Q4에서만 1회를 더 쓴다. 초안과 검토는 검색 횟수에서 제외한다."
+  source:
+    quote: "원래 여섯 질문에서 재검색이 일어나는 질문은 Q4뿐이다"
+
+- id: ch40-e03
+  rev: 1
+  placement: end
+  section: 40-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "다음 검토 코드가 출력할 값은?"
+  code: |
+    q = ("화", "수학")
+    hits = [("R1", "월", "수학", 101), ("R2", "화", "과학", 202)]
+    print([r[3] for r in hits if r[1:3] == q])
+  choices: ["[]","[101]","[202]"]
+  answer: 0
+  explanation: "월요일 수학은 요일이 다르고 화요일 과학은 과목이 다르다. 따라서 101도 202도 남지 않는다."
+  source:
+    quote: "요일과 과목이 모두 맞는 행에서 강의실 열만 읽어 답을 다시 계산하고 초안과 비교한다"
+
+- id: ch40-e04
+  rev: 1
+  placement: end
+  section: 40-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "두 기능이 같은 오답 하나만 각각 고친다면 두 기능을 함께 켤 때 그 답을 두 건의 개선으로 센다."
+  answer: false
+  explanation: "질문별로 정답 여부를 한 번만 센다. 같은 질문의 중복 개선을 두 번 더하면 과대평가한다."
+  source:
+    quote: "따로 얻은 개선 건수를 더할 때 같은 질문을 두 번 셀 수 있다"
+
+- id: ch40-e05
+  rev: 1
+  placement: end
+  section: 40-5
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "검토를 넣으면 총비용이 12에서 24로, 정답 수는 3에서 5로 바뀐다. 추가 정답 한 건당 추가 비용은?"
+  answer: ["6","6단위","6.0"]
+  explanation: "비용 증가분 12를 정답 증가분 2로 나눈다. 총비용을 전체 정답 수로 나누면 다른 지표가 된다."
+  source:
+    quote: "정답 한 건을 늘리는 데 추가로 쓴 비용은 각각 1단위와 6단위다"
+
+- id: ch40-e06
+  rev: 1
+  placement: end
+  section: 40-5
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "검색과 초안은 각 1단위, 검토는 2단위다. 예산 20단위에서 기본·재검색만·검토만·둘 다 중 정답을 가장 많이 얻는 조건은?"
+  choices: ["기본","재검색만","검토만","둘 다"]
+  answer: 1
+  explanation: "기본은 12단위에 3건, 재검색만은 13단위에 4건이다. 검토만은 24단위, 둘 다는 25단위라 예산을 넘는다."
+  source:
+    quote: "현재 단가에서는 기본과 재검색만 예산 안에 든다"
+
+- id: ch40-e07
+  rev: 1
+  placement: end
+  section: 40-6
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "직접 조회가 여섯 문제를 맞혔으니 첫 검색 방식만 바꾼 효과가 증명됐다."
+  answer: false
+  explanation: "직접 조회에서는 요일과 과목을 함께 검색하고 강의실 열만 읽었다. 두 가지가 함께 바뀌었다."
+  source:
+    quote: "검색 방식과 답 작성 규칙을 함께 바꿨다"
+
+- id: ch40-e08
+  rev: 1
+  placement: end
+  section: 40-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "기존 시간표에 화요일 수학 505호를 추가한 실험의 점수를 비교하려면 무엇이 필요한가?"
+  choices: ["변경한 자료에 맞춘 정답표","기존 정답표를 그대로 사용","두 결과를 구분 없이 합산"]
+  answer: 0
+  explanation: "자료에 맞춰 정답이 바뀐다. 이전 정답표를 유지하거나 두 실험의 기록을 섞으면 자료 차이를 추적하기 어렵다."
+  source:
+    quote: "자료를 바꿨으므로 정답표도 새로 만들어야 한다"
