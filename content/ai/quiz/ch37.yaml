@@ -1,0 +1,243 @@
+- id: ch37-i01
+  rev: 1
+  placement: inline
+  section: 37-1
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "월요일 수학이 101호로 두 번 기록됐다. 다른 일치 행은 없다. 어떤 답을 내야 할까?"
+  choices: ["unknown","found 101","found 101, 101"]
+  answer: 1
+  explanation: "서로 다른 번호는 101 하나다. 행이 두 개여도 충돌하지 않으며 방 번호를 두 번 보낼 필요도 없다."
+  source:
+    quote: "같은 방 번호가 두 번 적힌 경우에는 하나로 센다"
+
+- id: ch37-i02
+  rev: 1
+  placement: inline
+  section: 37-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "목요일 음악 301호와 302호 중 301호 행만 제공해도 원래 자료의 충돌을 알아낼 수 있다."
+  answer: false
+  explanation: "남은 행만 보면 번호가 하나다. 302호 기록이 없으면 두 번호가 충돌한다는 증거도 없다."
+  source:
+    quote: "모순을 발견하려면 서로 충돌하는 두 행이 모두 필요하다"
+
+- id: ch37-i03
+  rev: 1
+  placement: inline
+  section: 37-3
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "응답이 숫자 101 하나다. 어느 단계에서 처음 거절되는가?"
+  choices: ["JSON 읽기","출력 형식 검사","두 단계 모두 통과"]
+  answer: 1
+  explanation: "숫자도 JSON으로 읽힌다. 키 두 개가 있는 객체를 요구하므로 형식에서 탈락한다. 월요일 수학이라면 의미는 맞다."
+  source:
+    quote: "JSON으로 읽을 수 있지만 앱이 찾을 status와 room이 없다"
+
+- id: ch37-i04
+  rev: 1
+  placement: inline
+  section: 37-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: "JSON의 null을 파이썬 json.loads로 읽은 값을 대소문자에 맞춰 쓰자."
+  answer: ["None"]
+  explanation: "None은 값이 없음을 표시한다. 문자열 'None'과 구별한다."
+  source:
+    quote: "JSON의 null은 파이썬에서 None으로 읽힌다"
+
+- id: ch37-i05
+  rev: 1
+  placement: inline
+  section: 37-4
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "status가 found이고 room이 정수 999이면 두 키만 있는 객체는 어느 강의실 질문에서나 형식 검사를 통과한다."
+  answer: true
+  explanation: "999는 범위 안이다. 자료와 맞는지는 별도 검사가 필요하다."
+  source:
+    quote: "함수는 질문과 시간표를 받지 않으므로 그 방이 정답인지는 알 수 없다"
+
+- id: ch37-i06
+  rev: 1
+  placement: inline
+  section: 37-5
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "A에서 형식을 통과한 네 건 중 세 건이 맞았다. 전체 여섯 건 중 그대로 쓸 수 있는 비율을 % 기호 없이 쓰자."
+  answer: ["50","50.0"]
+  explanation: "3을 전체 6으로 나눈다. 75%는 통과한 네 건만 분모로 삼은 값이다."
+  source:
+    quote: "처음 받은 여섯 질문 가운데 그대로 쓸 수 있는 비율은 50%다"
+
+- id: ch37-i07
+  rev: 1
+  placement: inline
+  section: 37-5
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "형식 준수율과 의미 정답률을 곱하면 두 조건을 모두 만족한 비율을 항상 구할 수 있다."
+  answer: false
+  explanation: "A의 곱은 약 55.6%지만 실제로는 세 건만 두 조건을 만족했다."
+  source:
+    quote: "어느 질문에서 두 조건이 함께 맞았는지 직접 세어야 한다"
+
+- id: ch37-i08
+  rev: 1
+  placement: inline
+  section: 37-6
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "잘못된 자동 안내가 1건이고 담당자 확인이 2건이다. 오안내 비용 5, 확인 비용 1일 때 총비용은?"
+  answer: ["7","7.0"]
+  explanation: "1×5에 2×1을 더한다."
+  source:
+    quote: "A는 7, B는 10이다"
+
+- id: ch37-i09
+  rev: 1
+  placement: inline
+  section: 37-7
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "응답은 그대로인데 충돌한 행 하나를 지우자 점수가 올랐다. 먼저 확인할 것은?"
+  choices: ["새 모델의 성능","지시문 개선 효과","자료 변경 후 정답표"]
+  answer: 2
+  explanation: "입력 변경으로 정답이 달라졌다. 모델 교체나 지시문 수정은 일어나지 않았다."
+  source:
+    quote: "정답표가 바뀌었기 때문이다"
+
+- id: ch37-e01
+  rev: 1
+  placement: end
+  section: 37-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "화요일 수학을 물었는데 월요일 수학과 화요일 과학만 있다. 판정은?"
+  choices: ["월요일 수학의 방","화요일 과학의 방","unknown"]
+  answer: 2
+  explanation: "월요일 수학은 요일이 다르고 화요일 과학은 과목이 다르다. 두 조건을 함께 만족하는 행이 없다."
+  source:
+    quote: "요일과 과목이 모두 일치하는 행만 모은다"
+
+- id: ch37-e02
+  rev: 1
+  placement: end
+  section: 37-2
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: "지시문을 제외하고 시간표만 봐도, 방 번호가 충돌하면 반드시 첫 번째 행을 선택해야 한다."
+  answer: false
+  explanation: "첫 행을 우선할지 안내를 보류할지는 업무 규칙으로 정해야 한다."
+  source:
+    quote: "무엇을 어떤 기준으로 할지 정한다"
+
+- id: ch37-e03
+  rev: 1
+  placement: end
+  section: 37-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "정해진 형식에서 unknown으로 답할 때 room에 넣을 JSON 값을 소문자로 쓰자."
+  answer: ["null"]
+  explanation: "파이썬의 None에 대응하는 JSON 표기는 null이다."
+  source:
+    quote: "JSON의 null은 파이썬에서 None으로 읽힌다"
+
+- id: ch37-e04
+  rev: 1
+  placement: end
+  section: 37-4
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "다음 코드는 무엇을 출력할까?"
+  code: |
+    x = {"room": "101", "status": "found"}
+    print(set(x) == {"status", "room"}, type(x["room"]) is int)
+  choices: ["True False","True True","False False"]
+  answer: 0
+  explanation: "첫 비교는 키가 정확히 두 개라 참이다. 둘째 비교는 따옴표 안의 101이 문자열이라 거짓이다. 두 키의 존재가 자료형까지 보장하지 않는다."
+  source:
+    quote: "키 집합을 비교하면 빠진 키와 추가된 키를 함께 찾을 수 있다"
+
+- id: ch37-e05
+  rev: 1
+  placement: end
+  section: 37-4
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: "status가 unknown이고 room이 None인 사전에 note 키를 추가하면 이 장의 valid 함수가 True를 반환한다."
+  answer: false
+  explanation: "키 집합에 note가 추가되므로 첫 조건에서 거절한다."
+  source:
+    quote: "키 집합을 비교하면 빠진 키와 추가된 키를 함께 찾을 수 있다"
+
+- id: ch37-e06
+  rev: 1
+  placement: end
+  section: 37-5
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "10건 중 형식을 지킨 답은 8건이고 그중 2건의 의미가 틀렸다. 두 기준을 모두 만족한 건수는?"
+  answer: ["6","6건"]
+  explanation: "형식에 맞는 8건에서 의미가 틀린 2건을 뺀다."
+  source:
+    quote: "두 칸이 모두 맞을 때만 그대로 사용할 수 있다"
+
+- id: ch37-e07
+  rev: 1
+  placement: end
+  section: 37-6
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "형식이 맞으면 바로 전송한다. 자동 응답 6건 중 오답 2건, 나머지는 정답이다. 잘못 보낸 안내는 몇 건인가?"
+  answer: ["2","2건"]
+  explanation: "형식 검사만 거쳐 오답 두 건도 전송됐다."
+  source:
+    quote: "B는 여섯 건을 모두 보내고 두 건이 틀린다"
+
+- id: ch37-e08
+  rev: 1
+  placement: end
+  section: 37-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "충돌 처리 지시 한 문장의 효과를 확인할 비교는?"
+  choices: ["한쪽에서 충돌 행도 삭제한다","같은 모델과 자료로 해당 문장만 바꾼다","한쪽에서 모델도 바꾼다"]
+  answer: 1
+  explanation: "문장만 바꾸면 자료와 모델 차이가 섞이지 않는다. 충돌 행을 삭제하면 정답이, 모델을 바꾸면 생성 조건이 달라진다."
+  source:
+    quote: "질문과 원본 자료를 고정하고 정답을 먼저 적는다"
+
+- id: ch37-e09
+  rev: 1
+  placement: end
+  section: 37-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "여섯 질문을 보면서 지시문을 고쳤다. 처음 보는 질문에서 성능을 확인하려면?"
+  choices: ["별도 질문으로 평가한다","같은 여섯 질문만 다시 쓴다","여섯 질문의 순서만 뒤집는다"]
+  answer: 0
+  explanation: "새 질문은 수정 과정에서 보지 않았다. 같은 사례를 재사용하거나 순서만 바꾸면 여전히 본 질문이다."
+  source:
+    quote: "결과를 보고 문장을 다듬었다면 새 질문으로 다시 평가한다"
