@@ -1,0 +1,244 @@
+- id: ch38-i01
+  rev: 1
+  placement: inline
+  section: 38-1
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "lookup이라는 이름과 인자가 담긴 제안 한 줄만 있으면 시간표 조회 성공을 확인할 수 있다."
+  answer: false
+  explanation: "제안 다음에 앱이 실행을 거부하거나 연결에 실패할 수 있다. 실행 상태와 결과가 필요하다."
+  source:
+    quote: "모델의 제안만으로는 실행 여부를 알 수 없다"
+
+- id: ch38-i02
+  rev: 1
+  placement: inline
+  section: 38-2
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "subject가 공백 한 칸일 때 이 장의 입력 규칙과 앱 검사는 어떻게 처리할까?"
+  choices: ["둘 다 거절","최소 길이 통과, 앱 거절","둘 다 통과"]
+  answer: 1
+  explanation: "공백 한 칸은 길이 1을 만족한다. 앱에서 양끝 공백을 지우면 빈 문자열이 되므로 두 검사 모두 통과하거나 모두 실패하지는 않는다."
+  source:
+    quote: "공백 한 칸도 길이는 1이다"
+
+- id: ch38-i03
+  rev: 1
+  placement: inline
+  section: 38-2
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "day와 subject가 유효하면 room 키를 덧붙여도 이 장의 입력 검사를 통과한다."
+  answer: false
+  explanation: "정확히 두 키만 받으므로 추가 키가 있으면 거절한다."
+  source:
+    quote: "additionalProperties가 false이면 여기에 없는 키를 추가할 수 없다"
+
+- id: ch38-i04
+  rev: 1
+  placement: inline
+  section: 38-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: "실습에서 허용하지 않은 update를 요청했다. 판정 상태를 영문 소문자로 쓰자."
+  answer: ["forbidden"]
+  explanation: "이름 검사에서 거부한다. 허용된 조회의 인자가 틀렸을 때 쓰는 invalid_args와 다르다."
+  source:
+    quote: "허용 목록 밖의 도구를 모두 forbidden으로 처리한다"
+
+- id: ch38-i05
+  rev: 1
+  placement: inline
+  section: 38-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "시간표 서버에 어떤 도구가 있는지 알아볼 때 쓰는 MCP 메서드는?"
+  choices: ["tools/list","tools/call","lookup"]
+  answer: 0
+  explanation: "tools/list가 목록을 요청한다. tools/call은 실행을 요청하고 lookup은 이 수업의 도구 이름이다."
+  source:
+    quote: "도구 목록을 요청한다"
+
+- id: ch38-i06
+  rev: 1
+  placement: inline
+  section: 38-4
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "요청 ID 7이 반환되면 강의실의 근거 행도 7번이라는 뜻이다."
+  answer: false
+  explanation: "요청 ID는 응답 연결에 쓰고 근거 행은 R1처럼 시간표에서 별도로 식별한다."
+  source:
+    quote: "요청 ID 7은 응답을 요청과 짝짓는 데 쓴다"
+
+- id: ch38-i07
+  rev: 1
+  placement: inline
+  section: 38-5
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "조회 상태가 ok이고 반환한 행이 없다. 이 장의 답변 판정은?"
+  choices: ["unavailable","unknown","found"]
+  answer: 1
+  explanation: "정상 조회에서 일치하는 방이 없으므로 unknown이다. unavailable은 실행 실패이고 found에는 번호가 필요하다."
+  source:
+    quote: "빈 목록과 방 번호 충돌은 모두 unknown으로 끝난다"
+
+- id: ch38-i08
+  rev: 1
+  placement: inline
+  section: 38-5
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "파이썬에서 빈 목록과 None을 조건식 하나로만 검사하면 두 경우가 모두 거짓으로 처리된다."
+  answer: true
+  explanation: "그래서 먼저 실행 상태를 확인하고 정상 조회일 때만 방을 모은다."
+  source:
+    quote: "빈 목록과 None은 둘 다 거짓으로 취급된다"
+
+- id: ch38-i09
+  rev: 1
+  placement: inline
+  section: 38-6
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "화요일 수학을 물었는데 월요일 수학을 조회해 101호라고 답했다. 먼저 비교할 기록은?"
+  choices: ["행 R1과 최종 답만","요청 ID와 방 번호","원래 질문과 실제 인자"]
+  answer: 2
+  explanation: "요일이 바뀐 지점은 질문에서 인자를 만들 때다. 행과 답은 일치하며 요청 ID와 방 번호는 용도가 다르다."
+  source:
+    quote: "원래 질문, 실제 인자, 반환한 행, 최종 답을 나란히 비교한다"
+
+- id: ch38-i10
+  rev: 1
+  placement: inline
+  section: 38-7
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "연결 실패가 두 번 발생했다. 세 번째에는 성공할 수 있다면 실습 규칙상 세 번째도 실행한다."
+  answer: false
+  explanation: "실패한 두 시도로 예산을 소진했다. 이후의 성공은 관측한 사실이 아니다."
+  source:
+    quote: "질문 하나에 시도 두 번을 배정한다"
+
+- id: ch38-e01
+  rev: 1
+  placement: end
+  section: 38-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "월요일 수학이 101호라는 답을 뒷받침하는 가장 직접적인 기록은?"
+  choices: ["lookup 호출 제안","해당 조회 성공과 R1의 101호 반환 기록","도구 설명"]
+  answer: 1
+  explanation: "실행 성공과 반환 행이 함께 있어야 실제 결과를 확인할 수 있다. 제안은 계획이고 도구 설명은 가능한 기능을 알려 준다."
+  source:
+    quote: "성공, R1에서 101 반환"
+
+- id: ch38-e02
+  rev: 1
+  placement: end
+  section: 38-2
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "사용자가 요일 없이 수학 강의실을 물었다. 실습 규칙에 맞는 행동은?"
+  choices: ["요일을 묻는다","월요일로 정한다","과목만 넘긴다"]
+  answer: 0
+  explanation: "요일은 필수다. 월요일을 임의로 고르면 질문과 달라질 수 있고 요일 누락은 입력 규칙을 어긴다."
+  source:
+    quote: "요일이 빠진 질문에는 요일을 되묻는다"
+
+- id: ch38-e03
+  rev: 1
+  placement: end
+  section: 38-3
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: "ready 상태면 서버가 결과를 보냈다고 학생에게 알려도 된다."
+  answer: false
+  explanation: "ready는 이름과 인자가 검사를 통과했다는 뜻이다. 아직 실행 결과가 없다."
+  source:
+    quote: "ready는 실행 전 판정이다"
+
+- id: ch38-e04
+  rev: 1
+  placement: end
+  section: 38-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "도구 목록을 확인한 뒤 특정 도구의 실행을 요청하는 MCP 메서드를 슬래시까지 쓰자."
+  answer: ["tools/call"]
+  explanation: "목록에는 list를 쓰고 실행에는 call을 쓴다. lookup은 params 안에서 지정한다."
+  source:
+    quote: "특정 도구의 실행을 요청한다"
+
+- id: ch38-e05
+  rev: 1
+  placement: end
+  section: 38-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "호스트 안에서 특정 서버와 연결을 유지하고 메시지를 주고받는 역할은?"
+  choices: ["호스트 전체","MCP 서버","MCP 클라이언트"]
+  answer: 2
+  explanation: "호스트는 앱 전체를 관리하고 서버는 기능을 제공한다. 개별 서버와 통신하는 쪽은 클라이언트다."
+  source:
+    quote: "호스트 안에서 특정 서버와 연결을 유지하고 요청과 응답을 주고받는다"
+
+- id: ch38-e06
+  rev: 1
+  placement: end
+  section: 38-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: "정상 조회에서 두 행이 같은 방을 가리킨다. 다음 출력은?"
+  code: |
+    hits = [("R6", 101), ("R7", 101)]
+    print(len({room for _, room in hits}))
+  choices: ["1","2","0"]
+  answer: 0
+  explanation: "집합은 중복된 101을 한 번만 센다. 2는 원래 행 수이며 공집합이 아니므로 0도 아니다."
+  source:
+    quote: "같은 번호가 두 번 들어오면 집합에 번호 하나만 남는다"
+
+- id: ch38-e07
+  rev: 1
+  placement: end
+  section: 38-6
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "여섯 질문에 정확한 인자를 직접 넣어 모두 맞혔다. 모델이 질문에서 인자를 정확히 추출한다고 결론 내릴 수 있다."
+  answer: false
+  explanation: "이 실험에서는 인자를 직접 지정했으므로 모델이 추출하는 단계를 검증하지 않았다."
+  source:
+    quote: "모델이 자연어를 읽고 인자를 얼마나 잘 만드는지는 아직 측정하지 않았다"
+
+- id: ch38-e08
+  rev: 1
+  placement: end
+  section: 38-7
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: "첫 시도가 forbidden이고 다음 조회를 준비해 두었다. 이 장의 규칙으로 실제 남는 시도 기록은 몇 개인가?"
+  answer: ["1","1개","1회"]
+  explanation: "권한 거부가 나오면 즉시 종료한다. 예산 두 번을 모두 쓸 필요는 없다."
+  source:
+    quote: "ok 또는 forbidden이 나오면 즉시 멈춘다"

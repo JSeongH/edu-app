@@ -232,3 +232,34 @@ Codex 작성·자체 검토. 정답을 가린 풀이와 독립 검수는 대기 
 | notebooks/ai/steps/ch37_지시문과_맥락_구조화_출력.py | 4145811f946dbeaf |
 | site/public/notebooks/ai/문제/ch37_지시문과_맥락_구조화_출력.ipynb | b44fe68c2c8510ec |
 | site/public/notebooks/ai/해설/ch37_지시문과_맥락_구조화_출력.ipynb | 9c42f1a7a058d5c4 |
+
+## 2026-12-16 · 38장 도구 호출과 MCP의 역할
+
+Codex 작성·자체 검토. 독립 문장·개념 검수와 정답을 가린 풀이는 남아 있다. [MCP 구조](https://modelcontextprotocol.io/docs/learn/architecture)와 [2025-06-18판 도구 명세](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)를 참고했다. 메시지는 JSON으로 읽어 대조하고 도구 실행은 로컬 함수로 모의했다. 실제 서버 연결은 실습 범위에서 제외했다.
+
+- 본문 예제 5개, 퀴즈 18문항, 용어, 문제·해설 노트북 실행과 재생성 일치 확인. 정상·연결 실패·인자 오류·거부를 세 차례 조합한 64가지 계획에서 두 번의 시도 한도와 중단 시점을 대조했다.
+- 빌드, 38장 브라우저 검사 3건, 웹·인쇄 문항 수 대조 통과. 화면 폭 네 가지와 글자 크기 두 가지에서 가로 넘침이 없었다.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch38_도구_호출과_MCP의_역할.md | e83277ca79572f1d |
+| content/ai/quiz/ch38.yaml | 6c285205ee414cb9 |
+| notebooks/ai/steps/ch38_도구_호출과_MCP의_역할.py | 4b19e1b58b5cd801 |
+| site/public/notebooks/ai/문제/ch38_도구_호출과_MCP의_역할.ipynb | 251bcd4da50f654e |
+| site/public/notebooks/ai/해설/ch38_도구_호출과_MCP의_역할.ipynb | a15611c825439803 |
+
+## 2026-12-16 · 39장 계획·관찰·상태·종료
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 실습의 장애와 단가는 수업용으로 정했다.
+
+- 정상 여섯 건과 장애 A~D 각 한 건에서 반복·전환·관찰 기반 선택은 각각 7·8·8건을 해결했다. 호출은 모두 14회, 비용은 14·18·16단위다.
+- 장애 네 자리의 256개 조합을 세 방식으로 실행했다. A, B, C, D의 빈도를 a, b, c, d라 할 때 성공 건수는 각각 6+a, 6+b+d, 6+a+b이고 비용은 14, 18, 14+b+c다. 실습 출력과 일치했다.
+- 본문 예제 2개, 퀴즈 18문항, 용어, 문제·해설 노트북 실행과 재생성 일치 확인. 사이트 빌드와 39장 브라우저 검사 3건, 인쇄본 대조 통과. 화면 폭 네 가지와 글자 크기 두 가지에서 가로 넘침이 없었다.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch39_계획_관찰_상태_종료.md | c441d2a1fb9b1f68 |
+| content/ai/quiz/ch39.yaml | 7a06872f1701a6d8 |
+| notebooks/ai/steps/ch39_계획_관찰_상태_종료.py | 69f0b3fd3d3ae45c |
+| site/public/notebooks/ai/문제/ch39_계획_관찰_상태_종료.ipynb | e1dcbcf52752797a |
+| site/public/notebooks/ai/해설/ch39_계획_관찰_상태_종료.ipynb | 6e73c52cfb4ef39b |

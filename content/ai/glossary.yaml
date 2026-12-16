@@ -261,3 +261,5 @@
 - {term: 일반화 어드밴티지 추정, english: generalized advantage estimation, defined_in: ch26}
 - {term: 지시문, english: instruction, defined_in: ch37}
 - {term: 구조화 출력, english: structured output, defined_in: ch37}
+- {term: 도구 호출, english: tool calling, defined_in: ch38}
+- {term: MCP, english: Model Context Protocol, defined_in: ch38}

@@ -2358,5 +2358,149 @@
  "ch37-i09": {
   "rev": 1,
   "hash": "f45618529e0dc52a"
+ },
+ "ch38-e01": {
+  "rev": 1,
+  "hash": "a7bb1e0dd1711a3b"
+ },
+ "ch38-e02": {
+  "rev": 1,
+  "hash": "cf76c125177b9ccf"
+ },
+ "ch38-e03": {
+  "rev": 1,
+  "hash": "e6ab5bb7ae56b877"
+ },
+ "ch38-e04": {
+  "rev": 1,
+  "hash": "b5f64b55c3b9ac17"
+ },
+ "ch38-e05": {
+  "rev": 1,
+  "hash": "9667af9064a941ec"
+ },
+ "ch38-e06": {
+  "rev": 1,
+  "hash": "fabbe2117bc4bd9b"
+ },
+ "ch38-e07": {
+  "rev": 1,
+  "hash": "38316d3b7ff73876"
+ },
+ "ch38-e08": {
+  "rev": 1,
+  "hash": "ca79c3b53935bde4"
+ },
+ "ch38-i01": {
+  "rev": 1,
+  "hash": "84a75eff94b80c6a"
+ },
+ "ch38-i02": {
+  "rev": 1,
+  "hash": "024a16b5043aef90"
+ },
+ "ch38-i03": {
+  "rev": 1,
+  "hash": "19d7362098237cdd"
+ },
+ "ch38-i04": {
+  "rev": 1,
+  "hash": "801d5a6a18d00bd7"
+ },
+ "ch38-i05": {
+  "rev": 1,
+  "hash": "5148fa01a8162fa6"
+ },
+ "ch38-i06": {
+  "rev": 1,
+  "hash": "bd200df91d35ec29"
+ },
+ "ch38-i07": {
+  "rev": 1,
+  "hash": "43d0b8fe7547e5d9"
+ },
+ "ch38-i08": {
+  "rev": 1,
+  "hash": "6b85516941769c40"
+ },
+ "ch38-i09": {
+  "rev": 1,
+  "hash": "4a03bdd7607e2185"
+ },
+ "ch38-i10": {
+  "rev": 1,
+  "hash": "522d79ff76107a7a"
+ },
+ "ch39-e01": {
+  "rev": 1,
+  "hash": "f85202d90db1f0c8"
+ },
+ "ch39-e02": {
+  "rev": 1,
+  "hash": "8c79e902db1f8555"
+ },
+ "ch39-e03": {
+  "rev": 1,
+  "hash": "c9271c190dfe2652"
+ },
+ "ch39-e04": {
+  "rev": 1,
+  "hash": "7abc01b6eb9d83f7"
+ },
+ "ch39-e05": {
+  "rev": 1,
+  "hash": "26d72f9946e3881f"
+ },
+ "ch39-e06": {
+  "rev": 1,
+  "hash": "2563e82d7119629d"
+ },
+ "ch39-e07": {
+  "rev": 1,
+  "hash": "64080a63e26eebd2"
+ },
+ "ch39-e08": {
+  "rev": 1,
+  "hash": "3b1aa47b06033692"
+ },
+ "ch39-i01": {
+  "rev": 1,
+  "hash": "5f7fa8e5e87e4c19"
+ },
+ "ch39-i02": {
+  "rev": 1,
+  "hash": "c78c157c92809f55"
+ },
+ "ch39-i03": {
+  "rev": 1,
+  "hash": "03e02682fdfc143b"
+ },
+ "ch39-i04": {
+  "rev": 1,
+  "hash": "3490935c0ad5ba6d"
+ },
+ "ch39-i05": {
+  "rev": 1,
+  "hash": "22a456c1979bbca7"
+ },
+ "ch39-i06": {
+  "rev": 1,
+  "hash": "d8fdc2b59ae15085"
+ },
+ "ch39-i07": {
+  "rev": 1,
+  "hash": "90c2a2666c65222e"
+ },
+ "ch39-i08": {
+  "rev": 1,
+  "hash": "d575ff794ddabcc8"
+ },
+ "ch39-i09": {
+  "rev": 1,
+  "hash": "888724bbf240cf41"
+ },
+ "ch39-i10": {
+  "rev": 1,
+  "hash": "fb7f2bb16320cd24"
  }
 }
