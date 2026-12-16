@@ -295,3 +295,18 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | notebooks/ai/steps/ch41_에이전트_평가와_안전.py | 2744e4faf5878c29 |
 | site/public/notebooks/ai/문제/ch41_에이전트_평가와_안전.ipynb | 20def1be198d9629 |
 | site/public/notebooks/ai/해설/ch41_에이전트_평가와_안전.ipynb | bea225ba6bb4b51e |
+
+## 2026-12-17 · 32장 RoPE·GQA·KV 캐시·MoE
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 본문 32-9절에 원 논문과 캐시 설명을 연결했다. 표준 라이브러리로 원소 수와 배정 수를 계산했다. 실제 장치 메모리나 추론 속도는 측정하지 않았다.
+
+- 회전 내적은 위치 두 개와 주파수 조합 300건에서 복소수 회전 계산과 일치했다. 32층·128차원·원소당 2바이트에서 길이와 KV 헤드 구성 20건을 대조했다.
+- 원고 코드 3개, 퀴즈 18문항, 용어, 실습 10개가 담긴 노트북 두 개 실행과 재생성 일치 확인. 사이트 빌드, 32장 브라우저 검사 3건, 인쇄본 수식 2개와 문항 18개 대조 통과. 화면 폭 네 가지와 글자 크기 두 가지에서 가로 넘침이 없었다.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch32_RoPE_GQA_KV_캐시_MoE.md | 48845f1a9365844f |
+| content/ai/quiz/ch32.yaml | bc41a515b65ad33b |
+| notebooks/ai/steps/ch32_RoPE_GQA_KV_캐시_MoE.py | ab76d8a96a37c703 |
+| site/public/notebooks/ai/문제/ch32_RoPE_GQA_KV_캐시_MoE.ipynb | d695891f113e0ec2 |
+| site/public/notebooks/ai/해설/ch32_RoPE_GQA_KV_캐시_MoE.ipynb | 0eafa99146722fd3 |
