@@ -340,3 +340,18 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | notebooks/ai/steps/ch34_SFT와_선호_쌍_보상_모델_DPO.py | 3c5a7c12984f98b3 |
 | site/public/notebooks/ai/문제/ch34_SFT와_선호_쌍_보상_모델_DPO.ipynb | 4a4e1aac8374ae67 |
 | site/public/notebooks/ai/해설/ch34_SFT와_선호_쌍_보상_모델_DPO.ipynb | 3cf4d4727b4f272e |
+
+## 2026-12-19 · 35장 검증 가능한 보상과 추론, GRPO
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 직접 구성한 4개 질문의 후보 16개로 검증기와 그룹별 이점을 비교했다. 실제 모델 훈련은 수행하지 않았다.
+
+- 본문 출력 4개, 퀴즈 18문항, 용어 검사 통과. 해설 실행과 문제지 빈칸 10개 검출 확인.
+- 사이트 186페이지 빌드 통과. 일반·인쇄 HTML에서 각각 문항 ID 18개 확인. 브라우저 상호작용은 미검사.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch35_검증_가능한_보상과_추론_GRPO.md | f6d9be43ca40a9da |
+| content/ai/quiz/ch35.yaml | e735580b9c1c6839 |
+| notebooks/ai/steps/ch35_검증_가능한_보상과_추론_GRPO.py | 47f0766244946624 |
+| site/public/notebooks/ai/문제/ch35_검증_가능한_보상과_추론_GRPO.ipynb | d8f2b59a1cbb514d |
+| site/public/notebooks/ai/해설/ch35_검증_가능한_보상과_추론_GRPO.ipynb | c1bdae300d4c7811 |

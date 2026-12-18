@@ -1,0 +1,249 @@
+- id: ch35-i01
+  rev: 1
+  placement: inline
+  section: 35-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 8개를 나눌 때 합계는 맞지만 용량을 초과하는 배치는?
+  choices:
+  - (4, 4)
+  - (3, 5)
+  - (1, 7)
+  answer: 2
+  explanation: 7개를 담은 상자가 한도를 넘는다. 나머지 둘은 각 상자가 5개 이하다.
+  source:
+    quote: 합계만 보면 (1, 7)도 통과한다
+- id: ch35-i02
+  rev: 1
+  placement: inline
+  section: 35-1
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 최종 배치가 맞으면 중간 풀이도 모두 옳다고 보장된다.
+  answer: false
+  explanation: 검사 대상에 풀이 과정이 없다.
+  source:
+    quote: 최종 배치만 검사한다
+- id: ch35-i03
+  rev: 1
+  placement: inline
+  section: 35-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 네 질문 중 첫 답으로 맞힌 질문 수는?
+  answer:
+  - '1'
+  explanation: 6개를 담는 행만 첫 후보가 정답이다.
+  source:
+    quote: 첫 답 정답률은 1/4
+- id: ch35-i04
+  rev: 1
+  placement: inline
+  section: 35-2
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 9개를 나누는 행에서 후보 순서만 바꾸면 정답을 고를 수 있다.
+  answer: false
+  explanation: 네 후보에 유효한 배치가 없다.
+  source:
+    quote: 주어진 후보에서만 고르는 한 이 행을 구할 수 없다
+- id: ch35-i05
+  rev: 1
+  placement: inline
+  section: 35-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 합계만 보는 규칙이 고른 네 답 중 원래 조건을 어긴 답은 몇 개인가?
+  answer:
+  - '3'
+  explanation: 네 답 중 하나만 원래 조건을 충족한다.
+  source:
+    quote: 실제 정답은 하나다
+- id: ch35-i06
+  rev: 1
+  placement: inline
+  section: 35-3
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 합계 검사로 선택하고 같은 검사로 평가하면 용량 위반을 검출할 수 있다.
+  answer: false
+  explanation: 두 단계 모두 용량을 확인하지 않는다.
+  source:
+    quote: 상자 용량을 어긴 답에도 점수가 간다
+- id: ch35-i07
+  rev: 1
+  placement: inline
+  section: 35-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 보상 [0, 1, 1, 0]에서 첫 응답의 이점은?
+  choices:
+  - −1
+  - '0'
+  - '1'
+  answer: 0
+  explanation: 평균을 빼면 −0.5이고 이를 0.5로 나누면 −1이다.
+  source:
+    quote: 평균은 0.5, 표준편차는 0.5
+- id: ch35-i08
+  rev: 1
+  placement: inline
+  section: 35-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 네 답이 모두 맞으면 이번 구현에서 각 이점은 1이다.
+  answer: false
+  explanation: 표준편차가 0이라서 모두 0으로 처리한다.
+  source:
+    quote: 표준편차가 0이면 이점을 모두 0으로 정한다
+- id: ch35-i09
+  rev: 1
+  placement: inline
+  section: 35-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 검증기로 최종 답을 고르는 동작 자체가 생성 모델의 가중치를 바꾼다.
+  answer: false
+  explanation: 선택만으로 정책을 갱신하지 않는다.
+  source:
+    quote: 모델의 가중치는 그대로다
+- id: ch35-i10
+  rev: 1
+  placement: inline
+  section: 35-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 비율 1.5, 이점 −1, 상한 1.2일 때 두 항 중 채택할 수는?
+  choices:
+  - −1.2
+  - −1.5
+  - '1.2'
+  answer: 1
+  explanation: −1.5가 −1.2보다 작다. 양수는 부호가 맞지 않는다.
+  source:
+    quote: 이점이 −1이면 −1.5를 쓴다
+- id: ch35-e01
+  rev: 1
+  placement: end
+  section: 35-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 정답 문자열을 (3, 5) 하나로 고정할 때 놓치는 유효한 배치는?
+  choices:
+  - (0, 8)
+  - (4, 4)
+  - (6, 2)
+  answer: 1
+  explanation: 4와 4는 합이 8이며 각각 허용 범위 안에 있다. 다른 두 답은 용량을 넘는다.
+  source:
+    quote: (3, 5)와 (4, 4)는 둘 다 정답
+- id: ch35-e02
+  rev: 1
+  placement: end
+  section: 35-2
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 네 후보 중 하나라도 정답인 행의 수를 출력한다. 결과는?
+  code: 'rows = [[0,1,1,0],[0,0,0,0],[1,0,0,0]]
+
+    print(sum(any(r) for r in rows))'
+  choices:
+  - '1'
+  - '3'
+  - '2'
+  answer: 2
+  explanation: 첫 행과 셋째 행만 참이다. 정답 후보의 총수와 구분하자.
+  source:
+    quote: 정답을 하나라도 포함한 질문
+- id: ch35-e03
+  rev: 1
+  placement: end
+  section: 35-2
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 실제 서비스에서 한 번 생성할 때와 네 번 생성할 때의 비용은 항상 같다.
+  answer: false
+  explanation: 생성 길이와 검사 횟수에 따라 달라진다.
+  source:
+    quote: 생성 토큰 수, 검사 횟수와 응답 시간
+- id: ch35-e04
+  rev: 1
+  placement: end
+  section: 35-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 두 응답이 모두 오답일 때 이 수업의 이점은 각각 얼마인가?
+  answer:
+  - '0'
+  - '0.0'
+  explanation: 동점이므로 상대적 신호는 없다.
+  source:
+    quote: 표준편차가 0이면 이점을 모두 0으로 정한다
+- id: ch35-e05
+  rev: 1
+  placement: end
+  section: 35-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 모든 이점이 0인 두 그룹에서 전부 정답과 전부 오답을 구분할 값은?
+  choices:
+  - 평균 보상
+  - 보상 표준편차
+  - 이점 합
+  answer: 0
+  explanation: 평균은 1과 0이다. 표준편차와 이점 합은 둘 다 0이다.
+  source:
+    quote: 평균 보상은 각각 1과 0
+- id: ch35-e06
+  rev: 1
+  placement: end
+  section: 35-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 같은 질문에서 유일한 정답의 이점이 1을 넘을 수 있다.
+  answer: true
+  explanation: 표준화한 편차에는 확률의 상한이 없다.
+  source:
+    quote: 이점은 확률이 아니므로 1을 넘을 수 있다
+- id: ch35-e07
+  rev: 1
+  placement: end
+  section: 35-5
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: 현재 토큰 확률이 0.3이고 생성 당시 확률이 0.2다. 제한 전 비율은?
+  answer:
+  - '1.5'
+  - '1.50'
+  explanation: 0.3을 0.2로 나눈다.
+  source:
+    quote: 생성 당시 정책의 확률로 나눈 비율
+- id: ch35-e08
+  rev: 1
+  placement: end
+  section: 35-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 한 그룹의 이점이 모두 0이면 기준 정책과의 차이에 따른 비용도 반드시 사라진다.
+  answer: false
+  explanation: 정책 사이의 차이는 응답 보상이 같아도 존재할 수 있다.
+  source:
+    quote: 기준 정책과의 차이에 따른 항은 남을 수 있다
