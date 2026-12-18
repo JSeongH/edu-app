@@ -1,0 +1,245 @@
+- id: ch36-i01
+  rev: 1
+  placement: inline
+  section: 36-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 마지막 토큰만 보는 학생이 00과 구별하지 못하는 문맥은?
+  choices:
+  - '01'
+  - '10'
+  - '11'
+  answer: 1
+  explanation: 00과 10만 마지막 값이 0이다.
+  source:
+    quote: 학생은 마지막 한 토큰만 기억한다
+- id: ch36-i02
+  rev: 1
+  placement: inline
+  section: 36-1
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 교사의 최빈 토큰만 받아도 각 행의 확신 정도를 복원할 수 있다.
+  answer: false
+  explanation: 0.6과 0.9 모두 최빈 토큰은 1이다.
+  source:
+    quote: 확률로 배우면 교사가 얼마나 확신했는지도 반영된다
+- id: ch36-i03
+  rev: 1
+  placement: inline
+  section: 36-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 간격이 0.1일 때 0.47의 정수 코드는?
+  answer:
+  - '5'
+  explanation: 4.7을 반올림한다.
+  source:
+    quote: 0.47은 0.5로 복원된다
+- id: ch36-i04
+  rev: 1
+  placement: inline
+  section: 36-2
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 확률 오차가 0.03 이하면 가장 높은 확률의 토큰은 항상 유지된다.
+  answer: false
+  explanation: 0.47과 0.5에서 동점 규칙 때문에 결과가 다르다.
+  source:
+    quote: 오차가 0.03이어도 선택 경계를 넘어
+- id: ch36-i05
+  rev: 1
+  placement: inline
+  section: 36-3
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 초안 세 개 중 두 번째부터 어긋나면 이번에 확정하는 토큰 수는?
+  choices:
+  - '1'
+  - '2'
+  - '3'
+  answer: 1
+  explanation: 첫 토큰과 교체한 두 번째 토큰을 확정한다. 세 번째는 버린다.
+  source:
+    quote: 처음 어긋난 위치 뒤의 예측은 버린다
+- id: ch36-i06
+  rev: 1
+  placement: inline
+  section: 36-3
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 남은 길이가 충분하고 초안 세 개가 모두 맞으면 이 구현은 몇 토큰을 확정하는가?
+  answer:
+  - '4'
+  explanation: 세 개에 목표 예측 한 개를 추가한다.
+  source:
+    quote: 목표 모델의 다음 토큰까지 하나 더 받는다
+- id: ch36-i07
+  rev: 1
+  placement: inline
+  section: 36-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 제안한 토큰의 목표 확률이 초안 확률보다 크면 항상 수락한다.
+  answer: true
+  explanation: 비율이 1보다 커도 수락 확률 상한은 1이다.
+  source:
+    quote: min(1, p(x)/q(x))
+- id: ch36-i08
+  rev: 1
+  placement: inline
+  section: 36-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 문맥 10에서 1을 거절한 뒤 다시 뽑히는 토큰은?
+  answer:
+  - '0'
+  explanation: 목표 확률이 초안보다 큰 토큰은 0뿐이다.
+  source:
+    quote: 거절 시 부족한 쪽은 0뿐이다
+- id: ch36-i09
+  rev: 1
+  placement: inline
+  section: 36-5
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: 두 표를 동시에 사용하는 방식의 데이터 크기는 몇 바이트인가?
+  answer:
+  - '24'
+  explanation: 16과 8을 더한다.
+  source:
+    quote: 두 표를 함께 쓸 때 24바이트
+- id: ch36-i10
+  rev: 1
+  placement: inline
+  section: 36-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 검증 횟수가 줄면 지연도 반드시 감소한다.
+  answer: false
+  explanation: 초안 생성 비용도 포함해야 한다.
+  source:
+    quote: 검증 횟수가 줄어도 실행 시간이 늘어날 수 있다
+- id: ch36-e01
+  rev: 1
+  placement: end
+  section: 36-1
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: 같은 빈도로 관측한 두 행의 교사 확률이 0.9와 0.3이다. 학생이 한 값만 쓸 때 최적 확률은?
+  answer:
+  - '0.6'
+  - '.6'
+  explanation: 두 값의 산술평균을 구한다.
+  source:
+    quote: q가 그 평균과 같을 때 가장 작다
+- id: ch36-e02
+  rev: 1
+  placement: end
+  section: 36-2
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 코드 네 개를 각 1바이트로, 공통 간격 하나를 4바이트로 저장한다. 총 몇 바이트인가?
+  choices:
+  - '4'
+  - '16'
+  - '8'
+  answer: 2
+  explanation: 코드 4바이트에 공통 값 4바이트를 한 번 더한다.
+  source:
+    quote: 간격을 별도 4바이트 실수 하나로 저장
+- id: ch36-e03
+  rev: 1
+  placement: end
+  section: 36-2
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 다음 코드가 출력하는 1의 개수는?
+  code: print(sum(c / 10 >= 0.5 for c in [4, 5, 6]))
+  choices:
+  - '2'
+  - '1'
+  - '3'
+  answer: 0
+  explanation: 5와 6만 조건을 만족한다. 5도 포함한다.
+  source:
+    quote: 0.47은 0.5로 복원된다
+- id: ch36-e04
+  rev: 1
+  placement: end
+  section: 36-3
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 초안 첫 토큰을 교체해도 뒤의 예측을 무조건 재사용할 수 있다.
+  answer: false
+  explanation: 뒤의 예측은 교체 전 토큰에 의존한다.
+  source:
+    quote: 바뀐 토큰을 반영하지 않은 문맥
+- id: ch36-e05
+  rev: 1
+  placement: end
+  section: 36-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 초안이 0.8, 목표가 0.2를 부여한 토큰을 제안했다. 수락 확률을 소수로 쓰자.
+  answer:
+  - '0.25'
+  - '.25'
+  explanation: 목표를 초안으로 나누면 0.25다.
+  source:
+    quote: min(1, p(x)/q(x))
+- id: ch36-e06
+  rev: 1
+  placement: end
+  section: 36-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 출력 분포를 보존하면 독립적으로 생성한 두 문장도 언제나 같다.
+  answer: false
+  explanation: 같은 확률로 뽑아도 표본은 다를 수 있다.
+  source:
+    quote: 두 문장이 매번 같을 필요는 없다
+- id: ch36-e07
+  rev: 1
+  placement: end
+  section: 36-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 표 데이터 바이트만으로 알 수 있는 값은?
+  choices:
+  - 전체 프로세스 메모리
+  - 확률표 데이터 크기
+  - 응답 지연
+  answer: 1
+  explanation: 임시 목록과 캐시, 실행 시간은 별도 측정이 필요하다.
+  source:
+    quote: 임시 목록과 KV 캐시는 이 숫자에 들어 있지 않다
+- id: ch36-e08
+  rev: 1
+  placement: end
+  section: 36-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 교사와 출력이 항상 같으면 정답률이 100%다.
+  answer: false
+  explanation: 교사의 오류도 그대로 재현할 수 있다.
+  source:
+    quote: 교사와 같은 답도 실제로 틀릴 수 있다

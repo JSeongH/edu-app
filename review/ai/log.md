@@ -355,3 +355,38 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | notebooks/ai/steps/ch35_검증_가능한_보상과_추론_GRPO.py | 47f0766244946624 |
 | site/public/notebooks/ai/문제/ch35_검증_가능한_보상과_추론_GRPO.ipynb | d8f2b59a1cbb514d |
 | site/public/notebooks/ai/해설/ch35_검증_가능한_보상과_추론_GRPO.ipynb | c1bdae300d4c7811 |
+
+## 2026-12-19 · 36장 증류·양자화·추측 디코딩
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 이진 토큰 확률표를 사용한 CPU 실습이다.
+
+- Windows AMD64 Family 23 Model 113, Python 3.12.10, 네 문맥 × 32토큰. 준비 실행 후 100회씩 7묶음의 중앙값을 1회로 환산했다. 교사 48.3, 학생 49.6, 양자화 학생 48.1, 초안 길이 1·2·4에서 각각 229.4·167.2·239.1μs였다. 순차 검증이므로 GPU 병렬 실행에 일반화할 수 없다.
+- 표 데이터는 각각 16·8·2바이트, 교사와 학생 동시 사용은 24바이트였다. 교사와 전체 출력이 같은 문맥은 학생과 양자화 학생 각각 0개, 추측 생성은 세 설정 모두 4개였다.
+- 본문 출력 3개, 퀴즈 18문항, 용어 검사 통과. 해설 실행과 문제지 빈칸 10개 검출 확인.
+- 사이트 188페이지 빌드 통과. 일반·인쇄 HTML에서 각각 문항 ID 18개 확인. 브라우저 상호작용은 미검사.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch36_증류_양자화_추측_디코딩.md | f8596828ac2e2638 |
+| content/ai/quiz/ch36.yaml | 23791bacc0932280 |
+| notebooks/ai/steps/ch36_증류_양자화_추측_디코딩.py | 4b010e7d6ef746b0 |
+| site/public/notebooks/ai/문제/ch36_증류_양자화_추측_디코딩.ipynb | d2267dd3d677b46f |
+| site/public/notebooks/ai/해설/ch36_증류_양자화_추측_디코딩.ipynb | 41ab56a33530d2c2 |
+
+## 2026-12-19 · 27장 객체 탐지와 분할, IoU와 NMS
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 직접 만든 좌표와 이진 마스크를 사용했다.
+
+- 본문 출력 3개, 퀴즈 18문항, 용어 검사 통과. 해설 실행과 문제지 빈칸 10개 검출 확인. 0~4의 정수 경계로 만든 양의 넓이 상자 100개를 두 개씩 짝지어 순서 포함 10,000쌍의 IoU를 픽셀 집합 연산과 대조했다.
+- 27·34·35·36장 본문에서 빠진 두 노트북 링크를 추가했다. 네 장 퀴즈 검사, 190페이지 빌드, 일반·인쇄 HTML의 문항 ID 각 18개 확인. Chromium 360px에서 네 장 모두 가로 넘침 없이 문제·해설 파일 8개를 다운로드해 원본 바이트와 대조했다. 아래 본문 해시는 링크 추가 후 기준이다.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch27_객체_탐지와_분할_IoU_NMS.md | 1aee8af2d171f6dc |
+| content/ai/quiz/ch27.yaml | 856690b64a4550ac |
+| notebooks/ai/steps/ch27_객체_탐지와_분할_IoU_NMS.py | 79edaaabf1b3f29c |
+| site/public/notebooks/ai/문제/ch27_객체_탐지와_분할_IoU_NMS.ipynb | f863f045af34c7d3 |
+| site/public/notebooks/ai/해설/ch27_객체_탐지와_분할_IoU_NMS.ipynb | 4282c0fe3c69a606 |
+| content/ai/ch34_SFT와_선호_쌍_보상_모델_DPO.md | 2c5e667b6feef760 |
+| content/ai/ch35_검증_가능한_보상과_추론_GRPO.md | f31d89505cdad401 |
+| content/ai/ch36_증류_양자화_추측_디코딩.md | 844352e5d05ed05b |

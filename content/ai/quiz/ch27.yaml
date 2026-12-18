@@ -1,0 +1,253 @@
+- id: ch27-i01
+  rev: 1
+  placement: inline
+  section: 27-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 같은 종류의 부품이 맞닿아 있다. 각 픽셀이 어느 부품인지까지 알려면?
+  choices:
+  - 이미지 분류
+  - 의미 분할
+  - 개체 분할
+  answer: 2
+  explanation: 분류는 사진 단위이고 의미 분할은 같은 종류의 두 개체를 구별하지 않는다.
+  source:
+    quote: 개체 분할은 부품별 마스크를 따로 낸다
+- id: ch27-i02
+  rev: 1
+  placement: inline
+  section: 27-1
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 점수가 0.95인 상자는 반드시 물체 면적의 95%를 덮는다.
+  answer: false
+  explanation: 후보 순위를 정하는 값만으로 면적을 알 수 없다.
+  source:
+    quote: 점수는 후보를 정렬할 때 사용한다
+- id: ch27-i03
+  rev: 1
+  placement: inline
+  section: 27-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 상자 (2, 1, 6, 4)의 넓이는 몇 칸인가?
+  answer:
+  - '12'
+  explanation: 폭 4와 높이 3을 곱한다.
+  source:
+    quote: 오른쪽과 아래 경계는 포함하지 않는다
+- id: ch27-i04
+  rev: 1
+  placement: inline
+  section: 27-2
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 넓이가 각각 9인 두 상자의 교집합이 3이면 IoU는?
+  choices:
+  - 3/18
+  - 3/15
+  - 3/9
+  answer: 1
+  explanation: 합집합은 18에서 3을 뺀 15다. 3을 15로 나눈다.
+  source:
+    quote: 가운데를 두 번 세므로 한 번 뺀다
+- id: ch27-i05
+  rev: 1
+  placement: inline
+  section: 27-3
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 임계값 0.4에서 A가 먼저 남아 B를 제거했다. B와 C의 중첩 때문에 C도 제거해야 한다.
+  answer: false
+  explanation: 남겨 둔 A와 C의 IoU는 0.2다.
+  source:
+    quote: 이미 탈락한 B는 C를 지울 수 없다
+- id: ch27-i06
+  rev: 1
+  placement: inline
+  section: 27-3
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 같은 클래스이고 IoU가 0.5인 두 후보만 있다. 임계값 0.5에서 남는 개수는?
+  answer:
+  - '2'
+  explanation: 초과할 때만 제거하므로 둘 다 남는다.
+  source:
+    quote: IoU가 임계값을 초과할 때 제거한다
+- id: ch27-i07
+  rev: 1
+  placement: inline
+  section: 27-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 정답이 두 개이고 예측 B 하나만 정답 하나에 연결됐다. 재현율은?
+  choices:
+  - 1/2
+  - '1'
+  - '0'
+  answer: 0
+  explanation: 찾은 정답 하나를 전체 정답 두 개로 나눈다. 정밀도는 1이다.
+  source:
+    quote: 정답 상자가 A와 C 두 개
+- id: ch27-i08
+  rev: 1
+  placement: inline
+  section: 27-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 정답 하나와 예측 둘의 IoU가 각각 1이면 그 정답으로 두 예측을 모두 맞았다고 셀 수 있다.
+  answer: false
+  explanation: 먼저 연결된 정답은 사용된 상태다.
+  source:
+    quote: 정답 하나에는 예측 하나만 연결한다
+- id: ch27-i09
+  rev: 1
+  placement: inline
+  section: 27-5
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: 금속의 교집합이 4칸이고 오탐과 누락이 각 1칸이다. 금속 IoU의 분모는?
+  answer:
+  - '6'
+  explanation: 공통 금속에 오탐과 누락을 한 번씩 더한다.
+  source:
+    quote: 한쪽에라도 금속인 칸은 6칸
+- id: ch27-i10
+  rev: 1
+  placement: inline
+  section: 27-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 정답과 예측의 최소 상자가 같으면 두 마스크도 동일하다.
+  answer: false
+  explanation: 같은 상자 안에서 금속인 위치가 달라질 수 있다.
+  source:
+    quote: 상자 IoU는 1이다
+- id: ch27-e01
+  rev: 1
+  placement: end
+  section: 27-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 사진 속 부품마다 종류와 직사각형 위치만 제출하는 과제는?
+  choices:
+  - 이미지 분류
+  - 객체 탐지
+  - 의미 분할
+  answer: 1
+  explanation: 탐지가 상자를 반환한다. 사진 분류는 위치 정보가 없고 의미 분할은 픽셀을 분류한다.
+  source:
+    quote: 부품마다 종류와 직사각형 상자 하나
+- id: ch27-e02
+  rev: 1
+  placement: end
+  section: 27-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 경계만 맞닿고 내부가 겹치지 않는 두 양의 넓이 상자의 IoU는?
+  answer:
+  - '0'
+  - '0.0'
+  explanation: 교집합 넓이가 0이다.
+  source:
+    quote: 교집합을 합집합으로 나눈 값
+- id: ch27-e03
+  rev: 1
+  placement: end
+  section: 27-2
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 각 축의 겹친 길이를 따로 제한한다. 출력은?
+  code: 'w, h = -2, -3
+
+    print(max(0,w)*max(0,h))'
+  choices:
+  - '6'
+  - '-6'
+  - '0'
+  answer: 2
+  explanation: 두 길이 모두 0으로 제한한다. 그대로 곱하면 잘못된 넓이 6이 나온다.
+  source:
+    quote: 가로와 세로를 각각 제한해야 한다
+- id: ch27-e04
+  rev: 1
+  placement: end
+  section: 27-3
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 본문에서 B의 점수를 0.99로 올리고 임계값을 0.4로 두면 어떤 후보가 남는가?
+  choices:
+  - B만
+  - A와 C
+  - 세 후보 모두
+  answer: 0
+  explanation: B가 두 이웃과 각각 0.5씩 겹치므로 둘 다 제거한다.
+  source:
+    quote: B의 점수를 가장 높이면 양옆 후보가 모두 사라진다
+- id: ch27-e05
+  rev: 1
+  placement: end
+  section: 27-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: NMS를 실행하려면 반드시 정답 상자를 입력해야 한다.
+  answer: false
+  explanation: 예측 상자 사이의 겹침과 후보 점수로 처리한다.
+  source:
+    quote: NMS는 예측끼리 비교한다
+- id: ch27-e06
+  rev: 1
+  placement: end
+  section: 27-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 예측이 3개이고 2개가 정답과 연결되었다. 정밀도를 기약분수로 쓰자.
+  answer:
+  - 2/3
+  explanation: 맞힌 예측 수를 전체 예측 수로 나눈다.
+  source:
+    quote: 정밀도는 2/3
+- id: ch27-e07
+  rev: 1
+  placement: end
+  section: 27-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 정답과 예측 모두에 올바른 배경 20칸을 추가하면 기존 금속 IoU가 올라간다.
+  answer: false
+  explanation: 금속의 교집합과 합집합은 그대로다.
+  source:
+    quote: 금속 IoU는 그대로다
+- id: ch27-e08
+  rev: 1
+  placement: end
+  section: 27-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 정답과 예측 모두 금속이 없는 경우 이 실습의 반환값은?
+  choices:
+  - '0'
+  - '1'
+  - None
+  answer: 2
+  explanation: 분모가 0이므로 점수 계산을 보류한다. 0점이나 1점으로 정하지 않았다.
+  source:
+    quote: 점수를 계산하지 않고 None을 반환한다
