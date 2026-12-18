@@ -390,3 +390,18 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | content/ai/ch34_SFT와_선호_쌍_보상_모델_DPO.md | 2c5e667b6feef760 |
 | content/ai/ch35_검증_가능한_보상과_추론_GRPO.md | f31d89505cdad401 |
 | content/ai/ch36_증류_양자화_추측_디코딩.md | 844352e5d05ed05b |
+
+## 2026-12-19 · 28장 ViT와 자기지도 표현
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 직접 구성한 이진 이미지에 고정 필터와 패치 투영을 적용했다. 가린 패치의 합은 선형 예측기로 학습했다. 실제 CNN과 ViT를 훈련하거나 성능을 비교하지 않았다.
+
+- 본문 출력 4개, 퀴즈 18문항, 용어 검사 통과. 해설 실행과 문제지 빈칸 10개 검출 확인. 4×4 이진 이미지 65,536개에서 패치 순서와 합, 경계 특징을 NumPy 배열 재배치와 차분으로 검산했다.
+- 사이트 192페이지 빌드 통과. 일반·인쇄 HTML에서 문항 ID 각 18개 확인. Chromium 360px와 1280px에서 가로 넘침이 없었다. 문제와 해설을 다운로드해 원본 바이트와 대조했다.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch28_ViT와_자기지도_표현.md | 04ddbe718d6c31aa |
+| content/ai/quiz/ch28.yaml | cffe6755a067b2b1 |
+| notebooks/ai/steps/ch28_ViT와_자기지도_표현.py | c79916341b7965aa |
+| site/public/notebooks/ai/문제/ch28_ViT와_자기지도_표현.ipynb | 837631c67a9b5eb7 |
+| site/public/notebooks/ai/해설/ch28_ViT와_자기지도_표현.ipynb | 8dfeb09e8e0ea0d5 |

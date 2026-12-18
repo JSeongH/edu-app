@@ -5,7 +5,7 @@ export const parts = [
 	{ name: '3부 딥러닝', chapters: [10, 11, 12, 13, 14, 15] },
 	{ name: '4부 LLM 활용', chapters: [16, 17, 18, 19] },
 	{ name: '5부 강화학습', chapters: [20, 21, 22, 23, 24, 25, 26] },
-	{ name: '6부 이미지 생성과 이해', chapters: [27] },
+	{ name: '6부 이미지 생성과 이해', chapters: [27, 28] },
 	{ name: '7부 언어 모델 심화', chapters: [32, 33, 34, 35, 36] },
 	{ name: '8부 도구를 쓰는 학습 도우미', chapters: [37, 38, 39, 40, 41] },
 ];
@@ -39,6 +39,7 @@ export const plannedTitles: Record<number, string> = {
 	25: '정책 경사와 Actor-Critic',
 	26: 'PPO와 보상 설계',
 	27: '객체 탐지와 분할, IoU와 NMS',
+	28: 'ViT와 자기지도 표현',
 	32: 'RoPE·GQA·KV 캐시·MoE',
 	33: '토크나이저·정제·작은 언어 모델 사전학습',
 	34: 'SFT와 선호 쌍, 보상 모델, DPO',
