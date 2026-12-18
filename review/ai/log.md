@@ -325,3 +325,18 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | notebooks/ai/steps/ch33_토크나이저_정제_작은_언어_모델_사전학습.py | 25d4289616419c66 |
 | site/public/notebooks/ai/문제/ch33_토크나이저_정제_작은_언어_모델_사전학습.ipynb | bb14bd4fdef88c29 |
 | site/public/notebooks/ai/해설/ch33_토크나이저_정제_작은_언어_모델_사전학습.ipynb | d4446b19a3f1c701 |
+
+## 2026-12-19 · 34장 SFT와 선호 쌍, 보상 모델, DPO
+
+Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 있다. 가상 방송 자료와 세 모델의 가정한 응답 확률을 사용했다. 실제 모델 훈련은 수행하지 않았다.
+
+- 본문 출력 3개, 퀴즈 18문항, 용어 검사 통과. 해설 실행과 문제지 빈칸 10개 검출 확인.
+- 사이트 184페이지 빌드 통과. 일반·인쇄 HTML에서 각각 문항 ID 18개와 수식 렌더링을 확인했다. 브라우저 상호작용은 미검사.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch34_SFT와_선호_쌍_보상_모델_DPO.md | 9a85ab9167423396 |
+| content/ai/quiz/ch34.yaml | 3c97fcb46a938ae4 |
+| notebooks/ai/steps/ch34_SFT와_선호_쌍_보상_모델_DPO.py | 3c5a7c12984f98b3 |
+| site/public/notebooks/ai/문제/ch34_SFT와_선호_쌍_보상_모델_DPO.ipynb | 4a4e1aac8374ae67 |
+| site/public/notebooks/ai/해설/ch34_SFT와_선호_쌍_보상_모델_DPO.ipynb | 3cf4d4727b4f272e |
