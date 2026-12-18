@@ -1,0 +1,244 @@
+- id: ch33-i01
+  rev: 1
+  placement: inline
+  section: 33-1
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "‘가람 빨강 정지’를 이 장의 공백 기준 토크나이저로 나누면 몇 토큰인가?"
+  answer: ["3","3개","3토큰"]
+  explanation: "가람, 빨강, 정지 세 단어다. 음절 수나 UTF-8 바이트 수와 구별한다."
+  source:
+    quote: "공백을 경계로 나누면 세 토큰이다"
+
+- id: ch33-i02
+  rev: 1
+  placement: inline
+  section: 33-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "공백을 더 넣은 E의 복사본 네 건이 훈련 자료에 있다. 이 장의 정제 후 원래 E와 중복되는 문서는 몇 건인가?"
+  answer: ["4","4건","4개"]
+  explanation: "앞뒤 공백과 연속된 공백의 차이가 없어져 네 건 모두 일치한다."
+  source:
+    quote: "혼입 조건에서 E의 네 건이 모두 발견된다"
+
+- id: ch33-i03
+  rev: 1
+  placement: inline
+  section: 33-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "정제 후 문자열이 정확히 같은 경우만 찾아도 문장의 일부를 바꿔 쓴 모든 복사본을 검출할 수 있다."
+  answer: false
+  explanation: "공백 이외의 단어가 바뀌면 정제한 문자열이 서로 다를 수 있다."
+  source:
+    quote: "단어를 바꿔 쓴 문서나 일부만 복사한 문서까지 찾을 수 없다"
+
+- id: ch33-i04
+  rev: 1
+  placement: inline
+  section: 33-3
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: "특수 토큰 없이 세 토큰 문서 여덟 건에서 문서 내부의 다음 토큰 쌍만 만들었다. 몇 쌍인가?"
+  choices: ["23","16","24"]
+  answer: 1
+  explanation: "문서마다 두 쌍이라 16쌍이다. 23쌍은 경계를 넘은 결과이고 24개는 토큰 수다."
+  source:
+    quote: "여덟 문서에서 총 16쌍이 나온다"
+
+- id: ch33-i05
+  rev: 1
+  placement: inline
+  section: 33-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "후보가 12개이고 모든 점수가 0이다. 균등 예측의 퍼플렉시티는?"
+  choices: ["1/12","2.4849","12"]
+  answer: 2
+  explanation: "평균 손실 ln 12에 지수 함수를 적용해 12를 얻는다. 1/12는 확률이고 2.4849는 손실이다."
+  source:
+    quote: "퍼플렉시티는 12다"
+
+- id: ch33-i06
+  rev: 1
+  placement: inline
+  section: 33-4
+  objective: 3
+  type: ox
+  difficulty: 1
+  prompt: "‘가람 초록’ 다음의 동작을 예측할 때 이 실습의 바이그램 모델은 가람과 초록을 함께 입력으로 쓴다."
+  answer: false
+  explanation: "직전 토큰인 초록에 해당하는 한 행만 읽는다."
+  source:
+    quote: "표는 ‘초록’ 행만 본다"
+
+- id: ch33-i07
+  rev: 1
+  placement: inline
+  section: 33-5
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "학습률 1, 현재 점수 0, 기울기 −5/96이다. 경사하강법으로 한 번 갱신한 점수는?"
+  choices: ["5/96","−5/96","1/12"]
+  answer: 0
+  explanation: "0에서 음의 기울기를 빼면 5/96이다. −5/96은 기울기 자체이고 1/12는 갱신 전 확률이다."
+  source:
+    quote: "빨강 열은 0에서 5/96으로 오른다"
+
+- id: ch33-i08
+  rev: 1
+  placement: inline
+  section: 33-6
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "160회 뒤 혼입 모델이 E에서 더 낮은 손실을 냈다. 두 모델이 모두 처음 본 H에서는 어떤가?"
+  choices: ["분리 모델이 더 낮다","둘이 같다","혼입 모델이 더 낮다"]
+  answer: 1
+  explanation: "두 조건 모두 2.3071이다. E에서 나타난 우열이 H에서는 관찰되지 않는다."
+  source:
+    quote: "두 모델이 공통으로 처음 보는 H에서는 손실이 같다"
+
+- id: ch33-i09
+  rev: 1
+  placement: inline
+  section: 33-6
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "H 손실을 보고 학습 횟수를 선택했다면 H는 모델 선택에 영향을 주지 않은 최종 평가 자료로 남는다."
+  answer: false
+  explanation: "설정을 선택할 때 본 자료이므로 새 평가 자료가 필요하다."
+  source:
+    quote: "H는 학습 설정을 선택하는 데 쓰인 자료가 된다"
+
+- id: ch33-i10
+  rev: 1
+  placement: inline
+  section: 33-7
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "160회 뒤 E 손실 차이를 만든 예측 위치는?"
+  choices: ["역 → 색","색 → 동작","동작 → 다음 문서의 역"]
+  answer: 0
+  explanation: "역과 색의 훈련 조합은 다르고 색과 동작 규칙은 같다. 문서 사이 전이는 학습하지 않았다."
+  source:
+    quote: "초록 → 출발은 어느 조건에서나 같은 규칙으로 등장한다"
+
+- id: ch33-e01
+  rev: 1
+  placement: end
+  section: 33-1
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: "이 장의 어휘에서 ID가 8인 단어는 ID가 4인 단어보다 의미상 두 배 크다."
+  answer: false
+  explanation: "정렬 후 붙인 번호는 단어를 찾는 인덱스다. 숫자의 비율은 의미의 비율을 나타내지 않는다."
+  source:
+    quote: "토크나이저가 정한 번호는 표에서 어느 행을 읽을지 가리킨다"
+
+- id: ch33-e02
+  rev: 1
+  placement: end
+  section: 33-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "훈련 부분에서만 어휘를 배워야 한다. 다음 중 그 조건을 만족하는 것은?"
+  choices: ["평가 문서까지 합쳐 어휘 생성","평가 중 모르는 단어에 새 번호 부여","훈련 문서로 어휘 생성 후 고정"]
+  answer: 2
+  explanation: "훈련 문서로 어휘를 확정한다. 평가 문서를 합치거나 평가 중 새 번호를 추가하면 평가 자료가 어휘 구성에 관여한다."
+  source:
+    quote: "어휘나 병합 규칙을 자료에서 배운다면 훈련 부분에서만 배운다"
+
+- id: ch33-e03
+  rev: 1
+  placement: end
+  section: 33-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드는 각 문서 안에서만 예측 쌍을 만든다. 출력은?"
+  code: |
+    docs = [[1, 2, 3], [4, 5]]
+    print(sum(len(list(zip(d, d[1:]))) for d in docs))
+  choices: ["4","3","5"]
+  answer: 1
+  explanation: "첫 문서 두 쌍과 둘째 문서 한 쌍을 더한다. 4는 문서를 이어 붙인 경우이고 5는 전체 토큰 수다."
+  source:
+    quote: "세 토큰 문서 한 건에서 두 쌍이 나온다"
+
+- id: ch33-e04
+  rev: 1
+  placement: end
+  section: 33-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "어휘가 12개이며 모든 입력과 다음 단어 후보에 점수를 하나씩 둔다. 학습할 점수는 총 몇 개인가?"
+  answer: ["144","144개"]
+  explanation: "입력 12개에 각각 12개 열을 둔다. 12×12=144다."
+  source:
+    quote: "총 12 × 12 = 144개 점수를 학습한다"
+
+- id: ch33-e05
+  rev: 1
+  placement: end
+  section: 33-5
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "전체 16쌍의 평균 손실을 구한다. 가람이 입력인 두 쌍에서 기울기 기여분을 합한 뒤 나눌 수는?"
+  answer: ["16"]
+  explanation: "나머지 14쌍의 해당 행 기여분은 0이지만 전체 평균의 분모에는 포함된다."
+  source:
+    quote: "전체 묶음의 평균 손실을 쓰므로 마지막에 16으로 나눈다"
+
+- id: ch33-e06
+  rev: 1
+  placement: end
+  section: 33-6
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "40회에서 160회로 늘리니 훈련 손실이 줄었다. 이 실습에서 H의 손실도 줄었는가?"
+  answer: false
+  explanation: "H는 두 조건 모두 1.7506에서 2.3071로 올랐다. 훈련 손실만으로 새 문서의 결과를 알 수 없다."
+  source:
+    quote: "훈련 손실은 내려갔지만 H 손실은 올라갔다"
+
+- id: ch33-e07
+  rev: 1
+  placement: end
+  section: 33-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "역 → 색이 2쌍이고 색 → 동작이 6쌍이라면 두 위치별 평균 손실을 어떻게 합쳐 전체 쌍의 평균을 구할까?"
+  choices: ["두 평균의 단순 평균","첫 위치의 평균만 사용","2와 6을 가중치로 사용"]
+  answer: 2
+  explanation: "각 평균에 쌍 수를 곱해 더한 뒤 8로 나눈다. 단순 평균은 두 위치의 비중을 같게 하고, 첫 위치만 쓰면 여섯 쌍을 빠뜨린다."
+  source:
+    quote: "위치별 쌍 수가 달라질 수 있으므로 단순 평균을 쓰기 전에 분모부터 확인한다"
+
+- id: ch33-e08
+  rev: 1
+  placement: end
+  section: 33-7
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "분리 모델이 가람과 초록을 각각 본 적이 있으면 가람 → 초록 쌍도 반드시 훈련에 있었다."
+  answer: false
+  explanation: "두 단어가 각각 어휘에 있어도 이웃한 적은 없을 수 있다. 분리 조건에서 가람 뒤에는 빨강과 노랑만 있었다."
+  source:
+    quote: "분리 모델은 가람 다음에 빨강과 노랑만 봤다"
