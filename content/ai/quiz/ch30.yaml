@@ -1,0 +1,213 @@
+- id: ch30-i01
+  rev: 1
+  placement: inline
+  section: 30-1
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: '원본 3, 잡음 1, a = 0.6, b = 0.8일 때 y는?'
+  answer: ['2.6']
+  explanation: '1.8과 0.8을 더한다.'
+  source:
+    quote: '원본 계수 a를 줄이고 잡음 계수 b를 키운다'
+- id: ch30-i02
+  rev: 1
+  placement: inline
+  section: 30-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: '잡음을 예측하는 훈련에서 정답은 어디서 얻는가?'
+  choices: ["모델의 직전 출력","직접 뽑은 잡음","사진의 분류 라벨"]
+  answer: 1
+  explanation: '훈련자가 직접 난수를 뽑으므로 섞은 값을 안다.'
+  source:
+    quote: '실제로 섞은 잡음의 제곱 오차'
+- id: ch30-i03
+  rev: 1
+  placement: inline
+  section: 30-2
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 'a가 0일 때 관측값에서 원본을 유일하게 복구할 수 있다.'
+  answer: false
+  explanation: '원본 항이 사라지고 잡음만 남는다.'
+  source:
+    quote: '그때의 y에는 원본 정보가 없다'
+- id: ch30-i04
+  rev: 1
+  placement: inline
+  section: 30-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '두 원본의 가능성이 같고 0으로 추정하면 평균 제곱 오차는?'
+  answer: ['9']
+  explanation: '양쪽 모두 차이의 절댓값이 3이다.'
+  source:
+    quote: '평균 제곱 오차를 가장 작게 하는 답은 0'
+- id: ch30-i05
+  rev: 1
+  placement: inline
+  section: 30-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '오른쪽 확률이 0.75일 때 조건부 평균은?'
+  answer: ['1.5']
+  explanation: '3×0.75 − 3×0.25를 계산한다.'
+  source:
+    quote: '두 후보의 가중평균'
+- id: ch30-i06
+  rev: 1
+  placement: inline
+  section: 30-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: '32×32 격자에 채널이 4개면 스칼라 수는?'
+  answer: ['4096']
+  explanation: '1024칸에 네 채널을 곱한다.'
+  source:
+    quote: '한 상태의 스칼라 수'
+- id: ch30-i07
+  rev: 1
+  placement: inline
+  section: 30-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: '좌표 수가 48분의 1이면 실행 시간도 정확히 48분의 1이다.'
+  answer: false
+  explanation: '디코더와 모델 내부 연산도 시간을 쓴다.'
+  source:
+    quote: '모델 구조와 디코더 비용도 영향을 준다'
+- id: ch30-i08
+  rev: 1
+  placement: inline
+  section: 30-5
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: '시작 위치 2에서 −3까지 한 시간 단위 동안 직선으로 움직일 때 목표 속도는?'
+  answer: ['-5']
+  explanation: '도착점에서 시작점을 뺀다.'
+  source:
+    quote: '목표 속도는 4다'
+- id: ch30-i09
+  rev: 1
+  placement: inline
+  section: 30-5
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: '속도 2t를 두 구간으로 왼쪽 끝에서 평가한다. 시작이 0이면 도착점은?'
+  answer: ['0.5']
+  explanation: '속도 0과 1에 각각 0.5를 곱해 더한다.'
+  source:
+    quote: '각 구간의 왼쪽 끝 속도를 쓴다'
+- id: ch30-e01
+  rev: 1
+  placement: end
+  section: 30-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 'a = 0, b = 1일 때 관측값과 항상 같은 것은?'
+  choices: ["원본","원본과 잡음의 합","잡음"]
+  answer: 2
+  explanation: '원본 항은 0이고 잡음의 계수는 1이다.'
+  source:
+    quote: '원본 계수 a를 줄이고 잡음 계수 b를 키운다'
+- id: ch30-e02
+  rev: 1
+  placement: end
+  section: 30-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 'a = 0.2, b = 0.98로 근사할 때 잡음 예측 오차의 절댓값은 원본 추정에서 약 몇 배가 되는가?'
+  answer: ['4.9']
+  explanation: '0.98을 0.2로 나눈다.'
+  source:
+    quote: '잡음 예측 오차의 절댓값은 b/a배'
+- id: ch30-e03
+  rev: 1
+  placement: end
+  section: 30-2
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: '제곱 오차가 가장 작은 추정값은 반드시 훈련 후보 중 하나다.'
+  answer: false
+  explanation: '양쪽 가능성이 같을 때 중간값 0은 원본 후보에 없다.'
+  source:
+    quote: '훈련 사진 중 0은 한 장도 없다'
+- id: ch30-e04
+  rev: 1
+  placement: end
+  section: 30-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '오른쪽 확률 0.6, 균등 난수 0.7일 때 본문의 규칙으로 뽑은 값은?'
+  answer: ['-3']
+  explanation: '난수가 확률보다 크므로 왼쪽 후보를 고른다.'
+  source:
+    quote: '난수가 p보다 작으면 3'
+- id: ch30-e05
+  rev: 1
+  placement: end
+  section: 30-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: '잠재 확산에서 완성한 잠재 표현을 사진으로 바꾸는 것은?'
+  choices: ["디코더","인코더","시간 간격"]
+  answer: 0
+  explanation: '디코더가 잠재값을 이미지로 복원한다.'
+  source:
+    quote: '마지막에 디코더로 사진을 만든다'
+- id: ch30-e06
+  rev: 1
+  placement: end
+  section: 30-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: '한 단계에 두 번 모델을 평가하면 15단계의 모델 호출 수는?'
+  answer: ['30']
+  explanation: '15에 2를 곱한다.'
+  source:
+    quote: '20단계에 40회가 든다'
+- id: ch30-e07
+  rev: 1
+  placement: end
+  section: 30-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: '직선 훈련 쌍을 사용하면 생성 경로도 항상 직선이다.'
+  answer: false
+  explanation: '여러 경로가 만나면 조건부 평균 속도의 방향이 달라질 수 있다.'
+  source:
+    quote: '학습한 경로는 휠 수 있다'
+- id: ch30-e08
+  rev: 1
+  placement: end
+  section: 30-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: '다음 오일러 계산의 출력은?'
+  code: |
+    s = 0
+    for i in range(4):
+        s += 2 * (i / 4) / 4
+    print(s)
+  choices: ["1.0","0.75","1.25"]
+  answer: 1
+  explanation: '왼쪽 끝에서 평가한 속도 0, 0.5, 1, 1.5의 합을 4로 나눈다.'
+  source:
+    quote: '각 구간의 왼쪽 끝 속도를 쓴다'
