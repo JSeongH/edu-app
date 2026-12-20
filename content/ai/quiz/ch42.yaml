@@ -1,0 +1,201 @@
+- id: ch42-i01
+  rev: 1
+  placement: inline
+  section: 42-1
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: '일요일 마감 때 월요일 예측에 사용할 수 있는 것은?'
+  choices: ["월요일 실제 방문자 수","일요일까지의 7일 평균","월요일 마감 재고"]
+  answer: 1
+  explanation: '일요일 실적은 마감 때 확정된다.'
+  source:
+    quote: '일요일까지의 7일 평균은 쓸 수 있다'
+- id: ch42-i02
+  rev: 1
+  placement: inline
+  section: 42-1
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: '예측 대상일의 실제 판매량까지 평균에 넣으면 누수가 생긴다.'
+  answer: true
+  explanation: '정답의 일부가 입력이 된다.'
+  source:
+    quote: '정답의 일부가 입력에 들어간다'
+- id: ch42-i03
+  rev: 1
+  placement: inline
+  section: 42-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '지난주 월요일 22개, 어제 7개였다. 월요일의 주간 계절 기준선은 몇 개인가?'
+  answer: ['22']
+  explanation: '지난주 월요일을 가져온다.'
+  source:
+    quote: '지난주 같은 요일의 값을 그대로 쓴다'
+- id: ch42-i04
+  rev: 1
+  placement: inline
+  section: 42-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '두 주 전 20개, 지난주 22개라면 같은 증가분을 반영한 예측은 몇 개인가?'
+  answer: ['24']
+  explanation: '22에 증가분 2를 더한다.'
+  source:
+    quote: '22 + (22 − 20) = 24개'
+- id: ch42-i05
+  rev: 1
+  placement: inline
+  section: 42-3
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: '7일 동안 절대 오차 합이 21개다. MAE는 몇 개인가?'
+  answer: ['3']
+  explanation: '21을 평가 날짜 수 7로 나눈다.'
+  source:
+    quote: '평균 절대 오차(MAE)'
+- id: ch42-i06
+  rev: 1
+  placement: inline
+  section: 42-3
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: '매일 마감 뒤 다음 날을 예측한다면 화요일 예측에 월요일 실적을 쓸 수 있다.'
+  answer: true
+  explanation: '월요일 마감 이후에는 이미 관측한 값이다.'
+  source:
+    quote: '화요일을 예측할 때는 월요일 실적을 이미 안다'
+- id: ch42-i07
+  rev: 1
+  placement: inline
+  section: 42-4
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: '지난 두 월요일에 22개와 24개가 차례로 팔렸다. 이번에 24개가 팔렸다면 증가분 규칙은 몇 개를 초과 예측했는가?'
+  answer: ['2']
+  explanation: '26개를 예상해 실제보다 2개 많다.'
+  source:
+    quote: '매일 2개씩 과대 예측했다'
+- id: ch42-i08
+  rev: 1
+  placement: inline
+  section: 42-4
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: '시험 결과를 보고 규칙을 고쳤다. 새 규칙을 독립적으로 평가하려면?'
+  choices: ["새 기간을 확보한다","같은 시험 날짜를 섞는다","시험 점수가 낮은 날만 뺀다"]
+  answer: 0
+  explanation: '이미 본 시험 자료는 규칙 선택에 관여했다.'
+  source:
+    quote: '이후의 새 구간이 필요하다'
+- id: ch42-e01
+  rev: 1
+  placement: end
+  section: 42-1
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: '내일의 요일은 미래 날짜의 정보이므로 항상 누수다.'
+  answer: false
+  explanation: '예측할 때 이미 정해져 있는 정보다.'
+  source:
+    quote: '월요일의 요일과 미리 확정된 행사 일정은 안다'
+- id: ch42-e02
+  rev: 1
+  placement: end
+  section: 42-2
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '주기가 7일일 때 증가분 후보에 필요한 최소 연속 기록은 며칠인가?'
+  answer: ['14']
+  explanation: '두 주기 전까지 봐야 한다.'
+  source:
+    quote: '최소 14일의 기록이 필요하다'
+- id: ch42-e03
+  rev: 1
+  placement: end
+  section: 42-2
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: '하루치 행을 삭제한 뒤 일곱 행 전을 가져올 때 생길 수 있는 문제는?'
+  choices: ["모든 판매량이 0이 된다","다른 요일의 값이 선택된다","주기가 자동 조정된다"]
+  answer: 1
+  explanation: '관측 행 수와 경과 일수가 달라진다.'
+  source:
+    quote: '일곱 행 전이 일주일 전과 다를 수 있다'
+- id: ch42-e04
+  rev: 1
+  placement: end
+  section: 42-3
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: '일요일에 다음 주 주문 전체를 확정한다. 수요일 예측에 다음 주 월요일 실제 판매량을 쓸 수 있다.'
+  answer: false
+  explanation: '주문 시점에는 아직 월요일을 관측하지 못했다.'
+  source:
+    quote: '수요일 예측에도 일요일까지의 기록만 쓸 수 있다'
+- id: ch42-e05
+  rev: 1
+  placement: end
+  section: 42-3
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: '실제 값은 10과 20이고 예측은 8과 24다. MAE는?'
+  answer: ['3']
+  explanation: '절대 오차 2와 4의 평균이다.'
+  source:
+    quote: '차이에 절댓값을 씌운 뒤 평균한 값'
+- id: ch42-e06
+  rev: 1
+  placement: end
+  section: 42-4
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: '같은 MAE를 보인 두 규칙 중 과대 예측 경향을 살필 때 추가할 지표는?'
+  choices: ["평가 일수","예측 요일 수","부호 있는 오차의 평균"]
+  answer: 2
+  explanation: '예측에서 실제를 뺀 값의 부호가 방향을 알려 준다.'
+  source:
+    quote: '부호 있는 오차도 살펴보자'
+- id: ch42-e07
+  rev: 1
+  placement: end
+  section: 42-4
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: '매주 같은 요일에 2개씩 늘다가 이번 주에는 전주와 같았다. 가장 정확한 규칙은?'
+  choices: ["지난주 같은 요일 값","지난주 값에 2 더하기","지난주 값에서 2 빼기"]
+  answer: 0
+  explanation: '직전 주와 같으므로 기준선의 오차가 0이다.'
+  source:
+    quote: '주마다 이어지던 증가가 멈췄다'
+- id: ch42-e08
+  rev: 1
+  placement: end
+  section: 42-2
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: '주기 3인 아래 코드에서 증가분을 반영한 출력은?'
+  code: |
+    history = [5, 6, 7, 8, 9, 10]
+    print(history[-3] + (history[-3] - history[-6]))
+  choices: ["8","11","3"]
+  answer: 1
+  explanation: '지난 값 8에 8과 5의 차이 3을 더한다.'
+  source:
+    quote: '지난 두 주의 같은 요일을 비교한다'
