@@ -1,0 +1,201 @@
+- id: ch29-i01
+  rev: 1
+  placement: inline
+  section: 29-1
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: '[7, 1]의 잠재값은?'
+  answer: ['3']
+  explanation: '차이 6을 2로 나눈다.'
+  source:
+    quote: '왼쪽 값에서 오른쪽 값을 빼고 2로 나눈다'
+- id: ch29-i02
+  rev: 1
+  placement: inline
+  section: 29-2
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: '두 훈련 사진을 완벽하게 복원하면 중간 좌표의 사진도 반드시 정상이다.'
+  answer: false
+  explanation: '중간 좌표는 복원 훈련에 쓰이지 않았다.'
+  source:
+    quote: '중간 지점 0을 넣으면 [5, 5]'
+- id: ch29-i03
+  rev: 1
+  placement: inline
+  section: 29-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '평균 3, 분산 4, 잡음 2일 때 z는?'
+  answer: ['7']
+  explanation: '3에 표준편차 2와 잡음 2의 곱을 더한다.'
+  source:
+    quote: '표준편차 σ는 분산의 양의 제곱근이다'
+- id: ch29-i04
+  rev: 1
+  placement: inline
+  section: 29-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '분산을 9배로 하면 같은 잡음에서 중심까지의 거리는 몇 배인가?'
+  answer: ['3']
+  explanation: '거리는 분산의 제곱근에 비례한다.'
+  source:
+    quote: '표준편차 σ는 분산의 양의 제곱근이다'
+- id: ch29-i05
+  rev: 1
+  placement: inline
+  section: 29-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: '원본 없이 생성할 때 z를 뽑는 곳은?'
+  choices: ["사진별 잠재 분포","사전분포","복원 오차 목록"]
+  answer: 1
+  explanation: '사전분포는 사진을 입력하기 전에도 정해져 있다.'
+  source:
+    quote: '사전분포에서 직접 뽑는다'
+- id: ch29-i06
+  rev: 1
+  placement: inline
+  section: 29-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: '분산 1, 평균 2일 때 표준정규분포에 대한 KL은?'
+  answer: ['2']
+  explanation: '평균의 제곱 4를 2로 나눈다.'
+  source:
+    quote: '평균 0, 분산 1이면 KL은 0이다'
+- id: ch29-i07
+  rev: 1
+  placement: inline
+  section: 29-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: '기본 GAN에서 실제와 생성 사진을 구별하도록 학습하는 쪽은?'
+  choices: ["판별자","생성자","VAE 인코더"]
+  answer: 0
+  explanation: '생성자는 사진을 만들고 판별자가 구별한다.'
+  source:
+    quote: '판별자는 실제 사진과 생성 사진을 구분하도록 배운다'
+- id: ch29-e01
+  rev: 1
+  placement: end
+  section: 29-1
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: '[10, 4]를 복원한 두 칸의 평균 제곱 오차는?'
+  answer: ['4']
+  explanation: '[8, 2]로 복원되어 두 칸 모두 오차가 2다.'
+  source:
+    quote: '디코더 출력의 합은 언제나 10'
+- id: ch29-e02
+  rev: 1
+  placement: end
+  section: 29-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: '−3과 3의 정중앙에서 나온 사진은?'
+  choices: ["[8, 2]","[2, 8]","[5, 5]"]
+  answer: 2
+  explanation: 'z가 0이면 두 칸이 모두 5다.'
+  source:
+    quote: '중간 지점 0을 넣으면 [5, 5]'
+- id: ch29-e03
+  rev: 1
+  placement: end
+  section: 29-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: '분산 16을 쓸 때 잡음에 곱할 수는?'
+  answer: ['4']
+  explanation: '표준편차는 16의 제곱근이다.'
+  source:
+    quote: '표준편차 σ는 분산의 양의 제곱근이다'
+- id: ch29-e04
+  rev: 1
+  placement: end
+  section: 29-3
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: '잡음이 0이면 분산을 바꿔도 z는 평균과 같다.'
+  answer: true
+  explanation: '표준편차에 0을 곱하면 0이다.'
+  source:
+    quote: '표준편차 σ는 분산의 양의 제곱근이다'
+- id: ch29-e05
+  rev: 1
+  placement: end
+  section: 29-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: '모든 입력의 잠재 분포가 사전분포와 같으면 복원도 완벽하다.'
+  answer: false
+  explanation: '입력에 따른 차이가 잠재값에 남지 않는다.'
+  source:
+    quote: '어느 사진이 들어왔는지 z로 알아낼 수 없다'
+- id: ch29-e06
+  rev: 1
+  placement: end
+  section: 29-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: '사전분포가 표준정규분포일 때 KL이 0인 조합은?'
+  choices: ["평균 1, 분산 1","평균 0, 분산 1","평균 0, 분산 4"]
+  answer: 1
+  explanation: '평균과 분산이 모두 일치한다.'
+  source:
+    quote: '평균 0, 분산 1이면 KL은 0이다'
+- id: ch29-e07
+  rev: 1
+  placement: end
+  section: 29-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: '두 유형 중 한 유형만 계속 생성할 때 가장 직접적인 확인 방법은?'
+  choices: ["유형별 개수 비교","첫 사진만 검사","생성 시간 측정"]
+  answer: 0
+  explanation: '유형별 빈도에서 누락이 드러난다.'
+  source:
+    quote: '정상 판정 비율과 유형별 개수를 함께'
+- id: ch29-e08
+  rev: 1
+  placement: end
+  section: 29-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: '기본 GAN은 잡음마다 정답 사진을 미리 정해야 한다.'
+  answer: false
+  explanation: '판별자의 출력이 생성자의 학습 신호가 된다.'
+  source:
+    quote: '판별자의 출력에서 학습 신호를 얻는다'
+- id: ch29-e09
+  rev: 1
+  placement: end
+  section: 29-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 다음 코드가 출력하는 잠재값은?
+  code: |
+    mu, v, eps = 2, 9, -1
+    print(mu + v**0.5 * eps)
+  choices: ['-7.0', '5.0', '-1.0']
+  answer: 2
+  explanation: 분산 9의 제곱근 3에 음수 잡음을 곱해 평균 2에서 3을 뺀다.
+  source:
+    quote: 표준편차 σ는 분산의 양의 제곱근이다
