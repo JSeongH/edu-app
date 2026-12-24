@@ -268,3 +268,7 @@
 - {term: 도구 호출, english: tool calling, defined_in: ch38}
 - {term: MCP, english: Model Context Protocol, defined_in: ch38}
 - {term: 에이전트, english: agent, defined_in: ch41}
+- {term: 이상 탐지, english: anomaly detection, defined_in: ch44}
+- {term: 이상 점수, english: anomaly score, defined_in: ch44}
+- {term: 오경보율, english: false alarm rate, defined_in: ch44}
+- {term: 인접 행렬, english: adjacency matrix, defined_in: ch44}

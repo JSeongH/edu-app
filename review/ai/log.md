@@ -405,3 +405,22 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | notebooks/ai/steps/ch28_ViT와_자기지도_표현.py | c79916341b7965aa |
 | site/public/notebooks/ai/문제/ch28_ViT와_자기지도_표현.ipynb | 837631c67a9b5eb7 |
 | site/public/notebooks/ai/해설/ch28_ViT와_자기지도_표현.ipynb | 8dfeb09e8e0ea0d5 |
+
+## 2026-12-24 · 44장 이상 탐지
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 직접 만든 센서 기록 672시간과 고장 두 건을 사용했다. 실제 설비 자료나 학습한 그래프 모델의 결과는 없다.
+
+- 본문 python 블록 6개 실행·출력 6개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 그림 수치는 원고 코드 블록을 실행해 얻는다(`figures.py`의 `chapter_code`). 라이트·다크 그림을 눈으로 확인했다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상 | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch44_이상_탐지.md | d3ffe3b1296478aa |
+| content/ai/quiz/ch44.yaml | 5392ec486fc04ac9 |
+| figures/ai/ch44_figures.py | 84286a837b8f2155 |
+| notebooks/ai/steps/ch44_이상_탐지.py | ed1a1159c4bead52 |
+| site/public/notebooks/ai/문제/ch44_이상_탐지.ipynb | 5cac621cec74bdfc |
+| site/public/notebooks/ai/해설/ch44_이상_탐지.ipynb | 95fc80ff1bcd3006 |
+| site/public/figures/ai/ch44_두_고장_두_점수.dark.svg | 3043f58bce0db66f |
+| site/public/figures/ai/ch44_두_고장_두_점수.light.svg | ecc93d18a3a1f5f9 |
