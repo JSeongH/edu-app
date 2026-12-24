@@ -272,3 +272,10 @@
 - {term: 이상 점수, english: anomaly score, defined_in: ch44}
 - {term: 오경보율, english: false alarm rate, defined_in: ch44}
 - {term: 인접 행렬, english: adjacency matrix, defined_in: ch44}
+- {term: 행동 복제, english: behavior cloning, defined_in: ch45}
+- {term: 모방학습, english: imitation learning, defined_in: ch45}
+- {term: 복구율, english: recovery rate, defined_in: ch45}
+- {term: 누적 오류, english: compounding error, defined_in: ch45}
+- {term: DAgger, english: dataset aggregation, defined_in: ch45}
+- {term: 오프라인 강화학습, english: offline reinforcement learning, defined_in: ch45}
+- {term: 분포 이탈, english: distribution shift, defined_in: ch45}

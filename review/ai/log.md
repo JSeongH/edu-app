@@ -414,13 +414,32 @@ Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G
 - 그림 수치는 원고 코드 블록을 실행해 얻는다(`figures.py`의 `chapter_code`). 라이트·다크 그림을 눈으로 확인했다.
 - 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
 
-| 대상 | SHA-256 앞 16자리 |
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
 |---|---|
 | content/ai/ch44_이상_탐지.md | d3ffe3b1296478aa |
 | content/ai/quiz/ch44.yaml | 5392ec486fc04ac9 |
 | figures/ai/ch44_figures.py | 84286a837b8f2155 |
 | notebooks/ai/steps/ch44_이상_탐지.py | ed1a1159c4bead52 |
-| site/public/notebooks/ai/문제/ch44_이상_탐지.ipynb | 5cac621cec74bdfc |
-| site/public/notebooks/ai/해설/ch44_이상_탐지.ipynb | 95fc80ff1bcd3006 |
-| site/public/figures/ai/ch44_두_고장_두_점수.dark.svg | 3043f58bce0db66f |
-| site/public/figures/ai/ch44_두_고장_두_점수.light.svg | ecc93d18a3a1f5f9 |
+| site/public/notebooks/ai/문제/ch44_이상_탐지.ipynb | 160cba2abf060945 |
+| site/public/notebooks/ai/해설/ch44_이상_탐지.ipynb | be733befde27b074 |
+| site/public/figures/ai/ch44_두_고장_두_점수.dark.svg | 56796c9041bc5971 |
+| site/public/figures/ai/ch44_두_고장_두_점수.light.svg | c48456ba9c4e5fda |
+
+## 2026-12-24 · 45장 모방학습과 오프라인 강화학습
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 5×8 모의 창고와 직접 만든 주행 기록을 사용했다. 신경망 정책, 보수적 Q 학습, 실제 로봇은 실행하지 않았다.
+
+- 본문 python 블록 8개 실행·출력 8개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 복구 시범의 첫 결과 0.975는 수집 시드 하나의 값이었다. 수집 시드 20개로 반복해 최소 0.841, 중앙값 0.857, 최대 0.995를 확인하고 본문에 반영했다. 평가에 쓴 시드는 하나다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch45_모방학습과_오프라인_강화학습.md | d3f4e5c6f8735787 |
+| content/ai/quiz/ch45.yaml | c15f010dc4e0f0d4 |
+| figures/ai/ch45_figures.py | a10265a5fa7e0a12 |
+| notebooks/ai/steps/ch45_모방학습과_오프라인_강화학습.py | c336872fb7cc40e5 |
+| site/public/notebooks/ai/문제/ch45_모방학습과_오프라인_강화학습.ipynb | c26caa925011562a |
+| site/public/notebooks/ai/해설/ch45_모방학습과_오프라인_강화학습.ipynb | 4aed5c2099d4719c |
+| site/public/figures/ai/ch45_아는_칸_지도.dark.svg | c7a1c660e4b7d0c3 |
+| site/public/figures/ai/ch45_아는_칸_지도.light.svg | 11d1e252c9e34539 |

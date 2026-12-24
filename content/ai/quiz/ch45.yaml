@@ -1,0 +1,255 @@
+- id: ch45-i01
+  rev: 1
+  placement: inline
+  section: 45-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 행동 복제에서 모델의 입력과 정답은 각각 무엇인가?
+  choices:
+  - 입력은 전문가의 행동, 정답은 보상
+  - 입력은 상태, 정답은 전문가의 행동
+  - 입력은 보상, 정답은 다음 상태
+  answer: 1
+  explanation: 상태를 보고 전문가가 한 행동을 맞히는 지도 학습이다. 행동 복제는 보상을 쓰지 않으므로 보상이 들어간 두 보기는 틀리다.
+  source:
+    quote: 상태를 입력, 행동을 정답으로 보면 01장의 지도 학습 문제가 된다
+- id: ch45-i02
+  rev: 1
+  placement: inline
+  section: 45-3
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 같은 길을 10번 달려 70쌍을 모으면 서로 다른 70가지 상태에 대한 시범이 생긴다.
+  answer: false
+  explanation: 매번 같은 7칸을 지나므로 아는 칸은 7개다. 줄 수와 덮는 상황의 수를 따로 세야 한다.
+  source:
+    quote: 기록의 줄 수와 기록이 덮는 상황의 수는 다르다
+- id: ch45-i03
+  rev: 1
+  placement: inline
+  section: 45-4
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 시범 밖을 밟은 에피소드 200번 가운데 50번이 도착했다. 복구율은 몇 %인가?
+  answer:
+  - '25'
+  - 25%
+  explanation: 50 / 200 = 0.25다. 분모에는 시범 밖을 밟은 에피소드만 넣는다.
+  source:
+    quote: 시범 밖 에피소드 가운데 결국 도착한 비율을 이 장에서는
+- id: ch45-i04
+  rev: 1
+  placement: inline
+  section: 45-4
+  objective: 2
+  type: mcq
+  difficulty: 3
+  prompt: 같은 바닥에서 전문가는 모두 도착했고 복제 로봇의 실패는 전부 시범 밖에서 나왔다. 가장 잘 뒷받침되는 설명은?
+  choices:
+  - 돌아오는 법에 대한 시범이 부족하다
+  - 20번 안에 도착할 수 없는 바닥이다
+  - 시범 안에서도 행동을 자주 틀린다
+  answer: 0
+  explanation: 전문가가 도착했으므로 이 바닥에서 도착할 수 있다. 시범 안의 에피소드는 모두 성공했다. 남는 차이는 시범에 없던 칸에서의 행동이다.
+  source:
+    quote: 돌아오는 법을 배우지 못한 데 있음을 알려 주는 기준선이다
+- id: ch45-i05
+  rev: 1
+  placement: inline
+  section: 45-5
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: DAgger에서 전문가의 정답을 붙이는 상태는 어디에서 오는가?
+  choices:
+  - 전문가가 마른 날 지나간 칸에서만
+  - 지도에서 무작위로 고른 칸에서만
+  - 학습 중인 로봇이 실제로 달리며 만난 칸에서
+  answer: 2
+  explanation: 학습 중인 정책이 만나는 상태를 모으고 정답은 전문가가 적는다. 전문가가 지나간 칸만 모으면 로봇이 벗어난 칸이 비고, 무작위 칸은 로봇이 실제로 가는 곳과 다를 수 있다.
+  source:
+    quote: DAgger는 로봇이 실제로 가게 되는 칸을 물어본다
+- id: ch45-i06
+  rev: 1
+  placement: inline
+  section: 45-5
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 이 실험에서는 두 방법에 추가한 라벨 수가 42개로 같으므로, 성공률 차이를 라벨을 더 많이 쓴 덕분이라고 설명할 수 없다.
+  answer: true
+  explanation: 라벨 수를 맞췄기 때문에 남는 차이는 라벨을 모은 상태다. 아는 칸은 각각 7개와 21개였다.
+  source:
+    quote: 두 방법의 라벨 수를 똑같이 맞춘다
+- id: ch45-i07
+  rev: 1
+  placement: inline
+  section: 45-7
+  objective: 4
+  type: blank
+  difficulty: 3
+  prompt: 보상이 이동마다 −1이고 할인율이 1이다. 기록 안에서 고른 Q(출발, →)가 −7이라면 도착까지 남은 이동은 몇 번인가?
+  answer:
+  - '7'
+  - 7번
+  explanation: 이 설정에서 가치는 남은 이동 횟수에 음의 부호를 붙인 값이다.
+  source:
+    quote: 앞으로 남은 이동 횟수에 음의 부호를 붙인 값
+- id: ch45-i08
+  rev: 1
+  placement: inline
+  section: 45-8
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: 네 행동을 모두 비교한 Q가 출발 칸에서 ↓를 고른 이유는?
+  choices:
+  - 기록에서 ↓의 보상이 가장 컸다
+  - ↓의 Q가 처음 넣은 0으로 남아 −1보다 컸다
+  - ↓가 전문가의 행동과 같았다
+  answer: 1
+  explanation: ↓는 기록에 한 번도 없다. 관측한 보상도, 전문가의 행동도 아니다. 채우지 않은 초깃값이 최댓값이 됐다.
+  source:
+    quote: 출발 칸에서는 −1보다 큰 0, 곧 해 본 적 없는 ↓를 고른다
+- id: ch45-i09
+  rev: 1
+  placement: inline
+  section: 45-9
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: 복제 로봇의 0.737과 45-9절 정책의 0.957을 근거로 오프라인 강화학습이 모방학습보다 낫다고 말할 수 없는 이유는?
+  choices:
+  - 미끄러질 확률이 서로 달랐다
+  - 두 정책이 배운 기록이 서로 달랐다
+  - 평가한 횟수가 서로 달랐다
+  answer: 1
+  explanation: 미끄럼 0.10과 2,000번은 같다. 한쪽은 전문가 시범 70쌍, 다른 쪽은 세 종류의 기록 104줄로 배웠다. 같은 기록으로 비교한 결과는 45-8절에 있다.
+  source:
+    quote: 배운 기록이 서로 다르고
+- id: ch45-e01
+  rev: 1
+  placement: end
+  section: 45-3
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 시범에 없는 칸에서 표 대신 신경망을 쓰면 달라지는 점으로 맞는 것은?
+  choices:
+  - 출력은 나오지만 그 행동이 맞는지는 시범으로 확인할 수 없다
+  - 신경망은 처음 보는 칸에서 항상 전문가와 같은 행동을 한다
+  - 신경망은 처음 보는 칸에서 출력을 내지 못한다
+  answer: 0
+  explanation: 신경망은 어떤 입력에도 값을 계산한다. 항상 맞는다는 보장도, 계산을 거부하는 장치도 저절로 생기지 않는다.
+  source:
+    quote: 그 출력이 맞는지 시범으로는 확인할 수 없다
+- id: ch45-e02
+  rev: 1
+  placement: end
+  section: 45-4
+  objective: 2
+  type: blank
+  difficulty: 3
+  prompt: 한 번 움직일 때 밀릴 확률이 0.1이고 밀릴 기회가 두 번이다. 한 번도 밀리지 않을 확률은? 두 번은 서로 독립이다.
+  answer:
+  - '0.81'
+  - '.81'
+  - 81%
+  explanation: 0.9 × 0.9 = 0.81이다. 기회가 늘수록 0.9를 더 여러 번 곱해 이탈할 가능성이 쌓인다.
+  source:
+    quote: 길이가 늘수록 이탈할 확률이 쌓인다
+- id: ch45-e03
+  rev: 1
+  placement: end
+  section: 45-4
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 미끄럼 0.20의 복구율이 0.10보다 높았으므로 복제 로봇이 돌아오는 법을 새로 배웠다고 볼 수 있다.
+  answer: false
+  explanation: 정책은 그대로다. 자주 밀리면 가운데 줄로 우연히 되돌아올 기회도 늘어난다.
+  source:
+    quote: 로봇이 돌아오는 법을 더 잘 배운 결과가 아니다
+- id: ch45-e04
+  rev: 1
+  placement: end
+  section: 45-5
+  objective: 3
+  type: mcq
+  difficulty: 3
+  prompt: 두 정책의 복구율을 비교할 때 이 장이 처음 시범의 7칸을 공통 기준으로 쓴 이유는?
+  choices:
+  - 7칸이 전체 지도의 대부분이어서
+  - 정책마다 자기 표로 나누면 시범 밖 묶음에 담기는 상황이 서로 달라져서
+  - 7칸 안에서는 모든 정책이 실패해서
+  answer: 1
+  explanation: 아는 칸이 많은 정책의 시범 밖에는 드문 상황만 남아 서로 다른 시험이 된다. 7칸은 전체 40칸의 일부이고, 그 안에서는 모두 성공했다.
+  source:
+    quote: 서로 다른 시험을 비교하게 된다
+- id: ch45-e05
+  rev: 1
+  placement: end
+  section: 45-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 오프라인 강화학습과 23장의 Q-learning을 가르는 조건은?
+  choices:
+  - 보상을 쓰는지 여부
+  - 최댓값을 쓰는지 여부
+  - 배우는 동안 새 전이를 더 모을 수 있는지 여부
+  answer: 2
+  explanation: 둘 다 보상과 최댓값을 쓸 수 있다. 오프라인에서는 이미 모은 기록이 전부다.
+  source:
+    quote: 여기서는 더 물어볼 수 없다
+- id: ch45-e06
+  rev: 1
+  placement: end
+  section: 45-8
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 기록에 없는 행동을 후보에서 빼는 것은 그 행동이 나쁘다는 사실을 기록으로 증명했다는 뜻이다.
+  answer: false
+  explanation: 기록이 없으니 좋은지 나쁜지 모른다. 확인하지 못한 행동에 기대지 않으려고 뺀 것이다.
+  source:
+    quote: 기록에 없는 행동은 0점이 아니라 모르는 점수다
+- id: ch45-e07
+  rev: 1
+  placement: end
+  section: 45-8
+  objective: 4
+  type: predict
+  difficulty: 3
+  prompt: 다음 코드의 출력은? known은 그 칸에서 기록에 나온 행동이다.
+  code: |
+    q = {"→": -3, "↑": -5, "←": 0, "↓": 0}
+    known = ["→", "↑"]
+    print(max(q, key=q.get), max(known, key=q.get))
+  choices:
+  - → ←
+  - ← →
+  - → →
+  answer: 1
+  explanation: 네 행동을 모두 비교하면 초깃값 0인 행동 가운데 먼저 나온 ←가 뽑힌다. 기록에 있는 행동만 비교하면 −3인 →가 −5인 ↑를 이긴다. 다른 보기는 0을 관측한 점수로 읽지 않았거나 순서를 바꾼 경우다.
+  source:
+    quote: 최댓값을 구할 때 네 행동을 모두 넣는 방법과, 그 칸에서 기록에 있는 행동만 넣는 방법을 비교한다
+- id: ch45-e08
+  rev: 1
+  placement: end
+  section: 45-10
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 상태와 전문가의 행동만 있고 보상은 적혀 있지 않다. 이 장의 기준표에서 첫 후보는?
+  choices:
+  - 기록 안의 행동으로 제한한 Q
+  - 행동 복제
+  - 탐험 비율을 높인 Q-learning
+  answer: 1
+  explanation: 보상이 없으면 Q를 계산할 수 없다. 새로 달려 볼 수 있다는 조건도 없으므로 탐험은 후보가 아니다.
+  source:
+    quote: 보상이 없어 Q를 계산할 수 없으므로 행동 복제가 첫 후보다
