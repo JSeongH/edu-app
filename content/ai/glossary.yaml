@@ -284,3 +284,12 @@
 - {term: 합성 데이터, english: synthetic data, defined_in: ch46}
 - {term: 자카드 유사도, english: Jaccard similarity, defined_in: ch46}
 - {term: 데이터 카드, english: data card, defined_in: ch46}
+- {term: 온라인 추론, english: online inference, defined_in: ch47}
+- {term: 배치 추론, english: batch inference, defined_in: ch47}
+- {term: 입력 분포 변화, english: covariate shift, defined_in: ch47}
+- {term: 관계 변화, english: concept drift, defined_in: ch47}
+- {term: 모집단 안정성 지수, english: population stability index, defined_in: ch47}
+- {term: 성숙 기간, english: label maturity window, defined_in: ch47}
+- {term: 섀도 배포, english: shadow deployment, defined_in: ch47}
+- {term: 카나리 배포, english: canary deployment, defined_in: ch47}
+- {term: 되돌리기, english: rollback, defined_in: ch47}

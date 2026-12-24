@@ -465,3 +465,22 @@ Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G
 | site/public/figures/ai/ch46_나누는_순서.light.svg | 5ed5d7f62bb770c7 |
 | site/public/figures/ai/ch46_데이터_한살이.dark.svg | ac1c565cbcdec98d |
 | site/public/figures/ai/ch46_데이터_한살이.light.svg | 5831693fbdda4f17 |
+
+## 2026-12-24 · 47장 모델 제공과 운영
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 직접 정한 지연 규칙으로 만든 주별 5,000건을 사용했다. 서버 제공, 실제 서비스 기록, 섀도·카나리 배포는 실행하지 않았다.
+
+- 본문 python 블록 7개 실행·출력 7개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 처리 시간 20건은 설명을 위해 지어낸 값이다. 재평가 계획표의 기준값도 가상 서비스를 위한 예라고 본문에 적었다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch47_모델_제공과_운영.md | ba444a08d3933e97 |
+| content/ai/quiz/ch47.yaml | ea7679ab3704c2c9 |
+| figures/ai/ch47_figures.py | 86e7872e76aecdd7 |
+| notebooks/ai/steps/ch47_모델_제공과_운영.py | 83e5f1ef8b2641c2 |
+| site/public/notebooks/ai/문제/ch47_모델_제공과_운영.ipynb | c71d3ab7ed70dc29 |
+| site/public/notebooks/ai/해설/ch47_모델_제공과_운영.ipynb | 5bf5958db35191dc |
+| site/public/figures/ai/ch47_네_가지_주.dark.svg | 5806052d206d2153 |
+| site/public/figures/ai/ch47_네_가지_주.light.svg | cc3648a7df1def24 |
