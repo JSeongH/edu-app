@@ -484,3 +484,22 @@ Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G
 | site/public/notebooks/ai/해설/ch47_모델_제공과_운영.ipynb | 5bf5958db35191dc |
 | site/public/figures/ai/ch47_네_가지_주.dark.svg | 5806052d206d2153 |
 | site/public/figures/ai/ch47_네_가지_주.light.svg | cc3648a7df1def24 |
+
+## 2026-12-24 · 48장 신뢰성·공정성과 자동 평가의 한계
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 본문 답안 12개, 실습 답안 14개와 사람의 판정은 지어낸 것이다. 실제 사람 여럿이 채점한 결과가 아니며 언어 모델 채점은 실행하지 않았다.
+
+- 본문 python 블록 7개 실행·출력 7개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 48-8절의 언어 모델 심판 검사는 계획으로만 적었다. 학교·채용 같은 실제 사용의 법적 적합성은 다루지 않는다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch48_신뢰성_공정성과_자동_평가의_한계.md | 828247a0505e1505 |
+| content/ai/quiz/ch48.yaml | d64b131b105f9e90 |
+| figures/ai/ch48_figures.py | b4e9e61e3e5d2d2e |
+| notebooks/ai/steps/ch48_신뢰성_공정성과_자동_평가의_한계.py | 09a04e8f0a63e381 |
+| site/public/notebooks/ai/문제/ch48_신뢰성_공정성과_자동_평가의_한계.ipynb | 37640fc9a1966cb6 |
+| site/public/notebooks/ai/해설/ch48_신뢰성_공정성과_자동_평가의_한계.ipynb | e9b7245db2c46f42 |
+| site/public/figures/ai/ch48_열두_답안의_자리.dark.svg | 0943a4152435c41a |
+| site/public/figures/ai/ch48_열두_답안의_자리.light.svg | 82022632a7465c26 |

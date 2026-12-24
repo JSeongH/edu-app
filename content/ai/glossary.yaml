@@ -293,3 +293,12 @@
 - {term: 섀도 배포, english: shadow deployment, defined_in: ch47}
 - {term: 카나리 배포, english: canary deployment, defined_in: ch47}
 - {term: 되돌리기, english: rollback, defined_in: ch47}
+- {term: 신뢰성, english: reliability, defined_in: ch48}
+- {term: 우연 일치, english: chance agreement, defined_in: ch48}
+- {term: 카파, english: kappa, defined_in: ch48}
+- {term: 재판정, english: adjudication, defined_in: ch48}
+- {term: 대리 지표, english: proxy metric, defined_in: ch48}
+- {term: 윌슨 구간, english: Wilson interval, defined_in: ch48}
+- {term: 변형 검사, english: perturbation test, defined_in: ch48}
+- {term: 오류율 균등, english: equalized odds, defined_in: ch48}
+- {term: 통과율 균등, english: demographic parity, defined_in: ch48}
