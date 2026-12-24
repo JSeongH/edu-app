@@ -443,3 +443,25 @@ Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G
 | site/public/notebooks/ai/해설/ch45_모방학습과_오프라인_강화학습.ipynb | 4aed5c2099d4719c |
 | site/public/figures/ai/ch45_아는_칸_지도.dark.svg | c7a1c660e4b7d0c3 |
 | site/public/figures/ai/ch45_아는_칸_지도.light.svg | 11d1e252c9e34539 |
+
+## 2026-12-24 · 46장 데이터 수명주기와 합성 데이터
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 문의 기록 10행(실습 11행)은 지어낸 글이다. 손글씨 실험은 scikit-learn에 든 실제 공개 데이터로 측정했다.
+
+- 본문 python 블록 6개 실행·출력 6개 대조, 퀴즈 17문항, 용어, 그림(2개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 손글씨 점수는 라벨 200장 한 묶음에서 분할 시드 20개를 바꾼 결과다. 200장을 뽑는 시드(0)는 하나다.
+- 데이터 이용 조건(CC BY 4.0), 5,620장·43명, scikit-learn의 1,797장이 테스트 부분이라는 사실은 2026-12-24에 UCI와 scikit-learn 페이지에서 확인했다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch46_데이터_수명주기와_합성_데이터.md | 224ced4f95951c6f |
+| content/ai/quiz/ch46.yaml | 249957ec58759225 |
+| figures/ai/ch46_figures.py | 5bf8db5083aa8c3c |
+| notebooks/ai/steps/ch46_데이터_수명주기와_합성_데이터.py | 7f3d9774d8a24563 |
+| site/public/notebooks/ai/문제/ch46_데이터_수명주기와_합성_데이터.ipynb | 265cfac3ab4490cd |
+| site/public/notebooks/ai/해설/ch46_데이터_수명주기와_합성_데이터.ipynb | 12ce651dbf9fcb0f |
+| site/public/figures/ai/ch46_나누는_순서.dark.svg | e08f03d6ed994578 |
+| site/public/figures/ai/ch46_나누는_순서.light.svg | 5ed5d7f62bb770c7 |
+| site/public/figures/ai/ch46_데이터_한살이.dark.svg | ac1c565cbcdec98d |
+| site/public/figures/ai/ch46_데이터_한살이.light.svg | 5831693fbdda4f17 |

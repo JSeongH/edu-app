@@ -9,6 +9,7 @@ export const parts = [
 	{ name: '7부 언어 모델 심화', chapters: [32, 33, 34, 35, 36] },
 	{ name: '8부 도구를 쓰는 학습 도우미', chapters: [37, 38, 39, 40, 41] },
 	{ name: '9부 분야별 응용', chapters: [42, 43, 44, 45] },
+	{ name: '10부 데이터·운영·프로젝트', chapters: [46] },
 ];
 
 export const plannedTitles: Record<number, string> = {
@@ -58,6 +59,7 @@ export const plannedTitles: Record<number, string> = {
 	43: '추천 시스템',
 	44: '이상 탐지',
 	45: '모방학습과 오프라인 강화학습',
+	46: '데이터 수명주기와 합성 데이터',
 };
 
 // 원고는 있지만 아직 웹 변환·검수를 마치지 않은 장

@@ -279,3 +279,8 @@
 - {term: DAgger, english: dataset aggregation, defined_in: ch45}
 - {term: 오프라인 강화학습, english: offline reinforcement learning, defined_in: ch45}
 - {term: 분포 이탈, english: distribution shift, defined_in: ch45}
+- {term: 데이터 수명주기, english: data lifecycle, defined_in: ch46}
+- {term: 데이터 계보, english: data lineage, defined_in: ch46}
+- {term: 합성 데이터, english: synthetic data, defined_in: ch46}
+- {term: 자카드 유사도, english: Jaccard similarity, defined_in: ch46}
+- {term: 데이터 카드, english: data card, defined_in: ch46}
