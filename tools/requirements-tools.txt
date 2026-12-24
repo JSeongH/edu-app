@@ -1,3 +1,4 @@
+# -*- coding: utf-8 -*-
 # 검사·생성 도구(tools/*.py)용. 실습 실행용 패키지는 ../requirements.txt.
 #   python -m pip install -r requirements.txt -r tools/requirements-tools.txt
 nbformat==5.10.4
