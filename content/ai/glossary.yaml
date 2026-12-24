@@ -302,3 +302,7 @@
 - {term: 변형 검사, english: perturbation test, defined_in: ch48}
 - {term: 오류율 균등, english: equalized odds, defined_in: ch48}
 - {term: 통과율 균등, english: demographic parity, defined_in: ch48}
+- {term: 운영 지표, english: operational metric, defined_in: ch49}
+- {term: 실패 시 대안, english: fallback, defined_in: ch49}
+- {term: 재평가 조건, english: re-evaluation trigger, defined_in: ch49}
+- {term: 보류, english: abstention, defined_in: ch49}

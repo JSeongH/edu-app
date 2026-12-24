@@ -503,3 +503,23 @@ Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G
 | site/public/notebooks/ai/해설/ch48_신뢰성_공정성과_자동_평가의_한계.ipynb | e9b7245db2c46f42 |
 | site/public/figures/ai/ch48_열두_답안의_자리.dark.svg | 0943a4152435c41a |
 | site/public/figures/ai/ch48_열두_답안의_자리.light.svg | 82022632a7465c26 |
+
+## 2026-12-24 · 49장 선택 프로젝트
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 숫자 그림은 scikit-learn에 든 공개 데이터로 측정했고, 창고·저장 한도·주간 기록은 지어낸 것이다.
+
+- 본문 python 블록 6개 실행·출력 6개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 본문 정확도와 보류율은 분할 시드 하나(0), 실습은 다른 시드 하나(7)의 결과다. 단말기 지연은 재지 않았다고 본문에 적었다.
+- 프로젝트 6~12시간은 실제 학습자 기록이 없는 추정치다. 경로별 주제표의 프로젝트는 실행해 보지 않았다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch49_선택_프로젝트.md | f6db06499839b578 |
+| content/ai/quiz/ch49.yaml | 1598019ee62fb9ca |
+| figures/ai/ch49_figures.py | 8f3fad9b00c61d3c |
+| notebooks/ai/steps/ch49_선택_프로젝트.py | 8b51d993b734506f |
+| site/public/notebooks/ai/문제/ch49_선택_프로젝트.ipynb | 2e2f330323cafd2b |
+| site/public/notebooks/ai/해설/ch49_선택_프로젝트.ipynb | 8984ceebd5f2a719 |
+| site/public/figures/ai/ch49_밀린_스캐너.dark.svg | 1d350c7c670066c4 |
+| site/public/figures/ai/ch49_밀린_스캐너.light.svg | bb205c504af566fa |
