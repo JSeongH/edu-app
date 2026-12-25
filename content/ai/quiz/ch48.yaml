@@ -1,0 +1,260 @@
+- id: ch48-i01
+  rev: 1
+  placement: inline
+  section: 48-2
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 같은 답을 넣으면 언제나 같은 점수를 주는 채점기는 맞는 채점기다.
+  answer: false
+  explanation: 결과가 한결같은 것과 맞는 것은 다르다. 늘 2kg 무겁게 나오는 저울처럼 같은 오류를 되풀이할 수 있다.
+  source:
+    quote: 신뢰성이 있다고 맞는 평가가 되지는 않는다
+- id: ch48-i02
+  rev: 1
+  placement: inline
+  section: 48-3
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 자동 채점기가 “연습 문제만 외워서 새 문제를 못 푼다”를 떨어뜨린 직접적인 이유는?
+  choices:
+  - 정해 둔 낱말이 둘 이상 들어 있지 않다
+  - 사람이 이 답을 떨어뜨렸다
+  - 문장이 너무 짧다
+  answer: 0
+  explanation: 규칙은 네 낱말의 개수만 센다. 문장 길이나 사람의 판정은 보지 않는다. 뜻이 맞아도 낱말이 없으면 떨어진다.
+  source:
+    quote: 네 낱말을 하나도 쓰지 않고 바르게 설명했다
+- id: ch48-i03
+  rev: 1
+  placement: inline
+  section: 48-4
+  objective: 1
+  type: blank
+  difficulty: 3
+  prompt: 두 채점자가 각각 답의 절반을 통과시켰다. 서로 관계없이 판정했다면 우연히 일치할 몫은?
+  answer:
+  - '0.5'
+  - 1/2
+  - 50%
+  - '.5'
+  explanation: 둘 다 통과가 0.5 × 0.5 = 0.25, 둘 다 실패도 0.25라 합은 0.5다.
+  source:
+    quote: 첫 항은 둘 다 통과, 둘째 항은 둘 다 실패다
+- id: ch48-i04
+  rev: 1
+  placement: inline
+  section: 48-4
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 사람 채점과의 카파가 1이라면 무엇을 알 수 있는가?
+  choices:
+  - 사람의 판정이 모두 맞다
+  - 자동 채점기의 판정이 모두 맞다
+  - 두 채점의 판정이 모두 같다
+  answer: 2
+  explanation: 카파는 두 판정이 같은 정도를 잰다. 둘이 똑같이 틀려도 1이 될 수 있다.
+  source:
+    quote: 어느 쪽이 맞는지는 말하지 않는다
+- id: ch48-i05
+  rev: 1
+  placement: inline
+  section: 48-5
+  objective: 2
+  type: mcq
+  difficulty: 3
+  prompt: a5의 오류가 갈린 답 목록에 나타나지 않은 이유는?
+  choices:
+  - 무작위 표본에 뽑혔기 때문이다
+  - 자동 채점기와 첫 채점이 똑같이 틀렸기 때문이다
+  - 용어반의 답이기 때문이다
+  answer: 1
+  explanation: 둘 다 틀린 답을 통과시켜 판정이 같았다. 반이 어디인지는 목록을 만드는 데 쓰지 않는다.
+  source:
+    quote: 둘이 똑같이 틀리면 갈린 답 목록에 나타나지 않는다
+- id: ch48-i06
+  rev: 1
+  placement: inline
+  section: 48-6
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: “맞은 답을 떨어뜨린 비율”의 분모는?
+  choices:
+  - 그 반의 모든 답
+  - 그 반에서 재판정으로 맞은 답
+  - 자동 채점기가 떨어뜨린 답
+  answer: 1
+  explanation: 맞은 답 가운데 떨어진 몫을 묻는다. 떨어뜨린 답을 분모로 쓰면 실패라는 판정이 틀릴 비율이라는 다른 질문이 된다.
+  source:
+    quote: 분모는 그 반의 맞은 답이다
+- id: ch48-i07
+  rev: 1
+  placement: inline
+  section: 48-7
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 용어반의 맞은 답 탈락이 0/3이므로 자동 채점기가 용어반의 맞은 답을 떨어뜨릴 가능성은 없다고 보고해도 된다.
+  answer: false
+  explanation: 표본이 셋뿐이라 95% 윌슨 구간의 위쪽 끝이 0.562다. 관찰되지 않은 것과 일어나지 않는 것은 다르다.
+  source:
+    quote: 0/3은 “오류 없음”이 아니다
+- id: ch48-i08
+  rev: 1
+  placement: inline
+  section: 48-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 뜻이 같은 말로 바꾸었더니 b1의 판정이 실패에서 통과로 변했다. 무엇을 뜻하는가?
+  choices:
+  - 채점기가 뜻보다 낱말에 반응한다
+  - 학생이 처음에 틀린 답을 썼다
+  - 사람의 채점 기준이 바뀌었다
+  answer: 0
+  explanation: 뜻이 같으므로 판정이 같아야 한다. 두 답 모두 과적합을 바르게 설명했고 기준표도 그대로다.
+  source:
+    quote: 판정이 **바뀌면 안 된다**
+- id: ch48-i09
+  rev: 1
+  placement: inline
+  section: 48-9
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: 가 반과 나 반에서 오류율이 똑같은데 통과율이 0.76과 0.48로 다른 이유는?
+  choices:
+  - 나 반에서 틀린 답을 더 엄하게 채점했다
+  - 맞은 답의 비율이 다르다
+  - 학생 수가 다르다
+  answer: 1
+  explanation: 두 반 모두 100명이고 맞은 답과 틀린 답이 통과할 비율도 같다. 다른 것은 맞은 답의 비율 80%와 40%뿐이다.
+  source:
+    quote: 두 반이 다른 점은 맞은 답의 비율뿐이다
+- id: ch48-e01
+  rev: 1
+  placement: end
+  section: 48-2
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 채점 도중에 기준표를 고쳤다. 알맞은 처리는?
+  choices:
+  - 앞서 채점한 답도 새 기준으로 다시 본다
+  - 남은 답에만 새 기준을 쓴다
+  - 자동 채점기의 판정을 따른다
+  answer: 0
+  explanation: 한 시험 안에서 기준이 둘이 되면 점수를 비교할 수 없다. 자동 판정은 기준표를 대신하지 못한다.
+  source:
+    quote: 앞서 채점한 답도 새 기준으로 다시 본다
+- id: ch48-e02
+  rev: 1
+  placement: end
+  section: 48-4
+  objective: 1
+  type: blank
+  difficulty: 3
+  prompt: 일치율이 0.8이고 우연 일치가 0.6이다. 카파는?
+  answer:
+  - '0.5'
+  - 1/2
+  - '.5'
+  explanation: (0.8 − 0.6) ÷ (1 − 0.6) = 0.2 ÷ 0.4 = 0.5다.
+  source:
+    quote: 우연보다 더 일치할 수 있었던 여지 가운데 실제로 채운 비율
+- id: ch48-e03
+  rev: 1
+  placement: end
+  section: 48-5
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 재판정하는 사람에게 자동 채점기의 판정을 먼저 보여 주는 것이 좋다.
+  answer: false
+  explanation: 미리 보면 그 판정으로 끌릴 수 있다. 첫 채점과 자동 판정을 가리고 기준표로 판단하게 한다.
+  source:
+    quote: 재판정하는 사람에게는 자동 판정과 첫 채점을 가린다
+- id: ch48-e04
+  rev: 1
+  placement: end
+  section: 48-5
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 시간이 모자랄 때 이 장이 권하는 재판정 대상은?
+  choices:
+  - 갈린 답만
+  - 갈린 답 전부와 일치한 답의 무작위 일부
+  - 통과한 답만
+  answer: 1
+  explanation: 갈린 답만 보면 둘 다 틀린 답을 찾지 못한다. 통과한 답만 보면 억울하게 떨어진 답이 빠진다.
+  source:
+    quote: 일치한 답에서도 일부를 **무작위로** 뽑아 다시 본다
+- id: ch48-e05
+  rev: 1
+  placement: end
+  section: 48-6
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 채점기의 입력에서 반 이름을 빼면 반마다 다른 오류가 생기지 않는다.
+  answer: false
+  explanation: 이 채점기는 반 이름을 받지 않았지만 용어를 쓰는 방식의 차이 때문에 오류가 반대로 나타났다.
+  source:
+    quote: 집단 정보를 입력에서 빼는 것만으로 차별적인 오류가 사라지지는 않는다
+- id: ch48-e06
+  rev: 1
+  placement: end
+  section: 48-7
+  objective: 3
+  type: mcq
+  difficulty: 3
+  prompt: 맞은 답 탈락이 30/40인 표본과 300/400인 표본에 대한 설명으로 맞는 것은?
+  choices:
+  - 비율과 구간의 폭이 모두 같다
+  - 비율은 같고 300/400의 구간이 더 좁다
+  - 300/400의 비율이 더 높다
+  answer: 1
+  explanation: 둘 다 75%다. 구간은 0.598~0.858과 0.705~0.79로 표본이 많은 쪽이 더 좁다.
+  source:
+    quote: 분자와 분모를 넣어 폭을 비교하면 된다
+- id: ch48-e07
+  rev: 1
+  placement: end
+  section: 48-9
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: 나 반의 통과 기준만 낮춰 두 반의 통과율을 맞추었다. 함께 확인할 일은?
+  choices:
+  - 나 반에서 잘못 통과하는 답이 늘었는지
+  - 두 반의 학생 수가 같아졌는지
+  - 가 반의 정답이 바뀌었는지
+  answer: 0
+  explanation: 통과율을 맞추면 오류율과 정밀도가 달라질 수 있다. 기준을 낮춰도 학생 수나 가 반의 정답은 변하지 않는다.
+  source:
+    quote: 이번에는 틀린 답이 더 많이 통과하거나 오류율이 달라진다
+- id: ch48-e08
+  rev: 1
+  placement: end
+  section: 48-3
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 다음 코드의 출력은?
+  code: |
+    WORDS = ("과적합", "일반화", "훈련", "검증")
+    def grade(text):
+        return int(sum(w in text for w in WORDS) >= 2)
+    print(grade("과적합이니 훈련을 늘린다"), grade("새 문제로 일반화하지 못했다"))
+  choices:
+  - 1 0
+  - 0 1
+  - 1 1
+  answer: 0
+  explanation: 첫 답에는 “과적합”과 “훈련”이 있어 1이다. 둘째 답에는 “일반화”만 있어 0이다. 첫 답의 결론이 틀렸다는 사실은 규칙이 보지 않는다.
+  source:
+    quote: 자동 채점기는 핵심 낱말 네 개 중 둘 이상이 있으면 통과시킨다

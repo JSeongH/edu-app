@@ -588,3 +588,131 @@ Claude 작성·자체 검토. 다섯 장의 독립 검수와 정답을 가린 �
 | content/ai/ch31_CLIP과_시각_언어_모델.md | 36f3220c49b39133 |
 | content/ai/ch42_시계열_예측.md | 4469f343fe6ab046 |
 | content/ai/ch43_추천_시스템.md | 872a8757e667ea8a |
+
+## 2026-12-24 · 44장 이상 탐지
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 직접 만든 센서 기록 672시간과 고장 두 건을 사용했다. 실제 설비 자료나 학습한 그래프 모델의 결과는 없다.
+
+- 본문 python 블록 6개 실행·출력 6개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 그림 수치는 원고 코드 블록을 실행해 얻는다(`figures.py`의 `chapter_code`). 라이트·다크 그림을 눈으로 확인했다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch44_이상_탐지.md | d3ffe3b1296478aa |
+| content/ai/quiz/ch44.yaml | 5392ec486fc04ac9 |
+| figures/ai/ch44_figures.py | 84286a837b8f2155 |
+| notebooks/ai/steps/ch44_이상_탐지.py | ed1a1159c4bead52 |
+| site/public/notebooks/ai/문제/ch44_이상_탐지.ipynb | 160cba2abf060945 |
+| site/public/notebooks/ai/해설/ch44_이상_탐지.ipynb | be733befde27b074 |
+| site/public/figures/ai/ch44_두_고장_두_점수.dark.svg | 56796c9041bc5971 |
+| site/public/figures/ai/ch44_두_고장_두_점수.light.svg | c48456ba9c4e5fda |
+
+## 2026-12-24 · 45장 모방학습과 오프라인 강화학습
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 5×8 모의 창고와 직접 만든 주행 기록을 사용했다. 신경망 정책, 보수적 Q 학습, 실제 로봇은 실행하지 않았다.
+
+- 본문 python 블록 8개 실행·출력 8개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 복구 시범의 첫 결과 0.975는 수집 시드 하나의 값이었다. 수집 시드 20개로 반복해 최소 0.841, 중앙값 0.857, 최대 0.995를 확인하고 본문에 반영했다. 평가에 쓴 시드는 하나다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch45_모방학습과_오프라인_강화학습.md | d3f4e5c6f8735787 |
+| content/ai/quiz/ch45.yaml | c15f010dc4e0f0d4 |
+| figures/ai/ch45_figures.py | a10265a5fa7e0a12 |
+| notebooks/ai/steps/ch45_모방학습과_오프라인_강화학습.py | c336872fb7cc40e5 |
+| site/public/notebooks/ai/문제/ch45_모방학습과_오프라인_강화학습.ipynb | c26caa925011562a |
+| site/public/notebooks/ai/해설/ch45_모방학습과_오프라인_강화학습.ipynb | 4aed5c2099d4719c |
+| site/public/figures/ai/ch45_아는_칸_지도.dark.svg | c7a1c660e4b7d0c3 |
+| site/public/figures/ai/ch45_아는_칸_지도.light.svg | 11d1e252c9e34539 |
+
+## 2026-12-24 · 46장 데이터 수명주기와 합성 데이터
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 문의 기록 10행(실습 11행)은 지어낸 글이다. 손글씨 실험은 scikit-learn에 든 실제 공개 데이터로 측정했다.
+
+- 본문 python 블록 6개 실행·출력 6개 대조, 퀴즈 17문항, 용어, 그림(2개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 손글씨 점수는 라벨 200장 한 묶음에서 분할 시드 20개를 바꾼 결과다. 200장을 뽑는 시드(0)는 하나다.
+- 데이터 이용 조건(CC BY 4.0), 5,620장·43명, scikit-learn의 1,797장이 테스트 부분이라는 사실은 2026-12-24에 UCI와 scikit-learn 페이지에서 확인했다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch46_데이터_수명주기와_합성_데이터.md | 224ced4f95951c6f |
+| content/ai/quiz/ch46.yaml | 249957ec58759225 |
+| figures/ai/ch46_figures.py | 5bf8db5083aa8c3c |
+| notebooks/ai/steps/ch46_데이터_수명주기와_합성_데이터.py | 7f3d9774d8a24563 |
+| site/public/notebooks/ai/문제/ch46_데이터_수명주기와_합성_데이터.ipynb | 265cfac3ab4490cd |
+| site/public/notebooks/ai/해설/ch46_데이터_수명주기와_합성_데이터.ipynb | 12ce651dbf9fcb0f |
+| site/public/figures/ai/ch46_나누는_순서.dark.svg | e08f03d6ed994578 |
+| site/public/figures/ai/ch46_나누는_순서.light.svg | 5ed5d7f62bb770c7 |
+| site/public/figures/ai/ch46_데이터_한살이.dark.svg | ac1c565cbcdec98d |
+| site/public/figures/ai/ch46_데이터_한살이.light.svg | 5831693fbdda4f17 |
+
+## 2026-12-24 · 47장 모델 제공과 운영
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 직접 정한 지연 규칙으로 만든 주별 5,000건을 사용했다. 서버 제공, 실제 서비스 기록, 섀도·카나리 배포는 실행하지 않았다.
+
+- 본문 python 블록 7개 실행·출력 7개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 처리 시간 20건은 설명을 위해 지어낸 값이다. 재평가 계획표의 기준값도 가상 서비스를 위한 예라고 본문에 적었다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch47_모델_제공과_운영.md | ba444a08d3933e97 |
+| content/ai/quiz/ch47.yaml | ea7679ab3704c2c9 |
+| figures/ai/ch47_figures.py | 86e7872e76aecdd7 |
+| notebooks/ai/steps/ch47_모델_제공과_운영.py | 83e5f1ef8b2641c2 |
+| site/public/notebooks/ai/문제/ch47_모델_제공과_운영.ipynb | c71d3ab7ed70dc29 |
+| site/public/notebooks/ai/해설/ch47_모델_제공과_운영.ipynb | 5bf5958db35191dc |
+| site/public/figures/ai/ch47_네_가지_주.dark.svg | 5806052d206d2153 |
+| site/public/figures/ai/ch47_네_가지_주.light.svg | cc3648a7df1def24 |
+
+## 2026-12-24 · 48장 신뢰성·공정성과 자동 평가의 한계
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 본문 답안 12개, 실습 답안 14개와 사람의 판정은 지어낸 것이다. 실제 사람 여럿이 채점한 결과가 아니며 언어 모델 채점은 실행하지 않았다.
+
+- 본문 python 블록 7개 실행·출력 7개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 48-8절의 언어 모델 심판 검사는 계획으로만 적었다. 학교·채용 같은 실제 사용의 법적 적합성은 다루지 않는다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch48_신뢰성_공정성과_자동_평가의_한계.md | 828247a0505e1505 |
+| content/ai/quiz/ch48.yaml | d64b131b105f9e90 |
+| figures/ai/ch48_figures.py | b4e9e61e3e5d2d2e |
+| notebooks/ai/steps/ch48_신뢰성_공정성과_자동_평가의_한계.py | 09a04e8f0a63e381 |
+| site/public/notebooks/ai/문제/ch48_신뢰성_공정성과_자동_평가의_한계.ipynb | 37640fc9a1966cb6 |
+| site/public/notebooks/ai/해설/ch48_신뢰성_공정성과_자동_평가의_한계.ipynb | e9b7245db2c46f42 |
+| site/public/figures/ai/ch48_열두_답안의_자리.dark.svg | 0943a4152435c41a |
+| site/public/figures/ai/ch48_열두_답안의_자리.light.svg | 82022632a7465c26 |
+
+## 2026-12-24 · 49장 선택 프로젝트
+
+Claude 작성·자체 검토. **독립 개념·문장 검수(G1-1·G1-3·G3-1·G3-5)와 정답을 가린 격리 풀이(G4-5)는 하지 않았다.** 숫자 그림은 scikit-learn에 든 공개 데이터로 측정했고, 창고·저장 한도·주간 기록은 지어낸 것이다.
+
+- 본문 python 블록 6개 실행·출력 6개 대조, 퀴즈 17문항, 용어, 그림(1개 × 라이트·다크) 검사 통과. 해설 노트북 실행과 문제지 빈칸 8개 검출 확인.
+- 본문 정확도와 보류율은 분할 시드 하나(0), 실습은 다른 시드 하나(7)의 결과다. 단말기 지연은 재지 않았다고 본문에 적었다.
+- 프로젝트 6~12시간은 실제 학습자 기록이 없는 추정치다. 경로별 주제표의 프로젝트는 실행해 보지 않았다.
+- 사이트 빌드와 화면 검사는 44~49장 공통 항목에 적는다.
+
+| 대상(LF 줄바꿈 기준) | SHA-256 앞 16자리 |
+|---|---|
+| content/ai/ch49_선택_프로젝트.md | f6db06499839b578 |
+| content/ai/quiz/ch49.yaml | 1598019ee62fb9ca |
+| figures/ai/ch49_figures.py | 8f3fad9b00c61d3c |
+| notebooks/ai/steps/ch49_선택_프로젝트.py | 8b51d993b734506f |
+| site/public/notebooks/ai/문제/ch49_선택_프로젝트.ipynb | 2e2f330323cafd2b |
+| site/public/notebooks/ai/해설/ch49_선택_프로젝트.ipynb | 8984ceebd5f2a719 |
+| site/public/figures/ai/ch49_밀린_스캐너.dark.svg | 1d350c7c670066c4 |
+| site/public/figures/ai/ch49_밀린_스캐너.light.svg | bb205c504af566fa |
+
+### 2026-12-24 · 44~49장 공통 화면 검사
+
+Claude 자체 검사. 49장 커밋(`7c2916f`) 상태를 빌드해(214페이지, 성공) 4395번 포트에서 확인했다. 사용자의 요청으로 마지막에 실행을 멈췄고, 실패한 시험은 다시 돌리지 않았다.
+
+- 새 여섯 장 × 라이트·다크 × 360·1280px(24회): 그림 로드와 대체 텍스트, 문항 17개, 내부 링크, KaTeX 오류, 가로 넘침, 콘솔 오류를 점검했고 문제 0건.
+- 단위 시험 80개 통과. Playwright는 content·quiz·responsive·a11y·panels·seo·search·subjects·csp 묶음 202개를 골라 실행했다. 접근성 라이트·다크와 새 여섯 장의 문항·노트북 링크 시험은 통과했다.
+- 실패 6개. 이미 알려진 4개: 터미널·Git 00장의 360·390px 가로 넘침(글자 최대) 2개, 터미널·Git 퀴즈 1개, 검색 시험 세트(14/16, `sklearn`·`학습률이`).
+- 새로 본 2개(원인 미확정): CSP 시험은 전체 페이지를 도는 중 90초 제한을 넘겨 끝까지 확인하지 못했다. 17장 "JS 없이" 시험은 페이지 이동이 `ERR_ABORTED`로 끊겼다. 17장은 이번에 고치지 않았다. 둘 다 단독 재실행이 필요하다.
+- 하지 않음: auth-return·pwa·review·sync 등 나머지 e2e, PDF 출력, 독립 개념·문장 검수, 정답을 가린 격리 풀이.

@@ -54,6 +54,20 @@ def save(fig, name):
 use_theme("light")
 
 
+def chapter_code(chapter, count):
+    """원고(chNN)의 python 블록을 앞에서 count개 실행한 이름 공간. 그림의 수치가 본문과 갈라지지 않게 한다."""
+    import contextlib
+    import io
+    import re
+    content = Path(__file__).resolve().parents[2] / "content" / "ai"
+    text = next(content.glob(f"{chapter}_*.md")).read_text(encoding="utf-8")
+    ns = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        for code in re.findall(r"^```python\n(.*?)^```", text, re.M | re.S)[:count]:
+            exec(code, ns)
+    return ns
+
+
 def box(ax, x, y, w, h, text, fc="none", ec=None, size=11, bold=False):
     ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.08",
                                 fc=fc, ec=ec or INK, lw=1.4))

@@ -268,3 +268,41 @@
 - {term: 도구 호출, english: tool calling, defined_in: ch38}
 - {term: MCP, english: Model Context Protocol, defined_in: ch38}
 - {term: 에이전트, english: agent, defined_in: ch41}
+- {term: 이상 탐지, english: anomaly detection, defined_in: ch44}
+- {term: 이상 점수, english: anomaly score, defined_in: ch44}
+- {term: 오경보율, english: false alarm rate, defined_in: ch44}
+- {term: 인접 행렬, english: adjacency matrix, defined_in: ch44}
+- {term: 행동 복제, english: behavior cloning, defined_in: ch45}
+- {term: 모방학습, english: imitation learning, defined_in: ch45}
+- {term: 복구율, english: recovery rate, defined_in: ch45}
+- {term: 누적 오류, english: compounding error, defined_in: ch45}
+- {term: DAgger, english: dataset aggregation, defined_in: ch45}
+- {term: 오프라인 강화학습, english: offline reinforcement learning, defined_in: ch45}
+- {term: 분포 이탈, english: distribution shift, defined_in: ch45}
+- {term: 데이터 수명주기, english: data lifecycle, defined_in: ch46}
+- {term: 데이터 계보, english: data lineage, defined_in: ch46}
+- {term: 합성 데이터, english: synthetic data, defined_in: ch46}
+- {term: 자카드 유사도, english: Jaccard similarity, defined_in: ch46}
+- {term: 데이터 카드, english: data card, defined_in: ch46}
+- {term: 온라인 추론, english: online inference, defined_in: ch47}
+- {term: 배치 추론, english: batch inference, defined_in: ch47}
+- {term: 입력 분포 변화, english: covariate shift, defined_in: ch47}
+- {term: 관계 변화, english: concept drift, defined_in: ch47}
+- {term: 모집단 안정성 지수, english: population stability index, defined_in: ch47}
+- {term: 성숙 기간, english: label maturity window, defined_in: ch47}
+- {term: 섀도 배포, english: shadow deployment, defined_in: ch47}
+- {term: 카나리 배포, english: canary deployment, defined_in: ch47}
+- {term: 되돌리기, english: rollback, defined_in: ch47}
+- {term: 신뢰성, english: reliability, defined_in: ch48}
+- {term: 우연 일치, english: chance agreement, defined_in: ch48}
+- {term: 카파, english: kappa, defined_in: ch48}
+- {term: 재판정, english: adjudication, defined_in: ch48}
+- {term: 대리 지표, english: proxy metric, defined_in: ch48}
+- {term: 윌슨 구간, english: Wilson interval, defined_in: ch48}
+- {term: 변형 검사, english: perturbation test, defined_in: ch48}
+- {term: 오류율 균등, english: equalized odds, defined_in: ch48}
+- {term: 통과율 균등, english: demographic parity, defined_in: ch48}
+- {term: 운영 지표, english: operational metric, defined_in: ch49}
+- {term: 실패 시 대안, english: fallback, defined_in: ch49}
+- {term: 재평가 조건, english: re-evaluation trigger, defined_in: ch49}
+- {term: 보류, english: abstention, defined_in: ch49}
