@@ -2,6 +2,19 @@
 // Starlight 기본 head + PWA(manifest·서비스 워커 등록) + 글자 크기 복원.
 // 화면에 보이는 UI(새 버전 안내)는 <head>에 둘 수 없으므로 Footer에 있다.
 import Default from '@astrojs/starlight/components/Head.astro';
+import { subjectLabel } from '../../../scripts/subjects.mjs';
+import { chapterEntry } from '../../lib/subject';
+
+// 과목마다 같은 장 제목(배열 등)이 있어 탭 제목과 공유 제목에 과목·장을 붙인다: "배열 - C 언어 5장 | 복습 노트"
+const { entry, head } = Astro.locals.starlightRoute;
+const chapter = chapterEntry(entry.id);
+if (chapter) {
+	const full = `${entry.data.title} - ${subjectLabel(chapter.subject)} ${Number(chapter.chapter.slice(2))}장`;
+	for (const tag of head) {
+		if (tag.tag === 'title') tag.content = `${full} | 복습 노트`;
+		else if (tag.attrs?.property === 'og:title') tag.attrs.content = full;
+	}
+}
 
 // 구조화 데이터(SEO-06): 처음 화면에만 사이트 이름을 알리는 WebSite. 개인 이름은 넣지 않는다.
 const site = Astro.site ?? new URL(Astro.url.origin);

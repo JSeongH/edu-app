@@ -9,11 +9,13 @@ const { entry } = Astro.locals.starlightRoute;
 const m = entry.data.minutes;
 const c = chapterEntry(entry.id); // 'ai/ch04' → { subject: 'ai', chapter: 'ch04' }
 const fmt = (n: number) => (n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''}` : `${n}분`);
+// 검색 결과 제목 아래에 나오는 과목·장. 과목마다 같은 제목(배열 등)이 있어 구분이 필요하다.
+const place = c && `${subjectLabel(c.subject)} ${Number(c.chapter.slice(2))}장`;
 ---
 
 {
 	c && (
-		<p class="chapter-crumb not-content">
+		<p class="chapter-crumb not-content" data-pagefind-meta={`과목:${place}`}>
 			<a href={subjectHref(c.subject)}>{subjectLabel(c.subject)}</a> › {c.chapter.slice(2)}장
 		</p>
 	)
@@ -21,7 +23,7 @@ const fmt = (n: number) => (n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` $
 {Astro.url.pathname === '/' ? <div class="home-heading sr-only"><Default /></div> : <Default />}
 {
 	c && (
-		<p class="chapter-meta not-content">
+		<p class="chapter-meta not-content" data-pagefind-ignore>
 			{m && (
 				<span>
 					읽기 {fmt(m.read)} · 실습 {fmt(m.practice)}
