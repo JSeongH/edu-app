@@ -6,7 +6,7 @@ test('첫 화면: 처음에는 첫 장, 장을 연 뒤에는 그 장 이름과 �
 	await expect(page.locator('h1')).toHaveCount(1);
 	await expect(page.getByRole('link', { name: '첫 장 열기' })).toHaveAttribute('href', '/ai/ch00/');
 	await page.goto('/ai/ch04/');
-	await page.waitForFunction(() => document.querySelector('.save-badge')); // 진도를 기록하는 아일랜드가 붙을 때까지
+	await expect(page.locator('.save-badge')).toHaveText('오프라인 저장됨', { timeout: 20_000 }); // 진도 기록은 이 표시보다 먼저 시작한다
 	await page.goto('/');
 	await expect(page.locator('.home-title')).toHaveText('학습이란: 선형 회귀를 직접');
 	await expect(page.getByRole('link', { name: '이어서 읽기' })).toHaveAttribute('href', '/ai/ch04/');

@@ -9,6 +9,16 @@ function isOpen(panel: Panel) {
 	return document.documentElement.dataset[panel] === 'on';
 }
 
+// 메뉴를 열면 지금 보는 장이 보이는 자리까지 내린다(뒤쪽 장은 목록 아래에 있어 열자마자 안 보인다)
+function showCurrent() {
+	const menu = document.getElementById('starlight__sidebar');
+	const link = menu?.querySelector('a[aria-current="page"]');
+	if (!menu || !link) return;
+	const m = menu.getBoundingClientRect();
+	const l = link.getBoundingClientRect();
+	if (l.height && (l.top < m.top + 80 || l.bottom > Math.min(m.bottom, innerHeight))) menu.scrollTop += l.top - m.top - m.height / 2;
+}
+
 function sync() {
 	for (const btn of document.querySelectorAll<HTMLButtonElement>('.panel-toggle')) {
 		btn.setAttribute('aria-expanded', String(isOpen(btn.dataset.panel as Panel)));
@@ -27,6 +37,10 @@ export function bindPanelToggles() {
 	}
 	if (!document.documentElement.dataset.panelKeys) {
 		document.documentElement.dataset.panelKeys = '';
+		// 좁은 화면의 메뉴는 popover로 열린다
+		document.getElementById('starlight__sidebar')?.addEventListener('toggle', (e) => {
+			if ((e as ToggleEvent).newState === 'open') showCurrent();
+		});
 		// 서랍으로 연 메뉴는 Esc로 닫는다
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'Escape' && !wide() && isOpen('left')) setPanel('left', 'off', false);
@@ -36,6 +50,7 @@ export function bindPanelToggles() {
 
 function setPanel(panel: Panel, value: 'on' | 'off', save: boolean) {
 	document.documentElement.dataset[panel] = value;
+	if (panel === 'left' && value === 'on') showCurrent();
 	if (save) {
 		try {
 			localStorage.setItem(PANEL_KEY[panel], value);

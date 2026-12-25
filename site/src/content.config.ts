@@ -1,7 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
-import { docsLoader } from '@astrojs/starlight/loaders';
-import { docsSchema } from '@astrojs/starlight/schema';
+import { docsLoader, i18nLoader } from '@astrojs/starlight/loaders';
+import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 // 장 원고(content/<과목>)의 프런트매터. sync-content가 그대로 옮긴다.
 const chapterFields = z.object({
@@ -19,4 +19,6 @@ const chapterFields = z.object({
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: chapterFields }) }),
+	// 화면 문구 중 Starlight에 한국어가 없는 것(검색창). src/content/i18n/ko.json
+	i18n: defineCollection({ loader: i18nLoader(), schema: i18nSchema() }),
 };

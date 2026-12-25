@@ -6,13 +6,14 @@ import { findQuestion } from '../lib/quiz';
 import { isPrint } from '../lib/print';
 
 const q = findQuestion(Astro.props.subject ?? 'ai', Astro.props.id);
+const n = Number(Astro.props.id.slice(-2)); // 'ch04-i03' → 3. 한 장의 상자를 화면 낭독에서 구분한다
 ---
 
 {
 	isPrint(Astro.url) ? (
 		<PrintQuiz q={q} label="잠깐 확인" />
 	) : (
-		<aside class="inline-quiz not-content" aria-label="확인 문제">
+		<aside class="inline-quiz not-content" aria-label={`잠깐 확인 ${n}`}>
 			<p class="inline-quiz-title">잠깐 확인</p>
 			<QuizItem client:visible q={q} />
 		</aside>

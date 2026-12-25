@@ -85,6 +85,9 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 .katex-wide { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 .sl-markdown-content table { font-size: 1rem; display: block; overflow-x: auto; }
 
+/* 테마 이름 "어두운 테마"가 잘리지 않는 폭 */
+starlight-theme-select label { --sl-select-width: 8.5em !important; }
+
 /* 그림: 테마에 맞는 한 벌만. 화면이 그림의 최소 폭보다 좁으면 줄이지 않고 옆으로 밀어서 본다 */
 .edu-figure { margin: 1.5rem 0; }
 .edu-figure-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
@@ -116,6 +119,8 @@ h1, h2, h3, h4 { letter-spacing: -0.015em; }
 /* 빨간 색연필 채점: 맞으면 동그라미, 틀리면 빗금 */
 .quiz-mark { position: absolute; inset: -0.45rem -0.7rem; width: calc(100% + 1.4rem); height: calc(100% + 0.9rem); overflow: visible; pointer-events: none; fill: none; stroke: var(--edu-pen); stroke-width: 5; stroke-linecap: round; }
 .quiz-mark path { stroke-dasharray: 1; animation: quiz-mark 0.32s ease-out both; }
+/* 번호가 없는 문항은 유형 이름을 가리지 않게 옆에 채점한다 */
+.quiz-no:not(.is-num) .quiz-mark { inset: 50% auto auto calc(100% + 0.6rem); width: 1.6rem; height: 1.6rem; translate: 0 -50%; stroke-width: 9; }
 @keyframes quiz-mark { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .quiz-mark path { animation: none; } }
 .quiz-prompt { color: var(--sl-color-white); font-weight: 500; }
@@ -357,3 +362,22 @@ starlight-menu-button button { box-shadow: none; }
 .pagination-links .link-title { font-size: var(--sl-text-lg); font-weight: 600; }
 .pagination-links a[rel='next'] { border-color: var(--sl-color-text-accent); }
 .pagination-links a:hover { background: var(--edu-note); }
+
+/* 검색 결과: 과목·장을 제목 바로 아래에 붙여 보인다(PageTitle.astro의 data-pagefind-meta) */
+#starlight__search .pagefind-ui__result-inner:has(> .pagefind-ui__result-tags) > .pagefind-ui__result-title:first-child {
+	order: -2;
+	padding-bottom: 0.125rem;
+}
+#starlight__search .pagefind-ui__result-tags {
+	order: -1;
+	margin: -1px 0 0;
+	padding: 0 var(--sl-search-result-pad-inline-end) var(--sl-search-result-nested-pad-block) var(--sl-search-result-pad-inline-start);
+	background-color: var(--sl-color-black);
+}
+#starlight__search .pagefind-ui__result-tag {
+	margin: 0;
+	padding: 0;
+	background: none;
+	color: var(--sl-color-text-accent);
+	font-size: 0.875rem;
+}
