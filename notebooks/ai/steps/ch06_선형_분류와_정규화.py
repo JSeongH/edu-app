@@ -212,7 +212,7 @@ L(w, b) = (평균 로그 손실) + (lam / 2) · Σ wⱼ²
 - 기울기: ∂L/∂w = Xᵀ(p − y) / N + lam · w, ∂L/∂b = mean(p − y). **절편 b에는 벌점이 없습니다.**
 - `p`는 문제 2의 `stable_sigmoid(X @ w + b)`.
 
-sklearn은 "C × 로그 손실 합 + ½‖w‖²"를 줄이므로, 이를 C·N으로 나누면 위 식에서 **lam = 1 / (C · N)**인 경우와 같습니다. 점검 셀은 이 관계로 sklearn과 비교합니다.
+sklearn은 "C × 로그 손실 합 + ½‖w‖²"를 줄이므로, 이를 C·N으로 나누면 위 식에서 **lam = 1 / (C · N)** 인 경우와 같습니다. 점검 셀은 이 관계로 sklearn과 비교합니다.
 
 <details><summary>힌트</summary>
 

@@ -380,7 +380,7 @@ NumPy로 직접 쓴 역전파 학습이 autograd 학습과 같은 매개변수�
 1. `to_sequential(P)`: 문제 6의 매개변수 딕셔너리로 `nn.Sequential(nn.Linear(d, h), nn.Tanh(), nn.Linear(h, 1))`을 만들고 가중치를 옮겨 돌려줍니다. d·h는 `P["W1"]`의 모양에서 읽습니다.
 2. `predict_proba_nn(model, X)`: NumPy 특성 `X`(N, d)를 받아 1일 확률을 NumPy `(N,)` 배열로 돌려줍니다. 미분 기록 없이(`torch.no_grad()`) 계산합니다.
 
-- `nn.Linear`의 weight 모양은 **(출력 수, 입력 수)**입니다. `W1`은 (d, h)이므로 전치해서 넣습니다(원고 10-10절).
+- `nn.Linear`의 weight 모양은 **(출력 수, 입력 수)** 순서입니다. `W1`은 (d, h)이므로 전치해서 넣습니다(원고 10-10절).
 - 모델은 float32입니다. 입력도 float32로 바꿔 넣습니다.
 
 <details><summary>힌트</summary>
