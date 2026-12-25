@@ -11,3 +11,9 @@
 - term: 권한 모드
   english: permission mode
   defined_in: ch00
+- term: 세션
+  english: session
+  defined_in: ch02
+- term: 계획 모드
+  english: plan mode
+  defined_in: ch02

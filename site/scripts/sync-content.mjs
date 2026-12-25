@@ -78,6 +78,7 @@ const SUBJECT_TAGS = {
 		prompt: ['text', 'Claude에게 보내는 요청', 'wrap'], // 글이라 긴 줄을 접어 보여 준다
 		text: ['text', '자료', 'wrap'],
 		reply: ['text', '응답 예시 (매번 다름)', 'wrap'],
+		command: ['text', 'Claude Code에 입력', 'wrap'],
 	},
 };
 
