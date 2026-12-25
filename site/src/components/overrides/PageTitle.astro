@@ -18,7 +18,7 @@ const fmt = (n: number) => (n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` $
 		</p>
 	)
 }
-<Default />
+{Astro.url.pathname === '/' ? <div class="home-heading sr-only"><Default /></div> : <Default />}
 {
 	c && (
 		<p class="chapter-meta not-content">

@@ -26,6 +26,7 @@ const site = resolveSite(process.env);
 const subjectIds = subjectsFromEnv().ids;
 const subjectGroups = subjectIds.map((id) => ({
 	label: subjectLabel(id),
+	collapsed: true, // 장이 100개가 넘는다. 지금 읽는 과목만 펼쳐진다
 	items: [{ label: '과목 홈', link: `/${id}/` }, { autogenerate: { directory: id } }],
 }));
 
@@ -67,7 +68,7 @@ export default defineConfig({
 		sitemap({ filter: (page) => !notInSitemap.some((p) => new URL(page).pathname.startsWith(p)) }),
 		starlight({
 			title: '복습 노트',
-			description: 'AI 기초를 원고·퀴즈·복습으로 익히는 개인 학습 사이트',
+			description: 'AI·JavaScript·C 언어·자료구조·Git을 읽고, 풀고, 다시 복습하는 학습 사이트',
 			locales: { root: { label: '한국어', lang: 'ko' } },
 			// Google Search Console·네이버 서치어드바이저 소유 확인(edu-app.pages.dev)
 			head: [
@@ -79,7 +80,7 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image', content: new URL('/og.png', site).href } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-				{ tag: 'meta', attrs: { property: 'og:image:alt', content: '복습 노트 — AI 기초 · 원고 · 퀴즈 · 간격 반복' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: '복습 노트: 읽고, 풀고, 잊을 때쯤 다시 푼다' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 			],
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
@@ -107,14 +108,14 @@ export default defineConfig({
 			registerType: 'prompt',
 			injectRegister: false,
 			manifest: {
-				name: '복습 노트 — AI 기초',
+				name: '복습 노트',
 				short_name: '복습 노트',
-				description: 'AI 기초 원고·퀴즈·복습',
+				description: 'AI·JavaScript·C 언어·자료구조·Git을 읽고, 풀고, 다시 복습하는 학습 사이트',
 				lang: 'ko',
 				start_url: '/',
 				display: 'standalone',
 				background_color: '#ffffff',
-				theme_color: '#1b1f3b',
+				theme_color: '#1d4faf',
 				icons: [
 					{ src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
 					{ src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },

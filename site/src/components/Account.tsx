@@ -134,7 +134,7 @@ export default function Account() {
 					지우면 이 기기의 기록·진도·로그인이 사라지고 연결도 풀린다. 서버에 올라간 기록은 남는다.
 				</p>
 				<div className="account-actions">
-					<button type="button" className="btn-secondary" onClick={forget}>
+					<button type="button" className="btn-danger" onClick={forget}>
 						이 기기 기록 지우기
 					</button>
 				</div>

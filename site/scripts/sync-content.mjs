@@ -235,7 +235,7 @@ function convertQuiz(p, file) {
 // 생성 폴더(src/content/docs/<과목>/) 안에 두므로 다음 동기화 때 지우고 다시 만든다. 사이드바에는 '과목 홈' 링크로 따로 나온다.
 function writeHome(p) {
 	if (fs.existsSync(path.join(SITE, 'src/content/docs', `${p.subject}.mdx`))) return false;
-	const front = { title: subjectLabel(p.subject), description: `${subjectLabel(p.subject)} 과목의 학습 지도`, prev: false, sidebar: { hidden: true } };
+	const front = { title: subjectLabel(p.subject), description: `${subjectLabel(p.subject)} 과목의 학습 지도`, prev: false, tableOfContents: false, sidebar: { hidden: true } };
 	const mdx = `---\n${YAML.stringify(front)}---\n\nimport CourseMap from '${COMPONENTS}/CourseMap.astro';\n\n<CourseMap subject="${p.subject}" />\n`;
 	fs.writeFileSync(path.join(p.docs, 'index.mdx'), mdx);
 	return true;

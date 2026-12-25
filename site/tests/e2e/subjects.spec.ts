@@ -155,13 +155,13 @@ test('대시보드: 과목별 진도와 복습 수', async ({ page }) => {
 		'progress:guest': [{ pageId: `${S}:${CH}`, completed: true, lastPosition: null, updatedAt: day(0) }],
 	});
 	await page.goto('/');
-	const s = page.locator(`.dash-card[data-subject="${S}"]`);
-	const a = page.locator('.dash-card[data-subject="ai"]');
-	await expect(s.locator('.dash-value')).toHaveText(`1 / ${builtChapters(S).length}장 완료`);
+	const s = page.locator(`.subject-row[data-subject="${S}"]`);
+	const a = page.locator('.subject-row[data-subject="ai"]');
+	await expect(s.locator('.subject-count')).toHaveText(`1 / ${builtChapters(S).length}장 완료`);
 	await expect(s).toContainText('오늘 복습 1문항');
-	await expect(a.locator('.dash-value')).toHaveText(`0 / ${builtChapters('ai').length}장 완료`);
-	await expect(a).toContainText('오늘 복습 0문항');
-	await expect(page.locator(`.subject-card[href="/${S}/"]`)).toBeVisible();
+	await expect(a.locator('.subject-count')).toHaveText(`${builtChapters('ai').length}장`);
+	await expect(a).not.toContainText('오늘 복습');
+	await expect(s).toHaveAttribute('href', `/${S}/`);
 	await axe(page, '/ 대시보드');
 });
 

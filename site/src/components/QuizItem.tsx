@@ -7,6 +7,15 @@ import { attempts, CHANGED, record } from '../lib/store';
 
 const TYPE_LABEL = { mcq: '객관식', ox: 'O/X', blank: '빈칸', predict: '결과 예측' } as const;
 
+// 손으로 그은 모양이라 끝이 딱 맞지 않는다
+function PenMark({ ok }: { ok: boolean }) {
+	return (
+		<svg className="quiz-mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+			<path pathLength={1} d={ok ? 'M62 6C30-2 4 20 5 52c1 30 24 45 50 43 28-2 43-24 40-50C92 20 72 4 44 9' : 'M88 4C64 34 40 66 10 97'} />
+		</svg>
+	);
+}
+
 export default function QuizItem({ q, index }: { q: Question; index?: number }) {
 	const [live, setLive] = useState(false);
 	const [pick, setPick] = useState<number | boolean | null>(null);
@@ -29,13 +38,13 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 		return () => window.removeEventListener(CHANGED, load);
 	}, [q.key, q.rev]);
 
-	const options: { value: number | boolean; html: string }[] =
+	const options: { value: number | boolean; num: string; html: string }[] =
 		q.type === 'ox'
 			? [
-					{ value: true, html: 'O (참)' },
-					{ value: false, html: 'X (거짓)' },
+					{ value: true, num: 'O', html: '참' },
+					{ value: false, num: 'X', html: '거짓' },
 				]
-			: q.choicesHtml.map((html, i) => ({ value: i, html }));
+			: q.choicesHtml.map((html, i) => ({ value: i, num: String(i + 1), html }));
 
 	const given = q.type === 'blank' ? text : pick;
 	const ready = q.type === 'blank' ? text.trim() !== '' : pick !== null;
@@ -57,11 +66,22 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 	return (
 		<form className="quiz" data-qid={q.key} onSubmit={submit} aria-labelledby={`${name}-p`}>
 			<p className="quiz-meta">
-				{index !== undefined && <span>문제 {index + 1} · </span>}
-				{TYPE_LABEL[q.type]}
+				{/* 번호(본문 중간 문항은 유형 이름) 위에 빨간 색연필로 채점한다. 결과 글은 아래 해설이 알린다 */}
+				<span className={`quiz-no${index !== undefined ? ' is-num' : ''}`}>
+					{index !== undefined ? (
+						<>
+							<span className="sr-only">문제 </span>
+							{index + 1}
+						</>
+					) : (
+						TYPE_LABEL[q.type]
+					)}
+					{result !== null && <PenMark ok={result} />}
+				</span>
+				{index !== undefined && <span>{TYPE_LABEL[q.type]}</span>}
 				{live && last && result === null && (
 					<span className={`quiz-last ${last.correct ? 'ok' : 'no'}`}>
-						{' · '}이전에 풂: {last.correct ? '정답' : '오답'}({koDay(last.day)})
+						이전에 풂: {last.correct ? '정답' : '오답'}({koDay(last.day)})
 					</span>
 				)}
 			</p>
@@ -85,7 +105,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 						return (
 							<label key={i} className={`quiz-choice ${state}`}>
 								<input type="radio" name={name} checked={pick === o.value} onChange={() => setPick(o.value)} />
-								{q.type !== 'ox' && <span className="quiz-num">{i + 1}</span>}
+								<span className="quiz-num">{o.num}</span>
 								<span dangerouslySetInnerHTML={{ __html: o.html }} />
 							</label>
 						);
@@ -97,7 +117,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 					<div className="quiz-actions">
 						{result === null ? (
 							<button type="submit" disabled={!ready}>
-								채점
+								채점하기
 							</button>
 						) : (
 							<button type="button" onClick={retry}>

@@ -1,11 +1,11 @@
-// 첫 화면: 이어 하기, 오늘 복습할 문항 수, 진도. 로그인 뒤 아직 안 올린 로그인 전 기록이 있으면 위에 알린다.
-// 과목이 여럿이면 진도와 복습 수를 과목마다 따로 보인다(기록 키의 과목으로 나눈다, src/lib/subject.ts).
+// 첫 화면: 이어서 볼 장, 오늘 복습할 문항 수, 과목 목록. 로그인 뒤 아직 안 올린 로그인 전 기록이 있으면 위에 알린다.
+// 진도와 복습 수는 과목마다 따로 센다(기록 키의 과목으로 나눈다, src/lib/subject.ts).
 import { useEffect, useState } from 'react';
 import GuestUpload from './GuestUpload';
 import { currentRevs } from '../lib/quiz';
 import { computeStates, dueIds } from '../lib/srs';
 import { attempts, CHANGED, lastPage, progress } from '../lib/store';
-import { subjectOfKey } from '../lib/subject';
+import { chapterEntry, subjectOfKey } from '../lib/subject';
 
 // 빌드에 올라간 과목(src/lib/catalog.ts의 builtSubjects에서 필요한 것만)
 export interface DashSubject {
@@ -14,6 +14,8 @@ export interface DashSubject {
 	home: string;
 	first: string;
 	chapters: number; // 웹에 올라간 장 수
+	titles: Record<string, string>; // ch04 → 장 제목
+	blurb: string;
 }
 
 type Count = Record<string, number>;
@@ -30,11 +32,14 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 	const [resume, setResume] = useState<string | null>(null);
 	const [due, setDue] = useState<Count>(() => Object.create(null));
 	const [done, setDone] = useState<Count>(() => Object.create(null));
+	const [solved, setSolved] = useState(false);
 
 	useEffect(() => {
 		async function load() {
 			setResume((await lastPage())?.path ?? null);
-			setDue(countBy(dueIds(computeStates(await attempts(), currentRevs()))));
+			const all = await attempts();
+			setSolved(all.length > 0);
+			setDue(countBy(dueIds(computeStates(all, currentRevs()))));
 			setDone(countBy((await progress()).filter((p) => p.completed).map((p) => p.pageId)));
 		}
 		load();
@@ -43,43 +48,77 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 	}, []);
 
 	const first = subjects[0];
-	const ids = new Set(subjects.map((s) => s.id));
-	const dueAll = Object.entries(due).reduce((n, [s, v]) => n + (ids.has(s) ? v : 0), 0);
-	const startText = first?.id === 'ai' ? '0장 학습 안내부터' : `${first?.label ?? ''} 첫 장부터`;
+	const dueAll = subjects.reduce((n, s) => n + (due[s.id] ?? 0), 0);
+	// '/ai/ch04/' → AI 기초 4장과 제목. 지금 빌드에 없는 장이면 처음 온 사람과 같게 보인다
+	const at = resume ? chapterEntry(resume.replace(/^\/|\/$/g, '')) : null;
+	const atSubject = at && subjects.find((s) => s.id === at.subject);
+	const atTitle = at && atSubject?.titles[at.chapter];
 
 	return (
-		<div className="not-content">
+		<div className="home not-content">
 			<GuestUpload />
-			<div className="dashboard">
-				<a className="dash-card dash-primary" href={resume ?? first?.first ?? '/'}>
-					<span className="dash-label">{resume ? '이어 하기' : '처음 시작하기'}</span>
-					<span className="dash-value">{resume ? '마지막으로 본 장으로' : startText}</span>
-				</a>
-				<a className="dash-card" href="/review/">
-					<span className="dash-label">오늘 복습</span>
-					<span className="dash-value">{dueAll}문항</span>
-				</a>
-				{subjects.length === 1 ? (
-					<div className="dash-card">
-						<span className="dash-label">진도</span>
-						<span className="dash-value">
-							{done[first.id] ?? 0} / {first.chapters}장 완료
-						</span>
-						<progress max={first.chapters} value={done[first.id] ?? 0} aria-label="완료한 장 비율" />
-					</div>
-				) : (
-					subjects.map((s) => (
-						<a className="dash-card" href={s.home} key={s.id} data-subject={s.id}>
-							<span className="dash-label">진도 · {s.label}</span>
-							<span className="dash-value">
-								{done[s.id] ?? 0} / {s.chapters}장 완료
-							</span>
-							<progress max={s.chapters} value={done[s.id] ?? 0} aria-label={`${s.label} 완료한 장 비율`} />
-							<span className="dash-label">오늘 복습 {due[s.id] ?? 0}문항</span>
+			<div className="home-next">
+				{at && atSubject && atTitle ? (
+					<>
+						<div>
+							<p>
+								지난번에 읽던 곳, {atSubject.label} {Number(at.chapter.slice(2))}장
+							</p>
+							<p className="home-title">
+								<span className="edu-marker">{atTitle}</span>
+							</p>
+						</div>
+						<a className="edu-btn" href={resume!}>
+							이어서 읽기
 						</a>
-					))
+					</>
+				) : (
+					<>
+						<div>
+							<p>읽고, 바로 풀어 보고, 잊을 때쯤 다시 푸는 공부 노트다.</p>
+							<p className="home-title">처음이라면 {first?.label} 첫 장부터</p>
+						</div>
+						<a className="edu-btn" href={first?.first ?? '/'}>
+							첫 장 열기
+						</a>
+					</>
 				)}
 			</div>
+			{(solved || dueAll > 0) && (
+				<p className="home-review">
+					{dueAll > 0 ? (
+						<>
+							<span>
+								오늘 다시 풀 문제가 <strong>{dueAll}개</strong> 있다.
+							</span>
+							<a href="/review/">복습하러 가기</a>
+						</>
+					) : (
+						<span>오늘 다시 풀 문제는 없다.</span>
+					)}
+				</p>
+			)}
+
+			<h2>과목</h2>
+			<ul className="subject-list">
+				{subjects.map((s) => {
+					const n = done[s.id] ?? 0;
+					const d = due[s.id] ?? 0;
+					return (
+						<li key={s.id}>
+							<a className="subject-row" href={s.home} data-subject={s.id}>
+								<span className="subject-name">{s.label}</span>
+								<span className="subject-count">{n > 0 ? `${n} / ${s.chapters}장 완료` : `${s.chapters}장`}</span>
+								<span className="subject-blurb">{s.blurb}</span>
+								<span className="subject-side">
+									{n > 0 && <progress className="edu-progress" max={s.chapters} value={n} aria-label={`${s.label} 완료한 장 비율`} />}
+									{d > 0 && <span className="subject-due">오늘 복습 {d}문항</span>}
+								</span>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
 		</div>
 	);
 }

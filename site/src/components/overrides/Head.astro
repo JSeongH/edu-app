@@ -14,7 +14,7 @@ const jsonLd =
 				alternateName: 'edu-app',
 				url: new URL('/', site).href,
 				inLanguage: 'ko-KR',
-				description: 'AI 기초를 원고·퀴즈·복습으로 익히는 학습 사이트',
+				description: 'AI·JavaScript·C 언어·자료구조·Git을 읽고, 풀고, 다시 복습하는 학습 사이트',
 			})
 		: null;
 ---
@@ -23,20 +23,21 @@ const jsonLd =
 {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
 <link rel="manifest" href="/manifest.webmanifest" />
 <link rel="apple-touch-icon" href="/icons/icon-192.png" />
-<meta name="theme-color" content="#1b1f3b" />
+<meta name="theme-color" content="#1d4faf" />
 <meta name="edu-build" content={__BUILD_ID__} />
 <script is:inline>
 	try {
 		const f = localStorage.getItem('edu-font');
 		if (f) document.documentElement.dataset.font = f;
 	} catch {}
-	// 양옆 패널은 기본 닫힘. 넓은 창(72rem 이상)에서 사용자가 연 것만 복원한다(키는 src/lib/panels.ts와 같다).
+	// 왼쪽 메뉴는 기본 닫힘(넓은 창에서 사용자가 연 것만 복원), 오른쪽 목차는 기본 펼침(사용자가 닫은 것만 복원).
+	// 목차 패널은 72rem 이상에서만 보인다. 키는 src/lib/panels.ts와 같다.
 	{
 		const wide = matchMedia('(min-width: 72rem)').matches;
 		for (const p of ['left', 'right']) {
-			let v = 'off';
+			let v = p === 'right' ? 'on' : 'off';
 			try {
-				if (wide) v = localStorage.getItem('edu-panel-' + p) === 'on' ? 'on' : 'off';
+				if (p === 'right' || wide) v = localStorage.getItem('edu-panel-' + p) || v;
 			} catch {}
 			document.documentElement.dataset[p] = v;
 		}

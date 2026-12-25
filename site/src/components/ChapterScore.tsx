@@ -27,7 +27,7 @@ export default function ChapterScore({ chapter, ids, revs }: { chapter: string; 
 	return (
 		<p className="chapter-score" aria-live="polite">
 			{done === 0
-				? `${ids.length}문항. 풀면 결과가 기록되고 복습 일정에 들어간다.`
+				? `${ids.length}문항이다. 푼 문제는 내일부터 오늘의 복습에 다시 나온다.`
 				: `${ids.length}문항 중 ${done}문항 풂 · 최근 결과 ${right}개 정답${done === ids.length ? ' · 이 장 완료' : ''}`}
 		</p>
 	);
