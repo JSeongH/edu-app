@@ -1,0 +1,189 @@
+- id: ch07-i01
+  rev: 1
+  placement: inline
+  section: '7-2'
+  objective: 1
+  type: mcq
+  prompt: "기능을 만들기 전에 시험을 먼저 커밋해 두면 좋은 점은 무엇인가?"
+  choices:
+    - "나중에 시험이 바뀌었는지 쉽게 알 수 있다"
+    - "기능을 만들지 않아도 시험이 통과한다"
+    - "Claude가 시험 파일을 절대 고칠 수 없게 된다"
+  answer: 0
+  explanation: |-
+    커밋한 뒤에 시험이 바뀌면 `git diff`에 나타난다.
+    오답 해설: 함수가 없으므로 시험은 실패해야 정상이다. 커밋은 변경을 막는 장치가 아니라 알아볼 수 있게 하는 기록이다.
+  source:
+    quote: "이렇게 해 두면 나중에 시험이 바뀌었는지 쉽게 알 수 있다."
+- id: ch07-i02
+  rev: 1
+  placement: inline
+  section: '7-3'
+  objective: 2
+  type: mcq
+  prompt: "받은 계획에 “연체료가 같으면 제목 순서로 정렬한다”가 있다. 과제에는 이 내용이 없다. 어떻게 하는가?"
+  choices:
+    - "계획에 있으니 원래 있던 규칙으로 여긴다"
+    - "계획 전체를 버리고 처음부터 다시 받는다"
+    - "내가 원하는 순서인지 정하고 규칙으로 남긴다"
+  answer: 2
+  explanation: |-
+    Claude가 채워 넣은 짐작이다. 원하는 동작인지는 사람이 정한다.
+    오답 해설: 짐작을 규칙으로 여기면 정하지 않은 동작이 굳어진다. 한 가지만 정하면 되므로 모두 버릴 필요도 없다.
+  source:
+    quote: "연체료가 같으면 어떤 순서로 보여 줄지는 과제에도 시험에도 없다."
+- id: ch07-i03
+  rev: 1
+  placement: inline
+  section: '7-4'
+  objective: 3
+  type: mcq
+  prompt: "시험 11개가 모두 통과했다. 그런데 `git status`에 `test/overdue.test.js`가 바뀐 파일로 나온다. 나는 고치지 않았다. 먼저 할 일은 무엇인가?"
+  choices:
+    - "모두 통과했으니 그대로 커밋한다"
+    - "`git diff`로 시험이 어떻게 바뀌었는지 본다"
+    - "시험 파일을 지운다"
+  answer: 1
+  explanation: |-
+    완료 기준이 바뀌었다면 통과했다는 결과의 뜻도 달라진다.
+    오답 해설: 기준이 느슨해져 통과한 것일 수 있다. 지우면 확인할 기준이 사라진다.
+  source:
+    quote: "`test/overdue.test.js`는 바뀌지 않아야 한다."
+- id: ch07-i04
+  rev: 1
+  placement: inline
+  section: '7-5'
+  objective: 4
+  type: ox
+  prompt: "회고를 했다면 `CLAUDE.md`에 규칙을 적어도 하나는 추가해야 한다."
+  answer: false
+  explanation: "추가하지 않는 것도 결정이다. 되풀이되지 않은 문제는 기록만 남긴다."
+  source:
+    quote: "추가하지 않는 것도 결정이다."
+- id: ch07-e01
+  rev: 1
+  placement: end
+  section: '7-1'
+  objective: 1
+  type: blank
+  prompt: "2026-02-24에 빌린 책의 예정일은 2026-03-10이다. 오늘이 2026-03-11이면 `overdueBooks`가 돌려주는 이 책의 `fee`는 얼마인가? 숫자만 적는다. (연체료는 하루 100원이다)"
+  answer: ["100", "100원"]
+  explanation: "예정일 다음 날이므로 하루 연체다. 예정일 당일인 3월 10일에는 목록에 나오지 않는다."
+  source:
+    quote: "예정일 당일은 연체가 아니다"
+- id: ch07-e02
+  rev: 1
+  placement: end
+  section: '7-2'
+  objective: 1
+  type: ox
+  prompt: "시작할 때 이미 실패하는 시험이 있어도 상관없다. 끝난 뒤 실패가 있으면 모두 새로 생긴 것으로 보면 된다."
+  answer: false
+  explanation: "원래 있던 실패와 새 실패가 섞이면 무엇이 문제인지 알 수 없다. 시작 상태를 먼저 확인한다."
+  source:
+    quote: "새 실패와 원래 있던 실패를 구분할 수 없으므로 먼저 해결한다."
+- id: ch07-e03
+  rev: 1
+  placement: end
+  section: '7-3'
+  objective: 2
+  type: mcq
+  prompt: "계획을 검토하다가 고쳐 달라고 할 만한 내용은 무엇인가?"
+  choices:
+    - "`dueDate`와 `lateFee`를 다시 쓴다"
+    - "끝난 뒤 `node --test`를 실행한다"
+    - "예정일을 계산하는 코드를 새로 따로 만든다"
+    - "연체료가 같을 때의 순서를 나에게 묻는다"
+  answer: 2
+  explanation: |-
+    이미 있는 `dueDate`와 같은 계산이 두 곳에 생기면 한쪽만 고쳐져 어긋날 수 있다.
+    오답 해설: 나머지는 재사용, 확인, 질문으로 모두 바람직한 계획이다.
+  source:
+    quote: "`dueDate`와 `lateFee`를 다시 쓰는가, 계산을 새로 만드는가?"
+- id: ch07-e04
+  rev: 1
+  placement: end
+  section: '7-3'
+  objective: 2
+  type: ox
+  prompt: "받은 계획이 충분히 좋다면 고치지 않아도 된다. 다만 그대로 둔 이유는 적는다."
+  answer: true
+  explanation: "검토의 목적은 꼭 고치는 것이 아니라 판단하는 것이다."
+  source:
+    quote: "그때는 그대로 둔 이유를 적는다."
+- id: ch07-e05
+  rev: 1
+  placement: end
+  section: '7-4'
+  objective: 3
+  type: mcq
+  prompt: "주어진 시험이 모두 통과했는데도 따로 확인해야 하는 경우는 무엇인가?"
+  choices:
+    - "연체료가 같은 두 책의 순서"
+    - "연체된 책이 없을 때 빈 배열이 나오는지"
+    - "받은 배열의 순서가 그대로인지"
+  answer: 0
+  explanation: |-
+    직접 정한 규칙이라 주어진 시험에 없다.
+    오답 해설: 나머지 둘은 주어진 시험이 이미 확인한다.
+  source:
+    quote: "주어진 시험은 이 경우를 다루지 않는다."
+- id: ch07-e06
+  rev: 1
+  placement: end
+  section: '7-5'
+  objective: 4
+  type: mcq
+  prompt: "오늘 처음으로 Claude가 변수 이름을 어색하게 지었다. 한 번뿐이고 바로 고쳤다. 회고에서 어떻게 하는가?"
+  choices:
+    - "`CLAUDE.md`에 이름 짓기 규칙 열 줄을 추가한다"
+    - "기록만 남기고, 되풀이되면 그때 규칙을 살펴본다"
+    - "이름을 검사하는 훅을 만든다"
+  answer: 1
+  explanation: |-
+    한 번 있었던 일마다 규칙을 만들면 파일이 금방 길어진다.
+    오답 해설: 피해가 작고 되풀이되지 않은 문제에 규칙이나 강제를 더하면 관리할 것만 는다.
+  source:
+    quote: "한 번 실수했다고 규칙을 늘리면 `CLAUDE.md`는 금방 길어진다."
+- id: ch07-e07
+  rev: 1
+  placement: end
+  section: '7-5'
+  objective: 3
+  type: mcq
+  prompt: "시험 기록에 실행한 명령과 출력은 있지만, 확인하지 못한 것은 적지 않았다. 채점표로는 몇 점인가?"
+  choices: ["0점", "1점", "2점", "3점"]
+  answer: 2
+  explanation: |-
+    근거가 있으므로 2점이다. 확인하지 못한 것까지 적으면 다음 작업에 쓸 수 있는 3점이 된다.
+    오답 해설: 1점은 통과했다는 말만 있는 경우다.
+  source:
+    quote: "실행한 명령과 출력이 있다"
+- id: ch07-e08
+  rev: 1
+  placement: end
+  section: '7-6'
+  objective: 3
+  type: ox
+  prompt: "서로 다른 두 AI가 같은 답을 했다면 그 답은 맞다고 볼 수 있다."
+  answer: false
+  explanation: "둘 다 틀릴 수 있다. 실행 결과나 원문처럼 확인할 수 있는 근거로 판단한다."
+  source:
+    quote: "두 AI가 같은 답을 했다는 것도 정답의 증거는 아니다."
+- id: ch07-e09
+  rev: 1
+  placement: end
+  section: '7-7'
+  objective: 4
+  type: mcq
+  prompt: "파일 하나의 오타를 고치려고 한다. 이 장의 순서를 어떻게 적용하는 것이 알맞은가?"
+  choices:
+    - "계획, 독립 검토, 회고를 빠짐없이 한다"
+    - "아무것도 확인하지 않는다"
+    - "바로 고치게 하고 변경 내용만 확인한다"
+  answer: 2
+  explanation: |-
+    금방 확인하고 되돌릴 수 있는 일이므로 절차를 줄인다.
+    오답 해설: 모든 절차를 밟는 것은 지나치고, 확인까지 없애면 엉뚱한 변경을 놓칠 수 있다.
+  source:
+    quote: "금방 확인하고 되돌릴 수 있는 일은 줄이고, 피해가 큰 일은 늘린다."

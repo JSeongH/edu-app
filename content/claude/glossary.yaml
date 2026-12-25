@@ -17,3 +17,30 @@
 - term: 계획 모드
   english: plan mode
   defined_in: ch02
+- term: 독립 검토
+  english: independent review
+  defined_in: ch03
+- term: 반례
+  english: counterexample
+  defined_in: ch03
+- term: 간격 반복
+  english: spaced repetition
+  defined_in: ch04
+- term: 스킬
+  english: skill
+  defined_in: ch05
+- term: 서브에이전트
+  english: subagent
+  defined_in: ch05
+- term: 훅
+  english: hook
+  defined_in: ch05
+- term: 거부 규칙
+  english: deny rule
+  defined_in: ch05
+- term: 프롬프트 캐시
+  english: prompt cache
+  defined_in: ch06
+- term: 노력 수준
+  english: effort level
+  defined_in: ch06

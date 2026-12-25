@@ -1,0 +1,203 @@
+- id: ch06-i01
+  rev: 1
+  placement: inline
+  section: '6-1'
+  objective: 1
+  type: ox
+  prompt: "`/usage`에서 캐시 읽기가 큰 숫자로 나오면, 그만큼 새 입력과 같은 비용을 쓴 것이다."
+  answer: false
+  explanation: "캐시에서 읽은 토큰은 새로 처리하는 입력보다 훨씬 싸다. 네 항목을 그냥 더해 비교하지 않는다."
+  source:
+    quote: "캐시에서 읽은 토큰은 새로 처리하는 입력보다 훨씬 싸다."
+- id: ch06-i02
+  rev: 1
+  placement: inline
+  section: '6-2'
+  objective: 2
+  type: mcq
+  prompt: "간단한 수정인데 완료 기준을 적지 않아 네 번이나 다시 시켰다. 가장 먼저 바꿀 것은 무엇인가?"
+  choices:
+    - "요청에 완료 기준을 넣는다"
+    - "MCP 서버를 모두 끈다"
+    - "요청은 그대로 두고 더 작은 모델로 바꾼다"
+  answer: 0
+  explanation: |-
+    다시 하게 만든 원인은 빠진 기준이다. 증상에 맞는 방법을 고른다.
+    오답 해설: MCP 서버는 이 증상과 관계가 없다. 기준이 없는 채로 모델만 바꾸면 다시 할 가능성이 그대로다.
+  source:
+    quote: "같은 일을 자꾸 다시 시킨다"
+- id: ch06-i03
+  rev: 1
+  placement: inline
+  section: '6-4'
+  objective: 4
+  type: mcq
+  prompt: "요청문 A는 큰 모델로, 요청문 B는 작은 모델로 돌렸더니 B의 토큰이 적었다. 무엇을 말할 수 있는가?"
+  choices:
+    - "요청문 B가 더 효율적이므로 앞으로 B를 쓰면 된다"
+    - "작은 모델이 언제나 토큰을 적게 쓴다"
+    - "두 가지가 함께 바뀌어 원인을 알 수 없다"
+  answer: 2
+  explanation: |-
+    요청문과 모델이 모두 달라서 어느 쪽 때문인지 나눌 수 없다.
+    오답 해설: 나머지 둘은 하나를 원인으로 단정한다. 하나만 바꿔 다시 비교해야 한다.
+  source:
+    quote: "요청문과 모델을 함께 바꾸면 무엇 때문인지 알 수 없다."
+- id: ch06-i04
+  rev: 1
+  placement: inline
+  section: '6-5'
+  objective: 4
+  type: mcq
+  prompt: "실습 중 B가 가장 적은 토큰을 썼지만 답을 300원이라고 했다. 이 실행을 어떻게 다루는가?"
+  choices:
+    - "토큰이 가장 적으므로 최고의 결과로 센다"
+    - "평균에서 빼고, 틀렸다는 사실을 따로 적는다"
+    - "400원으로 고쳐 적고 평균에 넣는다"
+  answer: 1
+  explanation: |-
+    정답을 낸 실행끼리만 비교하되, 틀린 일이 있었다는 것도 중요한 결과이므로 남긴다.
+    오답 해설: 틀린 답은 싸도 절약이 아니고, 기록을 고치면 비교를 믿을 수 없다.
+  source:
+    quote: "정답을 낸 실행만 골라 항목별로 A와 B의 평균을 구한다."
+- id: ch06-i05
+  rev: 1
+  placement: inline
+  section: '6-6'
+  objective: 2
+  type: ox
+  prompt: "코드 모드는 실험 기능이고 조건이 맞아야 하므로, 쓸 수 없는 환경이라면 건너뛰어도 된다."
+  answer: true
+  explanation: "선택 내용이다. 조건이 맞지 않으면 읽기만 하고, 필수 실습은 요청 범위를 바꾼 비교로 충분하다."
+  source:
+    quote: "하나라도 맞지 않으면 이 절은 읽기만 한다."
+- id: ch06-e01
+  rev: 1
+  placement: end
+  section: '6-1'
+  objective: 1
+  type: mcq
+  prompt: "긴 대화 끝에 “고마워”라고만 보냈다. 이 요청에 대한 설명으로 맞는 것은 무엇인가?"
+  choices:
+    - "세 글자만 처리된다"
+    - "질문이 아니라 인사이므로 토큰이 전혀 쓰이지 않는다"
+    - "앞의 대화 전체가 함께 실린다"
+  answer: 2
+  explanation: |-
+    요청마다 지금까지의 대화가 함께 실린다. 캐시가 있으면 싸지지만 없는 것은 아니다.
+    오답 해설: 질문의 길이만으로 사용량이 정해지지 않는다.
+  source:
+    quote: "요청마다 시스템 지시, `CLAUDE.md`, 도구 설명, 지금까지의 대화가 함께 실리기 때문이다."
+- id: ch06-e02
+  rev: 1
+  placement: end
+  section: '6-1'
+  objective: 1
+  type: ox
+  prompt: "질문을 하나 보내면 Claude Code는 모델에 정확히 한 번만 요청한다."
+  answer: false
+  explanation: "도구를 쓰면 그 결과를 담아 다시 요청한다. 질문 하나에 여러 번 오갈 수 있다."
+  source:
+    quote: "질문 하나에 요청이 여러 번 오갈 수 있다."
+- id: ch06-e03
+  rev: 1
+  placement: end
+  section: '6-2'
+  objective: 2
+  type: mcq
+  prompt: "보고서 작업이 끝났고, 같은 대화에서 전혀 다른 버그를 고치려고 한다. 알맞은 방법은 무엇인가?"
+  choices:
+    - "노력 수준을 가장 높게 올린다"
+    - "`/clear`로 정리하고 버그에 필요한 정보만 적는다"
+    - "보고서 내용을 한 번 더 붙여 넣는다"
+    - "서브에이전트를 여러 개 띄운다"
+  answer: 1
+  explanation: |-
+    증상은 끝난 작업의 대화가 남아 있는 것이다.
+    오답 해설: 나머지는 모두 토큰을 더 쓰고, 무관한 대화가 남는 문제는 그대로다.
+  source:
+    quote: "끝난 작업의 대화가 남아 있다"
+- id: ch06-e04
+  rev: 1
+  placement: end
+  section: '6-2'
+  objective: 2
+  type: mcq
+  prompt: "2년 전 글에서 “MCP 서버를 연결하면 모든 도구 설명이 늘 실린다”는 팁을 봤다. 어떻게 하는가?"
+  choices:
+    - "`/context`로 지금 실제로 차지하는 양을 확인한다"
+    - "팁대로 모든 서버를 바로 지운다"
+    - "오래된 글은 모두 틀렸으므로 무시한다"
+  answer: 0
+  explanation: |-
+    지금은 자세한 설명을 필요할 때 불러오도록 바뀌었다. 내 환경에서 직접 확인한다.
+    오답 해설: 필요한 서버까지 지울 수 있고, 오래된 글이라고 모두 틀린 것도 아니다.
+  source:
+    quote: "팁이 언제 나온 것인지 보고, 지금도 그런지는 `/context`로 직접 확인한다."
+- id: ch06-e05
+  rev: 1
+  placement: end
+  section: '6-3'
+  objective: 3
+  type: mcq
+  prompt: "Claude가 우리 팀의 할인 규칙을 몰라 계산을 틀렸다. 알맞은 행동은 무엇인가?"
+  choices:
+    - "노력 수준을 가장 높게 올린다"
+    - "맞는 답이 나올 때까지 같은 요청을 다시 보낸다"
+    - "할인 규칙을 알려 준다"
+  answer: 2
+  explanation: |-
+    빠진 정보가 원인이다. 규칙을 알려 주면 기본값으로도 풀 수 있다.
+    오답 해설: 더 오래 생각하거나 다시 시도해도 모르는 규칙이 생기지는 않는다.
+  source:
+    quote: "없는 정보는 오래 생각해도 생기지 않는다."
+- id: ch06-e06
+  rev: 1
+  placement: end
+  section: '6-3'
+  objective: 3
+  type: ox
+  prompt: "기준이 분명하고 결과를 확인하기 쉬운 일이라면, 노력 수준을 한 단계 낮춰 보고 결과를 검증하는 방법을 써 볼 수 있다."
+  answer: true
+  explanation: "틀려도 바로 알 수 있는 일이라 시험해 보기 좋다. 다시 하게 된다면 원래대로 돌린다."
+  source:
+    quote: "한 단계 낮춰 보고 결과를 검증한다"
+- id: ch06-e07
+  rev: 1
+  placement: end
+  section: '6-4'
+  objective: 4
+  type: mcq
+  prompt: "비교할 때 A, B, B, A 순서로 돌리는 까닭은 무엇인가?"
+  choices:
+    - "네 번을 돌려야 캐시가 지워지기 때문이다"
+    - "먼저 돌린 쪽만 받는 영향을 한쪽에 몰아주지 않으려고"
+    - "B가 항상 더 좋은 결과를 내게 하려고"
+  answer: 1
+  explanation: |-
+    앞의 실행이 남긴 캐시가 뒤에 영향을 줄 수 있으므로 순서를 섞는다.
+    오답 해설: 횟수가 캐시를 지우지는 않으며, 순서는 어느 한쪽을 유리하게 만들려는 것이 아니다.
+  source:
+    quote: "A, B, B, A 순서로 돌리면 한쪽만 늘 먼저 하는 일을 피할 수 있다."
+- id: ch06-e08
+  rev: 1
+  placement: end
+  section: '6-5'
+  objective: 4
+  type: blank
+  prompt: "실습의 규칙으로 계산한다. 2026-02-20에 빌린 책을 2026-03-08에 반납하면 연체료는 몇 원인가? 숫자만 적는다. (2026년 2월은 28일까지다)"
+  answer: ["200", "200원"]
+  explanation: "예정일은 14일 뒤인 3월 6일이다. 3월 8일은 이틀 늦으므로 200원이다."
+  source:
+    quote: "2월 20일에서 14일 뒤는 3월 6일이고"
+- id: ch06-e09
+  rev: 1
+  placement: end
+  section: '6-7'
+  objective: 2
+  type: ox
+  prompt: "토큰을 가장 적게 쓰는 요청이 언제나 가장 좋은 요청이다."
+  answer: false
+  explanation: "필요한 맥락을 줄여 틀린 결과가 나오면 다시 하느라 더 쓴다. 맞는 결과를 얻는 것이 먼저다."
+  source:
+    quote: "토큰을 아끼려고 필요한 맥락까지 줄이면 결과가 나빠지고 다시 하느라 더 쓴다."

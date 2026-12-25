@@ -1,0 +1,164 @@
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: '4-1'
+  objective: 1
+  type: mcq
+  prompt: "다음 주 면접에서 반복문을 직접 써야 한다. 오늘 반복문 문제를 풀 때 알맞은 요청은 무엇인가?"
+  choices:
+    - "완성된 코드를 받아 꼼꼼히 읽는다"
+    - "여러 가지 정답 코드를 받아 비교한다"
+    - "답은 막고 막힌 곳의 힌트만 받는다"
+  answer: 2
+  explanation: |-
+    혼자 써야 하는 일이므로 배우는 일이다. 스스로 써 보는 연습이 필요하다.
+    오답 해설: 정답을 읽으면 안다는 느낌은 들지만, 혼자 쓸 수 있는지는 확인되지 않는다.
+  source:
+    quote: "다음 주에 이 일을 AI 없이 해야 하는가?"
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: '4-2'
+  objective: 2
+  type: mcq
+  prompt: "막혔을 때 알맞은 힌트를 받기 가장 좋은 말은 무엇인가?"
+  choices:
+    - "“평균은 구했는데 어느 값을 빼야 하는지 모르겠어”"
+    - "“모르겠어. 전부 알려 줘”"
+    - "“힌트를 최대한 많이 줘”"
+  answer: 0
+  explanation: |-
+    어디까지 했고 어디서 막혔는지 알면 그 부분에 맞는 힌트를 줄 수 있다.
+    오답 해설: 전부 달라고 하면 스스로 풀 부분이 남지 않는다.
+  source:
+    quote: "막혔다고 말할 때는 막힌 곳을 적는다."
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: '4-3'
+  objective: 3
+  type: ox
+  prompt: "Claude가 내 설명을 틀렸다고 채점하면, 근거를 찾아볼 필요 없이 그대로 고치면 된다."
+  answer: false
+  explanation: "채점도 틀릴 수 있다. 교재에서 근거 문장을 찾아 읽고 판단한다."
+  source:
+    quote: "지적을 받으면 근거 문장을 교재에서 찾아 읽는다."
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: '4-1'
+  objective: 1
+  type: mcq
+  prompt: "다음 중 만드는 일로 처리해도 되는 것은 무엇인가?"
+  choices:
+    - "내일 시험에 나올 개념 문제"
+    - "한 번만 필요한 파일 이름 일괄 변경"
+    - "매일 쓰는 언어의 기초 문법 연습"
+    - "면접에서 설명해야 할 내 프로젝트의 원리"
+  answer: 1
+  explanation: |-
+    한 번 쓰고 끝나는 일은 혼자 다시 할 필요가 없으므로 결과를 받아 검증하면 된다.
+    오답 해설: 나머지는 나중에 AI 없이 직접 해야 하는 일이다.
+  source:
+    quote: "한 번 쓰고 말 변환 작업이라면 만드는 일로 충분하다."
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: '4-1'
+  objective: 4
+  type: ox
+  prompt: "잘 쓴 풀이를 읽고 이해가 된다면, 같은 문제를 혼자 풀 수 있다고 볼 수 있다."
+  answer: false
+  explanation: "읽고 이해하는 것과 스스로 풀어내는 것은 다르다. 혼자 풀어 본 결과로 판단한다."
+  source:
+    quote: "그러나 읽고 이해하는 것과 빈 종이에서 풀어내는 것은 다르다."
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 2
+  type: mcq
+  prompt: "처음 막혔을 때 가장 먼저 받을 힌트로 알맞은 것은 무엇인가?"
+  choices:
+    - "고쳐야 할 코드 한 줄"
+    - "살펴볼 곳을 알려 주는 질문"
+    - "완성된 풀이"
+  answer: 1
+  explanation: |-
+    가장 약한 도움인 방향부터 받아야 스스로 풀 부분이 많이 남는다.
+    오답 해설: 코드 한 줄은 3단계이고, 완성된 풀이는 힌트가 아니라 답이다.
+  source:
+    quote: "막혔을 때 바로 답을 보지 않고 약한 도움부터 받는다."
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 4
+  type: mcq
+  prompt: "3단계 힌트까지 받고도 풀지 못해 답을 봤다. 어떻게 기록하는가?"
+  choices:
+    - "답을 이해했으니 푼 문제로 센다"
+    - "실패했으므로 그 주제를 포기한다"
+    - "혼자 푼 것으로 세지 않고 다음 날 다시 푼다"
+  answer: 2
+  explanation: |-
+    답을 보는 것은 괜찮지만, 혼자 할 수 있는지는 아직 확인되지 않았다.
+    오답 해설: 답을 읽고 이해한 것과 푼 것은 다르고, 한 번 막혔다고 그만둘 이유도 없다.
+  source:
+    quote: "그 문제는 혼자 푼 것으로 세지 않고, 다음 날 다시 푼다."
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 3
+  type: mcq
+  prompt: "내 설명을 채점받을 때 교재의 해당 절을 함께 주는 까닭은 무엇인가?"
+  choices:
+    - "채점 근거를 내가 교재에서 확인할 수 있다"
+    - "교재를 주면 채점이 절대 틀리지 않는다"
+    - "Claude가 설명을 대신 써 주기 쉽다"
+  answer: 0
+  explanation: |-
+    근거 문장이 있으면 채점이 맞는지 직접 판단할 수 있다.
+    오답 해설: 자료를 줘도 채점은 틀릴 수 있고, 대신 써 주는 것은 이 연습의 목적이 아니다.
+  source:
+    quote: "채점의 근거를 내가 확인할 수 있고"
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 4
+  type: blank
+  prompt: "배운 것을 시간 간격을 두고 다시 꺼내 보는 학습 방법을 무엇이라고 하는가? (네 글자, 띄어쓰기는 상관없다)"
+  answer: ["간격 반복", "간격반복"]
+  explanation: "오늘 맞힌 문제를 며칠 뒤에도 맞히는지 확인하는 방법이다."
+  source:
+    quote: "시간 간격을 두고 다시 꺼내 보는 것을 간격 반복(spaced repetition)이라고 한다."
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: '4-5'
+  objective: 4
+  type: mcq
+  prompt: "실습에서 배운 것을 확인하는 가장 중요한 증거는 무엇인가?"
+  choices:
+    - "Claude에게 받은 칭찬"
+    - "오늘 힌트를 받아 낸 정답"
+    - "다음 날 혼자 낸 답과 그 근거 문장"
+  answer: 2
+  explanation: |-
+    AI 없이 다시 풀 수 있어야 배운 것이다.
+    오답 해설: 오늘의 정답에는 힌트의 도움이 섞여 있고, 칭찬은 실력의 근거가 아니다.
+  source:
+    quote: "다음 날 혼자 낸 답이 해설과 같고, 근거 문장이 그 답을 뒷받침하면 통과다."
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: '4-6'
+  objective: 2
+  type: ox
+  prompt: "답을 보여 주지 말라고 적어도 Claude가 답을 먼저 말할 수 있다."
+  answer: true
+  explanation: "요청은 부탁이라 어길 수 있다. 답이 먼저 나왔다면 비슷한 다른 문제로 다시 연습한다."
+  source:
+    quote: "규칙은 부탁이지 막는 장치가 아니다."

@@ -1,0 +1,178 @@
+- id: ch05-i01
+  rev: 1
+  placement: inline
+  section: '5-1'
+  objective: 1
+  type: mcq
+  prompt: "유명한 개발자의 설정 묶음을 발견했다. 훅 12개와 스킬 30개가 들어 있다. 지금 불편한 점은 없다. 어떻게 하는가?"
+  choices:
+    - "나중에 필요할 수 있으니 모두 설치한다"
+    - "훅만 모두 설치한다"
+    - "설치하지 않고, 불편이 생기면 그에 맞는 것만 살펴본다"
+  answer: 2
+  explanation: |-
+    푸는 문제가 없으면 관리할 것만 늘어난다.
+    오답 해설: 스킬 30개는 이름과 설명만으로도 매 요청에 실리고, 이유를 모르는 훅은 엉뚱할 때 작업을 막을 수 있다.
+  source:
+    quote: "불편이 생기기 전에 미리 깔지 않는다."
+- id: ch05-i02
+  rev: 1
+  placement: inline
+  section: '5-6'
+  objective: 3
+  type: mcq
+  prompt: "`CLAUDE.md`에 “고객 정보 폴더를 읽지 말 것”이라고 적었다. 이 규칙은 단 한 번도 어기면 안 된다. 먼저 할 일은 무엇인가?"
+  choices:
+    - "그 줄을 대문자와 느낌표로 강조한다"
+    - "거부 규칙으로 옮기고, 막지 못하는 길도 따로 살핀다"
+    - "같은 줄을 세 번 적는다"
+  answer: 1
+  explanation: |-
+    지침은 부탁이다. 예외가 없어야 하면 Claude Code가 적용하는 규칙으로 옮긴다.
+    오답 해설: 강조하거나 되풀이해도 여전히 Claude의 판단에 달린 부탁이다.
+  source:
+    quote: '"대개"로 부족한 규칙은 Claude Code가 직접 적용하는 쪽으로 옮긴다.'
+- id: ch05-i03
+  rev: 1
+  placement: inline
+  section: '5-7'
+  objective: 4
+  type: ox
+  prompt: "`Read(./private/**)`를 거부하면, 그 폴더의 파일을 여는 스크립트를 실행하는 것까지 모두 막힌다."
+  answer: false
+  explanation: "거부 규칙은 도구 호출을 보고 막는다. 스크립트 안에서 파일을 여는 것까지 막지는 못한다."
+  source:
+    quote: "공식 문서의 설명대로라면 첫 요청은 막히고, 둘째 요청은 메모를 출력한다."
+- id: ch05-e01
+  rev: 1
+  placement: end
+  section: '5-1'
+  objective: 1
+  type: mcq
+  prompt: "릴리스 때마다 같은 7단계 절차를 대화에 붙여 넣고 있다. 가장 알맞은 것은 무엇인가?"
+  choices: ["스킬", "거부 규칙", "MCP 서버", "`CLAUDE.md`"]
+  answer: 0
+  explanation: |-
+    가끔 쓰는 절차는 스킬로 두면 쓸 때만 본문이 읽힌다.
+    오답 해설: `CLAUDE.md`에 넣으면 릴리스와 관계없는 요청에도 매번 실린다. 거부 규칙과 MCP는 절차를 적어 두는 기능이 아니다.
+  source:
+    quote: "같은 절차를 세 번째 붙여 넣고 있다"
+- id: ch05-e02
+  rev: 1
+  placement: end
+  section: '5-2'
+  objective: 2
+  type: mcq
+  prompt: "`CLAUDE.md`에 적기에 가장 알맞은 것은 무엇인가?"
+  choices:
+    - "모든 폴더와 파일의 이름"
+    - "“항상 최고의 코드를 작성할 것”"
+    - "날짜 라이브러리를 추가하지 않기로 한 팀의 결정"
+  answer: 2
+  explanation: |-
+    팀의 결정은 코드를 읽어서는 알 수 없다.
+    오답 해설: 파일 이름은 보면 알 수 있고 금방 낡는다. 최고의 코드라는 말은 할 일을 알려 주지 않는다.
+  source:
+    quote: "코드에는 이유와 약속이 없다"
+- id: ch05-e03
+  rev: 1
+  placement: end
+  section: '5-2'
+  objective: 2
+  type: ox
+  prompt: "`CLAUDE.md`는 필요할 때만 읽히므로 길게 써도 부담이 없다."
+  answer: false
+  explanation: "세션을 시작할 때마다 읽히고 모든 요청에 실린다. 그래서 짧게 둔다."
+  source:
+    quote: "적은 만큼 모든 요청에 함께 실리므로 짧아야 한다."
+- id: ch05-e04
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 1
+  type: blank
+  prompt: "프로젝트에서 쓸 스킬의 절차는 `.claude/skills/이름/` 폴더의 어떤 파일에 적는가? 대소문자를 구분해 파일 이름을 쓴다."
+  answer: ["SKILL.md"]
+  explanation: "스킬 폴더에는 `SKILL.md`가 있어야 한다. 맨 앞부분의 설명이 언제 쓸지 알려 준다."
+  source:
+    quote: "`.claude/skills/이름/SKILL.md`에 두면"
+- id: ch05-e05
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 3
+  type: mcq
+  prompt: "실제 서버에 배포하는 스킬을 만들었다. Claude가 스스로 시작하지 못하게 하려면 어떻게 하는가?"
+  choices:
+    - "설명을 아주 짧게 쓴다"
+    - "`disable-model-invocation: true`를 넣는다"
+    - "스킬 이름을 외우기 어렵게 짓는다"
+  answer: 1
+  explanation: |-
+    이 값을 넣으면 내가 직접 입력할 때만 실행된다.
+    오답 해설: 설명이나 이름을 바꿔도 Claude가 부를 수 있다는 사실은 그대로다.
+  source:
+    quote: "그러면 Claude가 스스로 시작하지 못하고 내가 `/이름`을 입력할 때만 실행된다."
+- id: ch05-e06
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 1
+  type: ox
+  prompt: "서브에이전트에게 맡기면 주 대화는 짧아져도 전체 토큰 사용량은 늘어날 수 있다."
+  answer: true
+  explanation: "서브에이전트도 토큰을 쓰고 같은 사용량에 들어간다. 줄어드는 것은 주 대화에 쌓이는 양이다."
+  source:
+    quote: "주 대화가 짧아지는 것과 전체 사용량이 줄어드는 것은 다르다."
+- id: ch05-e07
+  rev: 1
+  placement: end
+  section: '5-5'
+  objective: 1
+  type: mcq
+  prompt: "GitHub 이슈를 읽게 하고 싶다. 공식 명령줄 도구 `gh`가 이미 설치되고 로그인되어 있다. 먼저 해 볼 방법은 무엇인가?"
+  choices:
+    - "GitHub용 MCP 서버를 새로 연결한다"
+    - "이슈를 하나씩 복사해 붙여 넣는다"
+    - "`CLAUDE.md`에 모든 이슈를 옮겨 적는다"
+    - "`gh`를 쓰게 한다"
+  answer: 3
+  explanation: |-
+    이미 있는 CLI가 대개 간단하고 컨텍스트도 덜 쓴다.
+    오답 해설: MCP는 CLI가 없을 때 고려한다. 복사는 되풀이되는 불편이고, 이슈 목록은 금방 낡는다.
+  source:
+    quote: "그 도구를 쓰게 하는 편이 대개 간단하고 컨텍스트도 덜 쓴다."
+- id: ch05-e08
+  rev: 1
+  placement: end
+  section: '5-6'
+  objective: 3
+  type: mcq
+  prompt: "“파일을 고친 뒤에는 예외 없이 서식 도구를 실행한다”를 가장 확실하게 적용하는 방법은 무엇인가?"
+  choices:
+    - "훅"
+    - "`CLAUDE.md`에 적기"
+    - "요청할 때마다 부탁하기"
+  answer: 0
+  explanation: |-
+    훅은 정해진 시점에 Claude Code가 실행하므로 Claude가 기억하는지에 달려 있지 않다.
+    오답 해설: 나머지 둘은 부탁이라 빠질 수 있다.
+  source:
+    quote: "Claude Code가 정해진 시점에 실행"
+- id: ch05-e09
+  rev: 1
+  placement: end
+  section: '5-6'
+  objective: 4
+  type: mcq
+  prompt: "거부 규칙만으로는 부족할 만큼 중요한 비밀 파일이 있다. 함께 쓸 방법으로 알맞은 것은 무엇인가?"
+  choices:
+    - "파일 이름을 짧게 바꾼다"
+    - "`CLAUDE.md`에 파일의 내용을 적어 둔다"
+    - "작업하는 컴퓨터에 그 파일을 두지 않는다"
+  answer: 2
+  explanation: |-
+    파일이 없으면 어떤 경로로도 읽을 수 없다.
+    오답 해설: 이름을 바꿔도 읽을 수 있고, 지침에 적으면 매 요청에 비밀이 실린다.
+  source:
+    quote: "파일을 그 컴퓨터에 두지 않거나 계정의 권한을 줄이는 방법을 함께 쓴다."

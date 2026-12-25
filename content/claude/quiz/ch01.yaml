@@ -78,14 +78,14 @@
   source:
     quote: "결과를 보기 전에 성공 조건부터 고정한다."
 - id: ch01-e01
-  rev: 1
+  rev: 2
   placement: end
   section: '1-1'
   objective: 1
   type: ox
-  prompt: "사정을 충분히 적지 않으면 Claude는 언제나 먼저 질문한 뒤에 답한다."
-  answer: false
-  explanation: "묻지 않고 짐작해서 답할 때가 많다. 그래서 결과가 달라질 사정은 먼저 적는다."
+  prompt: "사정을 충분히 적지 않으면, Claude가 묻지 않고 짐작해서 답할 때가 많다."
+  answer: true
+  explanation: "짐작이 틀리면 다시 고쳐야 한다. 그래서 결과가 달라질 사정은 먼저 적는다."
   source:
     quote: "묻지 않고 나름대로 짐작해서 쓸 때가 많다."
 - id: ch01-e02
@@ -103,13 +103,13 @@
   source:
     quote: "무엇을 보면 끝났다고 할 수 있는가"
 - id: ch01-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '1-2'
   objective: 1
   type: ox
-  prompt: "아무리 간단한 요청이라도 다섯 요소를 모두 적어야 한다."
-  answer: false
+  prompt: "간단한 요청이라면 다섯 요소 가운데 일부만 적어도 충분할 수 있다."
+  answer: true
   explanation: "맞춤법 고치기처럼 간단한 일은 그대로 충분하다. 빠졌을 때 결과가 달라질 요소만 적는다."
   source:
     quote: "빠졌을 때 결과가 달라질 요소만 적는다."

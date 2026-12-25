@@ -83,14 +83,14 @@
   source:
     quote: "다른 일을 시작할 때는 새 대화가 낫다."
 - id: ch00-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '0-3'
   objective: 2
   type: ox
-  prompt: "새 대화를 열면 Claude가 저장해 둔 정보도 모두 사라진다."
-  answer: false
-  explanation: "메모리나 파일에 저장된 정보는 설정에 따라 다시 불러올 수 있다. 다만 무엇이 다시 쓰일지는 보장되지 않는다."
+  prompt: "새 대화를 열어도 메모리나 파일에 저장해 둔 정보는 다시 불러올 수 있다."
+  answer: true
+  explanation: "설정에 따라 다시 불러올 수 있다. 다만 무엇이 다시 쓰일지는 보장되지 않으므로 중요한 조건은 다시 적는다."
   source:
     quote: "그래서 새 대화를 연다고 모든 정보가 사라지는 것은 아니다."
 - id: ch00-e04
@@ -174,13 +174,13 @@
   source:
     quote: "시험 7개 중 3개가 실패하는 것이 정상이다."
 - id: ch00-e09
-  rev: 1
+  rev: 2
   placement: end
   section: '0-7'
   objective: 4
   type: ox
-  prompt: "자동 모드에서는 별도의 모델이 동작을 검사하므로 위험한 동작이 절대 실행되지 않는다."
-  answer: false
+  prompt: "자동 모드에서 별도의 모델이 동작을 검사하더라도, 그 검사가 틀릴 수 있다."
+  answer: true
   explanation: "검사하는 모델도 틀릴 수 있다. 되돌리기 어려운 일은 직접 확인한다."
   source:
     quote: "검사하는 모델도 틀릴 수 있다"

@@ -1,0 +1,199 @@
+- id: ch03-i01
+  rev: 1
+  placement: inline
+  section: '3-2'
+  objective: 1
+  type: mcq
+  prompt: "“시험이 통과하게 해 줘”라고만 요청했을 때 생길 수 있는 문제는 무엇인가?"
+  choices:
+    - "Claude가 시험을 실행할 수 없다"
+    - "코드 대신 시험을 고쳐 통과시킬 수 있다"
+    - "같은 코드와 시험인데도 결과가 실행할 때마다 무작위로 바뀐다"
+  answer: 1
+  explanation: |-
+    조건만 채우면 되므로 시험을 고치는 길도 열려 있다. 시험 파일은 고치지 말라고 함께 적는다.
+    오답 해설: 시험 실행은 가능하고, 같은 코드와 시험이면 이 프로젝트의 결과는 바뀌지 않는다.
+  source:
+    quote: "코드 대신 시험을 고쳐도 조건을 채운 셈이 된다."
+- id: ch03-i02
+  rev: 1
+  placement: inline
+  section: '3-3'
+  objective: 2
+  type: mcq
+  prompt: "Claude가 시험 출력을 보여 준 뒤 코드를 한 줄 더 고치고 “완료했습니다”라고 했다. 어떻게 하는가?"
+  choices:
+    - "출력을 이미 받았으니 완료로 본다"
+    - "한 줄이니 읽어 보고 넘어간다"
+    - "마지막 수정 뒤에 시험을 다시 실행한다"
+  answer: 2
+  explanation: |-
+    보여 준 출력은 지금 코드의 결과가 아니다.
+    오답 해설: 한 줄짜리 수정도 시험을 깨뜨릴 수 있다. 다시 실행하는 데는 몇 초면 된다.
+  source:
+    quote: "실행한 다음 코드를 또 고쳤다면 그 출력은 낡은 것이다."
+- id: ch03-i03
+  rev: 1
+  placement: inline
+  section: '3-5'
+  objective: 3
+  type: mcq
+  prompt: "독립 검토에서 지적 다섯 개를 받았다. 가장 알맞은 다음 행동은 무엇인가?"
+  choices:
+    - "지적마다 재현해 보고 고칠지 정한다"
+    - "빠뜨리는 것이 없도록 다섯 개를 모두 고치게 한다"
+    - "시험이 통과하므로 모두 무시한다"
+  answer: 0
+  explanation: |-
+    검토자는 늘 무언가를 찾아내므로 지적이 곧 버그는 아니다.
+    오답 해설: 모두 고치면 필요 없는 코드가 늘고, 모두 무시하면 시험이 놓친 진짜 문제를 놓친다.
+  source:
+    quote: "그래서 지적마다 직접 재현해 보고, 재현되면 고치고, 아니면 이유를 적고 넘어간다."
+- id: ch03-i04
+  rev: 1
+  placement: inline
+  section: '3-7'
+  objective: 4
+  type: ox
+  prompt: "버그를 잡으려고 추가한 시험은, 고치기 전에 실패하는지 먼저 확인해야 한다."
+  answer: true
+  explanation: "처음부터 통과하는 시험은 그 버그를 잡지 못하는 시험일 수 있다."
+  source:
+    quote: "실패하는 것을 보지 않으면 시험이 정말 버그를 잡는지 알 수 없다."
+- id: ch03-e01
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 1
+  type: mcq
+  prompt: "실행하거나 세어서 확인할 수 있는 완료 기준은 무엇인가?"
+  choices:
+    - "읽기 좋게 정리할 것"
+    - "해당 분야의 전문가가 읽어도 만족할 만한 수준으로 쓸 것"
+    - "빠짐없이 꼼꼼하게 할 것"
+    - "원본의 항목 30개가 결과에도 30개 있을 것"
+  answer: 3
+  explanation: |-
+    개수는 세어서 비교할 수 있다.
+    오답 해설: 나머지는 읽는 사람에 따라 판단이 달라져 끝났는지 확인하기 어렵다.
+  source:
+    quote: "셀 수 있는 것, 비교할 수 있는 것은 기준이 된다."
+- id: ch03-e02
+  rev: 1
+  placement: end
+  section: '3-3'
+  objective: 2
+  type: mcq
+  prompt: "다음 중 버그를 고쳤다는 가장 좋은 증거는 무엇인가?"
+  choices:
+    - "“모든 시험이 통과했습니다”라는 답"
+    - "마지막 수정 뒤에 실행한 시험 명령과 출력"
+    - "어디를 왜 고쳤는지 한 줄씩 풀어 쓴 자세한 설명"
+  answer: 1
+  explanation: |-
+    명령과 출력은 다시 실행해 확인할 수 있다.
+    오답 해설: 답과 설명은 주장이다. 맞을 수도 있지만 그것만으로 확인할 수는 없다.
+  source:
+    quote: "증거는 실행한 명령과 그 출력이다."
+- id: ch03-e03
+  rev: 1
+  placement: end
+  section: '3-3'
+  objective: 2
+  type: ox
+  prompt: "시험 7개를 돌려야 하는데 출력에 4개만 나왔다. 4개가 모두 통과했다면 충분하다."
+  answer: false
+  explanation: "나머지 3개는 실행되지 않았다. 통과한 비율보다 돌아야 할 시험이 모두 돌았는지 먼저 본다."
+  source:
+    quote: "7개를 돌려야 하는데 4개만 돌았다면 전부 통과해도 충분하지 않다."
+- id: ch03-e04
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 4
+  type: mcq
+  prompt: "보고서 요약에 쪽 번호와 근거 문장이 붙어 있다. 중요한 주장을 확인할 때 봐야 할 것은 무엇인가?"
+  choices:
+    - "근거 문장이 원문에 있고, 그 문장이 주장을 뒷받침하는지"
+    - "쪽 번호가 빠짐없이 적혀 있는지만"
+    - "요약의 문장이 자연스러운지"
+  answer: 0
+  explanation: |-
+    문장이 원문에 있어도 다른 이야기를 하고 있을 수 있으므로 둘 다 본다.
+    오답 해설: 쪽 번호가 있다는 사실과 자연스러운 문장은 내용이 맞다는 근거가 아니다.
+  source:
+    quote: "근거 문장이 원문에 정말 있는지, 그 문장이 주장을 뒷받침하는지 둘 다 본다."
+- id: ch03-e05
+  rev: 1
+  placement: end
+  section: '3-5'
+  objective: 3
+  type: mcq
+  prompt: "검토를 새 세션에 맡기는 가장 큰 이유는 무엇인가?"
+  choices:
+    - "새 세션은 검토에 맞춰 더 뛰어난 모델로 자동으로 바뀐다"
+    - "새 세션은 토큰을 쓰지 않는다"
+    - "만드는 과정의 판단을 이어받지 않고 결과를 본다"
+  answer: 2
+  explanation: |-
+    앞의 대화를 모르므로 결과와 요구 사항만 보고 판단한다.
+    오답 해설: 기본으로는 같은 모델이고 토큰도 쓴다. 얻는 것은 새로운 눈이다.
+  source:
+    quote: "새 세션은 만드는 과정을 모르므로 결과와 요구 사항만 보고 판단한다."
+- id: ch03-e06
+  rev: 1
+  placement: end
+  section: '3-6'
+  objective: 4
+  type: blank
+  prompt: "“이 함수는 받은 목록을 바꾸지 않는다”는 규칙을 깨는 입력 하나를 찾았다. 이런 입력을 무엇이라고 하는가? (두 글자)"
+  answer: ["반례"]
+  explanation: "반례 하나면 규칙이 늘 지켜지지는 않는다는 것을 보일 수 있다."
+  source:
+    quote: "규칙을 깨는 입력 하나를 반례(counterexample)라고 한다."
+- id: ch03-e07
+  rev: 1
+  placement: end
+  section: '3-6'
+  objective: 4
+  type: mcq
+  prompt: "규칙 문서에는 연체료가 하루 100원인데 시험은 200원을 기대한다. 어떻게 하는가?"
+  choices:
+    - "시험은 자동으로 실행되어 믿을 수 있으므로 시험의 금액을 따른다"
+    - "원하는 금액이 무엇인지 담당자에게 확인한다"
+    - "둘의 평균인 150원으로 한다"
+    - "코드가 지금 계산하는 금액을 따른다"
+  answer: 1
+  explanation: |-
+    어떤 동작이 옳은지는 코드나 시험이 아니라 사람의 결정에서 나온다.
+    오답 해설: 시험도 틀릴 수 있고, 지금의 코드는 지금 어떻게 동작하는지만 알려 준다.
+  source:
+    quote: "원하는 동작이 무엇인지 사람이 정한다."
+- id: ch03-e08
+  rev: 1
+  placement: end
+  section: '3-6'
+  objective: 3
+  type: mcq
+  prompt: "두 가지 방법 가운데 하나를 골라야 하고 정답은 없다. Claude에게 어떻게 묻는 것이 좋은가?"
+  choices:
+    - "“첫 번째 방법이 맞지?”"
+    - "“아무거나 골라 줘”"
+    - "“두 방법의 장단점과 내가 놓친 점을 알려 줘”"
+  answer: 2
+  explanation: |-
+    판단할 재료를 받고 결정은 직접 한다.
+    오답 해설: 맞느냐고 물으면 동의를 받기 쉽고, 맡겨 버리면 내 사정이 빠진 채 결정된다.
+  source:
+    quote: "정답이 없는 결정이라면 장단점과 내가 놓친 점을 묻고, 결정은 직접 한다."
+- id: ch03-e09
+  rev: 1
+  placement: end
+  section: '3-8'
+  objective: 3
+  type: ox
+  prompt: "새 세션의 Claude가 검토해서 문제가 없다고 해도, 만든 쪽과 같은 것을 놓쳤을 수 있다."
+  answer: true
+  explanation: "같은 계열의 모델이기 때문이다. 피해가 큰 부분은 사람이 확인한다."
+  source:
+    quote: "독립 검토가 사람의 확인을 대신하지 못한다."
