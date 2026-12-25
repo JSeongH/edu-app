@@ -46,6 +46,7 @@ task("2. 겹치는 문서 찾기", "정리한 빈 문서는 제외한다. 두 �
      """assert not (set(mixed) & set(E))
 assert overlap(mixed,E) == set(E)
 assert not overlap(clean,E) and not overlap(mixed,H)
+assert overlap(["a b"," a  b ","c"],["a b","d"]) == {"a b"}
 assert not overlap([" "],["  "])""")
 
 task("3. 어휘 만들기", "훈련 문서에서 정리한 단어를 모아 유니코드 순으로 정렬하고 0부터 번호를 붙인 사전을 만든다.",
@@ -65,6 +66,7 @@ task("4. 문서 안에서 예측 쌍 만들기", "각 문서를 토큰 ID 목록
         result.extend(zip(seq, seq[1:]))
     return result""",
      """train = pairs(clean,V)
+assert pairs(["", "a", "a b a b"], {"a":0,"b":1}) == [(0,1),(1,0),(0,1)]
 assert len(train) == len(pairs(mixed,V)) == 16
 assert pairs(["가람 빨강","노랑 대기"], V) == [(V["가람"],V["빨강"]),(V["노랑"],V["대기"])]
 assert len(pairs(E,V)) == len(pairs(H,V)) == 8
@@ -88,6 +90,7 @@ task("6. 평균 손실", "각 (x,y)에서 W[x]에 소프트맥스를 적용하�
      "def loss(W, data):",
      "    return -sum(log(softmax(W[x])[y]) for x,y in data) / len(data)",
      """zero = [[0.0]*len(V) for _ in V]
+assert isclose(loss([[0,log(3)],[0,0]],[(0,0),(1,1)]), (log(4)+log(2))/2)
 assert isclose(loss(zero,train),log(12))
 assert isclose(loss([[0,log(3)],[0,0]],[(0,1)]),-log(.75))""")
 
@@ -101,6 +104,7 @@ task("7. 전체 묶음 기울기", "원래 표 W를 유지한다. 각 쌍에 대
      """g = gradient(zero,train)
 assert isclose(g[V["가람"]][V["빨강"]],-5/96)
 assert isclose(g[V["가람"]][V["초록"]],1/96)
+assert all(isclose(v,w) for row,ref in zip(gradient([[0,log(3)],[0,0]],[(0,0),(0,1)]),[[-.25,.25],[0,0]]) for v,w in zip(row,ref))
 assert all(abs(sum(row)) < 1e-12 for row in g)
 assert all(v == 0 for row in zero for v in row)""")
 

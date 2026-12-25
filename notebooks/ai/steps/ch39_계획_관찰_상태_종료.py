@@ -74,7 +74,8 @@ task("4. 종료 사유", "마지막 상태가 ok이면 answered, forbidden이면
         if last == "forbidden":
             return "denied"
     return "exhausted" if len(history) >= 2 else None""",
-     """assert stop(initial) is None and stop(busy) is None
+     """assert stop(record(busy,"live",("forbidden",None))) == "denied"
+assert stop(initial) is None and stop(busy) is None
 assert stop(record(busy,"live",("ok",[]))) == "answered"
 assert stop(record(down,"copy",("stale",None))) == "exhausted"
 assert stop(record(initial,"live",("forbidden",None))) == 'denied'""")
@@ -91,6 +92,7 @@ task("5. 다음 도구 고르기", "종료 상태에서는 None이다. 처음은
      """assert [choose(initial,m) for m in modes] == ["live"]*3
 assert [choose(busy,m) for m in modes] == ["live","copy","live"]
 assert [choose(down,m) for m in modes] == ["live","copy","copy"]
+assert all(choose(record(down,"copy",("stale",None)),m) is None for m in modes)
 assert choose(record(busy,"live",("ok",[])), "adaptive") is None""")
 
 task("6. 두 번 이내로 실행하기", "새 상태에서 시작한다. 최대 두 번 반복하며 선택 결과가 None이면 멈춘다. scenario는 observe에만 전달한다. 최종 상태를 반환한다.",
@@ -119,7 +121,9 @@ task("7. 답과 종료 사유 분리하기", "answered인 경우에만 서로 �
     if len(rooms) == 1:
         return "found", next(iter(rooms))
     return "unknown", None""",
-     """assert answer(run(q,"adaptive","A")) == ("found",101)
+     """assert answer(run(q,"adaptive","denied")) == ("denied",None)
+assert answer(record(initial,"live",("ok",[("a",101),("b",101)]))) == ("found",101)
+assert answer(run(q,"adaptive","A")) == ("found",101)
 assert answer(run(q,"adaptive","C")) == ("exhausted",None)
 assert answer(run(questions[3],"repeat","normal")) == ("unknown",None)
 assert answer(run(questions[5],"switch","normal")) == ("unknown",None)""")
@@ -130,7 +134,8 @@ task("8. 사례 하나 채점하기", "목표가 None이면 올바른 답은 ('u
     history = state["history"]
     cost = sum(1 if entry[0] == "live" else 2 for entry in history)
     return answer(state) == expected, len(history), cost""",
-     """assert score(run(q,"adaptive","B"),101) == (True,2,3)
+     """assert score(run(q,"adaptive","C"),None) == (False,2,3)
+assert score(run(q,"adaptive","B"),101) == (True,2,3)
 assert score(run(q,"repeat","B"),101) == (False,2,2)
 assert score(run(questions[2],"repeat","C"),None) == (False,2,2)
 assert score(run(questions[2],"repeat","normal"),None) == (True,1,1)""")

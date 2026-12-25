@@ -406,6 +406,174 @@ Codex 작성·자체 검토. 독립 검수와 정답을 가린 풀이는 남아 
 | site/public/notebooks/ai/문제/ch28_ViT와_자기지도_표현.ipynb | 837631c67a9b5eb7 |
 | site/public/notebooks/ai/해설/ch28_ViT와_자기지도_표현.ipynb | 8dfeb09e8e0ea0d5 |
 
+### 2026-12-19 · 28장 실습 점검 보강
+
+2·3·6·7·10번에 패치 순서, 위치별 합, 일정하지 않은 y/x, 0이 아닌 복원 목표, 동점 후보 순서를 확인하는 입력을 추가했다. 가중치를 Σy/Σx로 구하거나 동점을 이름 내림차순으로 푸는 오답이 변경 전에는 통과하고 변경 후에는 실패함을 확인했다. 문제지와 해설 실행 검사 모두 통과했다.
+
+| 대상 | SHA-256 앞 16자리 (LF) |
+|---|---|
+| notebooks/ai/steps/ch28_ViT와_자기지도_표현.py | c252637fd2e3b4c7 |
+| site/public/notebooks/ai/문제/ch28_ViT와_자기지도_표현.ipynb | 403cdac4966a4cd9 |
+| site/public/notebooks/ai/해설/ch28_ViT와_자기지도_표현.ipynb | f8bd1ca84cc8fd70 |
+
+## 2026-12-19 · AI 품질 검수 1차
+
+39장 퀴즈 788문항과 용어 267개 자동 검사 통과. 문제·해설 78개는 원본으로 생성한 노트북과 일치했고 코드 셀 문법을 확인했다. 전체 노트북 실행 판정은 보류한다. 27·28장 36문항의 질문과 해설, 정답을 대조했다. 정답을 가린 독립 검수는 남아 있다.
+
+27장 3절에서 B의 점수가 가장 높을 때 NMS 임계값 0.4와 0.5의 결과를 구분했다. 4절에 정답 순서가 동점 처리와 맞힘 수에 영향을 주는 예를 추가했다. 실습 2~6·9·10번 검사를 보강했다. 좌표 0~5의 정수 격자에서 양의 넓이 상자 50,625쌍을 픽셀 집합으로 검산하고 3×3 이진 마스크 262,144쌍의 정확도와 금속 IoU를 비트 연산으로 검산했다.
+
+수정 후 27장 본문 출력 3개, 퀴즈 18개, 용어 검사 통과. 해설 실행과 문제지 빈칸 10개 검출 확인.
+
+| 대상 | SHA-256 앞 16자리 (LF) |
+|---|---|
+| content/ai/ch27_객체_탐지와_분할_IoU_NMS.md | 6234240090a5e55a |
+| notebooks/ai/steps/ch27_객체_탐지와_분할_IoU_NMS.py | e5193a01f7ececa2 |
+| site/public/notebooks/ai/문제/ch27_객체_탐지와_분할_IoU_NMS.ipynb | 6760bdd40d8f0d53 |
+| site/public/notebooks/ai/해설/ch27_객체_탐지와_분할_IoU_NMS.ipynb | 28d839e59f84f402 |
+
+## 2026-12-19 · AI 품질 검수 2차 (32~36장)
+
+90문항의 질문과 정답을 대조했다. 정답 변경은 없으며 정답을 가린 독립 풀이는 남아 있다. 본문 출력 17개, 문제·해설 10개 실행 검사 통과. 문제지 빈칸 50개를 모두 검출했다. 실습 26개에 채점 입력을 추가했다. 34장 수정 후 퀴즈 18문항과 전체 용어 검사도 통과했다.
+
+- 32장. 1 MiB 미만의 캐시, 길이가 다른 요청 세 개, 전문가 동점과 가중합을 점검했다. 위치 256쌍에서 회전 후 내적을 각도 차이 식으로 검산했다.
+- 33장. 공통 문서의 부분 중복, 문서 경계, 평균 손실과 기울기를 점검했다. 2×2 점수표의 기울기 네 성분을 중앙 차분으로 검산했다.
+- 34장. ‘나루 초록’은 두 단어지만 색이 남는다. 본문과 실습에서 내용 일치, 두 단어 여부, 방송의 색 생략을 따로 확인했다. DPO 손실을 확률 조합 81개로 검산했다.
+- 35장. 두 상자에 배치할 때 (2, 2, 1)도 합계가 5라서 통과하던 해설을 고쳤다. 튜플 길이와 불리언 입력을 점검하고 사과 수 2~10과 두 상자 값 0~6의 조합 441개를 대조했다.
+- 36장. 표의 배율, 중간 불일치와 수락 확률을 점검했다. 시작 문맥 4개, 생성 길이 0~32, 초안 길이 1~8의 1,056개 조합에서 탐욕적 추측 생성과 교사 순차 생성이 일치했다.
+
+| 대상 | SHA-256 앞 16자리 (LF) |
+|---|---|
+| content/ai/ch34_SFT와_선호_쌍_보상_모델_DPO.md | a9c0b4622b047c8a |
+| notebooks/ai/steps/ch32_RoPE_GQA_KV_캐시_MoE.py | 19ab0c91a277f06c |
+| notebooks/ai/steps/ch33_토크나이저_정제_작은_언어_모델_사전학습.py | f2cba3d61cac5e36 |
+| notebooks/ai/steps/ch34_SFT와_선호_쌍_보상_모델_DPO.py | a617282c1914ebab |
+| notebooks/ai/steps/ch35_검증_가능한_보상과_추론_GRPO.py | 70b830dba42d26d0 |
+| notebooks/ai/steps/ch36_증류_양자화_추측_디코딩.py | 44bf167e181b3da7 |
+| site/public/notebooks/ai/문제/ch32_RoPE_GQA_KV_캐시_MoE.ipynb | e24586f93aeaf888 |
+| site/public/notebooks/ai/문제/ch33_토크나이저_정제_작은_언어_모델_사전학습.ipynb | b95d368f1e933894 |
+| site/public/notebooks/ai/문제/ch34_SFT와_선호_쌍_보상_모델_DPO.ipynb | 3db1b2ada2ae45ba |
+| site/public/notebooks/ai/문제/ch35_검증_가능한_보상과_추론_GRPO.ipynb | 2fd4cb55fc62eae7 |
+| site/public/notebooks/ai/문제/ch36_증류_양자화_추측_디코딩.ipynb | f1406ebd4054ba33 |
+| site/public/notebooks/ai/해설/ch32_RoPE_GQA_KV_캐시_MoE.ipynb | f2b2b6dcafdfc106 |
+| site/public/notebooks/ai/해설/ch33_토크나이저_정제_작은_언어_모델_사전학습.ipynb | b3461f7324ff67cf |
+| site/public/notebooks/ai/해설/ch34_SFT와_선호_쌍_보상_모델_DPO.ipynb | 5a5790b776a60162 |
+| site/public/notebooks/ai/해설/ch35_검증_가능한_보상과_추론_GRPO.ipynb | 5f11e51e208d6894 |
+| site/public/notebooks/ai/해설/ch36_증류_양자화_추측_디코딩.ipynb | 47ceec633005b2f3 |
+
+## 2026-12-19 · AI 품질 검수 3차 (37~41장)
+
+퀴즈 90문항의 질문과 정답을 대조하고 본문 출력 14개와 용어를 검사했다. 실습 25개의 채점 조건을 보강했다. 문제·해설 10개 실행 통과, 빈칸 50개 검출. 모의 실행 자료를 사용했으며 실제 MCP 서버 연동과 정답을 가린 독립 풀이는 검증 범위에서 제외했다.
+
+- 37장. 방 번호 0~1100에서 found의 범위를 검산했다. 형식과 의미가 모두 틀린 답, 삭제 대상과 같은 방의 다른 수업을 검사했다.
+- 38장. 제안 3개로 구성한 계획 64가지에서 첫 성공과 거부 뒤 종료를 확인했다.
+- 39장. 질문 6개, 방식 3개, 시나리오 6개의 조합 108가지에서 시도 수와 두 번째 도구 선택을 대조했다.
+- 40장. 시간표 순서 120가지에서 직접 조회가 여섯 정답과 일치했다. 다른 과목이 섞인 검토와 검토 비용이 다른 기록을 점검했다.
+- 41장. 기존 8번은 사전 값의 순서만 비교해 역순으로 저장된 정답을 거절하고 Q1과 Q2의 횟수를 뒤바꾼 오답도 통과시킬 수 있었다. 두 반례를 확인하고 질문별 사전을 비교하도록 고쳤다. A와 B의 호출 수 17회와 15회를 확인하고 각각 15가지 순환 순서에서 성공률을 대조했다. A의 Q2 두 번째 실행에서 args, trace, outcome이 함께 실패하는 이유를 본문과 퀴즈 해설에 추가했다.
+
+| 대상 | SHA-256 앞 16자리 (LF) |
+|---|---|
+| content/ai/ch41_에이전트_평가와_안전.md | 433b83ea19e4eef1 |
+| content/ai/quiz/ch41.yaml | 5e18670f13dbd20d |
+| notebooks/ai/steps/ch37_지시문과_맥락_구조화_출력.py | f2821fcfa390b940 |
+| notebooks/ai/steps/ch38_도구_호출과_MCP의_역할.py | 232a7fbec8e3d590 |
+| notebooks/ai/steps/ch39_계획_관찰_상태_종료.py | e2ed7fe7f49677e9 |
+| notebooks/ai/steps/ch40_재검색과_역할_분담.py | 2f2ab621e468c285 |
+| notebooks/ai/steps/ch41_에이전트_평가와_안전.py | abbe3c5c475bf859 |
+| site/public/notebooks/ai/문제/ch37_지시문과_맥락_구조화_출력.ipynb | ddd3c49590b4a413 |
+| site/public/notebooks/ai/문제/ch38_도구_호출과_MCP의_역할.ipynb | 0aed3cd451f688b0 |
+| site/public/notebooks/ai/문제/ch39_계획_관찰_상태_종료.ipynb | d56e174ef83dcac3 |
+| site/public/notebooks/ai/문제/ch40_재검색과_역할_분담.ipynb | 37e0e3d7f56f3ef7 |
+| site/public/notebooks/ai/문제/ch41_에이전트_평가와_안전.ipynb | 42f23dae0d4d3928 |
+| site/public/notebooks/ai/해설/ch37_지시문과_맥락_구조화_출력.ipynb | e6c4c847c7edafc1 |
+| site/public/notebooks/ai/해설/ch38_도구_호출과_MCP의_역할.ipynb | 6c2932a7e58607d3 |
+| site/public/notebooks/ai/해설/ch39_계획_관찰_상태_종료.ipynb | 0fd2c72eac4bfc57 |
+| site/public/notebooks/ai/해설/ch40_재검색과_역할_분담.ipynb | c9d9045ccc059073 |
+| site/public/notebooks/ai/해설/ch41_에이전트_평가와_안전.ipynb | bf194910dfd60327 |
+
+## 2026-12-19 · AI 품질 검수 4차 (20~26장)
+
+7장 퀴즈 123문항의 질문과 정답을 대조했다. 퀴즈와 용어 검사, 본문 출력 9개 대조 통과. 24장의 실행 제외 블록 1개는 집계에서 뺐다. 실습 30개의 채점 조건을 보강하고 문제지와 해설 14개를 실행했다. 빈칸 70개 모두 검출, 준비 셀 오류 0개. 정답을 가린 독립 풀이는 남아 있다.
+
+- 20장. 할인율과 두 확률의 조합 125가지에서 기대 리턴을 검산했다. 완료 전 중단과 완료 후 할인 계산을 나눠 점검했다.
+- 21장. 두 결과 목록 길이가 다르면 짧은 쪽에 맞춰 비교하던 코드를 고쳤다. 시드 순서가 같다는 전제는 유지한다. 방문 예산 20·200·500의 평균 후회 차이와 승리 횟수를 재현했다.
+- 22장. 동점에서 기존 정책 유지, 허용 오차와 반복 횟수 경계, 두 경로 동률을 검사했다. 성공 확률 101개에서 출발점 가치를 경로별 기댓값의 최댓값과 대조했다.
+- 23장. 음수 보상과 음수 행동 가치, 할인율 0을 검사했다. 탐험 비율 101개에서 좁은 길의 기대 보상을 검산했다.
+- 24장. 조건 이름 세 줄만 출력하는 오답이 기존 10번 검사에서 통과하고 수정 후 실패함을 재현했다. 세 조건과 세 시드의 훈련 호출, 평가 결과 9개와 출력 평균을 대조했다. 점수 자체는 장비별 차이를 고려해 고정하지 않았다.
+- 25장. 방문하지 않은 상태와 음수 로짓을 점검하고 로짓 11개에서 엔트로피 기울기를 중앙 차분으로 검산했다.
+- 26장. 수집 중단 시 마지막 관측의 가치를 쓰는 문항의 보기 표현을 명확히 했다. 정답은 유지했다. GAE 세 단계, 클리핑 경계, 두 행동의 기준선을 점검하고 30개 조건에서 로짓 갱신 방향과 크기를 목적함수의 중앙 차분으로 대조했다.
+
+| 대상 | SHA-256 앞 16자리 (LF) |
+|---|---|
+| content/ai/quiz/ch26.yaml | f4baaff213597970 |
+| notebooks/ai/steps/ch20_강화학습_입문.py | 94ac7f0b20a3cd8e |
+| notebooks/ai/steps/ch21_탐험과_활용.py | 3b66058bade3db79 |
+| notebooks/ai/steps/ch22_가치_함수와_벨만_방정식.py | 0b5ce787690ef342 |
+| notebooks/ai/steps/ch23_SARSA와_Q_Learning.py | c9aee9ce32c6cdb5 |
+| notebooks/ai/steps/ch24_딥_강화학습과_DQN.py | f31762308dfedb05 |
+| notebooks/ai/steps/ch25_정책_경사와_Actor_Critic.py | 209fcb974e966ff1 |
+| notebooks/ai/steps/ch26_PPO와_보상_설계.py | d5397667f40ab236 |
+| site/public/notebooks/ai/문제/ch20_강화학습_입문.ipynb | 5abe02b01ec55503 |
+| site/public/notebooks/ai/문제/ch21_탐험과_활용.ipynb | edf79d84f012f98d |
+| site/public/notebooks/ai/문제/ch22_가치_함수와_벨만_방정식.ipynb | ac975dc51c9b386e |
+| site/public/notebooks/ai/문제/ch23_SARSA와_Q_Learning.ipynb | 086ed7423bf74584 |
+| site/public/notebooks/ai/문제/ch24_딥_강화학습과_DQN.ipynb | 3f46d713c9bd2758 |
+| site/public/notebooks/ai/문제/ch25_정책_경사와_Actor_Critic.ipynb | b63de0e3acb440c6 |
+| site/public/notebooks/ai/문제/ch26_PPO와_보상_설계.ipynb | 1bfaf27375aaced6 |
+| site/public/notebooks/ai/해설/ch20_강화학습_입문.ipynb | 69c2a3971bc2012b |
+| site/public/notebooks/ai/해설/ch21_탐험과_활용.ipynb | e9b8bac85fd4441b |
+| site/public/notebooks/ai/해설/ch22_가치_함수와_벨만_방정식.ipynb | af9b6d0c63a2bb76 |
+| site/public/notebooks/ai/해설/ch23_SARSA와_Q_Learning.ipynb | 98b499556ffbb1de |
+| site/public/notebooks/ai/해설/ch24_딥_강화학습과_DQN.ipynb | 36a0e818605f4a65 |
+| site/public/notebooks/ai/해설/ch25_정책_경사와_Actor_Critic.ipynb | 9b6344365751b84d |
+| site/public/notebooks/ai/해설/ch26_PPO와_보상_설계.ipynb | 0fb3288afe3743c1 |
+
+## 2026-12-19 · AI 품질 검수 5차 (00~19장)
+
+문제지와 해설 40개 실행 통과. 빈칸 198개를 모두 검출했고 준비 셀 오류는 없었다. 08·17장의 마지막 힌트 수정은 코드 셀이 동일함을 확인했다. 본문 별도 실행은 00~13장까지 확인했다. 00장은 PC별 출력 5개를 제외하고 03장은 Agg 백엔드로 재실행했다. 14~19장 본문 전체 실행은 판정 보류다.
+
+기초 과정 퀴즈 449문항(객관식 233, 출력 예측 102, OX 81, 빈칸 33)의 자동 검사 결과와 문항별 답을 검토했다. 출력 예측은 코드 실행으로 대조했다. 정답을 가린 독립 풀이는 남아 있다.
+
+- 05장. 검증 비율은 기약분수 1/3로 채점한다. 전체 400건에서 0.33으로 나누면 100건 대신 99건이 남는 반례를 추가했다. 같은 검증 조각끼리 모델의 점수 차이를 비교하는 예를 보강했다. AUC는 한 범주만 있으면 ValueError를 낸다.
+- 06장. float32에서 1 − 10⁻¹⁵가 1로 반올림돼 로그 손실이 유한하지 않은 문제를 재현했다. float64로 변환한 다음 확률을 자른다. float16과 float32 입력을 대조했다.
+- 08장. PCA 누적합이 기준을 넘지 못한 경우 존재하지 않는 주성분 번호를 반환하지 않도록 했다.
+- 11장. [PyTorch 2.11 직렬화 문서](https://docs.pytorch.org/docs/2.11/notes/serialization.html)에 따라 weights_only가 객체 복원을 제한하는 범위와 신뢰할 수 있는 체크포인트를 써야 하는 이유를 본문·퀴즈·실습에 명시했다.
+- 17장. 앱이 입력 양끝의 공백을 제거하므로 검색 접두어는 따옴표 안의 공백을 검사한다. 적중률은 질문이 없으면 계산하지 않고 검색·정답 목록 또는 검색·생성 판정 수가 다르면 ValueError를 낸다.
+- 18장. 텐서 전체 또는 한 행의 가중치가 모두 0이면 양자화 스케일을 1로 두어 0으로 나누지 않고 원래 값을 복원한다.
+- 19장. 정확도 목록 길이가 달라도 한쪽이 자동 확장돼 비교되는 문제를 막았다. 모두 0 또는 모두 1인 동일한 목록은 비율 계산 전에 차이 없음으로 판정한다. 제약을 만족하는 후보가 없으면 None을 반환한다.
+
+사이트 192페이지 빌드와 단위 테스트 82개 통과. 05·17장 빈칸 채점 회귀 테스트를 추가했다. 기초 과정 일반판과 인쇄판의 문항 ID를 대조하고 배포용 노트북 40개를 원본 바이트와 비교했다.
+
+| 대상 | SHA-256 앞 16자리 (LF) |
+|---|---|
+| content/ai/ch05_일반화와_평가.md | b0dd570b6b4096f4 |
+| content/ai/ch06_선형_분류와_정규화.md | 608f0db9bc42268d |
+| content/ai/ch11_PyTorch_학습_루프.md | 681387c90d0c5c1f |
+| content/ai/ch18_모델_경량화와_LoRA.md | 66aa4e2035999623 |
+| content/ai/quiz/ch05.yaml | bc7d7b33afdb8c02 |
+| content/ai/quiz/ch11.yaml | 9195ea3aa78ee3ce |
+| content/ai/quiz/ch17.yaml | 0673832af70d85c7 |
+| notebooks/ai/steps/ch05_일반화와_평가.py | 7de3ded530ce5d9d |
+| notebooks/ai/steps/ch06_선형_분류와_정규화.py | 7c68e841b6fab915 |
+| notebooks/ai/steps/ch08_거리와_비지도_학습.py | 389705bb224eca90 |
+| notebooks/ai/steps/ch11_PyTorch_학습_루프.py | 995db55006facbac |
+| notebooks/ai/steps/ch17_임베딩_검색과_RAG.py | 69a7755964f578ad |
+| notebooks/ai/steps/ch18_모델_경량화와_LoRA.py | fcf8cb1c318d0c92 |
+| notebooks/ai/steps/ch19_어떤_AI를_쓸까_총정리.py | 3f78822c31079246 |
+| site/public/notebooks/ai/문제/ch05_일반화와_평가.ipynb | fcfda1640021c70c |
+| site/public/notebooks/ai/문제/ch06_선형_분류와_정규화.ipynb | c63f0581ef933878 |
+| site/public/notebooks/ai/문제/ch08_거리와_비지도_학습.ipynb | c2f544b676e43b48 |
+| site/public/notebooks/ai/문제/ch11_PyTorch_학습_루프.ipynb | bb73a2d8b105d4fd |
+| site/public/notebooks/ai/문제/ch17_임베딩_검색과_RAG.ipynb | 38fd2a292c8a651a |
+| site/public/notebooks/ai/문제/ch18_모델_경량화와_LoRA.ipynb | feffe186e1635b9f |
+| site/public/notebooks/ai/문제/ch19_어떤_AI를_쓸까_총정리.ipynb | 95426075d735702c |
+| site/public/notebooks/ai/해설/ch05_일반화와_평가.ipynb | 7d5c21c42a028b2a |
+| site/public/notebooks/ai/해설/ch06_선형_분류와_정규화.ipynb | ed008211caa7e593 |
+| site/public/notebooks/ai/해설/ch08_거리와_비지도_학습.ipynb | 64e7f254afd8a8af |
+| site/public/notebooks/ai/해설/ch11_PyTorch_학습_루프.ipynb | 7a252ff8bc649eae |
+| site/public/notebooks/ai/해설/ch17_임베딩_검색과_RAG.ipynb | 7b2efdab125fc90e |
+| site/public/notebooks/ai/해설/ch18_모델_경량화와_LoRA.ipynb | f98695b94edbe281 |
+| site/public/notebooks/ai/해설/ch19_어떤_AI를_쓸까_총정리.ipynb | 5990553e8745dd09 |
+
 ## 2026-12-24 · 29·30·31·42·43장 본문 실행 코드 추가
 
 Claude 작성·자체 검토. 다섯 장의 독립 검수와 정답을 가린 풀이는 남아 있다. 본문에 `python` 블록이 없어 G2-1이 항상 실패하던 문제를 고쳤다. 실습 답안과 겹치지 않는 계산을 장마다 하나씩 넣었다. 퀴즈와 노트북은 바꾸지 않았다.

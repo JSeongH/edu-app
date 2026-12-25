@@ -308,12 +308,12 @@ print("통과")
 
 두 함수를 쓰세요.
 
-- `choose_n(ratio, level)`: 설명된 분산 비율 배열 `ratio`(큰 순서)의 누적합이 처음으로 `level`을 **넘는** 주성분 수(1부터 센 `int`)를 돌려줍니다. sklearn `PCA(n_components=0.9)`가 개수를 고르는 규칙과 같습니다.
+- `choose_n(ratio, level)`: 설명된 분산 비율 배열 `ratio`(큰 순서)의 누적합이 처음으로 `level`을 **넘는** 주성분 수(1부터 센 `int`)를 돌려줍니다. sklearn `PCA(n_components=0.9)`가 개수를 고르는 규칙과 같습니다. 주어진 비율을 모두 더해도 기준을 넘지 못하면 ValueError를 냅니다.
 - `pca_reduce(X_tr, X_new, n)`: `PCA(n_components=n)`을 **`X_tr`에만** 맞추고 `(Z_tr, Z_new, mse_new)`를 돌려줍니다. `Z_tr`, `Z_new`는 두 데이터를 투영한 좌표, `mse_new`는 `X_new`를 투영했다가 `inverse_transform`으로 되돌린 값과 `X_new`의 원소별 평균 제곱 오차(`float`)입니다.
 
 <details><summary>힌트</summary>
 
-`choose_n`: `int(np.searchsorted(np.cumsum(ratio), level, side="right") + 1)`, 또는 앞에서부터 누적합을 더하다가 `> level`이 되는 위치 + 1. `pca_reduce`: `pca = PCA(n_components=n).fit(X_tr)`, `back = pca.inverse_transform(Z_new)`, `float(np.mean((back - X_new) ** 2))`. 원고 8-6절 "줄인 뒤 모델에 넣기"와 같습니다.
+`choose_n`: `np.searchsorted(np.cumsum(ratio), level, side="right")`가 배열 길이와 같으면 기준을 넘은 값이 없습니다. 그 밖에는 찾은 위치에 1을 더해 파이썬 정수로 반환합니다. `pca_reduce`: `pca = PCA(n_components=n).fit(X_tr)`, `back = pca.inverse_transform(Z_new)`, `float(np.mean((back - X_new) ** 2))`. 원고 8-6절 "줄인 뒤 모델에 넣기"와 같습니다.
 </details>
 """),
 ("todo", """
@@ -324,7 +324,10 @@ def pca_reduce(X_tr, X_new, n):
     pass   # 작성
 """, """
 def choose_n(ratio, level):
-    return int(np.searchsorted(np.cumsum(ratio), level, side="right") + 1)
+    idx = np.searchsorted(np.cumsum(ratio), level, side="right")
+    if idx == len(ratio):
+        raise ValueError("주어진 주성분으로 기준을 넘을 수 없습니다")
+    return int(idx + 1)
 
 def pca_reduce(X_tr, X_new, n):
     pca = PCA(n_components=n).fit(X_tr)
@@ -333,6 +336,12 @@ def pca_reduce(X_tr, X_new, n):
     return Z_tr, Z_new, float(np.mean((back - X_new) ** 2))
 """),
 ("run", """
+try:
+    choose_n(np.array([0.5, 0.25]), 0.75)
+except ValueError:
+    pass
+else:
+    raise AssertionError("누적합이 기준과 같으면 아직 넘지 않았습니다")
 assert choose_n(np.array([0.6, 0.3, 0.1]), 0.85) == 2, "누적 [0.6, 0.9, 1.0]에서 0.85를 처음 넘는 것은 2개째입니다"
 assert choose_n(np.array([0.6, 0.3, 0.1]), 0.5) == 1, "첫 주성분만으로 0.5를 넘으면 1입니다(1부터 셉니다)"
 assert choose_n(np.array([0.7, 0.2, 0.1]), 0.7) == 2, "누적이 level과 같으면 아직 '넘지' 않았습니다. 0.7을 넘는 것은 2개째입니다"

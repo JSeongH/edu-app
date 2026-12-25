@@ -481,7 +481,7 @@ path = os.path.join(tempfile.mkdtemp(), "moons.pt")
 torch.save({"model": model.state_dict(), "epoch": 5,
             "scaler_mean": scaler.mean_.tolist(), "scaler_scale": scaler.scale_.tolist()}, path)
 
-ckpt = torch.load(path, weights_only=True)                          # 텐서·숫자·리스트·딕셔너리만 읽는다
+ckpt = torch.load(path, weights_only=True)                          # 복원할 수 있는 객체의 종류를 제한한다
 restored = make_model(seed=123)                                     # 다른 난수로 만든 새 모델
 restored.load_state_dict(ckpt["model"])
 print(sorted(ckpt), ckpt["epoch"])
@@ -501,7 +501,7 @@ True [0.781, 0.967]
 ```
 - 새로 만든 모델은 구조만 같으면 된다. `load_state_dict`가 이름이 같은 텐서끼리 값을 덮어쓴다. 이름이나 모양이 다르면 오류를 낸다.
 - **전처리 값도 함께 저장한다.** 표준화한 데이터로 학습한 모델은 같은 평균·표준편차로 바꾼 입력에서만 맞게 동작한다. 09장이 전처리를 `Pipeline`에 넣어 함께 저장한 것과 같은 이유다.
-- `torch.load(..., weights_only=True)`는 텐서·숫자·문자열·리스트·딕셔너리만 읽는다. 체크포인트 파일은 파이썬 객체를 담을 수 있어서, 출처를 모르는 파일을 제한 없이 읽으면 그 안의 코드가 실행될 수 있다. PyTorch 2.6부터 기본값이 `True`이고, 이 자료는 뜻이 보이도록 적는다.
+- `torch.load(..., weights_only=True)`는 텐서와 기본 자료형 등으로 복원할 객체를 제한한다. 체크포인트 파일은 파이썬 객체를 담을 수 있어서, 출처를 모르는 파일을 제한 없이 읽으면 그 안의 코드가 실행될 수 있다. PyTorch 2.6부터 별도 `pickle_module`을 지정하지 않으면 이 제한이 기본으로 적용된다. 이 설정으로도 메모리 등 자원을 과도하게 쓰는 파일까지 막을 수는 없다. 출처를 신뢰할 수 있는 파일만 연다. [PyTorch의 체크포인트 로딩 안내](https://docs.pytorch.org/docs/2.11/notes/serialization.html#torch-load-with-weights-only-true)를 참고하자.
 - 모델 객체 전체(`torch.save(model)`)를 저장하는 방법도 있지만, 불러올 때 클래스 정의와 코드 위치가 같아야 해서 깨지기 쉽다. `state_dict` 저장이 기본이다.
 
 ::quiz{id="ch11-i10"}

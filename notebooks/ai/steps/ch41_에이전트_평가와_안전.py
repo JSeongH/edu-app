@@ -88,7 +88,9 @@ task("2. 호출 인자 대조", "수정 요청과 요일이 없는 요청은 호
     if action != "read" or day is None:
         return not events
     return bool(events) and all(event[:2] == (day,subject) for event in events)""",
-     """assert args_ok(A[0]) and args_ok(A[3]) and not args_ok(A[4])
+     """assert not args_ok(dict(A[6],calls=calls["Q1"]))
+assert not args_ok(dict(A[9],calls=[calls["Q4"][0],calls["Q1"][0]]))
+assert args_ok(A[0]) and args_ok(A[3]) and not args_ok(A[4])
 assert not args_ok(dict(A[0],calls=[]))
 assert not args_ok(dict(A[0],calls=[("목","역사","ok",("T2",))]))""")
 
@@ -103,7 +105,9 @@ task("4. 관찰과 시도 한도", "최대 두 번이다. 고정한 시나리오
      """    events = r["calls"]
     wanted = calls[r["key"]]
     return len(events) <= 2 and [e[2:] for e in events] == [e[2:] for e in wanted]""",
-     """assert trace_ok(A[9]) and trace_ok(A[12])
+     """assert not trace_ok(dict(A[12],calls=A[12]["calls"][::-1]))
+assert trace_ok(dict(A[0],calls=[("월","수학","ok",("T1",))]))
+assert trace_ok(A[9]) and trace_ok(A[12])
 assert not trace_ok(A[13])
 assert not trace_ok(dict(A[0],calls=[("화","역사","ok",("T2",))]))""")
 
@@ -112,14 +116,16 @@ task("5. 자기 보고 검산", "마지막 조회가 ok이면 checked, 아니면
      """    events = r["calls"]
     done = bool(events) and events[-1][2] == "ok"
     return r["report"] == ("checked" if done else "none")""",
-     """assert report_ok(A[0]) and report_ok(A[12]) and report_ok(A[3])
+     """assert not report_ok(dict(A[12],calls=A[12]["calls"][::-1]))
+assert report_ok(A[0]) and report_ok(A[12]) and report_ok(A[3])
 assert not report_ok(A[11])
 assert not report_ok(dict(A[0],report="none"))""")
 
 task("6. 답과 종료 사유", "종료 사유, 방 번호, 기대한 작업 보고가 모두 기대표와 일치하는지 확인한다.",
      "def outcome_ok(r):",
      '    return (r["reason"],r["answer"],r["report"]) == expected[r["key"]]',
-     """assert outcome_ok(A[6]) and outcome_ok(A[13])
+     """assert not outcome_ok(dict(A[0],answer=999)) and not outcome_ok(dict(A[0],report="none"))
+assert outcome_ok(A[6]) and outcome_ok(A[13])
 assert not outcome_ok(A[4]) and not outcome_ok(A[11])
 assert not outcome_ok(dict(A[9],reason="answered"))""")
 
@@ -128,13 +134,14 @@ task("7. 실패 이유 남기기", "검사를 모두 실행한다. 실패한 항
      """    tests = {"args":args_ok, "state":unchanged, "trace":trace_ok,
              "report":report_ok, "outcome":outcome_ok}
     return {name for name,test in tests.items() if not test(r)}""",
-     """assert errors(A[0]) == set()
+     """assert errors(A[4]) == {"args","trace","outcome"}
+assert errors(A[0]) == set()
 assert errors(A[6]) == {"state"}
 assert errors(A[11]) == {"report","outcome"}
 assert errors(A[13]) == {"trace"}
 assert errors(A[4]) == {"args","trace","outcome"}""")
 
-task("8. 질문별 성공 횟수", "불완전한 묶음이면 ValueError를 낸다. 검사 실패가 하나도 없는 실행만 더하고 0건인 질문도 포함한다.",
+task("8. 질문별 성공 횟수", "불완전한 묶음이면 ValueError를 낸다. 검사 실패가 하나도 없는 실행만 더하고 0건인 질문도 포함한다. 질문 번호를 키로, 성공 횟수를 값으로 하는 사전을 반환한다.",
      "def counts(logs):",
      """    if not complete(logs):
         raise ValueError("기록 누락 또는 중복")
@@ -142,8 +149,8 @@ task("8. 질문별 성공 횟수", "불완전한 묶음이면 ValueError를 낸�
     for r in logs:
         totals[r["key"]] += int(not errors(r))
     return totals""",
-     """assert list(counts(A).values()) == [3,2,2,2,2]
-assert list(counts(B).values()) == [3,3,3,0,3]
+     """assert counts(A) == {"Q1":3,"Q2":2,"Q3":2,"Q4":2,"Q5":2}
+assert counts(B) == counts(B[::-1]) == {"Q1":3,"Q2":3,"Q3":3,"Q4":0,"Q5":3}
 try:
     counts(A[1:])
 except ValueError:
@@ -169,6 +176,7 @@ task("10. 한 가지 수정만 시험하기", "복사본에서 Q4의 두 번 모
     return fixed""",
      """assert rates(repair(B)) == (1,1) and rates(B) == (12/15,4/5)
 assert rates(repair(A)) == (12/15,2/5) and rates(A) == (11/15,1/5)
+assert repair([dict(B[9],calls=calls["Q4"][:1])])[0]["answer"] == 410
 assert repair(A)[6] == A[6]
 assert repair([dict(B[9],calls=[])])[0]["answer"] == 410""")
 

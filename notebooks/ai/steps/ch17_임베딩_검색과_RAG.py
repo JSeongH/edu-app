@@ -193,12 +193,12 @@ print("통과")
 두 함수를 쓰세요.
 
 1. `contains_answer(text, answers)`: `answers` 중 하나가 `text`에 있고, 그 자리의 바로 앞 글자와 바로 뒤 글자가 **숫자가 아니면** `True`. 문자열의 처음과 끝은 숫자가 아닌 것으로 봅니다. 같은 정답이 여러 번 나오면 모든 자리를 확인합니다.
-2. `hit_rate(ranked, golds, k)`: 질문마다 순위 목록 `ranked[i]`의 앞 `k`개에 정답 `golds[i]`가 있는 비율(0~1 float).
+2. `hit_rate(ranked, golds, k)`: 질문마다 순위 목록 `ranked[i]`의 앞 `k`개에 정답 `golds[i]`가 있는 비율(0~1 float). 두 목록의 길이가 다르거나 질문이 없으면 ValueError를 냅니다.
 
 <details><summary>힌트</summary>
 
 1. `i = text.find(a)`, `while i != -1:` 안에서 `text[i - 1]`·`text[i + len(a)]`의 `.isdigit()`을 보고, 다음 자리는 `text.find(a, i + 1)`.
-2. `sum(g in r[:k] for r, g in zip(ranked, golds)) / len(golds)`.
+2. 먼저 질문이 없는 경우를 검사합니다. `zip(ranked, golds, strict=True)`로 순위와 정답을 짝지으면 길이가 다를 때 ValueError가 납니다. 앞 k개에 정답이 있는 질문 수를 전체 질문 수로 나눕니다.
 </details>
 """),
 ("todo", r"""
@@ -220,7 +220,9 @@ def contains_answer(text, answers):
     return False
 
 def hit_rate(ranked, golds, k):
-    return sum(g in r[:k] for r, g in zip(ranked, golds)) / len(golds)
+    if len(golds) == 0:
+        raise ValueError("질문이 없습니다")
+    return sum(g in r[:k] for r, g in zip(ranked, golds, strict=True)) / len(golds)
 """),
 ("run", r"""
 r3 = [contains_answer(t, ["751"]) for t in ["751년", "1751년", "서기 751", "7510명", "1751년과 751년"]]
@@ -230,6 +232,13 @@ assert contains_answer("해발 1,947.06m", ["1,950", "1,947"]) is True, "허용 
 assert contains_answer("두 다리", ["두 사람"]) is False
 ranked3 = [["측우기", "세종", "장영실"], ["세종", "한글날", "훈민정음"], ["제주도", "한라산", "독도"], ["김치", "비빔밥", "제주도"]]
 golds3 = ["측우기", "한글날", "한라산", "판소리"]
+for ranks, keys in [([], []), (ranked3[:-1], golds3), (ranked3, golds3[:-1])]:
+    try:
+        hit_rate(ranks, keys, 1)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("질문 수와 정답 수를 확인하세요")
 assert [hit_rate(ranked3, golds3, k) for k in (1, 2, 3)] == [0.25, 0.75, 0.75], "질문 단위로 상위 k 안에 정답이 있는 비율"
 EVAL = [("조선 세종 때 빗물의 양을 재려고 만든 그릇은 몇 년에 처음 만들어졌어?", "측우기", ["1441"]),
         ("현존하는 가장 오래된 금속활자 인쇄본은 몇 년에 찍혔어?", "직지심체요절", ["1377"]),
@@ -530,7 +539,7 @@ print("통과")
 두 함수를 쓰세요.
 
 1. `grade(answer, answers)`: `answers`가 `None`(자료에 없는 질문)이면 답에 `"자료에 없음"`이 있으면 `True`, 아니면 `contains_answer(answer, answers)`.
-2. `error_table(retrieved, correct)`: 질문마다의 검색 성공 여부 리스트와 생성(정답) 여부 리스트를 받아, `{(검색, 생성): [질문 번호, …]}` 딕셔너리를 돌려줍니다. 키는 `(True, True)`, `(True, False)`, `(False, True)`, `(False, False)` 네 개가 모두 있어야 하고, 번호는 오름차순입니다.
+2. `error_table(retrieved, correct)`: 질문마다의 검색 성공 여부 리스트와 생성(정답) 여부 리스트를 받아, `{(검색, 생성): [질문 번호, …]}` 딕셔너리를 돌려줍니다. 키는 `(True, True)`, `(True, False)`, `(False, True)`, `(False, False)` 네 개가 모두 있어야 하고, 번호는 오름차순입니다. 두 리스트의 길이가 다르면 ValueError를 냅니다.
 
 <details><summary>힌트</summary>
 
@@ -552,7 +561,7 @@ def grade(answer, answers):
 
 def error_table(retrieved, correct):
     table = {(r, g): [] for r in (True, False) for g in (True, False)}
-    for i, (r, g) in enumerate(zip(retrieved, correct)):
+    for i, (r, g) in enumerate(zip(retrieved, correct, strict=True)):
         table[(r, g)].append(i)
     return table
 """),
@@ -561,6 +570,12 @@ assert grade("[1] 1441년", ["1441"]) is True and grade("14410년", ["1441"]) is
 assert grade("자료에 없음", None) is True and grade("현대입니다.", None) is False, "자료에 없는 질문은 '자료에 없음'이 정답"
 assert grade("주심 1명과 부심 2명", ["두 사람"]) is False
 # 출처: 한국어 위키백과 「씨름」(판 42447424), CC BY-SA 4.0, 청크로 나누고 줄임
+try:
+    error_table([True, False], [True])
+except ValueError:
+    pass
+else:
+    raise AssertionError("질문별로 검색과 생성 기록이 모두 필요합니다")
 t10 = error_table([True, True, False, True], [True, False, False, True])
 assert t10 is not None and set(t10) == {(True, True), (True, False), (False, True), (False, False)}, "키 네 개"
 assert t10 == {(True, True): [0, 3], (True, False): [1], (False, True): [], (False, False): [2]}, f"{t10}"

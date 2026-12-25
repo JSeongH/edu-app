@@ -61,7 +61,8 @@ assert cache_bytes(2,32,4096,32,128,2) == 4*GiB""")
 task("5. 길이별 비교표", "32층, 헤드당 128차원, 원소당 2바이트, 요청 1개다. KV 헤드가 32, 8, 1인 순서로 MiB 목록을 반환한다.",
      "def compare(tokens):",
      "    return [cache_bytes(1,32,tokens,h,128,2) / MiB for h in (32,8,1)]",
-     """assert compare(4096) == [2048,512,64]
+     """assert compare(1) == [.5,.125,.015625]
+assert compare(4096) == [2048,512,64]
 assert compare(8192) == [4096,1024,128]
 for length in (2048,4096,8192):
     print(length, compare(length))""")
@@ -77,13 +78,15 @@ task("7. 길이가 다른 요청", "6번의 모델을 쓴다. 요청별 실제 �
      "def layouts(lengths):",
      """    unit = cache_bytes(1,32,1,8,128,2)
     return sum(lengths)*unit, len(lengths)*max(lengths)*unit""",
-     """assert layouts([1024,4096]) == (640*MiB,1024*MiB)
+     """assert layouts([3,1,2]) == (6*131072,9*131072)
+assert layouts([1024,4096]) == (640*MiB,1024*MiB)
 assert layouts([10,10])[0] == layouts([10,10])[1]""")
 
 task("8. 전문가 선택", "점수가 큰 전문가 k명의 번호를 리스트로 반환한다. 동점이면 번호가 작은 쪽을 먼저 고른다. k는 1 이상 전문가 수 이하다.",
      "def top_experts(scores, k):",
      "    return sorted(range(len(scores)), key=lambda i: (-scores[i],i))[:k]",
-     """assert top_experts([.1,.5,.3,.1],2) == [1,2]
+     """assert top_experts([.2,.3,.2,.3],3) == [1,3,0]
+assert top_experts([.1,.5,.3,.1],2) == [1,2]
 assert top_experts([.4,.4,.2],1) == [0]""")
 
 task("9. 선택한 출력 합치기", "점수는 양수이고 합이 1인 확률이다. 선택한 항목의 확률을 다시 합이 1이 되게 나눠 스칼라 출력의 가중합을 구한다.",
@@ -91,7 +94,8 @@ task("9. 선택한 출력 합치기", "점수는 양수이고 합이 1인 확률
      """    ids = top_experts(probs,k)
     mass = sum(probs[i] for i in ids)
     return sum(probs[i]*outputs[i] for i in ids) / mass""",
-     """assert isclose(mix([.1,.5,.3,.1],[99,2,6,99],2),3.5)
+     """assert isclose(mix([.2,.3,.5],[10,4,0],2),1.5)
+assert isclose(mix([.1,.5,.3,.1],[99,2,6,99],2),3.5)
 assert isclose(mix([.6,.4],[3,7],1),3)""")
 
 task("10. 토큰별 배정 수", "토큰마다 전문가 k명을 고르고 각 전문가가 몇 번 선택됐는지 센다. 점수표는 비어 있지 않고 각 행의 길이는 같다.",

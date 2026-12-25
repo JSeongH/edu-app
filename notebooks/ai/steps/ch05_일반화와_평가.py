@@ -237,7 +237,7 @@ print("통과")
 ("md", """
 ## 문제 6. 쌍 비교로 AUC 계산 (코드)
 
-`auc_pairs(y, score)`를 쓰세요. 정답 1인 표본과 정답 0인 표본의 **모든 쌍**에서 1의 점수가 더 높으면 1점, 같으면 0.5점, 낮으면 0점을 주고 평균을 돌려줍니다. sklearn은 쓰지 않습니다.
+`auc_pairs(y, score)`를 쓰세요. 정답 1인 표본과 정답 0인 표본의 **모든 쌍**에서 1의 점수가 더 높으면 1점, 같으면 0.5점, 낮으면 0점을 주고 평균을 돌려줍니다. 두 범주 중 하나라도 없으면 비교할 쌍이 없어 AUC가 정의되지 않으므로 ValueError를 냅니다. sklearn은 쓰지 않습니다.
 
 <details><summary>힌트</summary>
 
@@ -250,11 +250,20 @@ def auc_pairs(y, score):
 """, """
 def auc_pairs(y, score):
     pos, neg = score[y == 1], score[y == 0]
+    if not len(pos) or not len(neg):
+        raise ValueError("AUC에는 양성과 음성이 모두 필요합니다")
     greater = (pos[:, None] > neg[None, :]).mean()
     ties = (pos[:, None] == neg[None, :]).mean()
     return float(greater + 0.5 * ties)
 """),
 ("run", """
+for one_class in (np.zeros(2), np.ones(2)):
+    try:
+        auc_pairs(one_class, np.array([0.1, 0.9]))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("한 범주만 있는 표본에서는 AUC를 계산할 수 없습니다")
 a = auc_pairs(np.array([0, 0, 1, 1]), np.array([0.1, 0.4, 0.35, 0.8]))
 assert a is not None, "결과를 return 하세요"
 assert np.isclose(a, 0.75), f"작은 예에서 {a}입니다. 쌍 4개 중 3개에서 1이 높습니다"

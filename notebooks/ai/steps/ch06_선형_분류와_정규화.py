@@ -164,7 +164,7 @@ sklearn 이진 로지스틱 회귀의 `predict_proba`는 정확히 이 계산이
 
 <details><summary>힌트</summary>
 
-`q = np.clip(p, eps, 1 - eps)` 뒤 원고 6-5절의 식. 자른 값을 새 변수에 담으면 입력 `p`가 바뀌지 않습니다.
+float32로는 1 − 10⁻¹⁵를 1과 구별할 수 없습니다. `q = np.clip(np.asarray(p, dtype=np.float64), eps, 1 - eps)` 뒤 원고 6-5절의 식. 자른 값을 새 변수에 담으면 입력 `p`가 바뀌지 않습니다.
 </details>
 """),
 ("todo", """
@@ -172,7 +172,7 @@ def bce(y, p, eps=1e-15):
     pass   # 작성
 """, """
 def bce(y, p, eps=1e-15):
-    q = np.clip(p, eps, 1 - eps)
+    q = np.clip(np.asarray(p, dtype=np.float64), eps, 1 - eps)
     return float(-np.mean(y * np.log(q) + (1 - y) * np.log(1 - q)))
 """),
 ("run", """
@@ -184,6 +184,9 @@ pe = np.array([0.0, 1.0, 1.0])
 p0 = pe.copy()
 r4e = bce(np.array([1, 1, 0]), pe)
 assert np.array_equal(pe, p0), "입력 배열이 바뀌었습니다(np.clip 결과를 새 변수에)"
+with np.errstate(divide="raise", invalid="raise"):
+    for dtype in (np.float16, np.float32):
+        assert np.isclose(bce(np.array([1, 1, 0]), pe.astype(dtype)), r4e), "자르기 전에 float64로 바꾸세요"
 assert np.isfinite(r4e), "확률 0·1에서 무한대가 나왔습니다. 먼저 자르세요"
 assert np.isclose(r4e, -(np.log(1e-15) + np.log(1 - 1e-15) + np.log(1 - (1 - 1e-15))) / 3), f"0·1 예에서 {r4e}입니다. eps로 잘랐나요?"
 r4k = bce(np.array([1, 0]), np.array([0.0, 1.0]), eps=0.1)

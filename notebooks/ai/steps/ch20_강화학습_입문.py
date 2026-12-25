@@ -103,6 +103,7 @@ exercise("8. 확률적 정책",
          "def policy(q, p, gamma):\n    return ...",
          "def policy(q, p, gamma):\n    return (1-q)*total(near, gamma) + q*expected_far(p, gamma)",
          """assert isclose(policy(0.25, 0.75, 0.8), 3.96)
+assert isclose(policy(.75, .25, 1), 2.5)
 assert policy(0, 0, 1) == 4 and policy(1, 0, 1) == 0""",
          "정책이 두 길에 배분한 확률로 각각의 기대값을 평균한다. q와 p를 바꾸면 결과가 달라진다.")
 
@@ -111,7 +112,8 @@ exercise("9. 기록 중단",
          "실패해 0점을 받은 기록과 아직 결과를 모르는 기록을 구별한다.",
          "def complete_return(path, ended):\n    return ...",
          "def complete_return(path, ended):\n    return total(path, 0.8) if ended else None",
-         """assert complete_return([0,0], False) is None
+         """assert isclose(complete_return(far, True), 5.12) and complete_return([4], False) is None
+assert complete_return([0,0], False) is None
 assert complete_return([0,0,0], True) == 0
 assert complete_return(near, True) == 4""",
          "여기서는 관측 완료 여부만 표시한다. 긴 기록만 잘린다면 완료된 사례만 평균 내는 것도 편향을 만든다.")
@@ -125,6 +127,7 @@ exercise("10. 운영 기준",
     return n, n * sum(path)""",
          """assert report(near, 12) == (12, 48)
 assert report(far, 12) == (4, 32)
+assert report(far, 2) == (0, 0)
 assert report(far, 5) == (1, 8)""",
          "건당 8점인 먼 길이 분당으로는 8/3점이다. 가까운 길은 건당 4점이지만 분당 4점이다.")
 

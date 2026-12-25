@@ -48,7 +48,8 @@ task("3. 검색 횟수 제한", "첫 검색 뒤 재검색이 허용되고 남은
     if retry and more:
         return exact(q, data), 2
     return hits, 1""",
-     """assert retrieve(questions[3],rows,False) == ([rows[2]],1)
+     """assert retrieve(questions[2],rows,True) == ([],1)
+assert retrieve(questions[3],rows,False) == ([rows[2]],1)
 assert retrieve(questions[3],rows,True) == (rows[2:4],2)
 assert retrieve(questions[5],rows,True) == ([rows[0]],1)
 extra = rows + [("R6","화","수학",505,None)]
@@ -72,7 +73,9 @@ task("6. 검토 역할", "받은 행 안에서 요일과 과목이 맞는 방 �
      "def review(q, hits, proposed):",
      """    checked = unique([r[3] for r in hits if r[1:3] == q])
     return checked, checked != proposed""",
-     """assert review(questions[4],[rows[4]],999) == (401,True)
+     """assert review(("금","수학"),[rows[4]],999) == (None,True)
+assert review(questions[3],rows[2:4],301) == (None,True)
+assert review(questions[4],[rows[4]],999) == (401,True)
 assert review(questions[5],[rows[0]],101) == (None,True)
 assert review(questions[3],[rows[2]],301) == (301,False)
 assert review(questions[0],[],101) == (None,True)""")
@@ -106,6 +109,7 @@ task("9. 비용 계산", "검색 한 번은 1, 초안 한 번은 1, 검토 한 �
     checks = sum(r[4] for r in records)
     return searches, checks, searches + len(records) + fee*checks""",
      """assert [cost(log) for log in logs] == [(6,0,12),(7,0,13),(6,6,24),(7,6,25)]
+assert cost([logs[3][3],logs[0][0]],3) == (3,1,8)
 assert cost(logs[3],1) == (7,6,19)
 for mode, log in zip(modes, logs, strict=True):
     print(mode, len(log)-len(wrong(log,gold)), cost(log))""")
@@ -117,6 +121,7 @@ task("10. 처음부터 정확하게 조회하기", "첫 검색을 exact로 바�
     return [r[0] for r in hits], result, result, 1, 0""",
      """direct_log = [direct(q,rows) for q in questions]
 assert wrong(direct_log,gold) == [] and cost(direct_log) == (6,0,12)
+assert direct(questions[3],rows) == (["R3","R4"],None,None,1,0)
 assert direct(questions[5], extra) == (["R6"],505,505,1,0)
 print(cost(direct_log))
 

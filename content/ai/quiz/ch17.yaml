@@ -302,14 +302,14 @@
     quote: 한 청크에 관계없는 내용이 섞여, 청크 벡터가 여러 주제의 평균이 되어 검색이 흐려진다.
 
 - id: ch17-e03
-  rev: 2
+  rev: 3
   placement: end
   section: 17-5
   objective: 4
   type: blank
   difficulty: 1
-  prompt: 'e5로 검색할 때 청크에는 `"passage: "`를 붙여 임베딩했다. 사용자 질문은 `embed(questions, ____)`처럼 다른 접두어를 붙여 임베딩한다. 빈칸에 들어갈 접두어를 따옴표 없이, 끝의 공백까지 쓴다.'
-  answer: ["query: ", "query:"]
+  prompt: 'e5로 검색할 때 청크에는 `"passage: "`를 붙여 임베딩했다. 사용자 질문을 임베딩하는 `embed(questions, ____)`의 빈칸에 들어갈 문자열을 따옴표까지 포함해 쓰자. 콜론 뒤에 공백 한 칸을 넣는다.'
+  answer: ['"query: "', "'query: '"]
   explanation: |
     e5 모델 카드는 검색할 질문 앞에 `"query: "`, 검색될 문서 앞에 `"passage: "`를 붙이라고 정한다. 학습 때와 같은 꼴로 넣어야 같은 상황이 된다. 빼먹어도 오류는 나지 않고 검색 결과만 조용히 달라진다.
   source:

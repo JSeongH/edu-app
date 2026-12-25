@@ -127,13 +127,14 @@ float16은 지수 5비트라 65504보다 큰 값은 `inf`(오버플로), 아주 
 `quantize(x, bits=8, per_row=False)`와 `dequantize(q, s)`를 쓰세요(원고 18-4절).
 
 - `qmax = 2 ** (bits - 1) - 1`(int8 127, int4 7).
-- 스케일 `s`: `per_row=False`면 텐서 전체 절댓값 최댓값 / `qmax`(원소 하나짜리 텐서), `per_row=True`면 행(마지막 축)마다 최댓값 / `qmax`로 shape `(행 수, 1)`.
+- 텐서 전체 또는 행의 절댓값 최댓값이 0이면 해당 스케일은 1로 둡니다. 정수 코드와 복원값은 모두 0입니다.
+- 그 밖의 스케일 `s`: `per_row=False`면 텐서 전체 절댓값 최댓값 / `qmax`(원소 하나짜리 텐서), `per_row=True`면 행(마지막 축)마다 최댓값 / `qmax`로 shape `(행 수, 1)`.
 - 정수: `x / s`를 반올림하고 `[-qmax, qmax]`로 자른 뒤 `torch.int8`로.
 - `dequantize`는 `q.float() * s`.
 
 <details><summary>힌트</summary>
 
-`amax = x.abs().amax(dim=-1, keepdim=True) if per_row else x.abs().max()`, `s = amax / qmax`, `q = (x / s).round().clamp(-qmax, qmax).to(torch.int8)`.
+`amax = x.abs().amax(dim=-1, keepdim=True) if per_row else x.abs().max()`, `s = amax / qmax` 뒤 `torch.where`로 최댓값이 0인 곳만 1로 바꿉니다. 이어서 `q = (x / s).round().clamp(-qmax, qmax).to(torch.int8)`.
 </details>
 """),
 ("todo", """
@@ -147,6 +148,7 @@ def quantize(x, bits=8, per_row=False):
     qmax = 2 ** (bits - 1) - 1
     amax = x.abs().amax(dim=-1, keepdim=True) if per_row else x.abs().max()
     s = amax / qmax                                  # scale: real size of one integer step
+    s = torch.where(amax == 0, torch.ones_like(s), s)  # 모두 0이면 스케일 1로 0 나눗셈을 피한다
     q = (x / s).round().clamp(-qmax, qmax)
     return q.to(torch.int8), s
 
@@ -157,6 +159,13 @@ def dequantize(q, s):
 torch.manual_seed(3)
 W3 = torch.randn(6, 10) * torch.linspace(0.1, 3.0, 6)[:, None]   # rows with different ranges
 W3_before = W3.clone()
+for by_row in (False, True):
+    zero_case = torch.zeros(2, 3)
+    if by_row:
+        zero_case[1, 0] = 7
+    q0, s0 = quantize(zero_case, 4, by_row)
+    assert s0.reshape(-1)[0].item() == 1 and torch.equal(q0[0], torch.zeros_like(q0[0]))
+    assert torch.equal(dequantize(q0, s0), zero_case)
 for bits in (8, 4):
     for per_row in (False, True):
         out = quantize(W3, bits, per_row)

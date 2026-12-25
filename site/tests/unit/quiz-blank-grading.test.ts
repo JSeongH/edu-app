@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isCorrect, type Question } from '../../src/lib/quiz';
+import { findQuestion, isCorrect, type Question } from '../../src/lib/quiz';
 
 const blank = (subject: string, answers: string[]): Question => ({
 	id: 'ch01-e01', subject, key: `${subject}:ch01-e01`, rev: 1, placement: 'end', section: '1-1',
@@ -7,6 +7,21 @@ const blank = (subject: string, answers: string[]): Question => ({
 });
 
 describe('빈칸 답 채점', () => {
+	it('AI 05장 검증 비율에서 근삿값과 정확한 분수를 구별한다', () => {
+		const q = findQuestion('ai', 'ch05-e02');
+		expect(isCorrect(q, '1/3')).toBe(true);
+		expect(isCorrect(q, '1 / 3')).toBe(true);
+		expect(isCorrect(q, '0.33')).toBe(false);
+	});
+
+	it('AI 17장 검색 접두어에서 따옴표 안의 공백을 확인한다', () => {
+		const q = findQuestion('ai', 'ch17-e03');
+		expect(isCorrect(q, '"query: "')).toBe(true);
+		expect(isCorrect(q, "'query: '")).toBe(true);
+		expect(isCorrect(q, '"query:"')).toBe(false);
+		expect(isCorrect(q, '"query:" ')).toBe(false);
+	});
+
 	it('C 식별자와 옵션의 대소문자를 구분한다', () => {
 		expect(isCorrect(blank('c', ['-o']), '-o')).toBe(true);
 		expect(isCorrect(blank('c', ['-o']), '-O')).toBe(false);

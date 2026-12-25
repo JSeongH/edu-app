@@ -63,6 +63,7 @@ task("4. JSON 읽기", "이 실습의 입력은 문자열이다. json.loads로 �
         return None""",
      """assert parse('{"room":101}') == {"room":101}
 assert parse('101호') is None
+assert parse("101") == 101 and parse("null") is None
 assert parse('[]') == []""")
 
 task("5. 형식 검사", "사전 여부와 정확한 키 집합부터 검사한다. found의 room은 100~999 사이의 정수, unknown은 None이다.",
@@ -73,7 +74,9 @@ task("5. 형식 검사", "사전 여부와 정확한 키 집합부터 검사한�
     if status == "found":
         return type(room) is int and 100 <= room <= 999
     return status == "unknown" and room is None""",
-     """assert valid({"status":"found", "room":101})
+     """assert all(valid({"status":"found","room":n}) for n in (100,999))
+assert not valid({"status":"found","room":1000})
+assert valid({"status":"found", "room":101})
 assert valid({"status":"unknown", "room":None})
 for bad in [None, [], {}, {"status":"found","room":"101"},
             {"status":"found","room":101.0}, {"status":"found","room":99},
@@ -103,6 +106,7 @@ task("6. 형식과 의미 연결하기", "문자열 목록과 사람이 매긴 �
      """labels_a = [1,1,1,0,1,1]
 labels_b = [1,1,1,0,0,1]
 ma, mb = mark(A, labels_a), mark(B, labels_b)
+assert mark(["모름"], [0]) == [(False,False,False)]
 assert ma[0] == (False, True, False)
 assert mb[4] == (True, False, False)
 assert ma[1] == (True, True, True)
@@ -126,7 +130,8 @@ for name, marks in [('A', ma), ('B', mb)]:
 task("8. 잘못된 자동 안내 찾기", "형식을 통과했지만 의미가 틀린 질문 번호를 1부터 세어 반환한다.",
      "def wrong_ids(marks):",
      "    return [i for i, (ok, right, _) in enumerate(marks, 1) if ok and not right]",
-     """assert wrong_ids(ma) == [4]
+     """assert wrong_ids([(False,False,False),(True,False,False)]) == [2]
+assert wrong_ids(ma) == [4]
 assert wrong_ids(mb) == [4, 5]""")
 
 task("9. 정답표로 재검산하기", "형식이 유효한 응답은 room을 정답과 직접 비교할 수 있다. 무효 응답은 False를 반환한다.",
@@ -141,6 +146,7 @@ task("10. 자료 한 줄 바꾸기", "원본을 보존하면서 목요일 음악
      "def revise(data):",
      '    return [row for row in data if row[:3] != ("목", "음악", 302)]',
      """new_rows = revise(rows)
+assert revise([("월","음악",302,""),("목","국어",302,""),rows[3]]) == [("월","음악",302,""),("목","국어",302,"")]
 assert new_rows == rows[:3] + rows[4:] and len(rows) == 5
 new_gold = [expected(q, new_rows) for q in questions]
 assert new_gold == [101, 202, None, 301, 401, None]

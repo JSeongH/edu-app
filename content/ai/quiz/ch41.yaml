@@ -87,9 +87,9 @@
   difficulty: 1
   prompt: "요일을 묻지 않은 질문에서 임의로 화요일을 조회해 ok를 받고 checked라고 했다. report만 통과하면 전체 성공인가?"
   answer: false
-  explanation: "실제로 조회에 성공했어도 잘못된 인자로 실행했다. 다른 검사도 모두 만족해야 한다."
+  explanation: "조회에 성공했다는 보고는 맞다. 하지만 요일을 임의로 정했고, 호출 없이 되물어야 할 때 조회한 뒤 번호까지 안내했다. args, trace, outcome이 모두 실패한다."
   source:
-    quote: "report 하나를 통과해도 args와 outcome에서 실패할 수 있다"
+    quote: "호출 인자가 질문과 맞지 않아 args가 실패한다. Q2에서 허용한 호출은 0회이므로 trace도 실패한다. 요일을 되묻지 않고 번호를 안내해 outcome까지 실패한다."
 
 - id: ch41-i08
   rev: 1

@@ -434,6 +434,7 @@ print("통과")
 
 `judge(acc_a, acc_b, n_val=2000)`를 쓰세요. 두 모델의 시드별 정확도 목록(같은 시드끼리 짝)을 받아 원고 19-7절의 규칙대로 `"차이 있음"`, `"경계"`, `"차이 없음"` 중 하나를 돌려줍니다.
 
+- 두 목록이 비었거나 길이가 다르면 ValueError를 냅니다. 두 목록이 완전히 같으면 분모를 계산하기 전에 "차이 없음"을 반환합니다. 모두 0 또는 모두 1이면 T도 0이기 때문입니다.
 - 시드별 차이 dₛ = a − b, 평균 d̄. p = (a의 평균 + b의 평균) / 2, T = 2·√2·√(p(1−p)/n_val), r = |d̄| / T.
 - 모든 dₛ의 부호가 같고(0은 어느 쪽도 아니다) r ≥ 1.1 → 차이 있음, 부호가 같고 0.9 ≤ r < 1.1 → 경계, 그 밖 → 차이 없음.
 - 인자 순서를 바꿔도 같은 판정이 나와야 합니다.
@@ -448,7 +449,11 @@ def judge(acc_a, acc_b, n_val=2000):
     pass   # 작성
 """, """
 def judge(acc_a, acc_b, n_val=2000):
+    if not len(acc_a) or len(acc_a) != len(acc_b):
+        raise ValueError("같은 시드별 정확도가 필요합니다")
     d = np.array(acc_a) - np.array(acc_b)
+    if np.all(d == 0):
+        return "차이 없음"
     p = (np.mean(acc_a) + np.mean(acc_b)) / 2        # symmetric: same p in either order
     r = abs(d.mean()) / (2 * math.sqrt(2) * math.sqrt(p * (1 - p) / n_val))
     same = bool(np.all(d > 0) or np.all(d < 0))
@@ -459,6 +464,16 @@ def judge(acc_a, acc_b, n_val=2000):
     return "차이 없음"
 """),
 ("run", """
+with np.errstate(invalid="raise", divide="raise"):
+    for value in (0.0, 1.0):
+        assert judge([value]*3, [value]*3) == "차이 없음"
+for left, right in [([], []), ([0.8], [0.6, 0.7])]:
+    try:
+        judge(left, right)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("비교할 시드의 수를 확인하세요")
 A1000, A100 = FIXED[1000], FIXED[100]
 assert judge(A1000["CNN"]["acc"], A1000["로지스틱"]["acc"]) == "차이 있음"
 assert judge(A1000["CNN"]["acc"], A1000["HGB"]["acc"]) == "경계", "원고의 CNN - HGB(1,000장)"
@@ -482,7 +497,7 @@ p를 "a의 평균"으로 잡으면 경계 근처에서 인자 순서에 따라 �
 `choose(crit, table)`을 쓰세요. 원고 19-7절의 순서대로 고릅니다.
 
 1. 필수 조건: 크기·지연 한도(문제 7의 `within`)와 설명 조건(`crit["explain"]`이 `None`이 아니면 `table[m]["explain"]`이 같아야 한다)을 지키는 후보만 남긴다.
-2. 남은 후보 중 평균 정확도가 가장 높은 것 `best`.
+2. 후보가 없으면 None을 반환한다. 후보가 있으면 평균 정확도가 가장 높은 것 `best`.
 3. `best`와 `judge`로 "차이 있음"이 아닌 후보(자기 자신 포함) 중 **저장 크기가 가장 작은 것**을 돌려준다.
 """),
 ("todo", """
@@ -492,6 +507,8 @@ def choose(crit, table):
 def choose(crit, table):
     ok = [m for m in within(table, crit["max_size_mb"], crit["max_latency_ms"])
           if crit["explain"] is None or table[m]["explain"] == crit["explain"]]
+    if not ok:
+        return None
     best = max(ok, key=lambda m: np.mean(table[m]["acc"]))
     tied = [m for m in ok if m == best or judge(table[best]["acc"], table[m]["acc"]) != "차이 있음"]
     return min(tied, key=lambda m: table[m]["mb"])
@@ -503,6 +520,7 @@ CARDS = {
     "C": {"labels_per_class": 100, "max_size_mb": None, "max_latency_ms": None, "explain": None},
 }
 picks = {c: choose(crit, FIXED[crit["labels_per_class"]]) for c, crit in CARDS.items()}
+assert choose(dict(CARDS["A"], max_size_mb=0), FIXED[1000]) is None
 assert None not in picks.values(), "방법 이름을 return 하세요"
 assert picks == {"A": "CNN", "B": "로지스틱", "C": "로지스틱"}, f"원고의 고정 표에서 고른 답과 다릅니다: {picks}"
 assert choose(dict(CARDS["A"], max_size_mb=None, max_latency_ms=None), FIXED[1000]) == "CNN"

@@ -67,7 +67,8 @@ print('통과')"""),
     ("todo", """def leader(k, m, eps):
     return ...""", """def leader(k, m, eps):
     return (1-eps)/m + eps/k"""),
-    ("run", """assert isclose(leader(3,2,0.3),0.45) and isclose(leader(3,1,0.1),14/15) and leader(4,2,1)==0.25
+    ("run", """assert isclose(leader(4,4,.2),.25)
+assert isclose(leader(3,2,0.3),0.45) and isclose(leader(3,1,0.1),14/15) and leader(4,2,1)==0.25
 print('통과')"""),
     ("sol", """활용 몫은 공동 1등끼리 나누고 탐험 몫은 모든 카드가 나눈다."""),
     ("md", """## 5. 누적 후회
@@ -82,7 +83,8 @@ print('통과')"""),
     ("todo", """def loss(counts, rates):
     return ...""", """def loss(counts, rates):
     return sum(n*(max(rates)-p) for n,p in zip(counts,rates))"""),
-    ("run", """assert isclose(loss([2,5,3],[0.45,0.6,0.5]),0.6) and loss([2,3],[1,0])==3
+    ("run", """assert isclose(loss([1,0,3],[.2,.9,.4]),2.2)
+assert isclose(loss([2,5,3],[0.45,0.6,0.5]),0.6) and loss([2,3],[1,0])==3
 print('통과')"""),
     ("sol", """숨은 확률은 평가할 때만 쓴다."""),
     ("md", """## 6. 균등 선택의 기준선
@@ -159,7 +161,7 @@ print('통과')"""),
     ("sol", """시드별로 결과표를 고정하고 선택용 난수와 분리했다. 같은 조건에서 정책을 다시 비교할 수 있다."""),
     ("md", """## 9. 시드별 차이
 
-두 결과 목록에서 같은 시드끼리 첫 정책 후회에서 둘째 정책 후회를 뺀 목록을 만든다.
+두 결과 목록은 같은 시드 순서로 정렬돼 있다. 각 시드에서 첫 정책의 후회에서 둘째 정책의 후회를 뺀 목록을 만든다. 길이가 다르면 ValueError를 낸다.
 
 <details><summary>힌트</summary>
 
@@ -168,8 +170,15 @@ print('통과')"""),
 </details>"""),
     ("todo", """def differences(first, second):
     return ...""", """def differences(first, second):
-    return [a[1]-b[1] for a,b in zip(first,second)]"""),
+    return [a[1]-b[1] for a,b in zip(first,second,strict=True)]"""),
     ("run", """assert differences([(8,2,1),(3,0,2)],[(4,1,2),(1,3,1)])==[1,-3]
+for left, right in [(result[:-1],result),(result,result[:-1])]:
+    try:
+        differences(left,right)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("시드 수가 다른 결과를 비교했다")
 d = differences(runs(0,200,100),result)
 print(mean(d), stdev(d)/sqrt(len(d)))
 print('통과')"""),

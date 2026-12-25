@@ -52,7 +52,8 @@ print("통과")"""),
     ("todo", """def qvalue(outcomes, v, gamma):
     return ...""", """def qvalue(outcomes, v, gamma):
     return sum(p * target(r, v.get(s, 0), s is None, gamma) for p,r,s in outcomes)"""),
-    ("run", """assert qvalue(model(0.75)["B"]["최종"],{},0.8)==6
+    ("run", """assert qvalue([(.25,-2,None),(.75,2,"A")],{"A":4},.5)==2.5
+assert qvalue(model(0.75)["B"]["최종"],{},0.8)==6
 assert qvalue([(0.5,2,None),(0.5,1,"A")],{"A":4},0.5)==2.5
 print("통과")"""),
     ("sol", """각 결과의 보상과 미래 가치를 더한 뒤 확률을 곱한다."""),
@@ -110,6 +111,7 @@ max(scores, key=scores.get)으로 후보를 구한다.
             new[s] = best
     return new"""),
     ("run", """p = initial.copy()
+assert improve(model(),initial,{"S":4,"A":5,"B":8},.8)["S"]=="가까이"
 assert improve(model(),p,evaluate(model(),p,0.8),0.8)==dict(initial,A="계속")
 assert p==initial
 assert improve(model(),final,{"B":8,"A":5,"S":4},0.8)["S"]=="출발"
@@ -178,6 +180,7 @@ print("통과")"""),
         v = new
     return None"""),
     ("run", """loop = {"X":{"대기":[(1,1,"X")]}}
+assert solve(loop,.5,tol=.25,limit=3)==({"X":1.75},3)
 assert solve(loop,1,limit=10) is None
 value, steps = solve(loop,0.8)
 assert abs(value["X"]-5)<1e-8 and steps>4
@@ -199,6 +202,7 @@ grid(top)의 최적 가치를 solve로 구하고 출발점에서 최적인 모�
     v, _ = solve(env,0.8)
     return {a for a,out in env["S"].items() if isclose(qvalue(out,v,0.8),v["S"])}"""),
     ("run", """assert arrows(4)=={"→","↓"}
+assert arrows(6)=={"→","↓"}
 assert arrows(7)=={"→"}
 print("통과")"""),
     ("sol", """위쪽 보상이 7이면 X에서 7을 고른다. 오른쪽 경로는 5.6으로 아래쪽 5.12를 앞선다."""),

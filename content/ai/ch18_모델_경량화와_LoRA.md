@@ -298,6 +298,7 @@ def quantize(x, bits=8, per_row=False):
     qmax = 2 ** (bits - 1) - 1                       # int8은 127, int4는 7
     amax = x.abs().amax(dim=-1, keepdim=True) if per_row else x.abs().max()
     s = amax / qmax                                  # 스케일: 정수 1칸이 나타내는 실수 크기
+    s = torch.where(amax == 0, torch.ones_like(s), s)  # 모두 0이면 스케일 1로 0 나눗셈을 피한다
     q = (x / s).round().clamp(-qmax, qmax)
     return q.to(torch.int8), s                       # int4도 담는 그릇은 int8(값은 -7~7)
 

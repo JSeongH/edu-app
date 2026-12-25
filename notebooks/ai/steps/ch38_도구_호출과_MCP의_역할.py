@@ -54,7 +54,8 @@ task("4. 실행 전 판정", "제안은 사전이다. lookup 이외에는 forbid
      """    if proposal.get("name") != "lookup":
         return "forbidden"
     return "ready" if valid(proposal.get("arguments")) else 'invalid_args'""",
-     """assert gate({"name":"update","arguments":monday}) == "forbidden"
+     """assert gate({}) == "forbidden" and gate({"name":"lookup","arguments":dict(monday,room=101)}) == "invalid_args"
+assert gate({"name":"update","arguments":monday}) == "forbidden"
 assert gate({"name":"lookup"}) == "invalid_args"
 assert gate(request("월","수학")) == 'ready'""")
 
@@ -70,6 +71,7 @@ task("5. 모의 실행", "gate에서 막히면 (판정, None)을 돌려준다. �
 assert execute(request("화","수학"), True) == ("unavailable", None)
 assert execute(request("월","수학")) == ("ok", [("R1",101)])
 assert execute({"name":"update"}, True) == ("forbidden", None)
+assert execute(request("토","수학"),True) == ("invalid_args",None)
 assert execute(request("토","수학")) == ("invalid_args", None)""")
 
 task("6. 관측을 답으로 바꾸기", "오류는 그 상태를 유지한다. 성공한 조회에 서로 다른 방이 하나이면 ('found', 번호), 나머지는 ('unknown', None)이다.",
@@ -83,13 +85,15 @@ task("6. 관측을 답으로 바꾸기", "오류는 그 상태를 유지한다. 
      """assert answer("ok", []) == ("unknown", None)
 assert answer("ok", [("a",101),("b",101)]) == ("found",101)
 assert answer(*execute(request("목","음악"))) == ("unknown", None)
+assert answer("forbidden",None) == ("forbidden",None) and answer("invalid_args",None) == ("invalid_args",None)
 assert answer("unavailable", None) == ("unavailable", None)""")
 
 task("7. 시도 기록", "한 번 실행하고 (실행 상태, 행 ID 목록, 최종 판정 쌍)을 만든다. 조회하지 못했으면 행 ID 목록도 비어 있다.",
      "def trace(proposal, offline=False):",
      """    state, hits = execute(proposal, offline)
     return state, [i for i, _ in (hits or [])], answer(state, hits)""",
-     """assert trace(request("목","음악")) == ("ok", ["R3","R4"], ("unknown",None))
+     """assert trace(request("화","수학")) == ("ok",[],("unknown",None))
+assert trace(request("목","음악")) == ("ok", ["R3","R4"], ("unknown",None))
 assert trace(request("금","국어")) == ("ok", ["R5"], ("found",401))
 assert trace(request("월","수학"), True) == ("unavailable", [], ("unavailable",None))""")
 
@@ -119,6 +123,7 @@ deny = ({"name":"update","arguments":monday}, False)
 assert [r[0] for r in run([invalid, good])] == ["invalid_args","ok"]
 assert [r[0] for r in run([broken, broken, good])] == ["unavailable"]*2
 assert len(run([deny, good])) == 1 and len(run([good, good])) == 1
+assert len(run([(request("화","수학"),False), good])) == 1 and len(run([broken,deny,good])) == 2
 assert run([]) == []""")
 
 task("10. 자기 보고 검산", "답변자가 특정 번호를 확인했다고 한다. 마지막 기록이 성공했고 최종 판정이 그 번호의 found인지 검사한다. 빈 기록은 거짓이다.",

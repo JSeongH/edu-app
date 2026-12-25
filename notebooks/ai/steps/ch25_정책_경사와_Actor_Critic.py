@@ -35,7 +35,8 @@ print("통과")"""),
     ("todo", """def paths(p,q):
     return ...""", """def paths(p,q):
     return 1-p,p*q,p*(1-q)"""),
-    ("run", """assert paths(0.5,0.75)==(0.5,0.375,0.125) and paths(0,1)==(1,0,0)
+    ("run", """assert paths(1,.25)==(0,.25,.75)
+assert paths(0.5,0.75)==(0.5,0.375,0.125) and paths(0,1)==(1,0,0)
 print("통과")"""),
     ("sol", """좁은 길 성공률 q에는 이미 N에 도착했다는 조건이 붙는다."""),
     ("md", """## 3. 정책 평가
@@ -80,7 +81,8 @@ print("통과")"""),
     ("todo", """def signal(a,p,g,c):
     return ...""", """def signal(a,p,g,c):
     return (g-c)*grad(a,p)"""),
-    ("run", """assert signal(0,0.5,5,3)==-1 and isclose(signal(0,0.5,5,5.8),0.4)
+    ("run", """assert isclose(signal(1,.75,2,6),-1)
+assert signal(0,0.5,5,3)==-1 and isclose(signal(0,0.5,5,5.8),0.4)
 print("통과")"""),
     ("sol", """5점을 받아도 기대보다 낮다면 고른 행동의 확률을 줄인다."""),
     ("md", """## 6. 두 단계 TD
@@ -111,7 +113,8 @@ print("통과")"""),
     return ...""", """def entropy_grad(x):
     p = sigmoid(x)
     return -x*p*(1-p)"""),
-    ("run", """assert entropy_grad(0)==0 and isclose(entropy_grad(log(3)),-log(3)*0.75*0.25)
+    ("run", """assert isclose(entropy_grad(-log(3)),log(3)*.75*.25)
+assert entropy_grad(0)==0 and isclose(entropy_grad(log(3)),-log(3)*0.75*0.25)
 print("통과")"""),
     ("sol", """로짓이 양수면 기울기는 음수다."""),
     ("md", """## 8. 행위자 갱신
@@ -131,6 +134,7 @@ print("통과")"""),
     return x,z"""),
     ("run", """x,z = actor(0,0,1,0,-14,-14,0)
 assert isclose(x,-0.35) and isclose(z,0.35)
+assert actor(0,0,1,1,4,-2,0)==(.1,-.05)
 assert actor(0,1,0,1,5,5,0.1)==(-0.125,1)
 assert isclose(actor(1,1,1,1,0,0,0.1)[1],1+0.005*entropy_grad(1))
 print("통과")"""),

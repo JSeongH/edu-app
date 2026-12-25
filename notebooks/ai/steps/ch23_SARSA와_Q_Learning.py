@@ -23,6 +23,7 @@ CELLS = [
         out.append(g)
     return out[::-1]"""),
     ("run", """assert [round(x,2) for x in returns([0,0,8],0.8)]==[5.12,6.4,8]
+assert returns([-1,3,2],0)==[-1,3,2]
 assert returns([1,2],0.5)==[2,2] and returns([],1)==[]
 print("통과")"""),
     ("sol", """실제 보상열만 사용하므로 V가 틀려도 이 계산은 변하지 않는다."""),
@@ -38,7 +39,8 @@ print("통과")"""),
     ("todo", """def td_target(r, next_v, gamma, ended):
     return ...""", """def td_target(r, next_v, gamma, ended):
     return r if ended else r + gamma*next_v"""),
-    ("run", """assert td_target(8,20,0.8,True)==8
+    ("run", """assert td_target(-3,20,.8,True)==-3
+assert td_target(8,20,0.8,True)==8
 assert td_target(0,5,0.8,False)==4
 assert td_target(-2,4,0.5,False)==0
 print("통과")"""),
@@ -108,7 +110,8 @@ print("통과")"""),
     return ...""", """def pair(old, r, gamma, values, b, alpha):
     return tuple(update(old, td_target(r, future(m,values,b), gamma, False), alpha)
                  for m in ("SARSA","Q-learning"))"""),
-    ("run", """assert pair(2,0,1,[6,-14],1,0.25)==(-2,3)
+    ("run", """assert pair(3,-1,.5,[-4,-2],0,.5)==(0,.5)
+assert pair(2,0,1,[6,-14],1,0.25)==(-2,3)
 assert pair(2,0,1,[6,-14],0,0.25)==(3,3)
 assert pair(0,1,0.5,[4,8],0,1)==(3,5)
 print("통과")"""),
@@ -142,7 +145,8 @@ S의 행동 번호는 넓은 길 0, 좁은 길 1이다.
     if q["S"][0] >= q["S"][1]:
         return 5
     return 6 if q["N"][0] >= q["N"][1] else -14"""),
-    ("run", """assert evaluate({"S":[2,2],"N":[0,0]})==5
+    ("run", """assert evaluate({"S":[-2,-1],"N":[-4,-3]})==-14
+assert evaluate({"S":[2,2],"N":[0,0]})==5
 assert evaluate({"S":[0,1],"N":[2,2]})==6
 assert evaluate({"S":[1,3],"N":[0,1]})==-14
 print("통과")"""),

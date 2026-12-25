@@ -83,6 +83,8 @@ size가 32 이상이다. replay이면 rng.sample로 전체에서 중복 없이 3
     return range(size - 32, size)"""),
     ("run", """assert list(indices(60,False,random.Random(1)))==list(range(28,60))
 assert list(indices(60,True,random.Random(1)))==random.Random(1).sample(range(60),32)
+assert list(indices(32,False,random.Random(2)))==list(range(32))
+assert list(indices(100,True,random.Random(7)))==random.Random(7).sample(range(100),32)
 print("통과")"""),
     ("sol", """두 조건의 배치 크기를 맞춘다. 최근 배치도 이웃한 갱신에서 일부 경험을 다시 사용한다."""),
     ("md", """## 5. 실행한 행동만 선택
@@ -99,6 +101,7 @@ gather에서 인덱스 차원을 맞추고 열 축만 없앤다.
     return values.gather(1, acts[:, None]).squeeze(1)"""),
     ("run", """assert torch.equal(selected(torch.tensor([[1.,3.],[4.,2.]]),torch.tensor([1,0])),torch.tensor([3.,4.]))
 assert selected(torch.ones(1,2),torch.tensor([0])).shape==(1,)
+assert torch.equal(selected(torch.tensor([[3.,1.],[5.,2.],[-1.,-4.]]),torch.tensor([1,1,0])),torch.tensor([1.,2.,-1.]))
 print("통과")"""),
     ("sol", """차원을 지정하지 않고 squeeze하면 배치 한 개에서 배치 축도 사라질 수 있다."""),
     ("md", """## 6. 종료 마스크
@@ -115,6 +118,8 @@ print("통과")"""),
     return r + 0.99 * (~done).float() * next_q.max(dim=1).values"""),
     ("run", """y = targets(torch.ones(2),torch.tensor([True,False]),torch.tensor([[1.,9.],[3.,1.]]))
 assert torch.allclose(y,torch.tensor([1.,3.97]))
+y = targets(torch.tensor([2.,-1.]),torch.tensor([False,True]),torch.tensor([[-5.,-2.],[3.,9.]]))
+assert y.shape == (2,) and torch.allclose(y,torch.tensor([.02,-1.]),atol=1e-6)
 print("통과")"""),
     ("sol", """실제 종료만 미래 항을 지운다. 시간 제한은 다음 상태의 가치를 포함한다."""),
     ("md", """## 7. 한 번의 최적화
@@ -245,7 +250,7 @@ print("통과")"""),
     ("sol", """평가 열 번은 한 모델의 시작 상태를 바꾸는 실험이다. 모델 열 개를 학습한 것과 다르다."""),
     ("md", """## 10. 세 조건 비교
 
-우선 본문과 같은 세 조건을 같은 순서로 비교한다. 조건마다 훈련 시드 0~2를 쓰고 시드별 평가 평균과 전체 평균을 출력한다. 아래 점검 셀이 비교를 실행한다.
+본문과 같은 세 조건을 같은 순서로 비교한다. 조건마다 훈련 시드 0~2 순으로 train을 호출하고 각 모델을 evaluate로 평가한다. 한 줄에 replay, frozen, 세 점수의 파이썬 목록, 소수 첫째 자리로 반올림한 평균을 공백으로 구분해 출력한다. 아래 점검 셀이 비교를 실행한다.
 
 <details><summary>힌트</summary>
 
@@ -259,11 +264,35 @@ replay와 frozen 중 한 번에 하나만 False로 바꾼다.
         print(replay, frozen, scores, round(mean(scores), 1))"""),
     ("run", """import io
 from contextlib import redirect_stdout
+from inspect import signature
+from types import FunctionType
+from ast import literal_eval
+train_args = signature(train)
+train_calls, scores_seen = [], []
+original_train, original_eval = train, evaluate
+def checked_train(*args, **kwargs):
+    bound = train_args.bind(*args, **kwargs)
+    bound.apply_defaults()
+    train_calls.append(tuple(bound.arguments.values()))
+    return original_train(*args, **kwargs)
+def checked_eval(net):
+    score = original_eval(net)
+    scores_seen.append(score)
+    return score
 log = io.StringIO()
+checked_compare = FunctionType(compare.__code__, dict(compare.__globals__, train=checked_train, evaluate=checked_eval))
 with redirect_stdout(log):
-    compare()
+    checked_compare()
 print(log.getvalue())
-assert [line.split()[:2] for line in log.getvalue().splitlines()] == [["True","True"],["False","True"],["True","False"]]
+conditions = [(True,True),(False,True),(True,False)]
+assert train_calls == [(s,r,f,6000) for r,f in conditions for s in range(3)]
+assert len(scores_seen) == 9
+for i, (line, flags) in enumerate(zip(log.getvalue().splitlines(),conditions,strict=True)):
+    r, f, rest = line.split(maxsplit=2)
+    values, avg = rest.rsplit(maxsplit=1)
+    actual = scores_seen[3*i:3*i+3]
+    assert [r,f] == list(map(str,flags))
+    assert literal_eval(values) == actual and float(avg) == round(mean(actual),1)
 print("통과")"""),
     ("sol", """결과를 표에 옮기고 시드별 순위가 일치하는지 확인한다. 점수 자체는 장비와 버전에 따라 달라져 고정 정답으로 채점하지 않는다."""),
     ("md", """## 실험 보고서
