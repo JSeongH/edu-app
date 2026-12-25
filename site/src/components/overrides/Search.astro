@@ -1,0 +1,12 @@
+---
+// 검색창은 Starlight 것을 그대로 쓰고, 검색하기 전에 조사만 뗀다(src/lib/search-term.ts).
+import Default from '@astrojs/starlight/components/Search.astro';
+---
+
+<!-- Starlight가 검색창을 만들 때 읽는 설정 객체에 더한다. 그 전에 실행되도록 기본 검색창보다 앞에 둔다 -->
+<script>
+	import { pagefindUserConfig } from 'virtual:starlight/pagefind-config';
+	import { stripParticles } from '../../lib/search-term';
+	Object.assign(pagefindUserConfig, { processTerm: stripParticles });
+</script>
+<Default />

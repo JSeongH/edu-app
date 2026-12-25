@@ -1,5 +1,6 @@
 // G8-4: 검색 시험 세트에서 기대 장이 상위 3위 안에 드는 비율 90% 이상. 장이 늘면 세트를 늘린다(목표 20개).
 import { expect, test } from '@playwright/test';
+import { stripParticles } from '../../src/lib/search-term';
 
 const SET: [string, string][] = [
 	['가상환경', 'ch00'],
@@ -7,7 +8,8 @@ const SET: [string, string][] = [
 	['커널', 'ch00'],
 	['시드 고정', 'ch00'],
 	['perf_counter', 'ch00'],
-	['sklearn', 'ch00'],
+	['No module named sklearn', 'ch00'], // 설치 이름과 import 이름이 다른 오류
+	['sklearn', 'ch08'], // sklearn을 가장 많이 쓰는 장(0장은 설치 오류로 두 번만 나온다)
 	['경사하강법', 'ch04'],
 	['경사하강법으로', 'ch04'],
 	['학습률', 'ch04'],
@@ -32,8 +34,15 @@ test('검색 시험 세트', async ({ page }) => {
 			out.push([q, top.some((d: { url: string }) => d.url.includes(`/ai/${ch}/`))]);
 		}
 		return out;
-	}, SET);
+	}, SET.map(([q, ch]) => [stripParticles(q), ch] as [string, string])); // 검색창과 같은 처리
 	const miss = hits.filter(([, ok]) => !ok).map(([q]) => q);
 	console.log(`검색 ${hits.length - miss.length}/${hits.length} 통과`, miss.length ? `실패: ${miss.join(', ')}` : '');
 	expect((hits.length - miss.length) / hits.length).toBeGreaterThanOrEqual(0.9);
+});
+
+test('검색창: 조사가 붙은 검색어도 뗀 검색어와 같은 결과', async ({ page }) => {
+	await page.goto('/');
+	await page.locator('button[data-open-modal]').first().click();
+	await page.locator('.pagefind-ui__search-input').fill('학습률이');
+	await expect(page.locator('.pagefind-ui__result-link').first()).toHaveAttribute('href', /\/ai\/ch04\//);
 });
