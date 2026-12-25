@@ -158,6 +158,13 @@ starlight-theme-select label { --sl-select-width: 8.5em !important; }
 .quiz-feedback.no .quiz-verdict { color: var(--edu-no); }
 .quiz-static summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
 .chapter-score { margin: 0 0 1.25rem; color: var(--sl-color-gray-2); }
+/* 마지막 문제 아래: 점수, 틀린 문제, 다음 복습, 다음 장 */
+.chapter-end { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--edu-rule); color: var(--sl-color-gray-2); }
+.chapter-end p { margin: 0 0 0.5rem; }
+.chapter-end .chapter-end-title { font-size: var(--sl-text-h4); font-weight: 700; color: var(--sl-color-white); }
+.chapter-end-list { display: flex; flex-wrap: wrap; gap: 0 0.5rem; align-items: center; }
+.chapter-end-list a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; font-weight: 600; }
+.chapter-end .chapter-end-next { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; margin-top: 1.25rem; }
 
 /* 첫 화면 제목은 화면 낭독·검색용으로만 두고, 눈에는 이어서 볼 곳이 먼저 보이게 한다 */
 .home-heading { width: auto; height: auto; margin: 0; clip-path: inset(50%); }
@@ -248,6 +255,7 @@ starlight-theme-select label { --sl-select-width: 8.5em !important; }
 .account-sync { margin: 0 0 0.75rem; font-size: var(--sl-text-sm); color: var(--sl-color-white); }
 .account button { min-height: 36px; padding: 0.35rem 0.9rem; border-radius: 0.3rem; font: inherit; font-size: var(--sl-text-sm); font-weight: 600; cursor: pointer; }
 .account .btn-primary { border: 1px solid var(--sl-color-text-accent); background: var(--sl-color-text-accent); color: var(--sl-color-black); }
+.account button:disabled { opacity: 0.6; cursor: progress; }
 .account .btn-secondary { border: 1px solid var(--sl-color-gray-4); background: transparent; color: var(--sl-color-white); }
 .account .btn-secondary:hover { border-color: var(--sl-color-text-accent); }
 .account .btn-danger { border: 1px solid var(--edu-no); background: transparent; color: var(--edu-no); }

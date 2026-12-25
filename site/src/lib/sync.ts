@@ -209,7 +209,7 @@ export async function uploadProgress(
 			user_id: user,
 			page_id: p.pageId,
 			completed: p.completed || !!r?.completed,
-			last_position: newer ? p.lastPosition : r!.last_position,
+			last_position: newer ? (p.lastPosition ?? r?.last_position ?? null) : (r!.last_position ?? p.lastPosition),
 			updated_at: newer ? p.updatedAt : r!.updated_at,
 		};
 	});

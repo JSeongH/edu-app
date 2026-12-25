@@ -83,6 +83,23 @@ test('로그인 버튼은 바로 GitHub 인증으로 간다', async ({ page }) =
 	expect(dialogs).toBe(0);
 });
 
+test('스크립트가 늦게 와도 로그인 첫 클릭이 사라지지 않는다', async ({ browser }) => {
+	test.skip(!supabaseUrl, 'site/.env에 Supabase 주소가 없으면 로그인이 꺼져 있다');
+	const page = await (await browser.newContext({ serviceWorkers: 'block' })).newPage();
+	let authorize = 0;
+	await page.route(`${supabaseUrl}/auth/v1/authorize**`, (route) => (authorize++, route.abort()));
+	await page.route('**/_astro/Account*.js', async (route) => {
+		await new Promise((r) => setTimeout(r, 1500));
+		await route.continue();
+	});
+	await page.goto('/settings/', { waitUntil: 'commit' });
+	const login = page.getByRole('button', { name: 'GitHub으로 로그인' });
+	await expect(login).toBeDisabled();
+	await login.click(); // 눌릴 수 있을 때까지 기다렸다가 한 번만 누른다
+	await expect.poll(() => authorize).toBe(1);
+	await page.context().close();
+});
+
 // 로그인할 때 로그인 전(guest) 기록이 있으면 계정에 올릴지 묻는다. 동의 없이는 올리지 않는다.
 async function idb(page: Page, op: 'get' | 'put', key: string, value?: unknown) {
 	return page.evaluate(

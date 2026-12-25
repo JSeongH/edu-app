@@ -13,7 +13,7 @@ import { builtSubjects } from '../../lib/catalog';
 
 export const subjects = await builtSubjects();
 
-<Dashboard client:load subjects={subjects.map((s) => ({ id: s.id, label: s.label, home: s.home, first: s.first, chapters: s.chapters.length, titles: s.titles, blurb: blurbOf(s.id) }))} />
+<Dashboard client:load subjects={subjects.map((s) => ({ id: s.id, label: s.label, home: s.home, first: s.first, chapters: s.chapters, titles: s.titles, blurb: blurbOf(s.id) }))} />
 
 <p class="home-soon not-content">수학, SQL, Django, HTML은 준비 중이다.</p>
 

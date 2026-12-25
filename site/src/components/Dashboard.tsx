@@ -3,9 +3,10 @@
 import { useEffect, useState } from 'react';
 import GuestUpload from './GuestUpload';
 import { currentRevs } from '../lib/quiz';
-import { computeStates, dueIds } from '../lib/srs';
+import { resumeFrom, type Resume } from '../lib/resume';
+import { computeStates, dueIds, koDay, nextDue } from '../lib/srs';
 import { attempts, CHANGED, lastPage, progress } from '../lib/store';
-import { chapterEntry, subjectOfKey } from '../lib/subject';
+import { subjectOfKey } from '../lib/subject';
 
 // 빌드에 올라간 과목(src/lib/catalog.ts의 builtSubjects에서 필요한 것만)
 export interface DashSubject {
@@ -13,7 +14,7 @@ export interface DashSubject {
 	label: string;
 	home: string;
 	first: string;
-	chapters: number; // 웹에 올라간 장 수
+	chapters: string[]; // 웹에 올라간 장
 	titles: Record<string, string>; // ch04 → 장 제목
 	blurb: string;
 }
@@ -29,18 +30,22 @@ const countBy = (keys: string[]): Count => {
 };
 
 export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
-	const [resume, setResume] = useState<string | null>(null);
+	const [resume, setResume] = useState<Resume | null>(null);
+	const [later, setLater] = useState<ReturnType<typeof nextDue>>(null);
 	const [due, setDue] = useState<Count>(() => Object.create(null));
 	const [done, setDone] = useState<Count>(() => Object.create(null));
 	const [solved, setSolved] = useState(false);
 
 	useEffect(() => {
 		async function load() {
-			setResume((await lastPage())?.path ?? null);
+			const prog = await progress();
+			setResume(resumeFrom((await lastPage())?.path, prog, subjects));
 			const all = await attempts();
 			setSolved(all.length > 0);
-			setDue(countBy(dueIds(computeStates(all, currentRevs()))));
-			setDone(countBy((await progress()).filter((p) => p.completed).map((p) => p.pageId)));
+			const states = computeStates(all, currentRevs());
+			setDue(countBy(dueIds(states)));
+			setLater(nextDue(new Map([...states].filter(([k]) => subjects.some((s) => s.id === subjectOfKey(k))))));
+			setDone(countBy(prog.filter((p) => p.completed).map((p) => p.pageId)));
 		}
 		load();
 		window.addEventListener(CHANGED, load);
@@ -49,27 +54,35 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 
 	const first = subjects[0];
 	const dueAll = subjects.reduce((n, s) => n + (due[s.id] ?? 0), 0);
-	// '/ai/ch04/' → AI 기초 4장과 제목. 지금 빌드에 없는 장이면 처음 온 사람과 같게 보인다
-	const at = resume ? chapterEntry(resume.replace(/^\/|\/$/g, '')) : null;
-	const atSubject = at && subjects.find((s) => s.id === at.subject);
-	const atTitle = at && atSubject?.titles[at.chapter];
+	const at = resume && subjects.find((s) => s.id === resume.subject);
+	const num = (ch: string) => Number(ch.slice(2));
 
 	return (
 		<div className="home not-content">
 			<GuestUpload />
 			<div className="home-next">
-				{at && atSubject && atTitle ? (
+				{resume && at ? (
 					<>
 						<div>
 							<p>
-								지난번에 읽던 곳, {atSubject.label} {Number(at.chapter.slice(2))}장
+								{resume.kind === 'reading'
+									? `지난번에 읽던 곳, ${at.label} ${num(resume.chapter)}장`
+									: resume.kind === 'next'
+										? `${at.label} ${num(resume.from)}장을 마쳤다. 다음은 ${num(resume.chapter)}장`
+										: `${at.label}의 모든 장을 마쳤다`}
 							</p>
 							<p className="home-title">
-								<span className="edu-marker">{atTitle}</span>
+								{resume.kind === 'reading' ? (
+									<span className="edu-marker">{at.titles[resume.chapter]}</span>
+								) : resume.kind === 'next' ? (
+									at.titles[resume.chapter]
+								) : (
+									'복습하거나 다른 과목을 고른다'
+								)}
 							</p>
 						</div>
-						<a className="edu-btn" href={resume!}>
-							이어서 읽기
+						<a className="edu-btn" href={resume.href}>
+							{resume.kind === 'reading' ? '이어서 읽기' : resume.kind === 'next' ? '다음 장 읽기' : '복습하러 가기'}
 						</a>
 					</>
 				) : (
@@ -94,7 +107,7 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 							<a href="/review/">복습하러 가기</a>
 						</>
 					) : (
-						<span>오늘 다시 풀 문제는 없다.</span>
+						<span>오늘 다시 풀 문제는 없다.{later && ` 다음 복습은 ${koDay(later.day)}(${later.count}문항)이다.`}</span>
 					)}
 				</p>
 			)}
@@ -108,10 +121,10 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 						<li key={s.id}>
 							<a className="subject-row" href={s.home} data-subject={s.id}>
 								<span className="subject-name">{s.label}</span>
-								<span className="subject-count">{n > 0 ? `${n} / ${s.chapters}장 완료` : `${s.chapters}장`}</span>
+								<span className="subject-count">{n > 0 ? `${n} / ${s.chapters.length}장 완료` : `${s.chapters.length}장`}</span>
 								<span className="subject-blurb">{s.blurb}</span>
 								<span className="subject-side">
-									{n > 0 && <progress className="edu-progress" max={s.chapters} value={n} aria-label={`${s.label} 완료한 장 비율`} />}
+									{n > 0 && <progress className="edu-progress" max={s.chapters.length} value={n} aria-label={`${s.label} 완료한 장 비율`} />}
 									{d > 0 && <span className="subject-due">오늘 복습 {d}문항</span>}
 								</span>
 							</a>

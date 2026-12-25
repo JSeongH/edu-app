@@ -1,6 +1,7 @@
 // 장을 열면 이 장에 필요한 자원(HTML·그림·스크립트·스타일)을 장별 캐시에 저장한다.
 // 캐시 이름에 빌드 id를 넣어 두고, 배포가 바뀌면 다시 저장한 뒤 옛 캐시를 지운다(docs/01_설계.md 9절).
 import { useEffect, useState } from 'react';
+import { trackPosition } from '../lib/reading';
 import { saveProgress } from '../lib/store';
 
 type Status = 'idle' | 'saving' | 'saved' | 'stale' | 'error' | 'unsupported';
@@ -33,6 +34,8 @@ function chapterResources(): string[] {
 // chapter: 진도 키(src/lib/subject.ts의 pageKey)
 export default function SaveBadge({ chapter }: { chapter: string }) {
 	const [status, setStatus] = useState<Status>('idle');
+
+	useEffect(() => trackPosition(chapter), [chapter]);
 
 	useEffect(() => {
 		saveProgress(chapter, {});

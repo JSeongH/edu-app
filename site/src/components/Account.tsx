@@ -23,8 +23,11 @@ export default function Account() {
 	const [unsent, setUnsent] = useState(0);
 	const [status, setStatus] = useState<{ at: number | null; error: string | null }>({ at: null, error: null });
 	const [, rerender] = useState(0);
+	// 버튼은 서버 렌더로 먼저 보인다. 동작이 붙기 전에 누른 것이 사라지지 않게 그때까지 눌리지 않게 한다.
+	const [ready, setReady] = useState(false);
 
 	useEffect(() => {
+		setReady(true);
 		async function load() {
 			setCount((await attempts()).length);
 			const o = await currentOwner();
@@ -104,7 +107,7 @@ export default function Account() {
 					) : (
 						<>
 							<div className="account-actions">
-								<button type="button" className="btn-primary" onClick={signIn}>
+								<button type="button" className="btn-primary" disabled={!ready} onClick={signIn}>
 									GitHub으로 로그인
 								</button>
 							</div>
@@ -122,7 +125,7 @@ export default function Account() {
 				<h2 id="acc-export">기록 내보내기</h2>
 				<p className="account-help">이 기기의 풀이 기록을 JSON 파일로 저장한다.</p>
 				<div className="account-actions">
-					<button type="button" className="btn-secondary" onClick={exportJson}>
+					<button type="button" className="btn-secondary" disabled={!ready} onClick={exportJson}>
 						JSON으로 내보내기
 					</button>
 				</div>
@@ -134,7 +137,7 @@ export default function Account() {
 					지우면 이 기기의 기록·진도·로그인이 사라지고 연결도 풀린다. 서버에 올라간 기록은 남는다.
 				</p>
 				<div className="account-actions">
-					<button type="button" className="btn-danger" onClick={forget}>
+					<button type="button" className="btn-danger" disabled={!ready} onClick={forget}>
 						이 기기 기록 지우기
 					</button>
 				</div>

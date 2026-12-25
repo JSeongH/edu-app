@@ -1,5 +1,6 @@
 // 과목 홈의 "이어서 볼 장" 안내와, 학습 지도의 완료·읽는 중 표시(서버 렌더 목록을 그대로 두고 표시만 더한다).
 import { useEffect, useState } from 'react';
+import { openFrom, withPosition } from '../lib/resume';
 import { CHANGED, progress } from '../lib/store';
 
 // 웹에 올라간 장, 학습 지도 순서대로. key는 진도 키(src/lib/subject.ts의 pageKey)
@@ -29,10 +30,9 @@ export default function ProgressMarks({ chapters }: { chapters: LiveChapter[] })
 			const seen = chapters.filter((c) => byId.has(c.key));
 			if (!seen.length) return setNext(null);
 			const last = seen.reduce((a, b) => (byId.get(b.key)!.updatedAt > byId.get(a.key)!.updatedAt ? b : a));
-			const open = (c: LiveChapter) => !byId.get(c.key)?.completed;
-			const at = chapters.indexOf(last);
-			const chapter = chapters.slice(at).find(open) ?? chapters.find(open);
-			setNext(chapter ? { chapter, reading: byId.has(chapter.key) } : null);
+			const chapter = openFrom(chapters, chapters.indexOf(last), (c) => !!byId.get(c.key)?.completed);
+			const p = chapter && byId.get(chapter.key);
+			setNext(chapter ? { chapter: { ...chapter, href: withPosition(chapter.href, p) }, reading: !!p } : null);
 		}
 		mark();
 		window.addEventListener(CHANGED, mark);

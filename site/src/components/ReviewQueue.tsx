@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import QuizItem from './QuizItem';
 import { allQuestions as everyQuestion, currentRevs, type Question } from '../lib/quiz';
 import { computeStates, dueIds, effectiveTime, koDay, nextDue, seoulDay, type Attempt, type QState } from '../lib/srs';
-import { attempts, CHANGED, lastPage } from '../lib/store';
+import { resumeFrom, type Resume } from '../lib/resume';
+import { attempts, CHANGED, lastPage, progress } from '../lib/store';
 import { chapterHref, chapterKeyOf, parseKey } from '../lib/subject';
 
 // 빌드에 올라간 과목(src/lib/catalog.ts의 builtSubjects)
@@ -12,6 +13,7 @@ export interface ReviewSubject {
 	id: string;
 	label: string;
 	first: string; // 첫 장 주소
+	chapters: string[]; // 웹에 올라간 장
 	titles: Record<string, string>; // ch04 → 장 제목
 }
 
@@ -29,7 +31,7 @@ export default function ReviewQueue({ subjects }: { subjects: ReviewSubject[] })
 	const [subject, setSubject] = useState('all');
 	const [chapter, setChapter] = useState('all');
 	const [hasAny, setHasAny] = useState(false);
-	const [resume, setResume] = useState<string | null>(null);
+	const [resume, setResume] = useState<Resume | null>(null);
 	const built = new Set(subjects.map((s) => s.id));
 	const multi = subjects.length > 1;
 
@@ -40,7 +42,7 @@ export default function ReviewQueue({ subjects }: { subjects: ReviewSubject[] })
 			setStates(s);
 			setDone(doneToday(all, currentRevs()));
 			setHasAny(all.length > 0);
-			setResume((await lastPage())?.path ?? null);
+			setResume(resumeFrom((await lastPage())?.path, await progress(), subjects));
 			// 오늘 목록은 처음 열 때 고정한다. 풀자마자 목록에서 사라지면 해설을 읽을 수 없다.
 			if (first) {
 				const ids = new Set(dueIds(s));
@@ -76,8 +78,8 @@ export default function ReviewQueue({ subjects }: { subjects: ReviewSubject[] })
 	const next = nextDue(new Map([...states].filter(([k]) => keys.has(k))));
 	const nextText = next ? `다음 복습은 ${koDay(next.day)}(${next.count}문항)이다.` : '';
 	const start = subjects.find((s) => s.id === subject) ?? subjects[0];
-	const goOn = resume ? (
-		<a href={resume}>마지막으로 본 장 이어 읽기</a>
+	const goOn = resume?.kind === 'finished' ? null : resume ? (
+		<a href={resume.href}>{resume.kind === 'next' ? '다음 장 읽기' : '마지막으로 본 장 이어 읽기'}</a>
 	) : start ? (
 		<a href={start.first}>{start.id === 'ai' ? '0장부터 시작하기' : `${start.label} 첫 장부터 시작하기`}</a>
 	) : null;

@@ -101,15 +101,15 @@ export function mergeAttempts(a: Attempt[], b: Attempt[]): Attempt[] {
 	return [...byId.values()];
 }
 
-// 완료는 둘 중 하나라도 참이면 참, 위치는 늦게 바뀐 쪽
+// 완료는 둘 중 하나라도 참이면 참, 위치는 늦게 바뀐 쪽. 그쪽에 위치가 없으면(장을 열기만 함) 다른 쪽 위치를 남긴다
 export function mergeProgress(a: Progress[], b: Progress[]): Progress[] {
 	const m = new Map(a.map((p) => [p.pageId, p]));
 	for (const p of b) {
 		const o = m.get(p.pageId);
 		if (!o) m.set(p.pageId, p);
 		else {
-			const newer = p.updatedAt > o.updatedAt ? p : o;
-			m.set(p.pageId, { ...newer, completed: o.completed || p.completed });
+			const [newer, older] = p.updatedAt > o.updatedAt ? [p, o] : [o, p];
+			m.set(p.pageId, { ...newer, completed: o.completed || p.completed, lastPosition: newer.lastPosition ?? older.lastPosition });
 		}
 	}
 	return [...m.values()];
@@ -176,6 +176,18 @@ export async function saveProgress(pageId: string, patch: Partial<Progress>, own
 	});
 	await set(K.lastPage(owner), { pageId, path: location.pathname, at: now });
 	if (dirty) changed(true);
+}
+
+// 읽던 절만 바꾼다. 화면에 보이는 값이 아니라서 알리지 않는다(절마다 다시 그리기·동기화가 돌지 않게).
+// 서버에는 다음 동기화 때 함께 올라간다.
+export async function savePosition(pageId: string, lastPosition: string | null) {
+	const now = new Date().toISOString();
+	await update<Progress[]>(K.progress(await currentOwner()), (cur = []) => {
+		const o = cur.find((p) => p.pageId === pageId);
+		if (o && o.lastPosition === lastPosition) return cur;
+		const n = { ...(o ?? { pageId, completed: false }), lastPosition, updatedAt: now };
+		return [...cur.filter((p) => p.pageId !== pageId), n];
+	});
 }
 
 export async function lastPage(): Promise<{ pageId: string; path: string; at: string } | undefined> {
