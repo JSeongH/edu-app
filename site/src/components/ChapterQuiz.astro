@@ -4,12 +4,17 @@ import QuizItem from './QuizItem';
 import ChapterScore from './ChapterScore';
 import PrintQuiz from './PrintQuiz.astro';
 import { chapterQuestions } from '../lib/quiz';
-import { pageKey } from '../lib/subject';
+import { builtSubjects } from '../lib/catalog';
+import { chapterHref, pageKey } from '../lib/subject';
 import { isPrint } from '../lib/print';
 
 // subject: sync-content가 넣는다(J3 전 생성물에는 없어 ai로 본다)
 const { subject = 'ai', chapter } = Astro.props;
 const items = chapterQuestions(subject, chapter).filter((q) => q.placement === 'end');
+const built = (await builtSubjects()).find((s) => s.id === subject);
+const nextId = built?.chapters[built.chapters.indexOf(chapter) + 1];
+const next = nextId ? { href: chapterHref(subject, nextId), name: `${Number(nextId.slice(2))}장 ${built!.titles[nextId]}` } : null;
+const score = { chapter: pageKey(subject, chapter), ids: items.map((q) => q.key), revs: items.map((q) => q.rev) };
 ---
 
 {
@@ -19,10 +24,13 @@ const items = chapterQuestions(subject, chapter).filter((q) => q.placement === '
 		items.map((q, i) => <PrintQuiz q={q} label={`문제 ${i + 1}`} />)
 	) : (
 		<div class="chapter-quiz not-content">
-			<ChapterScore client:visible chapter={pageKey(subject, chapter)} ids={items.map((q) => q.key)} revs={items.map((q) => q.rev)} />
+			<ChapterScore client:visible {...score} />
 			{items.map((q, i) => (
 				<QuizItem client:visible q={q} index={i} />
 			))}
+			<div data-pagefind-ignore>
+				<ChapterScore client:visible {...score} end next={next} />
+			</div>
 		</div>
 	)
 }

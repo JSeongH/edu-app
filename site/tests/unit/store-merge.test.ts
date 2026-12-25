@@ -12,4 +12,10 @@ describe('병합', () => {
 		const remote = [{ pageId: 'ch04', completed: false, lastPosition: 'b', updatedAt: '2026-11-02T00:00:00Z' }];
 		expect(mergeProgress(local, remote)[0]).toMatchObject({ completed: true, lastPosition: 'b' });
 	});
+	it('늦은 쪽에 위치가 없으면 읽던 위치를 남긴다', () => {
+		const read = [{ pageId: 'ch04', completed: false, lastPosition: 'a', updatedAt: '2026-11-01T00:00:00Z' }];
+		const opened = [{ pageId: 'ch04', completed: false, lastPosition: null, updatedAt: '2026-11-02T00:00:00Z' }];
+		expect(mergeProgress(read, opened)[0].lastPosition).toBe('a');
+		expect(mergeProgress(opened, read)[0].lastPosition).toBe('a');
+	});
 });

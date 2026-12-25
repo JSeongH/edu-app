@@ -64,7 +64,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 	}
 
 	return (
-		<form className="quiz" data-qid={q.key} onSubmit={submit} aria-labelledby={`${name}-p`}>
+		<form className="quiz" id={`q-${q.key}`} data-qid={q.key} onSubmit={submit} aria-labelledby={`${name}-p`}>
 			<p className="quiz-meta">
 				{/* 번호 위에(본문 중간 문항은 유형 이름 옆에) 빨간 색연필로 채점한다. 결과 글은 아래 해설이 알린다 */}
 				<span className={`quiz-no${index !== undefined ? ' is-num' : ''}`}>
