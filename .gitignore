@@ -6,6 +6,7 @@ site/src/content/docs/js/
 site/src/content/docs/c/
 site/src/content/docs/dsa/
 site/src/content/docs/terminal-git/
+site/src/content/docs/claude/
 site/src/generated/
 .env
 .env.*

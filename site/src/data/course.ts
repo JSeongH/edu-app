@@ -74,7 +74,24 @@ export interface Course {
 	plannedTitles: Record<number, string>;
 	draftedChapters: Set<number>;
 }
-const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters } };
+const claude: Course = {
+	parts: [
+		{ name: '1부 요청과 검증', chapters: [0, 1, 2, 3, 4] },
+		{ name: '2부 Claude Code', chapters: [5, 6, 7] },
+	],
+	plannedTitles: {
+		0: 'LLM 이해하기와 작업 환경',
+		1: '요청 잘 쓰기',
+		2: '대화와 컨텍스트 관리',
+		3: '결과 검증하기',
+		4: 'Claude로 공부하기',
+		5: 'Claude Code 도구 상자',
+		6: '토큰과 비용',
+		7: '종합 실습: 내 작업 방식',
+	},
+	draftedChapters: new Set(),
+};
+const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude };
 // 과목 이름으로 찾는다. 자기 속성만 본다(constructor 같은 상속 속성을 학습 지도로 읽지 않게).
 export function courseOf(subject: string): Course | undefined {
 	return Object.hasOwn(courses, subject) ? courses[subject] : undefined;
@@ -87,6 +104,7 @@ const blurbs: Record<string, string> = {
 	c: '첫 프로그램부터 포인터, 동적 메모리, 파일 입출력까지 익히고 지출 기록기를 만든다.',
 	dsa: 'C17로 배열·연결 구조·트리·그래프를 구현하며 탐색과 정렬 알고리즘을 익힌다.',
 	'terminal-git': 'Git Bash로 파일을 찾고, Git으로 변경을 기록하고, 안전한 협업 흐름을 익힌다.',
+	claude: '요청을 빠짐없이 쓰고, 결과를 근거로 검증하고, Claude Code의 도구를 문제에 맞게 고른다.',
 };
 export function blurbOf(subject: string): string {
 	return Object.hasOwn(blurbs, subject) ? blurbs[subject] : '';

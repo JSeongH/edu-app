@@ -128,14 +128,14 @@ def run_bash_predict(source):
     return result.returncode, result.stdout, result.stderr.splitlines(), None
 
 
-def check(path):
+def check(path, allow_none=False):
     blocks = list(code_blocks(path.read_text(encoding="utf-8")))
     failures = []
     bash_blocks = [(line, body) for line, tag, body in blocks if tag == "bash"]
     bash = find_bash()
     if not bash:
         failures.append("Bash를 찾지 못했다. EDU_BASH로 실행 파일을 지정할 수 있다.")
-    elif not bash_blocks:
+    elif not bash_blocks and not allow_none:
         failures.append("문법 검사할 bash 코드 블록이 없다")
     else:
         for line, source in bash_blocks:
@@ -150,9 +150,11 @@ def check(path):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    if len(sys.argv) != 2:
-        sys.exit("Usage: check_bash_snippets.py CHAPTER.md")
+    # --allow-none: 셸 명령이 없는 장도 통과시킨다(claude 과목)
+    args = [a for a in sys.argv[1:] if a != "--allow-none"]
+    if len(args) != 1:
+        sys.exit("Usage: check_bash_snippets.py [--allow-none] CHAPTER.md")
     try:
-        sys.exit(0 if check(Path(sys.argv[1])) else 1)
+        sys.exit(0 if check(Path(args[0]), "--allow-none" in sys.argv) else 1)
     except (OSError, ValueError) as exc:
         sys.exit(str(exc))

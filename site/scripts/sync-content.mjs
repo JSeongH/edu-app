@@ -69,6 +69,16 @@ const CODE_TAGS = {
 		output: ['text', '출력'],
 	},
 };
+// 과목 하나만 쓰는 태그 표. 있으면 언어 표보다 먼저 쓴다. prompt·reply는 실행하지 않는 글이다.
+const SUBJECT_TAGS = {
+	claude: {
+		bash: ['bash', '터미널'],
+		powershell: ['powershell', 'PowerShell'],
+		output: ['text', '출력'],
+		prompt: ['text', 'Claude에게 보내는 요청'],
+		reply: ['text', '응답 예시 (매번 다름)'],
+	},
+};
 
 // 앞서 가는 참조 태그 "개념(→16장)"(docs/04_팀운영.md 12절 6): 그 장이 이 과목에 올라와 있으면 /<과목>/chNN/ 링크로 바꾼다.
 // 아직 없는 장이면 글자 그대로 둔다(깨진 링크를 만들지 않는다). 장 번호·순서 검사는 tools/check_terms.py가 한다.
@@ -131,7 +141,7 @@ function figureName(url) {
 }
 
 function convertChapter(p, file, published) {
-	const tags = CODE_TAGS[subjectLang(p.subject)] ?? {};
+	const tags = SUBJECT_TAGS[p.subject] ?? CODE_TAGS[subjectLang(p.subject)] ?? {};
 	const text = fs.readFileSync(path.join(p.src, file), 'utf8');
 	const [fm, body] = splitFrontmatter(text, file);
 	const lineOf = (n) => n.position.start.line + text.slice(0, text.length - body.length).split('\n').length - 1; // 원고 파일의 행

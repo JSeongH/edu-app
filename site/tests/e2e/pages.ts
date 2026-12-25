@@ -11,11 +11,16 @@ export const builtSubjects = fs.existsSync(quizRoot)
 export const terminalGitChapters = fs.existsSync(path.resolve('dist/terminal-git'))
 	? fs.readdirSync(path.resolve('dist/terminal-git')).filter((d) => /^ch\d\d$/.test(d)).sort()
 	: [];
+export const claudeChapters = fs.existsSync(path.resolve('dist/claude'))
+	? fs.readdirSync(path.resolve('dist/claude')).filter((d) => /^ch\d\d$/.test(d)).sort()
+	: [];
 export const pages = [
 	'/', '/ai/', '/review/', '/settings/', '/offline/', '/privacy/',
 	...chapters.map((c) => `/ai/${c}/`),
 	'/terminal-git/',
 	...terminalGitChapters.map((c) => `/terminal-git/${c}/`),
+	...(claudeChapters.length ? ['/claude/'] : []),
+	...claudeChapters.map((c) => `/claude/${c}/`),
 ];
 export const publicStudyPaths = builtSubjects.flatMap((subject) => [
 	`/${subject}/`,

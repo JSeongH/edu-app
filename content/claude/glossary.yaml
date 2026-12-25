@@ -1,0 +1,13 @@
+- term: 토큰
+  english: token
+  defined_in: ch00
+- term: 컨텍스트 창
+  english: context window
+  defined_in: ch00
+  forbid: [문맥 창, 컨텍스트 윈도우]
+- term: 지식 마감일
+  english: knowledge cutoff
+  defined_in: ch00
+- term: 권한 모드
+  english: permission mode
+  defined_in: ch00
