@@ -45,6 +45,7 @@ test('키보드로 퀴즈 풀기', async ({ page }) => {
 test('터미널·Git 퀴즈는 브라우저에서 표시된다', async ({ page }) => {
 	await page.goto('/terminal-git/ch00/');
 	const q = page.locator('[data-qid="terminal-git:ch00-i01"]');
+	await q.scrollIntoViewIfNeeded(); // 화면에 보일 때 붙는 아일랜드다
 	await expect(q.locator('.quiz-prompt')).toBeVisible();
 	await expect(q.locator('label')).toHaveCount(3);
 	await expect(q.locator('button[type=submit]')).toBeVisible(); // 클라이언트 퀴즈가 활성화될 때까지
