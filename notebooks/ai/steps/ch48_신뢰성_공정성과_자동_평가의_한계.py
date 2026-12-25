@@ -81,7 +81,7 @@ for g, e in errors.items():
     for name, (k, n) in e.items():
         print(g, name, f"{k}/{n}", [round(v, 2) for v in interval(k, n)])
 print("통과")"""),
-    ("sol", "두 집단의 맞은 답 탈락 구간은 넓다. 비율의 차이를 숫자로 확정하기에는 답이 적다. 하지만 떨어진 답을 읽으면 용어를 쓰지 않았다는 공통점이 보이므로 채점기를 고칠 단서는 얻었다."),
+    ("sol", "두 집단의 맞은 답 탈락 구간은 넓다. 비율의 차이를 숫자로 확정하기에는 답이 적다. 하지만 떨어진 답을 읽으면 정해 둔 낱말이 하나 이하라는 공통점이 보이므로 채점기를 고칠 단서는 얻었다."),
     ("md", "## 6. 변형 검사\n(원래 답, 뜻이 같은 답) 쌍의 목록과 채점 함수를 받아, 판정이 바뀐 쌍의 비율을 반환한다."),
     ("todo", "def flip_rate(pairs, grader):\n    return ...", "def flip_rate(pairs, grader):\n    return sum(grader(a) != grader(b) for a, b in pairs) / len(pairs)"),
     ("run", """pairs = [
