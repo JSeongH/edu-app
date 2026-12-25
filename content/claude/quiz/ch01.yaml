@@ -1,0 +1,206 @@
+- id: ch01-i01
+  rev: 1
+  placement: inline
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: "다음 요청에서 빠졌을 때 결과가 가장 크게 달라질 요소는 무엇인가? “이 회의록을 세 줄로 줄여 줘. 결정 사항과 담당자가 모두 있어야 해.”"
+  choices:
+    - "제약: 길이를 정하지 않았다"
+    - "목적: 누가 어디에 쓸 글인지 알 수 없다"
+    - "완료 기준: 무엇이 들어가야 하는지 알 수 없다"
+  answer: 1
+  explanation: |-
+    길이와 꼭 들어갈 내용은 있지만 읽을 사람과 쓸 곳이 없다. 임원에게 보고할 때와 팀원에게 할 일을 알릴 때는 남길 내용이 다르다.
+    오답 해설: 세 줄이라는 제약과 결정 사항·담당자라는 완료 기준은 이미 있다.
+  source:
+    quote: "결과를 어디에 쓰는가"
+- id: ch01-i02
+  rev: 1
+  placement: inline
+  section: '1-3'
+  objective: 2
+  type: mcq
+  prompt: "보고서 파일을 첨부하고 요약을 부탁한다. 요청문에 꼭 적어야 할 것은 무엇인가?"
+  choices:
+    - "보고서의 목차"
+    - "보고서의 첫 문단"
+    - "3장의 매출 수치가 나중에 정정됐다는 사실"
+  answer: 2
+  explanation: |-
+    정정됐다는 사실은 보고서만 읽어서는 알 수 없다.
+    오답 해설: 목차와 첫 문단은 첨부한 파일에 있으므로 옮겨 적을 필요가 없다.
+  source:
+    quote: "자료만 봐서는 틀린 줄 모른다"
+- id: ch01-i03
+  rev: 1
+  placement: inline
+  section: '1-4'
+  objective: 3
+  type: mcq
+  prompt: "단계를 번호로 적어 주는 편이 알맞은 일은 무엇인가?"
+  choices:
+    - "사진을 백업하고, 개수를 확인한 다음 원본을 지우는 일"
+    - "안내문에서 어색한 곳을 찾아내는 일"
+    - "여행지 후보를 넓게 떠올리는 일"
+  answer: 0
+  explanation: |-
+    확인하기 전에 지우면 되돌릴 수 없으므로 순서가 중요하다.
+    오답 해설: 나머지는 순서를 고정하면 오히려 살펴볼 범위가 좁아진다. 원하는 결과와 기준을 주고 방법은 맡긴다.
+  source:
+    quote: "순서를 바꾸면 안 되거나 하나라도 빠지면 곤란한 일이다."
+- id: ch01-i04
+  rev: 1
+  placement: inline
+  section: '1-6'
+  objective: 1
+  type: ox
+  prompt: "Claude가 규칙을 놓칠 때는 “중요!!”와 “반드시”를 여러 번 붙일수록 결과가 좋아진다."
+  answer: false
+  explanation: "강조를 쌓으면 규칙을 지나치게 적용할 수 있다. 규칙을 평범하게 적고, 필요하면 이유와 확인할 기준을 더한다."
+  source:
+    quote: "강조를 쌓으면 그 규칙을 지나치게 적용할 수 있다"
+- id: ch01-i05
+  rev: 1
+  placement: inline
+  section: '1-7'
+  objective: 4
+  type: mcq
+  prompt: "요청을 고친 효과를 비교하려고 한다. 성공 조건은 언제 정해야 하는가?"
+  choices:
+    - "가장 잘 나온 답을 고른 뒤"
+    - "결과를 보기 전"
+    - "고치기 전 요청의 결과를 본 뒤, 고친 요청을 돌리기 전"
+  answer: 1
+  explanation: |-
+    결과를 보기 전에 정해야 나온 답에 맞춰 기준이 흔들리지 않는다.
+    오답 해설: 일부 결과라도 먼저 보면 그 결과에 유리하거나 불리한 조건을 고르게 될 수 있다.
+  source:
+    quote: "결과를 보기 전에 성공 조건부터 고정한다."
+- id: ch01-e01
+  rev: 1
+  placement: end
+  section: '1-1'
+  objective: 1
+  type: ox
+  prompt: "사정을 충분히 적지 않으면 Claude는 언제나 먼저 질문한 뒤에 답한다."
+  answer: false
+  explanation: "묻지 않고 짐작해서 답할 때가 많다. 그래서 결과가 달라질 사정은 먼저 적는다."
+  source:
+    quote: "묻지 않고 나름대로 짐작해서 쓸 때가 많다."
+- id: ch01-e02
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: "“공지에 날짜, 장소, 신청 마감이 모두 있으면 된다”는 다섯 요소 중 무엇에 가장 가까운가?"
+  choices: ["예시", "맥락", "목적", "완료 기준"]
+  answer: 3
+  explanation: |-
+    무엇을 보면 끝났다고 할 수 있는지 알려 주므로 완료 기준이다.
+    오답 해설: 쓸 곳을 말하면 목적, 모르는 사정을 알려 주면 맥락, 원하는 모양을 보여 주면 예시다.
+  source:
+    quote: "무엇을 보면 끝났다고 할 수 있는가"
+- id: ch01-e03
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: ox
+  prompt: "아무리 간단한 요청이라도 다섯 요소를 모두 적어야 한다."
+  answer: false
+  explanation: "맞춤법 고치기처럼 간단한 일은 그대로 충분하다. 빠졌을 때 결과가 달라질 요소만 적는다."
+  source:
+    quote: "빠졌을 때 결과가 달라질 요소만 적는다."
+- id: ch01-e04
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: "제약에 이유를 함께 적으면 좋은 까닭은 무엇인가?"
+  choices:
+    - "적지 않은 비슷한 상황도 이유에 맞춰 판단할 수 있다"
+    - "글이 길어질수록 정확해진다"
+    - "이유가 있으면 규칙을 절대 어기지 않는다"
+  answer: 0
+  explanation: |-
+    화면 낭독기 때문이라는 이유를 알면 이모지뿐 아니라 읽기 어려운 특수 기호도 피할 수 있다.
+    오답 해설: 길이 자체가 정확도를 높이지는 않으며, 요청문은 지켜진다는 보장이 없다.
+  source:
+    quote: "이유를 함께 쓰면 Claude가 비슷한 상황에도 맞춰 판단할 수 있다."
+- id: ch01-e05
+  rev: 1
+  placement: end
+  section: '1-3'
+  objective: 2
+  type: mcq
+  prompt: "프로그램을 켰더니 오류 창이 떴다. 도움을 청할 때 가장 좋은 방법은 무엇인가?"
+  choices:
+    - "“이상한 오류가 떠”라고 적는다"
+    - "오류의 느낌을 자세히 묘사한다"
+    - "개인 정보를 지운 오류 메시지 전체를 붙여 넣는다"
+  answer: 2
+  explanation: |-
+    자료를 가지고 있으면 설명하지 말고 그대로 준다.
+    오답 해설: 묘사로 옮기는 동안 원인을 찾는 데 필요한 글자가 빠질 수 있다.
+  source:
+    quote: "오류 메시지 전체를 붙여 넣는 편이 낫다."
+- id: ch01-e06
+  rev: 1
+  placement: end
+  section: '1-4'
+  objective: 3
+  type: mcq
+  prompt: "“발표 자료 좀 봐 줘”를 목표 중심으로 가장 잘 고친 것은 무엇인가?"
+  choices:
+    - "발표 자료 좀 아주 꼼꼼히 봐 줘"
+    - "10분 안에 끝낼 발표야. 시간을 넘길 만한 쪽을 찾아 줄일 방법과 이유를 표로 적어 줘"
+    - "1쪽을 읽어. 2쪽을 읽어. 3쪽을 읽어"
+    - "발표 자료를 봐 줘. 중요!!"
+  answer: 1
+  explanation: |-
+    원하는 결과와 살펴볼 범위, 받을 모양이 있어 끝났는지 확인할 수 있다.
+    오답 해설: 꼼꼼히 하라는 말과 강조는 무엇을 찾을지 알려 주지 않는다. 읽는 순서만 적은 요청에는 원하는 결과가 없다.
+  source:
+    quote: "원하는 결과, 살펴볼 범위, 끝났는지 확인하는 방법을 주고 순서는 맡긴다."
+- id: ch01-e07
+  rev: 1
+  placement: end
+  section: '1-5'
+  objective: 1
+  type: mcq
+  prompt: "만들고 싶은 것이 있지만 무엇을 원하는지 아직 흐릿하다. 알맞은 첫 요청은 무엇인가?"
+  choices:
+    - "결과가 달라질 만한 것을 먼저 질문해 달라고 한다"
+    - "알아서 완성해 달라고 한다"
+    - "아무 예시나 열 개를 만들어 모두 합쳐 달라고 한다"
+  answer: 0
+  explanation: |-
+    질문에 답하면서 아직 정하지 않은 것이 드러나고, 정리된 요청문을 새 대화에서 쓸 수 있다.
+    오답 해설: 정하지 않은 채 완성을 맡기면 짐작이 많아져 다시 고칠 가능성이 크다.
+  source:
+    quote: "그럴 때는 답이 아니라 질문을 먼저 부탁한다."
+- id: ch01-e08
+  rev: 1
+  placement: end
+  section: '1-7'
+  objective: 4
+  type: blank
+  prompt: "실습의 공지에서 모임은 원래 12월 12일이었다가 일주일 뒤로 바뀌었다. 안내문에 적어야 할 날짜는 12월 며칠인가? 숫자만 적는다."
+  answer: ["19", "19일"]
+  explanation: "12일에서 7일 뒤는 19일이다. 이 날짜가 맞는지가 첫 번째 성공 조건이다."
+  source:
+    quote: "바뀐 날짜인 12월 19일로 적었다"
+- id: ch01-e09
+  rev: 1
+  placement: end
+  section: '1-8'
+  objective: 4
+  type: ox
+  prompt: "고치기 전에는 3번 중 1번, 고친 뒤에는 3번 중 2번 성공했다. 고친 요청이 두 배 좋다고 말할 수 있다."
+  answer: false
+  explanation: "세 번은 적은 횟수라 한 번의 차이는 우연일 수 있다. 더 돌려 보거나 실패한 이유를 살핀다."
+  source:
+    quote: '1회와 2회의 차이는 우연일 수 있으므로 "두 배 좋아졌다"고 말하지 않는다.'

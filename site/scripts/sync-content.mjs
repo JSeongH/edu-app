@@ -75,8 +75,9 @@ const SUBJECT_TAGS = {
 		bash: ['bash', '터미널'],
 		powershell: ['powershell', 'PowerShell'],
 		output: ['text', '출력'],
-		prompt: ['text', 'Claude에게 보내는 요청'],
-		reply: ['text', '응답 예시 (매번 다름)'],
+		prompt: ['text', 'Claude에게 보내는 요청', 'wrap'], // 글이라 긴 줄을 접어 보여 준다
+		text: ['text', '자료', 'wrap'],
+		reply: ['text', '응답 예시 (매번 다름)', 'wrap'],
 	},
 };
 
@@ -155,9 +156,9 @@ function convertChapter(p, file, published) {
 		if (node.type === 'code') {
 			const tag = (node.lang ?? '') + (node.meta ? ' ' + node.meta : '');
 			if (Object.hasOwn(tags, tag)) {
-				const [lang, title] = tags[tag];
+				const [lang, title, option] = tags[tag];
 				node.lang = lang;
-				node.meta = `title="${title}"`;
+				node.meta = `title="${title}"` + (option ? ` ${option}` : '');
 			}
 			return;
 		}
