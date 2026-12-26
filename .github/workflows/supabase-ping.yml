@@ -1,0 +1,18 @@
+# Supabase 무료 프로젝트는 7일 동안 데이터베이스 활동이 적으면 멈춘다. 하루 두 번 가볍게 조회해 멈출 가능성을 줄인다.
+# 실패하면 GitHub가 메일로 알린다. 저장소에 60일 동안 활동이 없으면 GitHub가 이 예약을 끈다(Actions 화면에서 다시 켠다).
+name: Supabase 자동 접속
+on:
+  schedule:
+    - cron: '17 0,12 * * *' # 한국 시간 09:17, 21:17
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tools/supabase_ping.mjs

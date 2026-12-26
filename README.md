@@ -103,7 +103,7 @@ review/              검수 기록(log.md), 장별 지적(issues/)
 | 서비스 | 무료 한도 | 현재 |
 |---|---|---|
 | Cloudflare Pages | 월 빌드 500회, 파일 2만 개, 파일당 25 MiB | 파일 234개, 19 MB |
-| Supabase | DB 500 MB, 전송량 월 5 GB | 7일 동안 활동이 적으면 일시정지됨(대시보드에서 복원) |
+| Supabase | DB 500 MB, 전송량 월 5 GB | 7일 동안 활동이 적으면 일시정지됨(대시보드에서 복원). 하루 두 번 자동 조회해 가능성을 줄인다(`.github/workflows/supabase-ping.yml`) |
 
 ## 7. 문제와 해결
 
