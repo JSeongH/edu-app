@@ -2,6 +2,7 @@
 // 진도와 복습 수는 과목마다 따로 센다(기록 키의 과목으로 나눈다, src/lib/subject.ts).
 import { useEffect, useState } from 'react';
 import GuestUpload from './GuestUpload';
+import Lab from './Lab';
 import { currentRevs } from '../lib/quiz';
 import { resumeFrom, type Resume } from '../lib/resume';
 import { computeStates, dueIds, koDay, nextDue } from '../lib/srs';
@@ -68,6 +69,7 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 	return (
 		<div className="home not-content">
 			<GuestUpload />
+			<Lab subjects={subjects} resume={resume} />
 			<div className="home-next">
 				{resume && at ? (
 					<>
@@ -120,7 +122,7 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 				</p>
 			)}
 
-			<h2>과목</h2>
+			<h2 id="subjects">과목</h2>
 			<ul className="subject-list">
 				{subjects.map((s) => {
 					const n = done[s.id] ?? 0;

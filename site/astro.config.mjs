@@ -141,7 +141,7 @@ export default defineConfig({
 			buildSW: {
 				swSrc: 'src/sw.ts',
 				// 화면 틀(JS·CSS·글꼴)과 첫 화면·과목 홈·오프라인 안내만 미리 저장한다. 장은 열 때 저장한다.
-				globPatterns: ['**/*.{js,css,woff2}', 'index.html', ...subjectIds.map((id) => `${id}/index.html`), 'offline/index.html', 'favicon.svg'],
+				globPatterns: ['**/*.{js,css,woff2}', 'lab/*.webp', 'index.html', ...subjectIds.map((id) => `${id}/index.html`), 'offline/index.html', 'favicon.svg'],
 				globIgnores: ['pagefind/**'],
 			},
 			devOptions: { enabled: false },
