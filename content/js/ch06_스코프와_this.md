@@ -44,7 +44,7 @@ objectives:
 
 ## 6-2. 안쪽에서 바깥쪽 이름 찾기
 
-이름을 쓸 수 있는 범위를 **스코프(scope)**라고 한다. 코드에 `label`이 두 번 선언돼 있다. 각 출력 줄에서 어느 선언을 읽을지 먼저 골라 보자.
+이름을 쓸 수 있는 범위를 **스코프**(scope)라고 한다. 코드에 `label`이 두 번 선언돼 있다. 각 출력 줄에서 어느 선언을 읽을지 먼저 골라 보자.
 
 ```js
 const label = '바깥';
@@ -126,7 +126,7 @@ undefined
 undefined
 ```
 
-여기서 마지막 줄은 **모듈 최상위의 `this`**를 읽는다. 6-7에서는 함수 **안**의 `this`를 다루므로, 결과가 같아 보여도 어디에서 읽는지 먼저 본다.
+여기서 마지막 줄은 **모듈 최상위**의 `this`를 읽는다. 6-7에서는 함수 **안**의 `this`를 다루므로, 결과가 같아 보여도 어디에서 읽는지 먼저 본다.
 
 ### 선언 위치와 읽는 시점 비교하기
 
@@ -252,7 +252,7 @@ run();
 
 ## 6-5. 함수가 돌아간 뒤에도 읽는 변수
 
-함수를 반환했을 때 그 함수가 정의된 곳의 변수를 계속 읽고 바꿀 수 있다. 함수와 그런 바깥 환경의 연결을 **클로저(closure)**라고 한다.
+함수를 반환했을 때 그 함수가 정의된 곳의 변수를 계속 읽고 바꿀 수 있다. 함수와 그런 바깥 환경의 연결을 **클로저**(closure)라고 한다.
 
 ```js
 function makeCounter() {
@@ -467,7 +467,7 @@ console.log(standalone());
 ### 풀이 확인
 
 1. `서랍`이 출력된다. `other.who()`라는 호출이 `other`를 넘긴다.
-2. 카운터는 **정의된 환경의 `count`**를 찾아 쓴다. 메서드 안에서는 **호출할 때 받은 `this`**를 사용한다. 메서드를 `standalone()`으로 부르면 그 호출은 객체를 넘기지 않는다.
+2. 카운터는 **정의된 환경**의 `count`를 찾아 쓴다. 메서드 안에서는 **호출할 때** 받은 `this`를 사용한다. 메서드를 `standalone()`으로 부르면 그 호출은 객체를 넘기지 않는다.
 
 [ECMAScript 호출식의 평가](https://tc39.es/ecma262/multipage/ecmascript-language-expressions.html#sec-evaluatecall) · [일반 함수의 this 바인딩](https://tc39.es/ecma262/multipage/ordinary-and-exotic-objects-behaviours.html#sec-ordinarycallbindthis)
 
