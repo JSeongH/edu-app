@@ -3,7 +3,7 @@
 :root[data-font='2'] { font-size: 125%; }
 :root[data-font='3'] { font-size: 140%; }
 
-/* 색: 삼색 볼펜과 형광펜. 검정은 본문, 파랑은 누를 수 있는 것, 빨강은 채점, 형광펜은 지금 읽는 곳에만 쓴다 */
+/* 색: 형광펜을 친 공부 노트. 연회색 종이에 흰 카드, 검정은 본문, 파랑은 누를 수 있는 것, 빨강은 채점, 형광펜 노랑은 오늘과 지금 읽는 곳에만 쓴다 */
 :root {
 	/* 글꼴 파일은 넣지 않는다. 한글 글꼴은 커서 첫 화면과 오프라인 저장이 무거워진다. 기기마다 기본 한글 글꼴을 쓴다 */
 	--sl-font: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR';
@@ -16,25 +16,35 @@
 	--edu-rule: var(--sl-color-gray-5);
 }
 :root[data-theme='light'] {
-	--sl-color-white: #1b2130;
-	--sl-color-gray-1: #252c3b;
-	--sl-color-gray-2: #333b4b;
-	--sl-color-gray-3: #566073;
-	--sl-color-gray-4: #7f899a;
-	--sl-color-gray-5: #d3d9e2;
-	--sl-color-gray-6: #edf0f5;
-	--sl-color-gray-7: #f6f8fb;
-	--sl-color-accent-low: #dde8fb;
-	--sl-color-accent: #1d4faf;
-	--sl-color-accent-high: #163c86;
+	/* 연회색 종이 위에 흰 카드. 머리글·옆 메뉴·카드는 흰색, 바탕은 연회색 */
+	--sl-color-white: #18212f;
+	--sl-color-gray-1: #222b3a;
+	--sl-color-gray-2: #3b4657;
+	--sl-color-gray-3: #4a5568;
+	--sl-color-gray-4: #7c8697;
+	--sl-color-gray-5: #dde2e8;
+	--sl-color-gray-6: #e8ecf1;
+	--sl-color-gray-7: #f4f6f8;
+	--sl-color-black: #f4f6f8;
+	--sl-color-accent-low: #e8edfb;
+	--sl-color-accent: #2448b8;
+	--sl-color-accent-high: #16307f;
 	--sl-color-bg-nav: #ffffff;
+	--sl-color-bg-sidebar: #ffffff;
 	--edu-ok: #13705a;
 	--edu-ok-bg: #e8f4ef;
 	--edu-no: #b3261e;
 	--edu-no-bg: #fcefed;
 	--edu-pen: #d2342b;
-	--edu-marker: #ffe873;
-	--edu-note: #f1f5fc;
+	--edu-marker: #ffe066;
+	--edu-marker-line: #c9a400;
+	--edu-note: #eef2fb;
+	--edu-card: #ffffff;
+	--edu-panel: #18212f;
+	--edu-panel-text: #f4f6f8;
+	--edu-panel-sub: #c3cbd6;
+	--edu-panel-hi: #ffe066;
+	--edu-panel-off: #3a4558;
 }
 :root[data-theme='dark'] {
 	--sl-color-gray-1: #e6e9ef;
@@ -55,7 +65,14 @@
 	--edu-no-bg: #3c1f1d;
 	--edu-pen: #ff7d73;
 	--edu-marker: #665a12;
-	--edu-note: #212836;
+	--edu-marker-line: #a8922a;
+	--edu-note: #232c3f;
+	--edu-card: #202633;
+	--edu-panel: #0f131a;
+	--edu-panel-text: #e6e9ef;
+	--edu-panel-sub: #a9b2c0;
+	--edu-panel-hi: #ffd84d;
+	--edu-panel-off: #303949;
 }
 @media (min-width: 50em) {
 	:root { --sl-text-h1: 2.125rem; --sl-text-h2: 1.625rem; --sl-text-h3: 1.3125rem; --sl-text-h4: 1.125rem; }
@@ -188,34 +205,7 @@ starlight-theme-select label { --sl-select-width: 8.5em !important; }
 .home-heading { width: auto; height: auto; margin: 0; clip-path: inset(50%); }
 .content-panel:has(.home-heading) { padding-block: 0; }
 .content-panel:has(.home-heading) + .content-panel { border-top: 0; padding-top: 2.5rem; }
-/* 첫 화면: 이어서 볼 곳 → 오늘 복습 → 과목 순서 */
-.home h2 { font-size: var(--sl-text-h3); color: var(--sl-color-white); margin: 3rem 0 0.5rem; }
-.home-next { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; align-items: end; justify-content: space-between; }
-.home-next > div { flex: 1 1 18rem; min-width: 0; }
-.home-next p { margin: 0; color: var(--sl-color-gray-3); }
-.home-next .home-title { margin-top: 0.35rem; font-size: var(--sl-text-h2); line-height: 1.5; font-weight: 700; color: var(--sl-color-white); }
-.home-review { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; margin: 1.75rem 0 0; padding-top: 1rem; border-top: 1px solid var(--edu-rule); }
-.home-review strong { color: var(--sl-color-white); }
-.home-review a { display: inline-flex; align-items: center; min-height: 32px; font-weight: 600; }
-.subject-list { list-style: none; margin: 0; padding: 0; }
-.subject-list li { border-top: 1px solid var(--edu-rule); }
-.subject-list li:last-child { border-bottom: 1px solid var(--edu-rule); }
-.subject-row { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; gap: 0.15rem 1.5rem; padding: 1rem 0; text-decoration: none; color: var(--sl-color-gray-3); }
-.subject-row:hover .subject-name { text-decoration: underline; text-underline-offset: 0.2em; }
-.subject-name { font-weight: 700; font-size: var(--sl-text-lg); color: var(--sl-color-white); }
-.subject-count { text-align: end; align-self: center; font-variant-numeric: tabular-nums; color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
-.subject-blurb { font-size: var(--sl-text-sm); }
-.subject-side { font-size: var(--sl-text-sm); text-align: end; }
-.subject-reading, .subject-due { display: block; }
-.subject-reading { color: var(--sl-color-gray-2); }
-.subject-due { color: var(--sl-color-text-accent); font-weight: 600; }
-.home-soon { margin: 0.75rem 0 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
-@media (max-width: 30rem) {
-	.subject-row { grid-template-columns: minmax(0, 1fr); }
-	.subject-count, .subject-side { text-align: start; }
-	.subject-side .edu-progress { margin: 0.5rem 0 0.35rem; }
-	.home-next .edu-btn { width: 100%; }
-}
+/* 첫 화면은 notebook.css에서 꾸민다 */
 /* 진도 막대: 자를 대고 그은 선처럼 가늘게 */
 .edu-progress { appearance: none; display: block; width: 100%; height: 4px; border: 0; background: var(--sl-color-gray-5); }
 .edu-progress::-webkit-progress-bar { background: var(--sl-color-gray-5); }

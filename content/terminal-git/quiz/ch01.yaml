@@ -1,24 +1,25 @@
 - id: ch01-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '1-1'
   objective: 1
-  type: blank
-  prompt: "현재 작업 폴더를 출력하는 명령을 적는다."
-  answer: ["pwd"]
-  explanation: "pwd는 셸의 현재 작업 폴더를 출력한다."
+  type: mcq
+  prompt: "`pwd`를 실행하니 `/home/mina/project`가 나왔다. 이어서 `ls`를 실행하면 어느 폴더의 항목이 보이는가?"
+  choices: ["/home/mina", "/home/mina/project", "/"]
+  answer: 1
+  explanation: "ls는 현재 작업 폴더의 항목을 보여 주고, pwd가 알려 준 현재 위치는 /home/mina/project다. /home/mina는 부모 폴더이고 /는 가장 위 폴더라서, 보려면 경로를 따로 적어야 한다."
   source:
-    quote: "pwd는 이 위치를 출력한다."
+    quote: "`ls`는 현재 폴더의 항목을 보여 준다."
 - id: ch01-i02
-  rev: 2
+  rev: 3
   placement: inline
   section: '1-2'
   objective: 1
   type: mcq
-  prompt: "현재 위치를 기준으로 부모 폴더의 docs에 가리키는 경로는 무엇인가?"
+  prompt: "현재 폴더의 부모 폴더 안에 있는 docs를 가리키는 상대 경로는 무엇인가?"
   choices: ["../docs", "/docs", "./..docs"]
   answer: 0
-  explanation: "두 점은 부모 폴더를 뜻하고 뒤에 docs를 붙이면 그 안의 docs를 가리킨다."
+  explanation: "..은 부모 폴더를 뜻하므로 ../docs는 부모 폴더 안의 docs다. /docs는 가장 위 폴더에서 시작하는 절대 경로이고, ./..docs는 현재 폴더 안의 ..docs라는 이름을 가리킨다."
   source:
     quote: "상대 경로(relative path)는 현재 위치를 기준으로 대상을 가리킨다."
 - id: ch01-i03
@@ -30,7 +31,7 @@
   prompt: "cd ..은 현재 폴더를 기준으로 어디로 이동하는가?"
   choices: ["현재 폴더의 자식", "현재 폴더의 부모", "항상 루트 폴더"]
   answer: 1
-  explanation: "cd ..은 부모 폴더로 이동하고 pwd가 그 위치를 출력한다."
+  explanation: "..은 부모 폴더다. 자식 폴더로 가려면 그 폴더의 이름을 적는다. 루트 폴더로 가는 명령은 cd /이며, cd ..은 한 단계만 올라간다."
   source:
     quote: "cd ..은 부모 폴더로 이동하고 cd -는 직전 작업 폴더로 돌아간다."
 - id: ch01-i04
@@ -53,7 +54,7 @@
   prompt: "폴더로 이동한 뒤 이동 결과를 확인하는 명령은 무엇인가?"
   choices: ["git commit", "printf", "pwd"]
   answer: 2
-  explanation: "pwd를 다시 실행해 현재 작업 폴더를 확인한다."
+  explanation: "pwd는 이동한 뒤의 현재 위치를 보여 준다. git commit은 변경을 기록하고, printf는 글자를 출력할 뿐 위치를 알려 주지 않는다."
   source:
     quote: "pwd를 다시 실행해 이동한 위치를 확인한다."
 - id: ch01-e01
@@ -65,17 +66,17 @@
   prompt: "셸 명령이 기본으로 파일을 찾는 위치는 무엇인가?"
   choices: ["현재 작업 폴더", "홈페이지 주소", "Git 원격 서버"]
   answer: 0
-  explanation: "상대 경로는 현재 작업 폴더를 기준으로 해석된다."
+  explanation: "셸 명령은 경로를 따로 적지 않으면 현재 작업 폴더에서 파일을 찾는다. 홈페이지 주소는 웹에서 쓰고, Git 원격 서버는 원격 명령을 실행할 때만 쓴다."
   source:
     quote: "현재 작업 폴더(current working directory)는 셸 명령이 기본으로 파일을 찾는 위치다."
 - id: ch01-e02
-  rev: 1
+  rev: 2
   placement: end
   section: '1-1'
   objective: 2
   type: blank
   prompt: "현재 폴더의 숨김 항목까지 보이는 ls 명령을 적는다."
-  answer: ["ls -a"]
+  answer: ["ls -a", "ls --all", "ls -la", "ls -al", "ls -l -a", "ls -a -l", "ls -A"]
   explanation: "ls -a는 숨김 항목을 포함해 현재 폴더의 항목을 보여 준다."
   source:
     quote: "숨김 항목까지 보려면 ls -a를 사용할 수 있다."
@@ -91,17 +92,16 @@
   source:
     quote: "상대 경로(relative path)는 현재 위치를 기준으로 대상을 가리킨다."
 - id: ch01-e04
-  rev: 2
+  rev: 3
   placement: end
   section: '1-2'
   objective: 1
   type: predict
-  prompt: "아래 명령이 출력하는 상대 경로는 무엇인가?"
-  code: |
-    printf '%s\n' '../notes'
-  choices: ["notes", "../notes", "/notes"]
+  prompt: "현재 폴더가 `/home/mina/project`일 때 아래 명령의 출력은 무엇인가?"
+  code: "printf '%s\\n' '../notes'\n"
+  choices: ["/home/mina/notes", "../notes", "notes"]
   answer: 1
-  explanation: "printf는 작은따옴표 안의 ../notes 문자열을 그대로 한 줄에 출력한다."
+  explanation: "printf는 받은 글자를 그대로 출력하며 경로로 해석하지 않는다. /home/mina/notes는 그 상대 경로가 가리키는 위치이고, notes는 ../가 빠진 다른 경로다."
   source:
     quote: "상대 경로(relative path)는 현재 위치를 기준으로 대상을 가리킨다."
 - id: ch01-e05
@@ -113,17 +113,17 @@
   prompt: "인수를 주지 않고 cd를 실행하면 어디로 이동하는가?"
   choices: ["파일 시스템 루트", "직전 폴더", "사용자의 홈 폴더"]
   answer: 2
-  explanation: "cd -가 직전 폴더로 이동하며, 인수가 없는 cd는 홈 폴더로 이동한다."
+  explanation: "인수가 없는 cd는 홈 폴더로 이동한다. 파일 시스템 루트로 가려면 cd /, 직전 폴더로 가려면 cd -를 쓴다."
   source:
     quote: "인수를 주지 않은 cd는 사용자의 홈 폴더로 이동한다."
 - id: ch01-e06
-  rev: 1
+  rev: 2
   placement: end
   section: '1-3'
   objective: 2
   type: blank
   prompt: "현재 폴더의 부모 폴더로 이동하는 명령을 적는다."
-  answer: ["cd .."]
+  answer: ["cd ..", "cd ../"]
   explanation: "두 점은 부모 폴더를 나타낸다."
   source:
     quote: "cd ..은 부모 폴더로 이동하고 cd -는 직전 작업 폴더로 돌아간다."
@@ -147,6 +147,6 @@
   prompt: "대상 폴더로 이동하기 전 그 이름과 현재 위치를 확인하는 순서로 알맞은 것은?"
   choices: ["pwd, ls, cd", "cd, rm, pwd", "git push, ls, cd"]
   answer: 0
-  explanation: "먼저 현재 위치와 항목을 확인한 뒤 이동하고, 이동 후 다시 확인한다."
+  explanation: "pwd로 위치를, ls로 이름을 확인한 다음 cd로 이동한다. 둘째는 확인 전에 이동하고 파일까지 지우며, 셋째는 위치 확인과 관계없는 git push로 시작한다."
   source:
     quote: "pwd로 현재 위치를 확인한다."

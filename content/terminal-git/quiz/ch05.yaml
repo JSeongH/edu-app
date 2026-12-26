@@ -7,7 +7,7 @@
   prompt: "일반적으로 Git의 관리 데이터가 저장되는 디렉터리는 무엇인가?"
   choices: ["README.md", "terminal", ".git"]
   answer: 2
-  explanation: "저장소의 Git 관리 데이터는 보통 프로젝트의 .git 디렉터리에 있다."
+  explanation: "관리 데이터는 보통 .git 디렉터리에 있다. README.md는 직접 만든 안내 문서이고, terminal은 Git이 쓰는 이름이 아니다."
   source:
     quote: "보통 프로젝트 폴더의 `.git` 디렉터리에 관리 데이터가 있다."
 - id: ch05-i02
@@ -19,7 +19,7 @@
   prompt: "다음 커밋에 포함할 변경을 선택해 두는 공간은 무엇인가?"
   choices: ["스테이징 영역", "작업 트리", "원격 저장소"]
   answer: 0
-  explanation: "git add로 선택한 변경은 스테이징 영역에 놓인다."
+  explanation: "스테이징 영역은 다음 커밋에 넣을 변경을 골라 두는 곳이다. 작업 트리는 파일을 편집하는 곳이고, 원격 저장소는 이력을 공유하는 다른 저장소다."
   source:
     quote: "`git add`로 다음 기록에 포함할 변경을 스테이징 영역에 고른다."
 - id: ch05-i03
@@ -53,20 +53,20 @@
   prompt: "현재 저장소의 파일 변경 상태를 확인하는 명령은 무엇인가?"
   choices: ["git init", "git status", "git commit"]
   answer: 1
-  explanation: "git status는 현재 저장소의 작업 상태를 보여 준다."
+  explanation: "git status가 변경 상태를 보여 준다. git init은 저장소를 만들고, git commit은 스테이징된 변경을 기록한다."
   source:
     quote: "`git status`는 현재 저장소에서 Git이 파악한 변경 상태를 보여 준다."
 - id: ch05-e02
-  rev: 3
+  rev: 4
   placement: end
   section: '5-1'
   objective: 3
   type: blank
-  prompt: "첫 커밋 전에 HEAD가 가리킬 main 브랜치를 지정하는 명령을 적는다."
-  answer: ["git symbolic-ref HEAD refs/heads/main"]
-  explanation: "git symbolic-ref로 저장소의 첫 브랜치 이름을 지정한다."
+  prompt: "새 저장소를 만들면서 첫 브랜치 이름을 `main`으로 정하는 명령을 한 줄로 적는다."
+  answer: ["git init -b main", "git init --initial-branch=main", "git init --initial-branch main"]
+  explanation: "-b 뒤에 첫 브랜치 이름을 적는다. --initial-branch는 같은 뜻의 긴 옵션이다."
   source:
-    quote: "`git symbolic-ref HEAD refs/heads/main`은 첫 커밋 전 HEAD가 가리킬 브랜치 이름을 `main`으로 지정한다."
+    quote: "`git init -b main`은 현재 폴더를 새 저장소로 초기화하고 첫 브랜치 이름을 `main`으로 정한다."
 - id: ch05-e03
   rev: 2
   placement: end
@@ -76,7 +76,7 @@
   prompt: "스테이징 영역의 변경을 이력에 기록하는 명령은 무엇인가?"
   choices: ["git status", "git init", "git commit"]
   answer: 2
-  explanation: "git commit은 스테이징된 변경을 저장소 이력에 기록한다."
+  explanation: "git commit이 스테이징된 변경을 이력에 남긴다. git status는 상태를 보여 주기만 하고, git init은 저장소를 새로 만든다."
   source:
     quote: "`git commit`은 스테이징된 변경을 저장소 이력에 기록한다."
 - id: ch05-e04
@@ -91,15 +91,15 @@
   source:
     quote: "`git add`로 다음 기록에 포함할 변경을 스테이징 영역에 고른다."
 - id: ch05-e05
-  rev: 2
+  rev: 3
   placement: end
   section: '5-3'
   objective: 3
   type: mcq
-  prompt: "아직 Git이 추적하지 않는 새 파일을 나타내는 상태는 무엇인가?"
-  choices: ["untracked", "committed", "merged"]
+  prompt: "`git status`의 `Untracked files:` 아래에 `README.md`가 보인다. 이 파일을 다음 커밋에 넣으려면 먼저 무엇을 실행하는가?"
+  choices: ["git add README.md", "git log", "git init"]
   answer: 0
-  explanation: "새 파일을 추가하기 전 Git은 이를 untracked로 표시할 수 있다."
+  explanation: "추적하지 않는 파일은 git add로 스테이징해야 커밋에 들어간다. git log는 이력을 볼 뿐이고, 저장소는 이미 있으므로 git init은 필요하지 않다."
   source:
     quote: "Git은 아직 추적하지 않는 파일을 untracked로 표시한다."
 - id: ch05-e06
@@ -114,15 +114,15 @@
   source:
     quote: "상태 출력은 Git 버전에 따라 표현이 조금 달라도"
 - id: ch05-e07
-  rev: 2
+  rev: 3
   placement: end
   section: '5-4'
   objective: 3
   type: mcq
   prompt: ".gitignore가 제공하지 않는 기능은 무엇인가?"
-  choices: ["패턴에 맞는 파일 무시", "비밀값 암호화", "추적 전 파일 제외"]
+  choices: [".log 파일 무시", "비밀값 암호화", "임시 폴더 무시"]
   answer: 1
-  explanation: ".gitignore는 암호화 기능이 아니므로 비밀값을 넣어서는 안 된다."
+  explanation: ".gitignore는 파일을 감추거나 암호화하지 않는다. 로그 파일과 임시 폴더를 무시하는 일은 패턴으로 할 수 있다."
   source:
     quote: "비밀값을 안전하게 보관하는 암호화 기능도 아니다."
 - id: ch05-e08

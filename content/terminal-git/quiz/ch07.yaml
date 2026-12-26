@@ -7,17 +7,17 @@
   prompt: "되돌리기 명령을 실행하기 전에 먼저 할 일은 무엇인가?"
   choices: ["git status와 diff로 상태를 확인한다", "저장소를 삭제한다", "강제 푸시한다"]
   answer: 0
-  explanation: "변경이 놓인 위치와 내용을 먼저 알아야 복구 범위를 선택할 수 있다."
+  explanation: "변경이 어디에 있는지 알아야 알맞은 명령을 고를 수 있다. 저장소를 삭제하면 이력까지 잃고, 강제 푸시는 다른 사람의 이력을 덮을 수 있다."
   source:
     quote: "우선 `git status`로 파일의 상태를 보고, `git diff`와 `git diff --staged`로 내용을 확인한다."
 - id: ch07-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '7-2'
   objective: 2
   type: blank
-  prompt: "README.md의 스테이징만 해제하는 명령을 적는다."
-  answer: ["git restore --staged README.md"]
+  prompt: "`README.md`의 스테이징만 해제하고 수정 내용은 남기는 명령을 적는다."
+  answer: ["git restore --staged README.md", "git restore --staged -- README.md", "git restore -S README.md", "git reset README.md", "git reset -- README.md", "git reset HEAD README.md", "git reset HEAD -- README.md"]
   explanation: "--staged는 스테이징 선택을 취소하고 작업 트리 수정은 보존한다."
   source:
     quote: "`git restore --staged`를 사용한다."
@@ -29,7 +29,7 @@
   type: ox
   prompt: "git restore README.md는 작업 트리의 편집 내용을 사라지게 할 수 있다."
   answer: true
-  explanation: "파일이 마지막 기록 상태로 돌아가면서 편집 내용이 사라질 수 있다."
+  explanation: "git restore는 파일을 스테이징 영역의 내용으로 되돌린다. 스테이징한 변경이 없으면 마지막 커밋의 내용과 같다. 어느 쪽이든 스테이징하지 않은 편집은 사라진다."
   source:
     quote: "현재 편집 내용은 사라질 수 있으므로"
 - id: ch07-i04
@@ -41,7 +41,7 @@
   prompt: "공유된 커밋을 기록을 보존하면서 취소하는 명령은 무엇인가?"
   choices: ["git reset --hard", "git revert", "git clean"]
   answer: 1
-  explanation: "git revert는 반대 변경을 담은 새 커밋을 만든다."
+  explanation: "git revert는 반대 변경을 담은 새 커밋을 만들어 기존 기록을 남긴다. git reset --hard는 브랜치를 옮기고 편집까지 버리며, git clean은 추적하지 않는 파일을 지운다."
   source:
     quote: "`git revert <커밋>`으로 반대 변경을 담은 새 커밋을 만든다."
 - id: ch07-e01
@@ -53,7 +53,7 @@
   prompt: "Git에 아직 기록하지 않은 새 파일은 무엇으로 복구되지 않을 수 있는가?"
   choices: ["편집기로", "백업 복사본으로", "Git 명령만으로"]
   answer: 2
-  explanation: "Git이 추적하지 않는 파일에는 복구할 이력이 없을 수 있다."
+  explanation: "Git은 기록한 적이 없는 내용을 되돌려 줄 수 없다. 편집기의 실행 취소나 따로 둔 백업 복사본으로는 살릴 수도 있다."
   source:
     quote: "아직 Git에 기록하지 않은 새 파일은 Git 명령만으로 복구되지 않을 수 있다."
 - id: ch07-e02
@@ -76,18 +76,18 @@
   prompt: "git restore --staged README.md 실행 뒤 보존되는 것은 무엇인가?"
   choices: ["작업 트리의 수정", "스테이징 선택", "새 커밋"]
   answer: 0
-  explanation: "이 명령은 스테이징 선택을 취소하고 편집은 그대로 둔다."
+  explanation: "스테이징 선택만 취소되고 작업 트리의 수정은 남는다. 취소한 것이 바로 스테이징 선택이며, 이 명령은 커밋을 만들지 않는다."
   source:
     quote: "이 명령은 스테이징 선택만 취소하고 작업 트리의 수정은 그대로 둔다."
 - id: ch07-e04
-  rev: 2
+  rev: 3
   placement: end
   section: '7-2'
   objective: 2
   type: blank
-  prompt: "첫 커밋 전 새 파일의 스테이징만 해제하고 작업 파일은 남기는 명령을 적는다."
-  answer: ["git rm --cached README.md"]
-  explanation: "git rm --cached는 인덱스에서만 파일을 내리고 작업 트리 파일을 남긴다."
+  prompt: "첫 커밋 전에 새 파일 `README.md`를 스테이징했다. 파일은 남기고 스테이징에서만 빼는 명령을 적는다."
+  answer: ["git rm --cached README.md", "git rm --cached -- README.md", "git reset README.md", "git reset -- README.md"]
+  explanation: "git rm --cached는 스테이징에서만 파일을 빼고 작업 트리의 파일을 남긴다. 첫 커밋 전에는 HEAD가 없어 git restore --staged가 실패한다."
   source:
     quote: "스테이징한 새 파일을 작업 트리에 남기고 스테이징에서만 빼려면 `git rm --cached README.md`를 사용한다."
 - id: ch07-e05
@@ -99,7 +99,7 @@
   prompt: "작업 트리 편집을 버리기 전에 먼저 살펴볼 것은 무엇인가?"
   choices: ["git push", "git diff", "git init"]
   answer: 1
-  explanation: "diff를 읽고 실제로 버릴 내용인지 판단한다."
+  explanation: "git diff로 버릴 내용을 읽고 판단한다. git push는 커밋을 원격에 보내고, git init은 저장소를 만든다."
   source:
     quote: "현재 편집 내용은 사라질 수 있으므로, 정말 버릴 내용인지 diff를 읽고 확인한다."
 - id: ch07-e06
@@ -114,15 +114,15 @@
   source:
     quote: "Git이 추적하지 않는 untracked 파일은 이 명령으로 복구되지 않는다."
 - id: ch07-e07
-  rev: 2
+  rev: 3
   placement: end
   section: '7-4'
   objective: 3
   type: mcq
-  prompt: "git revert가 기존 커밋을 취소하는 방식은 무엇인가?"
-  choices: ["이전 이력을 삭제한다", "원격을 강제로 덮는다", "반대 변경을 새 커밋으로 기록한다"]
+  prompt: "`git revert`로 커밋 하나를 되돌린 뒤 `git log`를 보면 어떻게 되어 있는가?"
+  choices: ["되돌린 커밋이 이력에서 사라진다", "되돌린 커밋 뒤의 이력이 모두 지워진다", "원래 커밋과 그것을 취소한 새 커밋이 함께 있다"]
   answer: 2
-  explanation: "새 커밋으로 반대 변경을 기록해 공유 이력을 보존한다."
+  explanation: "revert는 반대 변경을 새 커밋으로 더한다. 되돌린 커밋이 사라지거나 그 뒤의 이력이 지워지지 않으므로 공유한 이력에도 쓸 수 있다."
   source:
     quote: "기존 커밋을 지우거나 이력을 덮지 않으므로"
 - id: ch07-e08

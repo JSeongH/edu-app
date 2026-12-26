@@ -1,37 +1,40 @@
 ---
 // 장 페이지에는 제목 아래에 예상 시간과 오프라인 저장 상태를 보여 준다.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
+import '../../styles/notebook.css';
+import { chapterQuestions } from '../../lib/quiz';
 import SaveBadge from '../SaveBadge';
 import { subjectLabel } from '../../../scripts/subjects.mjs';
 import { chapterEntry, pageKey, subjectHref } from '../../lib/subject';
 
-const { entry } = Astro.locals.starlightRoute;
+const { entry, headings } = Astro.locals.starlightRoute;
 const m = entry.data.minutes;
 const c = chapterEntry(entry.id); // 'ai/ch04' → { subject: 'ai', chapter: 'ch04' }
 const fmt = (n: number) => (n >= 60 ? `${Math.floor(n / 60)}시간${n % 60 ? ` ${n % 60}분` : ''}` : `${n}분`);
 // 검색 결과 제목 아래에 나오는 과목·장. 과목마다 같은 제목(배열 등)이 있어 구분이 필요하다.
 const place = c && `${subjectLabel(c.subject)} ${Number(c.chapter.slice(2))}장`;
+const quizCount = c ? chapterQuestions(c.subject, c.chapter).filter(q => q.placement === 'end').length : 0;
+const quizHeading = headings.find(h => h.depth === 2 && h.text === '확인 문제');
 ---
 
-{
-	c && (
-		<p class="chapter-crumb not-content" data-pagefind-meta={`과목:${place}`}>
-			<a href={subjectHref(c.subject)}>{subjectLabel(c.subject)}</a> › {c.chapter.slice(2)}장
-		</p>
-	)
-}
-{Astro.url.pathname === '/' ? <div class="home-heading sr-only"><Default /></div> : <Default />}
-{
-	c && (
-		<p class="chapter-meta not-content" data-pagefind-ignore>
-			{m && (
-				<span>
-					읽기 {fmt(m.read)} · 실습 {fmt(m.practice)}
-					{m.setup ? ` · 설치 ${fmt(m.setup)}` : ''}
-				</span>
-			)}
-			<a href={`/print/${c.subject}/${c.chapter}/`}>인쇄용 보기(PDF)</a>
-			<SaveBadge client:idle chapter={pageKey(c.subject, c.chapter)} />
-		</p>
-	)
-}
+{Astro.url.pathname === '/' ? (
+	<div class="home-heading sr-only"><Default /></div>
+) : c ? (
+	<div class="chapter-cover" data-course={c.subject}>
+		<div>
+			<p class="chapter-crumb not-content" data-pagefind-meta={`과목:${place}`}>
+				<a href={subjectHref(c.subject)}>{subjectLabel(c.subject)}</a>
+				<span>{c.chapter.slice(2)}장</span>
+			</p>
+			<Default />
+			{m && <p class="chapter-time">읽기 {fmt(m.read)} · 실습 {fmt(m.practice)}{m.setup ? ` · 설치 ${fmt(m.setup)}` : ''}</p>}
+		</div>
+		<div class="chapter-tools" data-pagefind-ignore>
+			{quizCount > 0 && quizHeading && <a class="edu-btn" href={`#${quizHeading.slug}`}>확인 문제 {quizCount}개</a>}
+			<p class="chapter-meta not-content">
+				<a href={`/print/${c.subject}/${c.chapter}/`}>인쇄용 보기(PDF)</a>
+				<SaveBadge client:idle chapter={pageKey(c.subject, c.chapter)} />
+			</p>
+		</div>
+	</div>
+) : <Default />}

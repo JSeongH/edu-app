@@ -114,7 +114,10 @@ export default function QuizItem({ q, index, solved }: { q: Question; index?: nu
 							<label key={i} className={`quiz-choice ${state}`}>
 								<input type="radio" name={name} checked={pick === o.value} onChange={() => setPick(o.value)} />
 								<span className="quiz-num">{o.num}</span>
-								<span dangerouslySetInnerHTML={{ __html: o.html }} />
+								<span>
+									{state && <b className="choice-status">{state === 'is-wrong' ? '내 답' : pick === o.value ? '내 답 · 정답' : '정답'}</b>}
+									<span dangerouslySetInnerHTML={{ __html: o.html }} />
+								</span>
 							</label>
 						);
 					})}

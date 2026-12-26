@@ -35,4 +35,23 @@ describe('빈칸 답 채점', () => {
 	it('다른 과목의 대소문자 무시 규칙을 유지한다', () => {
 		expect(isCorrect(blank('js', ['Promise']), 'promise')).toBe(true);
 	});
+
+	it('자료구조에서는 식의 띄어쓰기와 제곱 표기를 같게 보고 대소문자는 구분한다', () => {
+		expect(isCorrect(findQuestion('dsa', 'ch02-e06'), 'low==high')).toBe(true);
+		expect(isCorrect(findQuestion('dsa', 'ch07-e03'), 'O(n²)')).toBe(true);
+		expect(isCorrect(findQuestion('dsa', 'ch07-e08'), 'O(nlogn)')).toBe(true);
+		expect(isCorrect(findQuestion('dsa', 'ch09-i04'), 'n / m')).toBe(true);
+		expect(isCorrect(findQuestion('dsa', 'ch01-e02'), '비교')).toBe(true);
+		expect(isCorrect(findQuestion('dsa', 'ch06-e03'), 'null')).toBe(false);
+		expect(isCorrect(findQuestion('dsa', 'ch07-e03'), 'O(n)')).toBe(false);
+	});
+
+	it('터미널에서는 이어진 공백과 같은 뜻의 옵션을 받아들이고 대소문자는 구분한다', () => {
+		expect(isCorrect(findQuestion('terminal-git', 'ch05-e02'), 'git  init -b  main')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch06-e05'), '--patch')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch07-i02'), 'git restore --staged -- README.md')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch01-e02'), 'ls -la')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch07-i02'), 'git restore README.md')).toBe(false);
+		expect(isCorrect(findQuestion('terminal-git', 'ch05-e02'), 'git init -B main')).toBe(false);
+	});
 });

@@ -1,17 +1,17 @@
 - id: ch10-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '10-1'
   objective: 1
   type: mcq
   prompt: "인접 리스트에서 정점 0과 1을 잇는 무방향 간선을 저장할 때 어디에 나타나는가?"
-  choices: ["0의 목록과 1의 목록 양쪽", "0의 목록에만", "정점 2의 목록에만"]
-  answer: 0
-  explanation: "무방향 간선은 양쪽 정점의 이웃 목록에 한 번씩 나타난다."
+  choices: ["0의 목록에만", "0의 목록과 1의 목록 양쪽", "정점 2의 목록에만"]
+  answer: 1
+  explanation: "무방향 간선은 양쪽 정점의 이웃 목록에 한 번씩 나타난다. 한쪽 목록에만 넣으면 방향이 있는 간선이 된다. 정점 2는 이 간선과 관계없다."
   source:
     quote: "한 간선 0—1은 정점 0의 목록과 정점 1의 목록 양쪽에 한 번씩 나타난다."
 - id: ch10-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '10-2'
   objective: 2
@@ -21,7 +21,7 @@
     #include <stdio.h>
     int main(void)
     {
-        int adj[5][3] = {{2,1,-1},{3,0,-1},{3,0,-1},{4,2,1},{3,-1,-1}};
+        int adj[5][4] = {{2,1,-1},{3,0,-1},{3,0,-1},{4,2,1,-1},{3,-1,-1}};
         int q[5], seen[5]={0}, front=0, back=0;
         q[back++]=0; seen[0]=1;
         while (front < back) {
@@ -35,11 +35,11 @@
     }
   choices: ["0 1 2 3 4", "0 2 1 3 4", "0 2 3 4 1"]
   answer: 1
-  explanation: "0의 목록 순서가 2, 1이므로 두 정점을 순서대로 큐에 넣는다. 그 뒤 3, 4가 발견된다."
+  explanation: "0의 목록 순서가 2, 1이므로 두 정점을 순서대로 큐에 넣는다. 그 뒤 3, 4가 발견된다. `0 1 2 3 4`는 목록 순서가 아니라 번호 순서이고, `0 2 3 4 1`은 깊이 우선 탐색의 순서다."
   source:
     quote: "새 간선을 목록 머리에 연결하므로 0의 이웃 순서는 2, 1이다."
 - id: ch10-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: '10-3'
   objective: 3
@@ -47,7 +47,7 @@
   prompt: "깊이 우선 탐색이 정점 0에서 시작할 때 방문 순서는 무엇인가?"
   code: |
     #include <stdio.h>
-    int adj[5][3]={{2,1,-1},{3,0,-1},{3,0,-1},{4,2,1},{3,-1,-1}}, seen[5]={0};
+    int adj[5][4]={{2,1,-1},{3,0,-1},{3,0,-1},{4,2,1,-1},{3,-1,-1}}, seen[5]={0};
     void dfs(int v)
     {
         seen[v]=1; printf("%d ",v);
@@ -56,7 +56,7 @@
     int main(void) { dfs(0); putchar('\n'); return 0; }
   choices: ["0 2 3 4 1", "0 2 1 3 4", "0 1 3 4 2"]
   answer: 0
-  explanation: "DFS는 0에서 2로, 2에서 3으로, 3에서 4로 내려간다. 돌아온 뒤 0의 남은 이웃 1을 방문한다."
+  explanation: "DFS는 0에서 2로, 2에서 3으로, 3에서 4로 내려간다. 4에서 3으로 돌아온 뒤, 3의 이웃 가운데 아직 방문하지 않은 1을 방문한다. `0 2 1 3 4`는 너비 우선 탐색의 순서이고, `0 1 3 4 2`는 0의 이웃 중 1을 먼저 따라간 순서다."
   source:
     quote: "0에서 이웃 2를 먼저 따라가고, 2에서 3, 3에서 4까지 내려간다."
 - id: ch10-i04
@@ -71,15 +71,15 @@
   source:
     quote: "인접 리스트에서 BFS와 DFS는 각 정점과 간선을 상수 횟수만큼 살피므로 전체 그래프를 훑을 때 시간은 $O(V + E)$다."
 - id: ch10-e01
-  rev: 1
+  rev: 2
   placement: end
   section: '10-1'
   objective: 1
   type: mcq
   prompt: "그래프의 기본 구성 요소는 무엇인가?"
-  choices: ["정점과 간선", "버킷과 키", "길이와 용량"]
-  answer: 0
-  explanation: "그래프는 대상인 정점과 정점 사이의 연결인 간선으로 구성된다."
+  choices: ["버킷과 키", "정점과 간선", "길이와 용량"]
+  answer: 1
+  explanation: "그래프는 대상인 정점과 정점 사이의 연결인 간선으로 구성된다. 버킷과 키는 해시 테이블, 길이와 용량은 동적 배열의 개념이다."
   source:
     quote: "정점은 대상, 간선은 두 대상 사이의 연결이다."
 - id: ch10-e02
@@ -94,23 +94,23 @@
   source:
     quote: "한 간선 0—1은 정점 0의 목록과 정점 1의 목록 양쪽에 한 번씩 나타난다."
 - id: ch10-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '10-2'
   objective: 1
   type: blank
-  prompt: "정점 0의 인접 목록에서 먼저 확인하는 이웃 번호를 적는다."
-  answer: ["2"]
-  explanation: "간선을 머리에 연결한 예제에서 0의 이웃 목록은 2, 1 순서다."
+  prompt: "빈 그래프에 무방향 간선 0—1, 0—2, 0—3을 차례로 추가한다. 새 간선을 목록 머리에 연결할 때, 정점 0의 인접 목록에서 먼저 확인하는 이웃 번호를 적는다."
+  answer: ["3"]
+  explanation: "나중에 추가한 간선이 목록 앞에 놓인다. 정점 0의 이웃 목록은 3, 2, 1 순서다."
   source:
     quote: "새 간선을 목록 머리에 연결하므로 0의 이웃 순서는 2, 1이다."
 - id: ch10-e04
-  rev: 1
+  rev: 2
   placement: end
   section: '10-2'
   objective: 2
   type: predict
-  prompt: "BFS에서 방문 표시를 enqueue할 때 하는 이유는 무엇이며, 코드는 몇 정점을 큐에 넣는가?"
+  prompt: "큐에 넣을 때 방문 표시를 하는 BFS다. 모두 몇 번 큐에 넣는가?"
   code: |
     #include <stdio.h>
     int main(void)
@@ -122,21 +122,21 @@
             if(!seen[w]){seen[w]=1;q[b++]=w;}}}
         printf("%d\n",b);return 0;
     }
-  choices: ["4개, 각 정점을 한 번만 큐에 넣는다", "6개, 간선마다 큐에 넣는다", "3개, 시작 정점은 넣지 않는다"]
-  answer: 0
-  explanation: "정점을 enqueue하는 순간 방문 표시를 해 이미 큐에 든 정점이 다른 간선을 통해 중복 추가되지 않는다. 이 그래프의 네 정점이 각각 한 번씩 들어간다."
+  choices: ["3", "4", "5"]
+  answer: 1
+  explanation: "넣는 순간 방문 표시를 하므로 네 정점이 한 번씩만 들어간다. 정점 3은 1과 2의 이웃이라, 꺼낼 때 표시하면 두 번 들어가 5가 된다. 3은 시작 정점을 세지 않은 값이다."
   source:
     quote: "방문 표시는 enqueue할 때 하므로 이미 큐에 들어간 정점을 다른 간선이 다시 추가하지 않는다."
 - id: ch10-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '10-2'
   objective: 2
   type: mcq
   prompt: "BFS에서 다음에 방문할 정점은 어디에서 꺼내는가?"
-  choices: ["큐의 앞", "스택의 꼭대기", "가장 작은 번호의 버킷"]
-  answer: 0
-  explanation: "큐의 선입선출 순서로 발견한 정점을 처리하므로 가까운 층부터 방문한다."
+  choices: ["스택의 꼭대기", "큐의 앞", "가장 작은 번호의 버킷"]
+  answer: 1
+  explanation: "큐의 선입선출 순서로 발견한 정점을 처리하므로 가까운 층부터 방문한다. 스택에서 꺼내면 깊이 우선 탐색에 가까워지고, 버킷은 해시 테이블의 저장 칸이다."
   source:
     quote: "방문할 정점을 큐에 넣고, 꺼낸 정점의 이웃을 차례로 큐에 넣는다."
 - id: ch10-e06
@@ -164,20 +164,20 @@
     int main(void){dfs(0);putchar('\n');return 0;}
   choices: ["0 2 3 1", "0 2 1 3", "0 1 2 3"]
   answer: 0
-  explanation: "0에서 2로 내려가고 2에서 3, 3에서 1로 이어진다. 이미 방문한 정점은 다시 방문하지 않는다."
+  explanation: "0에서 2로 내려가고 2에서 3, 3에서 1로 이어진다. 이미 방문한 정점은 다시 방문하지 않는다. `0 2 1 3`은 너비 우선 탐색의 순서이고, `0 1 2 3`은 이웃 순서가 아니라 번호 순서다."
   source:
     quote: "깊이 우선 탐색(depth-first search, DFS)은 한 이웃을 따라 더 내려갈 수 없을 때까지 방문한 뒤 돌아온다."
 - id: ch10-e08
-  rev: 1
+  rev: 2
   placement: end
-  section: '10-4'
-  objective: 4
+  section: '10-1'
+  objective: 1
   type: blank
-  prompt: "인접 리스트로 BFS 또는 DFS를 수행할 때 전체 시간 증가율을 적는다."
-  answer: ["O(V + E)", "O(V+E)"]
-  explanation: "모든 정점과 간선을 한정된 횟수로 방문하므로 O(V + E)다."
+  prompt: "무방향 그래프에 정점이 6개, 간선이 5개 있다. 모든 정점의 인접 목록에 저장된 이웃 항목은 모두 몇 개인지 정수로 적는다."
+  answer: ["10"]
+  explanation: "무방향 간선은 양쪽 정점의 목록에 한 번씩 저장되므로 5 × 2 = 10개다. 정점 수는 항목 수를 바꾸지 않는다."
   source:
-    quote: "인접 리스트에서 BFS와 DFS는 각 정점과 간선을 상수 횟수만큼 살피므로 전체 그래프를 훑을 때 시간은 $O(V + E)$다."
+    quote: "한 간선 0—1은 정점 0의 목록과 정점 1의 목록 양쪽에 한 번씩 나타난다."
 - id: ch10-e09
   rev: 1
   placement: end
@@ -187,7 +187,7 @@
   prompt: "간선이 적은 희소 그래프에서 인접 리스트가 아낄 수 있는 것은 무엇인가?"
   choices: ["공간", "방향 정보", "정점 번호"]
   answer: 0
-  explanation: "인접 리스트는 실제 간선만 저장해 모든 정점 쌍의 칸을 두는 인접 행렬보다 희소 그래프에서 공간을 줄일 수 있다."
+  explanation: "인접 리스트는 실제 간선만 저장해 모든 정점 쌍의 칸을 두는 인접 행렬보다 희소 그래프에서 공간을 줄일 수 있다. 간선의 방향과 정점 번호는 어느 표현에서도 필요하므로 아낄 수 없다."
   source:
     quote: "간선이 적은 그래프에서는 연결된 이웃만 저장해 공간을 아낄 수 있다."
 - id: ch10-e10

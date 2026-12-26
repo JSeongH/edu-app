@@ -1,13 +1,13 @@
 - id: ch12-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '12-1'
   objective: 1
   type: mcq
   prompt: "캠퍼스의 건물과 건물 사이 통로를 그래프의 무엇으로 표현하는가?"
-  choices: ["정점과 간선", "배열 인덱스와 용량", "부모와 자식"]
-  answer: 0
-  explanation: "각 장소를 정점으로, 바로 이동할 수 있는 통로를 간선으로 표현한다."
+  choices: ["배열 인덱스와 용량", "정점과 간선", "부모와 자식"]
+  answer: 1
+  explanation: "각 장소를 정점으로, 바로 이동할 수 있는 통로를 간선으로 표현한다. 배열 인덱스와 용량은 저장 방법에 쓰는 말이고, 부모와 자식은 트리의 관계다."
   source:
     quote: "지도의 각 장소에 번호를 붙이고, 통로가 있는 두 장소를 간선으로 연결한다."
 - id: ch12-i02
@@ -37,7 +37,7 @@
     }
   choices: ["1 0", "0 2", "2 1"]
   answer: 0
-  explanation: "정점 0에서 정점 2를 처음 발견하므로 거리는 1, 이전 정점은 0이다."
+  explanation: "정점 0에서 정점 2를 처음 발견하므로 거리는 1, 이전 정점은 0이다. 거리 0은 출발지의 값이다. `2 1`은 정점 1을 거쳐 갔을 때의 값인데, 이 코드에서는 0에서 2로 바로 간다."
   source:
     quote: "이웃을 처음 발견하면 현재 거리보다 1 큰 값을 기록하고, 현재 정점을 이전 정점(predecessor)으로 저장한다."
 - id: ch12-i03
@@ -52,7 +52,7 @@
   source:
     quote: "BFS를 마친 뒤 목적지에서 `previous`를 따라가면 경로가 출발지 방향으로 거꾸로 만들어진다."
 - id: ch12-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: '12-4'
   objective: 4
@@ -67,19 +67,19 @@
         int at = 4, route[5], count = 0;
         while (at != 0) { route[count++] = at; at = previous[at]; }
         route[count++] = 0;
-        for (int i = count - 1; i >= 0; --i) printf("%d%s", route[i], i ? "->" : "\n");
-        printf("%d\n", distance[4]);
+        for (int i = count - 1; i >= 0; --i) printf("%d%s", route[i], i ? "->" : " ");
+        printf("distance=%d\n", distance[4]);
         return 0;
     }
-  choices: ["0->2->3->4 다음 줄 3", "4->3->2->0 다음 줄 4", "0->1->3->4 다음 줄 2"]
+  choices: ["0->2->3->4 distance=3", "4->3->2->0 distance=4", "0->1->3->4 distance=2"]
   answer: 0
-  explanation: "역순으로 저장한 정점을 뒤에서부터 출력하면 0, 2, 3, 4이고 목적지까지 거리는 3이다."
+  explanation: "역순으로 저장한 정점을 뒤에서부터 출력하면 0, 2, 3, 4이고 목적지까지 거리는 3이다. `4->3->2->0`은 목적지부터 거꾸로 저장한 순서이고, 1은 `previous`를 따라갈 때 지나지 않는 정점이다."
   source:
     quote: "distance=3 route=Gate->Cafe->Lab->Dorm"
 - id: ch12-i05
   rev: 1
   placement: inline
-  section: '12-6'
+  section: '12-5'
   objective: 4
   type: blank
   prompt: "모든 간선 비용이 같지 않은 경우, 최저 비용 경로를 위해 사용할 수 있는 알고리즘을 하나 적는다."
@@ -110,15 +110,15 @@
   source:
     quote: "통로를 양방향으로 사용할 수 있으므로 무방향 간선을 저장한다."
 - id: ch12-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '12-2'
   objective: 2
   type: mcq
   prompt: "BFS에서 도달할 수 없는 정점의 거리와 이전 정점은 어떤 값으로 둘 수 있는가?"
-  choices: ["-1", "0", "정점 수"]
-  answer: 0
-  explanation: "-1을 미방문과 도달 불가 상태로 사용하고 복원 전에 확인한다."
+  choices: ["0", "-1", "정점 수"]
+  answer: 1
+  explanation: "-1을 미방문과 도달 불가 상태로 사용하고 복원 전에 확인한다. 0은 출발지의 거리와 정점 번호로 쓰인다. 정점 수는 이 장의 구현이 미방문 표시로 쓰는 값이 아니다."
   source:
     quote: "도달하지 못한 정점은 거리와 이전 정점을 `-1`로 둔다."
 - id: ch12-e04
@@ -143,7 +143,7 @@
     }
   choices: ["1", "2", "3"]
   answer: 1
-  explanation: "0에서 1, 1에서 2로 한 단계씩 이동해 목적지 거리는 2다."
+  explanation: "0에서 1, 1에서 2로 한 단계씩 이동해 목적지 거리는 2다. 1은 중간 장소까지의 거리이고, 3은 지나는 장소의 수다."
   source:
     quote: "`distance[v]`는 출발지에서 정점 `v`까지 통로 수이고"
 - id: ch12-e05
@@ -155,13 +155,13 @@
   prompt: "출발지와 목적지가 같을 때 경로의 거리는?"
   choices: ["0", "1", "경로 없음"]
   answer: 0
-  explanation: "통로를 지나지 않으므로 거리는 0이고 경로에는 그 장소 하나만 포함된다."
+  explanation: "통로를 지나지 않으므로 거리는 0이고 경로에는 그 장소 하나만 포함된다. 1은 바로 이웃한 장소까지의 거리다. 출발지에는 이미 도착해 있으므로 경로가 없는 것도 아니다."
   source:
     quote: "따라서 출발지와 목적지가 같을 때는 거리 0, 경로에 장소 하나만 나온다."
 - id: ch12-e06
   rev: 1
   placement: end
-  section: '12-6'
+  section: '12-5'
   objective: 4
   type: blank
   prompt: "인접 리스트 BFS의 시간 복잡도를 적는다."
@@ -183,7 +183,7 @@
 - id: ch12-e08
   rev: 1
   placement: end
-  section: '12-6'
+  section: '12-5'
   objective: 4
   type: blank
   prompt: "BFS 최단 경로에서 정점 수에 비례하는 추가 공간 복잡도를 적는다."

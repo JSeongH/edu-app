@@ -21,15 +21,16 @@ static int add_edge(Graph *g, int a, int b)
     return 1;
 }
 
-static void shortest_paths(const Graph *g, int start, int distance[], int previous[])
+/* closed는 들어갈 수 없는 장소 번호다. 닫힌 장소가 없으면 -1이다. */
+static void shortest_paths(const Graph *g, int start, int closed, int distance[], int previous[])
 {
-    int queue[VERTEX_COUNT];
-    int front = 0, back = 0;
     for (int i = 0; i < VERTEX_COUNT; ++i) {
         distance[i] = -1;
         previous[i] = -1;
     }
-    if (start < 0 || start >= VERTEX_COUNT) return;
+    if (start < 0 || start >= VERTEX_COUNT || start == closed) return;
+    int queue[VERTEX_COUNT];
+    int front = 0, back = 0;
     distance[start] = 0;
     previous[start] = start;
     queue[back++] = start;
@@ -37,13 +38,22 @@ static void shortest_paths(const Graph *g, int start, int distance[], int previo
         int v = queue[front++];
         for (int e = g->head[v]; e != -1; e = g->edges[e].next) {
             int to = g->edges[e].to;
-            if (distance[to] == -1) {
+            if (to != closed && distance[to] == -1) {
                 distance[to] = distance[v] + 1;
                 previous[to] = v;
                 queue[back++] = to;
             }
         }
     }
+}
+
+static int count_within(const int distance[], int limit)
+{
+    int count = 0;
+    for (int i = 0; i < VERTEX_COUNT; ++i) {
+        if (distance[i] != -1 && distance[i] <= limit) ++count;
+    }
+    return count;
 }
 
 static int make_route(int start, int goal, const int previous[], int route[])
@@ -63,23 +73,33 @@ static int make_route(int start, int goal, const int previous[], int route[])
     return count;
 }
 
-int main(void)
+static void show(const Graph *g, const char *label, int start, int goal, int closed)
 {
     const char *names[VERTEX_COUNT] = {"Gate", "Library", "Cafe", "Lab", "Dorm", "Gym"};
-    Graph g;
     int distance[VERTEX_COUNT], previous[VERTEX_COUNT], route[VERTEX_COUNT];
-    const int start = 0, goal = 4;
+    shortest_paths(g, start, closed, distance, previous);
+    int count = make_route(start, goal, previous, route);
+    if (count == 0) {
+        printf("%s: no route\n", label);
+        return;
+    }
+    printf("%s: distance=%d route=", label, distance[goal]);
+    for (int i = 0; i < count; ++i) printf("%s%s", i == 0 ? "" : "->", names[route[i]]);
+    putchar('\n');
+}
+
+int main(void)
+{
+    Graph g;
+    int distance[VERTEX_COUNT], previous[VERTEX_COUNT];
     init_graph(&g);
     if (!add_edge(&g, 0, 1) || !add_edge(&g, 0, 2) || !add_edge(&g, 1, 3) ||
         !add_edge(&g, 2, 3) || !add_edge(&g, 3, 4) || !add_edge(&g, 2, 5)) return 1;
-    shortest_paths(&g, start, distance, previous);
-    int count = make_route(start, goal, previous, route);
-    if (count == 0) {
-        puts("no route");
-        return 0;
-    }
-    printf("distance=%d route=", distance[goal]);
-    for (int i = 0; i < count; ++i) printf("%s%s", i == 0 ? "" : "->", names[route[i]]);
-    putchar('\n');
+    show(&g, "open", 0, 4, -1);
+    show(&g, "Cafe closed", 0, 4, 2);
+    show(&g, "Lab closed", 0, 4, 3);
+    show(&g, "same place", 0, 0, -1);
+    shortest_paths(&g, 0, -1, distance, previous);
+    printf("within 1: %d places\n", count_within(distance, 1));
     return 0;
 }

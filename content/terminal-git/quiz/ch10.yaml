@@ -7,7 +7,7 @@
   prompt: "새 연습 저장소에서 파일을 바꾸기 전에 가장 먼저 확인할 것은 무엇인가?"
   choices: ["현재 위치와 폴더 이름", "원격 브랜치 수", "병합 전략"]
   answer: 0
-  explanation: "올바른 연습 폴더에서 작업하는지 먼저 확인한다."
+  explanation: "위치와 폴더 이름을 먼저 확인해야 다른 프로젝트를 건드리지 않는다. 원격 브랜치 수는 로컬 실습에 필요 없고, 병합 전략은 브랜치를 합칠 때 살핀다."
   source:
     quote: "`pwd`와 `git status`로 위치를 확인한다."
 - id: ch10-i02
@@ -19,7 +19,7 @@
   prompt: "커밋하기 전에 스테이징한 문서 내용을 확인하는 명령은 무엇인가?"
   choices: ["git remote -v", "git diff --staged", "git init"]
   answer: 1
-  explanation: "스테이징된 diff를 읽고 커밋 내용을 확인한다."
+  explanation: "git diff --staged가 커밋에 들어갈 내용을 보여 준다. git remote -v는 원격 주소를 보이고, git init은 저장소를 만든다."
   source:
     quote: "`git diff --staged`로 커밋에 들어갈 내용을 확인한다."
 - id: ch10-i03
@@ -53,18 +53,18 @@
   prompt: "연습 폴더 이름이 이미 있을 때 어떻게 하는가?"
   choices: ["안의 파일을 모두 지운다", "그대로 초기화한다", "새 이름을 정하고 다시 확인한다"]
   answer: 2
-  explanation: "기존 폴더의 내용을 건드리지 않도록 다른 이름으로 연습 폴더를 만든다."
+  explanation: "다른 이름을 쓰면 기존 내용을 건드리지 않는다. 안의 파일을 지우면 필요한 자료를 잃을 수 있고, 그대로 초기화하면 다른 프로젝트가 저장소에 섞인다."
   source:
     quote: "폴더가 이미 있다면 새 이름을 정하고 다시 확인한다."
 - id: ch10-e02
-  rev: 2
+  rev: 3
   placement: end
   section: '10-1'
   objective: 1
   type: blank
-  prompt: "현재 작업 중인 브랜치 이름을 확인하는 명령을 적는다."
+  prompt: "현재 브랜치의 이름만 한 줄로 출력하는 `git branch` 명령을 옵션까지 적는다."
   answer: ["git branch --show-current"]
-  explanation: "git branch --show-current는 현재 체크아웃된 브랜치 이름을 출력한다."
+  explanation: "git branch --show-current는 현재 브랜치 이름만 출력한다. 옵션 없는 git branch는 모든 로컬 브랜치를 보여 준다."
   source:
     quote: "`git branch --show-current`가 main을 출력하는지 확인한다."
 - id: ch10-e03
@@ -76,7 +76,7 @@
   prompt: "기능 브랜치에서 예상하지 못한 파일 변경이 발견되면 어떻게 하는가?"
   choices: ["원인을 확인하고 의도한 변경만 남긴다", "모두 함께 커밋한다", "바로 push한다"]
   answer: 0
-  explanation: "목적과 관계없는 변경은 커밋하지 않도록 diff에서 범위를 확인한다."
+  explanation: "원인을 확인하고 목적에 맞는 변경만 남긴다. 모두 함께 커밋하면 커밋의 목적이 흐려지고, 바로 push하면 확인하지 않은 변경이 공유된다."
   source:
     quote: "이번 변경 목적과 관계없는 파일이 보이면 커밋하지 않는다."
 - id: ch10-e04
@@ -99,18 +99,18 @@
   prompt: "기능 브랜치를 병합하기 전에 어디에 있어야 하는가?"
   choices: ["기능 브랜치만", "변경을 받을 기본 브랜치", "임의의 다른 저장소"]
   answer: 1
-  explanation: "git merge를 실행한 현재 브랜치가 병합 결과를 받는다."
+  explanation: "병합 결과는 git merge를 실행한 브랜치에 들어가므로, 변경을 받을 기본 브랜치에 있어야 한다. 기능 브랜치에서 실행하면 기본 브랜치는 바뀌지 않고, 다른 저장소에는 합칠 브랜치가 없다."
   source:
     quote: "작업 트리가 깨끗한지 확인하고 기본 브랜치가 `main`인 연습 저장소에서 main으로 이동한다."
 - id: ch10-e06
-  rev: 1
+  rev: 2
   placement: end
   section: '10-3'
   objective: 3
   type: ox
-  prompt: "기본 브랜치 이름이 main이 아니면 예제에서 실제 이름을 사용한다."
+  prompt: "기본 브랜치 이름이 `main`이 아닌 저장소에서는 `git switch main` 대신 실제 기본 브랜치 이름을 써야 한다."
   answer: true
-  explanation: "저장소의 기본 브랜치 이름은 main과 다를 수 있다."
+  explanation: "없는 브랜치 이름을 쓰면 git switch가 실패한다. git branch로 실제 이름을 확인하고 그 이름으로 이동한다."
   source:
     quote: "다른 저장소에서 실습해 기본 브랜치가 다르면 그 이름으로 이동한 뒤, 기능 브랜치 이름이 정확한지 확인한다."
 - id: ch10-e07
@@ -122,18 +122,18 @@
   prompt: "원격 저장소로 공유하기 전에 점검할 항목은 무엇인가?"
   choices: ["터미널 색상", "화면 글꼴", "비밀번호나 토큰이 포함됐는지"]
   answer: 2
-  explanation: "비밀값이 커밋에 포함되지 않았는지 확인한 뒤 공유한다."
+  explanation: "공유한 비밀값은 다른 사람이 볼 수 있고 이력에도 남는다. 터미널 색상과 글꼴은 내 화면의 설정일 뿐 저장소에 들어가지 않는다."
   source:
     quote: "비밀번호, 토큰, 개인 키가 파일이나 커밋에 들어 있지 않은가?"
 - id: ch10-e08
-  rev: 2
+  rev: 3
   placement: end
-  section: '10-4'
-  objective: 3
+  section: '10-3'
+  objective: 2
   type: mcq
-  prompt: "이 과정에서 원격 저장소가 없을 때 종합 실습은 어디까지 할 수 있는가?"
-  choices: ["로컬 병합까지", "실습을 시작할 수 없음", "push 단계만"]
+  prompt: "종합 실습에서 `git merge docs/usage`가 `Fast-forward`로 끝난 까닭은 무엇인가?"
+  choices: ["main에 그사이 새 커밋이 없었다", "docs/usage에 커밋이 없었다", "두 브랜치의 충돌을 해결했다"]
   answer: 0
-  explanation: "원격 공유는 선택 사항이며 로컬 병합까지 진행할 수 있다."
+  explanation: "main이 그대로였으므로 가리키는 위치만 docs/usage의 마지막 커밋으로 옮겼다. docs/usage에는 커밋이 하나 있었고, 같은 부분을 다르게 고치지 않아 충돌도 없었다."
   source:
-    quote: "아직 원격이 없으면 이 시점에서 실습을 마쳐도 된다."
+    quote: "`main`에는 그사이 새 커밋이 없으므로 결과에 `Fast-forward`가 나온다."
