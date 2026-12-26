@@ -1,0 +1,299 @@
+- id: ch15-i01
+  rev: 1
+  placement: inline
+  section: '15-1'
+  objective: 1
+  type: predict
+  prompt: "부모 배열을 따라 원소 5의 대표 원소를 찾는다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int parent[] = {0, 0, 1, 3, 3, 4};
+        int x = 5, steps = 0;
+        while (parent[x] != x) {
+            x = parent[x];
+            ++steps;
+        }
+        printf("%d %d\n", x, steps);
+        return 0;
+    }
+  choices: ["4 1", "3 2", "0 3"]
+  answer: 1
+  explanation: "5의 부모는 4, 4의 부모는 3이고 3은 자기 자신을 가리키므로 루트다. 두 번 올라가 3에 닿는다. `4 1`은 바로 위 부모에서 멈춘 값이고, 0은 다른 집합 `{0, 1, 2}`의 루트다."
+  source:
+    quote: "`parent[x]`는 `x`의 부모이고, 자기 자신을 부모로 가리키는 원소가 루트이자 대표 원소다."
+- id: ch15-i02
+  rev: 1
+  placement: inline
+  section: '15-2'
+  objective: 2
+  type: predict
+  prompt: "경로 압축을 하는 `find(4)`를 한 번 부른 뒤 부모 배열을 출력한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int parent[] = {1, 2, 3, 3, 2};
+    int find(int x)
+    {
+        if (parent[x] == x) return x;
+        return parent[x] = find(parent[x]);
+    }
+    int main(void)
+    {
+        find(4);
+        for (int i = 0; i < 5; ++i) printf("%d ", parent[i]);
+        putchar('\n');
+        return 0;
+    }
+  choices: ["1 2 3 3 3", "3 3 3 3 3", "1 2 3 3 2"]
+  answer: 0
+  explanation: "`find(4)`는 4 → 2 → 3을 지나므로 그 경로의 4만 루트 3을 바로 가리키게 바뀐다. 2는 원래 3을 가리켰다. 0과 1은 경로에 없어 그대로다. 모두 3이 되려면 `find(0)`도 불러야 하고, `1 2 3 3 2`는 압축하지 않은 처음 상태다."
+  source:
+    quote: "경로 압축(path compression)은 찾기를 하면서 지나온 원소들이 루트를 바로 가리키게 바꾸는 방법이다."
+- id: ch15-i03
+  rev: 1
+  placement: inline
+  section: '15-3'
+  objective: 3
+  type: ox
+  prompt: "방향 그래프에서도 간선의 양 끝이 이미 같은 집합이면 방향을 따라 도는 사이클이 있다고 판정할 수 있다."
+  answer: false
+  explanation: "유니온 파인드는 방향을 기록하지 않는다. 0 → 1, 0 → 2, 1 → 2에서 1 → 2를 볼 때 1과 2는 같은 집합이지만 방향을 따라 도는 사이클은 없다. 방향 그래프는 위상 정렬로 판정한다."
+  source:
+    quote: "방향 그래프에서는 양 끝이 같은 집합이어도 방향을 따라 돌아오는 길이 없을 수 있다."
+- id: ch15-i04
+  rev: 1
+  placement: inline
+  section: '15-4'
+  objective: 4
+  type: blank
+  prompt: "정점 0~3과 간선 0—1(1), 1—2(2), 0—2(2), 1—3(4), 2—3(5)가 있는 그래프의 최소 신장 트리 가중치 합을 정수로 적는다."
+  answer: ["7"]
+  explanation: "가벼운 순서로 0—1(1)을 고르고, 가중치 2인 두 간선 가운데 먼저 보는 하나를 고른다. 나머지 하나는 사이클을 만들어 건너뛴다. 이어 1—3(4)을 고르면 간선 3개로 모든 정점이 이어져 1 + 2 + 4 = 7이다."
+  source:
+    quote: "크루스칼 알고리즘(Kruskal's algorithm)은 간선을 가중치 오름차순으로 정렬한 뒤, 앞에서부터 사이클을 만들지 않는 간선만 고른다."
+- id: ch15-i05
+  rev: 1
+  placement: inline
+  section: '15-5'
+  objective: 5
+  type: mcq
+  prompt: "정점이 2,000개이고 거의 모든 정점 쌍에 간선이 있는 그래프의 최소 신장 트리를 구한다. 연산 수가 가장 적은 방법은 무엇인가?"
+  choices: ["간선 약 200만 개를 정렬하는 크루스칼", "시작 정점에서 BFS로 만든 트리", "인접 행렬과 배열을 쓰는 $O(V^2)$ 프림"]
+  answer: 2
+  explanation: "$V^2 = 4 \\times 10^6$이고, 간선 약 $2 \\times 10^6$개를 정렬하는 크루스칼은 $E \\log E$가 약 $4 \\times 10^7$이라 조밀한 그래프에서는 프림이 유리하다. BFS 트리는 가중치를 보지 않으므로 최소 신장 트리가 아니다."
+  source:
+    quote: "정점 수가 수천이고 거의 모든 정점 쌍에 간선이 있으면 $O(V^2)$ 프림이 정렬보다 유리하다."
+- id: ch15-i06
+  rev: 1
+  placement: inline
+  section: '15-2'
+  objective: 2
+  type: ox
+  prompt: "랭크 기준 합치기에서는 두 루트의 랭크가 같을 때만 새 루트의 랭크를 1 올린다."
+  answer: true
+  explanation: "랭크가 다르면 낮은 쪽을 높은 쪽 아래에 붙여도 높은 쪽 트리의 높이 상한이 그대로다. 같을 때 한쪽을 다른 쪽 아래에 붙이면 높이가 하나 늘 수 있어 랭크를 올린다."
+  source:
+    quote: "랭크가 낮은 루트를 높은 루트 아래에 붙이고, 두 랭크가 같을 때만 새 루트의 랭크를 1 올린다."
+- id: ch15-e01
+  rev: 1
+  placement: end
+  section: '15-1'
+  objective: 1
+  type: mcq
+  prompt: "원소 0부터 $n - 1$까지를 각각 혼자인 집합으로 시작할 때 부모 배열을 어떻게 초기화하는가?"
+  choices: ["모든 원소가 0을 가리키게 한다: `parent[i] = 0`", "모든 원소가 자기 자신을 가리키게 한다: `parent[i] = i`", "다음 원소를 가리키게 한다: `parent[i] = i + 1`"]
+  answer: 1
+  explanation: "자기 자신을 가리키는 원소가 루트이므로 모두 자기 자신을 가리키면 원소마다 혼자인 집합이 된다. 모두 0을 가리키면 처음부터 한 집합이고, `i + 1`을 가리키면 한 줄로 이어진 하나의 집합이 되며 마지막 원소는 배열 밖을 가리킨다."
+  source:
+    quote: "처음에는 모든 원소가 혼자인 집합이므로 `parent[i] = i`다."
+- id: ch15-e02
+  rev: 1
+  placement: end
+  section: '15-2'
+  objective: 2
+  type: blank
+  prompt: "크기 기준 합치기만 쓸 때, 원소가 1,024개인 집합에서 어떤 원소의 깊이도 넘지 않는 값 $\\log_2 n$을 정수로 적는다."
+  answer: ["10"]
+  explanation: "원소가 한 단계 깊어질 때마다 그 원소가 속한 집합의 크기가 두 배 이상이 되므로, 깊이 $d$인 원소의 집합에는 $2^d$개 이상의 원소가 있다. $2^{10} = 1{,}024$이므로 깊이는 10을 넘지 않는다."
+  source:
+    quote: "원소 하나가 더 깊어질 때마다 그 원소가 속한 집합의 크기가 두 배 이상이 되므로, 어떤 원소의 깊이도 $\\log_2 n$을 넘지 않는다."
+- id: ch15-e03
+  rev: 1
+  placement: end
+  section: '15-2'
+  objective: 2
+  type: predict
+  prompt: "경로 압축과 크기 기준 합치기로 네 번 합친 뒤 부모 배열을 출력한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int parent[5] = {0, 1, 2, 3, 4}, size[5] = {1, 1, 1, 1, 1};
+    int find(int x)
+    {
+        if (parent[x] == x) return x;
+        return parent[x] = find(parent[x]);
+    }
+    void unite(int a, int b)
+    {
+        a = find(a);
+        b = find(b);
+        if (a == b) return;
+        if (size[a] < size[b]) { int t = a; a = b; b = t; }
+        parent[b] = a;
+        size[a] += size[b];
+    }
+    int main(void)
+    {
+        unite(0, 1); unite(1, 2); unite(3, 4); unite(4, 0);
+        for (int i = 0; i < 5; ++i) printf("%d ", parent[i]);
+        putchar('\n');
+        return 0;
+    }
+  choices: ["3 0 0 3 3", "0 0 0 0 0", "0 0 0 0 3"]
+  answer: 2
+  explanation: "`{0, 1, 2}`(크기 3)와 `{3, 4}`(크기 2)를 합칠 때 작은 쪽 루트 3이 0 아래로 들어간다. 4는 합치기 전에 찾았으므로 여전히 3을 가리킨다. `3 0 0 3 3`은 크기를 보지 않고 0을 3 아래에 붙인 결과이고, `0 0 0 0 0`은 4까지 압축되었다고 본 것이다."
+  source:
+    quote: "크기 기준 합치기(union by size)는 두 트리를 합칠 때 원소가 적은 쪽의 루트를 많은 쪽 루트 아래에 붙이는 방법이다."
+- id: ch15-e04
+  rev: 1
+  placement: end
+  section: '15-5'
+  objective: 3
+  type: mcq
+  prompt: "두 원소가 같은 집합인지 `parent[a] == parent[b]`로 판정하면 어떤 문제가 생기는가?"
+  choices: ["루트가 아닌 부모를 비교하므로 같은 집합인데 다르다고 판정할 수 있다", "항상 옳지만 `find`보다 느리다", "경로 압축을 한 번이라도 했다면 항상 옳다"]
+  answer: 0
+  explanation: "트리의 깊이가 2 이상이면 같은 집합의 두 원소도 부모가 다를 수 있다. 경로 압축은 찾기로 지나간 원소만 바꾸므로 모든 원소가 루트를 가리킨다는 보장이 없다. 그래서 `find(a) == find(b)`로 루트를 비교한다."
+  source:
+    quote: "`parent[a] == parent[b]`는 같은 집합인지 판정하지 못한다."
+- id: ch15-e05
+  rev: 1
+  placement: end
+  section: '15-3'
+  objective: 3
+  type: predict
+  prompt: "무방향 간선을 차례로 합치며 사이클과 연결 요소를 센다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int parent[5] = {0, 1, 2, 3, 4};
+    int find(int x)
+    {
+        if (parent[x] == x) return x;
+        return parent[x] = find(parent[x]);
+    }
+    int main(void)
+    {
+        const int edges[][2] = {{0, 1}, {2, 3}, {1, 2}, {3, 0}};
+        int cycles = 0, components = 0;
+        for (int i = 0; i < 4; ++i) {
+            int a = find(edges[i][0]), b = find(edges[i][1]);
+            if (a == b) ++cycles;
+            else parent[b] = a;
+        }
+        for (int v = 0; v < 5; ++v) if (find(v) == v) ++components;
+        printf("cycles=%d components=%d\n", cycles, components);
+        return 0;
+    }
+  choices: ["cycles=1 components=2", "cycles=0 components=2", "cycles=1 components=1"]
+  answer: 0
+  explanation: "앞의 세 간선으로 0, 1, 2, 3이 한 집합이 되고, 3—0은 양 끝이 이미 같은 집합이라 사이클이다. 간선이 없는 4는 혼자 남아 연결 요소는 2개다. 사이클을 놓치면 `cycles=0`, 정점 4를 잊으면 `components=1`이 된다."
+  source:
+    quote: "모든 간선을 처리한 뒤 루트의 수, 즉 `find(v) == v`인 정점의 수가 연결 요소의 수다."
+- id: ch15-e06
+  rev: 1
+  placement: end
+  section: '15-4'
+  objective: 4
+  type: ox
+  prompt: "정점이 $V$개인 연결 그래프의 신장 트리는 간선이 정확히 $V - 1$개다."
+  answer: true
+  explanation: "모든 정점을 잇고 사이클이 없는 그래프는 트리이고, 정점 $V$개인 트리의 간선은 $V - 1$개다. 그래서 크루스칼은 간선을 $V - 1$개 고르면 멈춘다."
+  source:
+    quote: "정점이 $V$개면 신장 트리의 간선은 정확히 $V - 1$개다."
+- id: ch15-e07
+  rev: 1
+  placement: end
+  section: '15-4'
+  objective: 4
+  type: mcq
+  prompt: "크루스칼 알고리즘이 간선을 모두 본 뒤 고른 간선이 $V - 1$개보다 적었다. 무엇을 뜻하는가?"
+  choices: ["간선 가중치에 음수가 있다", "비교 함수가 같은 가중치의 순서를 정하지 않았다", "그래프가 연결되어 있지 않다"]
+  answer: 2
+  explanation: "연결 그래프라면 사이클 없이 고를 수 있는 간선이 반드시 $V - 1$개 있다. 음수 가중치가 있어도 크루스칼은 그대로 동작하고, 같은 가중치의 순서는 어느 MST가 나오는지만 바꿀 뿐 고르는 간선 수는 바꾸지 않는다."
+  source:
+    quote: "고른 간선이 $V - 1$개보다 적게 끝나면 그래프가 연결되어 있지 않아 신장 트리가 없다."
+- id: ch15-e08
+  rev: 1
+  placement: end
+  section: '15-4'
+  objective: 4
+  type: predict
+  prompt: "크루스칼 알고리즘으로 최소 신장 트리의 가중치 합을 구한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    #include <stdlib.h>
+    typedef struct { int a, b, w; } Edge;
+    int parent[4] = {0, 1, 2, 3};
+    int find(int x)
+    {
+        if (parent[x] == x) return x;
+        return parent[x] = find(parent[x]);
+    }
+    int by_weight(const void *p, const void *q)
+    {
+        const Edge *x = p, *y = q;
+        return (x->w > y->w) - (x->w < y->w);
+    }
+    int main(void)
+    {
+        Edge e[] = {{0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {2, 3, 7}, {1, 3, 6}};
+        qsort(e, 5, sizeof e[0], by_weight);
+        int total = 0;
+        for (int i = 0; i < 5; ++i) {
+            int a = find(e[i].a), b = find(e[i].b);
+            if (a == b) continue;
+            parent[b] = a;
+            total += e[i].w;
+        }
+        printf("total=%d\n", total);
+        return 0;
+    }
+  choices: ["total=12", "total=13", "total=25"]
+  answer: 1
+  explanation: "정렬하면 1—2(3), 0—2(4), 0—1(5), 1—3(6), 2—3(7)이다. 1—2와 0—2를 고른 뒤 0—1은 사이클이라 건너뛰고 1—3을 고른다. 3 + 4 + 6 = 13이다. 12는 사이클을 검사하지 않고 가벼운 간선 셋을 더한 값이고, 25는 모든 간선의 합이다."
+  source:
+    quote: "사이클 여부는 15-3처럼 유니온 파인드로 판정한다."
+- id: ch15-e09
+  rev: 1
+  placement: end
+  section: '15-5'
+  objective: 5
+  type: ox
+  prompt: "최소 신장 트리 위에서 두 정점을 잇는 경로는 원래 그래프에서 두 정점 사이의 최단 경로다."
+  answer: false
+  explanation: "최소 신장 트리는 간선 가중치의 총합을 최소로 할 뿐, 각 정점 쌍의 거리를 최소로 하지 않는다. 세 정점이 모두 가중치 2, 2, 3인 간선으로 이어지면 MST는 2, 2 두 간선을 쓰지만, 가중치 3인 간선의 양 끝 사이 MST 경로는 4로 더 길다."
+  source:
+    quote: "MST 위의 두 정점 사이 경로가 그래프의 최단 경로라는 보장은 없다."
+- id: ch15-e10
+  rev: 1
+  placement: end
+  section: '15-2'
+  objective: 2
+  type: mcq
+  prompt: "경로 압축과 크기 기준 합치기를 함께 쓸 때, 원소 $n$개에 연산을 $m$번 하는 전체 비용은 무엇인가?"
+  choices: ["연산마다 $O(n)$이라 $O(mn)$", "$O(m \\, \\alpha(n))$", "$O(m \\log^2 n)$"]
+  answer: 1
+  explanation: "두 개선을 함께 쓰면 연산 $m$번에 $O(m \\, \\alpha(n))$이고, $\\alpha(n)$은 실제로 4를 넘지 않는다. $O(mn)$은 개선이 없을 때의 최악이다. $O(m \\log^2 n)$은 이 장에서 다룬 어떤 조합의 비용도 아니며, 합치기만 개선해도 연산마다 $O(\\log n)$이다."
+  source:
+    quote: "$\\alpha(n)$은 아커만 함수의 역함수로, 매우 느리게 자란다."
+- id: ch15-e11
+  rev: 1
+  placement: end
+  section: '15-4'
+  objective: 4
+  type: blank
+  prompt: "간선이 $E$개인 그래프에서 크루스칼 알고리즘의 전체 시간 복잡도를 빅오 표기법으로 적는다."
+  answer: ["O(E log E)", "O(E log V)"]
+  explanation: "간선 정렬에 $O(E \\log E)$가 들고 유니온 파인드는 거의 상수 시간이라 정렬이 전체 비용을 정한다. 단순 그래프에서는 $\\log E < 2 \\log V$이므로 $O(E \\log V)$로 적어도 같다."
+  source:
+    quote: "정렬에 $O(E \\log E)$, 유니온 파인드에 $O(E \\, \\alpha(V))$가 들어 전체 시간은 $O(E \\log E)$다."

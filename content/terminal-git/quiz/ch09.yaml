@@ -195,7 +195,7 @@
   source:
     quote: "`-u`는 `--set-upstream`의 짧은 이름이며, 한 번 연결하면 그다음부터는 `git push`만 써도 된다."
 - id: ch09-e12
-  rev: 1
+  rev: 2
   placement: end
   section: '9-5'
   objective: 4
@@ -203,6 +203,6 @@
   prompt: "내 MR이 원격에서 병합됐다. 로컬의 기능 브랜치를 `git branch -d`로 지우기 전에 할 일은?"
   choices: ["`git switch main` 뒤 `git pull --ff-only`로 main을 최신으로 만든다", "`git push --force`로 원격 main을 덮는다", "기능 브랜치에서 `git reset --hard`를 실행한다"]
   answer: 0
-  explanation: "git branch -d는 병합된 브랜치만 지우므로, 병합 결과를 담은 main을 먼저 가져와야 한다. 강제 푸시는 병합된 이력을 덮을 수 있고, reset --hard는 브랜치 정리와 관계없이 변경을 버린다."
+  explanation: "git branch -d는 병합된 브랜치만 지우므로, 병합 결과를 담은 main을 먼저 가져와야 한다. 강제 푸시는 병합된 이력을 덮을 수 있고, reset --hard는 브랜치 정리와 관계없이 변경을 버린다. MR을 스쿼시 병합했다면 main에 같은 커밋이 없어 -d가 거절할 수 있는데, 이때는 MR이 병합된 것을 확인한 뒤 -D로 지운다."
   source:
     quote: "`git branch -d`는 이미 병합된 브랜치만 지운다."

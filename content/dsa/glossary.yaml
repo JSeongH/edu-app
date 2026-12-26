@@ -178,3 +178,66 @@
 - term: 격자
   english: grid
   defined_in: ch12
+- term: 백트래킹
+  english: backtracking
+  defined_in: ch13
+- term: 가지치기
+  english: pruning
+  defined_in: ch13
+- term: 완전 탐색
+  english: exhaustive search
+  defined_in: ch13
+- term: 순열
+  english: permutation
+  defined_in: ch13
+- term: 조합
+  english: combination
+  defined_in: ch13
+- term: 비트마스크
+  english: bitmask
+  defined_in: ch13
+- term: 동적 계획법
+  english: dynamic programming
+  defined_in: ch14
+- term: 부분 문제
+  english: subproblem
+  defined_in: ch14
+- term: 최적 부분 구조
+  english: optimal substructure
+  defined_in: ch14
+- term: 점화식
+  english: recurrence relation
+  defined_in: ch14
+- term: 메모이제이션
+  english: memoization
+  defined_in: ch14
+- term: 하향식
+  english: top-down
+  defined_in: ch14
+- term: 상향식
+  english: bottom-up
+  defined_in: ch14
+- term: 배낭 문제
+  english: knapsack problem
+  defined_in: ch14
+- term: 서로소 집합
+  english: disjoint set
+  defined_in: ch15
+- term: 유니온 파인드
+  english: union-find
+  defined_in: ch15
+- term: 대표 원소
+  english: representative
+  defined_in: ch15
+- term: 경로 압축
+  english: path compression
+  defined_in: ch15
+- term: 크기 기준 합치기
+  english: union by size
+  defined_in: ch15
+- term: 랭크 기준 합치기
+  english: union by rank
+  defined_in: ch15
+- term: 신장 트리
+  english: spanning tree
+  defined_in: ch15

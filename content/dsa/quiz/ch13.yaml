@@ -1,0 +1,263 @@
+- id: ch13-i01
+  rev: 1
+  placement: inline
+  section: '13-1'
+  objective: 1
+  type: blank
+  prompt: "원소가 5개인 배열로 13-1의 `subsets`를 실행한다. 부분집합을 출력하는 맨 아래 호출은 몇 번인지 정수로 적는다."
+  answer: ["32"]
+  explanation: "원소마다 넣는다·넣지 않는다 두 갈래로 나뉘므로 맨 아래 호출은 $2^5 = 32$번이다. 전체 호출 수 $2^6 - 1 = 63$과 헷갈리지 않는다."
+  source:
+    quote: "마지막 깊이 $n$에 이르기 전의 호출은 모두 두 갈래로 나뉘므로, 맨 아래 $2^n = 8$개 호출이 부분집합 하나씩을 출력한다."
+- id: ch13-i02
+  rev: 1
+  placement: inline
+  section: '13-2'
+  objective: 2
+  type: predict
+  prompt: "13-2의 `permute`에서 되돌리는 줄을 뺐다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int used[4], out[3], count;
+    void permute(int depth)
+    {
+        if (depth == 3) { ++count; return; }
+        for (int v = 1; v <= 3; ++v) {
+            if (used[v]) continue;
+            used[v] = 1;
+            out[depth] = v;
+            permute(depth + 1);
+        }
+    }
+    int main(void) { permute(0); printf("%d\n", count); return 0; }
+  choices: ["6", "3", "1"]
+  answer: 2
+  explanation: "첫 순열 1, 2, 3을 만든 뒤 세 수가 모두 사용 중으로 남는다. 돌아온 호출에서 다른 수를 고르려 해도 모두 건너뛰므로 순열은 하나만 세어진다. 6은 `used[v] = 0;`이 있을 때의 $3!$이고, 3은 첫 자리 선택지 수일 뿐 이 코드가 세는 값이 아니다."
+  source:
+    quote: "`permute`에서 `used[v] = 0;`을 빼면 첫 순열 `123`을 만든 뒤 1, 2, 3이 모두 사용 중으로 남아 더는 순열이 나오지 않는다."
+- id: ch13-i03
+  rev: 1
+  placement: inline
+  section: '13-3'
+  objective: 3
+  type: mcq
+  prompt: "부분집합의 합을 구하며 \"합이 목표보다 커지면 더 내려가지 않는다\"는 가지치기를 할 때, 답을 놓치지 않는 배열은 어느 것인가?"
+  choices: ["음수와 양수가 섞인 배열", "0과 음수만 있는 배열", "양수만 있는 배열"]
+  answer: 2
+  explanation: "양수만 있으면 원소를 더 넣을수록 합이 커지기만 하므로, 이미 목표를 넘은 가지에서는 답이 나올 수 없다. 음수가 섞이거나 음수만 있으면 뒤의 원소가 합을 다시 줄여 목표에 맞출 수 있어 답을 놓친다."
+  source:
+    quote: "양수만 있는 배열에서 합이 목표보다 커지면 더 넣어도 합이 줄지 않으므로 멈출 수 있다."
+- id: ch13-i04
+  rev: 1
+  placement: inline
+  section: '13-4'
+  objective: 4
+  type: predict
+  prompt: "비트 연산을 차례로 적용한 뒤 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        unsigned mask = 6u;
+        mask |= 1u << 0;
+        mask &= ~(1u << 2);
+        mask ^= 1u << 3;
+        printf("%u\n", mask);
+        return 0;
+    }
+  choices: ["11", "15", "3"]
+  answer: 0
+  explanation: "6(0110)에 0번 비트를 켜면 7(0111), 2번 비트를 끄면 3(0011), 3번 비트를 뒤집으면 11(1011)이다. 15는 2번 비트를 끄는 줄을 건너뛴 값이고, 3은 마지막 `^=`를 빠뜨린 값이다."
+  source:
+    quote: "| $i$번 원소를 넣거나 뺀다 | `mask ^ (1u << i)` | `0b0111` |"
+- id: ch13-i05
+  rev: 1
+  placement: inline
+  section: '13-4'
+  objective: 4
+  type: ox
+  prompt: "`int`가 32비트인 환경에서 `1 << 31`의 결과는 C 표준이 -2147483648로 정해 둔다."
+  answer: false
+  explanation: "부호 있는 `int`를 시프트한 결과가 `int`로 표현되지 않으면 정의되지 않은 동작이다. 많은 컴파일러에서 그 값이 나오더라도 표준이 보장하지 않으므로 `1u << 31`처럼 부호 없는 값을 시프트한다."
+  source:
+    quote: "부호 있는 `int`를 왼쪽으로 시프트한 결과가 `int`로 표현되지 않으면 정의되지 않은 동작이다."
+- id: ch13-i06
+  rev: 1
+  placement: inline
+  section: '13-5'
+  objective: 5
+  type: mcq
+  prompt: "테스트 케이스가 여러 개인 문제에서 첫 케이스는 맞고 나머지 케이스가 틀린다. 가장 먼저 확인할 것은 무엇인가?"
+  choices: ["재귀 함수에 종료 조건이 있는가", "전역 배열과 개수를 케이스마다 다시 초기화했는가", "부분집합 수를 $2^n$으로 계산했는가"]
+  answer: 1
+  explanation: "첫 케이스의 방문 표시나 개수가 남아 있으면 다음 케이스부터 틀린다. 종료 조건이 없으면 첫 케이스부터 끝나지 않는다. 부분집합 수 $2^n$은 맞는 계산이라 케이스마다 결과가 달라지는 원인이 아니다."
+  source:
+    quote: "전역 배열의 방문 표시, 최댓값, 개수를 케이스마다 다시 초기화하지 않으면 첫 케이스만 맞는다."
+- id: ch13-e01
+  rev: 1
+  placement: end
+  section: '13-1'
+  objective: 1
+  type: mcq
+  prompt: "완전 탐색을 가장 잘 설명한 것은 무엇인가?"
+  choices: ["가능한 경우를 모두 만들어 조건을 확인한다", "정렬된 구간을 절반씩 줄여 가며 찾는다", "지금 가장 좋아 보이는 선택만 따라간다"]
+  answer: 0
+  explanation: "완전 탐색은 빠짐없이 모든 경우를 확인한다. 구간을 절반씩 줄이는 것은 이진 탐색이고, 가장 좋아 보이는 선택만 따라가면 확인하지 않은 경우가 남는다."
+  source:
+    quote: "완전 탐색(exhaustive search)은 가능한 경우를 모두 만들어 조건을 확인하는 방법이다."
+- id: ch13-e02
+  rev: 1
+  placement: end
+  section: '13-2'
+  objective: 2
+  type: blank
+  prompt: "13-2의 `combine`을 `combine(5, 3, 1, 0, out, &count)`로 부르면 `count`는 얼마가 되는지 정수로 적는다."
+  answer: ["10"]
+  explanation: "1부터 5까지에서 순서 없이 3개를 고르는 조합의 수 $\\binom{5}{3} = 10$이다. 순서를 구분하는 $5 \\times 4 \\times 3 = 60$과 다르다."
+  source:
+    quote: "$1$부터 $n$까지에서 $n$개를 늘어놓는 순열은 $n!$개, $r$개를 고르는 조합은 $\\binom{n}{r}$개다."
+- id: ch13-e03
+  rev: 1
+  placement: end
+  section: '13-2'
+  objective: 2
+  type: predict
+  prompt: "조합 코드에서 다음 호출에 `v + 1` 대신 `v`를 넘겼다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int out[2];
+    void combine(int start, int depth)
+    {
+        if (depth == 2) { printf("%d%d ", out[0], out[1]); return; }
+        for (int v = start; v <= 3; ++v) {
+            out[depth] = v;
+            combine(v, depth + 1);
+        }
+    }
+    int main(void) { combine(1, 0); putchar('\n'); return 0; }
+  choices: ["11 12 13 22 23 33", "12 13 23", "11 12 13 21 22 23 31 32 33"]
+  answer: 0
+  explanation: "시작 값이 `v`이면 방금 고른 수를 다시 고를 수 있어 `11`처럼 같은 수가 반복되지만, 앞보다 작은 수는 고르지 않으므로 `21`은 나오지 않는다. `12 13 23`은 `v + 1`을 넘긴 원래 조합이고, 아홉 개짜리는 시작 값 없이 매번 1부터 고른 결과다."
+  source:
+    quote: "다음 호출에 시작 값 `v + 1`을 넘기면 `12`와 `21`이 둘 다 만들어지는 일이 없고, `used` 배열도 필요 없다."
+- id: ch13-e04
+  rev: 1
+  placement: end
+  section: '13-3'
+  objective: 3
+  type: ox
+  prompt: "13-3의 N-Queen 코드는 열과 두 방향 대각선의 사용 여부를 배열에 기록해, 칸마다 충돌을 상수 시간에 확인한다."
+  answer: true
+  explanation: "`column`, `rising`, `falling` 세 배열을 한 번씩 읽으면 충돌 여부가 정해진다. 앞 행의 퀸을 모두 다시 살피면 노드마다 $O(n)$이 더 든다."
+  source:
+    quote: "세 배열로 충돌을 상수 시간에 확인하는 것도 중요하다."
+- id: ch13-e05
+  rev: 1
+  placement: end
+  section: '13-3'
+  objective: 3
+  type: blank
+  prompt: "$n = 8$인 판에서 칸 (row, col) = (2, 3)의 오른쪽 아래 대각선은 13-3 코드의 `falling` 배열에서 몇 번 칸인지 정수로 적는다."
+  answer: ["6"]
+  explanation: "인덱스는 `row - col + n - 1` = 2 - 3 + 8 - 1 = 6이다. `n - 1`을 더하지 않으면 -1이 되어 배열 밖을 가리킨다."
+  source:
+    quote: "음수 인덱스를 피하려고 `row - col + n - 1`을 쓴다."
+- id: ch13-e06
+  rev: 1
+  placement: end
+  section: '13-3'
+  objective: 3
+  type: predict
+  prompt: "$5 \\times 5$ 판의 N-Queen 해의 수를 센다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int n = 5, col[5], d1[9], d2[9];
+    int place(int r)
+    {
+        if (r == n) return 1;
+        int s = 0;
+        for (int c = 0; c < n; ++c) {
+            if (col[c] || d1[r + c] || d2[r - c + n - 1]) continue;
+            col[c] = d1[r + c] = d2[r - c + n - 1] = 1;
+            s += place(r + 1);
+            col[c] = d1[r + c] = d2[r - c + n - 1] = 0;
+        }
+        return s;
+    }
+    int main(void) { printf("%d\n", place(0)); return 0; }
+  choices: ["120", "5", "10"]
+  answer: 2
+  explanation: "열과 두 대각선을 모두 검사하면 해는 10개다. 120은 대각선 검사를 빼서 열만 겹치지 않는 배치, 즉 $5!$개를 모두 센 값이다. 5는 첫 행에 퀸을 놓을 수 있는 칸 수일 뿐이다."
+  source:
+    quote: "`continue` 한 줄이 가지치기다."
+- id: ch13-e07
+  rev: 1
+  placement: end
+  section: '13-4'
+  objective: 4
+  type: mcq
+  prompt: "원소가 20개일 때 0부터 $2^{20} - 1$까지 마스크로 부분집합을 열거한다. 살펴보는 마스크는 대략 몇 개인가?"
+  choices: ["20개", "약 100만 개", "약 10억 개"]
+  answer: 1
+  explanation: "$2^{20} = 1{,}048{,}576$이므로 약 100만 개다. 20개는 원소 수이고, 약 10억 개는 원소가 30개일 때의 $2^{30}$이다."
+  source:
+    quote: "$n = 20$이면 마스크는 약 $10^6$개라 충분히 빠르고, $n = 30$이면 약 $10^9$개라 1-5절의 어림으로 시간 안에 끝나기 어렵다."
+- id: ch13-e08
+  rev: 1
+  placement: end
+  section: '13-4'
+  objective: 4
+  type: predict
+  prompt: "`mask &= mask - 1`을 반복한 횟수를 출력한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        unsigned mask = 45u;
+        int count = 0;
+        while (mask) {
+            mask &= mask - 1;
+            ++count;
+        }
+        printf("%d\n", count);
+        return 0;
+    }
+  choices: ["6", "45", "4"]
+  answer: 2
+  explanation: "45는 2진수로 101101이고, 한 번 반복할 때마다 가장 낮은 켜진 비트가 하나씩 꺼지므로 켜진 비트 수 4가 나온다. 6은 2진수의 자릿수이고, 45는 처음 값이다."
+  source:
+    quote: "켜진 비트 수는 `mask &= mask - 1`을 0이 될 때까지 반복한 횟수로 셀 수 있다."
+- id: ch13-e09
+  rev: 1
+  placement: end
+  section: '13-5'
+  objective: 5
+  type: ox
+  prompt: "$n = 10$인 순열을 모두 만드는 완전 탐색은 경우가 약 360만 개라, 1초에 약 $10^8$번이라는 어림으로 보면 시간 안에 끝날 만하다."
+  answer: true
+  explanation: "$10! = 3{,}628{,}800$은 $10^8$보다 충분히 작다. 순열 하나를 만드는 데 $n$번 정도의 작업이 더 들어도 약 $3.6 \\times 10^7$번이다."
+  source:
+    quote: "$n \\le 10$ 안팎($10! = 3{,}628{,}800$)"
+- id: ch13-e10
+  rev: 1
+  placement: end
+  section: '13-5'
+  objective: 5
+  type: mcq
+  prompt: "크기가 양수인 부분집합 가운데 합이 0인 것을 세야 하는데, 13-1의 탐색을 그대로 써서 센 값이 정답보다 1 크다. 원인은 무엇인가?"
+  choices: ["배열에 음수 원소가 있다", "아무것도 고르지 않은 빈 집합도 합이 0으로 세어졌다", "재귀 호출 뒤에 상태를 되돌리지 않았다"]
+  answer: 1
+  explanation: "13-1의 탐색은 빈 집합도 만들고 그 합은 0이다. 음수가 있는 것은 문제의 조건일 뿐 하나를 더 세는 원인이 아니다. 13-1의 탐색은 `count`로 유효한 범위를 관리해 되돌릴 상태가 없다."
+  source:
+    quote: "목표 합이 0이면 빈 집합 때문에 답이 1 커진다."
+- id: ch13-e11
+  rev: 1
+  placement: end
+  section: '13-1'
+  objective: 1
+  type: ox
+  prompt: "13-1의 `subsets`는 넣지 않는 쪽 호출 전에 `chosen[count]`를 0으로 지워야 출력이 맞다."
+  answer: false
+  explanation: "`count`를 늘리지 않았으므로 그 칸은 유효한 범위 밖이다. 다음에 넣는 원소가 덮어쓰고, 출력은 `count`까지만 읽는다."
+  source:
+    quote: "넣지 않는 쪽 호출에서는 `chosen[count]`에 들어 있던 값을 지우지 않는다."
