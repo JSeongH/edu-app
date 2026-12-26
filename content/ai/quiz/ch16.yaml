@@ -294,6 +294,45 @@
     quote: 토크나이저가 다른 두 모델의 퍼플렉시티는 그대로 비교할 수 없다.
   docs: https://huggingface.co/docs/transformers/perplexity
 
+- id: ch16-i15
+  rev: 1
+  placement: inline
+  section: 16-10
+  objective: 8
+  type: predict
+  difficulty: 2
+  prompt: 지수 백오프에서 i번째 재시도(0부터)의 대기 상한을 `min(30, 1 × 2^i)`초로 정하고 재시도를 7번까지 한다. 아래 코드의 출력은?
+  code: |
+    caps = [min(30.0, 1.0 * 2 ** i) for i in range(7)]
+    print(caps[-3:], sum(caps))
+  choices:
+  - '[16.0, 32.0, 64.0] 127.0'
+  - '[30.0, 30.0, 30.0] 120.0'
+  - '[16.0, 30.0, 30.0] 91.0'
+  - '[4.0, 8.0, 16.0] 31.0'
+  answer: 2
+  explanation: |
+    i = 0~6이면 2^i는 1, 2, 4, 8, 16, 32, 64이고, 30초 최댓값에 걸려 상한은 1, 2, 4, 8, 16, 30, 30이 된다. 마지막 셋은 [16.0, 30.0, 30.0]이고 합은 91.0이다. 최댓값을 두면 재시도를 다 써도 최악의 대기 시간이 정해진다.
+    오답 해설: [16.0, 32.0, 64.0] 127.0은 `min(30, …)`의 최댓값을 빼먹은 값이다. [30.0, 30.0, 30.0] 120.0은 지수를 1부터 세어 2^1~2^7을 쓴 값이다. [4.0, 8.0, 16.0] 31.0은 재시도를 5번(i = 0~4)만 한 값이다.
+  source:
+    quote: 상한은 1, 2, 4, 8, 16초로 두 배씩 늘다가 30초에서 멈춘다.
+
+- id: ch16-i16
+  rev: 1
+  placement: inline
+  section: 16-10
+  objective: 8
+  type: ox
+  difficulty: 2
+  prompt: 호스팅 API의 프롬프트 캐싱을 쓰려고, 시스템 지침 맨 앞에 요청 시각을 한 줄 적고 그 뒤에 수천 토큰짜리 상담 지침을 두었다. 요청마다 시각이 바뀌므로, 이 앞부분은 거의 매번 캐시에서 읽히지 않는다.
+  answer: true
+  explanation: |
+    프롬프트 캐싱은 앞부분이 글자 하나까지 같을 때만 맞는다. 맨 앞 줄의 시각이 바뀌면 그 뒤의 지침이 같아도 앞부분 전체가 달라져 캐시를 다시 쓰게 된다. 고정된 지침을 앞에, 시각이나 질문처럼 바뀌는 내용을 뒤에 두고, `cache_read_input_tokens`가 0보다 큰지로 효과를 확인한다.
+    오답 해설: 거짓이라고 고르면 캐시가 앞부분의 일부만 같아도 맞는다고 본 것이다. 캐시는 처음부터 이어지는 같은 앞부분을 다시 쓰므로, 맨 앞이 달라지면 뒤에 같은 내용이 있어도 쓸 수 없다.
+  source:
+    quote: 캐시는 **앞부분이 글자 하나까지 같을 때만** 맞는다.
+  docs: https://platform.claude.com/docs/en/build-with-claude/prompt-caching
+
 - id: ch16-e01
   rev: 2
   placement: end
@@ -510,3 +549,18 @@
     오답 해설: `do_sample`의 기본값 `True`가 남은 채 `temperature=0.0`을 주면 `ValueError`가 난다. `top_p=1.0`은 top-p만 끌 뿐 샘플링은 그대로라, 시드가 없으면 실행마다 결과가 달라질 수 있다. 낮은 온도와 작은 top-p는 다양성을 줄이지만 여전히 샘플링이라 같은 결과가 보장되지 않는다.
   source:
     quote: 그리디(`do_sample=False`)와 기본값 무력화(`repetition_penalty=1.0` 등)를 명시
+
+- id: ch16-e12
+  rev: 1
+  placement: end
+  section: 16-6
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: '다음 토큰 확률이 [0.50, 0.30, 0.10, 0.06, 0.04]인 분포에 min-p = 0.1을 적용한다. 남는 후보는 몇 개인가? (숫자만)'
+  answer: ["4", "4개"]
+  explanation: |
+    min-p의 문턱은 `min_p × (1등 확률)` = 0.1 × 0.50 = 0.05다. 0.05 이상인 0.50, 0.30, 0.10, 0.06이 남고 0.04만 빠지므로 4개다. 1등 확률이 더 컸다면 문턱이 높아져 더 적게 남는다.
+    오답 해설: 문턱을 1등 확률과 상관없이 0.1로 보면 0.10 이상인 3개라고 답하게 된다. top-p처럼 누적 확률로 자르는 규칙과도 다르다.
+  source:
+    quote: 확률이 `min_p × (1등 확률)` 이상인 토큰만 남긴다.

@@ -214,15 +214,15 @@
     quote: '`pip install pillow` → `import PIL`'
 
 - id: ch00-e04
-  rev: 1
+  rev: 2
   placement: end
   section: 0-4
   objective: 4
   type: ox
   difficulty: 2
-  prompt: '`sys.prefix`와 `sys.base_prefix`가 같으면 venv 안에서 실행 중이다.'
-  answer: false
-  explanation: '둘이 **다르면** venv 안에서 실행 중이다. `sys.prefix`는 지금 파이썬의 환경 폴더, `sys.base_prefix`는 원래 설치된 파이썬 폴더다.
+  prompt: '`sys.prefix`와 `sys.base_prefix`가 다르면 venv 안에서 실행 중이다.'
+  answer: true
+  explanation: '`sys.prefix`는 지금 파이썬의 환경 폴더, `sys.base_prefix`는 원래 설치된 파이썬 폴더다. venv를 켜면 `sys.prefix`만 venv 폴더로 바뀌므로 둘이 달라진다. 둘이 같으면 venv 밖의 원래 파이썬으로 실행 중이다.
 
     '
   source:

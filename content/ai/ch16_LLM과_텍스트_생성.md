@@ -401,6 +401,24 @@ print(f"불러오기 {time.perf_counter() - t0:.1f}초")
 
 캐시에서 읽으면 몇 초 안에 끝난다. 처음 실행할 때는 경고 문구가 몇 줄 나올 수 있는데, 이 장의 코드는 그대로 실행된다.
 
+**현행 모델과의 차이.** 이 장은 결과를 다시 얻을 수 있게 Qwen2.5-0.5B-Instruct와 transformers 4.57.6으로 고정한다. 그 뒤에 나온 같은 계열 모델은 다음이 다르다(각 모델 카드 기준).
+
+| | Qwen2.5-0.5B-Instruct(이 장) | Qwen3-0.6B | Qwen3.5-0.8B |
+|---|---|---|---|
+| 문맥 길이 | 32,768토큰 | 32,768토큰 | 262,144토큰 |
+| 사고 모드 | 없음 | 기본으로 켜짐. 답 앞에 `<think>…</think>`로 추론 과정을 먼저 쓴다. `apply_chat_template(…, enable_thinking=False)`로 끈다 | 기본은 꺼짐. 켜려면 템플릿 인자 `enable_thinking=True`를 준다. Qwen3의 `/think`·`/no_think` 전환 문구는 공식 지원하지 않는다 |
+| 입력 | 글 | 글 | 글·이미지·영상 |
+| 구조 | 14장 블록 계열(16-3절 심화 읽기) | 같은 계열 | 길이에 비례하는 비용의 선형 어텐션 계열 층(Gated DeltaNet) 3개마다 어텐션 층 1개를 두는 혼합 구조(14-13절의 긴 시퀀스 대안과 같은 방향) |
+| transformers | 4.57.6에서 실행 확인 | 4.51.0 이상 필요 | 카드가 최신 판을 요구한다. 4.57.6에서는 확인하지 않았다 |
+
+사고 모드(thinking mode)는 최종 답 앞에 추론 과정을 길게 생성하는 방식이다. 답이 좋아지는 과제가 있지만 생성 토큰이 늘어 느려지고, 답만 뽑아 쓰려면 `</think>` 뒤만 읽어야 한다. 여러 차례 대화에서는 이전 답의 사고 내용을 빼고 최종 답만 대화 기록에 넣으라고 카드가 안내하며, 모델의 대화 템플릿이 이를 처리한다. 템플릿은 모델마다 다르므로, 새 모델을 쓸 때는 16-8절처럼 `tokenize=False`로 템플릿 문자열을 직접 출력해 확인한다. 이 장의 원리(다음 토큰 확률, 디코딩, 생성 루프, 템플릿)는 새 모델에도 그대로 쓰인다.
+
+**transformers 5.x 메모.** 2026년 1월에 나온 transformers 5.0부터 바뀐 점 가운데 이 교재와 관계있는 것은 셋이다(5.0 출시 안내와 공식 마이그레이션 안내). 이 자료는 4.57.6에 고정되어 있으므로 지금 코드는 그대로 돈다.
+
+- `from_pretrained`의 `dtype` 기본값이 `"auto"`가 되었다. 4.x는 따로 주지 않으면 float32로 올렸지만, 5.x는 모델 설정에 적힌 자료형(Qwen2.5는 bfloat16)으로 올린다. 이 장은 `dtype=torch.float32`를 직접 주므로 두 판에서 같다.
+- `apply_chat_template`이 `tokenize=True`일 때 `input_ids`·`attention_mask`가 든 딕셔너리(`BatchEncoding`)를 돌려준다. 4.x는 `return_dict=True`를 주지 않으면 토큰 ID만 돌려주었다. 16-8절은 `return_dict=True`를 직접 주므로 두 판에서 같다.
+- `from_pretrained(…, load_in_4bit=True)`·`load_in_8bit=True`처럼 양자화를 바로 넘기는 인자가 없어졌다. 18장처럼 `quantization_config=BitsAndBytesConfig(load_in_4bit=True)`로 넘긴다.
+
 ### Qwen 토크나이저로 나눠 보기
 
 토크나이저를 함수처럼 부르면 `input_ids`(토큰 ID 리스트)가 든 결과를 돌려준다. `tok.decode([i])`는 ID 하나를 글로 되돌린다. 16-3절의 리뷰 세 문장을 나눈다.
@@ -759,9 +777,54 @@ top-p=0.9 [0.579, 0.213, 0.129, 0.078, 0.0]
 
 **그림 설명.** 가로축에 확률이 큰 순서로 토큰 다섯 개(서울, 부산, 대구, 인천, 광주)를 놓고, 막대는 각 확률 0.563, 0.207, 0.126, 0.076, 0.028이다. 그 위에 누적합 0.563, 0.770, 0.896, 0.972, 1.0을 꺾은선으로 그렸다. $p = 0.8$에 가로 점선이 있다. 누적합이 처음 0.8 이상이 되는 대구까지 세 막대는 진한 색(남김), 인천·광주는 흐린 색(잘림)이다. 세로축은 0~1의 확률이다.
 
+### min-p: 1등의 확률에 맞춰 문턱을 정한다
+
+top-k는 분포 모양과 관계없이 늘 k개를 남기고, top-p는 꼬리가 길면 확률이 낮은 토큰을 수십 개씩 남긴다. **min-p 샘플링**(min-p sampling)은 1등의 확률에 비례하는 문턱을 쓴다. 확률이 `min_p × (1등 확률)` 이상인 토큰만 남긴다. 모델이 자신 있으면(1등이 크면) 문턱이 높아 몇 개만 남고, 확률이 고르게 퍼져 있으면 문턱이 낮아 여럿이 남는다. transformers `generate`의 `min_p` 인자가 이 규칙이다. 꼬리가 긴 확률표 두 개에 세 규칙을 NumPy로 적용해 남는 후보 수를 센다.
+
+```python
+import numpy as np
+
+def keep_top_k(p, k):
+    return p >= np.sort(p)[::-1][k - 1]              # k번째로 큰 확률 이상만 남긴다
+
+def keep_top_p(p, p_top):
+    order = np.argsort(-p)
+    before = np.cumsum(p[order]) - p[order]          # 자기 앞까지의 누적 확률(16-6절과 같은 규칙)
+    keep = np.zeros(len(p), dtype=bool)
+    keep[order] = before < p_top
+    return keep
+
+def keep_min_p(p, min_p):
+    return p >= min_p * p.max()                      # 문턱 = min_p × 1등 확률
+
+tables = {
+    "자신 있는 분포": np.concatenate([[0.52], np.linspace(0.0146, 0.0046, 50)]),                       # 1등 하나 + 긴 꼬리
+    "고른 분포": np.concatenate([np.linspace(0.090, 0.074, 10), np.linspace(0.0046, 0.0026, 50)]),   # 후보 10개 + 긴 꼬리
+}
+for name, p in tables.items():
+    print(f"{name}: 토큰 {len(p)}개, 확률 합 {p.sum():.3f}, 1등 {p.max():.3f}")
+    for rule, keep in [("top-k=5", keep_top_k(p, 5)), ("top-p=0.9", keep_top_p(p, 0.9)), ("min-p=0.1", keep_min_p(p, 0.1))]:
+        print(f"  {rule:9s} 남는 후보 {keep.sum():2d}개, 남은 원래 확률 합 {p[keep].sum():.3f}")
+```
+
+```output
+자신 있는 분포: 토큰 51개, 확률 합 1.000, 1등 0.520
+  top-k=5   남는 후보  5개, 남은 원래 확률 합 0.577
+  top-p=0.9 남는 후보 35개, 남은 원래 확률 합 0.902
+  min-p=0.1 남는 후보  1개, 남은 원래 확률 합 0.520
+고른 분포: 토큰 60개, 확률 합 1.000, 1등 0.090
+  top-k=5   남는 후보  5개, 남은 원래 확률 합 0.432
+  top-p=0.9 남는 후보 29개, 남은 원래 확률 합 0.900
+  min-p=0.1 남는 후보 10개, 남은 원래 확률 합 0.820
+```
+
+- 자신 있는 분포에서 top-k = 5는 1등 뒤에 확률 0.014 안팎의 꼬리 토큰 넷을 함께 남겼고, top-p = 0.9는 누적 0.9를 채우려고 꼬리 토큰을 34개나 넣었다. min-p = 0.1은 문턱이 0.052(0.1 × 0.52)라 1등 하나만 남겼다.
+- 고른 분포에서 top-k = 5는 비슷하게 그럴듯한 후보 10개 가운데 다섯을 잘라 냈고, top-p = 0.9는 후보 10개(합 0.82)로 0.9에 모자라 꼬리 토큰 19개를 더 넣었다. min-p = 0.1은 문턱이 0.009라 후보 10개를 모두 남기고 꼬리(0.0046 이하)는 모두 뺐다.
+- 같은 min-p 값이 분포에 따라 1개에서 10개까지 남긴다. transformers 문서는 흔한 값을 0.01~0.2로 들고, top-p 0.99~0.8과 비슷한 정도로 고른다고 설명한다. min-p는 값이 클수록 엄격하므로 top-p와 방향이 반대다. 이 표는 차이를 보이려고 만든 예이고, 실제 모델에서 어느 방법의 글이 더 나은지는 이 장에서 재지 않았다.
+
 ### 적용 순서와 실제 로짓
 
-여러 방법을 함께 쓰면 순서가 결과를 바꾼다. transformers의 `generate`(4.57)는 **(반복 벌점) → 온도 → top-k → top-p → 다시 정규화 → 추출** 순서로 적용한다. 반복 벌점은 16-7절에서 다룬다. 같은 순서로 함수를 묶는다.
+여러 방법을 함께 쓰면 순서가 결과를 바꾼다. transformers의 `generate`(4.57)는 **(반복 벌점) → 온도 → top-k → top-p → min-p → 다시 정규화 → 추출** 순서로 적용한다. 반복 벌점은 16-7절에서 다룬다. 같은 순서로 함수를 묶되, min-p는 빼고 앞의 세 단계만 넣는다.
 
 ```python
 def next_token_probs(z, temperature=1.0, top_k=None, top_p=None):
@@ -971,7 +1034,7 @@ print(repr(tok.decode(s1[0, n_in:])))
 
 ### 다시 짚기: 미세조정한 모델(15장)
 
-사전학습만 마친 모델은 16-7절처럼 글을 이어 쓸 뿐이다. 질문에 답하게 하려면, 사전학습 모델을 "사용자 질문 → 도우미 답변" 형식의 대화 예시로 더 학습한다. 15장의 미세조정이다. 이렇게 지시를 따르도록 추가 학습한 모델을 **지시 따르기 모델**(instruction-tuned model)이라 하고, 모델 이름에 Instruct나 Chat이 붙는 경우가 많다. 학습에 쓴 대화 예시는 정해진 형식의 글로 적혀 있으므로, 질문할 때도 **같은 형식**으로 넣어야 학습 때와 같은 상황이 된다.
+사전학습만 마친 모델은 16-7절처럼 글을 이어 쓸 뿐이다. 질문에 답하게 하려면, 사전학습 모델을 "사용자 질문 → 도우미 답변" 형식의 대화 예시로 더 학습한다. 15장의 미세조정이다. 이렇게 지시를 따르도록 추가 학습한 모델을 **지시 따르기 모델**(instruction-tuned model)이라 하고, 모델 이름에 Instruct나 Chat이 붙는 경우가 많다. 모범 답안을 보고 다음 토큰을 맞히는 이 단계를 지도 미세조정(supervised fine-tuning, SFT)이라 한다. 공개되는 Instruct 모델은 대개 SFT 뒤에, 사람이나 다른 모델이 더 낫다고 고른 답을 더 자주 내도록 학습하는 선호 학습(DPO, 강화학습 등)도 거친다(34장). 학습에 쓴 대화 예시는 정해진 형식의 글로 적혀 있으므로, 질문할 때도 **같은 형식**으로 넣어야 학습 때와 같은 상황이 된다.
 
 ### 템플릿 없이 물으면 이어 쓴다
 
@@ -1044,6 +1107,7 @@ print(repr(tok.decode(g[0, n_in:], skip_special_tokens=True)))
 - 질문은 같지만, 템플릿을 거친 입력은 시스템 문장과 표시 토큰이 더해져 46토큰이 되었다.
 - 이번에는 한 문장으로 답하고, 11토큰째에 끝 토큰 151645(`<|im_end|>`)를 내고 멈췄다. "한 단어로"라는 지시를 그대로 지키지는 않았지만 질문에 답하는 동작이 되었다. 같은 모델이라도 입력 형식에 따라 동작이 달라진다.
 - 답의 끝에 붙은 `<|im_end|>`는 `skip_special_tokens=True`로 뺀다.
+- 길이가 다른 질문 여러 개를 한 배치로 생성할 때는 `tok.padding_side = "left"`로 패딩을 **왼쪽**에 둔다. `generate`는 각 문장의 마지막 위치 로짓(16-4절)으로 다음 토큰을 고르고 그 뒤에 이어 붙이므로, 패딩이 오른쪽에 있으면 패딩 뒤에 답을 이어 쓰게 된다(18장의 배치 생성이 이렇게 한다).
 
 16-7절의 그리디 루프에 끝 토큰 목록을 주면, 끝 토큰에서 멈추는 것까지 `generate`와 같다.
 
@@ -1246,7 +1310,9 @@ for t in ["한글을 만든 왕은 김종일입니다.", "한글을 만든 왕�
 
 ::quiz{id="ch16-i14"}
 
-## 16-10. 언제 작은 로컬 LLM을 쓰나
+## 16-10. 언제 로컬 LLM을 쓰고, 언제 호스팅 API를 쓰나
+
+### 작은 로컬 LLM의 장점과 한계
 
 이 장의 Qwen2.5-0.5B-Instruct처럼 내 PC에서 돌리는 작은 LLM은 다음 장점과 한계를 함께 가진다.
 
@@ -1260,6 +1326,183 @@ for t in ["한글을 만든 왕은 김종일입니다.", "한글을 만든 왕�
 | 속도 | 짧은 답은 CPU에서도 몇 초 안에 나온다 | 키·값 캐시를 써도 토큰을 하나씩 만들므로 긴 글은 오래 걸린다 |
 
 사실에 근거한 답이 필요하면 작은 모델 하나로 해결하려 하지 말고 근거 문서를 찾아 함께 넣는다(17장). 메모리를 더 줄여야 하면 자료형을 줄이거나 양자화한다(속도는 하드웨어·구현에 따라 달라진다, 18장).
+
+### 호스팅 LLM API: 남의 서버에서 도는 큰 모델에 묻기
+
+실무 서비스는 큰 모델을 회사가 운영하는 서버에 두고 인터넷으로 묻는 **호스팅 LLM API**(hosted LLM API)를 많이 쓴다. 여러 회사가 비슷한 형태로 제공한다. 공통점은 네 가지다. 대화를 역할이 붙은 메시지 목록으로 보내고, 응답에 쓴 토큰 수가 함께 오며, 토큰 수만큼 요금을 내고, 일정 시간에 보낼 수 있는 요청에 한도가 있다. 아래 코드는 Anthropic Python SDK(Messages API) 기준이다. 유료 API 키가 있어야 하는 **선택 실습**이라 실행하지 않는 코드로 둔다. 모델 이름은 `MODEL` 변수로 빼 두었고, 값은 공식 문서의 모델 목록에서 고른다.
+
+```python norun
+import anthropic
+
+MODEL = "..."                                        # 공식 문서의 모델 목록에서 고른다
+client = anthropic.Anthropic()                       # API 키는 환경 변수 ANTHROPIC_API_KEY에서 읽는다
+
+resp = client.messages.create(
+    model=MODEL,
+    max_tokens=200,                                  # 새로 만들 토큰의 상한(16-7절의 max_new_tokens)
+    system="한국어로 한 문장만 답한다.",            # 16-8절 템플릿의 system 차례
+    messages=[{"role": "user", "content": "대한민국의 수도는 어디야?"}],
+)
+print("".join(b.text for b in resp.content if b.type == "text"))
+print(resp.usage.input_tokens, resp.usage.output_tokens, resp.stop_reason)
+```
+
+- **메시지 형식은 16-8절의 대화와 같다.** `user`와 `assistant`가 번갈아 오고, 전체 지침은 `system` 인자로 따로 준다. 템플릿을 적용해 특수 토큰을 붙이는 일은 서버가 한다.
+- **API는 대화를 기억하지 않는다.** 다음 차례를 물을 때는 앞의 질문과 답을 `user`·`assistant` 메시지로 모두 다시 보낸다. 그래서 대화가 길어질수록 입력 토큰이 는다.
+- **`stop_reason`은 16-7절의 멈춤 조건이다.** `"end_turn"`은 모델이 끝 토큰을 낸 것이고, `"max_tokens"`는 상한에 걸려 답이 잘린 것이다.
+- **API 키는 비밀번호와 같다.** 코드·노트북·저장소에 쓰지 않고 환경 변수로 읽는다. 키가 든 파일을 Git에 올리면 남이 내 요금으로 쓸 수 있다.
+- 16-6절의 온도·top-p·top-k를 API에서 늘 고를 수 있는 것은 아니다. Anthropic의 최신 모델은 `temperature`·`top_p`·`top_k`를 보내면 오류로 거절한다. 쓸 수 있는 인자는 모델마다 공식 문서에서 확인한다.
+
+### 스트리밍: 만드는 대로 받는다
+
+16-7절에서 보았듯 모델은 토큰을 하나씩 만든다. 위 코드는 답이 다 만들어진 뒤에 한꺼번에 받는다. **스트리밍**(streaming)은 토큰이 만들어지는 대로 조각을 받는 방식이다. 전체 시간은 비슷하지만 첫 글자가 보일 때까지의 시간이 짧아, 채팅 화면은 거의 스트리밍을 쓴다. 출력이 길면 한 번의 요청이 오래 걸려 연결 시간 초과에 걸리기 쉬운데, 스트리밍은 이것도 피한다.
+
+```python norun
+with client.messages.stream(
+    model=MODEL,
+    max_tokens=1000,
+    messages=[{"role": "user", "content": "RAG를 세 문장으로 설명해 줘."}],
+) as stream:
+    for text in stream.text_stream:                  # 조각이 오는 대로 바로 출력
+        print(text, end="", flush=True)
+    final = stream.get_final_message()               # 다 받은 뒤의 전체 응답(사용 토큰 수 포함)
+print()
+print(final.usage.output_tokens)
+```
+
+### 토큰 단위 과금: 입력과 출력은 단가가 다르다
+
+요금은 보통 100만 토큰당 가격으로 매기고, 입력 토큰과 출력 토큰의 단가가 따로 있다. 출력 단가가 입력보다 몇 배 비싼 경우가 많다. 가격은 모델마다 다르고 바뀌므로 공식 가격표를 본다. 아래는 **가정한 단가**(입력 3달러, 출력 15달러)로 RAG 질문 하나의 비용을 계산한 것이다.
+
+```python
+PRICE_IN, PRICE_OUT = 3.0, 15.0                      # 가정한 단가: 100만 토큰당 달러(실제 값은 공식 가격표에서)
+
+def cost_usd(n_in, n_out):
+    return (n_in * PRICE_IN + n_out * PRICE_OUT) / 1_000_000
+
+one = cost_usd(2_000, 300)                           # 청크 3개를 넣은 RAG 질문: 입력 2,000토큰, 답 300토큰
+print(f"질문 1개 {one:.4f}달러, 하루 1만 개 {one * 10_000:.2f}달러")
+print(f"입력이 차지하는 비율 {cost_usd(2_000, 0) / one:.0%}")
+```
+
+```output
+질문 1개 0.0105달러, 하루 1만 개 105.00달러
+입력이 차지하는 비율 57%
+```
+
+- 출력 단가가 5배 비싸도, 입력 토큰이 출력보다 약 6.7배 많아 입력이 비용의 57%를 차지했다. RAG는 검색한 청크를 질문과 함께 넣으므로(17장) 청크의 수와 길이가 비용을 크게 정한다.
+- 토큰 수는 회사마다 토크나이저가 달라 같은 글에도 다르다. 한국어는 영어보다 토큰이 많이 들 수 있다(16-4절). 어림하지 말고 응답의 `usage`에 찍힌 실제 토큰 수를 기록해 비용을 잰다.
+
+### 요청 한도와 지수 백오프 재시도
+
+호스팅 API에는 분당 요청 수·분당 토큰 수 같은 **요청 한도**(rate limit)가 있다. 한도를 넘으면 서버가 HTTP 429 오류를 돌려주고, 서버가 바쁠 때는 529나 5xx 오류가 온다. 이런 오류는 잠시 기다렸다가 다시 보내면 대개 성공한다. 다만 실패한 클라이언트들이 같은 간격으로 곧바로 다시 보내면 서버에 또 몰린다. 그래서 대기 상한을 재시도마다 두 배로 늘리고(**지수 백오프**, exponential backoff), 그 안에서 무작위로 대기 시간을 고른다(지터, jitter). 상한에는 최댓값을 둔다.
+
+```python
+import random
+
+def backoff_caps(n_retries, base=1.0, cap=30.0):
+    """i번째 재시도(0부터)의 대기 상한: min(cap, base × 2^i)초."""
+    return [min(cap, base * 2 ** i) for i in range(n_retries)]
+
+caps = backoff_caps(7)
+rng = random.Random(0)
+waits = [round(rng.uniform(0, c), 2) for c in caps]  # 상한 안에서 무작위로 고른다(지터)
+print("상한(초):", caps)
+print("대기(초):", waits)
+print(f"상한 합 {sum(caps):.0f}초")
+```
+
+```output
+상한(초): [1.0, 2.0, 4.0, 8.0, 16.0, 30.0, 30.0]
+대기(초): [0.84, 1.52, 1.68, 2.07, 8.18, 12.15, 23.51]
+상한 합 91초
+```
+
+상한은 1, 2, 4, 8, 16초로 두 배씩 늘다가 30초에서 멈춘다. 재시도 일곱 번을 다 써도 최악의 경우 91초 안에 끝난다. 이 규칙으로 재시도 함수를 만든다. 실제로 기다리지 않도록 `sleep` 자리에 대기 시간을 모으는 함수를 넘겨, 429를 세 번 받고 네 번째에 성공하는 가짜 호출로 확인한다.
+
+```python
+import random
+import time
+
+class RateLimited(Exception):
+    """429 응답을 흉내 낸 예외. retry_after는 서버가 알려 준 대기 시간(초)이다."""
+    def __init__(self, retry_after=None):
+        super().__init__("429")
+        self.retry_after = retry_after
+
+def call_with_retry(call, max_retries=5, base=1.0, cap=30.0, sleep=time.sleep, seed=0):
+    rng = random.Random(seed)
+    for attempt in range(max_retries + 1):
+        try:
+            return call()
+        except RateLimited as e:
+            if attempt == max_retries:
+                raise                                # 재시도를 다 썼으면 호출한 쪽에 넘긴다
+            if e.retry_after is not None:
+                wait = e.retry_after                 # 서버가 알려 준 시간을 따른다
+            else:
+                wait = rng.uniform(0, min(cap, base * 2 ** attempt))
+            sleep(wait)
+
+replies = iter([RateLimited(), RateLimited(retry_after=3.0), RateLimited(), "답"])
+def fake_call():
+    r = next(replies)
+    if isinstance(r, Exception):
+        raise r
+    return r
+
+waited = []
+print(call_with_retry(fake_call, sleep=waited.append), [round(w, 2) for w in waited])
+```
+
+```output
+답 [0.84, 3.0, 3.03]
+```
+
+- 첫 실패와 세 번째 실패는 상한 1초·4초 안에서 무작위로 기다렸다. 두 번째 실패는 서버가 알려 준 대기 시간(HTTP 응답의 `retry-after` 머리글) 3초를 그대로 따랐다.
+- 재시도는 429·529·5xx·연결 오류처럼 **다시 하면 나아질 수 있는 오류**에만 한다. 잘못된 요청(400)이나 인증 실패(401)는 몇 번을 보내도 같으므로 바로 멈추고 고친다.
+- Anthropic Python SDK는 이런 재시도를 기본 2번 해 준다(`max_retries`). 그 위에 직접 재시도 루프를 또 감싸면 재시도 횟수가 곱으로 늘어나므로, SDK를 쓸 때는 `anthropic.Anthropic(max_retries=5)`처럼 SDK 설정으로 조절한다. 직접 HTTP로 부르거나 많은 요청을 한꺼번에 처리하는 일괄 작업이라면 위 규칙을 직접 구현한다.
+
+::quiz{id="ch16-i15"}
+
+### 프롬프트 캐싱: 긴 공통 앞부분을 다시 계산하지 않는다
+
+상담 지침 문서나 도구 설명처럼 수천 토큰짜리 앞부분이 매 요청에 똑같이 들어가는 경우가 많다. **프롬프트 캐싱**(prompt caching)은 서버가 그 앞부분의 계산 결과를 잠시 저장해 두고, 같은 앞부분으로 시작하는 다음 요청에서 다시 쓰는 기능이다. 16-7절의 키·값 캐시를 요청 사이로 넓힌 것과 같은 생각이다. 캐시에서 읽은 입력 토큰은 단가가 크게 싸고, 응답도 빨라진다.
+
+```python norun
+GUIDE = open("상담_지침.txt", encoding="utf-8").read()   # 요청마다 같은 긴 앞부분(수천 토큰)
+
+resp = client.messages.create(
+    model=MODEL,
+    max_tokens=300,
+    system=[{"type": "text", "text": GUIDE, "cache_control": {"type": "ephemeral"}}],  # 여기까지를 캐시
+    messages=[{"role": "user", "content": question}],    # 요청마다 바뀌는 부분은 뒤에
+)
+u = resp.usage
+print(u.cache_creation_input_tokens, u.cache_read_input_tokens, u.input_tokens)
+```
+
+- 첫 요청은 앞부분을 캐시에 쓰고(`cache_creation_input_tokens`), 몇 분 안에 같은 앞부분으로 온 요청은 캐시에서 읽는다(`cache_read_input_tokens`). Anthropic 문서 기준으로 캐시 쓰기는 기본 입력 단가보다 조금 비싸고, 읽기는 훨씬 싸다.
+- 캐시는 **앞부분이 글자 하나까지 같을 때만** 맞는다. 그래서 고정된 내용을 앞에, 질문처럼 바뀌는 내용을 뒤에 둔다. 앞부분에 현재 시각이나 요청 번호를 넣으면 매번 캐시가 깨진다.
+- 앞부분이 너무 짧으면 오류 없이 캐시되지 않는다(최소 길이는 모델마다 다르다). 효과는 짐작하지 말고 `cache_read_input_tokens`가 0보다 큰지로 확인한다.
+- 다른 회사 API에도 비슷한 기능이 있지만, 자동으로 켜지는지와 할인 폭은 회사마다 다르다.
+
+::quiz{id="ch16-i16"}
+
+### 로컬 모델과 호스팅 API 비교
+
+위의 로컬 LLM 표와 같은 관점으로 호스팅 API를 놓고 비교한다.
+
+| 관점 | 로컬 작은 모델(이 장의 Qwen) | 호스팅 LLM API |
+|---|---|---|
+| 비용 | 사용량 요금이 없다. 대신 내 하드웨어가 필요하고, 큰 모델은 GPU가 있어야 한다 | 토큰 단위로 낸다. 처음 드는 비용은 거의 없지만 쓰는 만큼 늘고, 입력·출력 단가가 다르다 |
+| 지연 | 네트워크 왕복이 없다. 대신 CPU에서는 토큰 생성이 느리다 | 네트워크 왕복이 더해지지만 서버 GPU에서 큰 모델이 빠르게 생성한다. 요청 한도에 걸리면 기다린다 |
+| 개인정보 | 데이터가 내 PC 밖으로 나가지 않는다 | 입력이 회사 서버로 간다. 보관 기간과 학습에 쓰는지를 약관에서 확인하고, 개인정보·기밀은 보내기 전에 지우거나 허가를 받는다 |
+| 품질 | 작은 모델은 지식·추론이 약하다(16-8절) | 큰 모델이라 대체로 강하다. 그래도 그럴듯하게 틀릴 수 있으므로 근거 문서를 넣는다(17장) |
+| 재현 | 버전을 고정하면 그리디 결과가 같다 | 서버 쪽 모델과 설정이 바뀔 수 있다. 모델 이름을 버전까지 고정해 기록하고, 같은 입력에도 답이 조금씩 다를 수 있다고 본다 |
+| 운영 | 설치·갱신·메모리를 직접 관리한다 | API 키 관리, 재시도·한도 처리, 비용 감시가 필요하다 |
+
+처음 서비스를 만들 때는 호스팅 API로 품질 기준선을 빨리 세우고, 비용·지연·개인정보 조건 때문에 필요할 때 로컬이나 직접 운영하는 오픈 가중치 모델로 옮기는 경우가 많다. 어느 쪽이든 같은 평가 세트로 비교한다(17장).
 
 ## 16-11. 수학 상자: 연쇄 규칙, 소프트맥스, 온도, top-p, 퍼플렉시티
 
@@ -1310,6 +1553,9 @@ $$
 | 지시 따르기 모델에 묻는다 | `apply_chat_template`(`add_generation_prompt=True`) | 템플릿 없이 넣으면 대화가 아니라 이어 쓰기로 동작한다 | 16 |
 | 두 언어 모델의 퍼플렉시티를 비교한다 | 같은 토크나이저일 때만 토큰당 값. 다르면 같은 글·같은 채점 범위의 글자당(또는 바이트당) 음의 로그확률 | 토큰 수가 달라 평균의 분모가 다르다 | 16 |
 | 사실을 정확히 답해야 한다 | 작은 LLM 단독으로 쓰지 않는다. 근거 문서를 찾아 함께 넣는다(17장) | 확률이 높은 글이 사실은 아니다(환각) | 16 |
+| 서비스 첫 판의 품질 기준선을 빨리 세운다 | 호스팅 LLM API. 모델 이름을 버전까지 기록하고 응답의 `usage`로 토큰 비용을 잰다 | 큰 모델을 하드웨어 없이 쓴다. 데이터가 밖으로 나가면 안 되거나 사용량 요금이 부담이면 로컬·오픈 가중치 모델과 같은 평가 세트로 비교한다 | 16 |
+| 호스팅 API가 429·529·5xx를 돌려준다 | 지수 백오프 + 지터로 재시도하고 `retry-after`를 따른다. SDK를 쓰면 SDK의 `max_retries`로 조절한다 | 같은 간격으로 곧바로 다시 보내면 서버에 또 몰린다. 400·401은 다시 보내도 같으므로 고친다 | 16 |
+| 수천 토큰짜리 같은 지침을 매 요청에 넣는다 | 프롬프트 캐싱. 고정 내용을 앞에, 바뀌는 내용을 뒤에 둔다 | 캐시에서 읽은 입력 토큰은 싸고 빠르다. 앞부분이 한 글자라도 다르면 캐시가 맞지 않는다 | 16 |
 
 ## 16-13. 실습과 문제
 
@@ -1339,6 +1585,11 @@ $$
 - 퍼플렉시티(Perplexity of fixed-length models): <https://huggingface.co/docs/transformers/perplexity>
 - Hugging Face Hub 환경 변수(`HF_HUB_OFFLINE`, 캐시 위치): <https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables>
 - Qwen2.5-0.5B-Instruct 모델 카드(Apache-2.0, 문맥 길이): <https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct>
+- Qwen3-0.6B 모델 카드(문맥 길이, 사고 모드 `enable_thinking`, transformers 4.51.0 이상): <https://huggingface.co/Qwen/Qwen3-0.6B>
+- Qwen3.5-0.8B 모델 카드(문맥 262,144토큰, 기본 비사고 모드, 혼합 구조, 다중 모달): <https://huggingface.co/Qwen/Qwen3.5-0.8B>
+- transformers v5.0.0 출시 안내(`from_pretrained`의 `dtype` 기본값 `"auto"`): <https://github.com/huggingface/transformers/releases/tag/v5.0.0>
+- transformers v5 마이그레이션 안내(`apply_chat_template`의 `BatchEncoding` 반환, `load_in_4bit`·`load_in_8bit` 제거): <https://github.com/huggingface/transformers/blob/main/MIGRATION_GUIDE_V5.md>
+- transformers 4.57.6 생성 설정 `min_p`와 적용 순서(`MinPLogitsWarper`): <https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/generation/configuration_utils.py>
 - `torch.multinomial`: <https://docs.pytorch.org/docs/stable/generated/torch.multinomial.html>
 - `torch.Generator`: <https://docs.pytorch.org/docs/stable/generated/torch.Generator.html>
 - `torch.softmax`·`torch.log_softmax`: <https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.softmax.html>, <https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.log_softmax.html>
@@ -1347,3 +1598,12 @@ $$
 - Gage(1994)의 압축 알고리즘 BPE를 기계번역용 서브워드 분할에 적용한 논문(Sennrich 외, 2016) "Neural Machine Translation of Rare Words with Subword Units": <https://arxiv.org/abs/1508.07909>
 - 바이트 단위 BPE(GPT-2, Radford 외, 2019) "Language Models are Unsupervised Multitask Learners": <https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf>
 - top-p(Holtzman 외, 2020) "The Curious Case of Neural Text Degeneration": <https://arxiv.org/abs/1904.09751>
+- min-p(Nguyen 외, 2024) "Turning Up the Heat: Min-p Sampling for Creative and Coherent LLM Outputs": <https://arxiv.org/abs/2407.01082>
+- Anthropic Messages API(메시지 형식, `system`, `usage`, `stop_reason`): <https://platform.claude.com/docs/en/api/messages/create>
+- Anthropic 스트리밍: <https://platform.claude.com/docs/en/build-with-claude/streaming>
+- Anthropic 모델 목록(`MODEL` 값 고르기): <https://platform.claude.com/docs/en/about-claude/models/overview>
+- Anthropic 가격표(입력·출력·캐시 단가): <https://platform.claude.com/docs/en/about-claude/pricing>
+- Anthropic 요청 한도(rate limit, `retry-after`): <https://platform.claude.com/docs/en/api/rate-limits>
+- Anthropic 오류 코드(400·401·429·529와 재시도): <https://platform.claude.com/docs/en/api/errors>
+- Anthropic 프롬프트 캐싱(`cache_control`, `cache_read_input_tokens`, 최소 길이): <https://platform.claude.com/docs/en/build-with-claude/prompt-caching>
+- Anthropic Python SDK(설치, `ANTHROPIC_API_KEY`, `max_retries` 기본 2회): <https://github.com/anthropics/anthropic-sdk-python>

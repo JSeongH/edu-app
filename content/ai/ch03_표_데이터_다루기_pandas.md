@@ -146,6 +146,7 @@ by_visit = customers.sort_values("방문수", ascending=False)
 print(by_visit[["고객ID", "방문수"]])
 print(by_visit.loc[0, "고객ID"], by_visit.iloc[0]["고객ID"])
 print(customers.loc[1:3, "고객ID"].tolist(), customers.iloc[1:3]["고객ID"].tolist())
+print(by_visit.loc[1:3, "고객ID"].tolist())                  # 정렬된 표에서 이름표 1~3
 ```
 
 ```output
@@ -158,8 +159,9 @@ print(customers.loc[1:3, "고객ID"].tolist(), customers.iloc[1:3]["고객ID"].t
 2   103    3
 101 106
 [102, 103, 104] [102, 103]
+[102, 101, 104]
 ```
-`loc` 슬라이스는 숫자 범위가 아니라 현재 행 순서를 따른다. 정렬된 `by_visit`에서 `loc[1:3]`은 이름표 1, 0, 3인 행이다(이름표 2는 그 사이에 없다). 정렬 뒤 `loc[0]`은 "이름표가 0인 행"(고객 101)이고 `iloc[0]`은 "지금 맨 위 행"(고객 106)이다. "방문수 1등 고객"을 원했다면 `iloc[0]`이 맞다.
+`loc` 슬라이스는 숫자 범위가 아니라 현재 행 순서를 따른다. 마지막 줄이 그 예다. 정렬된 `by_visit`에서 `loc[1:3]`은 이름표 1, 0, 3인 행(고객 102, 101, 104)이다. 이름표 2(고객 103)는 정렬 뒤 맨 아래로 내려가 그 사이에 없다. 정렬 뒤 `loc[0]`은 "이름표가 0인 행"(고객 101)이고 `iloc[0]`은 "지금 맨 위 행"(고객 106)이다. "방문수 1등 고객"을 원했다면 `iloc[0]`이 맞다.
 
 ::quiz{id="ch03-i02"}
 
@@ -257,6 +259,21 @@ except TypeError:
 ```output
 TypeError: 괄호 없이 쓰면 "서울" & customers["방문수"]부터 계산된다
 ```
+오류가 나면 차라리 다행이다. 괄호를 빼먹어도 **오류 없이 틀린 행이 나오는** 경우가 있다. 부산·대구 고객 가운데 방문수 10 미만을 고르려 했다고 하자.
+
+```python
+wrong = customers[customers["도시"].isin(["부산", "대구"]) & customers["방문수"] < 10]
+right = customers[customers["도시"].isin(["부산", "대구"]) & (customers["방문수"] < 10)]
+print(wrong["고객ID"].tolist())
+print(right["고객ID"].tolist())
+```
+
+```output
+[101, 102, 103, 104, 105, 106]
+[104, 105]
+```
+괄호가 없으면 `isin(...) & customers["방문수"]`가 먼저 계산된다. 불리언과 정수를 비트 단위로 `&`한 값이 나오고, 그 값이 모두 10보다 작아서 6행이 전부 골라졌다. 오류도 경고도 없다. 조건을 `&`로 이을 때는 습관처럼 조건마다 괄호를 치고, 고른 행 수가 예상과 맞는지 확인한다.
+
 ### 값 바꾸기: `loc` 한 번으로
 
 새 열은 이름에 대입하면 생긴다. 조건에 맞는 행만 바꿀 때는 **`df.loc[조건, 열] = 값`을 한 번에** 쓴다.
@@ -734,6 +751,79 @@ print(arr.shape, arr.dtype, X.columns.tolist())
 
 ::quiz{id="ch03-i12"}
 
+### 문서 표 다듬기: JSONL·문자열·날짜·중복
+
+17장의 검색 증강 생성(RAG)은 숫자 표가 아니라 **문서 묶음**에서 시작한다. 문서 묶음은 흔히 JSONL(JSON Lines) 파일로 주고받는다. 한 줄에 JSON 객체 하나가 문서 한 건이다. `pd.read_json(..., lines=True)`로 읽으면 객체의 키가 열이 된다. 아래는 FAQ 문서 네 건이다. 파일 대신 `StringIO`로 문자열을 파일처럼 넘겼다.
+
+```python
+from io import StringIO
+
+jsonl = """{"id": 1, "title": "  환불 규정 ", "body": "구매 후 7일 이내  환불", "updated": "2026-03-02"}
+{"id": 2, "title": "배송 안내", "body": "평일 오후 2시 이전 주문은 당일 출고", "updated": "2026-01-15"}
+{"id": 3, "title": "환불 규정", "body": "구매 후 7일 이내 환불", "updated": "2026-03-02"}
+{"id": 4, "title": "회원 등급", "body": null, "updated": "2025-12-30"}
+"""
+faq = pd.read_json(StringIO(jsonl), lines=True)    # JSONL: 한 줄에 JSON 객체 하나
+print(faq)
+print(faq.dtypes)
+```
+
+```output
+   id     title                   body     updated
+0   1    환불 규정          구매 후 7일 이내  환불  2026-03-02
+1   2     배송 안내  평일 오후 2시 이전 주문은 당일 출고  2026-01-15
+2   3     환불 규정          구매 후 7일 이내 환불  2026-03-02
+3   4     회원 등급                    NaN  2025-12-30
+id         int64
+title        str
+body         str
+updated      str
+dtype: object
+```
+JSON의 `null`은 결측 `NaN`이 됐다. 날짜는 아직 글자(`str`)다. 1번 문서는 제목 앞뒤에 공백이 있고 본문에 공백이 두 칸 있어서, 3번 문서와 같은 내용인데도 다른 글자로 보인다.
+
+문자열 열에는 `.str` 접근자로 파이썬 문자열 메서드를 행마다 한꺼번에 쓴다. 결측 행은 결과도 결측으로 남는다.
+
+```python
+faq["title"] = faq["title"].str.strip()                                # 앞뒤 공백 지우기
+faq["body"] = faq["body"].str.replace(r"\s+", " ", regex=True)        # 연속 공백을 하나로
+faq["글자수"] = faq["body"].str.len()
+print(faq[["id", "title", "body", "글자수"]])
+print(faq["body"].str.contains("환불", na=False).tolist())
+```
+
+```output
+   id  title                   body   글자수
+0   1  환불 규정          구매 후 7일 이내 환불  13.0
+1   2  배송 안내  평일 오후 2시 이전 주문은 당일 출고  21.0
+2   3  환불 규정          구매 후 7일 이내 환불  13.0
+3   4  회원 등급                    NaN   NaN
+[True, False, True, False]
+```
+`글자수`가 실수가 된 것은 3-3절의 `나이` 열과 같은 이유다(결측이 섞였다). `str.contains`에 `na=False`를 주면 결측 행을 거짓으로 처리해 바로 행 고르기에 쓸 수 있다.
+
+날짜 글자는 `pd.to_datetime`으로 날짜 자료형으로 바꾼다. 형식을 `format`으로 적어 두면 월·일 순서를 잘못 읽는 일이 없다. 날짜끼리 비교할 수 있고, `.dt` 접근자로 연·월을 꺼낸다. 마지막으로 본문이 없는 문서를 빼고, 제목과 본문이 같은 문서를 하나만 남긴다.
+
+```python
+faq["updated"] = pd.to_datetime(faq["updated"], format="%Y-%m-%d")
+print(faq["updated"].dtype)
+print(faq.loc[faq["updated"] >= "2026-01-01", "id"].tolist())
+print(faq["updated"].dt.month.tolist())
+
+clean = faq.dropna(subset=["body"]).drop_duplicates(subset=["title", "body"])
+print(len(faq), "→", len(clean), clean["id"].tolist())
+```
+
+```output
+datetime64[us]
+[1, 2, 3]
+[3, 1, 3, 12]
+4 → 2 [1, 2]
+```
+1번과 3번이 같은 문서로 잡혀 앞의 1번만 남았다. 공백을 정리하기 전이었다면 두 행의 글자가 달라 `drop_duplicates`가 둘 다 남겼을 것이다. 그래서 **공백·대소문자 같은 표기 정리를 먼저, 중복 제거를 나중에** 한다. 중복 문서를 그대로 두면 검색 결과 상위가 같은 내용으로 채워지고, 같은 문서가 훈련·평가 양쪽에 들어가 점수가 부풀 수 있다(5-9절). 글자가 조금 다른 "거의 같은 문서"는 `drop_duplicates`로 잡히지 않으므로 따로 확인해야 한다.
+
+::quiz{id="ch03-i13"}
+
 ## 3-11. 선택 기준표에 추가
 
 | 상황 | 고를 것 | 이유 | 장 |
@@ -772,6 +862,11 @@ print(arr.shape, arr.dtype, X.columns.tolist())
 - 시각화: <https://pandas.pydata.org/docs/user_guide/visualization.html>
 - `pandas.Series.std`: <https://pandas.pydata.org/docs/reference/api/pandas.Series.std.html>
 - `pandas.get_dummies`: <https://pandas.pydata.org/docs/reference/api/pandas.get_dummies.html>
+- `pandas.read_json`(`lines=True`): <https://pandas.pydata.org/docs/reference/api/pandas.read_json.html>
+- 문자열 다루기(`.str` 접근자): <https://pandas.pydata.org/docs/user_guide/text.html>
+- `pandas.to_datetime`: <https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html>
+- `pandas.DataFrame.drop_duplicates`: <https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html>
+- JSON Lines 형식: <https://jsonlines.org/>
 - scikit-learn 범주 인코딩: <https://scikit-learn.org/stable/modules/preprocessing.html#encoding-categorical-features>
 - scikit-learn `SimpleImputer`: <https://scikit-learn.org/stable/modules/generated/sklearn.impute.SimpleImputer.html>
 - 당뇨병 데이터 `load_diabetes`: <https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_diabetes.html>

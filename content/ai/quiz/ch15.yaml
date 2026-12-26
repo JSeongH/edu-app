@@ -430,3 +430,18 @@
   source:
     quote: Adam은 기울기가 `None`인 매개변수만 건너뛴다. 기울기가 0인 텐서로 남아 있으면 건너뛰지 않는다.
   docs: https://docs.pytorch.org/docs/2.11/generated/torch.optim.Optimizer.zero_grad.html
+
+- id: ch15-e11
+  rev: 1
+  placement: end
+  section: 15-8
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: torchvision의 공개 가중치로 ResNet-18을 불러와 `requires_grad_(False)`로 모두 동결하고 새 머리만 학습한다. 이때 모델 전체를 `train()` 모드로 둔 채 학습하면, 동결한 특징 추출기 안 배치 정규화의 이동 평균은 계속 바뀐다.
+  answer: true
+  explanation: |
+    배치 정규화의 이동 평균은 매개변수가 아니라 버퍼이고, 기울기가 아니라 `train()` 모드의 순전파에서 갱신된다. `requires_grad_(False)`는 기울기와 옵티마이저 갱신만 막으므로 이동 평균은 바뀐다. 특징 추출이라면 모델 전체를 `eval()`로 두고 머리만 `train()`으로 바꿔야 특징 추출기가 정말 고정된다.
+  source:
+    quote: 그 이동 평균은 기울기가 아니라 `train()` 모드의 순전파에서 갱신된다.
+  docs: https://docs.pytorch.org/docs/2.11/generated/torch.nn.BatchNorm2d.html

@@ -24,15 +24,17 @@
   source:
     quote: '실제로 섞은 잡음의 제곱 오차'
 - id: ch30-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 30-2
   objective: 2
   type: ox
   difficulty: 2
-  prompt: 'a가 0일 때 관측값에서 원본을 유일하게 복구할 수 있다.'
-  answer: false
-  explanation: '원본 항이 사라지고 잡음만 남는다.'
+  prompt: "a가 0이면 관측값 y에 원본 정보가 남지 않아, 관측값만으로 원본을 복구할 수 없다."
+  answer: true
+  explanation: |
+    a가 0이면 원본 항이 사라지고 잡음만 남는다. 어떤 원본이든 같은 분포의 y를 만든다.
+    오답 해설: "거짓"을 고르면 잡음만 남은 관측에서도 원본을 찾을 수 있다고 본 것이다.
   source:
     quote: '그때의 y에는 원본 정보가 없다'
 - id: ch30-i04
@@ -133,15 +135,17 @@
   source:
     quote: '잡음 예측 오차의 절댓값은 b/a배'
 - id: ch30-e03
-  rev: 1
+  rev: 2
   placement: end
   section: 30-2
   objective: 2
   type: ox
   difficulty: 2
-  prompt: '제곱 오차가 가장 작은 추정값은 반드시 훈련 후보 중 하나다.'
-  answer: false
-  explanation: '양쪽 가능성이 같을 때 중간값 0은 원본 후보에 없다.'
+  prompt: "제곱 오차가 가장 작은 추정값은 훈련 후보 가운데 하나가 아닐 수도 있다."
+  answer: true
+  explanation: |
+    제곱 오차를 가장 작게 하는 값은 조건부 평균이다. 양쪽 가능성이 같으면 중간값 0이 나오는데, 0은 훈련 사진에 없다.
+    오답 해설: "거짓"을 고르면 최적 추정값이 늘 실제 표본 중 하나라고 본 것이다.
   source:
     quote: '훈련 사진 중 0은 한 장도 없다'
 - id: ch30-e04

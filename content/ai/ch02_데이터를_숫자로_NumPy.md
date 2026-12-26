@@ -429,6 +429,62 @@ print(np.argsort(-sim[0]))                                     # 유사도 높�
 
 ::quiz{id="ch02-i08"}
 
+### 검색을 배열 계산으로: 묶음 코사인, 상위 k, 메모리 어림
+
+17장의 임베딩 검색은 위 계산을 크게 키운 것이다. 문서가 1만 개이고 질의가 여러 개여도 계산은 세 단계다. 문서 벡터를 **한 번만** 길이 1로 맞춰 두고(L2 정규화), 질의도 같이 맞춘 뒤, 행렬곱 한 번으로 모든 (질의, 문서) 쌍의 코사인을 얻는다. 길이를 1로 맞춘 두 벡터의 내적은 분모가 1×1이라 코사인 유사도와 같다.
+
+```python
+rng = np.random.default_rng(0)
+N, d = 10_000, 64
+emb_raw = rng.normal(size=(N, d)).astype(np.float32)          # 문서 임베딩 N개
+q_raw = rng.normal(size=(3, d)).astype(np.float32)            # 질의 3개
+emb = emb_raw / np.linalg.norm(emb_raw, axis=1, keepdims=True)  # 문서는 한 번만 정규화해 둔다
+q = q_raw / np.linalg.norm(q_raw, axis=1, keepdims=True)
+sim = q @ emb.T                                               # (3, 64) @ (64, 10000) → (3, 10000)
+print(sim.shape)
+cos = (q_raw[0] @ emb_raw[7]) / (np.linalg.norm(q_raw[0]) * np.linalg.norm(emb_raw[7]))
+print(np.isclose(sim[0, 7], cos))                             # 정규화한 내적 = 코사인
+```
+
+```output
+(3, 10000)
+True
+```
+질의 3개 × 문서 1만 개 = 3만 쌍의 코사인이 행렬곱 한 번에 나왔다. 문서를 미리 정규화해 두면 질의가 올 때마다 문서 쪽 노름을 다시 계산하지 않아도 된다.
+
+다음은 질의마다 **유사도가 높은 k개**를 고르는 일이다. `np.argsort`로 1만 개를 모두 정렬해도 되지만, 필요한 것은 앞의 k개뿐이다. `np.argpartition(x, k - 1)`은 전체를 정렬하지 않고 가장 작은 k개를 앞쪽 k칸에 모아 준다. 단, 그 k칸 안의 순서는 정렬돼 있지 않다. 그래서 뽑은 k개만 따로 정렬한다. 큰 값을 원하므로 `-sim`을 넣는다.
+
+```python
+k = 5
+part = np.argpartition(-sim, k - 1, axis=1)[:, :k]            # 행마다 상위 k개 번호(순서는 섞여 있다)
+part_sim = np.take_along_axis(sim, part, axis=1)
+topk = np.take_along_axis(part, np.argsort(-part_sim, axis=1), axis=1)  # k개만 정렬
+print(topk[0])
+print(np.array_equal(topk, np.argsort(-sim, axis=1)[:, :k]))  # 전체 정렬과 같은 답
+```
+
+```output
+[3197 1447 3683 8556 3120]
+True
+```
+전체 정렬과 같은 답이 나왔다. 문서 수가 N이면 전체 정렬은 대략 N log N, `argpartition`은 대략 N에 비례하는 일을 한다. 같은 점수가 있으면 `argpartition`이 어느 쪽을 먼저 둘지는 정해져 있지 않다. 결과를 늘 같게 받아야 하면 17장처럼 `np.argsort(..., kind="stable")`를 쓴다.
+
+마지막으로 **메모리**를 어림한다. 임베딩 행렬은 원소 N×d개이고, float32는 원소마다 4바이트, float16은 2바이트다.
+
+```python
+print(emb.nbytes, N * d * 4)                                  # float32: 원소마다 4바이트
+print(emb.astype(np.float16).nbytes)                          # float16: 절반
+n_big, d_big = 1_000_000, 768
+print(f"{n_big * d_big * 4 / 1e9:.2f} GB, float16 {n_big * d_big * 2 / 1e9:.2f} GB")
+```
+
+```output
+2560000 2560000
+1280000
+3.07 GB, float16 1.54 GB
+```
+문서 100만 개를 768차원으로 저장하면 float32로 약 3GB다. float16으로 바꾸면 절반이 되지만 소수점 정밀도가 줄어든다. 이 크기가 메모리에 다 들어가지 않으면 묶음으로 나눠 계산하거나, 정확도를 조금 내주고 빠르게 찾는 근사 검색 색인을 쓴다(17장).
+
 ## 2-7. 표·이미지·텍스트가 배열이 되는 방식
 
 ![표는 (표본, 특성), 이미지는 (높이, 너비, 채널), 텍스트는 정수 ID를 담은 (문장 수, 길이) 배열이 된다](../그림/ch02_데이터_배열.png)
@@ -475,6 +531,8 @@ print(flat.shape, np.array_equal(flat, digits.data))
 |---|---|---|---|
 | Pillow RGB 이미지 → `np.asarray` | `(H, W, C)` | `(N, H, W, C)` | `uint8` 0~255 |
 | PyTorch 모델 입력 (torchvision `ToTensor`에 uint8 `(H, W, C)`를 넣은 결과) | `(C, H, W)` | `(N, C, H, W)` | `float32` 0~1 |
+
+torchvision의 새 변환 API(`transforms.v2`)에서는 `v2.ToTensor`가 사용 중단(deprecated)됐다. 공식 문서는 대신 `v2.Compose([v2.ToImage(), v2.ToDtype(torch.float32, scale=True)])`를 쓰라고 안내한다. `ToImage`가 `(C, H, W)`로 바꾸고, `ToDtype(..., scale=True)`가 uint8 0~255를 float32 0~1로 바꾼다. 표의 `ToTensor`나 예전 코드의 `transforms.ToTensor()`는 이 두 단계를 한 번에 하는 변환으로 읽으면 된다.
 
 같은 `(H, W, C)`라도 읽는 방법마다 dtype·값 범위가 다르다. 예를 들어 matplotlib `imread`는 PNG를 `float32` 0~1로 읽는다. 그래서 읽은 직후 `shape`·`dtype`·`min()`·`max()`를 출력해 확인한다.
 
@@ -604,5 +662,8 @@ True
 - 자료형(dtype): <https://numpy.org/doc/stable/user/basics.types.html>
 - `numpy.linalg.norm`: <https://numpy.org/doc/stable/reference/generated/numpy.linalg.norm.html>
 - `numpy.matmul`(`@`): <https://numpy.org/doc/stable/reference/generated/numpy.matmul.html>
-- torchvision `ToTensor`: <https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ToTensor.html>
+- `numpy.argpartition`: <https://numpy.org/doc/stable/reference/generated/numpy.argpartition.html>
+- `numpy.take_along_axis`: <https://numpy.org/doc/stable/reference/generated/numpy.take_along_axis.html>
+- torchvision `v2.ToTensor`(사용 중단 안내와 대체 코드): <https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.v2.ToTensor.html>
+- torchvision 변환 v2 시작하기: <https://docs.pytorch.org/vision/stable/transforms.html>
 - scikit-learn `StandardScaler`: <https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html>

@@ -763,6 +763,7 @@ LSTM 시드 2: T=5 6.1e-02/5.1e-01, T=10 4.9e-03/5.4e-01, T=20 4.6e-05/5.2e-01, 
 - 같은 시드끼리는 RNN과 LSTM이 같은 입력을 받으므로(13-5절) 짝지어 비교할 수 있다. T = 5에서는 LSTM이 RNN의 약 0.3~0.7배로 작았고, T = 10에서는 약 0.9~1.2배로 비슷했으며, T = 20에서는 약 3~11배, T = 40에서는 약 26~970배 컸다. 길이가 길수록 LSTM이 덜 줄었다.
 - 이유는 게이트 값이다. 기본 초기화에서 게이트의 선형 계산 값은 대체로 0 주변에 흩어져 있고, 시그모이드(0) = 0.5다. 망각 게이트가 0.5 안팎이면 셀 상태의 길에서도 시점마다 0.5 안팎이 곱해진다. 0.5를 39번 곱하면 약 $2 \times 10^{-12}$이다(실제 게이트 값은 0.5 주변에 흩어지고 다른 길도 있으므로 측정값과 똑같지는 않다).
 - 정리하면 셀 상태의 덧셈 길은 기울기를 **보존할 수 있는 구조**다. 실제로 보존하려면 망각 게이트가 1 가까이 열려야 하고, 그것은 학습으로 얻어야 하는 능력이다. LSTM이라고 해서 기울기 소실이 저절로 사라지지는 않는다.
+- 그래서 실무에서는 망각 게이트의 절편을 1로 초기화해 학습 초기부터 게이트를 열어 두는 처방을 쓴다(Jozefowicz 외 2015). 시그모이드(1)은 약 0.73이다. PyTorch는 이렇게 초기화하지 않으므로, 쓰려면 두 절편의 망각 게이트 구간(`H:2H`)의 합이 1이 되게 직접 채운다(예: `bias_ih_l0[H:2H]`을 1, `bias_hh_l0[H:2H]`을 0으로).
 
 ![첫 입력의 기울기 크기가 길이에 따라 RNN과 기본 LSTM은 급격히 줄고, 이상화 LSTM은 일정하다](/figures/ai/ch13_기울기_길이.svg)
 
@@ -1616,3 +1617,4 @@ $$
 - `numpy.add.at`: <https://numpy.org/doc/stable/reference/generated/numpy.ufunc.at.html>
 - `sklearn.linear_model.LogisticRegression`: <https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html>
 - NSMC 저장소(데이터 설명·CC0 1.0): <https://github.com/e9t/nsmc>
+- Jozefowicz 외(2015), "An Empirical Exploration of Recurrent Network Architectures"(망각 게이트 절편 1 초기화): <https://proceedings.mlr.press/v37/jozefowicz15.html>

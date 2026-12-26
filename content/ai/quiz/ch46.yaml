@@ -118,15 +118,15 @@
   source:
     quote: 모르는 것을 모른다고 적은 줄이 카드에서 가장 쓸모 있을 때가 많다
 - id: ch46-e01
-  rev: 1
+  rev: 2
   placement: end
   section: 46-2
   objective: 1
   type: ox
   difficulty: 2
-  prompt: 누구나 볼 수 있는 게시판의 글은 이용 조건을 확인하지 않고 학습에 써도 된다.
-  answer: false
-  explanation: 볼 수 있다는 것과 학습에 써도 된다는 것은 다르다. 조건을 모르면 미확인으로 적고 묻는다.
+  prompt: "누구나 볼 수 있는 게시판의 글이라도 학습에 쓰기 전에 이용 조건을 따로 확인해야 한다."
+  answer: true
+  explanation: "볼 수 있다는 것과 학습에 써도 된다는 것은 다르다. 조건을 모르면 미확인으로 적고 묻는다. 오답 해설: 거짓으로 보면 공개된 글은 어디에나 써도 된다고 본 것이다."
   source:
     quote: 누구나 볼 수 있어도 이용 조건은 따로 있다
 - id: ch46-e02
@@ -206,15 +206,15 @@
   source:
     quote: 행 수가 다섯 배가 됐어도 원본은 여전히 160장이다
 - id: ch46-e07
-  rev: 1
+  rev: 2
   placement: end
   section: 46-7
   objective: 4
   type: ox
   difficulty: 2
-  prompt: 합성 문장은 실제 이용자가 쓴 글이 아니므로 개인정보가 들어 있을 수 없다.
-  answer: false
-  explanation: 원본의 이름이나 번호가 합성 글에 그대로 나올 수 있다. 합성 뒤에도 확인해야 한다.
+  prompt: "합성 문장에도 원본의 이름이나 번호가 그대로 나올 수 있으므로 합성한 뒤에도 개인정보를 확인한다."
+  answer: true
+  explanation: "합성이라는 말이 개인정보가 없다는 뜻은 아니다. 원본에 있던 이름이나 번호를 모델이 그대로 옮겨 쓸 수 있다. 오답 해설: 거짓으로 보면 실제 이용자가 쓴 글이 아니면 개인정보가 들어갈 수 없다고 본 것이다."
   source:
     quote: 합성이라는 말이 개인정보가 없다는 뜻은 아니다
 - id: ch46-e08

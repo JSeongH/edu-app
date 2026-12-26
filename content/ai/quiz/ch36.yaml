@@ -119,17 +119,38 @@
   source:
     quote: 두 표를 함께 쓸 때 24바이트
 - id: ch36-i10
-  rev: 1
+  rev: 2
   placement: inline
   section: 36-5
   objective: 4
   type: ox
   difficulty: 2
-  prompt: 검증 횟수가 줄면 지연도 반드시 감소한다.
-  answer: false
-  explanation: 초안 생성 비용도 포함해야 한다.
+  prompt: "추측 디코딩으로 목표 모델의 검증 횟수가 줄어도 전체 지연은 오히려 늘어날 수 있다."
+  answer: true
+  explanation: |
+    초안을 만들고 버리는 비용도 지연에 들어간다. 이 장의 실습처럼 위치를 하나씩 검사하면 검증 횟수가 줄어도 실행 시간이 늘 수 있다.
+    오답 해설: "거짓"을 고르면 목표 모델 호출 수만으로 지연을 판단한 것이다.
   source:
     quote: 검증 횟수가 줄어도 실행 시간이 늘어날 수 있다
+- id: ch36-i11
+  rev: 1
+  placement: inline
+  section: 36-6
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 교사의 네 확률을 2비트로 저장했다. 자료 범위 [0.40, 0.80]은 고정 범위 [0, 1]보다 최대 오차가 작았다(0.06 대 0.147). 출력은 어땠나?
+  choices:
+  - 자료 범위는 0.48을 0.533으로 복원해 한 문맥에서 교사와 다른 토큰을 골랐고, 고정 범위는 네 문맥 모두 일치했다
+  - 오차가 작은 자료 범위가 네 문맥 모두 교사와 일치했다
+  - 두 방식 모두 네 문맥 모두 교사와 일치했다
+  - 두 방식 모두 0.80을 1로 복원해 출력이 바뀌었다
+  answer: 0
+  explanation: |
+    자료 범위 쪽은 간격이 좁아 오차가 작았지만, 0.48이 0.5 경계를 넘어 0.533이 되어 1을 골랐다. 오차가 작다고 출력이 같다는 보장은 없다.
+    오답 해설: 자료 범위의 복원값은 [0.8, 0.533, 0.4, 0.4]로 둘째 문맥이 달라졌다. 고정 범위는 0.80을 0.667로 복원했고 자료 범위는 0.8로 복원했다.
+  source:
+    quote: 평균·최대 오차가 작다고 출력이 같다는 보장은 없다.
 - id: ch36-e01
   rev: 1
   placement: end
@@ -232,14 +253,46 @@
   source:
     quote: 임시 목록과 KV 캐시는 이 숫자에 들어 있지 않다
 - id: ch36-e08
-  rev: 1
+  rev: 2
   placement: end
   section: 36-5
   objective: 4
   type: ox
   difficulty: 2
-  prompt: 교사와 출력이 항상 같으면 정답률이 100%다.
-  answer: false
-  explanation: 교사의 오류도 그대로 재현할 수 있다.
+  prompt: "교사와 출력이 항상 같은 학생이라도 정답률은 100%가 아닐 수 있으므로, 정답률은 따로 측정한다."
+  answer: true
+  explanation: |
+    교사와 같다는 것은 교사의 오류까지 그대로 재현한다는 뜻이기도 하다. 그래서 출력 일치와 정답률을 따로 잰다.
+    오답 해설: "거짓"을 고르면 교사를 정답과 같은 것으로 본 것이다.
   source:
     quote: 교사와 같은 답도 실제로 틀릴 수 있다
+- id: ch36-e09
+  rev: 1
+  placement: end
+  section: 36-5
+  objective: 7
+  type: ox
+  difficulty: 2
+  prompt: 자기 추측 디코딩은 목표 모델의 중간 층 일부를 건너뛰어 초안을 만들므로, 따로 학습하거나 저장할 초안 모델이 필요 없다.
+  answer: true
+  explanation: |
+    같은 모델에서 층을 건너뛴 계산으로 초안을 만들고 전체 층으로 검사한다. Medusa는 예측 머리를, EAGLE은 특징을 예측하는 작은 층을 따로 학습한다는 점이 다르다.
+    오답 해설: "거짓"을 고르면 추측 디코딩에는 언제나 별도의 작은 모델이 필요하다고 본 것이다.
+  source:
+    quote: 추가 학습할 머리도 따로 저장할 모델도 없다.
+- id: ch36-e10
+  rev: 1
+  placement: end
+  section: 36-6
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: 2비트(정수 0~3)로 범위 [0, 0.9]를 저장한다. 스케일 s = (hi − lo)/(2^b − 1)은? 소수로 쓰자.
+  answer:
+  - '0.3'
+  - '.3'
+  - '0.30'
+  explanation: |
+    정수 칸은 0, 1, 2, 3으로 간격이 세 개다. 0.9 / 3 = 0.3이다. 영점은 round(−0 / 0.3) = 0이다.
+  source:
+    quote: 간격이 **스케일** s = (hi − lo)/(2^b − 1)이고, 실수 0이 가는 정수 칸이 **영점** z다.

@@ -1,6 +1,6 @@
 ---
 title: PyTorch 학습 루프
-description: 미니배치와 Dataset·DataLoader, 옵티마이저(SGD·모멘텀·Adam), 학습 곡선과 조기 종료, 체크포인트 저장·재로딩, 학습 보조 기법과 수치 정밀도를 다룬다.
+description: 미니배치와 Dataset·DataLoader, 옵티마이저(SGD·모멘텀·Adam·AdamW), 학습 곡선과 조기 종료, 체크포인트 저장·재로딩, 학습 보조 기법·가중치 감쇠와 수치 정밀도, GPU 학습 설정을 다룬다.
 chapter: 11
 order: 11
 minutes:
@@ -36,8 +36,8 @@ prerequisites: [0, 4, 5, 10]
 |---|---|
 | 배치·에폭·스텝을 계산한다 | 데이터 수와 배치 크기로 에폭당 스텝 수와 마지막 배치 크기를 구하고, 미니배치 기울기가 전체 기울기의 추정값임을 말한다 |
 | 데이터를 묶어 준다 | `Dataset`(`__len__`·`__getitem__`)을 쓰고, `DataLoader`의 `batch_size`·`shuffle`·`generator`·`drop_last`가 하는 일을 말한다 |
-| 기본 학습 루프를 쓴다 | `zero_grad → 순전파·손실 → backward → step` 네 줄과 `model.train()`/`model.eval()`·`torch.no_grad()` 평가 함수를 쓴다 |
-| 옵티마이저를 고른다 | SGD·모멘텀·Adam의 갱신 규칙을 말하고, 같은 데이터에서 학습 곡선을 비교한다 |
+| 기본 학습 루프를 쓴다 | `zero_grad → 순전파·손실 → backward → step` 네 줄과 `model.train()`/`model.eval()`·`torch.no_grad()` 평가 함수를 쓰고, GPU에서는 모델과 배치를 같은 장치로 옮긴다 |
+| 옵티마이저를 고른다 | SGD·모멘텀·Adam의 갱신 규칙을 말하고, 같은 데이터에서 학습 곡선을 비교한다. Adam에 더한 L2 벌점과 AdamW의 가중치 감쇠를 구별한다 |
 | 학습 곡선을 읽는다 | 훈련·검증 손실 곡선에서 과소적합·과적합·학습률 과다를 구별하고, 검증 손실이 가장 낮은 에폭의 모델을 남긴다 |
 | 체크포인트를 쓴다 | 모델·옵티마이저 `state_dict`를 저장·재로딩해 같은 예측을 내고, 이어서 학습해도 끊지 않은 학습과 같게 만든다 |
 | 학습 보조 기법을 안다 | 초기화·배치 정규화·드롭아웃·학습률 스케줄이 무엇을 하는지, 훈련과 평가에서 동작이 다른 층이 무엇인지 말한다 |
@@ -253,9 +253,9 @@ def evaluate(model, X, y):
 - 1~4는 10장 10-9절 루프의 `t.grad.zero_()`, 순전파, `backward()`, `t -= lr * t.grad`와 같은 일이다. 옵티마이저가 매개변수 목록을 들고 있다가 한 번에 처리한다.
 - `loss.item() * len(xb)`: 손실은 배치 평균이다. 마지막 배치처럼 크기가 다른 배치가 있으므로 배치 크기를 곱해 더한 뒤 전체 수로 나눠야 정확한 평균이 된다.
 - 평가는 `model.eval()`과 `torch.no_grad()`를 함께 쓴다. `eval()`은 층의 **동작**을 평가용으로 바꾸고(11-9절), `no_grad()`는 **기록**을 끈다. 하는 일이 달라서 둘 다 필요하다.
+- 점수 $z > 0$은 확률 $\sigma(z) > 0.5$와 같다. 정확도를 구할 때 시그모이드를 따로 계산하지 않아도 된다.
 
 ::quiz{id="ch11-i05"}
-- 점수 $z > 0$은 확률 $\sigma(z) > 0.5$와 같다. 정확도를 구할 때 시그모이드를 따로 계산하지 않아도 된다.
 
 ### 옵티마이저가 하는 일
 
@@ -329,6 +329,33 @@ for epoch in range(1, 31):
 ```
 - 에폭당 22스텝, 30에폭이면 660번 갱신했다. 전체 배치와 미니배치 중 어느 쪽이 효율적인지는 같은 데이터·같은 모델에서 목표 성능에 닿는 시간으로 비교해야 한다(10장과는 데이터와 모델이 달라 직접 비교할 수 없다).
 - 훈련 손실은 **에폭 도중** 매개변수가 바뀌는 동안 배치마다 잰 값의 평균이다. 에폭이 끝난 뒤 모델로 훈련 데이터 전체를 다시 재면 조금 다르다. 정확히 비교하려면 `evaluate(model, Xt, yt)`로 같은 시점에 잰다(11-7절).
+
+### GPU에서 돌릴 때: 장치, DataLoader 설정, autocast
+
+이 장의 예제는 CPU에서 1분 안에 끝나므로 장치를 신경 쓰지 않았다. 12장 이후 큰 모델을 GPU에서 학습할 때는 루프에 세 가지가 더 붙는다. 이 PC에서 돌린 코드가 아니므로 출력은 싣지 않는다.
+
+```python norun
+device = "cuda" if torch.cuda.is_available() else "cpu"
+model = make_model().to(device)                                     # 매개변수를 장치로 옮긴다
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3)          # 옮긴 모델로 옵티마이저를 만든다
+loader = DataLoader(TensorDataset(Xt, yt), batch_size=64, shuffle=True,
+                    num_workers=4,                                  # 배치를 미리 준비하는 작업 프로세스 수
+                    pin_memory=(device == "cuda"))                  # GPU로 복사하기 빠른 메모리에 배치를 둔다
+
+for xb, yb in loader:
+    xb = xb.to(device, non_blocking=True)                           # 배치도 같은 장치로
+    yb = yb.to(device, non_blocking=True)
+    optimizer.zero_grad()
+    with torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
+        loss = loss_fn(model(xb), yb)                               # 순전파와 손실만 autocast 안에서
+    loss.backward()
+    optimizer.step()
+print(loss.item())                                                  # .item()은 GPU 값을 파이썬 수로 가져온다
+```
+- **장치를 맞춘다.** `model.to(device)`는 매개변수를, `xb.to(device)`는 배치를 옮긴다. 모델은 GPU에 있는데 배치가 CPU에 있으면 두 텐서가 다른 장치에 있다는 `RuntimeError`가 난다. 결과를 NumPy로 바꿀 때는 `.cpu().numpy()`처럼 먼저 CPU로 가져온다.
+- **`num_workers`**는 다음 배치를 별도 프로세스에서 미리 읽고 변환하게 한다. 파일에서 이미지를 읽어 변환하는 12장 같은 데이터에서 GPU가 데이터를 기다리는 시간을 줄인다. 기본값 0은 학습 루프와 같은 프로세스에서 읽는다는 뜻이고, 이 장처럼 데이터가 이미 메모리에 있으면 0으로 충분하다. 윈도우에서는 작업 프로세스가 스크립트를 처음부터 다시 읽으므로, 0보다 크게 줄 때는 스크립트의 학습 코드를 `if __name__ == "__main__":` 안에 두고 `Dataset` 클래스는 파일 맨 위 수준에 정의한다.
+- **`pin_memory=True`**는 배치를 고정 메모리(pinned memory)에 둔다. 이 메모리에서 GPU로 복사하는 것이 더 빠르고, `non_blocking=True`로 복사와 계산을 겹칠 수 있다. GPU가 없으면 쓸모가 없어서 위 코드는 CUDA일 때만 켠다.
+- **`torch.autocast`**는 블록 안의 행렬곱 같은 연산을 bfloat16·float16 같은 16비트 형식으로 계산해 메모리와 시간을 줄인다(**혼합 정밀도**, mixed precision). 매개변수는 float32로 그대로 두고, 손실·소프트맥스처럼 정밀도가 중요한 연산은 autocast가 알아서 float32로 계산한다. `backward()`와 `step()`은 블록 밖에서 부른다. bfloat16은 float32와 같은 범위를 가져 그대로 쓰면 된다. 단, GPU가 bfloat16을 지원하는지 `torch.cuda.is_bf16_supported()`로 확인한다. float16은 범위가 좁아 작은 기울기가 0으로 사라질 수 있으므로 `torch.amp.GradScaler`로 손실을 키웠다가 되돌린다. 16비트 형식의 범위는 11-10절의 수치 정밀도와 18장에서 다룬다.
 
 ## 11-6. 옵티마이저: SGD·모멘텀·Adam
 
@@ -597,9 +624,9 @@ bn.eval();  print("배치 정규화 평가:", r3(bn(batch)), "/ 누적 평균", 
 - 드롭아웃은 훈련 때 원소마다 확률 0.5로 0을 만들고(이번에는 8개 중 5개), 남은 값을 $1/(1 - p) = 2$배 해서 평균이 같도록 맞춘다. 끄는 개수는 매번 달라진다. 평가 때는 아무것도 끄지 않고 그대로 통과시킨다.
 - 배치 정규화는 훈련 때 **이번 배치**의 평균(3)·표준편차로 표준화하고, 그 값을 조금씩 누적한 평균·분산(`running_mean`·`running_var`)을 기억한다. 이때 표준화에는 $n$으로 나눈 분산(여기서 3.5)을, 누적에는 $n - 1$로 나눈 분산(약 4.667)을 쓴다. 누적값은 0·1에서 시작해 배치마다 10%씩만 새 값 쪽으로 움직이므로, 한 번 학습한 지금은 평균 0.3으로 아직 멀다. 평가 때는 이 누적값으로 표준화하므로 같은 입력인데 출력이 훈련 때와 전혀 다르다. 학습이 충분히 진행되면 누적값이 데이터의 평균·분산에 가까워지고, 평가 출력은 배치 구성과 상관없이 같은 입력에 같은 값이 된다.
 - 그래서 **평가 전에 `model.eval()`, 학습 전에 `model.train()`을** 부른다. 빼먹으면 평가 결과가 실행할 때마다 달라지거나(드롭아웃), 배치 구성에 따라 달라진다(배치 정규화). `eval()`은 기울기 기록을 끄지 않으므로 `torch.no_grad()`도 함께 쓴다.
+- 이 장의 작은 MLP에는 두 층이 없어서 `train()`/`eval()`이 결과를 바꾸지 않는다. 그래도 습관으로 늘 적는다.
 
 ::quiz{id="ch11-i12"}
-- 이 장의 작은 MLP에는 두 층이 없어서 `train()`/`eval()`이 결과를 바꾸지 않는다. 그래도 습관으로 늘 적는다.
 
 ### 학습률 스케줄
 
@@ -623,7 +650,7 @@ print(lrs[0], lrs[9], lrs[10], lrs[20], lrs[29])
 
 ::quiz{id="ch11-i13"}
 
-## 11-10. 수학 상자: 모멘텀·Adam과 수치 정밀도
+## 11-10. 수학 상자: 모멘텀·Adam, 가중치 감쇠, 수치 정밀도
 
 ### 모멘텀과 Adam의 식
 
@@ -670,6 +697,84 @@ Adam 첫 스텝 이동: [-0.1, 0.1, -0.1] / 첫 기울기 [0.5, -0.1, 2.0]
 ```
 Adam의 첫 스텝에서는 기울기가 −0.1이든 2.0이든 모든 매개변수가 0.1(= $\eta$)씩, 기울기 반대 방향으로 움직였다. 이동이 $-\eta\, g_1 / (\lvert g_1 \rvert + \epsilon)$이고, 여기서는 $\lvert g_1 \rvert$이 $\epsilon = 10^{-8}$보다 훨씬 커서 $-\eta\, g_1 / \lvert g_1 \rvert$와 같기 때문이다(기울기가 $\epsilon$ 정도로 아주 작으면 이동도 $\eta$보다 작다). 그 뒤로는 기울기 부호가 자주 바뀐 매개변수일수록 $m$이 상쇄되어 덜 움직인다. Adam은 기울기를 최근 크기로 나눠 쓰므로, 갱신 폭이 기울기의 절대 크기보다 **방향이 얼마나 일관된가**에 따라 정해지는 셈이다.
 
+### 가중치 감쇠: L2 벌점과 AdamW
+
+6장에서는 손실에 계수 크기의 벌점을 더해 과적합을 줄였다. 신경망에서도 가중치를 작게 눌러 같은 효과를 노리고, 이를 **가중치 감쇠**(weight decay)라 부른다. 방법은 두 가지다.
+
+- **손실에 L2 벌점을 더한다.** 손실을 $L + \tfrac{\lambda}{2} \lVert w \rVert^2$로 바꾸면 기울기에 $\lambda w$가 더해진다. 옵티마이저는 이 합친 기울기 $g + \lambda w$를 받는다.
+- **갱신 단계에서 가중치를 따로 줄인다.** 기울기는 그대로 두고, 스텝마다 $w \leftarrow w - \eta \lambda w$로 모든 가중치를 같은 비율로 줄인다. 기울기 계산과 떼어 놓았다고 해서 **분리된 가중치 감쇠**(decoupled weight decay)라 한다.
+
+SGD에서는 둘이 같다. $w - \eta (g + \lambda w) = (1 - \eta \lambda) w - \eta g$이기 때문이다. Adam에서는 다르다. Adam은 기울기를 최근 크기 $\sqrt{\hat{v}}$로 나누므로, 기울기에 섞여 들어간 $\lambda w$도 함께 나뉜다. 위 Adam 식을 NumPy로 옮겨 두 방법을 비교한다. 가중치 두 개 가운데 [0]은 손실의 기울기가 크고 부호가 바뀌며, [1]은 손실과 상관없어 기울기가 늘 0이다.
+
+```python
+import numpy as np
+
+def run(mode, lam, steps=30, lr=0.01):
+    """mode: 'none'(감쇠 없음), 'l2'(손실에 L2를 더함), 'adamw'(가중치 감쇠를 분리)."""
+    w = np.array([1.0, 1.0])                      # [0] 기울기가 큰 가중치, [1] 손실과 상관없는 가중치
+    m, v = np.zeros(2), np.zeros(2)
+    b1, b2, eps = 0.9, 0.999, 1e-8
+    for t in range(1, steps + 1):
+        g = np.array([5.0 * np.cos(t), 0.0])      # 손실의 기울기: [0]은 크고 부호가 바뀐다, [1]은 0
+        if mode == "l2":
+            g = g + lam * w                       # L2 벌점 ½λ‖w‖²의 기울기를 더한다
+        if mode == "adamw":
+            w = w - lr * lam * w                  # 감쇠를 기울기와 따로, 모든 가중치에 같은 비율로
+        m = b1 * m + (1 - b1) * g
+        v = b2 * v + (1 - b2) * g ** 2
+        w = w - lr * (m / (1 - b1 ** t)) / (np.sqrt(v / (1 - b2 ** t)) + eps)
+    return w
+
+base = run("none", 0)
+for lam in [0.01, 0.1]:
+    for mode in ["l2", "adamw"]:
+        shrink = base - run(mode, lam)            # 감쇠가 줄인 양
+        print(f"λ={lam:<4} {mode:5s} 줄어든 양: 큰 기울기 {shrink[0]:.4f}, 기울기 0 {shrink[1]:.4f}")
+
+w_s, g_s, lr_s, lam_s = np.array([2.0, -1.0]), np.array([0.5, 0.3]), 0.1, 0.01
+print("SGD에서는 같다:", np.allclose(w_s - lr_s * (g_s + lam_s * w_s), (1 - lr_s * lam_s) * w_s - lr_s * g_s))
+```
+
+```output
+λ=0.01 l2    줄어든 양: 큰 기울기 0.0008, 기울기 0 0.2913
+λ=0.01 adamw 줄어든 양: 큰 기울기 0.0030, 기울기 0 0.0030
+λ=0.1  l2    줄어든 양: 큰 기울기 0.0082, 기울기 0 0.2913
+λ=0.1  adamw 줄어든 양: 큰 기울기 0.0297, 기울기 0 0.0296
+SGD에서는 같다: True
+```
+- **L2를 손실에 더한 Adam**에서 기울기가 0인 가중치는 $\lambda$가 0.01이든 0.1이든 똑같이 0.29 줄었다. 이 가중치의 기울기는 $\lambda w$뿐이라, Adam이 그 크기로 나누면 $\lambda$와 상관없이 스텝마다 약 $\eta$씩 움직인다. 기울기가 큰 가중치는 $\lambda w$가 큰 기울기에 묻혀 거의 줄지 않았다. 감쇠의 세기가 $\lambda$가 아니라 가중치마다의 기울기 크기에 따라 정해진 셈이다.
+- **분리된 감쇠(AdamW)**에서는 두 가중치가 거의 같은 양만큼 줄었고, $\lambda$를 10배 하자 줄어든 양도 약 10배가 됐다. 스텝마다 $\eta \lambda$ = 0.0001씩 30번 줄였으니 약 0.003이다. $\lambda$가 적은 대로 동작한다.
+- 이 차이를 지적하고 Adam에 분리된 감쇠를 붙인 방법이 **AdamW**다. 트랜스포머와 LLM 미세조정에서 기본처럼 쓴다(18장).
+
+PyTorch에서는 옵티마이저 이름으로 고른다.
+
+```python norun
+opt_l2 = torch.optim.Adam(model.parameters(), lr=1e-3, weight_decay=0.01)    # 기울기에 λw를 더한다(L2 방식)
+opt_w = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=0.01)    # 분리된 가중치 감쇠
+```
+- `Adam`의 `weight_decay`는 L2 방식이고 기본값이 0이다. `AdamW`는 분리 방식이고 기본값이 0.01이라, 아무것도 적지 않아도 감쇠가 걸린다. `Adam(..., decoupled_weight_decay=True)`도 `AdamW`와 같다.
+- PyTorch의 `AdamW`는 $w \leftarrow w - \eta \lambda w$처럼 학습률을 곱해 줄인다. 그래서 학습률을 바꾸거나 학습률 스케줄로 줄이면 실제 감쇠 세기도 함께 바뀐다. 학습률과 `weight_decay`는 함께 검증으로 고른다.
+
+**감쇠에서 뺄 매개변수.** 편향과 정규화 층(배치 정규화 등)의 계수 $\gamma$·$\beta$는 감쇠에서 빼는 경우가 많다. 편향은 입력과 곱해지지 않아 과적합에 보태는 몫이 작고, $\gamma$는 층 출력의 크기를 정하는 계수라 0 쪽으로 누를 까닭이 없다는 것이 흔한 설명이다. 둘 다 1차원 텐서라 모양으로 가려낼 수 있다. 옵티마이저에 딕셔너리 목록을 넘기면 **매개변수 묶음**(parameter group)마다 다른 설정을 쓴다.
+
+```python norun
+decay, no_decay = [], []
+for name, p in model.named_parameters():
+    if not p.requires_grad:
+        continue                                                    # 동결한 매개변수는 넘기지 않는다(15·18장)
+    (no_decay if p.ndim < 2 else decay).append(p)                   # 편향·정규화 층 계수는 1차원
+optimizer = torch.optim.AdamW([
+    {"params": decay, "weight_decay": 0.01},
+    {"params": no_decay, "weight_decay": 0.0},
+], lr=1e-3)
+print([len(group["params"]) for group in optimizer.param_groups])
+```
+- 이 장의 `make_model()`이라면 `nn.Linear` 세 층의 가중치 행렬 3개와 편향 3개로 나뉘어 `[3, 3]`이 나온다.
+- 묶음에 적지 않은 설정(여기서는 `lr`)은 옵티마이저 인자를 따른다. 11-9절 학습률 스케줄이 바꾸는 것도 이 `optimizer.param_groups[i]["lr"]`이다.
+- 어떤 매개변수를 뺄지는 관행일 뿐 정답이 정해진 것은 아니다. 효과는 모델과 데이터마다 다르므로 검증 손실로 확인한다.
+
+::quiz{id="ch11-i15"}
+
 ### 수치 정밀도
 
 컴퓨터의 실수는 유한한 자릿수로 저장되어 계산마다 반올림이 생긴다. float32는 유효숫자 약 7자리, float64는 약 16자리다.
@@ -693,9 +798,9 @@ True False
 - `eps`(기계 엡실론, 약 $1.19 \times 10^{-7}$)는 1과, float32로 표현할 수 있는 1 다음 수의 차이다. 1 근처에서는 이 간격보다 훨씬 작은 수를 더하면 반올림되어 사라진다. $1 + 10^{-8}$은 float32에서 그냥 1이다. (Adam 식의 $\epsilon = 10^{-8}$은 이것과 다른 값으로, $\sqrt{\hat{v}}$가 0일 때 0으로 나누지 않도록 분모에 더하는 작은 수다.)
 - float32로 표현할 수 있는 가장 큰 수는 약 $3.4 \times 10^{38}$이라 $e^{89}$는 `inf`로 **넘친다**(overflow). 반대로 아주 작은 값은 0으로 **사라진다**(underflow). $\sigma(-200) = 0$이 된 것이 이것이다.
 - $\log \sigma(z)$를 그대로 계산하면 $-\infty$가 되지만, 식을 $\log \sigma(z) = -\log(1 + e^{-z})$로 바꾸고 큰 수를 밖으로 빼서 계산하면(`logsigmoid`) 정확히 −200이다. `BCEWithLogitsLoss`·`CrossEntropyLoss`가 점수를 받는 이유가 이것이다.
+- 많은 신경망 학습에서 float32는 정밀도와 계산 비용 사이의 실용적인 선택이다. 다만 값의 범위와 계산 방식에 따라 중간 계산이 넘치는 등의 수치 문제가 생길 수 있으므로, 안정한 계산식과 알맞은 입력 스케일을 함께 쓴다. 10장처럼 수치 미분과 비교할 때는 float64로 계산했다. fp16·bf16 같은 더 짧은 형식은 18장에서 다룬다.
 
 ::quiz{id="ch11-i14"}
-- 많은 신경망 학습에서 float32는 정밀도와 계산 비용 사이의 실용적인 선택이다. 다만 값의 범위와 계산 방식에 따라 중간 계산이 넘치는 등의 수치 문제가 생길 수 있으므로, 안정한 계산식과 알맞은 입력 스케일을 함께 쓴다. 10장처럼 수치 미분과 비교할 때는 float64로 계산했다. fp16·bf16 같은 더 짧은 형식은 18장에서 다룬다.
 
 ## 11-11. 이 장의 루프를 언제 쓰나
 
@@ -716,6 +821,7 @@ True False
 | 학습 곡선이 이상하다 | 11-7절 표: 둘 다 높음 → 학습률·에폭, 검증만 오름 → 조기 종료·정규화, 흔들림·`nan` → `zero_grad`·학습률·입력 스케일 | 곡선 모양이 원인을 가리킨다 | 11 |
 | 학습한 신경망을 저장한다 | 모델·옵티마이저 `state_dict` + 에폭 + 전처리 값, `torch.load(weights_only=True)`. 재로딩 뒤 같은 예측 확인 | 이어서 학습하려면 옵티마이저 상태가 필요하다 | 11 |
 | 이진 분류 손실을 고른다 | 마지막 층은 점수(로짓), 손실은 `BCEWithLogitsLoss` | 시그모이드 후 log는 float32에서 `inf`가 될 수 있다 | 11 |
+| Adam 계열에 가중치 감쇠를 건다 | `AdamW`(`weight_decay` 0.01부터), 편향·정규화 층 계수는 묶음을 나눠 감쇠 0 | `Adam`의 `weight_decay`는 L2 방식이라 기울기 크기로 나뉘어 가중치마다 세기가 달라진다 | 11·18 |
 
 ## 11-13. 실습과 문제
 
@@ -743,9 +849,15 @@ True False
 - `torch.optim`(옵티마이저·학습률 스케줄): <https://docs.pytorch.org/docs/stable/optim.html>
 - `torch.optim.SGD`(모멘텀 식): <https://docs.pytorch.org/docs/stable/generated/torch.optim.SGD.html>
 - `torch.optim.Adam`(갱신 식): <https://docs.pytorch.org/docs/stable/generated/torch.optim.Adam.html>
+- `torch.optim.AdamW`(분리된 가중치 감쇠, 기본 `weight_decay=0.01`): <https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html>
+- 매개변수 묶음(per-parameter options, `torch.optim`): <https://docs.pytorch.org/docs/stable/optim.html#per-parameter-options>
+- 자동 혼합 정밀도(`torch.autocast`·`GradScaler`): <https://docs.pytorch.org/docs/stable/amp.html>
+- 고정 메모리와 `non_blocking`(CUDA 노트): <https://docs.pytorch.org/docs/stable/notes/cuda.html#use-pinned-memory-buffers>
+- 윈도우에서 여러 작업 프로세스로 읽기(`if __name__ == "__main__":`): <https://docs.pytorch.org/docs/stable/notes/windows.html>
 - `nn.BCEWithLogitsLoss`: <https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html>
 - `torch.load`(`weights_only`): <https://docs.pytorch.org/docs/stable/generated/torch.load.html>
 - `nn.Dropout`: <https://docs.pytorch.org/docs/stable/generated/torch.nn.Dropout.html>
 - `nn.BatchNorm1d`: <https://docs.pytorch.org/docs/stable/generated/torch.nn.BatchNorm1d.html>
 - 재현성(난수 고정, PyTorch 노트): <https://docs.pytorch.org/docs/stable/notes/randomness.html>
 - Adam 원 논문(Kingma·Ba, 2014): <https://arxiv.org/abs/1412.6980>
+- AdamW 논문(Loshchilov·Hutter, 2017) "Decoupled Weight Decay Regularization": <https://arxiv.org/abs/1711.05101>

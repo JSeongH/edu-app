@@ -13,15 +13,17 @@
     quote: "막대 각속도"
 
 - id: ch24-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: 24-3
   objective: 1
   type: ox
   difficulty: 1
-  prompt: "행동이 두 개인 DQN은 두 출력의 합이 반드시 1이어야 한다."
-  answer: false
-  explanation: "Q는 할인 리턴을 추정하므로 확률 합 제약이 없다."
+  prompt: "행동이 두 개인 DQN의 두 출력은 각 행동의 할인 리턴 추정값이므로, 합이 1일 필요가 없다."
+  answer: true
+  explanation: |
+    Q는 확률이 아니라 할인 리턴을 추정하므로 확률 합 제약이 없다. 두 값이 모두 음수이거나 합이 1보다 클 수 있다.
+    오답 해설: "거짓"을 고르면 Q 출력을 정책의 행동 확률로 본 것이다.
   source:
     quote: "두 값의 합이 1일 필요가 없다"
 
@@ -230,14 +232,16 @@
     quote: "차이 전부를 표본 간 상관 하나로 설명할 수 없다"
 
 - id: ch24-e10
-  rev: 1
+  rev: 2
   placement: end
   section: 24-9
   objective: 2
   type: ox
   difficulty: 2
-  prompt: "별도 타깃 모델만 있으면 기본 DQN도 자동으로 Double DQN이 된다."
-  answer: false
-  explanation: "다음 행동의 선택과 그 값을 읽는 모델을 나눠야 한다."
+  prompt: "기본 DQN에 별도 타깃 모델만 붙였다고 Double DQN이 되지는 않는다."
+  answer: true
+  explanation: |
+    Double DQN은 다음 행동을 고르는 모델(온라인)과 그 행동의 값을 읽는 모델(타깃)을 나눈다. 타깃 모델이 고르고 읽기까지 하면 기본 DQN의 목표와 같다.
+    오답 해설: "거짓"을 고르면 타깃 모델을 두는 것과 선택·평가를 나누는 것을 같은 것으로 본 것이다.
   source:
     quote: "온라인 모델이 다음 행동을 고르고 타깃 모델이 그 행동의 값을 읽는다"

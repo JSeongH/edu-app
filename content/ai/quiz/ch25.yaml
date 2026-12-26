@@ -1,13 +1,15 @@
 - id: ch25-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: 25-2
   objective: 1
   type: ox
   difficulty: 1
-  prompt: "[2, 3]을 정책 로짓으로 보고 소프트맥스에서 표본을 뽑으면 두 번째 행동만 선택한다."
-  answer: false
-  explanation: "두 번째 행동 확률은 약 0.731이다. 첫 번째도 선택될 수 있다."
+  prompt: "[2, 3]을 정책 로짓으로 보고 소프트맥스에서 표본을 뽑으면, 첫 번째 행동도 약 0.269의 확률로 선택된다."
+  answer: true
+  explanation: |
+    두 번째 행동 확률이 약 0.731이므로 첫 번째는 1 − 0.731 ≈ 0.269다. 표본을 뽑는 정책은 로짓이 작은 행동도 고를 수 있다.
+    오답 해설: "거짓"을 고르면 표본 추출을 가장 큰 로짓만 고르는 argmax로 본 것이다.
   source:
     quote: "두 번째 행동의 확률은 약 0.731이다"
 
@@ -26,15 +28,17 @@
     quote: "두 식을 합치면 a−p"
 
 - id: ch25-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 25-4
   objective: 2
   type: ox
   difficulty: 2
-  prompt: "넓은 길로 배송한 5점으로 방문하지 않은 N의 로짓도 갱신한다."
-  answer: false
-  explanation: "이 주문에서는 N에서 뽑은 행동이 없다."
+  prompt: "넓은 길로 배송한 주문에서 받은 5점으로는, 그 주문에서 방문하지 않은 N의 로짓을 갱신하지 않는다."
+  answer: true
+  explanation: |
+    이 주문에서는 N에서 뽑은 행동이 없으므로 N의 로그 확률 항이 없다. 기울기는 실제로 행동을 뽑은 상태의 로짓에만 생긴다.
+    오답 해설: "거짓"을 고르면 그날의 점수를 모든 상태의 정책에 나눠 준다고 본 것이다.
   source:
     quote: "그날 받은 5점으로 z를 갱신하면 안 된다"
 
@@ -118,15 +122,17 @@
     quote: "q가 0.95보다 커야 한다"
 
 - id: ch25-e03
-  rev: 1
+  rev: 2
   placement: end
   section: 25-3
   objective: 2
   type: ox
   difficulty: 2
-  prompt: "현재 행동 정책에서 얻은 한 번의 점수 상승 방향은 정확한 기대 점수의 기울기와 언제나 부호가 같다."
-  answer: false
-  explanation: "우연히 성공한 표본은 평균 방향과 반대 신호를 줄 수 있다."
+  prompt: "현재 정책에서 얻은 한 번의 점수로 구한 갱신 방향은, 정확한 기대 점수의 기울기와 부호가 반대일 수도 있다."
+  answer: true
+  explanation: |
+    한 번의 표본은 잡음이 크다. 우연히 성공한 표본은 평균 방향과 반대 신호를 줄 수 있다. 여러 표본을 모으면 평균 방향에 가까워진다.
+    오답 해설: "거짓"을 고르면 한 표본의 추정이 언제나 기댓값과 같은 방향이라고 본 것이다.
   source:
     quote: "운 좋은 한 번은 반대 신호를 준다"
 

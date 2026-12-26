@@ -306,3 +306,43 @@
 - {term: 실패 시 대안, english: fallback, defined_in: ch49}
 - {term: 재평가 조건, english: re-evaluation trigger, defined_in: ch49}
 - {term: 보류, english: abstention, defined_in: ch49}
+- {term: 호스팅 LLM API, english: hosted LLM API, defined_in: ch16}
+- {term: 요청 한도, english: rate limit, defined_in: ch16}
+- {term: 지수 백오프, english: exponential backoff, defined_in: ch47}
+- {term: 프롬프트 캐싱, english: prompt caching, defined_in: ch16}
+- {term: 사고 모드, english: thinking mode, defined_in: ch16}
+- {term: 지도 미세조정, english: supervised fine-tuning, defined_in: ch16}
+- {term: 상태 공간 모델, english: state space model, defined_in: ch14}
+- {term: 분리된 가중치 감쇠, english: decoupled weight decay, defined_in: ch11}
+- {term: 매개변수 묶음, english: parameter group, defined_in: ch11}
+- {term: 고정 메모리, english: pinned memory, defined_in: ch11}
+- {term: 추론 모델, english: reasoning model, defined_in: ch01}
+- {term: 관측성, english: observability, defined_in: ch41}
+- {term: 스팬, english: span, defined_in: ch41}
+- {term: 회귀 검사, english: regression test, defined_in: ch41}
+- {term: 지속적 통합, english: continuous integration, defined_in: ch41}
+- {term: 최소 권한, english: least privilege, defined_in: ch41}
+- {term: 가드레일, english: guardrail, defined_in: ch41}
+- {term: 언어 모델 심판, english: LLM-as-a-judge, defined_in: ch17}
+- {term: 단독 채점, english: single-answer grading, defined_in: ch48}
+- {term: 쌍 비교, english: pairwise comparison, defined_in: ch48}
+- {term: 자기 일관성, english: self-consistency, defined_in: ch35}
+- {term: 암묵적 보상, english: implicit reward, defined_in: ch34}
+- {term: 사후학습, english: post-training, defined_in: ch34}
+- {term: 어려운 음성 예, english: hard negative, defined_in: ch31}
+- {term: 거짓 음성 예, english: false negative, defined_in: ch31}
+- {term: 묶음 안 음성 예, english: in-batch negatives, defined_in: ch31}
+- {term: 자기 추측 디코딩, english: self-speculative decoding, defined_in: ch36}
+- {term: 위치 보간, english: position interpolation, defined_in: ch32}
+- {term: 슬라이딩 윈도우 어텐션, english: sliding window attention, defined_in: ch32}
+- {term: 영점, english: zero-point, defined_in: ch18}
+- {term: 역순위 융합, english: reciprocal rank fusion, defined_in: ch17}
+- {term: 이중 인코더, english: bi-encoder, defined_in: ch17}
+- {term: 교차 인코더, english: cross-encoder, defined_in: ch17}
+- {term: 형태소, english: morpheme, defined_in: ch17}
+- {term: 벡터 DB, english: vector database, defined_in: ch17}
+- {term: 질의 재작성, english: query rewriting, defined_in: ch17}
+- {term: 다중 질의, english: multi-query, defined_in: ch17}
+- {term: 충실도, english: faithfulness, defined_in: ch17}
+- {term: 답변 관련성, english: answer relevancy, defined_in: ch17}
+- {term: 간접 프롬프트 주입, english: indirect prompt injection, defined_in: ch17}

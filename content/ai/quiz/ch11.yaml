@@ -278,6 +278,22 @@
   source:
     quote: 식을 $\log \sigma(z) = -\log(1 + e^{-z})$로 바꾸고 큰 수를 밖으로 빼서 계산하면(`logsigmoid`) 정확히 −200이다.
 
+- id: ch11-i15
+  rev: 1
+  placement: inline
+  section: 11-10
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: SGD에서는 손실에 L2 벌점을 더하는 것과 갱신 단계에서 가중치를 따로 줄이는 가중치 감쇠가 같은 갱신이 되지만, Adam에서는 두 방법의 결과가 달라진다.
+  answer: true
+  explanation: |
+    SGD에서는 $w - \eta (g + \lambda w) = (1 - \eta \lambda) w - \eta g$라 두 방법이 같다. Adam은 기울기를 최근 크기 $\sqrt{\hat{v}}$로 나누므로, 기울기에 더한 $\lambda w$도 함께 나뉜다. 본문 예에서 L2를 더한 Adam은 기울기가 0인 가중치를 $\lambda$와 상관없이 0.29씩 줄였고, 기울기가 큰 가중치는 거의 줄이지 않았다. 분리된 감쇠(AdamW)는 두 가중치를 같은 비율로 줄였다.
+    오답 해설: "거짓"으로 본 답은 SGD에서 성립하는 관계가 Adam에도 그대로 성립한다고 여겼다. Adam의 나눗셈 때문에 L2 벌점의 효과가 가중치마다 달라진다.
+  source:
+    quote: Adam은 기울기를 최근 크기 $\sqrt{\hat{v}}$로 나누므로, 기울기에 섞여 들어간 $\lambda w$도 함께 나뉜다.
+  docs: "https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html"
+
 - id: ch11-e01
   rev: 1
   placement: end
@@ -463,3 +479,24 @@
     오답 해설: 아주 작은 학습률과 배치 1은 느리고 흔들린다. 학습률 1.0은 Adam에서도 너무 크고, 훈련 손실로 멈추면 과적합을 못 본다. 어느 옵티마이저가 늘 낫다는 규칙이 없으므로 비교한다.
   source:
     quote: Adam(lr = 0.001~0.01). 잘 되면 SGD+모멘텀(0.9)과 학습률 몇 개를 검증 점수로 비교
+
+- id: ch11-e11
+  rev: 1
+  placement: end
+  section: 11-10
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 트랜스포머를 미세조정하면서 가중치 감쇠 0.01을 걸려고 한다. 이 장의 설명에 맞는 옵티마이저 설정은?
+  choices:
+  - '`torch.optim.Adam(model.parameters(), weight_decay=0.01)`: Adam의 `weight_decay`가 곧 AdamW다'
+  - '`torch.optim.AdamW`에 가중치 행렬 묶음은 `weight_decay=0.01`, 편향·정규화 층 계수 묶음은 `weight_decay=0.0`으로 넘긴다'
+  - '`torch.optim.AdamW(model.parameters())`: 기본 `weight_decay`가 0이라 감쇠를 쓰려면 다른 옵티마이저가 필요하다'
+  - '`torch.optim.AdamW`의 감쇠는 학습률과 무관하므로, 학습률 스케줄을 바꿔도 감쇠 세기는 그대로다'
+  answer: 1
+  explanation: |
+    `AdamW`는 기울기 계산과 떼어 낸 가중치 감쇠를 쓴다. 딕셔너리 목록으로 매개변수 묶음을 나누면, 편향과 정규화 층의 $\gamma$·$\beta$처럼 1차원인 매개변수를 감쇠에서 뺄 수 있다. 흔한 관행이며 효과는 검증으로 확인한다.
+    오답 해설: `Adam`의 `weight_decay`는 기울기에 $\lambda w$를 더하는 L2 방식이다(같게 하려면 `decoupled_weight_decay=True`). `AdamW`의 기본 `weight_decay`는 0.01이다. PyTorch의 `AdamW`는 $w \leftarrow w - \eta \lambda w$처럼 학습률을 곱해 줄이므로, 학습률이 바뀌면 감쇠 세기도 바뀐다.
+  source:
+    quote: 옵티마이저에 딕셔너리 목록을 넘기면 **매개변수 묶음**(parameter group)마다 다른 설정을 쓴다.
+  docs: "https://docs.pytorch.org/docs/stable/generated/torch.optim.AdamW.html"

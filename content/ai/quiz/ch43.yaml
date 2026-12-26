@@ -110,15 +110,15 @@
   source:
     quote: '강의 기호의 알파벳순으로 정한다'
 - id: ch43-e02
-  rev: 1
+  rev: 2
   placement: end
   section: 43-2
   objective: 2
   type: ox
   difficulty: 2
-  prompt: '수강하지 않은 강의는 사용자가 싫어한다고 확정할 수 있다.'
-  answer: false
-  explanation: '강의를 접할 기회가 없었을 수도 있다.'
+  prompt: "수강하지 않은 강의는 싫어서 피했을 수도, 한 번도 보지 못했을 수도 있으므로 사용자가 싫어한다고 확정할 수 없다."
+  answer: true
+  explanation: "관측하지 못한 칸에는 싫어함과 접할 기회가 없었음이 섞여 있다. 오답 해설: 거짓으로 보면 수강하지 않은 기록을 곧 싫어한다는 신호로 읽은 것이다."
   source:
     quote: '한 번도 보지 못했을 수도 있다'
 - id: ch43-e03

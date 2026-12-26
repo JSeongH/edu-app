@@ -206,15 +206,15 @@
   source:
     quote: 여기서는 더 물어볼 수 없다
 - id: ch45-e06
-  rev: 1
+  rev: 2
   placement: end
   section: 45-8
   objective: 4
   type: ox
   difficulty: 2
-  prompt: 기록에 없는 행동을 후보에서 빼는 것은 그 행동이 나쁘다는 사실을 기록으로 증명했다는 뜻이다.
-  answer: false
-  explanation: 기록이 없으니 좋은지 나쁜지 모른다. 확인하지 못한 행동에 기대지 않으려고 뺀 것이다.
+  prompt: "기록에 없는 행동을 후보에서 빼는 것은 그 행동이 나쁘다고 증명해서가 아니라 기록이 없어 점수를 모르기 때문이다."
+  answer: true
+  explanation: "기록에 없는 행동은 0점이 아니라 모르는 점수다. 확인하지 못한 행동에 기대지 않으려고 뺀다. 오답 해설: 거짓으로 보면 후보에서 뺐다는 사실을 그 행동이 나쁘다는 증거로 본 것이다."
   source:
     quote: 기록에 없는 행동은 0점이 아니라 모르는 점수다
 - id: ch45-e07

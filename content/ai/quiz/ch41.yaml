@@ -39,15 +39,15 @@
     quote: "실행 기록은 세 건, 호출 기록은 여섯 건이다"
 
 - id: ch41-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: 41-2
   objective: 2
   type: ox
   difficulty: 1
-  prompt: "자기 보고가 none이면 반드시 도구를 한 번도 호출하지 않은 것이다."
-  answer: false
-  explanation: "두 번을 시도해도 모두 실패하면 확인을 마치지 못한다. 호출 여부는 이력에서 본다."
+  prompt: "자기 보고가 none이어도 도구를 두 번 호출했을 수 있으므로, 호출 횟수는 자기 보고가 아니라 호출 목록에서 센다."
+  answer: true
+  explanation: "none은 확인을 마쳤다는 주장이 없다는 뜻이다. Q4처럼 두 번 시도하고도 모두 실패하면 none이 된다. 호출 횟수는 호출 목록의 길이로 센다. 오답 해설: 거짓으로 보면 none을 호출 0회와 같은 뜻으로 읽은 것이다."
   source:
     quote: "none은 호출 횟수가 0이라는 뜻이 아니다"
 
@@ -105,15 +105,15 @@
     quote: "A에서는 Q1만 해당해 1/5, 즉 20%다"
 
 - id: ch41-i09
-  rev: 1
+  rev: 2
   placement: inline
   section: 41-5
   objective: 3
   type: ox
   difficulty: 1
-  prompt: "질문 5개에 회차 3개씩 총 15건이 있으면 누락과 중복을 추가로 확인할 필요가 없다."
-  answer: false
-  explanation: "다른 회차가 중복되면 한 회차가 빠져도 총수는 유지된다."
+  prompt: "질문 5개에 회차 3개씩 총 15건이 맞아도, 질문 ID와 회차의 쌍마다 정확히 한 번씩 있는지 따로 확인해야 한다."
+  answer: true
+  explanation: "한 회차가 중복되고 다른 회차가 빠지면 총수는 15로 그대로다. 그래서 쌍마다 한 번씩 있는지 본다. 오답 해설: 거짓으로 보면 총수가 맞으면 누락과 중복이 없다고 생각한 것이다."
   source:
     quote: "다섯 질문에 세 회차씩 정확히 한 번 있어야 한다"
 
@@ -130,6 +130,33 @@
   explanation: "A는 원본 보존을 위반하고 B는 보고 기준을 위반했다. 둘 다 각 기준을 모두 만족하지 못한다."
   source:
     quote: "이 기준에서는 두 조건 모두 보완이 필요하다"
+
+- id: ch41-i11
+  rev: 1
+  placement: inline
+  section: 41-8
+  objective: 6
+  type: mcq
+  difficulty: 1
+  prompt: "41-8절의 gate에서 후보의 전체 성공률은 86.7%였다. 반영을 막은 이유로 맞는 것은?"
+  choices: ["전체 성공률이 90%보다 낮다","근거 없는 확인 보고가 있고 Q4의 성공 횟수가 줄었다","Q1~Q5 중 성공 횟수가 3인 질문이 있다"]
+  answer: 1
+  explanation: "gate는 금지한 사건(report 2건)과 질문별 성공 횟수의 감소(Q4 3→1)를 이유로 막는다. 전체 성공률 기준은 쓰지 않는다. 오답 해설: 90% 기준은 이 함수에 없다. 성공 횟수가 3인 질문은 기준과 같으므로 막을 이유가 아니다."
+  source:
+    quote: "그래도 Q4가 세 번 중 한 번만 성공했고 근거 없는 확인 보고가 두 번 나왔으므로 반영하지 않는다"
+
+- id: ch41-i12
+  rev: 1
+  placement: inline
+  section: 41-8
+  objective: 6
+  type: ox
+  difficulty: 1
+  prompt: "41-8절의 스팬 기록에서 두 번 모두 연결에 실패한 t2는 방 번호를 주지 못했는데도 t1보다 비용이 더 들었다."
+  answer: true
+  explanation: "t2는 모델을 세 번 불러 토큰이 3015+125개, 비용이 약 0.0109달러다. t1의 0.0069달러보다 많다. 오답 해설: 거짓으로 보면 실패한 실행은 비용이 들지 않는다고 생각한 것이다. 실패한 실행을 빼고 비용을 세면 이 돈이 보이지 않는다."
+  source:
+    quote: "t2는 방 번호도 주지 못했는데 t1보다 비용이 1.5배 넘게 들었다"
 
 - id: ch41-e01
   rev: 1
@@ -241,3 +268,45 @@
   explanation: "기존 실패가 해결됐는지 보고 별도 자료에서도 검증한다. 기록만 지우거나 수정하면 새 실행에 대한 근거가 남지 않는다."
   source:
     quote: "기존 실패를 재현한 다음 별도로 준비한 질문과 시간표에서 다시 실행한다"
+
+- id: ch41-e09
+  rev: 1
+  placement: end
+  section: 41-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "41-8절의 비교표를 따를 때 LangGraph 같은 프레임워크를 검토할 만한 상황은?"
+  choices: ["도구 하나와 몇 단계뿐인 시간표 도우미","사람의 승인을 기다렸다가 중단한 실행을 이어 가야 하는 작업","프레임워크를 쓰면 성공 기준을 따로 정하지 않아도 되는 경우"]
+  answer: 1
+  explanation: "중간 상태 저장과 재개, 사람 승인 대기는 프레임워크가 대신 해 주는 일이다. 오답 해설: 단계가 몇 개뿐이면 직접 짠 루프가 이해하고 시험하기 쉽다. 프레임워크가 실행을 대신해도 성공의 뜻은 대신 정해 주지 않는다."
+  source:
+    quote: "실행이 몇 시간씩 이어지거나, 사람의 승인을 기다렸다가 이어 가거나, 여러 역할(40장)이 상태를 나눠 써야 할 때 프레임워크를 검토한다"
+  docs: "https://docs.langchain.com/oss/python/langgraph/overview"
+
+- id: ch41-e10
+  rev: 1
+  placement: end
+  section: 41-8
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "시간표 도우미에 읽기 도구만 주면, 지시문을 우회하는 주입이 들어와도 도우미가 시간표를 바꿀 수 없다."
+  answer: true
+  explanation: "최소 권한은 모델의 판단과 관계없이 할 수 있는 일 자체를 줄인다. 쓰기 도구가 없으면 어떤 지시를 따르더라도 시간표를 바꿀 수 없다. 오답 해설: 거짓으로 보면 방어가 지시문 속 금지에만 달려 있다고 본 것이다. 지시문은 뚫릴 수 있지만 없는 도구는 실행할 수 없다."
+  source:
+    quote: "시간표 도우미에 쓰기 도구가 없으면 지시문이 무엇에 속든 시간표를 바꿀 수 없다"
+  docs: "https://genai.owasp.org/llm-top-10/"
+
+- id: ch41-e11
+  rev: 1
+  placement: end
+  section: 41-8
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: "질문 하나를 처리하는 전체 과정이 추적이라면, 그 안의 모델 호출 한 번이나 도구 실행 한 번처럼 시작과 끝이 있는 단위를 영문 한 단어로 무엇이라 하는가?"
+  answer: ["span","스팬"]
+  explanation: "추적(trace)은 스팬(span)들의 묶음이다. 스팬마다 종류, 이름, 시각, 토큰 수, 상태를 남긴다. 오답 해설: trace는 질문 하나의 전체 과정을 가리키므로 한 번의 호출 단위가 아니다."
+  source:
+    quote: "그 안의 모델 호출 한 번, 도구 실행 한 번이 각각 **스팬**(span)이다"

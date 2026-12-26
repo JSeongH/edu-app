@@ -28,15 +28,17 @@
   source:
     quote: 투영 전 한 패치의 성분 수는 16×16×3 = 768
 - id: ch28-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 28-2
   objective: 2
   type: ox
   difficulty: 2
-  prompt: 위치 정보 없이 패치 토큰의 순서만 바꾸면 단순 평균도 달라진다.
-  answer: false
-  explanation: 토큰을 더하는 순서는 합을 바꾸지 않는다.
+  prompt: "위치 정보 없이 패치 토큰의 순서만 바꾸면 단순 평균은 그대로다."
+  answer: true
+  explanation: |
+    토큰을 더하는 순서는 합을 바꾸지 않으므로 평균도 같다. 그래서 위치 정보가 없으면 패치를 뒤섞은 사진을 구별하지 못한다.
+    오답 해설: "거짓"을 고르면 더하는 순서가 합을 바꾼다고 본 것이다.
   source:
     quote: 위치 정보 없이 패치 벡터를 평균하면 두 사진이 같아진다
 - id: ch28-i04
@@ -149,15 +151,17 @@
   source:
     quote: 분류용 토큰을 하나 앞에 붙이면 총 197개
 - id: ch28-e02
-  rev: 1
+  rev: 2
   placement: end
   section: 28-1
   objective: 1
   type: ox
   difficulty: 2
-  prompt: 투영 후 차원은 반드시 투영 전 성분 수와 같다.
-  answer: false
-  explanation: 같은 패치도 원하는 출력 차원으로 투영할 수 있다.
+  prompt: "패치를 투영한 뒤의 차원은 투영 전 성분 수와 같을 필요가 없고, 모델 설계에서 정한다."
+  answer: true
+  explanation: |
+    투영은 학습하는 행렬 곱이라 같은 패치도 원하는 출력 차원으로 보낼 수 있다.
+    오답 해설: "거짓"을 고르면 투영을 성분 수를 유지하는 변환으로만 본 것이다.
   source:
     quote: 투영 후 차원은 모델이 정한다
 - id: ch28-e03

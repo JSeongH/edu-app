@@ -33,16 +33,18 @@ prerequisites: [0, 4, 8, 10, 11, 14, 15, 16, 17]
 
 | 목표 | 완료 기준 |
 |---|---|
-| 모델 메모리를 매개변수 수 × 바이트로 계산한다 | Qwen의 494,032,768개로 float32·16비트·int8·int4 메모리를 계산해 `state_dict` 크기와 맞추고, 학습 때 기울기와 Adam 상태가 더해지면 약 4배가 되는 것과 LoRA가 줄이는 것이 무엇인지 말한다 |
+| 모델 메모리를 매개변수 수 × 바이트로 계산한다 | Qwen의 494,032,768개로 float32·16비트·int8·int4 메모리를 계산해 `state_dict` 크기와 맞추고, 학습 때 기울기와 Adam 상태가 더해지면 약 4배가 되는 것과 LoRA가 줄이는 것이 무엇인지 말하며, 7B 모델의 FP16·INT4 메모리를 어림한다 |
 | float16·bfloat16의 범위와 정밀도를 보고 메모리·퍼플렉시티·속도를 잰다 | `torch.finfo`로 두 형식의 범위·`eps`를 읽고 오버플로·언더플로를 직접 일으키며, 모델을 두 형식으로 불러와 메모리가 절반이 되는 것과 퍼플렉시티·CPU 순전파 시간을 잰다 |
-| 양자화를 직접 구현하고 스케일 방식을 비교한다 | 대칭 absmax 양자화·역양자화를 구현해 왕복 오차가 스케일/2 이하임을 확인하고, 이상치가 스케일을 망치는 것을 보며, 텐서 스케일·행별 스케일 × int8·int4를 모델 퍼플렉시티로 비교하고, 실제 int8 저장으로 `state_dict`가 줄고 속도는 어떻게 되는지 잰다 |
+| 양자화를 직접 구현하고 스케일 방식을 비교한다 | 대칭 absmax 양자화·역양자화를 구현해 왕복 오차가 스케일/2 이하임을 확인하고, 이상치가 스케일을 망치는 것을 보며, 텐서 스케일·행별 스케일 × int8·int4를 모델 퍼플렉시티로 비교하고, 실제 int8 저장으로 `state_dict`가 줄고 속도는 어떻게 되는지 잰다. 그룹 스케일·영점의 오차를 numpy로 비교하고 GPTQ·AWQ·NF4·GGUF를 구분한다 |
 | 저랭크 근사를 실제 가중치에 적용하고 LoRA와 구분한다 | 랭크와 곱의 shape을 손으로 계산하고, `torch.linalg.svd`로 Qwen 행렬 9개의 r별 근사 오차를 읽어 "대체로 저랭크가 아니다"를 확인하며, LoRA는 가중치가 아니라 변화량을 저랭크로 둔다는 것을 설명한다 |
 | LoRA를 직접 구현하고 peft로 확인한다 | `B = 0`으로 시작하는 LoRA Linear를 직접 만들어 시작 출력이 같고 기울기가 어디로 가는지 확인하고, peft로 같은 설정을 Qwen에 걸어 학습 가능 수 540,672를 맞추며, 어댑터만 저장하고 다시 불러온다 |
 | 답 형식을 LoRA로 학습하고 대조군·분포 밖 평가로 읽는다 | 가상 지명 자료 40개로 LoRA를 학습해 프롬프트 대조군·양자화 모델·다양화 데이터·에폭 감소와 함께 평가 세트 6개로 비교하고, 같은 질문 종류와 새 질문 종류의 결과를 나눠 관측 범위 안에서 해석한다 |
-| 선택 기준표에 줄을 더한다 | 메모리를 줄이는 방법과 답 형식을 바꾸는 방법, 지식을 붙이는 방법(17장)을 고르는 기준을 쓴다 |
+| 선택 기준표에 줄을 더한다 | 메모리를 줄이는 방법과 답 형식을 바꾸는 방법, 지식을 붙이는 방법(17장)을 고르는 기준을 쓰고, 미세조정과 RAG를 데이터 양·갱신 주기·출처·비용·평가로 나눠 고른다 |
 | 실습 노트북 18을 끝낸다 | [실습/문제/ch18_모델_경량화와_LoRA.ipynb](/notebooks/ai/문제/ch18_모델_경량화와_LoRA.ipynb)의 점검 셀이 모두 "통과"를 출력한다(shape·dtype·학습 가능 수·동결·시작 출력 일치·재로딩 일치·양자화 오차 상한만 보고, 점수는 보지 않는다) |
 
 예상 시간: 원고 2시간, 실습 1시간 20분. 이 장은 16장에서 캐시에 받은 Qwen2.5-0.5B-Instruct만 쓰고 새로 내려받는 것은 없다. 다만 16장에는 없던 패키지 **peft**(0.20.0, `requirements.txt`에 들어 있다)를 18-7절에서 처음 쓴다. 이 장은 조건마다 모델을 **새로 불러오고 앞 모델을 지운다**. 한 번에 모델은 하나만 메모리에 있다. 실행하는 동안 프로세스 메모리가 5.5GB 안팎까지 올라가므로 다른 큰 프로그램을 닫고 실행한다. 원고를 실행한 PC(CPU 4스레드, 이하 "실행 PC")에서 장 전체 코드를 처음부터 끝까지 두 번 실행해 각각 약 2시간 15분과 2시간 10분이 걸렸다(다른 큰 프로그램이 함께 돈 실행이라, LoRA 학습 셀이 단독 실행 때보다 1.5~2배 느렸다). 대부분이 18-7·18-8절의 LoRA 학습 7번과 생성 평가다. 단독 실행이면 한 셀이 5분을 넘지 않도록 셀을 나눴다(이 실행에서는 다른 프로그램 탓에 학습 셀 하나가 7~8분 걸리기도 했다).
+
+**GPU로 돌리려면(선택).** PC가 느리면 Google Colab의 GPU 런타임을 쓸 수 있다. 새 노트북에서 메뉴 **Runtime > Change runtime type**을 열고 Hardware accelerator를 GPU로 고른다(한국어 화면이면 같은 자리의 "런타임" 메뉴다). Colab에는 16장의 캐시가 없으므로, 첫 셀에서 `requirements.txt`의 버전(transformers·peft)을 설치하고, 모델을 한 번 내려받는 동안은 `HF_HUB_OFFLINE=1` 줄을 빼야 한다. `load()`가 돌려준 모델에 `.to("cuda")`를 붙이고, 토큰 텐서도 `.to(model.device)`로 같은 장치에 올린다. 이렇게 하면 LoRA 학습과 생성 평가가 크게 빨라질 것으로 예상하지만, 이 장은 GPU에서 재지 않았다. 퍼플렉시티 끝자리, 생성 문장, 시간은 실행 PC와 다를 수 있다. 무료 런타임은 GPU 사용량이 제한되고, 쉬고 있으면 끊기며, 끊기면 파일이 사라진다. 학습한 어댑터(18-7절)는 Google Drive에 저장해 둔다. 18-3·18-4절의 CPU 속도 비교는 GPU에서는 뜻이 달라지므로 실행 PC의 값으로 읽는다.
 
 **출력 상자 읽는 법.** "출력"은 어느 PC에서나 같아야 하는 값(매개변수 수, 바이트 계산, shape, 학습 가능 수, 손으로 만든 작은 예)이다. "작성 PC 모델 결과"는 모델이 계산한 퍼플렉시티·오차·생성 문장·평가 점수·학습 손실로, 같은 버전이라도 PC에 따라 끝자리가 달라지고 그리디 생성은 다른 문장이 나올 수 있다. "실행마다 다름"은 시간과 메모리다. **특정 점수와 생성 문장은 이 장의 완료 기준이 아니다.**
 
@@ -163,6 +165,35 @@ LoRA(학습 540,672개) 1.98GB, 그중 기울기·Adam 상태 6.5MB
 - 하지만 **원래 가중치 1.98GB는 그대로 메모리에 있고**, 순전파는 매 스텝 모든 층을 지난다. 역전파도 마찬가지다. 15장 15-10절에서 본 것처럼 동결한 층은 자기 매개변수의 기울기를 만들지 않을 뿐이고, 그보다 앞층에 학습 대상이 있으면 기울기는 동결한 층을 **거쳐** 앞층까지 흘러야 한다. LoRA는 모든 층에 작은 행렬을 붙이므로 역전파가 모델 전체를 지나고, 활성값도 그만큼 필요하다. LoRA가 줄이는 것은 **학습 대상의 기울기와 옵티마이저 상태**이지 계산 전체가 아니다. 18-7절에서 실제 학습의 메모리와 시간을 잰다.
 
 ::quiz{id="ch18-i01"}
+
+### 큰 모델로 넓히면: 어림 계산
+
+면접이나 실무에서는 "7B 모델을 이 GPU에 올릴 수 있나"를 먼저 묻는다. 7B는 매개변수 70억 개라는 뜻이다. 같은 곱셈을 그대로 쓰면 된다. 마지막 칸의 4.5비트는 4비트 정수에 묶음마다 붙는 스케일 몫을 더한 값이다(18-4절의 그룹 스케일). QLoRA 줄의 LoRA 4,000만 개는 7B 모델(Llama 2 7B 모양)의 모든 선형 층에 r = 16을 붙였을 때의 학습 대상 수다.
+
+```python
+def gb(n_params, bits):
+    """매개변수 n_params개를 하나당 bits비트로 저장할 때의 크기(GB = 10⁹바이트)."""
+    return n_params * bits / 8 / 1e9
+
+formats = [("FP16", 16), ("INT8", 8), ("INT4", 4), ("INT4+그룹 스케일", 4.5)]
+for label, n in [("7B", 7e9), ("70B", 70e9)]:
+    print(f"{label:>3}: " + ", ".join(f"{f} {gb(n, b):.1f}GB" for f, b in formats))
+print(f"7B 전체 미세조정(가중치·기울기·Adam 상태 16바이트/개): {gb(7e9, 16 * 8):.0f}GB")
+print(f"7B QLoRA(4비트 기본 모델 + LoRA 4,000만 개 학습): {gb(7e9, 4.5) + gb(40e6, 16 * 8):.1f}GB")
+```
+
+```output
+ 7B: FP16 14.0GB, INT8 7.0GB, INT4 3.5GB, INT4+그룹 스케일 3.9GB
+70B: FP16 140.0GB, INT8 70.0GB, INT4 35.0GB, INT4+그룹 스케일 39.4GB
+7B 전체 미세조정(가중치·기울기·Adam 상태 16바이트/개): 112GB
+7B QLoRA(4비트 기본 모델 + LoRA 4,000만 개 학습): 4.6GB
+```
+
+- 어림 규칙은 **"B 단위 매개변수 수 × 2 = FP16 GB"**다. 7B는 FP16으로 약 14GB, INT4로 약 3.5~4GB다.
+- 전체 미세조정은 매개변수 하나에 약 16바이트가 들어 7B가 112GB다. 4비트로 얼린 기본 모델에 LoRA만 학습하는 **QLoRA**(18-9절)는 같은 모델을 4.6GB 안팎에서 학습한다.
+- 이 값은 가중치와 학습 상태만이다. 실제로는 활성값, 생성할 때의 KV 캐시(32장), 라이브러리 몫이 더해진다. 그래서 GPU 메모리에 1~2할 이상 여유를 두고 고른다.
+
+::quiz{id="ch18-i11"}
 
 ## 18-3. float16과 bfloat16
 
@@ -500,11 +531,87 @@ gc.collect()
 float32 2.69초, int8 저장 5.40초 (2.0배)
 ```
 
-int8 저장 모델은 실행 PC에서 float32보다 2.0~2.4배 느렸다(세 번 실행한 범위). `Int8Linear`는 순전파 때마다 정수 가중치를 float32로 되돌려 곱한다. 정수끼리 곱하는 계산(정수 커널)을 쓰지 않으므로, 되돌리는 일만큼 시간이 더 든다. 실제 양자화 라이브러리는 정수 행렬 곱을 직접 하는 전용 커널을 써서 속도도 얻으려 한다. 이 장은 그런 라이브러리(`bitsandbytes`, PyTorch의 `torchao`, llama.cpp의 GGUF 형식 등)를 이름만 소개하고 쓰지 않는다. 그 커널로 이 CPU에서 실제로 빨라지는지도 재지 않았다.
+int8 저장 모델은 실행 PC에서 float32보다 2.0~2.4배 느렸다(세 번 실행한 범위). `Int8Linear`는 순전파 때마다 정수 가중치를 float32로 되돌려 곱한다. 정수끼리 곱하는 계산(정수 커널)을 쓰지 않으므로, 되돌리는 일만큼 시간이 더 든다. 실제 양자화 라이브러리는 정수 행렬 곱을 직접 하는 전용 커널을 써서 속도도 얻으려 한다. 이 장은 그런 라이브러리(`bitsandbytes`, PyTorch의 `torchao`, llama.cpp의 GGUF 형식 등)를 이 절 끝의 표로 소개만 하고 쓰지 않는다. 그 커널로 이 CPU에서 실제로 빨라지는지도 재지 않았다.
 
 PyTorch에는 `torch.ao.quantization.quantize_dynamic`이라는 동적 양자화 함수도 있다. 이 장이 이 함수 대신 직접 구현한 이유는 세 가지다. ① PyTorch 2.11에서 이 모듈을 쓰면 사용 중단 경고(torchao로 옮기라는 안내)가 나온다(실행 PC에서 작은 층으로 확인했다). ② 이 장의 설계 단계에서 다른 PC로 Qwen의 모든 `Linear`에 걸어 보았더니 퍼플렉시티가 크게 무너졌다(원인은 조사하지 않았다). ③ 스케일을 직접 보는 것이 이 장의 목적이다.
 
 이 절의 int8 모델이 퍼플렉시티만이 아니라 실제 과제(답 형식)에서는 어떤지는 18-8절 표의 한 줄로 잰다.
+
+### 행보다 더 잘게: 그룹 스케일과 영점
+
+행별 int4도 상대 오차가 0.187이었다. 실무의 4비트 형식은 두 가지를 더한다. 하나는 **그룹 스케일**(group-wise scale)이다. 한 행을 32개·128개처럼 작은 묶음(그룹)으로 나눠 묶음마다 스케일을 둔다. 이상치가 있어도 그 묶음만 칸이 넓어진다. 다른 하나는 **영점**(zero-point)이다. 대칭 absmax는 범위를 `[−max, max]`로 잡는다. 값이 한쪽으로 치우치면 반대쪽 칸은 비어 있다. 비대칭 양자화는 묶음의 `[최솟값, 최댓값]`을 정수 `0 ~ 2^bits − 1`에 맞춘다. 실수 0이 가는 정수 칸을 영점 `z`라 하고, 되돌릴 때는 `(q − z) · s`를 쓴다.
+
+$$
+s = \frac{\max_i x_i - \min_i x_i}{2^{b} - 1}, \qquad z = \mathrm{round}\!\left(-\frac{\min_i x_i}{s}\right), \qquad \hat{x}_i = s\,\bigl(\mathrm{clamp}(\mathrm{round}(x_i / s) + z,\ 0,\ 2^{b}-1) - z\bigr)
+$$
+
+모델 없이 numpy로 비교한다. 행마다 이상치가 하나 있는 대칭 분포와, 0 이상만 있는 치우친 분포(GELU를 지난 활성값과 비슷한 모양) 두 가지를 만든다. `group=None`은 행 전체를 묶음 하나로 보는 행별 스케일이다.
+
+```python
+import numpy as np
+
+def group_quant(x, bits=4, group=None, zero_point=False):
+    """마지막 축을 group개씩 묶어 묶음마다 스케일(과 영점)을 하나씩 두고, 양자화했다 되돌린다."""
+    g = x.reshape(*x.shape[:-1], -1, group or x.shape[-1])      # group=None이면 행 하나가 묶음 하나
+    if zero_point:                                   # 비대칭: [최솟값, 최댓값]을 0 ~ 2^bits − 1 칸에
+        levels = 2 ** bits - 1
+        lo, hi = g.min(axis=-1, keepdims=True), g.max(axis=-1, keepdims=True)
+        s = np.where(hi > lo, (hi - lo) / levels, 1.0)
+        z = np.round(-lo / s)                        # 영점: 실수 0이 가는 정수 칸
+        g_hat = (np.clip(np.round(g / s) + z, 0, levels) - z) * s
+    else:                                            # 대칭 absmax(앞의 quantize와 같은 규칙)
+        qmax = 2 ** (bits - 1) - 1
+        amax = np.abs(g).max(axis=-1, keepdims=True)
+        s = np.where(amax > 0, amax / qmax, 1.0)
+        g_hat = np.clip(np.round(g / s), -qmax, qmax) * s
+    return g_hat.reshape(x.shape)
+
+def rel_err(x, x_hat):
+    return np.linalg.norm(x - x_hat) / np.linalg.norm(x)
+
+rng = np.random.default_rng(0)
+W_demo = rng.normal(0, 0.02, size=(64, 512))                  # 가중치처럼 0 근처에 대칭인 값
+W_demo[np.arange(64), rng.integers(0, 512, 64)] *= 30          # 행마다 이상치 하나
+A_demo = np.abs(rng.normal(0, 1.0, size=(64, 512)))            # 모두 0 이상인 값
+
+for label, data in [("대칭 분포 + 이상치", W_demo), ("0 이상만", A_demo)]:
+    print(label)
+    for group in (None, 128, 32):
+        sym = rel_err(data, group_quant(data, 4, group))
+        asym = rel_err(data, group_quant(data, 4, group, zero_point=True))
+        bits = 4 + 16 / (group or 512)                           # 묶음마다 float16 스케일 하나
+        name_g = "행별(512)" if group is None else f"그룹 {group}"
+        print(f"  int4 {name_g:9} 대칭 {sym:.3f}  영점 {asym:.3f}  (스케일 포함 {bits:.3f}비트/개)")
+```
+
+```output
+대칭 분포 + 이상치
+  int4 행별(512)   대칭 0.436  영점 0.320  (스케일 포함 4.031비트/개)
+  int4 그룹 128    대칭 0.223  영점 0.167  (스케일 포함 4.125비트/개)
+  int4 그룹 32     대칭 0.120  영점 0.090  (스케일 포함 4.500비트/개)
+0 이상만
+  int4 행별(512)   대칭 0.137  영점 0.064  (스케일 포함 4.031비트/개)
+  int4 그룹 128    대칭 0.118  영점 0.055  (스케일 포함 4.125비트/개)
+  int4 그룹 32     대칭 0.098  영점 0.045  (스케일 포함 4.500비트/개)
+```
+
+- 이상치가 있는 행에서 묶음을 512 → 128 → 32로 줄이자 대칭 오차가 0.436 → 0.223 → 0.120으로 줄었다. 이상치가 든 묶음만 칸이 넓어지기 때문이다.
+- 0 이상만 있는 값에서는 영점이 오차를 절반 아래로 줄였다(행별 0.137 → 0.064). 대칭 방식은 음수 칸 7개를 비워 두고, 영점 방식은 16칸을 모두 값의 범위에 쓴다. 이상치가 한쪽에만 있는 첫 데이터에서도 영점이 조금 나았다.
+- 대가는 저장 공간이다. 묶음마다 16비트 스케일을 두면 그룹 128은 매개변수당 0.125비트, 그룹 32는 0.5비트가 더 든다. 영점까지 저장하면 그만큼 더 붙는다. 어림 계산의 "INT4+그룹 스케일 4.5비트"가 그룹 32의 값이다.
+
+### 실무에서 만나는 양자화 형식
+
+이 장은 반올림만 하는 가장 단순한 방식(round-to-nearest)을 직접 짰다. 공개 모델 저장소에서는 아래 이름을 자주 만난다. 모두 그룹·블록 단위 스케일을 쓰고, 오차를 줄이는 방법과 쓰는 곳이 다르다.
+
+| 형식 | 무엇을 줄이나 | 어떻게 | 주로 어디서 쓰나 |
+|---|---|---|---|
+| **GPTQ** | 가중치(주로 3·4비트) | 보정용 데이터(논문은 2,048토큰 조각 128개)로 층마다 출력 오차를 재고, 2차 정보(헤시안 근사)로 남은 가중치를 고쳐 가며 한 번에 양자화한다 | 미리 양자화한 모델을 GPU에서 추론(transformers, vLLM 등) |
+| **AWQ** | 가중치(4비트) | 보정 데이터의 활성값 크기로 중요한 채널을 찾고, 그 채널을 키우는 등가 변환으로 오차를 줄인다. 역전파가 필요 없다 | GPU 추론 서버(vLLM 등) |
+| **NF4**(bitsandbytes) | 가중치(4비트) | 정규분포를 가정한 4비트 값 16개를 쓰고, 64개 블록마다 absmax 스케일을 둔다. 스케일까지 다시 양자화(이중 양자화)한다. 불러올 때 바로 양자화해 보정 데이터가 필요 없다 | QLoRA 학습, transformers에서 큰 모델을 바로 4비트로 불러오기 |
+| **GGUF**(llama.cpp) | 가중치(여러 비트 수) | 파일 형식이다. `Q8_0`·`Q4_K` 같은 블록 단위 양자화 형식과 메타데이터를 함께 담는다 | CPU·노트북에서 로컬 추론(llama.cpp, Ollama, LM Studio) |
+
+- 넷 다 **가중치만** 줄인다. 계산은 보통 16비트로 되돌려 한다. 18-4절의 `Int8Linear`처럼 되돌리는 일이 있지만, 전용 커널이 메모리 읽기를 줄여 GPU에서는 빨라지는 경우가 많다. 이 장의 CPU 결과와 다르다.
+- 고르는 순서의 어림은 이렇다. 학습(QLoRA)이면 NF4, GPU 서버 추론이면 GPTQ·AWQ로 미리 양자화한 모델, CPU·로컬이면 GGUF다. 바꾼 뒤에는 이 장처럼 퍼플렉시티와 실제 과제 평가를 다시 잰다.
 
 ::quiz{id="ch18-i03"}
 
@@ -620,7 +727,7 @@ $$
 
 - **`B`는 0으로 시작한다.** 그러면 `B A = 0`이라 학습을 시작할 때 모델의 출력이 원래와 **정확히** 같다. 사전학습한 모델에서 출발한다는 미세조정의 출발점을 지킨다.
 - **`A`는 작은 난수로 시작한다.** `A`까지 0이면 아래에서 보듯 기울기가 생기지 않는다. peft는 `A`를 `nn.Linear`의 기본 초기화와 같은 방식(`kaiming_uniform_`)으로 채운다.
-- **`alpha / r` 배율.** LoRA 논문(Hu 외, 2021)은 변화량에 `alpha / r`을 곱해, r을 바꿔도 학습률을 다시 맞추는 부담을 줄였다. 이 장은 peft의 흔한 설정처럼 r = 8, alpha = 16(배율 2)을 쓴다.
+- **`alpha / r` 배율.** LoRA 논문(Hu 외, 2021)은 변화량에 `alpha / r`을 곱해, r을 바꿔도 학습률을 다시 맞추는 부담을 줄였다. 이 장은 r = 8, alpha = 16(배율 2)을 쓴다. peft 0.20의 `LoraConfig` 기본값은 `r=8`, `lora_alpha=8`(배율 1)이라, 배율 2를 쓰려면 `lora_alpha=16`을 직접 적어야 한다. alpha를 r의 1~2배로 두는 예제가 많지만 정해진 값은 아니고, 학습률과 함께 조정하는 설정이다.
 
 LoRA로 학습해 저장하는 작은 행렬 묶음(`A`, `B`와 설정)을 **어댑터**(adapter)라 한다. 원래 모델 하나에 과제마다 다른 어댑터를 얹어 쓸 수 있다.
 
@@ -716,7 +823,7 @@ W 그대로: True / 배운 변화의 랭크: 2 / 목표 변화와의 상대 오�
 
 원래 가중치는 그대로이고, `(alpha/r)·B A`가 목표 변화(랭크 2)를 거의 그대로 배웠다. 변화가 정말 랭크 2가 되도록 만든 예라 랭크 2 LoRA로 충분했다. 실제 과제의 변화가 얼마나 저랭크인지는 이렇게 알 수 없다.
 
-Qwen에 붙일 때의 학습 대상 수를 손으로 센다. LoRA 논문의 실험은 어텐션의 `q_proj`·`v_proj`에 해당하는 행렬에 LoRA를 붙였고, 이 장도 그렇게 한다. Qwen의 `q_proj`는 896 → 896, `v_proj`는 896 → 128이다(키·값 헤드가 2개뿐이라 64 × 2 = 128).
+Qwen에 붙일 때의 학습 대상 수를 손으로 센다. LoRA 논문의 실험은 어텐션의 `q_proj`·`v_proj`에 해당하는 행렬에 LoRA를 붙였고, 이 장도 학습 대상을 작게 두고 손계산과 맞추려고 그렇게 한다. Qwen의 `q_proj`는 896 → 896, `v_proj`는 896 → 128이다(키·값 헤드가 2개뿐이라 64 × 2 = 128).
 
 ```python
 hidden, kv_dim, n_layers, r = 896, 128, 24, 8         # Qwen 설정: q_proj (896→896), v_proj (896→128)
@@ -729,6 +836,21 @@ print(f"층당 {per_layer:,}개 × {n_layers}층 = {per_layer * n_layers:,}개 (
 ```
 
 8 × (896 + 896) + 8 × (896 + 128) = 22,528개가 층마다 붙고, 24층이면 540,672개, 원래 모델의 0.109%다. 18-2절에서 미리 넣은 수가 이것이다.
+
+**지금의 실무 관행은 모든 선형 층이다.** QLoRA 논문(Dettmers 외, 2023)은 전체 미세조정의 성능에 맞추려면 트랜스포머 블록의 모든 선형 층에 LoRA를 붙여야 했다고 보고했다. 그 뒤로는 어텐션 4개와 MLP 3개, 층마다 7개 모두에 붙이는 설정이 흔하다. peft에서는 이름을 나열하는 대신 `target_modules="all-linear"`로 쓴다. 이 값은 출력 층(`lm_head`)을 뺀 모든 선형 층을 고른다. Qwen의 MLP 중간 크기 4,864로 같은 r = 8의 수를 센다.
+
+```python
+shapes = {"q": (896, 896), "k": (896, 128), "v": (896, 128), "o": (896, 896),
+          "gate": (896, 4864), "up": (896, 4864), "down": (4864, 896)}   # (in, out)
+all_linear = sum(r * (i + o) for i, o in shapes.values()) * n_layers
+print(f"all-linear: {all_linear:,}개 ({all_linear / n_params:.2%}), q·v만의 {all_linear / (per_layer * n_layers):.1f}배")
+```
+
+```output
+all-linear: 4,399,104개 (0.89%), q·v만의 8.1배
+```
+
+학습 대상이 8배쯤 늘어도 원래 모델의 1%가 안 된다. 기울기·Adam 상태는 약 53MB다(18-2절 계산). 어디에 붙일지는 정답이 정해진 값이 아니므로, 새 과제에서는 all-linear를 기본으로 두고 평가 세트로 q·v만과 비교한다.
 
 ::quiz{id="ch18-i06"}
 
@@ -1739,6 +1861,78 @@ print(f"프로세스 메모리 {rss:.2f}GB, 지금까지 최대 {peak:.2f}GB")
 - 17장의 생성 실패 가운데 **값을 잘못 고른 것**(1378년, 면적 등)은 이 장의 LoRA가 겨냥한 형식 결함이 아니다. 이 장의 LoRA는 가상 지명 자료에서 "번호를 붙이고, 없으면 거절한다"를 배웠을 뿐이다. 값 선택이 문제라면 더 큰 모델, 자료 수·순서를 바꾼 프롬프트, 검색 쪽 개선(17장)을 먼저 본다.
 - 이 장의 속도 결과는 실행 PC의 CPU와 이 장의 구현에 한정된다. 전용 정수 커널이나 16비트 계산을 빠르게 하는 하드웨어에서는 다를 수 있지만 재지 않았다.
 
+### 미세조정인가 RAG인가: 결정 기준
+
+실무에서 가장 자주 받는 질문이 "이 문제는 미세조정으로 푸나, RAG로 푸나"다. 위 표의 둘째 줄과 셋째 줄을 기준별로 나눠 본다.
+
+| 기준 | 미세조정(LoRA 등)이 맞는 쪽 | RAG가 맞는 쪽 |
+|---|---|---|
+| 바꾸려는 것 | 답 형식·말투·분류 기준처럼 **행동** | 모델이 모르는 **사실** |
+| 데이터 양 | 입력–정답 쌍이 필요하다. 이 장의 40개는 같은 질문 종류만 고쳤고, 새 질문 종류에 통하려면 더 많고 다양한 쌍이 필요했다(18-8절) | 문서만 있으면 된다. 정답 쌍은 평가용으로 수십 개 |
+| 지식 갱신 주기 | 거의 바뀌지 않는 규칙 | 자주 바뀐다. 색인만 다시 만들면 되고 재학습이 없다 |
+| 출처 표시 | 어느 자료에서 왔는지 보일 수 없다 | 검색한 청크 번호를 근거로 붙일 수 있다(17장) |
+| 비용 | 학습할 때 한 번 크게 든다. 질의당 비용은 그대로다 | 학습이 없다. 질의마다 검색과 긴 프롬프트 몫이 붙는다 |
+| 평가 방법 | 학습에 없는 질문 종류(분포 밖) 세트와 프롬프트 대조군(18-8절) | 검색 지표(recall@k 등)와 답의 근거 일치를 따로 잰다(17장) |
+
+둘은 함께 쓸 수 있다. 사실은 RAG로 붙이고, "근거 번호를 붙이고 없으면 거절한다" 같은 형식은 LoRA로 가르치는 식이다. 이 장의 LoRA가 바로 RAG 답의 형식을 겨냥했다. 어느 쪽이든 먼저 프롬프트만 바꾼 기준선을 잰다.
+
+### 실무 도구로 옮길 때: QLoRA와 TRL
+
+이 장은 원리를 보려고 학습 루프를 직접 짰다. 실무에서는 보통 세 도구를 함께 쓴다. 이 저장소의 `requirements.txt`에는 `bitsandbytes`와 `trl`이 없고, `bitsandbytes`의 4비트 학습은 보통 GPU에서 한다. 그래서 아래 코드는 실행하지 않는다. 인자 이름은 transformers 4.57·peft 0.20 문서와 TRL 문서(작성 시점 1.x)에서 확인했다.
+
+**QLoRA**는 기본 모델을 NF4로 얼려 불러오고, 그 위에 16비트 LoRA를 학습한다(18-4절 표). 계산은 `bnb_4bit_compute_dtype`의 16비트로 한다.
+
+```python norun
+import torch
+from peft import LoraConfig, get_peft_model, prepare_model_for_kbit_training
+from transformers import AutoModelForCausalLM, BitsAndBytesConfig
+
+bnb = BitsAndBytesConfig(
+    load_in_4bit=True,                       # 불러올 때 4비트로 양자화
+    bnb_4bit_quant_type="nf4",               # QLoRA의 NormalFloat4
+    bnb_4bit_use_double_quant=True,          # 스케일까지 다시 양자화(이중 양자화)
+    bnb_4bit_compute_dtype=torch.bfloat16,   # 계산은 bfloat16으로 되돌려서
+)
+model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", quantization_config=bnb)
+model = prepare_model_for_kbit_training(model)   # 4비트 모델을 학습할 수 있게 준비
+model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, target_modules="all-linear",
+                                         lora_dropout=0.05, task_type="CAUSAL_LM"))
+```
+
+**TRL의 `SFTTrainer`**는 18-7절의 학습 루프와 "프롬프트 토큰은 손실에서 뺀다"를 대신해 준다. 데이터를 `prompt`·`completion` 두 칸으로 주면 기본으로 `completion`(응답) 토큰에만 손실을 건다(`completion_only_loss`). 대화 형식(`messages`)이면 `assistant_only_loss=True`로 어시스턴트 답에만 손실을 건다. 18-7절에서 프롬프트 자리의 `labels`를 −100으로 둔 것과 같은 일이다.
+
+```python norun
+from datasets import Dataset
+from peft import LoraConfig
+from trl import SFTConfig, SFTTrainer
+
+train = Dataset.from_list([
+    {"prompt": [{"role": "user", "content": "자료: [1] ... 질문: ..."}],
+     "completion": [{"role": "assistant", "content": "... [1]"}]},
+    # ... 18-7절의 답 형식 예를 같은 모양으로
+])
+trainer = SFTTrainer(
+    model="Qwen/Qwen2.5-0.5B-Instruct",
+    train_dataset=train,
+    args=SFTConfig(output_dir="sft_out", learning_rate=2e-4, num_train_epochs=3),  # 응답 토큰만 손실(기본)
+    peft_config=LoraConfig(r=8, lora_alpha=16, target_modules="all-linear", task_type="CAUSAL_LM"),
+)
+trainer.train()
+trainer.save_model("sft_out/adapter")      # 어댑터만 저장된다(18-7절)
+```
+
+**배포할 때는 어댑터를 합칠 수 있다.** `merge_and_unload()`는 `W + (alpha/r)·B A`를 계산해 원래 가중치에 더하고 LoRA 층을 걷어 낸다. 합친 모델은 보통 `Linear`만 남아 추론 때 곁가지 계산이 없다. 대신 어댑터를 갈아 끼우는 장점은 사라지고, 저장 크기는 원래 모델 전체가 된다. `merge_and_unload()`는 제자리 연산이 아니므로 돌려받은 모델을 변수에 담아 쓴다. QLoRA로 학습했다면 4비트 모델에 바로 합치지 않고 16비트 기본 모델을 다시 불러와 합치는 경우가 많다. 합친 가중치를 다시 4비트로 반올림하면 양자화 오차가 한 번 더 더해지기 때문이다.
+
+```python norun
+from peft import PeftModel
+
+base = AutoModelForCausalLM.from_pretrained("Qwen/Qwen2.5-0.5B-Instruct", dtype=torch.bfloat16)
+merged = PeftModel.from_pretrained(base, "sft_out/adapter").merge_and_unload()
+merged.save_pretrained("merged_model")     # 일반 transformers 모델처럼 불러 쓴다
+```
+
+::quiz{id="ch18-i12"}
+
 **아직 모르는 것.** 이 장은 다음을 재지 않았다. 퍼플렉시티 다섯 문장보다 큰 평가 집합, 층별 이상치 분석, int4 실제 저장, 정수 커널(`torchao` 등)로 실제 속도가 빨라지는지, GPU나 다른 CPU에서의 16비트 속도, 훈련 데이터 세트를 바꾼 반복(이 장은 한 세트), r·학습률·에폭 수·데이터 크기를 바꾼 비교, 모델 하나만 올렸을 때의 최대 메모리(이 장은 한 프로세스에서 여러 모델을 차례로 올렸다), `quantize_dynamic`이 이 모델에서 무너진 원인, 17장 위키백과 평가 문항의 직접 재현.
 
 ### 선택 기준표에 추가
@@ -1809,10 +2003,18 @@ $$
 - PyTorch 양자화 문서(`torch.ao.quantization`, 사용 중단 안내와 torchao): <https://docs.pytorch.org/docs/2.11/quantization.html>
 - torchao(PyTorch의 양자화 라이브러리): <https://github.com/pytorch/ao>
 - transformers `from_pretrained`(`dtype`): <https://huggingface.co/docs/transformers/main_classes/model>
-- peft LoRA(`LoraConfig`의 `r`·`lora_alpha`·`target_modules`·`lora_dropout`): <https://huggingface.co/docs/peft/package_reference/lora>
+- peft LoRA(`LoraConfig`의 `r`·`lora_alpha`·`target_modules`·`lora_dropout`, 0.20 기본값 `r=8`·`lora_alpha=8`, `target_modules="all-linear"`): <https://huggingface.co/docs/peft/v0.20.0/en/package_reference/lora>
+- peft 양자화 안내(`BitsAndBytesConfig`, `prepare_model_for_kbit_training`, QLoRA식 all-linear): <https://huggingface.co/docs/peft/v0.20.0/en/developer_guides/quantization>
+- transformers bitsandbytes(NF4·이중 양자화·`bnb_4bit_compute_dtype`): <https://huggingface.co/docs/transformers/v4.57.1/en/quantization/bitsandbytes>
+- transformers 양자화 방법 개요(GPTQ·AWQ·bitsandbytes·GGUF의 지원 장치와 즉석 양자화 여부): <https://huggingface.co/docs/transformers/v4.57.1/en/quantization/overview>
+- GGUF 형식과 양자화 형식 표: <https://huggingface.co/docs/hub/gguf>
+- GPTQ(Frantar 외, 2022) "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers": <https://arxiv.org/abs/2210.17323>
+- AWQ(Lin 외, 2023) "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration": <https://arxiv.org/abs/2306.00978>
+- TRL `SFTTrainer`(`completion_only_loss`, `assistant_only_loss`, `peft_config`): <https://huggingface.co/docs/trl/sft_trainer>
+- Google Colab FAQ(런타임 유형 바꾸기, GPU 사용 제한, 런타임 수명): <https://research.google.com/colaboratory/faq.html>
 - peft `get_peft_model`·`PeftModel.from_pretrained`·`save_pretrained`: <https://huggingface.co/docs/peft/package_reference/peft_model>
 - peft LoRA 안내(초기화, `merge_and_unload`): <https://huggingface.co/docs/peft/developer_guides/lora>
 - LoRA 원 논문(Hu 외, 2021) "LoRA: Low-Rank Adaptation of Large Language Models"(변화량의 저랭크 분해, `B = 0` 초기화, `alpha/r` 배율): <https://arxiv.org/abs/2106.09685>
-- QLoRA(Dettmers 외, 2023) "QLoRA: Efficient Finetuning of Quantized LLMs": <https://arxiv.org/abs/2305.14314>
+- QLoRA(Dettmers 외, 2023) "QLoRA: Efficient Finetuning of Quantized LLMs"(NF4, 이중 양자화, 모든 선형 층에 LoRA): <https://arxiv.org/abs/2305.14314>
 - LLM.int8()(Dettmers 외, 2022) "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"(이상치와 양자화): <https://arxiv.org/abs/2208.07339>
 - Eckart·Young(1936) "The approximation of one matrix by another of lower rank", Psychometrika 1(3): <https://doi.org/10.1007/BF02288367>

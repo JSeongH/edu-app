@@ -234,17 +234,65 @@
   source:
     quote: 잘못된 경보의 비용이 크다(스팸 차단, 자동 처벌)
 
-- id: ch05-e01
+- id: ch05-i13
   rev: 1
+  placement: inline
+  section: 5-10
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 질문 하나의 검색 결과와 정답 문서가 아래와 같다. 출력은?
+  code: |
+    ranked = ["d5", "d2", "d8", "d1"]
+    relevant = {"d2", "d1"}
+    k = 2
+    hits = sum(doc in relevant for doc in ranked[:k])
+    first = next(r for r, doc in enumerate(ranked, start=1) if doc in relevant)
+    print(hits / k, hits / len(relevant), 1 / first)
+  choices:
+  - 0.5 0.5 0.5
+  - 0.5 1.0 0.5
+  - 1.0 0.5 1.0
+  - 0.5 0.5 0.25
+  answer: 0
+  explanation: |
+    상위 2개(d5, d2) 중 정답은 d2 하나다. Precision@2 = 1/2, Recall@2 = 정답 2개 중 1개 = 0.5다. 첫 정답 d2가 2위이므로 역순위는 1/2 = 0.5다.
+    오답 해설: Recall@2를 1.0으로 본 답은 4위의 d1까지 센 것이다. 1.0 0.5 1.0은 상위 2개가 모두 정답이고 첫 정답이 1위라고 본 답이다. 0.25는 마지막 정답 d1의 순위(4위)로 역순위를 낸 답인데, MRR은 첫 정답의 순위를 쓴다.
+  source:
+    quote: '**MRR**(Mean Reciprocal Rank)은 질문마다 첫 정답의 순위 r을 찾아 1/r을 내고 평균한다.'
+
+- id: ch05-i14
+  rev: 1
+  placement: inline
+  section: 5-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 사내 문서 300개를 청크 6,000개로 잘라 "질문에 맞는 청크 고르기" 모델을 평가하려 한다. 누수를 막는 분할로 가장 알맞은 것은?
+  choices:
+  - 청크 6,000개를 무작위로 섞어 80 : 20으로 나눈다
+  - 청크마다 문서 번호를 그룹으로 주고 `GroupKFold`로 나눈다
+  - 청크 길이가 비슷하도록 층화해서 나눈다
+  - 문서 번호가 다르면 내용이 같아도 다른 문서이므로, 문서 번호로만 나누면 충분하다
+  answer: 1
+  explanation: |
+    한 문서의 청크는 문체와 낱말이 비슷하므로, 같은 문서의 청크가 훈련과 평가에 갈리면 점수가 부푼다. 문서 번호를 그룹으로 주면 한 문서의 청크가 한쪽에만 들어간다.
+    오답 해설: 청크 단위로 섞으면 본문 예처럼 평가 문서 대부분이 훈련에도 들어간다. 청크 길이로 층화해도 같은 문서가 양쪽에 갈리는 문제는 그대로다. 문서 번호만 보면 개정판·복사본처럼 거의 같은 문서가 다른 번호로 양쪽에 갈릴 수 있으므로, 거의 같은 문서도 같은 그룹으로 묶어야 한다.
+  source:
+    quote: '**거의 같은 문서**도 같은 그룹으로 본다.'
+  docs: "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html"
+
+- id: ch05-e01
+  rev: 2
   placement: end
   section: 5-3
   objective: 1
   type: ox
   difficulty: 1
-  prompt: 훈련 데이터에서 정확도 1.0이 나왔다면, 처음 보는 데이터에서도 잘 맞힌다고 볼 수 있다.
-  answer: false
+  prompt: 훈련 데이터에서 정확도 1.0이 나왔다는 사실만으로는, 처음 보는 데이터에서도 잘 맞힐지 알 수 없다.
+  answer: true
   explanation: |
-    모델은 훈련 데이터를 이미 봤으므로 훈련 점수로는 일반화를 알 수 없다. 훈련 정확도 1.0은 오히려 잡음까지 외운 과적합일 수 있다. 학습에 쓰지 않은 검증 데이터로 재야 한다.
+    모델은 훈련 데이터를 이미 봤으므로 훈련 점수로는 일반화를 알 수 없다. 훈련 정확도 1.0은 오히려 잡음까지 외운 과적합일 수 있다. 훈련 점수가 높으면 새 데이터에서도 잘 맞힌다고 보면 틀린다. 학습에 쓰지 않은 검증 데이터로 재야 한다.
   source:
     quote: 훈련 데이터로 재면 일반화를 알 수 없다.
 

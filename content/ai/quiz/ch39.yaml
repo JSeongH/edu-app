@@ -26,15 +26,15 @@
     quote: "이력 길이를 알면 남은 횟수를 계산할 수 있다"
 
 - id: ch39-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 39-2
   objective: 2
   type: ox
   difficulty: 1
-  prompt: "이전 질문이 ok로 끝났다면 그 이력을 그대로 다음 질문의 시작 상태로 써도 된다."
-  answer: false
-  explanation: "앞 질문의 결과로 새 질문을 끝내거나 예산을 잘못 셀 수 있다."
+  prompt: "질문마다 빈 이력으로 시작하므로, 이전 질문이 ok로 끝났어도 그 이력을 다음 질문의 시작 상태로 쓰지 않는다."
+  answer: true
+  explanation: "앞 질문의 이력을 이어 쓰면 새 질문을 앞 결과로 끝내거나 조회 예산을 잘못 셀 수 있다. 그래서 질문마다 빈 이력에서 시작한다. 오답 해설: 거짓으로 보면 ok로 끝난 이력은 다음 질문에도 써도 된다고 본 것이다. 질문이 바뀌면 그 결과는 새 질문의 근거가 아니다."
   source:
     quote: "질문마다 빈 이력으로 시작한다"
 
@@ -173,15 +173,15 @@
     quote: "denied · 권한 거부"
 
 - id: ch39-e04
-  rev: 1
+  rev: 2
   placement: end
   section: 39-3
   objective: 3
   type: ox
   difficulty: 2
-  prompt: "두 번의 조회가 모두 실패했다. 방 번호가 없으므로 정상 조회에서 나온 unknown과 같은 정답으로 처리한다."
-  answer: false
-  explanation: "자료를 얻지 못한 경우는 exhausted다. unknown은 정상 조회 결과로 방을 특정할 수 없을 때 쓴다."
+  prompt: "두 번의 조회가 모두 연결에 실패했다면 방 번호가 없더라도 정상 조회의 unknown이 아니라 exhausted로 처리한다."
+  answer: true
+  explanation: "자료를 얻지 못한 채 시도를 다 쓴 경우가 exhausted다. unknown은 정상 조회 결과로 방을 하나로 정할 수 없을 때 쓴다. 오답 해설: 거짓으로 보면 방 번호가 없다는 겉모습만 보고 두 경우를 같게 본 것이다."
   source:
     quote: "두 번 모두 연결에 실패하면 exhausted다"
 

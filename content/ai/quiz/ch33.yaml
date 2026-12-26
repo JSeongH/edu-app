@@ -66,15 +66,17 @@
     quote: "퍼플렉시티는 12다"
 
 - id: ch33-i06
-  rev: 1
+  rev: 2
   placement: inline
   section: 33-4
   objective: 3
   type: ox
   difficulty: 1
-  prompt: "‘가람 초록’ 다음의 동작을 예측할 때 이 실습의 바이그램 모델은 가람과 초록을 함께 입력으로 쓴다."
-  answer: false
-  explanation: "직전 토큰인 초록에 해당하는 한 행만 읽는다."
+  prompt: "‘가람 초록’ 다음의 동작을 예측할 때 이 실습의 바이그램 모델은 직전 토큰인 초록의 행만 읽는다."
+  answer: true
+  explanation: |
+    바이그램 모델은 직전 토큰 하나로 다음 토큰을 예측한다. 가람은 입력에 쓰이지 않는다.
+    오답 해설: "거짓"을 고르면 바이그램 모델이 앞의 두 토큰을 함께 본다고 본 것이다.
   source:
     quote: "표는 ‘초록’ 행만 본다"
 
@@ -134,15 +136,17 @@
     quote: "초록 → 출발은 어느 조건에서나 같은 규칙으로 등장한다"
 
 - id: ch33-e01
-  rev: 1
+  rev: 2
   placement: end
   section: 33-1
   objective: 1
   type: ox
   difficulty: 2
-  prompt: "이 장의 어휘에서 ID가 8인 단어는 ID가 4인 단어보다 의미상 두 배 크다."
-  answer: false
-  explanation: "정렬 후 붙인 번호는 단어를 찾는 인덱스다. 숫자의 비율은 의미의 비율을 나타내지 않는다."
+  prompt: "이 장의 어휘에서 ID 숫자는 표의 행을 가리키는 번호일 뿐이라, ID가 8인 단어가 ID가 4인 단어보다 의미상 두 배 크다고 볼 수 없다."
+  answer: true
+  explanation: |
+    정렬 후 붙인 번호는 단어를 찾는 인덱스다. 숫자의 비율은 의미의 비율을 나타내지 않는다.
+    오답 해설: "거짓"을 고르면 토큰 ID를 크기가 있는 수치로 본 것이다.
   source:
     quote: "토크나이저가 정한 번호는 표에서 어느 행을 읽을지 가리킨다"
 
@@ -204,15 +208,17 @@
     quote: "전체 묶음의 평균 손실을 쓰므로 마지막에 16으로 나눈다"
 
 - id: ch33-e06
-  rev: 1
+  rev: 2
   placement: end
   section: 33-6
   objective: 4
   type: ox
   difficulty: 2
-  prompt: "40회에서 160회로 늘리니 훈련 손실이 줄었다. 이 실습에서 H의 손실도 줄었는가?"
-  answer: false
-  explanation: "H는 두 조건 모두 1.7506에서 2.3071로 올랐다. 훈련 손실만으로 새 문서의 결과를 알 수 없다."
+  prompt: "이 실습에서 학습을 40회에서 160회로 늘리자 훈련 손실은 줄었지만, H의 손실은 올랐다."
+  answer: true
+  explanation: |
+    H의 손실은 분리·혼입 두 조건 모두 1.7506에서 2.3071로 올랐다. 훈련 손실만으로 새 문서의 결과를 알 수 없다.
+    오답 해설: "거짓"을 고르면 훈련 손실이 줄면 새 문서의 손실도 함께 준다고 본 것이다.
   source:
     quote: "훈련 손실은 내려갔지만 H 손실은 올라갔다"
 

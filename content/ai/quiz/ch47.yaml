@@ -31,15 +31,17 @@
   source:
     quote: 같은 X에서 y의 확률이 달라졌다
 - id: ch47-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 47-4
   objective: 3
   type: ox
   difficulty: 2
-  prompt: 새 자료를 기준과 똑같은 분포에서 뽑으면 PSI는 항상 정확히 0이다.
-  answer: false
-  explanation: 표본이 우연히 흔들려 구간 비율이 조금씩 달라진다. 100건씩 뽑으면 20번에 한 번꼴로 0.19를 넘었다.
+  prompt: 새 자료를 기준과 똑같은 분포에서 뽑아도 PSI는 0보다 크게 나올 수 있다.
+  answer: true
+  explanation: |
+    표본이 우연히 흔들려 구간 비율이 조금씩 달라지므로 PSI는 0보다 커진다. 100건씩 뽑으면 20번에 한 번꼴로 0.19를 넘었다.
+    오답 해설: X를 고르면 표본에서 센 구간 비율이 분포의 비율과 정확히 같다고 본 것이다.
   source:
     quote: 표본이 우연히 흔들리기 때문이다
 - id: ch47-i04
@@ -134,6 +136,122 @@
   explanation: 입력 신호는 라벨을 확보하는 일로 이어진다. 성능을 모른 채 모델을 바꾸거나 경보를 끄면 원인을 확인할 수 없다.
   source:
     quote: 입력 신호는 라벨을 확보하는 일로 이어지고
+- id: ch47-i10
+  rev: 1
+  placement: inline
+  section: 47-9
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 어떤 요청의 TTFT가 1.8초로 길고 TPOT는 20ms로 평소와 같다. 먼저 의심할 것은?
+  choices:
+  - 요청이 대기열에서 기다렸거나 입력이 길었다
+  - 토큰 하나를 만드는 디코드가 느려졌다
+  - 답의 출력 토큰이 평소보다 많았다
+  answer: 0
+  explanation: |
+    TTFT에는 대기열에서 기다린 시간과 입력을 처리한 시간이 들어 있다. 47-9절의 r3가 이 경우다.
+    오답 해설: 디코드가 느려졌다면 TPOT가 커져야 한다. 출력 토큰 수는 첫 토큰이 나온 뒤의 시간에만 영향을 준다.
+  source:
+    quote: 들어온 뒤 차례를 기다렸거나 입력이 길었다는 뜻이다
+- id: ch47-i11
+  rev: 1
+  placement: inline
+  section: 47-10
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 47-10절의 가상 GPU에서 요청 하나를 디코드할 때는 계산보다 가중치를 메모리에서 읽는 시간이 훨씬 길다.
+  answer: true
+  explanation: |
+    토큰 하나를 만들 때도 16GB의 가중치를 모두 읽어야 해서 읽기에 8.1ms, 계산에 0.04ms가 걸렸다. 디코드는 메모리 대역폭에 묶인다.
+    오답 해설: X를 고르면 프리필과 디코드를 혼동한 것이다. 2,000토큰을 한꺼번에 처리하는 프리필에서는 계산(80ms)이 읽기(8ms)보다 길었다.
+  source:
+    quote: 계산은 0.04ms면 끝나는데 읽기에 8.1ms가 걸린다
+- id: ch47-i12
+  rev: 1
+  placement: inline
+  section: 47-11
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 같은 요청 여덟 개에서 정적 배칭의 자리 사용률이 52%, 연속 배칭이 88%였다. 정적 배칭의 사용률이 낮은 주된 이유는?
+  choices:
+  - 짧은 요청이 끝난 자리가 묶음에서 가장 긴 요청이 끝날 때까지 비어 있다
+  - 정적 배칭은 한 단계에 토큰을 두 개씩 만든다
+  - 정적 배칭은 KV 캐시를 쓰지 않는다
+  answer: 0
+  explanation: |
+    토큰 12개짜리 요청 하나 때문에 2개, 3개짜리 요청이 끝난 자리가 오래 비었다. 연속 배칭은 그 자리에 대기 요청을 바로 넣는다.
+    오답 해설: 두 방식 모두 한 단계에 요청마다 토큰 하나씩 만든다고 가정했다. KV 캐시는 묶는 방식과 관계없이 쓴다.
+  source:
+    quote: 정적 배칭에서는 토큰 12개짜리 요청 하나 때문에 2개, 3개짜리 요청이 끝난 자리가 10단계 가까이 비어 있다
+- id: ch47-i13
+  rev: 1
+  placement: inline
+  section: 47-11
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: KV 캐시를 16토큰 블록으로 나눠 준다. 지금까지 130토큰을 쌓은 요청은 블록을 몇 개 쓰는가? 숫자로 쓴다.
+  answer:
+  - '9'
+  - 9개
+  explanation: |
+    130 / 16 = 8.125이므로 블록 8개로는 128토큰까지만 담는다. 남은 2토큰을 위해 블록 하나를 더 받아 9개, 144자리를 쓴다. 낭비는 마지막 블록의 빈칸 14자리뿐이다.
+    오답 해설: 8이라고 쓰면 나머지 2토큰이 들어갈 자리를 빠뜨린 것이다.
+  source:
+    quote: 요청이 길어질 때마다 블록을 하나씩 더 준다
+- id: ch47-i14
+  rev: 1
+  placement: inline
+  section: 47-12
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 같은 교재 장에 여러 학생이 질문한다. 접두 캐시가 가장 잘 맞는 입력 순서는?
+  choices:
+  - 지시문 → 교재 장 → 학생 질문
+  - 현재 시각 → 지시문 → 교재 장 → 학생 질문
+  - 학생 질문 → 지시문 → 교재 장
+  answer: 0
+  explanation: |
+    바뀌지 않는 부분이 앞에 모여 있어 질문만 새로 프리필한다.
+    오답 해설: 맨 앞의 현재 시각은 요청마다 달라 첫 토큰부터 접두가 깨진다. 질문을 맨 앞에 두어도 질문이 바뀔 때마다 뒤의 지시문과 교재까지 다시 계산한다.
+  source:
+    quote: 바뀌지 않는 것(지시문, 도구 목록, 자주 쓰는 문서)을 앞에 두고, 질문처럼 바뀌는 것을 뒤에 둔다.
+- id: ch47-i15
+  rev: 1
+  placement: inline
+  section: 47-13
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 공식 SDK가 이미 재시도하더라도 그 위에 재시도 반복문을 한 겹 더 두면 언제나 더 안전하다.
+  answer: false
+  explanation: |
+    SDK가 실패마다 몇 번씩 다시 시도하므로 바깥 반복문을 더하면 시도 횟수와 대기가 곱으로 늘어난다. 월 사용 한도에 걸린 429나 잘못된 요청처럼 다시 보내도 소용없는 오류도 있다.
+    오답 해설: O를 고르면 재시도가 공짜라고 본 것이다. 재시도마다 요청 한도를 쓰고 대기가 길어진다.
+  source:
+    quote: SDK 위에 재시도 반복문을 또 짜면 대기가 곱으로 늘어난다.
+- id: ch47-i16
+  rev: 1
+  placement: inline
+  section: 47-13
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 입력 길이가 거의 같은 세 질문 답변 중 첫 요청만 약 0.026달러이고 나머지는 0.005달러 안팎이었다. 이유는?
+  choices:
+  - 첫 요청이 교재 한 장을 캐시에 쓰고 뒤 요청은 캐시에서 읽었다
+  - 첫 요청의 출력 토큰이 훨씬 많았다
+  - 첫 요청만 요청 한도에 걸려 재시도했다
+  answer: 0
+  explanation: |
+    예시 단가에서 캐시에 쓰는 입력은 기본보다 비싸고 캐시에서 읽는 입력은 훨씬 싸다. 6,300토큰이 어느 쪽으로 세어졌는지가 차이를 만들었다.
+    오답 해설: 출력은 180, 220, 150토큰으로 비슷했다. 기록에는 재시도가 없다.
+  source:
+    quote: 첫 요청이 교재 한 장을 캐시에 쓰고, 뒤의 두 요청은 캐시에서 읽었기 때문이다.
 - id: ch47-e01
   rev: 1
   placement: end
@@ -165,15 +283,17 @@
   source:
     quote: 작은 값부터 세어 95%에 해당하는 지점
 - id: ch47-e03
-  rev: 1
+  rev: 2
   placement: end
   section: 47-4
   objective: 3
   type: ox
   difficulty: 2
-  prompt: 한 구간의 비율이 기준보다 줄어들면 그 구간은 PSI에 음수를 보탠다.
-  answer: false
-  explanation: q − p와 ln(q/p)가 함께 음수가 되어 곱은 양수다.
+  prompt: 한 구간의 비율이 기준보다 줄어들어도 그 구간은 PSI에 양수를 보탠다.
+  answer: true
+  explanation: |
+    비율이 줄면 q − p와 ln(q/p)가 함께 음수가 되어 곱은 양수다. 손계산의 둘째 구간도 (−0.3) × ln 0.4 = 0.275였다.
+    오답 해설: X를 고르면 q − p의 부호만 보고 ln(q/p)도 함께 음수가 된다는 점을 놓친 것이다.
   source:
     quote: 비율이 늘어난 구간도 줄어든 구간도 양수를 보탠다
 - id: ch47-e04
@@ -255,3 +375,65 @@
   explanation: 실제 지연 4건 중 2건을 찾아 재현율은 0.5다. 지연이라고 한 3건 중 2건이 맞아 정밀도는 0.67이다. 둘째 보기는 두 분모를 바꾼 값이다.
   source:
     quote: 정밀도 하나만 보는 화면이었다면
+- id: ch47-e09
+  rev: 1
+  placement: end
+  section: 47-10
+  objective: 6
+  type: mcq
+  difficulty: 3
+  prompt: 47-10절의 가상 GPU에서 동시에 디코드하는 요청을 8개에서 64개로 늘렸다. 맞는 설명은?
+  choices:
+  - 서버 전체의 처리량은 늘고 요청 하나의 토큰 속도는 느려진다
+  - 처리량과 요청 하나의 속도가 모두 늘어난다
+  - 가중치를 요청마다 따로 읽으므로 처리량이 그대로다
+  answer: 0
+  explanation: |
+    가중치는 한 번 읽어 64개 토큰을 만들므로 처리량이 882에서 3,858토큰/초로 늘었다. 요청마다 자기 KV 캐시를 따로 읽어 한 단계가 길어지므로 요청당 속도는 110.2에서 60.3토큰/초로 느려졌다.
+    오답 해설: 둘 다 늘어나지는 않는다. 묶은 요청들은 가중치를 함께 한 번 읽는다.
+  source:
+    quote: 처리량과 요청당 속도는 서로 맞바꾸는 값이다.
+- id: ch47-e10
+  rev: 1
+  placement: end
+  section: 47-12
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 접두 캐시를 켜면 같은 접두를 쓰는 요청의 TPOT도 함께 줄어든다.
+  answer: false
+  explanation: |
+    접두 캐시는 이미 계산한 앞부분의 프리필을 건너뛰어 TTFT를 줄인다. 토큰을 하나씩 만드는 디코드는 그대로다.
+    오답 해설: O를 고르면 프리필과 디코드를 한 단계로 본 것이다.
+  source:
+    quote: 접두 캐시는 디코드 시간은 줄이지 못한다.
+- id: ch47-e11
+  rev: 1
+  placement: end
+  section: 47-9
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: 첫 토큰이 1.0초, 마지막 토큰이 3.0초에 나왔고 출력 토큰은 101개다. TPOT는 몇 ms인가? 숫자로 쓴다.
+  answer:
+  - '20'
+  - 20ms
+  explanation: |
+    간격은 101 − 1 = 100개이고 2.0초를 100으로 나누면 0.02초, 즉 20ms다.
+    오답 해설: 101로 나누면 약 19.8ms가 된다. 간격의 수가 토큰 수보다 하나 적다.
+  source:
+    quote: 간격의 수가 토큰 수보다 하나 적기 때문이다
+- id: ch47-e12
+  rev: 1
+  placement: end
+  section: 47-13
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: retry-after 헤더가 없을 때 재시도 대기를 무작위로 흩뜨리는 까닭은 동시에 실패한 요청들이 같은 순간에 다시 몰리지 않게 하려는 것이다.
+  answer: true
+  explanation: |
+    대기를 똑같이 늘리기만 하면 함께 실패한 요청들이 함께 다시 보내 또 한도에 걸린다. 상한을 두 배씩 늘리고 그 안에서 무작위로 고른다.
+    오답 해설: X를 고르면 무작위가 단지 대기를 줄이려는 장치라고 본 것이다.
+  source:
+    quote: 흩뜨리지 않으면 동시에 실패한 요청들이 같은 순간에 다시 몰려 또 실패한다.

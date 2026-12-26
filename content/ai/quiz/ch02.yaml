@@ -419,3 +419,27 @@
     sklearn 모델은 2차원 `(표본 수, 특성 수)`를 받으므로 표본 하나도 `x.reshape(1, -1)`로 `(1, 4)`를 만들어 넣는다. `(4,)`를 넣으면 오류가 난다.
   source:
     quote: 표본 하나도 `(1, 특성 수)`
+
+- id: ch02-e12
+  rev: 1
+  placement: end
+  section: 2-6
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 문서 임베딩 2만 개를 384차원으로 저장한다. 아래 코드의 출력은?
+  code: |
+    import numpy as np
+    emb = np.zeros((20_000, 384), dtype=np.float32)
+    print(emb.nbytes, emb.astype(np.float16).nbytes)
+  choices:
+  - 30720000 15360000
+  - 7680000 7680000
+  - 30720000 30720000
+  - 61440000 30720000
+  answer: 0
+  explanation: |
+    원소는 20000 × 384 = 7680000개다. float32는 원소마다 4바이트라 30720000바이트(약 31MB), float16은 2바이트라 그 절반인 15360000바이트다.
+    오답 해설: 7680000은 원소 개수이고 바이트 수가 아니다. float16으로 바꿔도 바이트 수가 같다고 보면 30720000 두 번이 되지만, `astype`은 원소마다 2바이트인 새 배열을 만든다. 61440000은 float32를 8바이트(float64)로 센 값이다.
+  source:
+    quote: 임베딩 행렬은 원소 N×d개이고, float32는 원소마다 4바이트, float16은 2바이트다.

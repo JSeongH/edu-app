@@ -140,7 +140,7 @@
     quote: '`coef_`의 모양이 `(범주 수, 특성 수)`다.'
 
 - id: ch06-i08
-  rev: 1
+  rev: 2
   placement: inline
   section: 6-7
   objective: 7
@@ -155,7 +155,7 @@
   answer: 2
   explanation: |
     `C`는 정규화 강도의 역수라서 작게 하면 정규화가 강해진다. L2는 계수 전체의 크기를 0 쪽으로 누르고(개별 계수가 모두 같은 비율로 줄어드는 것은 아니다), L1은 쓸모 적은 계수를 정확히 0으로 만든다(본문 표에서 `C=0.01`일 때 30개 중 2개만 남았다).
-    오답 해설: `C`를 줄이면 정규화는 약해지는 것이 아니라 강해진다. 정규화가 강해지면 계수를 누르는 만큼 훈련 손실은 오히려 커진다(본문 표 0.056 → 0.189). 절편에 벌점을 주는 것은 `liblinear` 같은 일부 solver뿐이고, 기본 `lbfgs`는 절편에 벌점을 주지 않는다.
+    오답 해설: `C`를 줄이면 정규화는 약해지는 것이 아니라 강해진다. 정규화가 강해지면 계수를 누르는 만큼 훈련 손실은 오히려 커진다(본문 표 0.056 → 0.189). 절편에 벌점을 주는 것은 `liblinear`(scikit-learn 1.10부터 사용 중단, 1.12에서 없어짐) 같은 일부 solver뿐이고, 기본 `lbfgs`는 절편에 벌점을 주지 않는다.
   source:
     quote: '`C`가 작을수록 벌점이 상대적으로 커져 정규화가 강하고, `C=np.inf`면 정규화가 없다.'
 
@@ -428,7 +428,7 @@
     quote: 표준화하면 어떤 단위로 적었든 평균 0·표준편차 1이 되므로 같은 모델이 나온다.
 
 - id: ch06-e11
-  rev: 1
+  rev: 2
   placement: end
   section: 6-11
   objective: 9
@@ -437,7 +437,7 @@
   prompt: 고객 이탈 여부를 맞히는 표 데이터 분류를 새로 시작한다. 특성은 40개이고, 결과의 이유를 설명해야 한다. 첫 모델로 가장 알맞은 것은?
   choices:
   - '`LogisticRegression(C=np.inf)`로 정규화를 끄고, 원래 단위의 계수 크기를 서로 비교해 설명한다'
-  - '`make_pipeline(StandardScaler(), LogisticRegression(l1_ratio=1, solver="liblinear"))`의 남은 특성을 중요 특성으로 보고한다'
+  - '`make_pipeline(StandardScaler(), LogisticRegression(l1_ratio=1, solver="saga", max_iter=5000))`로 L1을 걸고, 남은 특성을 중요 특성으로 보고한다'
   - 40개 특성의 제곱·곱 특성을 모두 더한 뒤 정규화 없이 학습해 휘어진 경계까지 잡는다
   - '`make_pipeline(StandardScaler(), LogisticRegression())`으로 기준선을 세우고 `C`를 교차검증으로 고른다'
   answer: 3

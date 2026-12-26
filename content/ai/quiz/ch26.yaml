@@ -40,15 +40,17 @@
     quote: "좋았던 행동은 확률비가 위 경계를 넘으면 점수가 평평해진다"
 
 - id: ch26-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: 26-4
   objective: 2
   type: ox
   difficulty: 1
-  prompt: "PPO-Clip을 쓰면 모든 확률비가 지정한 구간 안에 머문다."
-  answer: false
-  explanation: "한 번의 갱신으로 경계를 넘을 수 있고 다른 기록도 가중치를 바꾼다."
+  prompt: "PPO-Clip을 써도 한 번의 갱신으로 확률비가 지정한 구간 밖으로 나갈 수 있다."
+  answer: true
+  explanation: |
+    클리핑은 구간 밖에서 추가 이득의 기울기를 없앨 뿐, 이미 바뀐 확률을 구간 안으로 되돌리지 않는다. 한 걸음이 크거나 다른 기록이 같은 가중치를 바꾸면 경계를 넘는다.
+    오답 해설: "거짓"을 고르면 클리핑을 확률비 자체를 자르는 연산으로 본 것이다.
   source:
     quote: "이미 바뀐 확률을 0.6으로 되돌리는 연산은 없다"
 
@@ -230,14 +232,16 @@
     quote: "두 정책은 공통 지표인 고객 수령률로 비교한다"
 
 - id: ch26-e10
-  rev: 1
+  rev: 2
   placement: end
   section: 26-8
   objective: 4
   type: ox
   difficulty: 2
-  prompt: "시드 세 개로 평가한 최솟값과 최댓값을 그대로 95% 신뢰구간으로 보고해도 된다."
-  answer: false
-  explanation: "관측 범위만으로 95%의 신뢰수준이 정해지지 않는다."
+  prompt: "시드 세 개로 평가한 최솟값과 최댓값은 세 번의 관측 범위일 뿐이므로, 그대로 95% 신뢰구간이라고 보고하면 안 된다."
+  answer: true
+  explanation: |
+    관측 범위만으로 95%의 신뢰수준이 정해지지 않는다. 신뢰구간을 말하려면 표본 수와 분포 가정을 밝히고 따로 계산해야 한다.
+    오답 해설: "거짓"을 고르면 관측한 최솟값·최댓값을 신뢰구간과 같은 것으로 본 것이다.
   source:
     quote: "이 범위는 세 번의 관측 결과이며 신뢰구간으로 해석할 수 없다"

@@ -1,13 +1,15 @@
 - id: ch21-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: 21-2
   objective: 1
   type: ox
   difficulty: 1
-  prompt: "A만 보여 준 방문에서 B의 보상을 0으로 기록해도 된다."
-  answer: false
-  explanation: "보지 못한 결과다. 0은 보여 줬지만 클릭하지 않은 경우에 쓴다."
+  prompt: "A만 보여 준 방문에서 B의 보상은 0으로 적지 말고 관측하지 못한 결과로 남겨야 한다."
+  answer: true
+  explanation: |
+    B는 보여 주지 않았으므로 결과를 모른다. 0은 보여 줬지만 클릭하지 않은 경우에 쓴다. 둘을 섞으면 B의 클릭률을 낮게 추정한다.
+    오답 해설: "거짓"을 고르면 보지 못한 결과와 클릭하지 않은 결과를 같은 것으로 본 것이다.
   source:
     quote: "고른 카드의 결과만 보인다"
 

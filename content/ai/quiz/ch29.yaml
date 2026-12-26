@@ -172,15 +172,17 @@
   source:
     quote: '정상 판정 비율과 유형별 개수를 함께'
 - id: ch29-e08
-  rev: 1
+  rev: 2
   placement: end
   section: 29-5
   objective: 4
   type: ox
   difficulty: 2
-  prompt: '기본 GAN은 잡음마다 정답 사진을 미리 정해야 한다.'
-  answer: false
-  explanation: '판별자의 출력이 생성자의 학습 신호가 된다.'
+  prompt: "기본 GAN은 잡음마다 정답 사진을 미리 정하지 않고, 판별자의 출력에서 생성자의 학습 신호를 얻는다."
+  answer: true
+  explanation: |
+    생성자는 판별자가 진짜라고 판단하도록 학습한다. 잡음과 사진의 짝은 정해져 있지 않다.
+    오답 해설: "거짓"을 고르면 GAN을 잡음–사진 쌍으로 복원하는 지도 학습으로 본 것이다.
   source:
     quote: '판별자의 출력에서 학습 신호를 얻는다'
 - id: ch29-e09
