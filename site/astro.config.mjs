@@ -98,7 +98,8 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image:alt', content: '복습 노트: 읽고, 풀고, 잊을 때쯤 다시 푼다' } },
 				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
 			],
-			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
+			// Pretendard(OFL-1.1): 글자 범위별로 92개로 나눈 파일. 페이지에 나온 글자의 조각만 받는다
+			customCss: ['pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css', 'katex/dist/katex.min.css', './src/styles/custom.css'],
 			components: {
 				Head: './src/components/overrides/Head.astro',
 				Footer: './src/components/overrides/Footer.astro',
@@ -152,9 +153,10 @@ export default defineConfig({
 			},
 			buildSW: {
 				swSrc: 'src/sw.ts',
-				// 화면 틀(JS·CSS·글꼴)과 첫 화면·과목 홈·오프라인 안내만 미리 저장한다. 장은 열 때 저장한다.
+				// 화면 틀(JS·CSS·수식 글꼴)과 첫 화면·과목 홈·오프라인 안내만 미리 저장한다. 장은 열 때 저장한다.
 				globPatterns: ['**/*.{js,css,woff2}', 'index.html', ...subjectIds.map((id) => `${id}/index.html`), 'offline/index.html', 'favicon.svg'],
-				globIgnores: ['pagefind/**'],
+				// Pretendard 조각(모두 약 3MB)은 미리 저장하지 않는다. 쓴 조각만 서비스 워커가 열 때 저장한다(src/sw.ts)
+				globIgnores: ['pagefind/**', '_astro/PretendardVariable.subset.*.woff2'],
 			},
 			devOptions: { enabled: false },
 		}),
