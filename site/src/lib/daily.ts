@@ -8,9 +8,10 @@ import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
-import { CONTENT_ROOT } from '../../scripts/subjects.mjs';
-
-const ROOT = path.join(CONTENT_ROOT, 'daily');
+// 빌드된 코드에서는 import.meta.url이 dist 쪽을 가리키므로, 빌드를 시작한 곳(site/ 또는 저장소 루트)에서 찾는다.
+const ROOT =
+	[path.resolve(process.cwd(), '../content/daily'), path.resolve(process.cwd(), 'content/daily')].find((p) => fs.existsSync(p)) ??
+	path.resolve(process.cwd(), '../content/daily');
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export interface ToeicWord { word: string; meaning: string; example?: string }
