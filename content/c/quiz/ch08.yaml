@@ -254,3 +254,59 @@
   explanation: "인덱스로 배열 원소를 선택한 다음 점 연산자로 그 원소의 멤버를 선택한다."
   source:
     quote: "조건식은 열거 상수와 비교하고, 구조체 배열을 한 번 순회하며 완료 상태의 개수를 센다."
+- id: ch08-i07
+  rev: 1
+  placement: inline
+  section: '8-3'
+  objective: 2
+  type: mcq
+  prompt: "`struct StudyLog *log`일 때 `log->minutes`와 같은 멤버를 나타내는 식은?"
+  choices: ["`*log.minutes`", "`log.minutes`", "`(*log).minutes`"]
+  answer: 2
+  explanation: "`->`는 포인터가 가리키는 구조체의 멤버를 선택하므로 `(*log).minutes`와 같다. `*log.minutes`는 `.`이 먼저 묶여 `*(log.minutes)`가 되고, `log.minutes`는 포인터에 점 연산자를 쓴 것이라 둘 다 컴파일 오류다."
+  source:
+    quote: "`log->minutes`는 `log`가 가리키는 구조체의 `minutes` 멤버이며 `(*log).minutes`와 같다."
+- id: ch08-e11
+  rev: 1
+  placement: end
+  section: '8-3'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+    struct Counter { int value; };
+    int clear_copy(struct Counter c)
+    {
+        c.value = 0;
+        return c.value;
+    }
+    void clear_original(struct Counter *c)
+    {
+        c->value = 0;
+    }
+    int main(void)
+    {
+        struct Counter a = {5};
+        struct Counter b = {7};
+        clear_copy(a);
+        clear_original(&b);
+        printf("%d %d\n", a.value, b.value);
+        return 0;
+    }
+  choices: ["0 0", "5 7", "5 0"]
+  answer: 2
+  explanation: "`clear_copy`는 구조체를 값으로 받아 복사본만 0으로 바꾸므로 `a.value`는 5로 남는다. `clear_original`은 주소를 받아 `->`로 원래 `b`를 바꾸므로 0이 된다. `0 0`은 값 전달도 원본을 바꾼다고 본 것이고, `5 7`은 포인터로 넘긴 쪽도 바뀌지 않는다고 본 것이다."
+  source:
+    quote: "구조체를 함수에 값으로 넘기면 멤버 전체가 매개변수로 복사된다."
+- id: ch08-e12
+  rev: 1
+  placement: end
+  section: '8-1'
+  objective: 1
+  type: ox
+  prompt: "구조체의 `sizeof` 값은 항상 모든 멤버의 `sizeof`를 더한 값과 같다."
+  answer: false
+  explanation: "컴파일러가 정렬 요구를 맞추려고 멤버 사이나 끝에 패딩을 넣을 수 있으므로 구조체 크기는 멤버 크기의 합보다 클 수 있다. 예를 들어 x86-64 GCC에서 `char`, `int`, `char` 순서의 구조체는 12바이트다."
+  source:
+    quote: "구조체의 크기는 멤버 크기의 합보다 클 수 있다."

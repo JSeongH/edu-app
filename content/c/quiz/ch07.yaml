@@ -223,3 +223,54 @@
   explanation: "`NULL`은 널 포인터를 나타내는 매크로다. 널 검사만으로 객체의 수명이나 쓰기 가능 여부까지 확인할 수는 없다."
   source:
     quote: "아직 가리킬 객체가 없다는 것을 나타낼 때 `NULL`로 초기화한다."
+- id: ch07-i07
+  rev: 1
+  placement: inline
+  section: '7-5'
+  objective: 1
+  type: ox
+  prompt: "리틀 엔디언 환경에서는 `int` 값의 가장 낮은 자리 바이트가 가장 낮은 주소에 놓인다."
+  answer: true
+  explanation: "리틀 엔디언은 낮은 자리 바이트를 낮은 주소에 두는 순서다. 가장 높은 자리 바이트를 낮은 주소에 두는 순서는 빅 엔디언이다."
+  source:
+    quote: "가장 낮은 자리의 바이트를 낮은 주소에 두면 리틀 엔디언(little-endian), 가장 높은 자리의 바이트를 낮은 주소에 두면 빅 엔디언(big-endian)이다."
+- id: ch07-e11
+  rev: 1
+  placement: end
+  section: '7-4'
+  objective: 3
+  type: mcq
+  prompt: "`int x = 1, y = 2; const int *p = &x;` 다음에 컴파일 오류가 나는 문장은?"
+  choices: ["`x = 5;`", "`p = &y;`", "`*p = 5;`"]
+  answer: 2
+  explanation: "`const int *p`는 `p`를 통해 가리키는 `int`를 바꾸지 못하게 하므로 `*p = 5;`가 오류다. 포인터 자체는 상수가 아니라서 `p = &y;`는 허용되고, `x`는 `const`가 아닌 변수라 이름으로 직접 바꿀 수 있다."
+  source:
+    quote: "`const int *p`는 이 포인터를 통해 바꾸지 않겠다는 뜻일 뿐, 가리키는 객체가 상수라는 뜻은 아니다."
+- id: ch07-e12
+  rev: 1
+  placement: end
+  section: '7-4'
+  objective: 3
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+    void swap_values(int a, int b)
+    {
+        int temp = a;
+        a = b;
+        b = temp;
+    }
+    int main(void)
+    {
+        int x = 3;
+        int y = 8;
+        swap_values(x, y);
+        printf("%d %d\n", x, y);
+        return 0;
+    }
+  choices: ["3 8", "8 3", "8 8"]
+  answer: 0
+  explanation: "`swap_values`는 값의 복사본인 매개변수 `a`와 `b`만 맞바꾸므로 호출자의 `x`와 `y`는 3과 8 그대로다. `8 3`은 주소를 받는 `swap(&x, &y)`의 결과이고, `8 8`은 임시 변수 없이 한쪽을 덮어쓴 경우의 모양이다."
+  source:
+    quote: "매개변수를 `int a, int b`로 받아 같은 일을 하면 함수는 복사본끼리만 바꾸므로 호출자의 `x`와 `y`는 그대로다."

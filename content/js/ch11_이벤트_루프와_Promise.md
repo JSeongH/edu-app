@@ -268,6 +268,32 @@ console.log('동기');
 
 **디버깅.** 코드에서 등록 위치가 더 위에 있다는 이유로 항상 먼저 실행된다고 판단하면 서로 다른 종류의 대기를 하나로 섞은 것이다. 콜백의 종류와 현재 차례가 끝나는 지점을 따로 적는다.
 
+### 마이크로태스크를 직접 예약하기
+
+`queueMicrotask(콜백)`은 Promise를 만들지 않고 마이크로태스크 하나를 예약한다. 같은 마이크로태스크 큐에 들어가므로 Promise 콜백과는 예약한 순서대로 실행된다.
+
+```js
+setTimeout(() => console.log('타이머'), 0);
+queueMicrotask(() => console.log('queueMicrotask'));
+Promise.resolve().then(() => console.log('Promise'));
+console.log('동기');
+```
+
+```output
+동기
+queueMicrotask
+Promise
+타이머
+```
+
+| 예약 방법 | 들어가는 곳 | 이 예의 순서 |
+|---|---|---|
+| 동기 코드 | 지금 실행 | 1 |
+| `queueMicrotask`, Promise의 `then` | 마이크로태스크 큐 | 2, 3 (예약한 순서) |
+| `setTimeout` | 타이머(태스크) | 4 |
+
+면접에서는 "동기 → 마이크로태스크 전부 → 다음 태스크 하나" 순서를 묻는 경우가 많다. 사용자가 실제로 누른 클릭의 리스너도 태스크로 실행되므로 같은 규칙을 따른다. 10장의 `.click()`처럼 코드에서 부른 이벤트는 그 줄에서 바로 리스너를 실행한다는 점이 다르다. Node에는 `process.nextTick`이라는 별도 큐도 있다. CommonJS 파일에서는 이 큐가 Promise 콜백보다 먼저 비워지지만, `.mjs` 모듈의 최상위 코드에서는 순서가 달라질 수 있다. 실행 환경에 따라 달라지는 순서에 프로그램의 정확성을 기대지 않는다.
+
 ::quiz{id="ch11-i04"}
 
 ## 11-6. then이 반환한 값을 이어 받기
@@ -598,3 +624,5 @@ console.log('확인 시작');
 - [ECMAScript Promise 객체](https://tc39.es/ecma262/multipage/control-abstraction-objects.html#sec-promise-objects)
 - [HTML 이벤트 루프](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops)
 - [Node.js 타이머](https://nodejs.org/docs/latest-v24.x/api/timers.html)
+- [MDN queueMicrotask와 마이크로태스크 안내](https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide)
+- [Node.js 이벤트 루프와 process.nextTick](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)

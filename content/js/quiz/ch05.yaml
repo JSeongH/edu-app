@@ -288,3 +288,20 @@
   explanation: "배송 도시를 복사본에서 인천으로 바꾼 뒤 JSON 문자열로 만든다. delivery 안에 city가 들어 있는 구조는 유지된다."
   source:
     quote: "받은 주문을 객체로 읽고 복사본의 도시만 바꿨다."
+- id: ch05-e11
+  rev: 1
+  placement: end
+  section: 5-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: Object.groupBy(orders, 콜백)에서 콜백이 원소마다 돌려준 문자열은 결과에서 무엇으로 쓰이는가?
+  choices:
+  - 각 원소를 바꾼 새 값
+  - 묶음 객체의 속성 이름
+  - 원소를 정렬하는 기준 숫자
+  - 결과 배열의 길이
+  answer: 1
+  explanation: 같은 문자열을 돌려준 원소들이 그 이름의 속성에 배열로 모인다. 원소의 값을 바꾸는 일은 map이 하고, 정렬 기준은 sort의 비교 함수가 정한다. 결과는 배열이 아니라 객체다.
+  source:
+    quote: ES2024의 `Object.groupBy(배열, 콜백)`은 콜백이 돌려준 문자열을 속성 이름으로 삼아 원소를 배열로 모은다.

@@ -136,3 +136,73 @@
   explanation: "원격 이력을 덮지 말고 먼저 상태와 팀 절차를 확인한다."
   source:
     quote: "강제 푸시로 다른 사람의 이력을 덮지 않는다."
+- id: ch09-i05
+  rev: 1
+  placement: inline
+  section: '9-5'
+  objective: 4
+  type: mcq
+  prompt: "팀 프로젝트에서 기능을 `main`에 넣는 흐름으로 알맞은 것은?"
+  choices: ["기능 브랜치를 push하고 MR을 만들어 리뷰와 검사를 통과한 뒤 병합한다", "main에서 바로 커밋해 push한 뒤 MR을 만든다", "MR을 먼저 병합하고 나중에 기능 브랜치에 커밋을 올린다"]
+  answer: 0
+  explanation: "기능 브랜치를 올려 MR로 리뷰와 자동 검사를 받은 다음 병합한다. main에 바로 push하면 리뷰 없이 변경이 들어가고, 병합한 뒤에 올린 커밋은 그 MR에 들어가지 않는다."
+  source:
+    quote: "기능 브랜치를 원격에 올리고 병합 요청을 연 뒤, 팀원의 리뷰와 자동 검사(CI)를 통과하면 병합한다."
+- id: ch09-i06
+  rev: 1
+  placement: inline
+  section: '9-6'
+  objective: 3
+  type: mcq
+  prompt: "API 토큰이 든 파일을 커밋해 push한 사실을 알았다. 가장 먼저 할 일은 무엇인가?"
+  choices: ["`.gitignore`에 파일 이름만 추가한다", "다음 커밋에서 파일을 지운다", "토큰을 폐기하고 새로 발급한다"]
+  answer: 2
+  explanation: "push된 값은 이미 누군가 복제했을 수 있으므로 폐기하고 새로 발급해야 확실하다. .gitignore는 이미 추적 중인 파일에 효과가 없고, 다음 커밋에서 지워도 이전 커밋에는 값이 남는다."
+  source:
+    quote: "가장 먼저 그 값을 폐기하고 새로 발급한다."
+- id: ch09-e09
+  rev: 1
+  placement: end
+  section: '9-3'
+  objective: 2
+  type: mcq
+  prompt: "통합 방식을 설정하지 않은 저장소에서 옵션 없이 `git pull`을 했는데, 내 브랜치와 원격 브랜치의 이력이 갈라져 있었다. 최근 Git은 어떻게 하는가?"
+  choices: ["자동으로 병합 커밋을 만든다", "자동으로 rebase한다", "합치지 않고 방식을 정하라는 안내와 함께 멈춘다"]
+  answer: 2
+  explanation: "통합 방식을 정하지 않았으면 Git은 병합도 rebase도 하지 않고 pull.rebase나 pull.ff를 정하라고 안내한 뒤 멈춘다. 자동 병합이나 자동 rebase는 그 방식을 설정했거나 옵션을 준 경우에만 일어난다."
+  source:
+    quote: "이력이 갈라져 있고 통합 방식을 설정하지 않았다면 지금의 Git은 합치지 않고 멈춘다."
+- id: ch09-e10
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 3
+  type: ox
+  prompt: "SSH로 연결하려면 서비스의 SSH 키 설정에 `.pub`으로 끝나는 공개 키를 등록한다."
+  answer: true
+  explanation: "서비스에는 공개 키만 등록하고, .pub이 없는 개인 키는 누구에게도 보내지 않는다."
+  source:
+    quote: "서비스의 SSH 키 설정에는 `.pub` 공개 키만 등록하고, 개인 키는 누구에게도 보내지 않는다."
+- id: ch09-e11
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 2
+  type: blank
+  prompt: "새 브랜치 `feature/login`을 처음 push하면서 `origin`의 같은 이름 브랜치와 연결하는 명령을 적는다."
+  answer: ["git push -u origin feature/login", "git push --set-upstream origin feature/login"]
+  explanation: "-u는 --set-upstream의 짧은 이름이다. 한 번 연결하면 그다음부터는 git push만 써도 된다."
+  source:
+    quote: "`-u`는 `--set-upstream`의 짧은 이름이며, 한 번 연결하면 그다음부터는 `git push`만 써도 된다."
+- id: ch09-e12
+  rev: 1
+  placement: end
+  section: '9-5'
+  objective: 4
+  type: mcq
+  prompt: "내 MR이 원격에서 병합됐다. 로컬의 기능 브랜치를 `git branch -d`로 지우기 전에 할 일은?"
+  choices: ["`git switch main` 뒤 `git pull --ff-only`로 main을 최신으로 만든다", "`git push --force`로 원격 main을 덮는다", "기능 브랜치에서 `git reset --hard`를 실행한다"]
+  answer: 0
+  explanation: "git branch -d는 병합된 브랜치만 지우므로, 병합 결과를 담은 main을 먼저 가져와야 한다. 강제 푸시는 병합된 이력을 덮을 수 있고, reset --hard는 브랜치 정리와 관계없이 변경을 버린다."
+  source:
+    quote: "`git branch -d`는 이미 병합된 브랜치만 지운다."

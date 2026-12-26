@@ -101,6 +101,30 @@ console.log(order.delivery ?? '배송 정보 없음');
 
 출력의 세 번째 줄은 빈 문자열이다. 02장의 `??`는 속성 값이 `undefined` 또는 `null`일 때만 대체값을 사용한다. 수량 0이나 빈 메모를 입력값으로 인정하는 화면이라면 빈 값 검사와 참 같은 값 검사를 구분한다. 위 예에서 첫 줄과 둘째 줄이 갈리는 이유를 찾으면 어떤 연산자를 쓸지 정할 수 있다.
 
+### 주문 목록을 속성 이름별로 묶기
+
+04장의 배열에 주문 객체를 여러 개 담았다. ES2024의 `Object.groupBy(배열, 콜백)`은 콜백이 돌려준 문자열을 속성 이름으로 삼아 원소를 배열로 모은다. 묶은 결과에서 대괄호 표기로 각 묶음을 읽는다.
+
+```js
+const orders = [
+  { product: '연필', quantity: 2 },
+  { product: '공책', quantity: 12 },
+  { product: '지우개', quantity: 15 },
+];
+const groups = Object.groupBy(orders, (order) => (order.quantity >= 10 ? '묶음' : '일반'));
+console.log(Object.keys(groups));
+console.log(groups['묶음'].map((order) => order.product));
+console.log(groups['일반'].length);
+```
+
+```output
+[ '일반', '묶음' ]
+[ '공책', '지우개' ]
+1
+```
+
+속성 이름은 원소를 처음 만난 순서로 생긴다. 첫 주문이 일반이므로 `'일반'`이 먼저다. 결과 객체는 프로토타입이 없는 객체라 `console.log(groups)`로 출력하면 앞에 `[Object: null prototype]`이 붙는다. 묶음 이름이 문자열이 아닌 값이어야 하면 같은 방식의 `Map.groupBy`를 쓴다. `Object.groupBy`는 Node 21 이상과 2024년 이후의 주요 브라우저에서 쓸 수 있다.
+
 ::quiz{id="ch05-i01"}
 
 ## 5-3. 속성 추가와 메서드 호출
@@ -655,3 +679,4 @@ console.log(total, delivery.city, delivery.note);
 - [ECMAScript 속성 접근](https://tc39.es/ecma262/#sec-property-accessors)
 - [ECMAScript JSON 객체](https://tc39.es/ecma262/#sec-json-object)
 - [Node.js structuredClone](https://nodejs.org/api/globals.html#structuredclonevalue-options)
+- [MDN Object.groupBy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/groupBy)에서 묶음 결과의 형태와 지원 범위를 확인한다.

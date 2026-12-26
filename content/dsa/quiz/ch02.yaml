@@ -207,3 +207,37 @@
   explanation: "비교할 때마다 탐색 구간을 절반가량 줄이므로 최악의 증가율은 O(log n)이다."
   source:
     quote: "이진 탐색은 비교할 때마다 탐색 구간을 절반가량 줄이므로 최악의 증가율은 $O(\\log n)$이다."
+- id: ch02-i05
+  rev: 1
+  placement: inline
+  section: '2-5'
+  objective: 5
+  type: predict
+  prompt: "누적 합으로 구간 `[1, 4)`의 합을 구할 때 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        const int a[] = {2, 7, 1, 8, 2};
+        int prefix[6] = {0};
+        for (int i = 0; i < 5; ++i) prefix[i + 1] = prefix[i] + a[i];
+        printf("%d\n", prefix[4] - prefix[1]);
+        return 0;
+    }
+  choices: ["10", "18", "16"]
+  answer: 2
+  explanation: "`[1, 4)`는 인덱스 1, 2, 3이므로 7 + 1 + 8 = 16이다. 10은 `[0, 3)`의 합이고, 18은 오른쪽 경계 4까지 포함한 `[1, 5)`의 합이다."
+  source:
+    quote: "그러면 2-2절의 구간처럼 `[l, r)`의 합은 `prefix[r] - prefix[l]`이다."
+- id: ch02-e10
+  rev: 1
+  placement: end
+  section: '2-5'
+  objective: 5
+  type: mcq
+  prompt: "오름차순 배열에서 두 포인터로 합이 `target`인 쌍을 찾는다. 양 끝 값의 합이 `target`보다 작으면 어떻게 하는가?"
+  choices: ["`right`를 하나 줄인다", "두 인덱스를 모두 하나씩 옮긴다", "`left`를 하나 늘린다"]
+  answer: 2
+  explanation: "`values[left]`와 다른 원소의 합은 모두 현재 합 이하라 `target`이 될 수 없으므로 `left`를 늘린다. `right`를 줄이면 합이 더 작아질 뿐이고, 두 인덱스를 모두 옮기면 `values[right]`가 들어간 쌍을 확인하지 않고 건너뛴다."
+  source:
+    quote: "따라서 `values[0]`이 들어간 쌍은 더 보지 않고 `left`를 늘린다."

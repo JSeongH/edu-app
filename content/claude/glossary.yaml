@@ -44,3 +44,6 @@
 - term: 노력 수준
   english: effort level
   defined_in: ch06
+- term: 프롬프트 주입
+  english: prompt injection
+  defined_in: ch00

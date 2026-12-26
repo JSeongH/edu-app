@@ -334,3 +334,15 @@
   explanation: 클로저로 외부에 공개할 연산만 반환할 수 있다.
   source:
     quote: 반환한 함수가 호출 시 만든 변수를 계속 읽고 쓸 수 있다.
+- id: ch06-e11
+  rev: 1
+  placement: end
+  section: 6-7
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: 엄격 모드가 아닌 스크립트에서도 일반 함수를 객체 없이 호출하면 this는 항상 undefined다.
+  answer: false
+  explanation: 엄격 모드가 아닌 코드에서는 객체 없이 호출한 일반 함수의 this가 전역 객체(globalThis)가 된다. undefined가 되는 것은 .mjs 모듈처럼 엄격 모드에서 실행할 때다.
+  source:
+    quote: 그런 코드에서 일반 함수를 객체 없이 호출하면 `this`는 `undefined` 대신 전역 객체(`globalThis`)가 된다.

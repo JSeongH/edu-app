@@ -19,6 +19,15 @@
 - term: 탐색 구간
   english: search interval
   defined_in: ch02
+- term: 두 포인터
+  english: two pointers
+  defined_in: ch02
+- term: 누적 합
+  english: prefix sum
+  defined_in: ch02
+- term: 슬라이딩 윈도
+  english: sliding window
+  defined_in: ch02
 - term: 동적 배열
   english: dynamic array
   defined_in: ch03
@@ -79,6 +88,15 @@
 - term: 재귀
   english: recursion
   defined_in: ch07
+- term: 비교 함수
+  english: comparison function
+  defined_in: ch07
+- term: 퀵 정렬
+  english: quicksort
+  defined_in: ch07
+- term: 힙 정렬
+  english: heapsort
+  defined_in: ch07
 - term: 이진 탐색 트리
   english: binary search tree
   defined_in: ch08
@@ -127,6 +145,15 @@
 - term: 깊이 우선 탐색
   english: depth-first search
   defined_in: ch10
+- term: 위상 정렬
+  english: topological sort
+  defined_in: ch10
+- term: 진입 차수
+  english: in-degree
+  defined_in: ch10
+- term: 사이클
+  english: cycle
+  defined_in: ch10
 - term: 힙
   english: heap
   defined_in: ch11
@@ -144,4 +171,10 @@
   defined_in: ch12
 - term: 최단 경로
   english: shortest path
+  defined_in: ch12
+- term: 다익스트라 알고리즘
+  english: "Dijkstra's algorithm"
+  defined_in: ch12
+- term: 격자
+  english: grid
   defined_in: ch12

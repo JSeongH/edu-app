@@ -262,3 +262,21 @@
   explanation: "부모가 선언한 비공개 이름은 자식 클래스 본문에서 직접 쓸 수 없다. 부모의 공개 메서드는 자식 인스턴스에서도 해당 이름을 다룰 수 있다."
   source:
     quote: "자식 클래스의 본문에서도 부모가 선언한 비공개 이름을 직접 쓸 수 없다."
+- id: ch07-e11
+  rev: 1
+  placement: end
+  section: 7-4
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: "class Pass {}\nconst pass = new Pass();\nconsole.log(typeof Pass, pass instanceof Object);"
+  choices:
+  - class true
+  - object false
+  - function false
+  - function true
+  answer: 3
+  explanation: 클래스도 함수 값이라 typeof 결과는 function이다. Pass.prototype의 다음 프로토타입이 Object.prototype이므로 instanceof Object도 참이다. class라는 typeof 결과는 없고, 체인에 Object.prototype이 있으므로 false도 맞지 않다.
+  source:
+    quote: '`객체 instanceof 생성자`는 `생성자.prototype`이 그 객체의 프로토타입 체인 어딘가에 있는지 확인한다.'

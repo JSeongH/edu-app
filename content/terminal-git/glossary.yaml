@@ -49,3 +49,9 @@
 - term: 빨리 감기
   english: fast-forward
   defined_in: ch08
+- term: 리베이스
+  english: rebase
+  defined_in: ch08
+- term: 개인 액세스 토큰
+  english: personal access token
+  defined_in: ch09

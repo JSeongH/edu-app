@@ -163,3 +163,26 @@
   explanation: "O(n)은 입력 크기에 따른 증가율을 분류하는 점근 표기다. 실제 초 단위 시간은 상수 비용과 실행 환경에도 좌우된다."
   source:
     quote: "빅오만으로 실제 실행 시간이 몇 초인지 알 수는 없다."
+- id: ch01-i04
+  rev: 1
+  placement: inline
+  section: '1-5'
+  objective: 5
+  type: mcq
+  prompt: "입력 크기가 최대 200,000이고 시간 제한은 1초다. 본문의 어림으로 먼저 찾아야 할 방법의 증가율은 무엇인가?"
+  choices: ["O(n²)", "O(2^n)", "O(n log n)"]
+  answer: 2
+  explanation: "n = 2 × 10^5이면 n²은 4 × 10^10으로 1초에 약 10^8번이라는 어림을 크게 넘는다. n log n은 약 3.6 × 10^6이라 시간 안에 들어온다. O(2^n)은 n이 20 안팎일 때나 쓸 수 있다."
+  source:
+    quote: '입력 크기가 $10^5$ 안팎이면 $O(n^2)$은 대개 너무 느리고 $O(n \log n)$ 이하를 찾아야 한다.'
+- id: ch01-e09
+  rev: 1
+  placement: end
+  section: '1-5'
+  objective: 5
+  type: ox
+  prompt: "값이 10^9 이하인 원소 10^5개의 합은 32비트 `int` 변수에 항상 안전하게 담을 수 있다."
+  answer: false
+  explanation: "합은 최대 10^14로 32비트 `int`의 최댓값 2,147,483,647을 넘는다. 부호 있는 정수의 범위를 넘으면 정의되지 않은 동작이므로 적어도 64비트인 `long long`에 담는다."
+  source:
+    quote: "값이 $10^9$ 이하인 원소 $10^5$개의 합도 최대 $10^{14}$이므로 `long long`에 담는다."

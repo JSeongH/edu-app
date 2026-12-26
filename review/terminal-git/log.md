@@ -45,3 +45,13 @@
 - 고친 뒤 확인: 이름·이메일이 없는 상태에서 00~10장 명령을 끝까지 실행했다. 퀴즈·용어·Bash 문법 검사, 빌드 231쪽, 단위 테스트 94개를 통과했다. 화면 검사는 297개 통과, 3개 실패, 32개 건너뜀이다. 실패 2개는 검사용 포트가 달라서 생기는 `seo.spec.ts`이고, 1개(`a11y-states.spec.ts`의 성공 알림)는 따로 6번 돌려 모두 통과했다.
 - 확인하지 못함: macOS·Linux, 실제 원격 서비스 인증, 사람이 쓰는 편집기 화면.
 - 판정: [재풀이](Codex_재풀이_요청.md)를 마칠 때까지 완료 보류.
+
+## 2026-12-26 4차 내용 검수와 팀 협업 보강 (Claude)
+
+- 00~10장 원고와 133문항, 품질기준을 다시 읽었다. 3차 검수(19건) 반영분은 다시 고치지 않았다.
+- **사실 수정:** 00장 설치 링크를 git-scm.com의 현재 주소(`/install/windows`, `/install/mac`)로 바꿨다. 옛 `/downloads/win`은 이동 안내 페이지다. macOS 기본 셸이 Zsh라는 점, Xcode Command Line Tools 안내, PowerShell과의 차이를 적었다. 09장의 모호하던 "자동 제안 옵션" 문장을 실제 동작으로 바꿨다. 통합 방식을 정하지 않은 `git pull`은 갈라진 이력에서 멈추고 `pull.rebase`·`pull.ff` 설정을 안내한다(Git 2.43에서 재현). 9-4의 인증 안내를 구체화했다. GitHub는 2021-08-13부터 Git 작업에 비밀번호를 받지 않고, GitLab은 2단계 인증 계정의 HTTPS에 토큰이 필요하다. SSH 키는 공개 키만 등록한다. 첫 push의 upstream 오류 문구도 재현해 맞췄다.
+- **보강:** 05장 `init.defaultBranch`와 Git 3.0의 `main` 기본값 예고, 팀 `.gitignore`와 `git rm --cached`. 06장 커밋 메시지 규칙. 07장 reset과 revert 비교, 7-5 `git stash`, 7-6 `git commit --amend`·`git reflog`·`git bisect` 소개. 08장 `checkout`과 `switch`·`restore`의 관계, 충돌 해결 단계별 출력, 8-5 rebase 실습과 공유 브랜치 금지 규칙, cherry-pick. 09장 push 거절과 `--force-with-lease`, 9-5 기능 브랜치 MR 흐름(로컬 bare 원격으로 push → 동료 폴더에서 병합 → 정리까지 실행 가능), 9-6 비밀값을 커밋했을 때(폐기·재발급이 먼저). 10장 점검표에 MR 항목을 넣었다. 07~09장은 목표를 하나씩 늘리고 읽기와 따라 하기를 각각 10분 늘렸다.
+- **퀴즈:** 새 문항 19개(ch05-e09·e10, ch06-e09, ch07-i05·i06·e09~e11, ch08-i05·e09~e12, ch09-i05·i06·e09~e12). 기존 문항은 바꾸지 않았다. 객관식 정답 위치는 28·28·29, OX는 23·23이다. 용어집에 리베이스, 개인 액세스 토큰을 추가했다.
+- **확인:** 임시 HOME에서 01·05~10장 Bash 블록을 원고 순서대로 실행했다(Linux, Git 2.43.0, Bash 5.2). 실패는 의도한 3건(저장소 밖 `git status` 2건, 8-4 충돌)뿐이다. 새 출력 예시는 그 실행 결과에서 옮겼다. Bash 문법 11장, 용어, 그림, 퀴즈 검사를 통과했다.
+- **근거:** https://git-scm.com/docs/BreakingChanges, https://git-scm.com/docs/git-pull, https://git-scm.com/docs/git-stash, https://git-scm.com/docs/git-reflog, https://git-scm.com/book/en/v2/Git-Branching-Rebasing, https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/, https://docs.gitlab.com/user/profile/account/two_factor_authentication.html, https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
+- **확인하지 못함:** macOS·Windows 실행, 실제 GitHub·GitLab 인증과 MR 화면, 빌드·E2E. `review/terminal-git/design/프로젝트_설계.md`의 예상 학습량(약 10시간 25분)은 이번에 늘린 60분을 반영하지 않았다. 새 문항은 가린 풀이를 거치지 않았다.

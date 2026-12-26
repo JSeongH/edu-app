@@ -136,3 +136,61 @@
   explanation: "이 과정에서는 강제 푸시로 공유 이력을 덮지 않는다."
   source:
     quote: "강제 푸시로 공유 이력을 덮는 방식은 이 과정의 복구 절차로 사용하지 않는다."
+- id: ch07-i05
+  rev: 1
+  placement: inline
+  section: '7-5'
+  objective: 4
+  type: mcq
+  prompt: "README를 고친 뒤 `git stash push -m \"작업 중\"`을 실행했더니 `git status --short`가 아무것도 출력하지 않는다. README의 수정은 어디에 있는가?"
+  choices: ["사라져서 되살릴 수 없다", "원격 저장소에 올라갔다", "stash 목록에 보관되어 있다"]
+  answer: 2
+  explanation: "stash는 수정을 임시 보관함에 저장하고 작업 트리를 마지막 커밋 상태로 돌린다. git stash pop으로 다시 꺼낼 수 있으므로 사라진 것이 아니고, stash는 내 저장소에만 있어 원격에 올라가지도 않는다."
+  source:
+    quote: "stash는 추적 중인 파일의 수정을 스테이징 여부와 함께 저장하고, 작업 트리를 마지막 커밋 상태로 되돌린다."
+- id: ch07-i06
+  rev: 1
+  placement: inline
+  section: '7-6'
+  objective: 4
+  type: mcq
+  prompt: "`git commit --amend`로 메시지를 고쳤다. 고치기 전 커밋의 해시를 찾으려면 어떤 명령을 쓰는가?"
+  choices: ["git reflog", "git status", "git stash list"]
+  answer: 0
+  explanation: "reflog는 HEAD가 거쳐 간 커밋을 기록하므로 amend 전 커밋이 HEAD@{1}로 남아 있다. git status는 지금 변경 상태만 보이고, git stash list는 임시 보관한 항목만 보여 준다."
+  source:
+    quote: "`git reflog`에는 `HEAD`가 거쳐 간 커밋이 새것부터 남아 있다."
+- id: ch07-e09
+  rev: 1
+  placement: end
+  section: '7-4'
+  objective: 3
+  type: mcq
+  prompt: "아직 push하지 않은 마지막 커밋을 취소하고, 그 변경은 스테이징 영역에 남기려 한다. 알맞은 명령은?"
+  choices: ["git revert HEAD", "git reset --soft HEAD~1", "git reset --hard HEAD~1"]
+  answer: 1
+  explanation: "--soft는 브랜치만 한 커밋 뒤로 옮기고 변경을 스테이징 영역에 남긴다. git revert HEAD는 커밋을 남긴 채 반대 커밋을 하나 더 만들고, --hard는 변경까지 버린다."
+  source:
+    quote: "`git reset --soft HEAD~1`은 마지막 커밋만 취소하고 그 변경을 스테이징 영역에 남긴다."
+- id: ch07-e10
+  rev: 1
+  placement: end
+  section: '7-5'
+  objective: 4
+  type: ox
+  prompt: "옵션 없는 `git stash`는 Git이 추적하지 않는 새 파일도 함께 보관한다."
+  answer: false
+  explanation: "기본 stash는 추적 중인 파일의 수정만 보관한다. 새 파일까지 넣으려면 git stash push -u를 쓴다."
+  source:
+    quote: "stash는 Git이 추적하지 않는 새 파일을 기본으로 넣지 않는다."
+- id: ch07-e11
+  rev: 1
+  placement: end
+  section: '7-6'
+  objective: 4
+  type: ox
+  prompt: "`git commit --amend`로 마지막 커밋을 고치면 그 커밋의 해시가 바뀐다."
+  answer: true
+  explanation: "amend는 고친 내용으로 새 커밋을 만들고 브랜치를 옮기므로 해시가 바뀐다. 그래서 이미 push한 커밋에는 쓰지 않는다."
+  source:
+    quote: "고친 내용으로 새 커밋을 만들고 브랜치를 그쪽으로 옮긴다. 그래서 해시가 바뀐다."
