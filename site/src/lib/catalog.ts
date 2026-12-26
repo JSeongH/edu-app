@@ -31,7 +31,8 @@ export async function builtSubjects(): Promise<SubjectInfo[]> {
 			const titles: Record<string, string> = Object.fromEntries(
 				Object.entries(planned).map(([n, t]) => [`ch${String(n).padStart(2, '0')}`, t]),
 			);
-			for (const c of chs) titles[c.chapter] ??= c.title;
+			// 웹에 올라간 장은 실제 제목을 쓴다. 계획 제목은 아직 안 올라간 장에만 남는다(첫 화면 "지난번에 읽던 곳"이 원고 제목과 달랐다)
+			for (const c of chs) titles[c.chapter] = c.title;
 			return { id, label: subjectLabel(id), home: subjectHref(id), first: chapterHref(id, chs[0].chapter), chapters: chs.map((c) => c.chapter), titles };
 		});
 }
