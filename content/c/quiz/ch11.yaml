@@ -237,3 +237,26 @@
   explanation: 하나의 원인에서 여러 후속 오류가 나올 수 있으므로 첫 원인을 고친 뒤 다시 빌드해 남은 진단을 확인한다. 마지막 진단부터 고치면 후속 오류를 원인으로 오해할 수 있고, 한 번에 모두 고치면 어느 수정이 어떤 진단을 없앴는지 알 수 없다.
   source:
     quote: 파일 이름과 줄 번호가 있으면 해당 위치를 읽고 첫 원인부터 고친 뒤 다시 빌드한다.
+- id: ch11-e11
+  rev: 1
+  placement: end
+  section: '11-4'
+  objective: 2
+  type: mcq
+  prompt: "C23 규칙으로 컴파일할 때 함수 선언 `int f();`의 뜻은?"
+  choices: ["매개변수 정보가 없는 선언", "가변 인수 함수의 선언", "`int f(void);`와 같은 선언"]
+  answer: 2
+  explanation: "C23에서는 빈 괄호가 매개변수가 없다는 뜻이 되어 `int f(void);`와 같다. 매개변수 정보가 없는 선언은 C17까지의 해석이고, 가변 인수 함수는 `int f(int n, ...);`처럼 `...`을 적어야 한다."
+  source:
+    quote: "함수 선언의 빈 괄호 `int f();`가 `int f(void);`와 같은 뜻이 되었다."
+- id: ch11-e12
+  rev: 1
+  placement: end
+  section: '11-6'
+  objective: 3
+  type: ox
+  prompt: "`unsigned int`의 계산이 범위를 넘으면 정해진 규칙대로 값이 돌아가지만, `int`의 오버플로는 정의되지 않은 동작이다."
+  answer: true
+  explanation: "부호 없는 정수는 범위를 넘으면 2의 거듭제곱으로 나눈 나머지로 돌아가도록 정의되어 있다. 부호 있는 정수의 오버플로는 결과가 정해져 있지 않으므로 계산 전에 범위를 확인한다."
+  source:
+    quote: "이 밖에 부호 있는 정수의 오버플로도 정의되지 않은 동작이다."

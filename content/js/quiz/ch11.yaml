@@ -1,5 +1,5 @@
 - id: ch11-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: 11-2
   objective: 1
@@ -8,6 +8,9 @@
   prompt: 아직 실행을 끝내지 않은 함수 호출을 쌓아 두는 자료 구조는?
   answer:
   - 호출 스택
+  - 호출스택
+  - 콜 스택
+  - call stack
   explanation: 안쪽 호출이 끝나면 다시 바로 아래의 호출로 돌아간다.
   source:
     quote: 호출 스택(call stack)은 아직 끝나지 않은 함수 호출을 쌓아 둔다.
@@ -291,3 +294,41 @@
   explanation: 콜백이 반환한 Promise의 결과를 체인이 따른다.
   source:
     quote: 콜백에서 Promise를 반환하면 다음 단계는 그 결과가 결정될 때까지 기다린다.
+- id: ch11-e11
+  rev: 1
+  placement: end
+  section: 11-5
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력 순서는?
+  code: |
+    setTimeout(() => console.log('C'), 0);
+    Promise.resolve().then(() => console.log('B'));
+    queueMicrotask(() => console.log('D'));
+    console.log('A');
+  choices:
+  - |-
+    A
+    C
+    B
+    D
+  - |-
+    A
+    D
+    B
+    C
+  - |-
+    B
+    D
+    A
+    C
+  - |-
+    A
+    B
+    D
+    C
+  answer: 3
+  explanation: 동기 로그 A가 먼저다. Promise 콜백과 queueMicrotask는 같은 마이크로태스크 큐에 예약한 순서대로 들어가 B, D 순으로 실행된다. 타이머 C는 마이크로태스크를 모두 비운 뒤 실행된다. 타이머를 앞에 두거나 마이크로태스크 순서를 뒤집은 보기는 큐의 규칙과 맞지 않는다.
+  source:
+    quote: 같은 마이크로태스크 큐에 들어가므로 Promise 콜백과는 예약한 순서대로 실행된다.

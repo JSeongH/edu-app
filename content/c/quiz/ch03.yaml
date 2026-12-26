@@ -205,3 +205,29 @@
   explanation: "1과 2의 제곱을 각각 한 줄씩 출력하고 마지막에 두 행을 셌다는 `rows=2`를 출력한다."
   source:
     quote: "문제 03은 본문에서 한 줄씩 출력하고 반복문을 빠져나온 뒤 행 수를 출력한다."
+- id: ch03-e11
+  rev: 1
+  placement: end
+  section: '3-4'
+  objective: 2
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        int n;
+        int count = 0;
+        for (n = 1; n <= 6; n = n + 1) {
+            if (n % 2 == 0) continue;
+            if (n == 5) break;
+            count = count + 1;
+        }
+        printf("%d %d\n", n, count);
+        return 0;
+    }
+  choices: ["7 3", "6 2", "5 2"]
+  answer: 2
+  explanation: "짝수 2와 4는 `continue`로 건너뛰고 1과 3에서만 `count`를 늘린다. 5에서 `break`가 반복을 끝내므로 갱신식이 실행되지 않아 `n`은 5, `count`는 2다. `7 3`은 `break` 없이 1, 3, 5를 모두 센 결과이고, `6 2`는 `break` 뒤에도 갱신식이 한 번 더 실행된다고 본 결과다."
+  source:
+    quote: "`continue`는 본문의 나머지를 건너뛰고 다음 반복으로 넘어간다."

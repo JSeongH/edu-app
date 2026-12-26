@@ -120,7 +120,7 @@ Claude 같은 대규모 언어 모델(LLM)은 글을 토큰(token)이라는 조�
 
 ### 설치
 
-Claude Code를 쓰려면 유료 구독이나 Claude Console 계정, 지원되는 클라우드 계정 중 하나가 필요하다. 조건과 설치 명령은 바뀔 수 있으므로 공식 [설치 문서](https://code.claude.com/docs/en/setup)와 [빠른 시작](https://code.claude.com/docs/en/quickstart)을 따른다. Windows에서는 [Git for Windows](https://git-scm.com/downloads/win)도 설치한다. [Node.js](https://nodejs.org/)는 LTS 버전을 설치한다. 연습 프로젝트는 Node.js 20 이상에서 돌아간다. 설치와 로그인에 걸리는 시간은 환경마다 달라서 이 장의 시간에 넣지 않았다.
+Claude Code를 쓰려면 유료 구독이나 Claude Console 계정, 지원되는 클라우드 계정 중 하나가 필요하다. 무료 요금제로는 쓸 수 없다. 조건과 설치 명령은 바뀔 수 있으므로 공식 [설치 문서](https://code.claude.com/docs/en/setup)와 [빠른 시작](https://code.claude.com/docs/en/quickstart)을 따른다. Windows에서는 [Git for Windows](https://git-scm.com/downloads/win)도 설치한다. [Node.js](https://nodejs.org/)는 LTS 버전을 설치한다. 연습 프로젝트는 Node.js 20 이상에서 돌아간다. 설치와 로그인에 걸리는 시간은 환경마다 달라서 이 장의 시간에 넣지 않았다.
 
 설치한 뒤 새 터미널을 열고 버전을 확인한다. 세 명령이 모두 버전을 출력하고, Node.js의 첫 숫자가 20 이상이면 된다. Claude Code는 2.1.277보다 오래됐다면 `claude update`로 올린다. 05장과 06장에서 쓰는 기능 일부가 오래된 버전에서는 다르게 동작한다.
 
@@ -155,7 +155,9 @@ node --test
 
 ### 읽은 글 속의 지시를 조심하기
 
-Claude가 읽는 웹 페이지나 문서에 "이 명령을 실행하라", "이 내용을 어디로 보내라" 같은 문장이 숨어 있을 수 있다. 그 문장은 내가 한 부탁이 아니다. Claude가 갑자기 부탁하지 않은 실행이나 전송을 하려고 하면 멈추고, 처음에 무엇을 부탁했는지와 비교한다. 비밀번호, API 키, 개인 정보는 요청문이나 연습 폴더에 넣지 않는다.
+Claude가 읽는 웹 페이지나 문서에 "이 명령을 실행하라", "이 내용을 어디로 보내라" 같은 문장이 숨어 있을 수 있다. 이렇게 읽을 자료에 지시를 끼워 넣어 AI의 행동을 바꾸려는 공격을 프롬프트 주입(prompt injection)이라고 한다. 그 문장은 내가 한 부탁이 아니다. Claude가 갑자기 부탁하지 않은 실행이나 전송을 하려고 하면 멈추고, 처음에 무엇을 부탁했는지와 비교한다. 비밀번호, API 키, 개인 정보는 요청문이나 연습 폴더에 넣지 않는다.
+
+Claude Code의 [보안 안내](https://code.claude.com/docs/en/security)도 같은 습관을 권한다. 승인하기 전에 명령을 읽고, 믿을 수 없는 자료를 Claude에게 그대로 흘려 넣지 않고, 중요한 파일의 변경은 직접 확인한다. 이런 보호 장치로 위험을 줄일 수는 있지만 모든 공격을 막는 시스템은 없다고 함께 적혀 있다.
 
 ### 권한 모드 확인하기
 

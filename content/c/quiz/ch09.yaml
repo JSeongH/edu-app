@@ -1,12 +1,12 @@
 - id: ch09-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '9-1'
   objective: 1
   type: mcq
   prompt: "`malloc`이 할당에 실패했을 때 반환하는 값은 무엇인가?"
-  choices: ["`NULL`", "0으로 채운 배열", "요청한 원소 수"]
-  answer: 0
+  choices: ["0으로 채운 배열", "요청한 원소 수", "`NULL`"]
+  answer: 2
   explanation: "`malloc`은 요청 공간을 얻지 못하면 널 포인터를 반환하므로 사용 전에 확인한다. 0으로 채운 배열은 `calloc`과 혼동한 것이고, 요청한 원소 수가 아니라 할당된 공간의 주소를 반환한다."
   source:
     quote: "`malloc`은 요청한 바이트 수만큼 공간을 할당하고 그 주소를 돌려주거나, 할당하지 못하면 널 포인터를 돌려준다."
@@ -260,3 +260,26 @@
   explanation: "확장된 새 영역의 값은 정해져 있지 않으므로 직접 초기화한다."
   source:
     quote: "확장된 두 원소는 초기화되어 있지 않아 직접 값을 넣은 뒤 출력한다."
+- id: ch09-e11
+  rev: 1
+  placement: end
+  section: '9-1'
+  objective: 3
+  type: mcq
+  prompt: "함수 안에서 선언한 지역 변수의 저장 기간과, 일반적인 구현에서 그 변수가 놓이는 곳을 바르게 짝지은 것은?"
+  choices: ["할당 저장 기간, 힙", "정적 저장 기간, 데이터 영역", "자동 저장 기간, 스택"]
+  answer: 2
+  explanation: "지역 변수는 블록에 들어갈 때 생기고 나올 때 끝나는 자동 저장 기간을 가지며, 일반적인 구현은 이를 호출 스택에 둔다. 할당 저장 기간과 힙은 `malloc` 같은 함수가 돌려준 공간이고, 정적 저장 기간은 프로그램 전체 동안 남는 함수 밖 변수나 `static` 지역 변수다."
+  source:
+    quote: "일반적인 구현이 자동 객체를 호출 스택(call stack)에, 할당 객체를 힙(heap)이라 부르는 영역에 두므로 면접에서는 이 두 이름으로 묻는 경우가 많다."
+- id: ch09-e12
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 3
+  type: ox
+  prompt: "AddressSanitizer는 프로그램을 실행하는 동안 실제로 지나간 경로의 메모리 오류만 찾는다."
+  answer: true
+  explanation: "새니타이저는 실행 중에 일어난 접근과 해제를 검사하므로, 실행하지 않은 실패 경로의 오류는 보고하지 않는다. 그래서 실패 경로와 경계값도 직접 실행해 본다."
+  source:
+    quote: "이 도구는 실제로 실행한 경로의 오류만 찾으므로 실패 경로와 경계값도 실행해 본다."

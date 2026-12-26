@@ -257,6 +257,8 @@ console.log(note.children.length);
 
 처음의 `strong`은 문구와 함께 교체됐다. 강조 요소를 유지해야 한다면 그 `strong`을 선택해 텍스트만 바꾼다. 글자로 보여 줄 입력에는 `textContent`를 사용한다.
 
+**innerHTML과 비교하기.** `innerHTML`에 문자열을 대입하면 브라우저가 그 문자열을 HTML로 해석해 새 요소를 만든다. 사용자가 입력한 글을 `innerHTML`에 넣으면 그 안의 태그와 이벤트 속성이 실제로 동작할 수 있다. 다른 사람의 화면에서 공격 코드가 실행되는 이런 문제를 교차 사이트 스크립팅(cross-site scripting, XSS)이라고 한다. 이 교재에서는 화면 구조를 `createElement`로 만들고, 바깥에서 받은 문자열은 `textContent`로만 넣는다.
+
 ### 어느 요소에 대입할지 먼저 고르기
 
 구역 이름 앞에 붙인 `strong`은 살려 두고 좌석 수 숫자만 바꾸고 싶다. 바꿀 값에 별도 `span`을 두면 읽을 위치와 대입할 위치가 명확해진다.
@@ -581,6 +583,8 @@ console.log(guide.children.length);
 
 먼저 스크립트 없이 HTML을 열어 제목 `열람실`이 보이는지 확인한다. 그다음 이 예제의 JavaScript를 `<script type="module">`과 `</script>` 사이에 넣고 HTML 아래에 붙인다. 새로고침했을 때 문단이 채워지고, 콘솔에 대입 전후에 읽은 값이 표시된다.
 
+`type="module"` 스크립트는 `defer`를 붙인 스크립트처럼 문서를 끝까지 읽은 뒤 실행된다. 그래서 `<head>`에 두어도 본문의 요소를 찾을 수 있다. `type`도 `defer`도 없는 일반 스크립트를 `<head>`에 두면 아직 만들어지지 않은 요소를 찾다가 `null`을 받는다. 선택 결과가 `null`인데 철자가 맞다면 스크립트의 위치와 종류를 확인한다.
+
 - 제목이 처음부터 보이지 않으면 열고 있는 파일과 HTML 내용을 확인한다.
 - 제목은 보이지만 콘솔에 아무 출력이 없으면 브라우저 콘솔을 열고 파일의 스크립트 위치를 확인한다.
 - 첫 출력에서 에러가 나면 `guide`와 `headline`을 순서대로 조회한다.
@@ -614,3 +618,5 @@ console.log(guide.children.length);
 
 - [WHATWG DOM의 노드](https://dom.spec.whatwg.org/#nodes)에서 문서 트리와 노드의 속성을 확인한다.
 - [WHATWG DOM의 클래스 목록](https://dom.spec.whatwg.org/#interface-domtokenlist)에서 클래스 토큰을 읽고 바꾸는 메서드를 확인한다.
+- [WHATWG HTML의 script 요소](https://html.spec.whatwg.org/multipage/scripting.html#the-script-element)에서 모듈 스크립트와 `defer`가 실행되는 시점을 확인한다.
+- [MDN innerHTML](https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML)의 보안 고려 사항에서 사용자 입력을 HTML로 넣을 때의 위험을 확인한다.

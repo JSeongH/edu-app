@@ -36,3 +36,12 @@
 ## 2026-12-26 퀴즈 보기 표시 오류 (Claude)
 
 - `ch02-e01`의 보기 `>=`가 마크다운 인용으로 처리되어 화면에 `=`로 보였다. 다른 보기와 똑같아 보이는 오류라 보기 네 개를 코드로 표시했다. 뜻과 정답은 그대로라 rev는 올리지 않았다.
+
+## 2026-12-26 원고·퀴즈 정기 검수
+
+- 00~13장 원고와 퀴즈 252문항을 다시 읽었다. 사실 오류로 판정할 문장은 없었다. 바뀐 정보와 문장 오류만 고쳤다.
+- Node 버전. 2026년 12월 기준으로 26이 Active LTS이고 24·22는 Maintenance LTS다(https://github.com/nodejs/release#release-schedule, https://nodejs.org/en/about/releases/). 00장 0-3에 설치할 버전 고르기 안내와 `v26` 행, 릴리스 일정 링크를 넣었다. 실습 ch00 02의 둘째 점검은 "교재 주 버전 24"에서 "지원 중인 LTS 주 버전(22·24·26)"으로 바꿨다. 26을 설치한 학습자도 통과할 수 있다. 문제·해설본을 다시 만들었다.
+- 문장 수정. 04장 4-4의 콜백 설명을 03장 정의와 맞췄다. 06장 6-9의 "04장에서 다루는"을 "다룬"으로, 07장 7-8의 "공개 속성와"를 "공개 속성과"로 고쳤다. `ch01-i04` 해설의 "타당성"을 지웠다(해시 대상 밖이라 rev 유지).
+- 보강(면접 대비). 02장 `==` 변환 규칙과 `NaN`·`Object.is`, 04장 `toSorted`·`toReversed`·`with`·`at`·`findLast`(ES2022·2023), 05장 `Object.groupBy`(ES2024), 06장 엄격 모드가 아닌 코드의 `this`, 07장 class 없이 만든 프로토타입 체인·`instanceof`·`Object.create`, 08장 CommonJS와 ES 모듈 비교(require(esm)은 Node 22.12·20.19부터, https://nodejs.org/api/modules.html), 09장 `innerHTML`과 XSS·모듈 스크립트 실행 시점, 11장 `queueMicrotask`·`process.nextTick`, 12장 `allSettled`·`any`·`race`와 `AbortSignal.timeout`·`AbortController`를 넣었다. 13장 13-4에 09장 XSS 연결 문장을 더했다.
+- 퀴즈. 새 문항 12개(`ch02-e11`, `ch04-e11`, `ch05-e11`, `ch06-e11`, `ch07-e11`, `ch08-e12`, `ch09-e11`·`e12`, `ch11-e11`, `ch12-i09`·`e11`·`e12`)를 넣었다. 정답 위치가 적은 쪽에 배치했다. `ch11-i01`은 허용 답에 "호출스택·콜 스택·call stack"을 더해 rev 2로 올렸다.
+- 검사. Node 22.24.0에서 14장 원고 코드(실패 0), 용어·그림·퀴즈(264문항, predict 실행 포함) 검사가 통과했다. 실습은 브라우저가 필요 없는 99쌍 중 98쌍이 통과했다. `ch00_02`의 해설본은 검증 PC 값 24를 적은 파일이라 Node 22에서는 첫 점검이 실패한다(환경 차이). DOM 예제, HTML 실습, 검사 도구 자체 시험 중 브라우저 항목 8개는 Chromium을 내려받을 수 없어 실행하지 못했다. Node 24·26에서 새 예제를 직접 실행하지는 않았다.

@@ -214,3 +214,47 @@
   explanation: "배열 크기 32에서 끝의 널 문자 한 칸을 남기므로 입력은 최대 31개 `char` 원소까지 저장된다. 32는 널 문자 자리를 계산하지 않은 값이다."
   source:
     quote: "`fgets`는 널 문자 자리를 남겨 두므로 입력에서 최대 31개 `char` 원소를 저장한다."
+- id: ch06-i07
+  rev: 1
+  placement: inline
+  section: '6-5'
+  objective: 1
+  type: predict
+  prompt: "프로그램이 출력하는 한 줄을 고른다."
+  code: |
+    #include <stdio.h>
+    #include <string.h>
+    int main(void)
+    {
+        char name[10] = "Kim";
+        printf("%zu %zu\n", strlen(name), sizeof name);
+        return 0;
+    }
+  choices: ["3 3", "4 10", "3 10"]
+  answer: 2
+  explanation: "`strlen`은 널 문자 앞까지의 세 글자를 세고, `sizeof`는 선언한 배열 전체 10바이트를 구한다. `3 3`은 `sizeof`도 문자열 길이를 센다고 본 것이고, `4 10`은 `strlen`이 널 문자까지 센다고 본 것이다."
+  source:
+    quote: "`strlen`은 널 문자 앞까지의 길이를, `sizeof`는 배열 전체의 바이트 수를 구한다."
+- id: ch06-e11
+  rev: 1
+  placement: end
+  section: '6-5'
+  objective: 1
+  type: mcq
+  prompt: "두 `char` 배열 `a`와 `b`에 든 문자열의 내용이 같은지 검사하는 식은?"
+  choices: ["`a == b`", "`sizeof a == sizeof b`", "`strcmp(a, b) == 0`"]
+  answer: 2
+  explanation: "`strcmp`는 두 문자열이 같으면 0을 돌려준다. `a == b`는 내용이 아니라 두 배열의 주소를 비교하고, `sizeof`는 배열 크기만 비교하므로 내용이 달라도 같을 수 있다."
+  source:
+    quote: "내용은 `strcmp`로 비교한다."
+- id: ch06-e12
+  rev: 1
+  placement: end
+  section: '6-5'
+  objective: 1
+  type: ox
+  prompt: "`char small[4];`에 `strncpy(small, \"lion\", sizeof small);`을 실행하면 `small`은 널 문자로 끝나지 않는다."
+  answer: true
+  explanation: "`\"lion\"`의 네 글자가 네 칸을 모두 채워 `strncpy`가 널 문자를 쓸 자리가 없다. 문자열로 쓰려면 마지막 칸에 직접 `'\\0'`을 넣거나 복사 전에 길이를 검사한다."
+  source:
+    quote: "`strncpy(dest, src, n)`은 `src`를 `n`바이트 안에 다 옮기지 못하면 `dest`를 널 문자로 끝내지 않는다."

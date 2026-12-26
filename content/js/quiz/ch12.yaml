@@ -114,6 +114,23 @@
   explanation: 유효한 JSON 숫자 4를 읽어 출력한다.
   source:
     quote: 상태 검사를 통과한 뒤 JSON 본문을 읽는다.
+- id: ch12-i09
+  rev: 1
+  placement: inline
+  section: 12-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 세 창고에 재고를 동시에 묻고, 실패한 창고가 있어도 모든 창고의 결과와 실패 이유를 화면에 보여 주려 한다. 알맞은 메서드는?
+  choices:
+  - Promise.all
+  - Promise.race
+  - Promise.allSettled
+  - Promise.any
+  answer: 2
+  explanation: allSettled는 거부하지 않고 모든 작업이 결정될 때까지 기다려 status와 value 또는 reason을 돌려준다. all은 하나라도 실패하면 바로 거부되고, any는 처음 성공한 값 하나만, race는 처음 결정된 결과 하나만 준다.
+  source:
+    quote: 여러 작업 중 일부 실패를 화면에 따로 보여 줄 때는 `allSettled`의 `status`로 나눠 읽는다.
 - id: ch12-e01
   rev: 1
   placement: end
@@ -291,3 +308,43 @@
   explanation: 두 번째 입력이 첫 결과에 의존하므로 순서대로 기다린다.
   source:
     quote: Promise.all의 결과 배열은 완료 순서와 관계없이 입력의 순서를 따른다.
+- id: ch12-e11
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 4
+  type: predict
+  difficulty: 3
+  prompt: 아래 코드의 출력은?
+  code: |
+    const later = (v, ms) => new Promise((ok) => setTimeout(() => ok(v), ms));
+    const fail = (m, ms) => new Promise((_, no) => setTimeout(() => no(new Error(m)), ms));
+    const first = await Promise.any([fail('A', 5), later('B', 20)]);
+    const second = await Promise.race([fail('C', 5), later('D', 20)]).catch((e) => e.message);
+    console.log(first, second);
+  choices:
+  - A C
+  - B D
+  - A D
+  - B C
+  answer: 3
+  explanation: any는 처음 성공한 값을 기다리므로 5밀리초에 실패한 A를 건너뛰고 B를 받는다. race는 처음 결정된 결과를 따르므로 먼저 거부된 C의 메시지를 catch에서 받는다. A가 나오는 보기는 any가 실패도 받는다고 본 경우이고, D가 나오는 보기는 race가 성공만 기다린다고 본 경우다.
+  source:
+    quote: '`any`는 처음 **성공한** 값을, `race`는 성공이든 실패든 처음 **결정된** 결과를 따른다.'
+- id: ch12-e12
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: '`fetch(url, { signal: AbortSignal.timeout(3000) })`가 3초 안에 응답을 받지 못했다. catch에서 받는 오류의 name은?'
+  choices:
+  - AbortError
+  - TimeoutError
+  - TypeError
+  - SyntaxError
+  answer: 1
+  explanation: AbortSignal.timeout으로 끊긴 요청은 TimeoutError로 거부된다. AbortError는 controller.abort()로 직접 취소했을 때, TypeError는 연결 자체가 실패했을 때의 이름이다. SyntaxError는 잘못된 JSON 본문을 읽을 때 난다.
+  source:
+    quote: 그때 `fetch`는 이름이 `TimeoutError`인 오류로 거부된다.

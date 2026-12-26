@@ -11,7 +11,7 @@ const ENGLISH: Record<string, string> = {
 	로라: 'LoRA', 래그: 'RAG', 렐루: 'ReLU', 아담: 'Adam', 버트: 'BERT', 지피티: 'GPT', 엘엘엠: 'LLM', 씨엔엔: 'CNN', 알엔엔: 'RNN', 엘에스티엠: 'LSTM', 케이민즈: 'KMeans', 피시에이: 'PCA',
 	파인튜닝: '미세조정',
 	말록: 'malloc', 스트럭트: 'struct',
-	깃: 'Git', 깃허브: 'GitHub', 깃배시: 'Git Bash', 배시: 'Bash', 리베이스: 'rebase', 머지: 'merge', 스태시: 'stash', 브이에스코드: 'VS Code', 리눅스: 'Linux', 윈도우: 'Windows',
+	깃: 'Git', 깃허브: 'GitHub', 깃배시: 'Git Bash', 배시: 'Bash', 머지: 'merge', 스태시: 'stash', 브이에스코드: 'VS Code', 리눅스: 'Linux', 윈도우: 'Windows',
 };
 
 // 검색창이 Pagefind에 넘기기 전에 하는 처리 전부

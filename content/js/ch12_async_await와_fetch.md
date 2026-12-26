@@ -485,6 +485,97 @@ console.log('모든 작업 정리');
 
 ::quiz{id="ch12-i07"}
 
+### all 말고 다른 방식으로 모으기
+
+`Promise.all`은 모든 값이 필요할 때 쓴다. 실패한 작업이 있어도 나머지 결과를 보고 싶거나, 여러 곳 중 하나만 성공하면 될 때는 다른 정적 메서드를 고른다.
+
+```js
+const later = (value, ms) => new Promise((resolve) => setTimeout(() => resolve(value), ms));
+const fail = (message, ms) =>
+  new Promise((_, reject) => setTimeout(() => reject(new Error(message)), ms));
+
+const settled = await Promise.allSettled([later('수량', 20), fail('단가 없음', 10)]);
+console.log(settled.map((r) => r.status));
+console.log(settled[0].value, settled[1].reason.message);
+
+console.log(await Promise.any([fail('첫 창고 없음', 5), later('둘째 창고', 20)]));
+try {
+  await Promise.any([fail('A 없음', 5), fail('B 없음', 10)]);
+} catch (error) {
+  console.log(error.name, error.errors.length);
+}
+
+console.log(await Promise.race([later('느림', 20), later('빠름', 5)]));
+```
+
+```output
+[ 'fulfilled', 'rejected' ]
+수량 단가 없음
+둘째 창고
+AggregateError 2
+빠름
+```
+
+| 메서드 | 이행하는 때 | 거부하는 때 |
+|---|---|---|
+| `Promise.all` | 모두 이행하면, 입력 순서의 값 배열로 | 하나라도 거부되면 바로 |
+| `Promise.allSettled` | 모두 결정되면, `status`와 `value` 또는 `reason`을 담은 객체 배열로 | 거부하지 않는다 |
+| `Promise.any` | 처음 이행한 하나의 값으로 | 모두 거부되면 `AggregateError`로 |
+| `Promise.race` | 처음 결정된 것이 이행이면 그 값으로 | 처음 결정된 것이 거부면 그 이유로 |
+
+`any`는 처음 **성공한** 값을, `race`는 성공이든 실패든 처음 **결정된** 결과를 따른다. 여러 작업 중 일부 실패를 화면에 따로 보여 줄 때는 `allSettled`의 `status`로 나눠 읽는다.
+
+### 오래 걸리는 요청을 끊기
+
+앞에서 본 것처럼 결과를 포기해도 요청은 저절로 멈추지 않는다. 요청을 실제로 멈추려면 `fetch`의 `signal` 옵션에 `AbortSignal`을 넘긴다. 아래 서버는 일부러 응답하지 않는다.
+
+```js
+import { createServer } from 'node:http';
+const server = createServer(() => {
+  // 응답을 보내지 않는 서버
+});
+await new Promise((resolve, reject) => {
+  server.once('error', reject);
+  server.listen(0, '127.0.0.1', resolve);
+});
+const url = 'http://127.0.0.1:' + server.address().port;
+try {
+  await fetch(url, { signal: AbortSignal.timeout(50) });
+  console.log('응답 받음');
+} catch (error) {
+  console.log('시간 초과', error.name);
+}
+const controller = new AbortController();
+const pending = fetch(url, { signal: controller.signal });
+controller.abort();
+try {
+  await pending;
+} catch (error) {
+  console.log('직접 취소', error.name);
+}
+server.closeAllConnections();
+await new Promise((resolve) => server.close(resolve));
+console.log('서버 종료');
+```
+
+```output
+시간 초과 TimeoutError
+직접 취소 AbortError
+서버 종료
+```
+
+`AbortSignal.timeout(밀리초)`는 정한 시간이 지나면 스스로 취소되는 신호를 만든다. 그때 `fetch`는 이름이 `TimeoutError`인 오류로 거부된다. `AbortController`는 취소할 시점을 코드가 정할 때 쓴다. `controller.abort()`를 부르면 같은 신호를 받은 `fetch`가 `AbortError`로 거부된다. 사용자가 다른 탭으로 옮겨 이전 검색 요청이 필요 없어진 경우가 그 예다. 마지막 두 줄은 응답하지 않는 서버의 연결까지 닫아 예제를 끝낸다.
+
+| 오류 이름 | 원인 | 화면에서 할 일 |
+|---|---|---|
+| `TimeoutError` | 정한 시간이 지남 | 다시 시도 버튼을 보인다. |
+| `AbortError` | 코드가 직접 취소함 | 대개 안내 없이 넘어간다. |
+| `TypeError` | 연결 자체가 실패함 | 네트워크 상태를 안내한다. |
+
+`AbortSignal.timeout`은 2024년부터 주요 브라우저에서 쓸 수 있고, Node에도 있다. 10장의 `addEventListener`도 `{ signal }` 옵션을 받아, 신호가 취소되면 리스너를 한꺼번에 떼어 낼 수 있다.
+
+::quiz{id="ch12-i09"}
+
 ## 12-9. 네트워크와 화면 코드의 책임 나누기
 
 응답을 읽는 함수는 값을 반환하고, 그 함수를 호출하는 코드는 성공 문구나 실패 안내를 표시한다. 직접 생성한 Response로 본문 처리만 살펴본다.
@@ -630,3 +721,5 @@ for (const response of cases) {
 - [ECMAScript async 함수](https://tc39.es/ecma262/multipage/ecmascript-language-functions-and-classes.html#sec-async-function-definitions)
 - [Fetch 표준](https://fetch.spec.whatwg.org/)
 - [Node.js HTTP 서버](https://nodejs.org/docs/latest-v24.x/api/http.html)
+- [MDN Promise.allSettled](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled)에서 `all`, `any`, `race`와의 차이를 확인한다.
+- [MDN AbortSignal.timeout](https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static)에서 시간 초과와 직접 취소의 오류 이름을 확인한다.

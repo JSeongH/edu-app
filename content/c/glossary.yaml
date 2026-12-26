@@ -42,16 +42,21 @@
 - {term: 역참조, english: indirection, defined_in: ch07}
 - {term: 널 포인터, english: null pointer, defined_in: ch07}
 - {term: 포인터 산술, english: pointer arithmetic, defined_in: ch07}
+- {term: 엔디언, english: endianness, defined_in: ch07}
 - {term: 구조체, english: structure, defined_in: ch08}
 - {term: 구조체 멤버, english: member, defined_in: ch08}
 - {term: 구조체 태그, english: tag, defined_in: ch08}
 - {term: 열거형, english: enumeration, defined_in: ch08}
 - {term: 열거 상수, english: enumeration constant, defined_in: ch08}
+- {term: 정렬, english: alignment, defined_in: ch08}
+- {term: 패딩, english: padding, defined_in: ch08}
+- {term: 얕은 복사, english: shallow copy, defined_in: ch08}
 - {term: 동적 메모리, english: dynamic memory, defined_in: ch09}
 - {term: 동적 할당, english: dynamic allocation, defined_in: ch09}
 - {term: 할당 실패, english: allocation failure, defined_in: ch09}
 - {term: 메모리 누수, english: memory leak, defined_in: ch09}
 - {term: 해제, english: deallocation, defined_in: ch09}
+- {term: 저장 기간, english: storage duration, defined_in: ch09}
 - {term: 파일, english: file, defined_in: ch10}
 - {term: 스트림, english: stream, defined_in: ch10}
 - {term: 파일 모드, english: file mode, defined_in: ch10}
@@ -65,6 +70,7 @@
 - {term: 링크, english: linking, defined_in: ch11}
 - {term: 디버깅, english: debugging, defined_in: ch11}
 - {term: 논리 오류, english: logic error, defined_in: ch11}
+- {term: 정의되지 않은 동작, english: undefined behavior, defined_in: ch11}
 - {term: 영속성, english: persistence, defined_in: ch12}
 - {term: 입력 검증, english: input validation, defined_in: ch12}
 - {term: 명령행 인수, english: command-line argument, defined_in: ch12}

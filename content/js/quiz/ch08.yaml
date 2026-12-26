@@ -260,3 +260,20 @@
   explanation: "label.mjs처럼 기본 내보내기 하나와 이름 있는 값을 함께 제공할 수 있다."
   source:
     quote: "기본 내보내기와 이름 있는 내보내기를 한 문장으로 가져올 때는 기본 내보내기 쪽 이름을 먼저 쓴다."
+- id: ch08-e12
+  rev: 1
+  placement: end
+  section: 8-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: CommonJS 파일 passes.cjs에서 requireDays를 다른 파일이 가져갈 수 있게 내보내는 줄은?
+  choices:
+  - '`export function requireDays(days) { … }`'
+  - '`module.exports = { requireDays };`'
+  - '`import { requireDays } from ''./passes.cjs'';`'
+  - '`const { requireDays } = require(''./passes.cjs'');`'
+  answer: 1
+  explanation: CommonJS는 module.exports에 담은 값을 내보낸다. export는 ES 모듈의 문법이고, import와 require는 내보내는 쪽이 아니라 가져오는 쪽에서 쓴다.
+  source:
+    quote: Node의 오래된 코드와 많은 패키지 예제는 CommonJS 형식으로 되어 있다.

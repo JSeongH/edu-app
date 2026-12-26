@@ -44,17 +44,17 @@
   source:
     quote: 문자열과 정수를 모두 읽었을 때만 아래 예제에서 2다.
 - id: ch10-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: 10-4
   objective: 3
   type: mcq
   prompt: feof가 확인하는 것은?
   choices:
-  - 스트림의 파일 끝 표시
   - 다음 읽기가 성공할지
   - 스트림을 닫았는지
-  answer: 0
+  - 스트림의 파일 끝 표시
+  answer: 2
   explanation: feof는 이미 읽기가 끝을 만나 설정된 파일 끝 표시를 검사한다. 다음 읽기가 성공할지는 미리 예측하지 못하고, 스트림을 닫았는지 알려 주는 함수도 아니다.
   source:
     quote: feof는 파일을 미리 검사하지 않고 스트림의 파일 끝 표시(end-of-file indicator)를 확인한다.
@@ -178,17 +178,17 @@
   source:
     quote: feof는 파일을 미리 검사하지 않고 스트림의 파일 끝 표시(end-of-file indicator)를 확인한다.
 - id: ch10-e08
-  rev: 1
+  rev: 2
   placement: end
   section: 10-2
   objective: 4
   type: mcq
   prompt: 열기 성공 뒤 스트림을 어떻게 정리하는가?
   choices:
-  - 한 번 닫는다
   - 두 번 닫는다
   - 닫지 않는다
-  answer: 0
+  - 한 번 닫는다
+  answer: 2
   explanation: 열린 스트림은 한 번 닫는다. 두 번 닫으면 fclose 뒤 FILE 포인터가 유효하지 않아 다시 쓰는 것이 되어 동작이 정의되지 않고, 닫지 않으면 자원이 남고 fclose의 실패를 확인할 기회도 사라진다.
   source:
     quote: 열린 스트림은 성공 경로와 실패 경로 모두 닫는다.

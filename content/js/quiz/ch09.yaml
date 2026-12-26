@@ -253,3 +253,32 @@
   explanation: "처음부터 항목이 한 개 있고 첫 호출에서 새 항목이 붙어 두 개가 된다. 두 번째는 같은 요소를 옮기므로 복제되어 세 개가 되거나 항목이 사라지는 일이 없다."
   source:
     quote: "같은 요소 객체를 다시 `append`하면 그 요소가 옮겨지고"
+- id: ch09-e11
+  rev: 1
+  placement: end
+  section: 9-9
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: '`<script type="module">`을 `<head>`에 두어도 문서를 끝까지 읽은 뒤 실행되므로 본문의 요소를 querySelector로 찾을 수 있다.'
+  answer: true
+  explanation: 모듈 스크립트는 defer를 붙인 스크립트처럼 문서 해석이 끝난 뒤 실행된다. type도 defer도 없는 일반 스크립트를 head에 두면 본문 요소가 아직 없어 null을 받는다.
+  source:
+    quote: '`type="module"` 스크립트는 `defer`를 붙인 스크립트처럼 문서를 끝까지 읽은 뒤 실행된다.'
+- id: ch09-e12
+  rev: 1
+  placement: end
+  section: 9-5
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 사용자가 입력한 할 일 문구를 목록 항목에 표시할 때 XSS를 피하는 방법은?
+  choices:
+  - '`item.innerHTML = text`'
+  - '`item.innerHTML = ''<span>'' + text + ''</span>''`'
+  - '`item.textContent = text`'
+  - '`document.write(text)`'
+  answer: 2
+  explanation: textContent는 문자열을 글자로만 넣어 태그나 이벤트 속성이 동작하지 않는다. innerHTML은 감싸는 태그를 붙여도 입력 문자열을 HTML로 해석하고, document.write도 문서에 HTML로 써 넣는다.
+  source:
+    quote: 이 교재에서는 화면 구조를 `createElement`로 만들고, 바깥에서 받은 문자열은 `textContent`로만 넣는다.

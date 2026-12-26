@@ -35,6 +35,10 @@
   "rev": 2,
   "hash": "5a66d85dbf81cb5d"
  },
+ "ch00-e10": {
+  "rev": 1,
+  "hash": "de699b4ee06b7649"
+ },
  "ch00-i01": {
   "rev": 1,
   "hash": "02c3c90609b8ed10"
@@ -247,6 +251,10 @@
   "rev": 1,
   "hash": "74d3ebb52401f5a6"
  },
+ "ch04-e09": {
+  "rev": 1,
+  "hash": "10fdae4932dd7cd0"
+ },
  "ch04-i01": {
   "rev": 1,
   "hash": "53a1cb44ba3e929c"
@@ -294,6 +302,10 @@
  "ch05-e09": {
   "rev": 1,
   "hash": "ed2215175d0530e2"
+ },
+ "ch05-e10": {
+  "rev": 1,
+  "hash": "b757a8c4c689f3b4"
  },
  "ch05-i01": {
   "rev": 3,

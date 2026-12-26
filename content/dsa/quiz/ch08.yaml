@@ -11,7 +11,7 @@
   source:
     quote: "루트 5보다 작은 2는 왼쪽, 큰 8은 오른쪽에 있다."
 - id: ch08-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '8-2'
   objective: 2
@@ -34,11 +34,19 @@
         if (key == (*root)->key) return DUPLICATE;
         return key < (*root)->key ? insert(&(*root)->left, key) : insert(&(*root)->right, key);
     }
+    void clear_tree(Node *root)
+    {
+        if (root == NULL) return;
+        clear_tree(root->left);
+        clear_tree(root->right);
+        free(root);
+    }
     int main(void)
     {
         Node *root = NULL;
         int keys[] = {5, 2, 8, 2};
         for (int i = 0; i < 4; ++i) printf("%d%s", insert(&root, keys[i]), i == 3 ? "\n" : " ");
+        clear_tree(root);
         return 0;
     }
   choices: ["0 0 0 1", "0 1 0 0", "1 0 0 1"]

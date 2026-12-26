@@ -23,12 +23,12 @@
   source:
     quote: "`pop`은 마지막으로 넣은 30을 꺼낸다."
 - id: ch04-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '4-3'
   objective: 3
   type: predict
-  prompt: "용량 2인 스택에 세 번째 값을 넣을 때 성공 여부와 길이는 무엇인가?"
+  prompt: "용량 2인 스택에 세 번째 값을 넣을 때 성공 여부, 길이, 꼭대기 값은 무엇인가?"
   code: |
     #include <stdio.h>
     int main(void)
@@ -38,12 +38,12 @@
         data[size++] = 7;
         int success = 0;
         if (size < 2) { data[size++] = 9; success = 1; }
-        printf("%d %d\n", success, size);
+        printf("%d %d %d\n", success, size, data[size - 1]);
         return 0;
     }
-  choices: ["1 3", "0 2", "0 1"]
+  choices: ["1 3 9", "0 2 7", "0 1 4"]
   answer: 1
-  explanation: "길이와 용량이 모두 2라 추가에 실패한다. 실패한 연산은 스택을 바꾸지 않으므로 길이는 2다. `1 3`은 배열 밖에 쓴 상태이고, `0 1`은 실패한 추가가 기존 원소까지 지운 상태다."
+  explanation: "길이와 용량이 모두 2라 추가에 실패한다. 실패한 연산은 스택을 바꾸지 않으므로 길이는 2이고 꼭대기에는 7이 그대로 있다. `1 3 9`는 배열 밖에 9를 쓴 상태이고, `0 1 4`는 실패한 추가가 기존 원소 7까지 지운 상태다."
   source:
     quote: "실패한 `push`는 스택을 바꾸지 않고, 실패한 `pop`과 `peek`은 결과 값이나 길이를 바꾸지 않는다."
 - id: ch04-i03

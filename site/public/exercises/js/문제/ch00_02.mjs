@@ -1,9 +1,10 @@
 // node -v의 출력에서 주 버전을 찾아 숫자로 적는다.
+// 해설본의 24는 이 교재를 검증한 PC의 값이다. 내 PC의 node -v 결과로 바꿔 실행한다.
 
 const major = /* TODO */ undefined;
 
 await check('설치된 Node 주 버전', major, Number(process.versions.node.split('.')[0]));
-await check('이 교재의 Node 주 버전', major, 24);
+await check('2026년 12월에 지원 중인 LTS 주 버전(22·24·26)', [22, 24, 26].includes(major), true);
 
 // ── 점검 도구(자동으로 넣은 코드, 고치지 마세요) ──
 function __eduShow(v) {
