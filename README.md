@@ -51,6 +51,7 @@ AI, JavaScript, C 언어 교육자료를 웹에서 읽고, 퀴즈로 확인하�
 
 ```
 content/{ai,js,c,dsa,terminal-git}/  과목별 장 원고와 퀴즈 YAML
+daily/               오늘의 학습(토익 단어·알고리즘·경제 소식·채용 공고), 매일 예약 작업이 하루치씩 더한다
 exercises/js/        JavaScript 실습 원본 → site/public/exercises/js/
 site/public/exercises/c/  C 실습 원본과 다운로드
 figures/ai/          그림 생성 코드 → site/public/figures/ai/

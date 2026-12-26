@@ -1,5 +1,5 @@
-// 오늘의 학습(content/daily/<종류>/YYYY-MM-DD.json·.md) 읽기. 서버 렌더 전용(.astro·.mdx에서만 부른다).
-// 원본은 매일 아침 예약 작업이 저장소에 한 파일씩 더한다. 형식은 content/daily/README.md.
+// 오늘의 학습(저장소 루트 daily/<종류>/YYYY-MM-DD.json·.md) 읽기. 서버 렌더 전용(.astro·.mdx에서만 부른다).
+// 원본은 매일 아침 예약 작업이 저장소에 한 파일씩 더한다. 형식은 daily/README.md. 과목(content/<과목>)이 아니라서 content 밖에 둔다.
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
@@ -10,8 +10,8 @@ import remarkRehype from 'remark-rehype';
 import rehypeStringify from 'rehype-stringify';
 // 빌드된 코드에서는 import.meta.url이 dist 쪽을 가리키므로, 빌드를 시작한 곳(site/ 또는 저장소 루트)에서 찾는다.
 const ROOT =
-	[path.resolve(process.cwd(), '../content/daily'), path.resolve(process.cwd(), 'content/daily')].find((p) => fs.existsSync(p)) ??
-	path.resolve(process.cwd(), '../content/daily');
+	[path.resolve(process.cwd(), '../daily'), path.resolve(process.cwd(), 'daily')].find((p) => fs.existsSync(path.join(p, 'README.md'))) ??
+	path.resolve(process.cwd(), '../daily');
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export interface ToeicWord { word: string; meaning: string; example?: string }

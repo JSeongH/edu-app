@@ -109,7 +109,7 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: '시작', items: [{ label: '처음 화면', link: '/' }, { label: '오늘의 복습', link: '/review/' }, { label: '설정', link: '/settings/' }] },
-				// 매일 아침 예약 작업이 content/daily에 더하는 자료(src/lib/daily.ts)
+				// 매일 아침 예약 작업이 daily에 더하는 자료(src/lib/daily.ts)
 				{
 					label: '오늘의 학습',
 					collapsed: true,

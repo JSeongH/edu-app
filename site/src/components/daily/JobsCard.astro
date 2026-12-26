@@ -40,8 +40,7 @@ const dday = (j: Job) => {
 										{j.company} · {j.role}
 									</>
 								)}
-							</strong>
-							: {j.condition}, {j.deadlineText}
+							</strong>{`: ${j.condition}, ${j.deadlineText}`}
 						</li>
 					);
 				})}
