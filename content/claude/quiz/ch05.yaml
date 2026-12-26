@@ -16,7 +16,7 @@
   source:
     quote: "불편이 생기기 전에 미리 깔지 않는다."
 - id: ch05-i02
-  rev: 2
+  rev: 3
   placement: inline
   section: '5-6'
   objective: 3
@@ -30,6 +30,7 @@
   explanation: |-
     지침은 부탁이다. 예외가 없어야 하면 Claude Code가 적용하는 규칙으로 옮긴다.
     오답 해설: 강조하거나 되풀이해도 여전히 Claude의 판단에 달린 부탁이다.
+    거부 규칙도 스크립트가 파일을 여는 길까지는 막지 못한다. 그래서 파일을 그 컴퓨터에 두지 않거나 계정의 권한을 줄이는 방법을 함께 살핀다.
   source:
     quote: '"대개"로 부족한 규칙은 Claude Code가 직접 적용하는 쪽으로 옮긴다.'
 - id: ch05-i03
