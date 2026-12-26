@@ -60,9 +60,12 @@ export function normalizeBlank(s: string): string {
 // 자료구조 빈칸: 식의 띄어쓰기와 제곱 표기(²)만 같게 본다. C 이름이 있어 대소문자는 구분한다.
 const normalizeDsa = (s: string) => s.replace(/\s+/g, '').replace(/²/g, '^2');
 
+// 터미널 빈칸: 이어진 공백은 셸에서 하나와 같으므로 하나로 본다. 명령은 대소문자를 구분한다.
+const normalizeCommand = (s: string) => s.trim().replace(/\s+/g, ' ').replace(/[‘’`]/g, "'").replace(/[“”]/g, '"');
+
 export function isCorrect(q: Question, given: number | boolean | string): boolean {
 	if (q.type === 'blank') {
-		const normalize = (text: string) => q.subject === 'dsa' ? normalizeDsa(text) : q.subject === 'c' || q.subject === 'terminal-git' || q.subject === 'claude'
+		const normalize = (text: string) => q.subject === 'dsa' ? normalizeDsa(text) : q.subject === 'terminal-git' ? normalizeCommand(text) : q.subject === 'c' || q.subject === 'claude'
 			? text.trim().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
 			: normalizeBlank(text);
 		return (q.answer as string[]).some((answer) => normalize(answer) === normalize(String(given)));

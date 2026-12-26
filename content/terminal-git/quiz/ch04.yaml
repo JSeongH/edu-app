@@ -7,7 +7,7 @@
   prompt: "명령의 진단 메시지가 기본으로 전달되는 통로는 무엇인가?"
   choices: ["표준 입력", "표준 오류", "작업 트리"]
   answer: 1
-  explanation: "진단 메시지는 일반적으로 표준 오류로 전달된다."
+  explanation: "진단 메시지는 표준 오류로 나간다. 표준 입력은 명령이 자료를 받는 통로이고, 작업 트리는 Git에서 편집 중인 파일이 있는 곳이다."
   source:
     quote: "진단 메시지를 표준 오류(stderr)에 보낸다."
 - id: ch04-i02
@@ -17,9 +17,9 @@
   objective: 2
   type: mcq
   prompt: "기존 파일 끝에 출력을 덧붙이는 기호는 무엇인가?"
-  choices: [">", "|", ">>"]
+  choices: ["`>`", "`|`", "`>>`"]
   answer: 2
-  explanation: ">>는 기존 내용 뒤에 출력을 추가한다."
+  explanation: ">>는 파일 끝에 덧붙인다. >는 기존 내용을 덮어쓰고, |는 출력을 다른 명령으로 넘긴다."
   source:
     quote: "`>>`는 기존 파일의 끝에 내용을 덧붙인다."
 - id: ch04-i03
@@ -31,20 +31,21 @@
   prompt: "파이프의 왼쪽 출력은 오른쪽 명령의 어느 입력으로 전달되는가?"
   choices: ["표준 입력", "표준 오류", "파일 이름"]
   answer: 0
-  explanation: "파이프는 왼쪽의 표준 출력을 오른쪽의 표준 입력으로 연결한다."
+  explanation: "파이프는 왼쪽의 표준 출력을 오른쪽의 표준 입력에 연결한다. 표준 오류는 입력 통로가 아니며, 파이프는 내용을 넘길 뿐 파일 이름 인수를 만들지 않는다."
   source:
     quote: "파이프 `|`는 왼쪽 명령의 표준 출력을 오른쪽 명령의 표준 입력으로 전달한다."
 - id: ch04-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: '4-4'
   objective: 3
-  type: blank
-  prompt: "Bash에서 직전 명령의 종료 상태를 확인하는 특수 변수를 적는다."
-  answer: ["$?"]
-  explanation: "$?는 가장 최근 명령이 반환한 종료 상태를 담는다."
+  type: mcq
+  prompt: "`cat missing.txt`가 실패한 다음 `ls`가 성공했다. 바로 이어서 `$?`를 출력하면 무엇이 나오는가?"
+  choices: ["cat의 실패 상태", "0", "두 상태를 더한 값"]
+  answer: 1
+  explanation: "$?는 가장 최근 명령의 종료 상태다. 마지막에 성공한 ls의 0이 나온다. cat의 실패 상태는 ls를 실행할 때 바뀌었고, 두 상태를 더하지도 않는다."
   source:
-    quote: "Bash에서 직전 명령의 상태는 `$?`로 확인한다."
+    quote: "이 값은 다음 명령을 실행하면 갱신되므로 바로 확인한다."
 - id: ch04-e01
   rev: 1
   placement: end
@@ -57,15 +58,15 @@
   source:
     quote: "두 흐름은 기본적으로 터미널 화면에 함께 보이지만 서로 다른 통로다."
 - id: ch04-e02
-  rev: 2
+  rev: 3
   placement: end
   section: '4-1'
   objective: 1
   type: mcq
-  prompt: "없는 파일을 cat으로 열 때 보이는 진단 메시지는 보통 어느 흐름인가?"
-  choices: ["표준 출력", "표준 오류", "파이프 입력"]
+  prompt: "`missing.txt`가 없는데 `cat missing.txt > result.txt`를 실행했다. 진단 메시지는 어디에 나타나는가?"
+  choices: ["result.txt 안", "터미널 화면", "어디에도 나타나지 않는다"]
   answer: 1
-  explanation: "파일 열기 실패 진단은 표준 오류로 출력된다."
+  explanation: ">는 표준 출력만 파일로 보낸다. 진단 메시지는 표준 오류로 나가므로 화면에 보이고 result.txt에는 들어가지 않는다. 메시지가 사라지는 것도 아니다."
   source:
     quote: "없는 파일을 열지 못했다는 메시지는 오류 출력이다."
 - id: ch04-e03
@@ -77,30 +78,30 @@
   prompt: "대상 파일이 이미 있을 때 >의 동작은 무엇인가?"
   choices: ["기존 내용 뒤에 덧붙인다", "파일 이름을 바꾼다", "기존 내용을 덮어쓴다"]
   answer: 2
-  explanation: ">는 파일을 새로 만들거나 기존 내용을 바꾼다."
+  explanation: ">는 기존 내용을 새 출력으로 바꾼다. 뒤에 덧붙이는 것은 >>이고, 파일 이름을 바꾸는 것은 mv다."
   source:
     quote: "있으면 기존 내용을 덮어쓴다."
 - id: ch04-e04
-  rev: 1
+  rev: 2
   placement: end
   section: '4-2'
   objective: 2
   type: ox
-  prompt: ">>는 기존 파일의 끝에 내용을 추가한다."
-  answer: true
-  explanation: ">>는 기존 내용을 보존하며 뒤에 출력을 덧붙인다."
+  prompt: "`printf '%s\\n' '할 일' > todo.txt`를 두 번 실행하면 `todo.txt`에 같은 줄이 두 번 들어간다."
+  answer: false
+  explanation: ">는 실행할 때마다 기존 내용을 덮어쓰므로 한 줄만 남는다. 두 줄로 쌓으려면 >>를 쓴다."
   source:
-    quote: "`>>`는 기존 파일의 끝에 내용을 덧붙인다."
+    quote: "있으면 기존 내용을 덮어쓴다."
 - id: ch04-e05
-  rev: 2
+  rev: 3
   placement: end
   section: '4-3'
   objective: 2
   type: mcq
-  prompt: "파이프가 기본으로 전달하는 것은 왼쪽 명령의 무엇인가?"
-  choices: ["표준 출력", "표준 오류", "종료 상태만"]
+  prompt: "폴더에 `a.txt`, `b.md`, `c.txt`만 있다. `ls | grep -F '.txt'`의 결과로 맞는 것은?"
+  choices: ["a.txt와 c.txt의 이름", "a.txt와 c.txt의 내용", "b.md의 이름"]
   answer: 0
-  explanation: "파이프는 기본적으로 왼쪽 명령의 표준 출력을 전달한다."
+  explanation: "파이프로 넘어온 것은 ls가 출력한 이름 목록이고, grep은 그중 .txt가 든 줄만 남긴다. 파일을 열지 않으므로 내용은 나오지 않으며, b.md에는 .txt가 없다."
   source:
     quote: "왼쪽 명령의 표준 출력을 오른쪽 명령의 표준 입력으로 전달한다."
 - id: ch04-e06
@@ -123,7 +124,7 @@
   prompt: "관례상 종료 상태 0은 무엇을 뜻하는가?"
   choices: ["항상 파일이 비어 있음", "성공", "검색 결과가 여러 개임"]
   answer: 1
-  explanation: "일반적으로 0은 성공을, 0이 아닌 값은 문제를 뜻한다."
+  explanation: "관례상 0은 성공이다. 파일이 비었는지나 검색 결과가 몇 개인지는 종료 상태 0이 알려 주지 않는다."
   source:
     quote: "관례상 0은 성공, 0이 아닌 값은 어떤 문제가 있었음을 뜻한다."
 - id: ch04-e08

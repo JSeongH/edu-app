@@ -45,4 +45,13 @@ describe('빈칸 답 채점', () => {
 		expect(isCorrect(findQuestion('dsa', 'ch06-e03'), 'null')).toBe(false);
 		expect(isCorrect(findQuestion('dsa', 'ch07-e03'), 'O(n)')).toBe(false);
 	});
+
+	it('터미널에서는 이어진 공백과 같은 뜻의 옵션을 받아들이고 대소문자는 구분한다', () => {
+		expect(isCorrect(findQuestion('terminal-git', 'ch05-e02'), 'git  init -b  main')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch06-e05'), '--patch')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch07-i02'), 'git restore --staged -- README.md')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch01-e02'), 'ls -la')).toBe(true);
+		expect(isCorrect(findQuestion('terminal-git', 'ch07-i02'), 'git restore README.md')).toBe(false);
+		expect(isCorrect(findQuestion('terminal-git', 'ch05-e02'), 'git init -B main')).toBe(false);
+	});
 });

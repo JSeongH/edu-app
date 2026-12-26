@@ -7,16 +7,16 @@
   prompt: "짧은 텍스트 파일 전체를 출력하는 명령은 무엇인가?"
   choices: ["find", "cat", "pwd"]
   answer: 1
-  explanation: "cat은 파일 내용을 이어서 표준 출력에 보여 준다."
+  explanation: "cat은 파일 전체를 출력한다. find는 이름 같은 조건으로 파일을 찾고, pwd는 현재 위치를 출력한다."
   source:
     quote: "cat은 파일 전체를 출력한다."
 - id: ch03-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '3-2'
   objective: 2
   type: blank
-  prompt: "현재 폴더 아래에서 이름 패턴으로 파일을 찾는 명령을 적는다."
+  prompt: "시작 폴더 아래에서 이름 패턴에 맞는 파일을 찾는 명령의 이름만 적는다."
   answer: ["find"]
   explanation: "find는 지정한 시작 폴더 아래에서 조건에 맞는 항목을 검색한다."
   source:
@@ -30,7 +30,7 @@
   prompt: "파일 안에 특정 문자열이 있는 줄을 찾는 명령은 무엇인가?"
   choices: ["mkdir", "mv", "grep"]
   answer: 2
-  explanation: "grep은 파일 내용에서 문자열이 일치하는 줄을 출력한다."
+  explanation: "grep은 파일 내용에서 문자열이 있는 줄을 찾는다. mkdir은 디렉터리를 만들고, mv는 파일을 옮기거나 이름을 바꾼다."
   source:
     quote: "grep은 파일 안에서 지정한 문자열이 있는 줄을 출력한다."
 - id: ch03-i04
@@ -53,7 +53,7 @@
   prompt: "파일의 마지막 몇 줄을 확인하는 명령은 무엇인가?"
   choices: ["tail", "head", "touch"]
   answer: 0
-  explanation: "tail은 파일의 끝부분을 보여 준다."
+  explanation: "tail은 파일의 끝부분을 보여 준다. head는 앞부분을 보여 주고, touch는 빈 파일을 만든다."
   source:
     quote: "head와 tail은 각각 파일의 앞부분과 끝부분을 보여 준다."
 - id: ch03-e02
@@ -76,7 +76,7 @@
   prompt: "find에서 파일 이름 조건을 지정하는 옵션은 무엇인가?"
   choices: ["-n", "-name", "-r"]
   answer: 1
-  explanation: "find의 -name 뒤에 파일 이름 패턴을 쓴다."
+  explanation: "-name 뒤에 파일 이름 패턴을 쓴다. -n은 grep에서 줄 번호를 보이는 옵션이고, -r은 grep에서 하위 폴더까지 검색하는 옵션이다."
   source:
     quote: "-name은 파일 이름 패턴을 지정한다."
 - id: ch03-e04
@@ -91,13 +91,13 @@
   source:
     quote: "작은따옴표는 별표를 셸의 와일드카드 확장에 맡기지 않고 find에 전달한다."
 - id: ch03-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '3-3'
   objective: 3
   type: blank
   prompt: "grep 결과에 줄 번호를 함께 표시하는 옵션을 적는다."
-  answer: ["-n"]
+  answer: ["-n", "--line-number", "grep -n"]
   explanation: "grep -n은 일치한 줄 앞에 줄 번호를 표시한다."
   source:
     quote: "-n을 붙이면 줄 번호도 함께 보여 준다."
@@ -110,7 +110,7 @@
   prompt: "검색 문자열의 대소문자를 구분하지 않게 하는 grep 옵션은 무엇인가?"
   choices: ["-n", "-a", "-i"]
   answer: 2
-  explanation: "grep -i는 대소문자를 구분하지 않고 일치 항목을 찾는다."
+  explanation: "-i는 대소문자를 구분하지 않는다. -n은 줄 번호를 보이고, -a는 숨김 항목을 보이는 ls 옵션으로 배웠으며 grep에서 대소문자와 관계없다."
   source:
     quote: "대소문자를 구분하지 않으려면 -i를 사용할 수 있다."
 - id: ch03-e07
@@ -122,7 +122,7 @@
   prompt: "폴더 아래 여러 파일의 내용에서 TODO를 찾는 예에 쓴 옵션은 무엇인가?"
   choices: ["-r", "-i", "-l"]
   answer: 0
-  explanation: "grep -r은 하위 폴더를 포함한 검색을 수행한다."
+  explanation: "-r이 하위 폴더의 파일까지 검색한다. -i는 대소문자를 구분하지 않게 하고, -l은 일치한 파일의 이름만 보여 준다."
   source:
     quote: "grep -r은 지정한 폴더 아래의 파일을 재귀적으로 검색한다."
 - id: ch03-e08
