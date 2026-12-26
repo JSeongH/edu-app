@@ -109,15 +109,15 @@ export default defineConfig({
 			},
 			sidebar: [
 				{ label: '시작', items: [{ label: '처음 화면', link: '/' }, { label: '오늘의 복습', link: '/review/' }, { label: '설정', link: '/settings/' }] },
-				// 매일 아침 예약 작업이 daily에 더하는 자료(src/lib/daily.ts)
+				// 매일 아침 예약 작업이 daily/에 더하는 자료(src/lib/daily.ts). 분야는 /daily/ 위쪽 탭으로 오간다
 				{
 					label: '오늘의 학습',
 					collapsed: true,
 					items: [
-						{ label: '오늘 올라온 것', link: '/daily/' },
-						{ label: '토익 단어', link: '/daily/toeic/' },
+						{ label: '한눈에', link: '/daily/' },
 						{ label: '알고리즘', link: '/daily/algorithm/' },
-						{ label: '경제 소식', link: '/daily/news/' },
+						{ label: '시사 경제', link: '/daily/news/' },
+						{ label: '토익 단어', link: '/daily/toeic/' },
 						{ label: '채용 공고', link: '/daily/jobs/' },
 					],
 				},

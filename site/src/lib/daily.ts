@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import { unified } from 'unified';
+import type { TrackerJob } from './jobs';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
 import remarkRehype from 'remark-rehype';
@@ -26,17 +27,8 @@ export interface NewsDay {
 	items: { title: string; summary: string; source?: string }[];
 	terms: { term: string; meaning: string }[];
 }
-export interface Job {
-	id: string;
-	company: string;
-	role: string;
-	condition: string;
-	deadlineText: string;
-	deadline: string | null; // YYYY-MM-DD, 상시·채용 시 마감·확인 못함은 null
-	url: string | null;
-	field?: string;
-}
-export interface JobsDay { date: string; lead?: string; items: Job[]; notes?: string[] }
+export interface JobsDay { date: string; lead?: string; ids: string[]; notes?: string[] }
+export interface Tracker { updated: string; categories: Record<string, string>; jobs: TrackerJob[] }
 export interface AlgorithmDay { date: string; order?: number; topic: string; problem?: string; html: string }
 
 // 날짜 파일 목록(최신이 앞). 밑줄로 시작하는 파일(_earlier-words.json 등)은 보조 자료라 뺀다.
@@ -110,16 +102,15 @@ export function daysBetween(from: string, to: string): number {
 	return Math.round((Date.parse(to) - Date.parse(from)) / 86400000);
 }
 
-// 모든 날의 공고를 하나로. 같은 회사·직무가 다시 나오면 처음 나온 것만 두되, 뒤에 확인된 마감일이 있으면 그것을 쓴다.
-export function allJobs(days = jobsDays()): (Job & { found: string })[] {
-	const seen = new Map<string, Job & { found: string }>();
-	for (const day of [...days].reverse()) {
-		for (const job of day.items) {
-			const key = `${job.company}|${job.role}`;
-			const prev = seen.get(key);
-			if (!prev) seen.set(key, { ...job, found: day.date });
-			else if (!prev.deadline && job.deadline) Object.assign(prev, { deadline: job.deadline, deadlineText: job.deadlineText });
-		}
+// 채용 트래커 원본(공고 전체, id는 지원 기록의 키라 바꾸지 않는다)
+export function tracker(): Tracker {
+	const f = path.join(ROOT, 'jobs', 'jobs.json');
+	if (!fs.existsSync(f)) return { updated: '', categories: {}, jobs: [] };
+	const data = JSON.parse(fs.readFileSync(f, 'utf-8')) as Tracker;
+	const seen = new Set<string>();
+	for (const j of data.jobs) {
+		if (seen.has(j.id)) throw new Error(`jobs.json: id ${j.id}가 두 번 나온다`);
+		seen.add(j.id);
 	}
-	return [...seen.values()];
+	return data;
 }

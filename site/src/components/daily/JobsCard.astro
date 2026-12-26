@@ -1,46 +1,46 @@
 ---
-// 채용 공고: 그날 새로 찾은 공고와, 모든 날을 합쳐 마감이 사흘 안으로 다가온 공고.
-import type { Job, JobsDay } from '../../lib/daily';
-import { allJobs, dayLabel, daysBetween, safeUrl, todayKst } from '../../lib/daily';
+// 그날 새로 찾은 채용 공고와, 마감이 사흘 안으로 다가온 공고(트래커 전체에서).
+import type { JobsDay } from '../../lib/daily';
+import { dayLabel } from '../../lib/daily';
+import { dinfo, safeHref, todayKst, type TrackerJob } from '../../lib/jobs';
 
-interface Props { day: JobsDay; days?: JobsDay[]; heading?: 'h2' | 'h3' }
-const { day, days, heading = 'h3' } = Astro.props;
+interface Props { day: JobsDay; jobs: TrackerJob[]; soon?: boolean; heading?: 'h2' | 'h3' }
+const { day, jobs, soon = false, heading = 'h3' } = Astro.props;
 const H = heading;
 const id = `jobs-${day.date}`;
 const today = todayKst();
-const soon = days
-	? allJobs(days)
-			.filter((j) => j.deadline && daysBetween(today, j.deadline) >= 0 && daysBetween(today, j.deadline) <= 3)
-			.sort((a, b) => a.deadline!.localeCompare(b.deadline!))
+const byId = new Map(jobs.map((j) => [j.id, j]));
+const items = day.ids.map((i) => byId.get(i)).filter((j): j is TrackerJob => !!j);
+const near = soon
+	? jobs
+			.map((j) => ({ j, x: dinfo(j, today) }))
+			.filter(({ x }) => x.kind === 'date' && x.d >= 0 && x.d <= 3)
+			.sort((a, b) => a.x.d - b.x.d)
 	: [];
-const dday = (j: Job) => {
-	const n = daysBetween(today, j.deadline!);
-	return n === 0 ? 'D-day' : `D-${n}`;
-};
 ---
 
 <section class="daily-card" aria-labelledby={id}>
-	<H id={id}>{dayLabel(day.date)} 채용 공고</H>
+	<H id={id}>{dayLabel(day.date)} 새 공고</H>
 	{day.lead && <p>{day.lead}</p>}
 	{
-		day.items.length > 0 ? (
+		items.length > 0 ? (
 			<ol class="daily-jobs">
-				{day.items.map((j) => {
-					const url = safeUrl(j.url);
+				{items.map((j) => {
+					const url = safeHref(j.url);
+					const x = dinfo(j, today);
 					return (
 						<li>
 							<strong>
 								{url ? (
 									<a href={url} rel="noopener noreferrer" target="_blank">
-										{j.company} · {j.role}
+										{j.company} · {j.title}
 										<span class="sr-only"> (새 창)</span>
 									</a>
 								) : (
-									<>
-										{j.company} · {j.role}
-									</>
+									`${j.company} · ${j.title}`
 								)}
-							</strong>{`: ${j.condition}, ${j.deadlineText}`}
+							</strong>
+							{`: ${j.level ?? ''}, ${x.sub}`}
 						</li>
 					);
 				})}
@@ -51,13 +51,13 @@ const dday = (j: Job) => {
 	}
 	{day.notes && day.notes.length > 0 && <ul class="daily-notes">{day.notes.map((n) => <li>{n}</li>)}</ul>}
 	{
-		soon.length > 0 && (
+		near.length > 0 && (
 			<div class="daily-soon">
 				<p class="daily-sub">마감 임박(사흘 안)</p>
 				<ul>
-					{soon.map((j) => (
+					{near.map(({ j, x }) => (
 						<li>
-							<span class="daily-dday">{dday(j)}</span> {j.company} · {j.role} ({j.deadlineText})
+							<span class="daily-dday">{x.label}</span> {j.company} · {j.title} ({x.sub})
 						</li>
 					))}
 				</ul>

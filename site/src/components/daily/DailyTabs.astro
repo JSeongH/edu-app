@@ -1,0 +1,26 @@
+---
+// 오늘의 학습 위쪽 탭. 스크롤해도 머리글 바로 아래에 붙어 있다. 탭마다 주소가 따로다.
+interface Props { current: 'home' | 'algorithm' | 'news' | 'toeic' | 'jobs' }
+const { current } = Astro.props;
+const tabs = [
+	['home', '한눈에', '/daily/'],
+	['algorithm', '알고리즘', '/daily/algorithm/'],
+	['news', '시사 경제', '/daily/news/'],
+	['toeic', '토익 단어', '/daily/toeic/'],
+	['jobs', '채용 공고', '/daily/jobs/'],
+] as const;
+---
+
+<nav class="daily-tabs not-content" aria-label="오늘의 학습">
+	<ul>
+		{
+			tabs.map(([key, label, href]) => (
+				<li>
+					<a href={href} aria-current={key === current ? 'page' : undefined}>
+						{label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>

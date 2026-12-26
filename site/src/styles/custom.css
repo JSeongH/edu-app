@@ -416,9 +416,6 @@ starlight-menu-button button { box-shadow: none; }
 }
 
 /* 오늘의 학습(/daily/): 매일 올라오는 단어·알고리즘·소식·공고 */
-.daily-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem 0.5rem; }
-.daily-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.25rem 0.9rem; border: 1px solid var(--edu-rule); border-radius: 999px; color: var(--sl-color-white); text-decoration: none; font-weight: 600; }
-.daily-jump a:hover { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
 .daily-card { margin-block: 1rem 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--edu-rule); border-radius: 0.5rem; }
 .daily-card > :first-child { margin-top: 0; }
 .daily-words { display: grid; gap: 0.35rem; padding-inline-start: 1.5rem; }
@@ -446,3 +443,74 @@ starlight-menu-button button { box-shadow: none; }
 .daily-table th, .daily-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--edu-rule); text-align: start; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
 .daily-table th { white-space: nowrap; }
 .daily-index { columns: 2 12rem; }
+
+/* 오늘의 학습 위쪽 탭: 머리글 바로 아래에 붙어 스크롤해도 보인다 */
+.daily-tabs { position: sticky; top: var(--sl-nav-height); z-index: 5; margin: 0 0 1.25rem; background: var(--sl-color-bg); border-bottom: 1px solid var(--edu-rule); }
+.daily-tabs ul { display: flex; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.daily-tabs li { flex: none; margin: 0; }
+.daily-tabs a { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--sl-color-gray-3); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.daily-tabs a:hover { color: var(--sl-color-white); }
+.daily-tabs a[aria-current='page'] { color: var(--sl-color-white); border-bottom-color: var(--sl-color-text-accent); }
+/* 탭 아래로 이동한 제목이 탭에 가리지 않게 */
+.sl-markdown-content :is(h2, h3, section)[id] { scroll-margin-top: calc(var(--sl-nav-height) + 4rem); }
+.daily-overview { display: grid; gap: 0.75rem; margin: 1rem 0; padding: 0; list-style: none; }
+.daily-overview li { display: grid; gap: 0.2rem; margin: 0; padding: 0.85rem 1rem; border: 1px solid var(--edu-rule); border-radius: 0.5rem; }
+.daily-overview a { color: var(--sl-color-text-accent); font-size: var(--sl-text-lg); }
+.daily-overview span { color: var(--sl-color-gray-2); word-break: keep-all; overflow-wrap: anywhere; }
+
+/* 채용 트래커(/daily/jobs/) */
+.tracker { margin-block: 1rem 2rem; }
+.tracker-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+.tracker-field { display: grid; gap: 0.25rem; font-size: var(--sl-text-sm); font-weight: 600; }
+.tracker-field :is(select, input), .tracker-mini select, .tracker-memo textarea { font: inherit; font-weight: 400; color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--sl-color-gray-4); border-radius: 0.3rem; padding: 0.4rem 0.6rem; min-height: 44px; }
+.tracker-search { flex: 1 1 14rem; }
+.tracker-checks { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--sl-text-sm); }
+.tracker-checks label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
+.tracker-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tracker-card { margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--edu-rule); border-radius: 0.5rem; }
+.tracker-card.over { opacity: 0.7; }
+.tracker-card-head { display: flex; gap: 0.75rem; align-items: flex-start; }
+.tracker-card-title { flex: 1; min-width: 0; }
+.tracker-card h3 { margin: 0; font-size: var(--sl-text-lg); word-break: keep-all; overflow-wrap: anywhere; }
+.tracker-company { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+.tracker-level, .tracker-desc { margin: 0.4rem 0 0; word-break: keep-all; overflow-wrap: anywhere; }
+.tracker-level { font-weight: 600; }
+.tracker-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.4rem 0 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+.tracker-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.tracker-tags li { margin: 0; padding: 0.1rem 0.5rem; background: var(--sl-color-gray-6); border-radius: 999px; font-size: var(--sl-text-xs); }
+.tracker-dday { flex: none; display: grid; justify-items: center; min-width: 4.75rem; padding: 0.35rem 0.4rem; border: 1px solid var(--edu-rule); border-radius: 0.4rem; text-align: center; font-variant-numeric: tabular-nums; }
+.tracker-dday strong { font-size: var(--sl-text-base); }
+.tracker-dday span { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+.tracker-dday.soon { border-color: var(--edu-pen); background: var(--edu-no-bg); }
+.tracker-dday.soon strong { color: var(--edu-no); }
+.tracker-dday.over strong, .tracker-dday.roll strong { color: var(--sl-color-gray-3); }
+.tracker-fav { flex: none; min-width: 44px; min-height: 44px; border: 1px solid var(--edu-rule); border-radius: 0.4rem; background: none; color: var(--sl-color-gray-3); font-size: 1.25rem; cursor: pointer; }
+.tracker-fav.on { color: var(--sl-color-text-accent); border-color: var(--sl-color-text-accent); }
+.tracker-stages { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.6rem; }
+.tracker-stages button { min-height: 36px; padding: 0.2rem 0.7rem; border: 1px solid var(--edu-rule); border-radius: 999px; background: none; color: var(--sl-color-gray-2); font: inherit; font-size: var(--sl-text-sm); cursor: pointer; }
+.tracker-stages button[aria-pressed='true'] { border-color: var(--sl-color-text-accent); background: var(--sl-color-accent-low); color: var(--sl-color-white); font-weight: 600; }
+.tracker :is(button, select, input, textarea, summary):focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 2px; }
+.tracker-memo { margin-top: 0.4rem; }
+.tracker-memo summary { cursor: pointer; min-height: 36px; display: flex; align-items: center; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); }
+.tracker-memo textarea { width: 100%; min-height: 4rem; }
+.tracker-board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.75rem; }
+.tracker-board section { padding: 0.6rem; background: var(--edu-note); border-radius: 0.4rem; }
+.tracker-board h3 { margin: 0 0 0.5rem; font-size: var(--sl-text-base); }
+.tracker-board h3 span { color: var(--sl-color-gray-3); font-weight: 400; }
+.tracker-mini { display: grid; gap: 0.4rem; margin-bottom: 0.5rem; padding: 0.5rem; background: var(--sl-color-bg); border: 1px solid var(--edu-rule); border-radius: 0.3rem; font-size: var(--sl-text-sm); }
+.tracker-mini p { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.tracker-mini .tracker-dday { justify-self: start; }
+.tracker-cal-nav { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+.tracker-cal-nav h3 { margin: 0 0.5rem; font-size: var(--sl-text-lg); }
+.tracker-cal-nav button { min-width: 44px; min-height: 44px; border: 1px solid var(--edu-rule); border-radius: 0.3rem; background: none; color: var(--sl-color-white); font: inherit; cursor: pointer; }
+.tracker-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--edu-rule); border: 1px solid var(--edu-rule); }
+.tracker-cal-week { padding: 0.25rem; background: var(--sl-color-gray-6); text-align: center; font-size: var(--sl-text-xs); font-weight: 600; }
+.tracker-cal-day { display: flex; flex-direction: column; gap: 0.15rem; min-height: 5rem; padding: 0.25rem; background: var(--sl-color-bg); font-size: var(--sl-text-xs); overflow: hidden; }
+.tracker-cal-day.empty { background: var(--sl-color-gray-7, var(--sl-color-bg)); }
+.tracker-cal-day.today .tracker-cal-num { background: var(--sl-color-text-accent); color: var(--sl-color-black); border-radius: 999px; padding: 0 0.35rem; }
+.tracker-cal-num { align-self: flex-start; font-weight: 600; }
+.tracker-cal-ev { display: block; padding: 0.05rem 0.25rem; border-radius: 0.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tracker-cal-ev.due { background: var(--edu-no-bg); color: var(--edu-no); }
+.tracker-cal-ev.open { background: var(--edu-ok-bg); color: var(--edu-ok); }
+.tracker-cal-ev.fav { font-weight: 700; }
+.tracker-empty, .tracker-foot { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }

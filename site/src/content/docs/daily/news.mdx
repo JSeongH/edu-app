@@ -1,15 +1,23 @@
 ---
-title: 경제 소식 모아 보기
-description: 날짜별 경제 소식 3가지와 경제 상식
+title: 시사 경제
+description: 매일 경제 소식 3가지와 경제 상식
+tableOfContents: false
 prev: false
 next: false
 ---
 
+import DailyTabs from '../../../components/daily/DailyTabs.astro';
 import NewsCard from '../../../components/daily/NewsCard.astro';
 import { newsDays } from '../../../lib/daily';
 
 export const days = newsDays();
 
-투자 권유가 아니라 경제 흐름을 익히기 위한 요약이다. 숫자는 출처 기사에 나온 그대로다. 최신 날짜가 위에 있다.
+<DailyTabs current="news" />
 
-{days.map((d) => <NewsCard day={d} heading="h2" />)}
+투자 권유가 아니라 경제 흐름을 익히기 위한 요약이다. 숫자는 출처 기사에 나온 그대로다.
+
+{days[0] ? <NewsCard day={days[0]} heading="h2" /> : <p>아직 올라온 소식이 없다.</p>}
+
+{days.length > 1 && <h2>지난 소식</h2>}
+
+{days.slice(1).map((d) => <NewsCard day={d} heading="h3" />)}

@@ -1,41 +1,30 @@
 ---
-title: 채용 공고 모아 보기
-description: 지금까지 찾은 신입·주니어 IT 공고를 마감일 순으로
+title: 채용 공고
+description: 신입·주니어 IT 공고를 마감순·D-day로 보고, 관심과 지원 단계를 기록하는 트래커
+tableOfContents: false
 prev: false
 next: false
 ---
 
+import DailyTabs from '../../../components/daily/DailyTabs.astro';
 import JobsCard from '../../../components/daily/JobsCard.astro';
-import { allJobs, daysBetween, jobsDays, safeUrl, todayKst, dayLabel } from '../../../lib/daily';
+import JobTracker from '../../../components/JobTracker';
+import { jobsDays, tracker } from '../../../lib/daily';
+import { todayKst } from '../../../lib/jobs';
 
 export const days = jobsDays();
-export const today = todayKst();
-export const jobs = allJobs(days);
-export const open = jobs
-	.filter((j) => !j.deadline || daysBetween(today, j.deadline) >= 0)
-	.sort((a, b) => (a.deadline ?? '9999').localeCompare(b.deadline ?? '9999'));
+export const data = tracker();
 
-## 모집 중인 공고
+<DailyTabs current="jobs" />
 
-{dayLabel(today)} 기준으로 마감이 지나지 않은 공고 {open.length}건이다. 마감일이 정해지지 않은 공고(상시, 채용 시 마감)는 맨 아래에 있다. 지원 전에 원문에서 자격과 마감일을 다시 확인한다.
+{days[0] ? <JobsCard day={days[0]} jobs={data.jobs} soon heading="h2" /> : <p>아직 올라온 공고가 없다.</p>}
 
-<div class="daily-table not-content">
-<table>
-	<thead>
-		<tr><th scope="col">회사 · 직무</th><th scope="col">조건</th><th scope="col">마감</th></tr>
-	</thead>
-	<tbody>
-		{open.map((j) => (
-			<tr>
-				<td>{safeUrl(j.url) ? <a href={safeUrl(j.url)} rel="noopener noreferrer" target="_blank">{j.company} · {j.role}<span class="sr-only"> (새 창)</span></a> : <>{j.company} · {j.role}</>}</td>
-				<td>{j.condition}</td>
-				<td>{j.deadline ? `${j.deadlineText} (D-${daysBetween(today, j.deadline)})`.replace('(D-0)', '(D-day)') : j.deadlineText}</td>
-			</tr>
-		))}
-	</tbody>
-</table>
-</div>
+<h2>채용 트래커</h2>
 
-## 날짜별로 보기
+AI·임베디드·데이터·알고리즘 공고 전체를 마감순으로 본다. ☆를 눌러 관심을 표시하고 지원 단계를 고르면 지원 현황에 모인다. 지원 전에 원문에서 자격과 마감일을 다시 확인한다.
 
-{days.map((d) => <JobsCard day={d} heading="h3" />)}
+<JobTracker client:load jobs={data.jobs} categories={data.categories} updated={data.updated} builtOn={todayKst()} />
+
+{days.length > 1 && <h2>지난 날짜의 새 공고</h2>}
+
+{days.slice(1).map((d) => <JobsCard day={d} jobs={data.jobs} heading="h3" />)}
