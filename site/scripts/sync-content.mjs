@@ -20,7 +20,7 @@ import rehypeStringify from 'rehype-stringify';
 import { visit, SKIP } from 'unist-util-visit';
 import YAML from 'yaml';
 import { doubleDollarInline } from './math-delims.mjs';
-import { CONTENT_ROOT, SUBJECTS, subjectLabel, subjectLang, subjectsFromEnv } from './subjects.mjs';
+import { CONTENT_ROOT, publishedFiles, SUBJECTS, subjectLabel, subjectLang, subjectsFromEnv } from './subjects.mjs';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const QUIZ_ROOT = path.join(SITE, 'src/generated/quiz');
@@ -107,6 +107,35 @@ function linkForwardRefs(tree, subject, published) {
 	});
 }
 
+// 참고 자료 목록 "- 이름: <https://긴 주소>"는 이름에 링크를 건다. 긴 주소가 두 줄씩 차지하지 않게 한다(인쇄에서는 print.css가 주소를 붙인다).
+// 주소가 여럿이면 코드 이름(괄호 안 인수 이름은 빼고)과 수가 같을 때만 차례대로 짝짓고, 아니면 그대로 둔다.
+function nameReferences(tree) {
+	const bare = (n) => n.type === 'link' && n.children.length === 1 && n.children[0].value === n.url;
+	visit(tree, 'listItem', (item) => {
+		const para = item.children[0];
+		if (para?.type !== 'paragraph') return;
+		const kids = para.children;
+		const at = kids.findIndex((n) => n.type === 'link');
+		const before = kids[at - 1];
+		if (at < 1 || before.type !== 'text' || !/:\s*$/.test(before.value)) return;
+		const tail = kids.slice(at);
+		const links = tail.filter(bare);
+		if (!tail.every((n) => bare(n) || (n.type === 'text' && /^[\s,]*$/.test(n.value)))) return;
+		const label = kids.slice(0, at);
+		label[at - 1] = { type: 'text', value: before.value.replace(/\s*:\s*$/, '') };
+		const names = label.filter((n) => n.value !== '');
+		if (links.length === 1) para.children = [{ type: 'link', url: links[0].url, children: names }];
+		else {
+			let depth = 0;
+			const codes = names.filter((n) => {
+				if (n.type === 'text') depth += (n.value.match(/\(/g) ?? []).length - (n.value.match(/\)/g) ?? []).length;
+				return n.type === 'inlineCode' && depth === 0;
+			});
+			if (codes.length === links.length) para.children = names.map((n) => (codes.includes(n) ? { type: 'link', url: links[codes.indexOf(n)].url, children: [n] } : n));
+		}
+	});
+}
+
 // singleTilde: false — 원고의 범위 표기(0~1000)가 한 줄에 두 번 나오면 취소선(~글자~)으로 읽히는 것을 막는다.
 // 쓸 때는 남은 ~를 \~로 이스케이프하므로 Astro도 취소선으로 읽지 않는다.
 const parser = unified().use(remarkParse).use(remarkGfm, { singleTilde: false }).use(remarkMath).use(remarkDirective);
@@ -188,6 +217,7 @@ function convertChapter(p, file, published) {
 		}
 	});
 
+	nameReferences(tree);
 	linkForwardRefs(tree, p.subject, published);
 
 	// 장 끝 퀴즈는 "실습과 문제" 절 바로 앞에 넣는다
@@ -278,10 +308,7 @@ function syncSubject(subject) {
 		fs.rmSync(dir, { recursive: true, force: true });
 		fs.mkdirSync(dir, { recursive: true });
 	}
-	// 프런트매터가 있는(웹 변환을 마친) 장만 올린다
-	const chapters = fs
-		.readdirSync(p.src)
-		.filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(path.join(p.src, f), 'utf8').startsWith('---'));
+	const chapters = publishedFiles(subject);
 	// 원고가 하나도 없으면 빈 사이트가 '성공'으로 빌드되지 않게 멈춘다
 	if (!chapters.length) throw new Error(`sync-content: ${p.src}에서 웹 변환을 마친 장을 찾지 못했다`);
 	const published = new Set(chapters.map((f) => f.slice(0, 4)));

@@ -39,6 +39,15 @@ export function hasSubject(id) {
 	}
 }
 
+// 웹에 올리는 장(ch04, …). 프런트매터가 있는(웹 변환을 마친) 원고만 센다.
+export function publishedFiles(id) {
+	const dir = path.join(CONTENT_ROOT, id);
+	return fs.readdirSync(dir).filter((f) => /^ch\d\d_.*\.md$/.test(f) && fs.readFileSync(path.join(dir, f), 'utf8').startsWith('---'));
+}
+export function publishedChapters(id) {
+	return publishedFiles(id).map((f) => f.slice(0, 4)).sort();
+}
+
 function fail(msg) {
 	console.error(msg);
 	process.exit(1);

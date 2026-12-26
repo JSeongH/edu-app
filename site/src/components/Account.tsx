@@ -130,6 +130,10 @@ export default function Account() {
 					</button>
 				</div>
 			</section>
+			<section className="account-card" aria-labelledby="acc-view">
+				<h2 id="acc-view">글자 크기와 테마</h2>
+				<p className="account-help">화면 위쪽의 보기 설정에서 바꾼다. 휴대폰에서는 메뉴를 열면 아래쪽에 있다. 이 기기에만 저장된다.</p>
+			</section>
 			<section className="account-card" aria-labelledby="acc-forget">
 				<h2 id="acc-forget">이 기기 기록 지우기</h2>
 				<p className="account-help">
@@ -141,6 +145,11 @@ export default function Account() {
 						이 기기 기록 지우기
 					</button>
 				</div>
+				<p className="account-help">
+					다른 기기에 남은 기록은 그 기기에서 지운다. 서버에 올라간 기록과 계정까지 지우려면 로그인에 쓴 GitHub 계정으로{' '}
+					<a href="https://github.com/JSeongH/edu-app/issues">GitHub Issues</a>에 "계정 삭제 요청"을 올린다. 운영자가 확인한 뒤 지운다. 자세한 내용은{' '}
+					<a href="/privacy/">개인정보 처리 안내</a>에 있다.
+				</p>
 			</section>
 		</div>
 	);

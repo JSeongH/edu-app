@@ -97,3 +97,22 @@ test('장을 다시 열면 이미 푼 문항에 이전 결과가 보인다', asy
 	await expect(q.locator('.quiz-last')).toContainText('이전에 풂: 오답');
 	await expect(page.locator('[data-qid="ch01-i02"] .quiz-last')).toHaveCount(0);
 });
+
+test('오늘 푼 문제: 내 답과 해설이 먼저 보이고, 다시 풀기로 비운다', async ({ page }) => {
+	// ch01-i01의 1번 보기를 골라 틀린 것으로 넣는다
+	await seed(page, [row('ch01-i01', false, new Date().toISOString())]);
+	await page.goto('/review/');
+	await page.getByRole('button', { name: '오늘 푼 문제 1' }).click();
+	const q = page.locator('[data-qid="ch01-i01"]');
+	await expect(q.locator('.quiz-verdict')).toContainText('틀렸다. 정답:');
+	await expect(q.locator('input').first()).toBeChecked();
+	await expect(q.locator('.quiz-last')).toHaveCount(0); // 위의 "틀림 · 다음 복습"과 겹치지 않는다
+	await q.getByRole('button', { name: '다시 풀기' }).click();
+	await expect(q.locator('.quiz-verdict')).toHaveCount(0);
+	await expect(q.locator('input:checked')).toHaveCount(0);
+	await expect(q.locator('.quiz-last')).toHaveCount(0);
+	// 오답노트는 다시 풀도록 비어 있다
+	await page.getByRole('button', { name: /^오답노트/ }).click();
+	await expect(q.locator('button[type=submit]')).toBeVisible();
+	await expect(q.locator('.quiz-verdict')).toHaveCount(0);
+});

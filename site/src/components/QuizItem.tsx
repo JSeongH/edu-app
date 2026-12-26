@@ -8,19 +8,26 @@ import { attempts, CHANGED, record } from '../lib/store';
 const TYPE_LABEL = { mcq: '객관식', ox: 'O/X', blank: '빈칸', predict: '결과 예측' } as const;
 
 // 손으로 그은 모양이라 끝이 딱 맞지 않는다
-function PenMark({ ok }: { ok: boolean }) {
+function PenMark({ ok, still }: { ok: boolean; still: boolean }) {
 	return (
-		<svg className="quiz-mark" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+		<svg className={`quiz-mark${still ? ' is-still' : ''}`} viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
 			<path pathLength={1} d={ok ? 'M62 6C30-2 4 20 5 52c1 30 24 45 50 43 28-2 43-24 40-50C92 20 72 4 44 9' : 'M88 4C64 34 40 66 10 97'} />
 		</svg>
 	);
 }
 
-export default function QuizItem({ q, index }: { q: Question; index?: number }) {
+// solved: 이미 푼 결과. 주면 내 답과 정답, 해설이 펼쳐진 채로 시작하고 "다시 풀기"로 비운다(오늘 푼 문제)
+export interface Solved {
+	correct: boolean;
+	answer: unknown;
+}
+
+export default function QuizItem({ q, index, solved }: { q: Question; index?: number; solved?: Solved }) {
 	const [live, setLive] = useState(false);
-	const [pick, setPick] = useState<number | boolean | null>(null);
-	const [text, setText] = useState('');
-	const [result, setResult] = useState<boolean | null>(null);
+	const [pick, setPick] = useState<number | boolean | null>(typeof solved?.answer === 'number' || typeof solved?.answer === 'boolean' ? solved.answer : null);
+	const [again, setAgain] = useState(false);
+	const [text, setText] = useState(typeof solved?.answer === 'string' ? solved.answer : '');
+	const [result, setResult] = useState<boolean | null>(solved?.correct ?? null);
 	const [last, setLast] = useState<{ correct: boolean; day: string } | null>(null);
 	const name = useId();
 	useEffect(() => {
@@ -59,6 +66,7 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 
 	function retry() {
 		setResult(null);
+		setAgain(true);
 		setPick(null);
 		setText('');
 	}
@@ -76,10 +84,10 @@ export default function QuizItem({ q, index }: { q: Question; index?: number }) 
 					) : (
 						TYPE_LABEL[q.type]
 					)}
-					{result !== null && <PenMark ok={result} />}
+					{result !== null && <PenMark ok={result} still={!!solved && !again} />}
 				</span>
 				{index !== undefined && <span>{TYPE_LABEL[q.type]}</span>}
-				{live && last && result === null && (
+				{live && last && result === null && !solved && (
 					<span className={`quiz-last ${last.correct ? 'ok' : 'no'}`}>
 						이전에 풂: {last.correct ? '정답' : '오답'}({koDay(last.day)})
 					</span>

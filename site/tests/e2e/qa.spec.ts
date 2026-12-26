@@ -52,11 +52,19 @@ test('본문 중간 문제 상자의 이름이 서로 다르다', async ({ page 
 test('테마 이름이 잘리지 않는다', async ({ page }) => {
 	await page.setViewportSize({ width: 1440, height: 900 });
 	await page.goto('/ai/ch04/');
-	const room = await page.locator('starlight-theme-select select').first().evaluate((s: HTMLSelectElement) => {
+	await page.locator('.header .view-toggle').click();
+	const room = await page.locator('.header starlight-theme-select select').first().evaluate((s: HTMLSelectElement) => {
 		const c = getComputedStyle(s);
 		const ctx = document.createElement('canvas').getContext('2d')!;
 		ctx.font = c.font;
-		return s.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - Math.max(...[...s.options].map((o) => ctx.measureText(o.text).width));
+		return [...s.options].map((o) => {
+			s.value = o.value;
+			return s.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight) - ctx.measureText(o.text).width;
+		});
 	});
-	expect(room).toBeGreaterThanOrEqual(0);
+	// 어느 이름을 골라도 잘리지 않고, 이름과 화살표 사이가 벌어지지도 않는다
+	for (const r of room) {
+		expect(r).toBeGreaterThanOrEqual(-1);
+		expect(r).toBeLessThan(12);
+	}
 });

@@ -11,7 +11,7 @@ const onReview = Astro.url.pathname === '/review/';
 		<span aria-hidden="true">☰</span> 전체 메뉴
 	</button>
 	<Default />
-	<a class="header-review" href="/review/" aria-current={onReview ? 'page' : undefined}>오늘의 복습</a>
+	<a class="header-review" href="/review/" aria-label="오늘의 복습" aria-current={onReview ? 'page' : undefined}><span class="header-review-more">오늘의&nbsp;</span>복습</a>
 </div>
 
 <script>

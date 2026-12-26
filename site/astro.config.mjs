@@ -10,7 +10,8 @@ import { unified } from '@astrojs/markdown-remark';
 import { loadEnv } from 'vite';
 import cspInlineHashes from './scripts/csp-inline-hashes.mjs';
 import { resolveSite } from './scripts/site-url.mjs';
-import { subjectLabel, subjectsFromEnv } from './scripts/subjects.mjs';
+import { publishedChapters, subjectLabel, subjectsFromEnv } from './scripts/subjects.mjs';
+import { courseOf } from './src/data/course.ts';
 
 // .env의 Supabase 주소를 CSP connect-src에 넣는다(없으면 기기 저장만 하므로 추가 출처 없음)
 const { PUBLIC_SUPABASE_URL: supabaseUrl = '' } = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), 'PUBLIC_');
@@ -24,10 +25,24 @@ const site = resolveSite(process.env);
 // 빌드하는 과목: sync-content와 같은 규칙(EDU_SUBJECT, 없으면 subjects.mjs 목록 중 content/<과목>이 있는 것).
 // 사이드바의 과목 묶음과 서비스 워커가 미리 저장할 과목 홈을 여기서 정한다.
 const subjectIds = subjectsFromEnv().ids;
+// 학습 지도(src/data/course.ts)가 있는 과목은 과목 홈처럼 부로 묶는다. 읽는 장이 든 부만 펼쳐진다.
+function chapterItems(id) {
+	const course = courseOf(id);
+	if (!course) return [{ autogenerate: { directory: id } }];
+	const live = publishedChapters(id).map((ch) => Number(ch.slice(2)));
+	const link = (n) => ({ slug: `${id}/ch${String(n).padStart(2, '0')}` });
+	const grouped = new Set(course.parts.flatMap((p) => p.chapters));
+	return [
+		...course.parts
+			.map((p) => ({ label: p.name, collapsed: true, items: p.chapters.filter((n) => live.includes(n)).map(link) }))
+			.filter((p) => p.items.length),
+		...live.filter((n) => !grouped.has(n)).map(link),
+	];
+}
 const subjectGroups = subjectIds.map((id) => ({
 	label: subjectLabel(id),
 	collapsed: true, // 장이 100개가 넘는다. 지금 읽는 과목만 펼쳐진다
-	items: [{ label: '과목 홈', link: `/${id}/` }, { autogenerate: { directory: id } }],
+	items: [{ label: '과목 홈', link: `/${id}/` }, ...chapterItems(id)],
 }));
 
 export default defineConfig({

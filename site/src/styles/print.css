@@ -25,3 +25,5 @@ img { max-width: 100%; }
 .print-help { background: #fff7d6; padding: 0.6rem 0.8rem; border-radius: 4px; }
 @media print { .print-help { display: none; } }
 .sl-anchor-link { display: none !important; }
+/* 종이에서는 누를 수 없으니 참고 자료 목록의 링크 뒤에 주소를 적는다 */
+li > a[href^='http']::after, li > p > a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 8.5pt; color: #555; }

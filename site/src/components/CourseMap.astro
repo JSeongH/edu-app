@@ -20,8 +20,9 @@ const chapters = parts
 ---
 
 <div class="course-map not-content">
-	{subject !== 'ai' && blurbOf(subject) && <p class="course-intro">{blurbOf(subject)}</p>}
+	{/* 이어볼 장이 먼저, 소개는 그 아래(휴대폰에서 소개를 지나지 않고 바로 이어 읽게) */}
 	<ProgressMarks client:idle chapters={chapters} />
+	<div class="course-intro"><slot>{blurbOf(subject) && <p>{blurbOf(subject)}</p>}</slot></div>
 	{
 		parts.map((p) => (
 			<section>

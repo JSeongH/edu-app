@@ -6,7 +6,7 @@ import { currentRevs } from '../lib/quiz';
 import { resumeFrom, type Resume } from '../lib/resume';
 import { computeStates, dueIds, koDay, nextDue } from '../lib/srs';
 import { attempts, CHANGED, lastPage, progress } from '../lib/store';
-import { subjectOfKey } from '../lib/subject';
+import { parseKey, subjectOfKey } from '../lib/subject';
 
 // 빌드에 올라간 과목(src/lib/catalog.ts의 builtSubjects에서 필요한 것만)
 export interface DashSubject {
@@ -34,6 +34,7 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 	const [later, setLater] = useState<ReturnType<typeof nextDue>>(null);
 	const [due, setDue] = useState<Count>(() => Object.create(null));
 	const [done, setDone] = useState<Count>(() => Object.create(null));
+	const [reading, setReading] = useState<Count>(() => Object.create(null)); // 과목 → 읽는 중인 장 번호
 	const [solved, setSolved] = useState(false);
 
 	useEffect(() => {
@@ -45,6 +46,13 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 			const states = computeStates(all, currentRevs());
 			setDue(countBy(dueIds(states)));
 			setLater(nextDue(new Map([...states].filter(([k]) => subjects.some((s) => s.id === subjectOfKey(k))))));
+			// 과목마다 가장 최근에 본, 아직 안 끝난 장
+			const open: Count = Object.create(null);
+			for (const p of prog.filter((p) => !p.completed).sort((a, b) => (a.updatedAt < b.updatedAt ? -1 : 1))) {
+				const k = parseKey(p.pageId);
+				if (k) open[k.subject] = Number(k.local.slice(2));
+			}
+			setReading(open);
 			setDone(countBy(prog.filter((p) => p.completed).map((p) => p.pageId)));
 		}
 		load();
@@ -125,6 +133,7 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 								<span className="subject-blurb">{s.blurb}</span>
 								<span className="subject-side">
 									{n > 0 && <progress className="edu-progress" max={s.chapters.length} value={n} aria-label={`${s.label} 완료한 장 비율`} />}
+									{reading[s.id] !== undefined && <span className="subject-reading">{reading[s.id]}장 읽는 중</span>}
 									{d > 0 && <span className="subject-due">오늘 복습 {d}문항</span>}
 								</span>
 							</a>

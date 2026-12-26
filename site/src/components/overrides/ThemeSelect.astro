@@ -1,20 +1,46 @@
 ---
-// 테마 선택 옆에 글자 크기(4단계)를 붙인다. 값은 이 기기에만 저장한다.
+// 글자 크기(4단계)와 테마를 '보기 설정' 하나로 묶는다. 값은 이 기기에만 저장한다.
+// 머리글과 휴대폰 메뉴에 한 번씩 그려진다. 머리글에서만 버튼으로 펼친다(custom.css .view-settings).
 import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 ---
 
 <!-- 오른쪽 목차 열기·닫기(72rem 이상. 그보다 좁으면 본문 위 목차 펼침 메뉴를 쓴다) -->
 <button type="button" class="panel-toggle" data-panel="right" aria-controls="starlight__on-this-page" aria-expanded="false">이 장 목차</button>
-<div class="font-size" role="group" aria-label="글자 크기">
-	<!-- 화면 글자가 접근성 이름에 그대로 들어가게 aria-label 대신 숨김 글자를 붙인다(WCAG 2.5.3) -->
-	<button type="button" data-step="-1">가−<span class="sr-only"> 글자 작게</span></button>
-	<button type="button" data-step="1">가+<span class="sr-only"> 글자 크게</span></button>
+<div class="view-settings">
+	<button type="button" class="view-toggle" aria-expanded="false">보기 설정</button>
+	<div class="view-panel">
+		<span class="view-label" aria-hidden="true">글자 크기</span>
+		<div class="font-size" role="group" aria-label="글자 크기">
+			<!-- 화면 글자가 접근성 이름에 그대로 들어가게 aria-label 대신 숨김 글자를 붙인다(WCAG 2.5.3) -->
+			<button type="button" data-step="-1">가−<span class="sr-only"> 글자 작게</span></button>
+			<button type="button" data-step="1">가+<span class="sr-only"> 글자 크게</span></button>
+		</div>
+		<span class="view-label" aria-hidden="true">테마</span>
+		<Default />
+	</div>
 </div>
-<Default />
 
 <script>
 	import { bindPanelToggles } from '../../lib/panels';
 	bindPanelToggles();
+
+	// 보기 설정: 바깥을 누르거나 Esc를 누르거나 초점이 나가면 닫는다
+	for (const box of document.querySelectorAll<HTMLElement>('.view-settings')) {
+		const btn = box.querySelector<HTMLButtonElement>('.view-toggle')!;
+		const open = (on: boolean) => btn.setAttribute('aria-expanded', String(on));
+		btn.addEventListener('click', () => open(btn.getAttribute('aria-expanded') !== 'true'));
+		document.addEventListener('pointerdown', (e) => {
+			if (!box.contains(e.target as Node)) open(false);
+		});
+		box.addEventListener('focusout', (e) => {
+			if (e.relatedTarget && !box.contains(e.relatedTarget as Node)) open(false);
+		});
+		box.addEventListener('keydown', (e) => {
+			if (e.key !== 'Escape' || btn.getAttribute('aria-expanded') !== 'true') return;
+			open(false);
+			btn.focus();
+		});
+	}
 
 	const root = document.documentElement;
 	// 가장 작거나 가장 큰 단계에서는 해당 버튼을 끄고, 현재 단계를 버튼 이름에 알린다

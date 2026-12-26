@@ -1,7 +1,7 @@
 // 오늘 복습할 문항, 오늘 푼 문제, 오답노트. 문항마다 어느 장인지 보이고 그 장으로 간다.
 // 상태는 기록 키(q.key, src/lib/subject.ts)로 센다. 과목이 여럿이면 과목 고르기가 보이고 장 표시에 과목 이름이 붙는다.
 import { useEffect, useState } from 'react';
-import QuizItem from './QuizItem';
+import QuizItem, { type Solved } from './QuizItem';
 import { allQuestions as everyQuestion, currentRevs, type Question } from '../lib/quiz';
 import { computeStates, dueIds, effectiveTime, koDay, nextDue, seoulDay, type Attempt, type QState } from '../lib/srs';
 import { resumeFrom, type Resume } from '../lib/resume';
@@ -18,7 +18,7 @@ export interface ReviewSubject {
 }
 
 // 오늘(서울 날짜) 푼 문항의 마지막 결과. 같은 문항을 여러 번 풀었으면 가장 늦은 것 하나만
-type DoneToday = { correct: boolean };
+type DoneToday = Solved;
 
 export default function ReviewQueue({ subjects }: { subjects: ReviewSubject[] }) {
 	const [ready, setReady] = useState(false);
@@ -158,7 +158,8 @@ export default function ReviewQueue({ subjects }: { subjects: ReviewSubject[] })
 				)
 			) : (
 				shown.map((q, i) => (
-					<div key={q.key}>
+					// 탭마다 따로 그린다. 오늘 푼 문항은 내 답과 해설부터 보이고, 오답노트는 다시 풀도록 비워 둔다
+					<div key={`${tab} ${q.key}`}>
 						<ChapterLink q={q} subjects={subjects} withSubject={multi} />
 						{tab === 'done' && (
 							<p className={`review-done ${done.get(q.key)?.correct ? 'ok' : 'no'}`}>
@@ -169,7 +170,7 @@ export default function ReviewQueue({ subjects }: { subjects: ReviewSubject[] })
 						{tab === 'wrong' && !states.get(q.key)?.wrongNote && (
 							<p className="review-left">맞혀서 오답노트에서 빠졌다. 다음에 오답노트를 열면 목록에 없다.</p>
 						)}
-						<QuizItem q={q} index={i} />
+						<QuizItem q={q} index={i} solved={tab === 'wrong' ? undefined : done.get(q.key)} />
 					</div>
 				))
 			)}
@@ -206,7 +207,7 @@ function doneToday(all: Attempt[], revs: Map<string, number>) {
 		const t = effectiveTime(a, now);
 		if (seoulDay(t) !== day) continue;
 		const o = m.get(a.questionId);
-		if (!o || t >= o.t) m.set(a.questionId, { correct: a.correct, t });
+		if (!o || t >= o.t) m.set(a.questionId, { correct: a.correct, answer: a.answer, t });
 	}
 	return m;
 }
