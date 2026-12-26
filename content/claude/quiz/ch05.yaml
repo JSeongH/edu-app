@@ -1,31 +1,31 @@
 - id: ch05-i01
-  rev: 1
+  rev: 3
   placement: inline
   section: '5-1'
   objective: 1
   type: mcq
   prompt: "유명한 개발자의 설정 묶음을 발견했다. 훅 12개와 스킬 30개가 들어 있다. 지금 불편한 점은 없다. 어떻게 하는가?"
   choices:
-    - "나중에 필요할 수 있으니 모두 설치한다"
-    - "훅만 모두 설치한다"
+    - "나중에 필요할 수 있으니 지금 모두 설치해 둔다"
+    - "스킬은 빼고 자동으로 도는 훅만 모두 설치한다"
     - "설치하지 않고, 불편이 생기면 그에 맞는 것만 살펴본다"
   answer: 2
   explanation: |-
     푸는 문제가 없으면 관리할 것만 늘어난다.
-    오답 해설: 스킬 30개는 이름과 설명만으로도 매 요청에 실리고, 이유를 모르는 훅은 엉뚱할 때 작업을 막을 수 있다.
+    오답 해설: 보통의 스킬은 쓰지 않아도 이름과 설명이 매 요청에 실리고, 이유를 모르는 훅은 엉뚱할 때 작업을 막을 수 있다.
   source:
     quote: "불편이 생기기 전에 미리 깔지 않는다."
 - id: ch05-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: '5-6'
   objective: 3
   type: mcq
   prompt: "`CLAUDE.md`에 “고객 정보 폴더를 읽지 말 것”이라고 적었다. 이 규칙은 단 한 번도 어기면 안 된다. 먼저 할 일은 무엇인가?"
   choices:
-    - "그 줄을 대문자와 느낌표로 강조한다"
+    - "그 줄을 맨 위로 옮기고 느낌표로 강조한다"
     - "거부 규칙으로 옮기고, 막지 못하는 길도 따로 살핀다"
-    - "같은 줄을 세 번 적는다"
+    - "같은 규칙을 표현만 바꿔 세 곳에 적는다"
   answer: 1
   explanation: |-
     지침은 부탁이다. 예외가 없어야 하면 Claude Code가 적용하는 규칙으로 옮긴다.
@@ -58,15 +58,15 @@
   source:
     quote: "같은 절차를 세 번째 붙여 넣고 있다"
 - id: ch05-e02
-  rev: 1
+  rev: 2
   placement: end
   section: '5-2'
   objective: 2
   type: mcq
   prompt: "`CLAUDE.md`에 적기에 가장 알맞은 것은 무엇인가?"
   choices:
-    - "모든 폴더와 파일의 이름"
-    - "“항상 최고의 코드를 작성할 것”"
+    - "모든 폴더와 파일의 이름을 정리한 목록"
+    - "“항상 최고 수준의 코드를 작성할 것”이라는 다짐"
     - "날짜 라이브러리를 추가하지 않기로 한 팀의 결정"
   answer: 2
   explanation: |-
@@ -97,22 +97,22 @@
   source:
     quote: "`.claude/skills/이름/SKILL.md`에 두면"
 - id: ch05-e05
-  rev: 1
+  rev: 2
   placement: end
   section: '5-3'
   objective: 3
   type: mcq
-  prompt: "실제 서버에 배포하는 스킬을 만들었다. Claude가 스스로 시작하지 못하게 하려면 어떻게 하는가?"
+  prompt: "배포 스킬 `deploy`에 `disable-model-invocation: true`를 넣었다. 다음 중 이 스킬이 실행될 수 있는 경우는 무엇인가?"
   choices:
-    - "설명을 아주 짧게 쓴다"
-    - "`disable-model-invocation: true`를 넣는다"
-    - "스킬 이름을 외우기 어렵게 짓는다"
+    - "Claude가 코드를 읽고 배포할 때가 됐다고 스스로 판단했다"
+    - "내가 “확인했으니 /deploy 로 진행해 줘”라고 보냈다"
+    - "내가 “코드가 이제 다 된 것 같아”라고만 보냈다"
   answer: 1
   explanation: |-
-    이 값을 넣으면 내가 직접 입력할 때만 실행된다.
-    오답 해설: 설명이나 이름을 바꿔도 Claude가 부를 수 있다는 사실은 그대로다.
+    문장 중간에 `/deploy`를 따로 떼어 써도 그 메시지에서는 실행을 허락한 것이 된다.
+    오답 해설: 이 설정을 넣으면 Claude가 스스로 시작하지 못한다. `/deploy`를 쓰지 않은 말도 허락이 되지 않는다.
   source:
-    quote: "그러면 Claude가 스스로 시작하지 못하고 내가 `/이름`을 입력할 때만 실행된다."
+    quote: "문장 중간에 `/이름`을 써도 그 메시지에서는 실행을 허락한 것이 된다는 점이다."
 - id: ch05-e06
   rev: 1
   placement: end
@@ -125,12 +125,12 @@
   source:
     quote: "주 대화가 짧아지는 것과 전체 사용량이 줄어드는 것은 다르다."
 - id: ch05-e07
-  rev: 1
+  rev: 2
   placement: end
   section: '5-5'
   objective: 1
   type: mcq
-  prompt: "GitHub 이슈를 읽게 하고 싶다. 공식 명령줄 도구 `gh`가 이미 설치되고 로그인되어 있다. 먼저 해 볼 방법은 무엇인가?"
+  prompt: "GitHub 이슈를 읽게 하고 싶다. 공식 명령줄 도구 `gh`가 이미 설치되어 있고, 로그인된 계정으로 이 저장소의 이슈를 읽을 수 있다. 앞으로도 자주 읽을 예정이다. 먼저 해 볼 방법은 무엇인가?"
   choices:
     - "GitHub용 MCP 서버를 새로 연결한다"
     - "이슈를 하나씩 복사해 붙여 넣는다"
@@ -143,12 +143,12 @@
   source:
     quote: "그 도구를 쓰게 하는 편이 대개 간단하고 컨텍스트도 덜 쓴다."
 - id: ch05-e08
-  rev: 1
+  rev: 2
   placement: end
   section: '5-6'
   objective: 3
   type: mcq
-  prompt: "“파일을 고친 뒤에는 예외 없이 서식 도구를 실행한다”를 가장 확실하게 적용하는 방법은 무엇인가?"
+  prompt: "“Claude가 편집 도구로 파일을 고친 뒤에는 예외 없이 서식 도구를 실행한다”를 가장 확실하게 적용하는 방법은 무엇인가?"
   choices:
     - "훅"
     - "`CLAUDE.md`에 적기"

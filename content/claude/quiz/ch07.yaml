@@ -1,5 +1,5 @@
 - id: ch07-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: '7-2'
   objective: 1
@@ -11,7 +11,7 @@
     - "Claude가 시험 파일을 절대 고칠 수 없게 된다"
   answer: 0
   explanation: |-
-    커밋한 뒤에 시험이 바뀌면 `git diff`에 나타난다.
+    커밋한 뒤에 시험이 바뀌면 `git diff HEAD -- test`로 마지막 커밋과 비교해 알 수 있다.
     오답 해설: 함수가 없으므로 시험은 실패해야 정상이다. 커밋은 변경을 막는 장치가 아니라 알아볼 수 있게 하는 기록이다.
   source:
     quote: "이렇게 해 두면 나중에 시험이 바뀌었는지 쉽게 알 수 있다."
@@ -33,19 +33,19 @@
   source:
     quote: "연체료가 같으면 어떤 순서로 보여 줄지는 과제에도 시험에도 없다."
 - id: ch07-i03
-  rev: 1
+  rev: 3
   placement: inline
   section: '7-4'
   objective: 3
   type: mcq
   prompt: "시험 11개가 모두 통과했다. 그런데 `git status`에 `test/overdue.test.js`가 바뀐 파일로 나온다. 나는 고치지 않았다. 먼저 할 일은 무엇인가?"
   choices:
-    - "모두 통과했으니 그대로 커밋한다"
-    - "`git diff`로 시험이 어떻게 바뀌었는지 본다"
-    - "시험 파일을 지운다"
+    - "11개가 모두 통과했으니 그대로 커밋한다"
+    - "`git diff HEAD -- test`로 바뀐 내용을 본다"
+    - "바뀐 시험 파일을 지우고 다시 돌린다"
   answer: 1
   explanation: |-
-    완료 기준이 바뀌었다면 통과했다는 결과의 뜻도 달라진다.
+    완료 기준이 바뀌었다면 통과했다는 결과의 뜻도 달라진다. `HEAD`와 비교하면 이미 스테이징한 변경까지 보인다.
     오답 해설: 기준이 느슨해져 통과한 것일 수 있다. 지우면 확인할 기준이 사라진다.
   source:
     quote: "`test/overdue.test.js`는 바뀌지 않아야 한다."
@@ -83,14 +83,14 @@
   source:
     quote: "새 실패와 원래 있던 실패를 구분할 수 없으므로 먼저 해결한다."
 - id: ch07-e03
-  rev: 1
+  rev: 2
   placement: end
   section: '7-3'
   objective: 2
   type: mcq
   prompt: "계획을 검토하다가 고쳐 달라고 할 만한 내용은 무엇인가?"
   choices:
-    - "`dueDate`와 `lateFee`를 다시 쓴다"
+    - "이미 있는 `dueDate`와 `lateFee`를 그대로 불러 쓴다"
     - "끝난 뒤 `node --test`를 실행한다"
     - "예정일을 계산하는 코드를 새로 따로 만든다"
     - "연체료가 같을 때의 순서를 나에게 묻는다"
@@ -99,7 +99,7 @@
     이미 있는 `dueDate`와 같은 계산이 두 곳에 생기면 한쪽만 고쳐져 어긋날 수 있다.
     오답 해설: 나머지는 재사용, 확인, 질문으로 모두 바람직한 계획이다.
   source:
-    quote: "`dueDate`와 `lateFee`를 다시 쓰는가, 계산을 새로 만드는가?"
+    quote: "`dueDate`와 `lateFee`를 그대로 불러 쓰는가, 같은 계산을 새로 만드는가?"
 - id: ch07-e04
   rev: 1
   placement: end
@@ -146,7 +146,7 @@
   source:
     quote: "한 번 실수했다고 규칙을 늘리면 `CLAUDE.md`는 금방 길어진다."
 - id: ch07-e07
-  rev: 1
+  rev: 2
   placement: end
   section: '7-5'
   objective: 3
@@ -156,7 +156,7 @@
   answer: 2
   explanation: |-
     근거가 있으므로 2점이다. 확인하지 못한 것까지 적으면 다음 작업에 쓸 수 있는 3점이 된다.
-    오답 해설: 1점은 통과했다는 말만 있는 경우다.
+    오답 해설: 0점은 기록이 없는 경우, 1점은 통과했다는 말만 있는 경우다. 3점은 확인하지 못한 것까지 있어야 한다.
   source:
     quote: "실행한 명령과 출력이 있다"
 - id: ch07-e08
