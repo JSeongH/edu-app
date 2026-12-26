@@ -1,174 +1,127 @@
-/* The desk ends at the chapter title. Reading surfaces stay matte. */
+/* 화면 다듬기. 색은 custom.css의 삼색 볼펜·형광펜을 그대로 쓰고, 사진 배경과 장식 선은 쓰지 않는다.
+   과목 색(--edge)은 목차의 지금 위치와 과목 홈의 읽는 중 표시 두 곳에만 쓴다 */
 @media screen {
-	:root[data-theme='light'] body {
-		--sl-color-bg: #fffcf7;
-		--sl-color-bg-nav: #fffaf2;
-		--sl-color-bg-sidebar: #fbf6ee;
-		--sl-color-text: #38332e;
-		--sl-color-white: #201e1b;
-		--sl-color-gray-2: #443e38;
-		--sl-color-gray-3: #61594f;
-		--sl-color-gray-5: #e3dbcf;
-		--sl-color-gray-6: #f4eee5;
-		--sl-color-gray-7: #faf6ef;
-		--sl-color-text-accent: #104aa8;
-		--edu-rule: #e2d8ca;
-		--edu-note: #f6efe3;
-		--paper: #fffefa;
-		--desk: #fbe5cc url('/lab/desk.webp') center top / 100% 155% no-repeat;
-	}
-	:root[data-theme='dark'] body {
-		--paper: #222a35;
-		--desk: #293446;
-	}
-	:root[data-theme='dark'] .lab {
-		background-color:#293446;
-		background-blend-mode:multiply;
-		color:var(--sl-color-white);
-	}
-	:root[data-theme='dark'] .lab-controls :is(output, button:not(.lab-action,[aria-pressed='true'])) { color:#201e1b; }
-	:root[data-theme='dark'] .lab-tree span[data-visited='false'] { color:#201e1b; }
-	:root[data-theme='dark'] .lab :focus-visible { outline-color:#a9c6ff; }
-	:root[data-theme='dark'] .lab-item:focus-visible { outline:none; }
 	body {
 		--ink: var(--sl-color-text-accent);
-		--edge: #3262af;
-		--round: .85rem;
+		--edge: var(--sl-color-text-accent);
+		--round: .5rem;
+		--paper: var(--sl-color-bg);
 	}
-	body:has([data-course="ai"]) { --edge: #8661b5; }
-	body:has([data-course="js"]) { --edge: #c37b0b; }
-	body:has([data-course="claude"]) { --edge: #c55e44; }
-	body:has([data-course="dsa"]) { --edge: #528134; }
-	body:has([data-course="terminal-git"]) { --edge: #b96821; }
-	.course-map .tree-note { border-color:var(--edge); }
-	header.header { border-bottom-color:var(--edu-rule); }
-	header.header :is(.panel-toggle,.view-toggle,site-search button) {
-		border-radius:.55rem;
-		background:var(--paper);
-		min-height:2.35rem;
+	body:has([data-course="ai"]) { --edge: #7a52b3; }
+	body:has([data-course="js"]) { --edge: #a86a00; }
+	body:has([data-course="c"]) { --edge: #1d4faf; }
+	body:has([data-course="claude"]) { --edge: #b8513a; }
+	body:has([data-course="dsa"]) { --edge: #3f7a2a; }
+	body:has([data-course="terminal-git"]) { --edge: #a85a17; }
+	:root[data-theme='dark'] body:has([data-course]) { --edge: var(--sl-color-text-accent); }
+
+	/* 머리글: 검색창이 어느 페이지에서나 같은 자리에 있게 가운데 칸 폭을 고정한다 */
+	@media (min-width: 50rem) {
+		header.header > div.header { grid-template-columns: minmax(max-content, 1fr) minmax(14rem, 22rem) minmax(max-content, 1fr); }
+		header.header > div.header > :last-child { justify-self: end; }
+		body .title-with-toggle .site-title { gap: .5rem; }
+		.title-with-toggle .site-title::before { content: url('/favicon.svg'); width: 1.5rem; height: 1.5rem; }
 	}
-	@media (min-width:50rem) {
-		body .title-with-toggle .site-title { font-size:1.35rem; gap:.55rem; }
-		.title-with-toggle .site-title::before { content:url('/favicon.svg'); width:1.6rem; height:1.6rem; }
-	}
-	.sidebar-content a, starlight-toc a { border-radius:.45rem; }
-	starlight-toc a { line-height:1.5; padding-block:.32rem; }
+	header.header :is(.panel-toggle, .view-toggle, site-search button) { border-radius: var(--round); min-height: 2.25rem; }
+
+	/* 목차: 지금 읽는 절만 표시한다 */
+	.sidebar-content a, starlight-toc a { border-radius: .4rem; }
+	starlight-toc a { line-height: 1.5; padding-block: .3rem; }
 	starlight-toc a[aria-current='true'] {
-		box-shadow:inset 3px 0 var(--edge);
-		background:color-mix(in srgb,var(--edge) 10%,var(--sl-color-bg));
-		font-weight:700;
+		box-shadow: inset 3px 0 var(--edge);
+		background: color-mix(in srgb, var(--edge) 9%, transparent);
+		color: var(--sl-color-white);
 	}
-	.right-sidebar { background:var(--sl-color-bg-sidebar); }
-	.content-panel:has(.chapter-cover,.sl-container > h1) {
-		background:var(--desk);
-		padding-block:clamp(1.35rem,3vw,2.4rem);
+
+	/* 장 첫머리: 과목·장, 제목, 시간, 확인 문제로 가는 버튼. 바탕은 본문과 같다 */
+	.content-panel:has(.chapter-cover) { padding-block: 2rem 1.5rem; }
+	.content-panel:has(.chapter-cover) + .content-panel { border-color: var(--edu-rule); }
+	.chapter-cover { display: grid; gap: 1rem; }
+	.chapter-cover h1 { margin: .4rem 0 .35rem; font-size: var(--sl-text-h1); line-height: 1.3; }
+	.chapter-cover .chapter-crumb { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-weight: 600; color: var(--sl-color-gray-2); }
+	.chapter-crumb a { padding: .15rem .6rem; border: 1px solid var(--edu-rule); border-radius: 999px; text-decoration: none; color: var(--ink); }
+	.chapter-crumb a:hover { border-color: var(--ink); }
+	.chapter-time { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+	.chapter-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+	.chapter-tools .chapter-meta { margin: 0; gap: .4rem 1rem; }
+	.chapter-tools a.edu-btn { font-size: var(--sl-text-sm); border-radius: var(--round); }
+
+	/* 버튼 모서리를 한 가지로 */
+	main :is(.edu-btn, .quiz button, .account button, .review-filter select) { border-radius: var(--round); }
+	main .sl-markdown-content { line-height: 1.8; }
+
+	/* 표: 칸 여백을 넉넉히, 머리줄만 옅은 바탕 */
+	main .sl-markdown-content table { border: 1px solid var(--edu-rule); border-radius: var(--round); width: fit-content; max-width: 100%; }
+	main .sl-markdown-content table :is(th, td) { padding: .65rem .9rem; border-bottom: 1px solid var(--edu-rule); line-height: 1.6; vertical-align: top; }
+	main .sl-markdown-content table th { background: var(--edu-note); color: var(--sl-color-white); }
+	main .sl-markdown-content tbody tr:last-child td { border-bottom: 0; }
+	@media (max-width: 35rem) {
+		main .sl-markdown-content table :is(th, td) { padding: .55rem .6rem; }
+		main .sl-markdown-content table td:first-child { min-width: 6.2rem; }
 	}
-	.content-panel:has(.chapter-cover) + .content-panel { border-color:var(--edu-rule); }
-	.chapter-cover {
-		display:grid;
-		grid-template-columns:minmax(0,1fr) auto;
-		align-items:center;
-		gap:1rem;
-		word-break:keep-all;
-		overflow-wrap:anywhere;
+	.sl-markdown-content :not(pre) > code { border-radius: .3rem; padding: .1em .32em; }
+	.sl-markdown-content .expressive-code { --ec-brdRad: var(--round); }
+	.sl-markdown-content .js-trace { border-radius: var(--round); }
+
+	/* 퀴즈: 보기마다 칸을 두고, 고른 보기는 번호를 채우고 칸에 바탕을 깐다 */
+	.sl-markdown-content .inline-quiz, .chapter-quiz .quiz, .review .quiz { border-radius: var(--round); }
+	.inline-quiz .inline-quiz-title { font-size: var(--sl-text-lg); }
+	.quiz .quiz-choices { gap: .4rem; }
+	.quiz .quiz-choice { align-items: center; margin: 0; border: 1px solid var(--edu-rule); border-radius: var(--round); padding: .55rem .65rem; background: var(--sl-color-bg); }
+	.quiz-choices:not(:disabled) .quiz-choice:has(input:checked) { border-color: var(--ink); background: var(--sl-color-accent-low); }
+	.quiz-choice span p { margin: 0; }
+	.choice-status { display: block; font-size: var(--sl-text-xs); color: var(--edu-ok); }
+	.is-wrong .choice-status { color: var(--edu-no); }
+	/* 아직 고르지 않았을 때의 채점 버튼은 눌리지 않는다는 것이 보이게 회색 바탕 */
+	.quiz button:disabled { background: var(--sl-color-gray-6); border-color: transparent; color: var(--sl-color-gray-3); }
+
+	.pagination-links a { border-radius: var(--round); }
+
+	/* 첫 화면·설정: 같은 단계 제목은 같은 크기 */
+	.sl-markdown-content:has(.home, .account) h2 { font-size: var(--sl-text-h3); }
+	.account-card h2 { font-size: var(--sl-text-h3); }
+	.home .subject-list, .course-map > section > ol { border: 1px solid var(--edu-rule); border-radius: var(--round); }
+	.home .subject-list li:first-child, .course-map > section > ol > li:first-child { border-top: 0; }
+	.home .subject-list li:last-child { border-bottom: 0; }
+	.home .subject-row { padding: .9rem 1rem; }
+	.course-map > section > ol > li > a, .course-map > section > ol > li.ch-off { padding: .7rem 1rem; }
+	.course-map .ch-mark:not(:empty) { margin-inline-end: .9rem; }
+	.course-map li.is-reading { background: color-mix(in srgb, var(--edge) 9%, transparent); }
+	.home .subject-row:hover { background: var(--edu-note); }
+
+	/* 복습 탭: 고른 탭만 채운다 */
+	.review .review-tabs { gap: .3rem; padding: .3rem; border-radius: var(--round); background: var(--edu-note); border: 0; }
+	.review .review-tabs button { flex: 1 1 auto; margin: 0; padding: .4rem .6rem; border: 0; border-radius: .4rem; }
+	.review .review-tabs button[aria-pressed='true'] { background: var(--ink); color: var(--sl-color-black); }
+
+	/* 휴대폰에서도 그림이 웬만하면 한 화면에 들어오게 최소 폭을 줄인다(그보다 좁으면 옆으로 민다) */
+	.edu-figure img { min-width: 26rem; }
+
+	/* 과목 홈 맨 아래 체험 */
+	.course-demo { margin: 2.5rem 0 0; padding: 1.25rem; border: 1px solid var(--edu-rule); border-radius: var(--round); }
+	.course-demo h2 { margin: 0 0 .35rem; }
+	.course-demo > p { margin: 0 0 1rem; color: var(--sl-color-gray-2); }
+	.demo-controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+	.demo-controls > * { max-width: 100%; }
+	.demo-controls output, .demo-controls pre { flex-basis: 100%; margin: 0; padding: .7rem .9rem; border-radius: var(--round); background: var(--edu-note); color: var(--sl-color-white); font-weight: 600; }
+	.demo-controls pre { font-weight: 400; white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--sl-text-code); }
+	.demo-controls label { display: grid; gap: .3rem; font-weight: 600; }
+	.demo-controls input[type='range'] { width: min(16rem, 70vw); min-height: 44px; accent-color: var(--sl-color-accent); }
+	.demo-label { flex-basis: 100%; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+	.demo-controls button {
+		min-height: 44px; padding: 0 1rem; border-radius: var(--round); font: inherit; font-weight: 600; cursor: pointer;
+		border: 1px solid var(--sl-color-gray-4); background: var(--sl-color-bg); color: var(--sl-color-white);
 	}
-	.chapter-cover img {
-		width:clamp(6rem,11vw,9rem);
-		height:auto;
-		object-fit:contain;
-		filter:drop-shadow(.35rem .55rem .36rem #53341929);
-	}
-	.chapter-cover h1 { margin:.55rem 0; font-size:clamp(1.75rem,3.1vw,2.5rem); line-height:1.3; letter-spacing:-.04em; }
-	.chapter-cover .chapter-crumb { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; font-weight:700; color:var(--sl-color-white); }
-	.chapter-crumb a {
-		padding:.21rem .72rem;
-		border-radius:.45rem;
-		background:var(--paper);
-		box-shadow:inset 4px 0 var(--edge);
-		text-decoration:none;
-		color:var(--ink);
-	}
-	.chapter-crumb a:hover { text-decoration:underline; }
-	.chapter-time { margin:0; font-size:.94rem; color:var(--sl-color-gray-2); }
-	.chapter-tools { grid-column:1/-1; display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 1.25rem; }
-	.chapter-tools .chapter-meta { margin:0; font-weight:600; gap:.4rem 1rem; }
-	.chapter-tools a.edu-btn { font-size:.94rem; }
-	:root[data-theme='light'] .chapter-tools :is(.chapter-meta a,.save-badge) { color:#103872; }
-	:root[data-theme='light'] .chapter-tools .save-saved { color:#12503c; }
-	:root[data-theme='light'] .chapter-tools .save-error { color:#8b2015; }
-	@media (max-width:38rem) {
-		.chapter-cover { display:block; position:relative; }
-		.chapter-cover img { position:absolute; inset:0 0 auto auto; width:3rem; }
-		.chapter-cover:has(img) .chapter-crumb { padding-right:3.5rem; min-height:3rem; }
-		.chapter-tools { margin-top:1rem; }
-		.chapter-tools .chapter-meta { font-size:.82rem; }
-	}
-	main .edu-btn,main .quiz button,main .account button,main .review-filter select { border-radius:.55rem; }
-	main .sl-markdown-content { line-height:1.82; }
-	.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) { margin-block-start:2.8rem; }
-	.sl-markdown-content .sl-heading-wrapper h2,
-	.course-map > section > h2,.home > h2 {
-		border-inline-start:.27rem solid var(--edge);
-		padding-inline-start:.75rem;
-		letter-spacing:-.035em;
-	}
-	.sl-markdown-content .sl-heading-wrapper h3 { letter-spacing:-.025em; }
-	main .sl-markdown-content table {
-		border:1px solid var(--edu-rule);
-		border-radius:var(--round);
-		background:var(--paper);
-		width:fit-content;
-		max-width:100%;
-	}
-	main .sl-markdown-content table :is(th,td) {
-		padding:.7rem .9rem;
-		border-bottom:1px solid var(--edu-rule);
-		line-height:1.65;
-		vertical-align:top;
-	}
-	main .sl-markdown-content table th { background:var(--edu-note); color:var(--sl-color-white); }
-	main .sl-markdown-content tbody tr:last-child td { border-bottom:0; }
-	.sl-markdown-content :not(pre) > code { border-radius:.3rem; padding:.12em .34em; }
-	.sl-markdown-content .expressive-code { --ec-brdRad: .75rem; --ec-brdCol:var(--edu-rule); }
-	.sl-markdown-content .js-trace { border-radius:var(--round); background:var(--paper); border-top:3px solid var(--edge); }
-	.js-trace .js-trace-actions :is(button,select) { border-radius:.55rem; min-height:44px; }
-	.sl-markdown-content blockquote { border-color:var(--edge); background:var(--edu-note); padding:.85rem 1.2rem; }
-	@media(max-width:35rem) {
-		main .sl-markdown-content table :is(th,td) { padding:.58rem .6rem; }
-		main .sl-markdown-content table td:first-child { min-width:6.2rem; }
-	}
-	.home .home-next, .account .account-card, .sl-markdown-content .inline-quiz, .chapter-quiz .quiz, .review .quiz {
-		padding:clamp(.95rem,2vw,1.5rem);
-		background:var(--paper);
-		border:1px solid var(--edu-rule);
-		border-radius:var(--round);
-		margin-block:1.25rem;
-	}
-	.sl-markdown-content .inline-quiz { border-top:3px solid var(--edge); }
-	.inline-quiz .inline-quiz-title { font-size:1.15rem; }
-	.quiz .quiz-choices { gap:.4rem; }
-	.quiz .quiz-choice { margin:0; border:1px solid var(--edu-rule); border-radius:.6rem; padding:.65rem; }
-	.quiz-choices:not(:disabled) .quiz-choice:has(input:checked) { border-color:var(--ink); background:var(--sl-color-accent-low); }
-	.quiz-choice span p { margin:0; }
-	.choice-status { display:block; font-size:.85rem; color:var(--edu-ok); }
-	.is-wrong .choice-status { color:var(--edu-no); }
-	.quiz .quiz-feedback { padding:1rem; background:var(--edu-note); border-radius:.6rem; }
-	main .pagination-links a { border-radius:var(--round); background:var(--paper); }
-	main .pagination-links a:hover { background:var(--edu-note); }
-	.course-map > section > h2, .home > h2 { font-size:var(--sl-text-h3); margin-bottom:1rem; }
-	.course-map > section > ol, .home .subject-list {
-		border:1px solid var(--edu-rule); border-radius:var(--round);
-		background:var(--paper);
-	}
-	.course-map > section > ol > li:first-child, .home .subject-list li:first-child { border-top:0; }
-	.home .subject-list li:last-child { border-bottom:0; }
-	.course-map > section > ol > li > a,.course-map > section > ol > li.ch-off,.home .subject-row { padding:.9rem 1rem; border-radius:.6rem; }
-	.course-map .ch-mark:not(:empty) { margin-inline-end:.9rem; }
-	.course-map .ch-title { min-width:0; overflow-wrap:anywhere; }
-	.course-map li.is-reading { background:color-mix(in srgb,var(--edge) 9%,var(--paper)); border-radius:.65rem; }
-	.course-map .ch-num { background:var(--edu-note); padding:.15rem .4rem; border-radius:.4rem; font-variant-numeric:tabular-nums; font-weight:700; }
-	.home .subject-row:hover { background:color-mix(in srgb,var(--edge) 9%,var(--paper)); }
-	.review .review-tabs { gap:.3rem; padding:.3rem; border-radius:.7rem; background:var(--edu-note); border:0; }
-	.review .review-tabs button { flex:1 1 auto; margin:0; padding:.4rem .6rem; border:0; border-radius:.5rem; }
-	.review .review-tabs button[aria-pressed='true'] { background:var(--ink); color:var(--sl-color-black); }
+	/* 고른 것은 테두리와 바탕, 실행은 채운 파랑으로 구분한다 */
+	.demo-controls button[aria-pressed='true'] { border: 2px solid var(--ink); background: var(--sl-color-accent-low); }
+	.demo-controls button.demo-run { border-color: var(--ink); background: var(--ink); color: var(--sl-color-black); }
+	.demo-controls button.demo-reset { border-color: transparent; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+	.demo-controls button:disabled { background: var(--sl-color-gray-6); border-color: transparent; color: var(--sl-color-gray-3); cursor: default; }
+	.demo-controls button:focus-visible { outline: 2px solid var(--sl-color-accent); outline-offset: 2px; }
+	.demo-tree { flex-basis: 100%; width: min(100%, 22rem); height: auto; }
+	.demo-tree line { stroke: var(--sl-color-gray-4); stroke-width: 1.2; }
+	.demo-tree circle { fill: var(--sl-color-bg); stroke: var(--sl-color-gray-3); stroke-width: 1.2; }
+	.demo-tree text { fill: var(--sl-color-white); font-size: 7px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+	.demo-tree [data-visited='true'] circle { fill: var(--ink); stroke: var(--ink); }
+	.demo-tree [data-visited='true'] text { fill: var(--sl-color-black); }
 }

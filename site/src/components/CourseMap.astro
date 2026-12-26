@@ -4,8 +4,8 @@
 import { getCollection } from 'astro:content';
 import { blurbOf, courseOf } from '../data/course';
 import { chapterEntry, chapterHref, pageKey } from '../lib/subject';
-import { subjectLabel } from '../../scripts/subjects.mjs';
 import ProgressMarks from './ProgressMarks';
+import CourseDemo, { hasDemo } from './CourseDemo';
 
 const { subject = 'ai' } = Astro.props;
 const live = new Map(
@@ -22,7 +22,7 @@ const chapters = parts
 
 <div class="course-map not-content" data-course={subject}>
 	{/* 이어볼 장이 먼저, 소개는 그 아래(휴대폰에서 소개를 지나지 않고 바로 이어 읽게) */}
-	<ProgressMarks client:load chapters={chapters} subject={subject} name={subjectLabel(subject)} />
+	<ProgressMarks client:idle chapters={chapters} />
 	<div class="course-intro"><slot>{blurbOf(subject) && <p>{blurbOf(subject)}</p>}</slot></div>
 	{
 		parts.map((p) => (
@@ -51,4 +51,6 @@ const chapters = parts
 			</section>
 		))
 	}
+	{/* 장 목록 다음에 두는 짧은 체험. 목록을 밀어내지 않게 맨 아래에 둔다 */}
+	{hasDemo(subject) && <CourseDemo client:visible id={subject} />}
 </div>

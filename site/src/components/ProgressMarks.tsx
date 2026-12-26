@@ -2,8 +2,6 @@
 import { useEffect, useState } from 'react';
 import { openFrom, withPosition } from '../lib/resume';
 import { CHANGED, progress } from '../lib/store';
-import CourseLab from './CourseLab';
-import { hasLab } from '../lib/lab';
 
 // 웹에 올라간 장, 학습 지도 순서대로. key는 진도 키(src/lib/subject.ts의 pageKey)
 export interface LiveChapter {
@@ -13,7 +11,7 @@ export interface LiveChapter {
 	title: string;
 }
 
-export default function ProgressMarks({ chapters, subject, name }: { chapters: LiveChapter[]; subject: string; name: string }) {
+export default function ProgressMarks({ chapters }: { chapters: LiveChapter[] }) {
 	const [done, setDone] = useState(0);
 	const [next, setNext] = useState<{ chapter: LiveChapter; reading: boolean } | null>(null);
 
@@ -44,20 +42,14 @@ export default function ProgressMarks({ chapters, subject, name }: { chapters: L
 	const target = next?.chapter ?? chapters[0];
 	if (!target) return null;
 	const finished = done === chapters.length;
-	const label = finished ? '복습하러 가기' : next?.reading ? '이어서 읽기' : next ? '다음 장 읽기' : '첫 장 열기';
-	const href = finished ? '/review/' : target.href;
-	if (hasLab(subject)) {
-		return <CourseLab id={subject} name={name} count={chapters.length} done={done}
-			href={href} label={label} chapter={finished ? '모든 장을 마쳤다' : `${target.num}장 ${target.title}`} />;
-	}
 	return (
 		<div className="course-next">
 			<p>
 				<strong>{finished ? '모든 장을 마쳤다' : `${target.num}장 ${target.title}`}</strong>
 				<span>{done > 0 ? `${chapters.length}장 중 ${done}장 완료` : `모두 ${chapters.length}장`}</span>
 			</p>
-			<a className="edu-btn" href={href}>
-				{label}
+			<a className="edu-btn" href={finished ? '/review/' : target.href}>
+				{finished ? '복습하러 가기' : next?.reading ? '이어서 읽기' : next ? '다음 장 읽기' : '첫 장 열기'}
 			</a>
 		</div>
 	);
