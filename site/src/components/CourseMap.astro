@@ -52,5 +52,6 @@ const chapters = parts
 		))
 	}
 	{/* 장 목록 다음에 두는 짧은 체험. 목록을 밀어내지 않게 맨 아래에 둔다 */}
-	{hasDemo(subject) && <CourseDemo client:visible id={subject} />}
+	{/* idle: 화면에 들어온 순간 눌러도 반응하게 미리 붙인다(visible이면 첫 누름이 붙기 전에 사라졌다) */}
+	{hasDemo(subject) && <CourseDemo client:idle id={subject} />}
 </div>

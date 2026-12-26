@@ -18,18 +18,20 @@ export default function ProgressMarks({ chapters }: { chapters: LiveChapter[] })
 	useEffect(() => {
 		async function mark() {
 			const byId = new Map((await progress()).map((p) => [p.pageId, p]));
+			// 가장 최근에 본 장. 형광펜(읽는 중)은 첫 화면처럼 이 장 하나에만 칠하고, 전에 열었다 둔 장은 '읽다 멈춤'으로만 적는다
+			const seen = chapters.filter((c) => byId.has(c.key));
+			const last = seen.length ? seen.reduce((a, b) => (byId.get(b.key)!.updatedAt > byId.get(a.key)!.updatedAt ? b : a)) : null;
 			document.querySelectorAll<HTMLElement>('.course-map [data-chapter]').forEach((li) => {
 				const p = byId.get(li.dataset.chapter!);
 				const m = li.querySelector('.ch-mark')!;
-				m.textContent = p?.completed ? '완료' : p ? '읽는 중' : '';
+				const now = !!p && !p.completed && li.dataset.chapter === last?.key;
+				m.textContent = p?.completed ? '완료' : now ? '읽는 중' : p ? '읽다 멈춤' : '';
 				li.classList.toggle('is-done', !!p?.completed);
-				li.classList.toggle('is-reading', !!p && !p.completed);
+				li.classList.toggle('is-reading', now);
 			});
 			setDone(chapters.filter((c) => byId.get(c.key)?.completed).length);
 			// 가장 최근에 본 장이 안 끝났으면 그 장, 끝났으면 그다음 안 끝난 장
-			const seen = chapters.filter((c) => byId.has(c.key));
-			if (!seen.length) return setNext(null);
-			const last = seen.reduce((a, b) => (byId.get(b.key)!.updatedAt > byId.get(a.key)!.updatedAt ? b : a));
+			if (!last) return setNext(null);
 			const chapter = openFrom(chapters, chapters.indexOf(last), (c) => !!byId.get(c.key)?.completed);
 			const p = chapter && byId.get(chapter.key);
 			setNext(chapter ? { chapter: { ...chapter, href: withPosition(chapter.href, p) }, reading: !!p } : null);
