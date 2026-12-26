@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-25",
+  "words": [
+    {
+      "word": "attendance",
+      "meaning": "참석, 출석자 수",
+      "example": "attendance at the seminar 세미나 참석률"
+    },
+    {
+      "word": "authorize",
+      "meaning": "승인하다, 권한을 주다",
+      "example": "authorize the payment 지급을 승인하다"
+    },
+    {
+      "word": "certificate",
+      "meaning": "증명서, 수료증",
+      "example": "receive a certificate of completion 수료증을 받다"
+    },
+    {
+      "word": "clearance",
+      "meaning": "재고 정리, 허가",
+      "example": "a clearance sale 재고 정리 세일"
+    },
+    {
+      "word": "deposit",
+      "meaning": "보증금, 예금하다",
+      "example": "a security deposit 임대 보증금"
+    },
+    {
+      "word": "duplicate",
+      "meaning": "사본, 복제하다",
+      "example": "make a duplicate of the key 열쇠를 복제하다"
+    },
+    {
+      "word": "expenditure",
+      "meaning": "지출, 비용",
+      "example": "reduce annual expenditures 연간 지출을 줄이다"
+    },
+    {
+      "word": "facilitate",
+      "meaning": "용이하게 하다, 촉진하다",
+      "example": "facilitate communication 소통을 원활하게 하다"
+    },
+    {
+      "word": "franchise",
+      "meaning": "가맹점, 프랜차이즈",
+      "example": "open a new franchise 새 가맹점을 열다"
+    },
+    {
+      "word": "interim",
+      "meaning": "임시의, 중간의",
+      "example": "an interim manager 임시 관리자"
+    },
+    {
+      "word": "itemize",
+      "meaning": "항목별로 적다",
+      "example": "an itemized receipt 항목별 영수증"
+    },
+    {
+      "word": "logistics",
+      "meaning": "물류, 세부 계획",
+      "example": "handle the logistics of the event 행사 준비를 맡다"
+    },
+    {
+      "word": "overhead",
+      "meaning": "간접비, 운영비",
+      "example": "cut overhead costs 간접비를 줄이다"
+    },
+    {
+      "word": "quarterly",
+      "meaning": "분기의, 분기별로",
+      "example": "the quarterly earnings report 분기 실적 보고서"
+    },
+    {
+      "word": "terminate",
+      "meaning": "종료하다, 해지하다",
+      "example": "terminate the contract 계약을 해지하다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "complimentary",
+        "meaning": "무료의"
+      },
+      {
+        "word": "installment",
+        "meaning": "할부금, 1회분"
+      },
+      {
+        "word": "occupancy",
+        "meaning": "입주, 객실 점유율"
+      },
+      {
+        "word": "relocate",
+        "meaning": "이전하다"
+      },
+      {
+        "word": "remittance",
+        "meaning": "송금, 송금액"
+      }
+    ]
+  },
+  "source": "Duet 토익-단어 채널 백업"
+}

@@ -1,0 +1,30 @@
+---
+title: 채용 공고
+description: 신입·주니어 IT 공고를 마감순·D-day로 보고, 관심과 지원 단계를 기록하는 트래커
+tableOfContents: false
+prev: false
+next: false
+---
+
+import DailyTabs from '../../../components/daily/DailyTabs.astro';
+import JobsCard from '../../../components/daily/JobsCard.astro';
+import JobTracker from '../../../components/JobTracker';
+import { jobsDays, tracker } from '../../../lib/daily';
+import { todayKst } from '../../../lib/jobs';
+
+export const days = jobsDays();
+export const data = tracker();
+
+<DailyTabs current="jobs" />
+
+{days[0] ? <JobsCard day={days[0]} jobs={data.jobs} soon heading="h2" /> : <p>아직 올라온 공고가 없다.</p>}
+
+<h2>채용 트래커</h2>
+
+AI·임베디드·데이터·알고리즘 공고 전체를 마감순으로 본다. ☆를 눌러 관심을 표시하고 지원 단계를 고르면 지원 현황에 모인다. 지원 전에 원문에서 자격과 마감일을 다시 확인한다.
+
+<JobTracker client:load jobs={data.jobs} categories={data.categories} updated={data.updated} builtOn={todayKst()} />
+
+{days.length > 1 && <h2>지난 날짜의 새 공고</h2>}
+
+{days.slice(1).map((d) => <JobsCard day={d} jobs={data.jobs} heading="h3" />)}

@@ -1,0 +1,41 @@
+---
+title: 오늘의 학습
+description: 매일 아침 올라오는 알고리즘, 경제 소식, 토익 단어, 채용 공고
+tableOfContents: false
+prev: false
+next: false
+---
+
+import DailyTabs from '../../components/daily/DailyTabs.astro';
+import { toeicDays, algorithmDays, newsDays, jobsDays, tracker, dayLabel } from '../../lib/daily';
+import { dinfo, todayKst } from '../../lib/jobs';
+
+export const toeic = toeicDays()[0];
+export const algo = algorithmDays()[0];
+export const news = newsDays()[0];
+export const jobs = jobsDays()[0];
+export const today = todayKst();
+export const soon = tracker().jobs.filter((j) => { const x = dinfo(j, today); return x.kind === 'date' && x.d >= 0 && x.d <= 3; }).length;
+
+<DailyTabs current="home" />
+
+매일 아침 토익 단어(7시 44분), 경제 소식(7시 52분), 알고리즘(8시 13분), 채용 공고(8시 47분)가 올라온다. 위 탭에서 분야를 고른다.
+
+<ul class="daily-overview not-content">
+	<li>
+		<a href="/daily/algorithm/"><strong>알고리즘</strong></a>
+		{algo ? <span>{dayLabel(algo.date)} · {algo.topic}{algo.problem ? `, 연습 문제 "${algo.problem}"` : ''}</span> : <span>아직 없다</span>}
+	</li>
+	<li>
+		<a href="/daily/news/"><strong>시사 경제</strong></a>
+		{news ? <span>{dayLabel(news.date)} · {news.items.map((i) => i.title).join(' / ')}</span> : <span>아직 없다</span>}
+	</li>
+	<li>
+		<a href="/daily/toeic/"><strong>토익 단어</strong></a>
+		{toeic ? <span>{dayLabel(toeic.date)} · {toeic.words.length}개({toeic.words.slice(0, 3).map((w) => w.word).join(', ')} …){toeic.review ? ', 복습 퀴즈' : ''}</span> : <span>아직 없다</span>}
+	</li>
+	<li>
+		<a href="/daily/jobs/"><strong>채용 공고</strong></a>
+		{jobs ? <span>{dayLabel(jobs.date)} · 새 공고 {jobs.ids.length}건{soon ? `, 사흘 안 마감 ${soon}건` : ''}</span> : <span>아직 없다</span>}
+	</li>
+</ul>

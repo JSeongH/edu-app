@@ -1,0 +1,25 @@
+---
+title: 알고리즘
+description: 하루 하나씩 배우는 알고리즘 개념과 연습 문제, 다음 날의 풀이
+tableOfContents: false
+prev: false
+next: false
+---
+
+import DailyTabs from '../../../components/daily/DailyTabs.astro';
+import AlgorithmCard from '../../../components/daily/AlgorithmCard.astro';
+import { algorithmDays } from '../../../lib/daily';
+
+export const days = algorithmDays();
+
+<DailyTabs current="algorithm" />
+
+쉬운 주제부터 하루 하나씩 다룬다. 연습 문제의 풀이는 다음 날 게시물 첫머리에 있다.
+
+{days[0] ? <AlgorithmCard day={days[0]} heading="h2" /> : <p>아직 올라온 알고리즘이 없다.</p>}
+
+{days.length > 1 && <h2>지난 알고리즘</h2>}
+
+{days.length > 1 && <ol class="daily-index not-content">{[...days.slice(1)].reverse().map((d) => <li><a href={`#algo-${d.date}`}>{d.topic}</a></li>)}</ol>}
+
+{days.slice(1).map((d) => <AlgorithmCard day={d} heading="h3" />)}

@@ -1,0 +1,54 @@
+---
+// 토익 단어 하루치: 단어표와 복습 퀴즈(정답은 눌러야 보인다). 오늘의 학습·토익 단어 모아 보기가 함께 쓴다.
+import type { ToeicDay } from '../../lib/daily';
+import { dayLabel } from '../../lib/daily';
+
+interface Props { day: ToeicDay; heading?: 'h2' | 'h3'; quiz?: boolean }
+const { day, heading = 'h3', quiz = true } = Astro.props;
+const H = heading;
+// 보기 순서: 날짜로 정한 만큼 돌린다(같은 날은 늘 같은 순서)
+const items = day.review?.items ?? [];
+const shift = items.length ? (Number(day.date.slice(-2)) % (items.length - 1)) + 1 : 0;
+const choices = items.map((_, i) => items[(i + shift) % items.length].meaning);
+const letters = 'ABCDEFGHIJ';
+const answer = items.map((it, i) => `${i + 1}-${letters[choices.indexOf(it.meaning)]}`).join(', ');
+const prefix = `toeic-${day.date}`;
+---
+
+<section class="daily-card" aria-labelledby={prefix}>
+	<H id={prefix}>{dayLabel(day.date)} 토익 단어 {day.words.length}개</H>
+	<ol class="daily-words">
+		{
+			day.words.map((w) => (
+				<li>
+					<strong lang="en">{w.word}</strong>
+					<span class="daily-meaning">{w.meaning}</span>
+					{w.example && <span class="daily-example">{w.example}</span>}
+				</li>
+			))
+		}
+	</ol>
+	{
+		quiz && items.length > 0 && (
+			<div class="daily-quiz">
+				<p class="daily-quiz-title">{day.review!.kind === 'weekly' ? '이번 주 단어 복습' : '어제 단어 복습'}: 각 단어에 맞는 뜻을 고른다.</p>
+				<ol class="daily-quiz-words">
+					{items.map((it) => (
+						<li lang="en">{it.word}</li>
+					))}
+				</ol>
+				<p class="daily-quiz-choices">
+					{choices.map((c, i) => (
+						<span>
+							({letters[i]}) {c}
+						</span>
+					))}
+				</p>
+				<details>
+					<summary>정답 보기</summary>
+					<p>{answer}</p>
+				</details>
+			</div>
+		)
+	}
+</section>

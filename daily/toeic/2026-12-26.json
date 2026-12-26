@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-26",
+  "words": [
+    {
+      "word": "amenity",
+      "meaning": "편의 시설",
+      "example": "hotel amenities 호텔 편의 시설"
+    },
+    {
+      "word": "assembly",
+      "meaning": "조립, 집회",
+      "example": "work on the assembly line 조립 라인에서 일하다"
+    },
+    {
+      "word": "bulk",
+      "meaning": "대량",
+      "example": "order supplies in bulk 비품을 대량으로 주문하다"
+    },
+    {
+      "word": "clientele",
+      "meaning": "고객층",
+      "example": "a loyal clientele 충성 고객층"
+    },
+    {
+      "word": "correspondence",
+      "meaning": "서신, 연락",
+      "example": "handle business correspondence 업무 서신을 처리하다"
+    },
+    {
+      "word": "defer",
+      "meaning": "미루다, 유예하다",
+      "example": "defer payment until May 5월까지 지급을 미루다"
+    },
+    {
+      "word": "distribute",
+      "meaning": "배포하다, 유통하다",
+      "example": "distribute the handouts 유인물을 나눠 주다"
+    },
+    {
+      "word": "entitle",
+      "meaning": "자격을 주다",
+      "example": "be entitled to a discount 할인받을 자격이 있다"
+    },
+    {
+      "word": "fragile",
+      "meaning": "깨지기 쉬운",
+      "example": "handle fragile items with care 깨지기 쉬운 물품을 조심히 다루다"
+    },
+    {
+      "word": "incur",
+      "meaning": "(비용을) 발생시키다",
+      "example": "incur additional charges 추가 요금이 발생하다"
+    },
+    {
+      "word": "memorandum",
+      "meaning": "회람, 메모",
+      "example": "send a memorandum to all staff 전 직원에게 회람을 보내다"
+    },
+    {
+      "word": "notify",
+      "meaning": "통지하다, 알리다",
+      "example": "notify customers of the delay 고객에게 지연을 알리다"
+    },
+    {
+      "word": "overtime",
+      "meaning": "초과 근무",
+      "example": "work overtime this week 이번 주 야근하다"
+    },
+    {
+      "word": "probation",
+      "meaning": "수습 기간",
+      "example": "a three-month probation period 3개월 수습 기간"
+    },
+    {
+      "word": "recruit",
+      "meaning": "채용하다, 신입 사원",
+      "example": "recruit qualified candidates 자격 있는 지원자를 채용하다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "authorize",
+        "meaning": "승인하다, 권한을 주다"
+      },
+      {
+        "word": "clearance",
+        "meaning": "재고 정리, 허가"
+      },
+      {
+        "word": "expenditure",
+        "meaning": "지출, 비용"
+      },
+      {
+        "word": "facilitate",
+        "meaning": "용이하게 하다, 촉진하다"
+      },
+      {
+        "word": "interim",
+        "meaning": "임시의, 중간의"
+      }
+    ]
+  },
+  "source": "Duet 토익-단어 채널 백업"
+}

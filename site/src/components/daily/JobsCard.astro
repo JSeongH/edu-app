@@ -1,0 +1,67 @@
+---
+// 그날 새로 찾은 채용 공고와, 마감이 사흘 안으로 다가온 공고(트래커 전체에서).
+import type { JobsDay } from '../../lib/daily';
+import { dayLabel } from '../../lib/daily';
+import { dinfo, safeHref, todayKst, type TrackerJob } from '../../lib/jobs';
+
+interface Props { day: JobsDay; jobs: TrackerJob[]; soon?: boolean; heading?: 'h2' | 'h3' }
+const { day, jobs, soon = false, heading = 'h3' } = Astro.props;
+const H = heading;
+const id = `jobs-${day.date}`;
+const today = todayKst();
+const byId = new Map(jobs.map((j) => [j.id, j]));
+const items = day.ids.map((i) => byId.get(i)).filter((j): j is TrackerJob => !!j);
+const near = soon
+	? jobs
+			.map((j) => ({ j, x: dinfo(j, today) }))
+			.filter(({ x }) => x.kind === 'date' && x.d >= 0 && x.d <= 3)
+			.sort((a, b) => a.x.d - b.x.d)
+	: [];
+---
+
+<section class="daily-card" aria-labelledby={id}>
+	<H id={id}>{dayLabel(day.date)} 새 공고</H>
+	{day.lead && <p>{day.lead}</p>}
+	{
+		items.length > 0 ? (
+			<ol class="daily-jobs">
+				{items.map((j) => {
+					const url = safeHref(j.url);
+					const x = dinfo(j, today);
+					return (
+						<li>
+							<strong>
+								{url ? (
+									<a href={url} rel="noopener noreferrer" target="_blank">
+										{j.company} · {j.title}
+										<span class="sr-only"> (새 창)</span>
+									</a>
+								) : (
+									`${j.company} · ${j.title}`
+								)}
+							</strong>
+							{`: ${j.level ?? ''}, ${x.sub}`}
+						</li>
+					);
+				})}
+			</ol>
+		) : (
+			<p>이날은 새 공고가 없었다.</p>
+		)
+	}
+	{day.notes && day.notes.length > 0 && <ul class="daily-notes">{day.notes.map((n) => <li>{n}</li>)}</ul>}
+	{
+		near.length > 0 && (
+			<div class="daily-soon">
+				<p class="daily-sub">마감 임박(사흘 안)</p>
+				<ul>
+					{near.map(({ j, x }) => (
+						<li>
+							<span class="daily-dday">{x.label}</span> {j.company} · {j.title} ({x.sub})
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</section>
