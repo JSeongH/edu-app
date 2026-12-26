@@ -125,17 +125,6 @@ export default function QuizItem({ q, index, solved }: { q: Question; index?: nu
 			)}
 			{live ? (
 				<>
-					<div className="quiz-actions">
-						{result === null ? (
-							<button type="submit" disabled={!ready}>
-								채점하기
-							</button>
-						) : (
-							<button type="button" onClick={retry}>
-								다시 풀기
-							</button>
-						)}
-					</div>
 					<div aria-live="polite">
 						{result !== null && (
 							<div className={`quiz-feedback ${result ? 'ok' : 'no'}`}>
@@ -149,6 +138,17 @@ export default function QuizItem({ q, index, solved }: { q: Question; index?: nu
 									</p>
 								)}
 							</div>
+						)}
+					</div>
+					<div className="quiz-actions">
+						{result === null ? (
+							<button type="submit" disabled={!ready}>
+								채점하기
+							</button>
+						) : (
+							<button type="button" onClick={retry}>
+								다시 풀기
+							</button>
 						)}
 					</div>
 				</>

@@ -3,7 +3,7 @@
 import { ExpirationPlugin } from 'workbox-expiration';
 import { cleanupOutdatedCaches, matchPrecache, precacheAndRoute } from 'workbox-precaching';
 import { registerRoute, setDefaultHandler } from 'workbox-routing';
-import { NetworkFirst } from 'workbox-strategies';
+import { CacheFirst, NetworkFirst } from 'workbox-strategies';
 
 declare const self: ServiceWorkerGlobalScope & { __WB_MANIFEST: Array<{ url: string; revision: string | null }> };
 
@@ -50,6 +50,16 @@ registerRoute(
 		if (saved) return saved;
 		return (await matchPrecache('/offline/')) ?? Response.error();
 	},
+);
+
+// Pretendard 조각: 파일 이름에 해시가 있어 내용이 바뀌지 않는다. 한 번 받은 조각은 저장본을 먼저 쓴다.
+// 미리 저장하지 않으므로(astro.config.mjs globIgnores) 읽은 페이지의 글자 조각만 쌓인다. 92개 전부 들어갈 자리다.
+registerRoute(
+	({ url }) => url.origin === self.location.origin && /^\/_astro\/PretendardVariable\.subset\.[^/]+\.woff2$/.test(url.pathname),
+	new CacheFirst({
+		cacheName: 'fonts-v1',
+		plugins: [new ExpirationPlugin({ maxEntries: 100, maxAgeSeconds: 365 * 24 * 60 * 60, purgeOnQuotaError: true })],
+	}),
 );
 
 // 그 밖의 GET: 네트워크 우선, 실패하면(오프라인) 저장된 것(장별 캐시·precache).

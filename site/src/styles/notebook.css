@@ -142,9 +142,13 @@
 	.subject-row[data-subject='claude'] { --dot: #b8513a; }
 	.subject-row[data-subject='dsa'] { --dot: #3f7a2a; }
 	.subject-row[data-subject='terminal-git'] { --dot: #a85a17; }
+	/* 어두운 테마에서는 과목 색이 카드 바탕에 묻히지 않게 밝게 섞는다 */
+	:root[data-theme='dark'] .subject-dot { background: color-mix(in srgb, var(--dot, var(--sl-color-text-accent)) 65%, #fff); }
 	.home-soon { margin: .75rem 0 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
 
-	.home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .75rem; counter-reset: step; }
+	.home-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; counter-reset: step; }
+	/* 네 단계라 2×2로 둔다. 자동 칸 나누기는 3+1로 끊겨 마지막 카드 하나가 혼자 남았다 */
+	@media (min-width: 36rem) { .home-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	.home-steps li { counter-increment: step; display: grid; gap: .3rem; align-content: start; padding: 1.1rem 1.25rem; background: var(--edu-card); border: 1px solid var(--edu-rule); border-radius: var(--round); font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); word-break: keep-all; }
 	.home-steps strong { font-size: var(--sl-text-base); color: var(--sl-color-white); }
 	.home-steps strong::before { content: counter(step) '. '; color: var(--sl-color-text-accent); }
