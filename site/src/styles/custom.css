@@ -414,3 +414,35 @@ starlight-menu-button button { box-shadow: none; }
 	color: var(--sl-color-text-accent);
 	font-size: 0.875rem;
 }
+
+/* 오늘의 학습(/daily/): 매일 올라오는 단어·알고리즘·소식·공고 */
+.daily-jump { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem 0.5rem; }
+.daily-jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.25rem 0.9rem; border: 1px solid var(--edu-rule); border-radius: 999px; color: var(--sl-color-white); text-decoration: none; font-weight: 600; }
+.daily-jump a:hover { border-color: var(--sl-color-text-accent); color: var(--sl-color-text-accent); }
+.daily-card { margin-block: 1rem 1.5rem; padding: 1rem 1.25rem; border: 1px solid var(--edu-rule); border-radius: 0.5rem; }
+.daily-card > :first-child { margin-top: 0; }
+.daily-words { display: grid; gap: 0.35rem; padding-inline-start: 1.5rem; }
+.daily-words li { line-height: 1.6; }
+.daily-meaning { margin-inline-start: 0.5rem; }
+.daily-example { display: block; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+.daily-quiz { margin-top: 1.25rem; padding: 0.85rem 1rem; background: var(--edu-note); border-radius: 0.4rem; }
+.daily-quiz-title, .daily-sub { font-weight: 700; margin: 0.75rem 0 0.25rem; }
+.daily-quiz > :first-child { margin-top: 0; }
+.daily-quiz-choices { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.daily-quiz summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--sl-color-text-accent); }
+.daily-terms div { margin-block: 0.4rem; }
+.daily-terms dt { font-weight: 700; }
+.daily-terms dd { margin: 0; }
+.daily-news li, .daily-jobs li { margin-block: 0.5rem; word-break: keep-all; overflow-wrap: anywhere; }
+.daily-notes { color: var(--sl-color-gray-2); }
+.daily-soon { margin-top: 1rem; padding: 0.75rem 1rem; border-inline-start: 4px solid var(--edu-pen); background: var(--edu-no-bg); border-radius: 0.3rem; }
+.daily-soon ul { margin: 0; padding-inline-start: 1.25rem; }
+.daily-dday { font-weight: 700; color: var(--edu-no); font-variant-numeric: tabular-nums; }
+.daily-md pre { overflow-x: auto; padding: 0.75rem 1rem; background: var(--sl-color-gray-6); border: 1px solid var(--edu-rule); border-radius: 0.4rem; font-size: var(--sl-text-sm); line-height: 1.55; }
+.daily-md :not(pre) > code { padding: 0.1rem 0.3rem; background: var(--sl-color-gray-6); border-radius: 0.2rem; }
+.daily-md :is(h3, h4) { font-size: var(--sl-text-h4); margin-top: 1.5rem; }
+.daily-table { overflow-x: auto; margin-block: 1rem; }
+.daily-table table { width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); }
+.daily-table th, .daily-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--edu-rule); text-align: start; vertical-align: top; word-break: keep-all; overflow-wrap: anywhere; }
+.daily-table th { white-space: nowrap; }
+.daily-index { columns: 2 12rem; }

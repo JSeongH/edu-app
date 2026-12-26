@@ -1,0 +1,18 @@
+---
+// 알고리즘 하루치: 어제 문제 풀이, 개념, 예시, 쓰이는 곳, 오늘의 연습 문제(마크다운 본문).
+import type { AlgorithmDay } from '../../lib/daily';
+import { dayLabel } from '../../lib/daily';
+
+interface Props { day: AlgorithmDay; heading?: 'h2' | 'h3' }
+const { day, heading = 'h3' } = Astro.props;
+const H = heading;
+const id = `algo-${day.date}`;
+// 본문의 ## 소제목은 카드 제목 바로 아래 단계로 내린다(제목 단계를 건너뛰지 않게)
+const sub = heading === 'h2' ? 'h3' : 'h4';
+const html = day.html.replace(/<(\/?)h2>/g, `<$1${sub}>`);
+---
+
+<section class="daily-card daily-algorithm" aria-labelledby={id}>
+	<H id={id}>{dayLabel(day.date)} 알고리즘: {day.topic}</H>
+	<div class="daily-md" set:html={html} />
+</section>

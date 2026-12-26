@@ -1,0 +1,50 @@
+---
+// 시사 경제 하루치: 소식 3개와 경제 상식.
+import type { NewsDay } from '../../lib/daily';
+import { dayLabel, safeUrl } from '../../lib/daily';
+
+interface Props { day: NewsDay; heading?: 'h2' | 'h3' }
+const { day, heading = 'h3' } = Astro.props;
+const H = heading;
+const id = `news-${day.date}`;
+---
+
+<section class="daily-card" aria-labelledby={id}>
+	<H id={id}>{dayLabel(day.date)} 경제 소식</H>
+	{day.lead && <p>{day.lead}</p>}
+	<ol class="daily-news">
+		{
+			day.items.map((it) => {
+				const url = safeUrl(it.source);
+				return (
+					<li>
+						<strong>{it.title}</strong>: {it.summary}
+						{url && (
+							<>
+								{' '}
+								<a href={url} rel="noopener noreferrer" target="_blank">
+									출처<span class="sr-only">: {it.title} (새 창)</span>
+								</a>
+							</>
+						)}
+					</li>
+				);
+			})
+		}
+	</ol>
+	{
+		day.terms.length > 0 && (
+			<>
+				<p class="daily-sub">오늘의 경제 상식</p>
+				<dl class="daily-terms">
+					{day.terms.map((t) => (
+						<div>
+							<dt>{t.term}</dt>
+							<dd>{t.meaning}</dd>
+						</div>
+					))}
+				</dl>
+			</>
+		)
+	}
+</section>

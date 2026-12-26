@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-23",
+  "lead": "새로 찾은 신입 가능 AI·임베디드 공고는 3건이에요.",
+  "items": [
+    {
+      "company": "씨에스리",
+      "role": "인공지능(AI·생성형AI) 개발 정규직",
+      "condition": "신입 또는 경력 3년 이상",
+      "deadlineText": "2027년 1월 3일 마감",
+      "deadline": "2027-01-03",
+      "url": "https://freehire.me/jobs/ingongjineung-ai-saengseonghyeongai-gaebal-jeonggyujig-sinib-gyeongryeog-caeyong-ju-ssieseuri-ftyseysn",
+      "field": "AI",
+      "id": "2026-12-23-1"
+    },
+    {
+      "company": "엔세이피아",
+      "role": "AI Engineer",
+      "condition": "신입·경력(신입은 석사 이상 필수)",
+      "deadlineText": "채용 시 마감",
+      "deadline": null,
+      "url": "https://linkareer.com/activity/370141",
+      "field": "AI",
+      "id": "2026-12-23-2"
+    },
+    {
+      "company": "이노스페이스",
+      "role": "임베디드 SW 개발 연구원(위성기술팀)",
+      "condition": "신입 또는 경력 5년 이상",
+      "deadlineText": "상시모집",
+      "deadline": null,
+      "url": "https://linkareer.com/activity/371823",
+      "field": "임베디드",
+      "id": "2026-12-23-3"
+    }
+  ],
+  "notes": [
+    "학부 기준으로는 1번과 3번이 바로 지원할 수 있어요."
+  ],
+  "source": "Duet 취업-준비 채널 백업"
+}

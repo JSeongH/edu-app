@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-25",
+  "lead": "새로 찾은 AI 공고는 5건이고, 학부 신입으로 바로 지원할 수 있는 건 3건이에요.",
+  "items": [
+    {
+      "company": "한국경영정보",
+      "role": "AI 서비스 개발자 (LLM·AI Agent)",
+      "condition": "경력 무관(신입 가능), 대졸(4년) 이상",
+      "deadlineText": "2027년 1월 13일 24시 마감",
+      "deadline": "2027-01-13",
+      "url": "https://freehire.me/jobs/ju-hanguggyeongyeongjeongbo-ai-seobiseu-gaebalja-llm-ai-agent-ju-hanguggyeongyeongjeongbo-dghwtfnb",
+      "field": "AI",
+      "id": "2026-12-25-1"
+    },
+    {
+      "company": "포항산업과학연구원",
+      "role": "AI Engineering",
+      "condition": "신입, 대졸(4년) 이상·졸업예정자 가능",
+      "deadlineText": "2027년 1월 18일 마감",
+      "deadline": "2027-01-18",
+      "url": "https://linkareer.com/activity/371124",
+      "field": "AI",
+      "id": "2026-12-25-2"
+    },
+    {
+      "company": "태웅로직스",
+      "role": "AX전략팀",
+      "condition": "신입 또는 경력 4년 이하, 초대졸 이상",
+      "deadlineText": "12월 30일 마감",
+      "deadline": "2026-12-30",
+      "url": "https://linkareer.com/activity/371538",
+      "field": "AI",
+      "id": "2026-12-25-3"
+    },
+    {
+      "company": "누리미디어",
+      "role": "AI Agent 개발자 (전문연구요원)",
+      "condition": "석사 졸업·졸업예정",
+      "deadlineText": "2027년 1월 8일 마감",
+      "deadline": "2027-01-08",
+      "url": "https://freehire.me/jobs/aisaeob-ai-agent-gaebalja-byeongyeogteugrye-jeonmunyeonguyoweon-ju-nurimidieo-nkopd65u",
+      "field": "AI",
+      "id": "2026-12-25-4"
+    },
+    {
+      "company": "비공개 스타트업",
+      "role": "LLM 기반 AI Agent 설계",
+      "condition": "경력 1년 이상, 신입은 석사나 강한 포트폴리오가 있을 때만",
+      "deadlineText": "2027년 1월 1일 마감",
+      "deadline": "2027-01-01",
+      "url": "https://freehire.me/jobs/seutateugieob-aigaebal-llmgiban-ai-agent-seolgye-saweon-juimgeub-guham-gus-guskeorieo-cnyspv33",
+      "field": "AI",
+      "id": "2026-12-25-5"
+    }
+  ],
+  "notes": [
+    "1번은 Claude·OpenAI API 연동과 에이전트 개발이 주 업무라 RAG 프로젝트 경험과 잘 맞아요.",
+    "2번은 공고 이름이 행정직이라 지원 전에 원문에서 직무를 한 번 더 확인해 보세요.",
+    "위메이드엑스알 AI 인턴의 마감일이 2027년 1월 14일로 확인됐어요."
+  ],
+  "source": "Duet 취업-준비 채널 백업"
+}

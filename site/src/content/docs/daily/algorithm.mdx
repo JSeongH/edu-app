@@ -1,0 +1,19 @@
+---
+title: 알고리즘 모아 보기
+description: 날짜별 알고리즘 개념과 연습 문제, 다음 날의 풀이
+prev: false
+next: false
+---
+
+import AlgorithmCard from '../../../components/daily/AlgorithmCard.astro';
+import { algorithmDays } from '../../../lib/daily';
+
+export const days = algorithmDays();
+
+쉬운 주제부터 차례로 하루 하나씩 다룬다. 연습 문제의 풀이는 다음 날 게시물 첫머리에 있다. 최신 날짜가 위에 있다.
+
+<ol class="daily-index not-content">
+	{[...days].reverse().map((d) => <li><a href={`#algo-${d.date}`}>{d.topic}</a></li>)}
+</ol>
+
+{days.map((d) => <AlgorithmCard day={d} heading="h2" />)}

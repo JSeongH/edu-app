@@ -1,0 +1,15 @@
+---
+title: 토익 단어 모아 보기
+description: 날짜별 토익 단어와 복습 퀴즈
+prev: false
+next: false
+---
+
+import ToeicCard from '../../../components/daily/ToeicCard.astro';
+import { toeicDays } from '../../../lib/daily';
+
+export const days = toeicDays();
+
+지금까지 올라온 단어는 {days.reduce((n, d) => n + d.words.length, 0)}개다. 최신 날짜가 위에 있다.
+
+{days.map((d) => <ToeicCard day={d} heading="h2" />)}

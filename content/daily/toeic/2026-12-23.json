@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-23",
+  "words": [
+    {
+      "word": "allowance",
+      "meaning": "수당, 허용량",
+      "example": "a travel allowance 출장 수당"
+    },
+    {
+      "word": "appraisal",
+      "meaning": "평가, 감정",
+      "example": "an annual performance appraisal 연간 인사 고과"
+    },
+    {
+      "word": "attire",
+      "meaning": "복장",
+      "example": "business attire is required 정장 착용 필수"
+    },
+    {
+      "word": "bid",
+      "meaning": "입찰, 입찰하다",
+      "example": "submit a bid for the project 프로젝트에 입찰서를 내다"
+    },
+    {
+      "word": "commission",
+      "meaning": "수수료, 위원회",
+      "example": "earn a commission on sales 판매 수수료를 받다"
+    },
+    {
+      "word": "compile",
+      "meaning": "취합하다, 엮다",
+      "example": "compile a sales report 판매 보고서를 취합하다"
+    },
+    {
+      "word": "courier",
+      "meaning": "택배 회사, 특송",
+      "example": "send the documents by courier 서류를 특송으로 보내다"
+    },
+    {
+      "word": "dividend",
+      "meaning": "배당금",
+      "example": "pay dividends to shareholders 주주에게 배당금을 지급하다"
+    },
+    {
+      "word": "enroll",
+      "meaning": "등록하다",
+      "example": "enroll in a training course 연수 과정에 등록하다"
+    },
+    {
+      "word": "expire",
+      "meaning": "만료되다",
+      "example": "the contract expires next month 계약이 다음 달 만료되다"
+    },
+    {
+      "word": "fiscal",
+      "meaning": "회계의, 재정의",
+      "example": "the fiscal year 회계 연도"
+    },
+    {
+      "word": "grant",
+      "meaning": "보조금, 승인하다",
+      "example": "grant permission 허가를 내주다"
+    },
+    {
+      "word": "inquiry",
+      "meaning": "문의",
+      "example": "respond to customer inquiries 고객 문의에 답하다"
+    },
+    {
+      "word": "lease",
+      "meaning": "임대차 계약, 임대하다",
+      "example": "sign a two-year lease 2년 임대 계약을 맺다"
+    },
+    {
+      "word": "oversee",
+      "meaning": "감독하다",
+      "example": "oversee the construction project 건설 공사를 감독하다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "brochure",
+        "meaning": "소책자, 안내서"
+      },
+      {
+        "word": "deduct",
+        "meaning": "공제하다, 빼다"
+      },
+      {
+        "word": "forthcoming",
+        "meaning": "곧 있을, 다가오는"
+      },
+      {
+        "word": "patron",
+        "meaning": "단골 고객, 후원자"
+      },
+      {
+        "word": "turnover",
+        "meaning": "매출액, 이직률"
+      }
+    ]
+  },
+  "source": "Duet 토익-단어 채널 백업"
+}

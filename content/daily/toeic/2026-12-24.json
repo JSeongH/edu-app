@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-24",
+  "words": [
+    {
+      "word": "agenda",
+      "meaning": "안건, 의제",
+      "example": "the first item on the agenda 첫 번째 안건"
+    },
+    {
+      "word": "appliance",
+      "meaning": "가전제품",
+      "example": "kitchen appliances 주방 가전"
+    },
+    {
+      "word": "beverage",
+      "meaning": "음료",
+      "example": "food and beverages 식음료"
+    },
+    {
+      "word": "complimentary",
+      "meaning": "무료의",
+      "example": "a complimentary breakfast 무료 조식"
+    },
+    {
+      "word": "comprehensive",
+      "meaning": "포괄적인",
+      "example": "a comprehensive review 종합 검토"
+    },
+    {
+      "word": "directory",
+      "meaning": "명부, 안내판",
+      "example": "check the staff directory 직원 명부를 확인하다"
+    },
+    {
+      "word": "extension",
+      "meaning": "내선 번호, 연장",
+      "example": "dial extension 214 내선 214번으로 걸다"
+    },
+    {
+      "word": "installment",
+      "meaning": "할부금, 1회분",
+      "example": "pay in monthly installments 매달 할부로 내다"
+    },
+    {
+      "word": "luncheon",
+      "meaning": "오찬",
+      "example": "an awards luncheon 시상 오찬"
+    },
+    {
+      "word": "occupancy",
+      "meaning": "입주, 객실 점유율",
+      "example": "hotel occupancy rates 호텔 객실 점유율"
+    },
+    {
+      "word": "relocate",
+      "meaning": "이전하다",
+      "example": "relocate the office downtown 사무실을 시내로 옮기다"
+    },
+    {
+      "word": "remittance",
+      "meaning": "송금, 송금액",
+      "example": "send a remittance by Friday 금요일까지 송금하다"
+    },
+    {
+      "word": "specification",
+      "meaning": "사양, 명세서",
+      "example": "meet the client's specifications 고객 사양을 맞추다"
+    },
+    {
+      "word": "substitute",
+      "meaning": "대체하다, 대리인",
+      "example": "substitute for a sick colleague 아픈 동료를 대신하다"
+    },
+    {
+      "word": "utility",
+      "meaning": "공공요금, 공익 설비",
+      "example": "utilities are included in the rent 공과금이 임대료에 포함되다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "appraisal",
+        "meaning": "평가, 감정"
+      },
+      {
+        "word": "courier",
+        "meaning": "택배 회사, 특송"
+      },
+      {
+        "word": "expire",
+        "meaning": "만료되다"
+      },
+      {
+        "word": "fiscal",
+        "meaning": "회계의, 재정의"
+      },
+      {
+        "word": "oversee",
+        "meaning": "감독하다"
+      }
+    ]
+  },
+  "source": "Duet 토익-단어 채널 백업"
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-24",
+  "lead": "새로 찾은 신입 가능 AI·데이터 공고는 5건이에요.",
+  "items": [
+    {
+      "company": "에이아이티스토리",
+      "role": "AI 개발자 (LLM, M/L)",
+      "condition": "신입, 대졸(4년) 이상",
+      "deadlineText": "2027년 1월 6일 마감",
+      "deadline": "2027-01-06",
+      "url": "https://freehire.me/jobs/eiaitiseutori-ai-gaebalja-llm-m-l-caeyong-sinib-eiaitiseutori-ju-whl6pg62",
+      "field": "AI",
+      "id": "2026-12-24-1"
+    },
+    {
+      "company": "카카오",
+      "role": "LLM Research Engineer (Post-training)",
+      "condition": "신입·경력, 석사 이상 또는 이에 준하는 프로젝트 경험",
+      "deadlineText": "영입 종료 시 마감",
+      "deadline": null,
+      "url": "https://freehire.me/jobs/llm-research-engineer-post-training-sinib-gyeongryeog-ju-kakao-um7l6jqi",
+      "field": "AI",
+      "id": "2026-12-24-2"
+    },
+    {
+      "company": "당근",
+      "role": "2027 ML 엔지니어",
+      "condition": "신입 또는 경력 2년 미만, 석사",
+      "deadlineText": "2027년 1월 31일 23:59 마감",
+      "deadline": "2027-01-31",
+      "url": "https://careers.daangn.com/jobs/role/8235601003/",
+      "field": "AI",
+      "id": "2026-12-24-3"
+    },
+    {
+      "company": "에스피케이인크",
+      "role": "AI·클라우드 네이티브 기술지원 엔지니어",
+      "condition": "신입·경력, 대졸(4년) 이상",
+      "deadlineText": "2027년 1월 9일 마감",
+      "deadline": "2027-01-09",
+      "url": "https://freehire.me/jobs/ai-keulraudeu-neitibeu-gisuljiweon-enjinieo-caeyong-sinib-gyeongryeog-eseupikeiinkeu-ju-6gnjb55n",
+      "field": "AI",
+      "id": "2026-12-24-4"
+    },
+    {
+      "company": "기어세컨드",
+      "role": "데이터 엔지니어",
+      "condition": "신입·경력, 학력무관",
+      "deadlineText": "채용 시 마감",
+      "deadline": null,
+      "url": "https://linkareer.com/activity/365911",
+      "field": "데이터",
+      "id": "2026-12-24-5"
+    }
+  ],
+  "notes": [
+    "학부 기준으로 바로 맞는 건 1번이에요. 카카오는 석사가 아니어도 비슷한 프로젝트 경험이 있으면 지원할 수 있다고 적혀 있어서, RAG 프로젝트를 앞세워 볼 만해요."
+  ],
+  "source": "Duet 취업-준비 채널 백업"
+}

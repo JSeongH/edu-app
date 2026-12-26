@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-22",
+  "lead": "첫 수집에서 신입·주니어 공고 7건을 찾았어요.",
+  "items": [
+    {
+      "company": "아이티에프(ITF)",
+      "role": "AI 엔지니어 LLM·RAG",
+      "condition": "석사 신입(졸업 예정 가능)",
+      "deadlineText": "12월 28일 24시 마감",
+      "deadline": "2026-12-28",
+      "url": "https://freehire.me/jobs/itf-ai-enjinieo-llm-rag-seogsa-sinib-yeonbong-3-500-4-000man-aitiepeu-itf-6g5uvzyg",
+      "field": "AI",
+      "id": "2026-12-22-1"
+    },
+    {
+      "company": "크래프톤",
+      "role": "2027 AI Fellowship 5기",
+      "condition": "학부 재학·수료·졸업 예정",
+      "deadlineText": "12월 27일 오전 11시 59분 마감",
+      "deadline": "2026-12-27",
+      "url": "https://aifellowship.krafton.com/",
+      "field": "AI",
+      "id": "2026-12-22-2"
+    },
+    {
+      "company": "한국에너지기술연구원",
+      "role": "연구직 인공지능 전환(AX)",
+      "condition": "신입, 석사 이상",
+      "deadlineText": "12월 28일 마감",
+      "deadline": "2026-12-28",
+      "url": "https://linkareer.com/activity/370565",
+      "field": "AI",
+      "id": "2026-12-22-3"
+    },
+    {
+      "company": "위메이드엑스알",
+      "role": "AI 엔지니어 체험형 인턴",
+      "condition": "경력 무관",
+      "deadlineText": "2027년 1월 14일 마감(12월 25일 확인)",
+      "deadline": "2027-01-14",
+      "url": "https://recruit.wemade.com/job_posting/mTHScAG8",
+      "field": "AI",
+      "id": "2026-12-22-4"
+    },
+    {
+      "company": "토스뱅크",
+      "role": "Data Engineer (Product)",
+      "condition": "연차 조건 표시 없음",
+      "deadlineText": "12월 27일 마감",
+      "deadline": "2026-12-27",
+      "url": null,
+      "field": "데이터",
+      "id": "2026-12-22-5"
+    },
+    {
+      "company": "토스",
+      "role": "Data Scientist (Ads Marketplace)",
+      "condition": "연차 조건 표시 없음",
+      "deadlineText": "마감일 표시 없음",
+      "deadline": null,
+      "url": null,
+      "field": "데이터",
+      "id": "2026-12-22-6"
+    },
+    {
+      "company": "긴트",
+      "role": "임베디드SW개발",
+      "condition": "경력 무관",
+      "deadlineText": "2027년 2월 26일 14시 59분 마감(조기 마감 가능)",
+      "deadline": "2027-02-26",
+      "url": "https://gintlab.career.greetinghr.com/ko/o/153683",
+      "field": "임베디드",
+      "id": "2026-12-22-7"
+    }
+  ],
+  "notes": [
+    "토스 두 공고는 주소에 추가 정보가 붙어 있어 링크를 걸지 않았어요. 토스 채용 사이트에서 직무 이름으로 찾으면 나와요.",
+    "1번과 3번은 석사 조건이 있어서, 학부 기준이면 크래프톤 펠로십이 가장 잘 맞아요."
+  ],
+  "source": "Duet 취업-준비 채널 백업"
+}

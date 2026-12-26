@@ -1,0 +1,68 @@
+---
+// 채용 공고: 그날 새로 찾은 공고와, 모든 날을 합쳐 마감이 사흘 안으로 다가온 공고.
+import type { Job, JobsDay } from '../../lib/daily';
+import { allJobs, dayLabel, daysBetween, safeUrl, todayKst } from '../../lib/daily';
+
+interface Props { day: JobsDay; days?: JobsDay[]; heading?: 'h2' | 'h3' }
+const { day, days, heading = 'h3' } = Astro.props;
+const H = heading;
+const id = `jobs-${day.date}`;
+const today = todayKst();
+const soon = days
+	? allJobs(days)
+			.filter((j) => j.deadline && daysBetween(today, j.deadline) >= 0 && daysBetween(today, j.deadline) <= 3)
+			.sort((a, b) => a.deadline!.localeCompare(b.deadline!))
+	: [];
+const dday = (j: Job) => {
+	const n = daysBetween(today, j.deadline!);
+	return n === 0 ? 'D-day' : `D-${n}`;
+};
+---
+
+<section class="daily-card" aria-labelledby={id}>
+	<H id={id}>{dayLabel(day.date)} 채용 공고</H>
+	{day.lead && <p>{day.lead}</p>}
+	{
+		day.items.length > 0 ? (
+			<ol class="daily-jobs">
+				{day.items.map((j) => {
+					const url = safeUrl(j.url);
+					return (
+						<li>
+							<strong>
+								{url ? (
+									<a href={url} rel="noopener noreferrer" target="_blank">
+										{j.company} · {j.role}
+										<span class="sr-only"> (새 창)</span>
+									</a>
+								) : (
+									<>
+										{j.company} · {j.role}
+									</>
+								)}
+							</strong>
+							: {j.condition}, {j.deadlineText}
+						</li>
+					);
+				})}
+			</ol>
+		) : (
+			<p>이날은 새 공고가 없었다.</p>
+		)
+	}
+	{day.notes && day.notes.length > 0 && <ul class="daily-notes">{day.notes.map((n) => <li>{n}</li>)}</ul>}
+	{
+		soon.length > 0 && (
+			<div class="daily-soon">
+				<p class="daily-sub">마감 임박(사흘 안)</p>
+				<ul>
+					{soon.map((j) => (
+						<li>
+							<span class="daily-dday">{dday(j)}</span> {j.company} · {j.role} ({j.deadlineText})
+						</li>
+					))}
+				</ul>
+			</div>
+		)
+	}
+</section>

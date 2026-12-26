@@ -1,0 +1,51 @@
+---
+title: 오늘의 학습
+description: 매일 아침 올라오는 토익 단어, 알고리즘, 경제 소식, 채용 공고
+tableOfContents: false
+prev: false
+next: false
+---
+
+import ToeicCard from '../../components/daily/ToeicCard.astro';
+import AlgorithmCard from '../../components/daily/AlgorithmCard.astro';
+import NewsCard from '../../components/daily/NewsCard.astro';
+import JobsCard from '../../components/daily/JobsCard.astro';
+import { toeicDays, algorithmDays, newsDays, jobsDays } from '../../lib/daily';
+
+export const toeic = toeicDays();
+export const algo = algorithmDays();
+export const news = newsDays();
+export const jobs = jobsDays();
+
+매일 아침 토익 단어(7시 44분), 경제 소식(7시 52분), 알고리즘(8시 13분), 채용 공고(8시 47분)가 차례로 올라온다. 지난 날짜는 각 묶음의 모아 보기에 있다.
+
+<nav class="daily-jump not-content" aria-label="오늘의 학습 바로 가기">
+	<a href="#today-toeic">토익 단어</a>
+	<a href="#today-algorithm">알고리즘</a>
+	<a href="#today-news">경제 소식</a>
+	<a href="#today-jobs">채용 공고</a>
+</nav>
+
+<h2 id="today-toeic">토익 단어</h2>
+
+{toeic[0] ? <ToeicCard day={toeic[0]} /> : <p>아직 올라온 단어가 없다.</p>}
+
+[지난 단어 모아 보기](/daily/toeic/)
+
+<h2 id="today-algorithm">알고리즘</h2>
+
+{algo[0] ? <AlgorithmCard day={algo[0]} /> : <p>아직 올라온 알고리즘이 없다.</p>}
+
+[지난 알고리즘 모아 보기](/daily/algorithm/)
+
+<h2 id="today-news">경제 소식</h2>
+
+{news[0] ? <NewsCard day={news[0]} /> : <p>아직 올라온 소식이 없다.</p>}
+
+투자 권유가 아니라 경제 흐름을 익히기 위한 요약이다. [지난 소식 모아 보기](/daily/news/)
+
+<h2 id="today-jobs">채용 공고</h2>
+
+{jobs[0] ? <JobsCard day={jobs[0]} days={jobs} /> : <p>아직 올라온 공고가 없다.</p>}
+
+마감일과 자격은 공고 원문에서 다시 확인한다. [모집 중인 공고 전체 보기](/daily/jobs/)
