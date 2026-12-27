@@ -1,0 +1,13 @@
+---
+// "한눈에" 화면의 채용 공고 한 줄. 브라우저에서 도는 JobsSoon은 MDX의 조건식 안에 바로 쓸 수 없어 여기서 감싼다.
+import type { JobsDay } from '../../lib/daily';
+import { dayLabel } from '../../lib/daily';
+import JobsSoon from '../JobsSoon';
+import { nowKst, upcoming, type TrackerJob } from '../../lib/jobs';
+
+interface Props { day: JobsDay; jobs: TrackerJob[] }
+const { day, jobs } = Astro.props;
+const today = nowKst();
+---
+
+<span>{dayLabel(day.date)} · 새 공고 {day.ids.length}건<JobsSoon client:load count jobs={upcoming(jobs, today)} builtOn={today} /></span>

@@ -1,6 +1,6 @@
 ---
 // 오늘의 학습 위쪽 탭. 스크롤해도 머리글 바로 아래에 붙어 있다. 탭마다 주소가 따로다.
-interface Props { current: 'home' | 'algorithm' | 'news' | 'toeic' | 'jobs' }
+interface Props { current: 'home' | 'algorithm' | 'news' | 'toeic' | 'jobs' | 'arca' }
 const { current } = Astro.props;
 const tabs = [
 	['home', '한눈에', '/daily/'],
@@ -8,6 +8,7 @@ const tabs = [
 	['news', '시사 경제', '/daily/news/'],
 	['toeic', '토익 단어', '/daily/toeic/'],
 	['jobs', '채용 공고', '/daily/jobs/'],
+	['arca', 'AI 커뮤니티', '/daily/arca/'],
 ] as const;
 ---
 
@@ -24,3 +25,17 @@ const tabs = [
 		}
 	</ul>
 </nav>
+
+<script>
+	// 좁은 화면에서 탭이 넘치면 지금 탭이 보이게 옆으로 민다(페이지는 움직이지 않는다)
+	const list = document.querySelector<HTMLElement>('.daily-tabs ul');
+	const now = list?.querySelector<HTMLElement>('[aria-current="page"]');
+	const show = () => {
+		if (!list || !now) return;
+		const a = now.getBoundingClientRect();
+		const b = list.getBoundingClientRect();
+		list.scrollLeft += a.left + a.width / 2 - (b.left + b.width / 2);
+	};
+	show();
+	document.fonts.ready.then(show); // 글꼴이 바뀌면 탭 너비도 바뀐다
+</script>

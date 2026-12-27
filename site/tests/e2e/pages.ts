@@ -8,24 +8,19 @@ const quizRoot = path.resolve('src/generated/quiz');
 export const builtSubjects = fs.existsSync(quizRoot)
 	? fs.readdirSync(quizRoot).filter((subject) => fs.existsSync(path.resolve('dist', subject, 'index.html'))).sort()
 	: [];
-export const terminalGitChapters = fs.existsSync(path.resolve('dist/terminal-git'))
-	? fs.readdirSync(path.resolve('dist/terminal-git')).filter((d) => /^ch\d\d$/.test(d)).sort()
-	: [];
-export const claudeChapters = fs.existsSync(path.resolve('dist/claude'))
-	? fs.readdirSync(path.resolve('dist/claude')).filter((d) => /^ch\d\d$/.test(d)).sort()
-	: [];
-export const pages = [
-	'/', '/ai/', '/review/', '/settings/', '/offline/', '/privacy/',
-	...chapters.map((c) => `/ai/${c}/`),
-	'/terminal-git/',
-	...terminalGitChapters.map((c) => `/terminal-git/${c}/`),
-	...(claudeChapters.length ? ['/claude/'] : []),
-	...claudeChapters.map((c) => `/claude/${c}/`),
-];
+const built = (subject: string) =>
+	fs.existsSync(path.resolve('dist', subject)) ? fs.readdirSync(path.resolve('dist', subject)).filter((d) => /^ch\d\d$/.test(d)).sort() : [];
+export const terminalGitChapters = built('terminal-git');
+export const claudeChapters = built('claude');
 export const publicStudyPaths = builtSubjects.flatMap((subject) => [
 	`/${subject}/`,
 	...fs.readdirSync(path.resolve('dist', subject)).filter((ch) => /^ch\d\d$/.test(ch)).map((ch) => `/${subject}/${ch}/`),
 ]);
+// 오늘의 학습(매일 자료가 더해진다)
+export const dailyPaths = ['/daily/', '/daily/algorithm/', '/daily/news/', '/daily/toeic/', '/daily/jobs/', '/daily/arca/'];
+export const pages = ['/', '/review/', '/settings/', '/offline/', '/privacy/', ...dailyPaths, ...publicStudyPaths];
+// 페이지가 많아 한 검사가 제한 시간을 넘지 않게 묶음으로 나눈다(묶음끼리는 동시에 돈다)
+export const pageGroups = Array.from({ length: Math.ceil(pages.length / 25) }, (_, i) => pages.slice(i * 25, (i + 1) * 25));
 export const widths = [360, 390, 768, 1440];
 
 export function quizIds(ch: string, subject = 'ai'): string[] {

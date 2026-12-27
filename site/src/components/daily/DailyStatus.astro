@@ -1,0 +1,23 @@
+---
+interface Props { date?: string; due: string }
+const { date, due } = Astro.props;
+---
+<small data-daily-date={date ?? ''} data-due={due} hidden></small>
+
+<script>
+	import { nowKst } from '../../lib/jobs';
+
+	function refreshDailyStatus() {
+		const now = nowKst();
+		for (const el of document.querySelectorAll<HTMLElement>('[data-daily-date]')) {
+			const latest = el.dataset.dailyDate || '';
+			el.hidden = latest >= now.slice(0, 10);
+			if (!el.hidden) {
+				el.textContent = now.slice(11) < el.dataset.due! ? '오늘 자료 대기 중' : '오늘 자료가 아직 반영되지 않았다.';
+			}
+		}
+	}
+	refreshDailyStatus();
+	window.setInterval(refreshDailyStatus, 60000);
+	document.addEventListener('visibilitychange', refreshDailyStatus);
+</script>

@@ -1,5 +1,6 @@
 // Supabase 로그인(GitHub, PKCE)과 기록 동기화. 환경변수가 없으면 기기 저장만 한다.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { TRACK_KEY } from './jobs';
 import { clearNotice, SYNC_FAILED, SYNCED } from './notice';
 import type { Attempt } from './srs';
 import { absorb, bindTo, boundUser, clearDevice, freezeDevice, guestSummary, markSent, progressOf, queued, setSessionUser, type Progress } from './store';
@@ -62,6 +63,7 @@ export async function forgetDevice() {
 	sessionStorage.removeItem('returnTo');
 	localStorage.removeItem(LAST_SYNC);
 	localStorage.removeItem(KEYS_HOLD);
+	localStorage.removeItem(TRACK_KEY); // 채용 트래커의 관심·지원 단계·메모
 	clearNotice();
 	await clearDevice();
 }

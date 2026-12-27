@@ -64,6 +64,18 @@ export function safeUrl(url: string | null | undefined): string | null {
 
 export const toeicDays = () => readJson<ToeicDay>('toeic');
 export const newsDays = () => readJson<NewsDay>('news');
+export interface ArcaDay {
+	date: string;
+	lead: string;
+	boards: {
+		category: string;
+		checkedAt: string;
+		error?: string;
+		note?: string;
+		items: { title: string; summary: string; source: string }[];
+	}[];
+}
+export const arcaDays = () => readJson<ArcaDay>('arca');
 export const jobsDays = () => readJson<JobsDay>('jobs');
 
 // 알고리즘은 코드 블록이 많아 마크다운(프런트매터 + 본문). 원문 HTML은 렌더하지 않는다(remark-rehype 기본값).

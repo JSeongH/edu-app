@@ -120,6 +120,7 @@ export default defineConfig({
 						{ label: '시사 경제', link: '/daily/news/' },
 						{ label: '토익 단어', link: '/daily/toeic/' },
 						{ label: '채용 공고', link: '/daily/jobs/' },
+						{ label: 'AI 커뮤니티', link: '/daily/arca/' },
 					],
 				},
 				...subjectGroups,

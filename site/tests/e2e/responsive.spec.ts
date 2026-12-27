@@ -1,10 +1,10 @@
 // G6-1·G6-2: 폭 4가지 × 글자 크기 기본·최대에서 가로 스크롤 0, 본문 글자·버튼이 잘리지 않음.
 import { expect, test } from '@playwright/test';
-import { pages, widths } from './pages';
+import { pageGroups, widths } from './pages';
 
 for (const width of widths) {
 	for (const font of ['0', '3']) {
-		test(`반응형 ${width}px 글자 ${font}`, async ({ page }) => {
+		for (const [i, pages] of pageGroups.entries()) test(`반응형 ${width}px 글자 ${font} ${i + 1}/${pageGroups.length}`, async ({ page }) => {
 			await page.setViewportSize({ width, height: 900 });
 			await page.addInitScript((f) => localStorage.setItem('edu-font', f), font);
 			for (const url of pages) {

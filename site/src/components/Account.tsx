@@ -69,7 +69,7 @@ export default function Account() {
 		const unsent = await unsentCount();
 		const warn = unsent ? `
 아직 서버에 올리지 않은 풀이 ${unsent}건은 되살릴 수 없다.` : '';
-		if (!confirm(`이 기기의 풀이 기록과 진도를 지우고 로그아웃한다.${warn}
+		if (!confirm(`이 기기의 풀이 기록과 진도, 채용 공고의 관심·지원 단계·메모를 지우고 로그아웃한다.${warn}
 서버에 올라간 기록은 남는다.`)) return;
 		setMsg('지우는 중…');
 		await forgetDevice();
@@ -138,7 +138,7 @@ export default function Account() {
 				<h2 id="acc-forget">이 기기 기록 지우기</h2>
 				<p className="account-help">
 					공용 PC에서는 다 쓴 뒤 누른다. 로그아웃만 하면 풀이 기록이 이 기기에 남고, 이 기기는 처음 로그인한 계정에 연결된 채로 남는다.
-					지우면 이 기기의 기록·진도·로그인이 사라지고 연결도 풀린다. 서버에 올라간 기록은 남는다.
+					지우면 이 기기의 기록·진도·로그인과 채용 공고에 남긴 관심·지원 단계·메모가 사라지고 연결도 풀린다. 서버에 올라간 기록은 남는다.
 				</p>
 				<div className="account-actions">
 					<button type="button" className="btn-danger" disabled={!ready} onClick={forget}>

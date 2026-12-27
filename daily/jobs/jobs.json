@@ -280,7 +280,7 @@
       ],
       "url": "https://careers.daangn.com/jobs/role/8235601003/",
       "source": "당근 채용",
-      "deadline": "2027-01-31",
+      "deadline": "2027-01-31 23:59",
       "found": "2026-12-24"
     },
     {
@@ -399,7 +399,7 @@
       ],
       "url": "https://aifellowship.krafton.com/",
       "source": "크래프톤",
-      "deadline": "2026-12-27",
+      "deadline": "2026-12-27 11:59",
       "found": "2026-12-22"
     },
     {
@@ -485,7 +485,7 @@
       ],
       "url": "https://gintlab.career.greetinghr.com/ko/o/153683",
       "source": "긴트 채용",
-      "deadline": "2027-02-26",
+      "deadline": "2027-02-26 14:59",
       "found": "2026-12-22"
     },
     {
@@ -536,7 +536,8 @@
         "ML",
         "경력3-10년"
       ],
-      "url": "https://www.wanted.co.kr/wd/370443",
+      "url": null,
+      "closed": "2026-12-27",
       "source": "원티드",
       "found": "2026-09-17"
     },
@@ -553,7 +554,8 @@
         "LLM",
         "멀티에이전트"
       ],
-      "url": "https://www.wanted.co.kr/wd/307527",
+      "url": null,
+      "closed": "2026-12-27",
       "source": "원티드",
       "found": "2026-09-17"
     },
@@ -605,7 +607,7 @@
         "복수직군",
         "경력2-10년"
       ],
-      "url": "https://www.catch.co.kr/NCS/RecruitInfoDetails/557706",
+      "url": null,
       "source": "캐치",
       "found": "2026-09-17"
     },

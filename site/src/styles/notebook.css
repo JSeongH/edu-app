@@ -110,6 +110,10 @@
 	.today-review a { margin-top: auto; padding-top: .35rem; color: var(--edu-panel-hi); font-weight: 600; text-underline-offset: .2em; }
 	.today-review a:focus-visible { outline: 2px solid var(--edu-panel-hi); outline-offset: 3px; }
 
+	.home-daily { display: flex; flex-wrap: wrap; gap: .1rem .9rem; align-items: center; margin-top: 1.25rem; padding: .6rem 1.5rem; background: var(--edu-card); border: 1px solid var(--edu-rule); border-radius: var(--round-lg); }
+	.home-daily a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sl-color-text-accent); font-weight: 600; text-underline-offset: .2em; }
+	.home-daily span { font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); word-break: keep-all; }
+
 	.home-h-row { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; justify-content: space-between; margin: 2.75rem 0 .9rem; }
 	.home .home-h-row .home-h { margin: 0; }
 	.home-h-row p { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }

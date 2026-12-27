@@ -1,0 +1,23 @@
+---
+title: AI 커뮤니티
+description: 아카라이브 캐릭터 AI와 알파카 채널의 새 글과 활용 팁
+tableOfContents: false
+prev: false
+next: false
+---
+
+import DailyTabs from '../../../components/daily/DailyTabs.astro';
+import ArcaCard from '../../../components/daily/ArcaCard.astro';
+import { arcaDays } from '../../../lib/daily';
+
+export const days = arcaDays();
+
+<DailyTabs current="arca" />
+
+아카라이브 공개 글을 주제별로 정리한다. 사용 후기와 실험 결과는 작성자의 환경에 따라 달라질 수 있다.
+
+<ArcaCard day={days[0]} />
+
+{days.length > 1 && <h2>지난 소식</h2>}
+
+{days.slice(1).map((day) => <details><summary>{day.date} · {day.lead}</summary><ArcaCard day={day} /></details>)}

@@ -460,13 +460,13 @@ starlight-menu-button button { box-shadow: none; }
 .tracker-search { flex: 1 1 14rem; }
 .tracker-checks { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font-size: var(--sl-text-sm); }
 .tracker-checks label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; }
-.tracker-list { display: grid; gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
+.tracker-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin: 0; padding: 0; list-style: none; }
 .tracker-card { margin: 0; padding: 0.9rem 1rem; border: 1px solid var(--edu-rule); border-radius: var(--round-lg, 0.5rem); background: var(--edu-card, transparent); }
 .tracker-card.over { opacity: 0.7; }
-.tracker-card-head { display: flex; gap: 0.75rem; align-items: flex-start; }
-.tracker-card-title { flex: 1; min-width: 0; }
+.tracker-card-head { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; align-items: flex-start; }
+.tracker-card-title { flex: 1 1 8.5rem; min-width: 0; } /* 글자를 키운 좁은 화면에서는 제목이 D-day 아래 줄로 간다 */
 .tracker-card h3 { margin: 0; font-size: var(--sl-text-lg); word-break: keep-all; overflow-wrap: anywhere; }
-.tracker-company { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
+.tracker-company { margin: 0; word-break: keep-all; overflow-wrap: anywhere; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }
 .tracker-level, .tracker-desc { margin: 0.4rem 0 0; word-break: keep-all; overflow-wrap: anywhere; }
 .tracker-level { font-weight: 600; }
 .tracker-meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin: 0.4rem 0 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); }

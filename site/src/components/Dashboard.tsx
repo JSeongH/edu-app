@@ -137,6 +137,11 @@ export default function Dashboard({ subjects }: { subjects: DashSubject[] }) {
 				</section>
 			</div>
 
+			<nav className="home-daily" aria-label="오늘의 학습">
+				<a href="/daily/">오늘의 학습</a>
+				<span>매일 아침 올라오는 알고리즘, 경제 소식, 토익 단어, 채용 공고, AI 커뮤니티 소식</span>
+			</nav>
+
 			<div className="home-h-row">
 				<h2 className="home-h">과목</h2>
 				<p>칸 하나가 한 장이다. 채운 칸은 마친 장, 노란 칸은 읽는 중인 장이다.</p>

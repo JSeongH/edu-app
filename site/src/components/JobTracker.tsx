@@ -1,14 +1,14 @@
 // 채용 공고 트래커: 마감순 목록(D-day)·필터·관심과 지원 단계·지원 현황·월 달력.
 // 공고는 daily/jobs/jobs.json(빌드 때 props로 받는다), 관심·지원 단계·메모는 이 기기의 localStorage에만 저장한다.
 import { useEffect, useMemo, useState } from 'react';
-import { STAGES, byDeadline, dinfo, isEntry, isOver, isUG, safeHref, todayKst, type Stage, type TrackerJob } from '../lib/jobs';
+import { useJobClock } from './useJobClock';
+import { STAGES, TRACK_KEY as KEY, byDeadline, dinfo, isEntry, isOver, isUG, safeHref, type Stage, type TrackerJob } from '../lib/jobs';
 
 interface Props { jobs: TrackerJob[]; categories: Record<string, string>; updated: string; builtOn: string }
 interface Rec { fav?: boolean; stage?: Stage; memo?: string }
 type Track = Record<string, Rec>;
 type View = 'list' | 'board' | 'cal';
 
-const KEY = 'edu-jobs-track';
 const OK_ID = /^[A-Za-z0-9_.~:@+-]{1,100}$/;
 
 function loadTrack(): Track {
@@ -33,17 +33,22 @@ function loadTrack(): Track {
 const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
 export default function JobTracker({ jobs, categories, updated, builtOn }: Props) {
-	const [today, setToday] = useState(builtOn);
+	const today = useJobClock(builtOn);
 	const [track, setTrack] = useState<Track>({});
 	const [view, setView] = useState<View>('list');
 	const [cat, setCat] = useState('all');
 	const [q, setQ] = useState('');
 	const [f, setF] = useState({ entry: false, ug: false, hide: true, fav: false });
-	const [month, setMonth] = useState(() => builtOn.slice(0, 7));
+	const [month, setMonth] = useState('');
 
 	useEffect(() => {
-		setToday(todayKst());
 		setTrack(loadTrack());
+		// 다른 탭에서 고치거나 "이 기기 기록 지우기"로 지우면 따라간다(이 탭의 옛 값이 지운 기록을 되살리지 않게)
+		const sync = (e: StorageEvent) => {
+			if (e.key === KEY || e.key === null) setTrack(loadTrack());
+		};
+		window.addEventListener('storage', sync);
+		return () => window.removeEventListener('storage', sync);
 	}, []);
 
 	const patch = (id: string, ch: Rec) =>
@@ -124,7 +129,7 @@ export default function JobTracker({ jobs, categories, updated, builtOn }: Props
 
 			{view === 'list' && <List rows={rows} today={today} track={track} patch={patch} categories={categories} />}
 			{view === 'board' && <Board jobs={jobs} today={today} track={track} patch={patch} />}
-			{view === 'cal' && <Calendar rows={rows} today={today} month={month} setMonth={setMonth} track={track} />}
+			{view === 'cal' && <Calendar rows={rows} today={today} month={month || today.slice(0, 7)} setMonth={setMonth} track={track} />}
 
 			<p className="tracker-foot">
 				공고 {jobs.length}건, {updated} 갱신. 관심·지원 단계·메모는 이 기기의 브라우저에만 저장된다(로그인 동기화 없음).
@@ -201,20 +206,22 @@ function List({ rows, today, track, patch, categories }: { rows: TrackerJob[]; t
 								</button>
 							))}
 						</div>
-						<details className="tracker-memo" open={!!t.memo}>
-							<summary>메모</summary>
-							<textarea
-								aria-label={`메모: ${j.title}`}
-								maxLength={500}
-								rows={2}
-								defaultValue={t.memo ?? ''}
-								onBlur={(e) => patch(j.id, { memo: e.target.value })}
-							/>
-						</details>
+						<Memo title={j.title} memo={t.memo ?? ''} save={(memo) => patch(j.id, { memo })} />
 					</li>
 				);
 			})}
 		</ol>
+	);
+}
+
+// 쓰는 대로 저장한다(칸을 벗어나지 않고 다른 페이지로 가도 남는다)
+function Memo({ title, memo, save }: { title: string; memo: string; save: (memo: string) => void }) {
+	const [open, setOpen] = useState<boolean | null>(null); // null: 아직 여닫지 않음. 메모가 있으면 펼친다
+	return (
+		<details className="tracker-memo" open={open ?? !!memo} onToggle={(e) => setOpen(e.currentTarget.open)}>
+			<summary>메모</summary>
+			<textarea aria-label={`메모: ${title}`} maxLength={500} rows={2} value={memo} onChange={(e) => save(e.target.value)} />
+		</details>
 	);
 }
 
@@ -305,7 +312,7 @@ function Calendar({ rows, today, month, setMonth, track }: { rows: TrackerJob[];
 					const date = `${month}-${String(d).padStart(2, '0')}`;
 					const ev = events.get(date) ?? [];
 					return (
-						<div key={date} role="listitem" className={`tracker-cal-day${date === today ? ' today' : ''}`} aria-label={`${m}월 ${d}일${ev.length ? `, 일정 ${ev.length}개` : ''}`}>
+						<div key={date} role="listitem" className={`tracker-cal-day${date === today.slice(0, 10) ? ' today' : ''}`} aria-label={`${m}월 ${d}일${ev.length ? `, 일정 ${ev.length}개` : ''}`}>
 							<span className="tracker-cal-num">{d}</span>
 							{ev.map(({ job, kind }) => (
 								<span key={job.id + kind} className={`tracker-cal-ev ${kind === '마감' ? 'due' : 'open'}${track[job.id]?.fav ? ' fav' : ''}`}>
