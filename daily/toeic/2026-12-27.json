@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-27",
+  "words": [
+    {
+      "word": "adjourn",
+      "meaning": "(회의를) 끝내다, 휴회하다",
+      "example": "adjourn the meeting 회의를 끝내다"
+    },
+    {
+      "word": "accrue",
+      "meaning": "(이자·비용 등이) 누적되다",
+      "example": "accrued interest 누적된 이자"
+    },
+    {
+      "word": "apprentice",
+      "meaning": "견습생",
+      "example": "hire an apprentice 견습생을 고용하다"
+    },
+    {
+      "word": "commodity",
+      "meaning": "상품, 원자재",
+      "example": "commodity prices 원자재 가격"
+    },
+    {
+      "word": "consensus",
+      "meaning": "합의",
+      "example": "reach a consensus 합의에 이르다"
+    },
+    {
+      "word": "contingency",
+      "meaning": "만일의 사태, 비상",
+      "example": "a contingency plan 비상 대책"
+    },
+    {
+      "word": "depreciation",
+      "meaning": "가치 하락, 감가상각",
+      "example": "depreciation of equipment 장비의 감가상각"
+    },
+    {
+      "word": "endeavor",
+      "meaning": "노력, 시도",
+      "example": "a joint endeavor 공동의 노력"
+    },
+    {
+      "word": "inaugurate",
+      "meaning": "개시하다, 취임시키다",
+      "example": "inaugurate a new service 새 서비스를 개시하다"
+    },
+    {
+      "word": "proficient",
+      "meaning": "능숙한",
+      "example": "proficient in spreadsheets 스프레드시트에 능숙한"
+    },
+    {
+      "word": "renewal",
+      "meaning": "갱신",
+      "example": "contract renewal 계약 갱신"
+    },
+    {
+      "word": "solicit",
+      "meaning": "요청하다, 구하다",
+      "example": "solicit feedback from customers 고객 의견을 구하다"
+    },
+    {
+      "word": "testimonial",
+      "meaning": "추천의 글, 사용 후기",
+      "example": "customer testimonials 고객 후기"
+    },
+    {
+      "word": "unanimous",
+      "meaning": "만장일치의",
+      "example": "a unanimous decision 만장일치 결정"
+    },
+    {
+      "word": "voucher",
+      "meaning": "상품권, 쿠폰",
+      "example": "a meal voucher 식사권"
+    }
+  ],
+  "review": {
+    "kind": "weekly",
+    "items": [
+      {
+        "word": "appraisal",
+        "meaning": "평가, 감정"
+      },
+      {
+        "word": "commission",
+        "meaning": "수수료, 위원회"
+      },
+      {
+        "word": "oversee",
+        "meaning": "감독하다"
+      },
+      {
+        "word": "complimentary",
+        "meaning": "무료의"
+      },
+      {
+        "word": "relocate",
+        "meaning": "이전하다"
+      },
+      {
+        "word": "installment",
+        "meaning": "할부금, 1회분"
+      },
+      {
+        "word": "authorize",
+        "meaning": "승인하다, 권한을 주다"
+      },
+      {
+        "word": "expenditure",
+        "meaning": "지출, 비용"
+      },
+      {
+        "word": "incur",
+        "meaning": "(비용을) 발생시키다"
+      },
+      {
+        "word": "probation",
+        "meaning": "수습 기간"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}
