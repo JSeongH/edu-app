@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-28",
+  "words": [
+    {
+      "word": "acclaim",
+      "meaning": "찬사, 호평",
+      "example": "receive critical acclaim 비평가들의 호평을 받다"
+    },
+    {
+      "word": "adhere",
+      "meaning": "(규칙 등을) 지키다, 고수하다",
+      "example": "adhere to safety regulations 안전 규정을 지키다"
+    },
+    {
+      "word": "benchmark",
+      "meaning": "기준, 기준점",
+      "example": "set a benchmark for quality 품질 기준을 정하다"
+    },
+    {
+      "word": "conglomerate",
+      "meaning": "대기업, 복합 기업",
+      "example": "a multinational conglomerate 다국적 대기업"
+    },
+    {
+      "word": "disburse",
+      "meaning": "(돈을) 지급하다",
+      "example": "disburse funds to departments 부서에 자금을 지급하다"
+    },
+    {
+      "word": "embark",
+      "meaning": "시작하다, 착수하다",
+      "example": "embark on a new project 새 프로젝트에 착수하다"
+    },
+    {
+      "word": "forfeit",
+      "meaning": "(권리 등을) 잃다, 몰수당하다",
+      "example": "forfeit the deposit 보증금을 잃다"
+    },
+    {
+      "word": "garner",
+      "meaning": "(지지 등을) 얻다, 모으다",
+      "example": "garner public support 대중의 지지를 얻다"
+    },
+    {
+      "word": "hallmark",
+      "meaning": "특징, 품질 보증",
+      "example": "a hallmark of good service 좋은 서비스의 특징"
+    },
+    {
+      "word": "impending",
+      "meaning": "곧 닥칠, 임박한",
+      "example": "the impending deadline 임박한 마감"
+    },
+    {
+      "word": "liaison",
+      "meaning": "연락 담당자, 연락",
+      "example": "act as a liaison between teams 팀 간 연락 담당자 역할을 하다"
+    },
+    {
+      "word": "mediate",
+      "meaning": "중재하다",
+      "example": "mediate a dispute 분쟁을 중재하다"
+    },
+    {
+      "word": "outsource",
+      "meaning": "외주를 주다",
+      "example": "outsource customer service 고객 서비스를 외주로 맡기다"
+    },
+    {
+      "word": "prerequisite",
+      "meaning": "전제 조건, 필수 조건",
+      "example": "a prerequisite for the position 그 직책의 필수 조건"
+    },
+    {
+      "word": "streamline",
+      "meaning": "간소화하다, 능률화하다",
+      "example": "streamline the approval process 승인 절차를 간소화하다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "adjourn",
+        "meaning": "(회의를) 끝내다, 휴회하다"
+      },
+      {
+        "word": "consensus",
+        "meaning": "합의"
+      },
+      {
+        "word": "contingency",
+        "meaning": "만일의 사태, 비상"
+      },
+      {
+        "word": "solicit",
+        "meaning": "요청하다, 구하다"
+      },
+      {
+        "word": "voucher",
+        "meaning": "상품권, 쿠폰"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}
