@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">환경 변수가 자식 프로세스로 전달되는 길과 PATH로 명령을 찾는 순서</title>
+  <desc id="desc">왼쪽은 셸이 가진 두 변수다. name=연습은 셸 안에만 있고, export한 ANTHROPIC_API_KEY만 셸이 실행한 파이썬과 git 같은 자식 프로세스에 전달된다. 오른쪽은 hello를 칠 때 PATH의 폴더를 앞에서부터 차례로 보는 모습이다. 맨 앞의 ~/terminal-git-course/bin에서 hello를 찾으면 거기서 멈추고, 어느 폴더에도 없으면 command not found와 종료 상태 127이 나온다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">셸이 넘기는 값, 셸이 명령을 찾는 길</text>
+
+    <rect x="24" y="56" width="288" height="128" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="80" font-size="15" font-weight="700">지금 셸(부모)</text>
+    <g font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <rect x="40" y="94" width="256" height="32" rx="8" fill="#2d3748"/>
+      <text x="52" y="115">name=연습</text>
+      <rect x="40" y="136" width="256" height="32" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+      <text x="52" y="157">export ANTHROPIC_API_KEY</text>
+    </g>
+    <text x="232" y="115" font-size="13" fill="#a0aec0">셸 안에만</text>
+
+    <path d="M168 186 V226" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M168 236 l-7 -11 h14 z" fill="#68d391"/>
+    <text x="180" y="214" font-size="13" fill="#68d391">내보낸 것만 물려준다</text>
+
+    <rect x="24" y="240" width="288" height="120" rx="12" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="40" y="264" font-size="15" font-weight="700">자식 프로세스</text>
+    <text x="40" y="290" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">python3, git, bash -c '…'</text>
+    <text x="40" y="316" font-size="14">ANTHROPIC_API_KEY 있음</text>
+    <text x="40" y="338" font-size="14" fill="#fc8181">name 없음</text>
+
+    <text x="352" y="72" font-size="15" font-weight="700">hello를 치면 PATH를 앞에서부터 본다</text>
+    <g font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <rect x="352" y="88" width="304" height="40" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+      <text x="364" y="113">1  ~/terminal-git-course/bin</text>
+      <rect x="352" y="140" width="304" height="40" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="364" y="165">2  /usr/local/bin</text>
+      <rect x="352" y="192" width="304" height="40" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="364" y="217">3  /usr/bin</text>
+    </g>
+    <text x="352" y="256" font-size="13" fill="#68d391">1번 폴더에서 찾으면 거기서 멈춘다</text>
+    <text x="352" y="290" font-size="14">어느 폴더에도 없으면</text>
+    <rect x="352" y="302" width="304" height="40" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="364" y="327" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">command not found · $? = 127</text>
+    <text x="352" y="366" font-size="13" fill="#a0aec0">폴더는 : 로 나뉜다.</text>
+    <text x="352" y="384" font-size="13" fill="#a0aec0">앞에 더하기: PATH="새폴더:$PATH"</text>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+  <title id="title">강의 노트 RAG 서비스의 요청 흐름</title>
+  <desc id="desc">질문 요청 POST /ask는 입력 검사를 지나 SQLite 색인에서 청크를 검색하고, 가장 높은 점수가 문턱 0.15보다 낮으면 no_evidence를, 높으면 생성기가 근거 번호를 붙인 답을 돌려준다. 빈 질문은 422로 거절된다. 문서 갱신 요청 PUT /documents는 관리 키가 없으면 401로 거절되고, 있으면 판 번호를 비교해 옛 청크를 지우고 새 청크를 넣는다. 전체는 Docker 컨테이너 안에서 돌고, 색인 파일은 볼륨 /data에, 관리 키는 환경 변수로 밖에서 넘긴다.</desc>
+  <rect width="680" height="430" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">요청 하나가 답이 되기까지</text>
+    <rect x="148" y="52" width="512" height="300" rx="14" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="164" y="76" font-size="14" fill="#718096">Docker 컨테이너 · uvicorn app.main:app</text>
+
+    <rect x="24" y="108" width="104" height="52" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="76" y="131" text-anchor="middle" font-size="14" font-weight="700">질문</text>
+    <text x="76" y="150" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">POST /ask</text>
+    <path d="M130 134 H170" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M180 134 l-11 -7 v14 z" fill="#2b6cb0"/>
+
+    <rect x="182" y="108" width="104" height="52" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="234" y="131" text-anchor="middle" font-size="14" font-weight="700">입력 검사</text>
+    <text x="234" y="150" text-anchor="middle" font-size="12">Pydantic</text>
+    <path d="M234 162 V188" fill="none" stroke="#c53030" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="234" y="204" text-anchor="middle" font-size="13" fill="#c53030">빈 질문 → 422</text>
+    <path d="M288 134 H318" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M328 134 l-11 -7 v14 z" fill="#1f2d3a"/>
+
+    <rect x="330" y="108" width="104" height="52" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="382" y="131" text-anchor="middle" font-size="14" font-weight="700">검색</text>
+    <text x="382" y="150" text-anchor="middle" font-size="12">상위 k개와 점수</text>
+    <path d="M436 134 H466" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M476 134 l-11 -7 v14 z" fill="#1f2d3a"/>
+
+    <rect x="478" y="100" width="168" height="68" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="562" y="124" text-anchor="middle" font-size="14" font-weight="700">최고 점수 ≥ 0.15?</text>
+    <text x="500" y="152" font-size="13" fill="#2f855a">예: 생성기</text>
+    <text x="580" y="152" font-size="13" fill="#c53030">아니요</text>
+    <path d="M513 170 V218" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M513 228 l-7 -11 h14 z" fill="#2f855a"/>
+    <path d="M612 170 V218" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M612 228 l-7 -11 h14 z" fill="#c53030"/>
+    <rect x="462" y="230" width="102" height="56" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="513" y="253" text-anchor="middle" font-size="13" font-weight="700">answered</text>
+    <text x="513" y="273" text-anchor="middle" font-size="12">답 [overfit#0]</text>
+    <rect x="570" y="230" width="84" height="56" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="612" y="253" text-anchor="middle" font-size="12" font-weight="700">모른다</text>
+    <text x="612" y="273" text-anchor="middle" font-size="10" font-family="ui-monospace, Menlo, Consolas, monospace">no_evidence</text>
+
+    <rect x="306" y="232" width="148" height="88" rx="10" fill="#e2e8f0" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="380" y="256" text-anchor="middle" font-size="14" font-weight="700">SQLite 색인</text>
+    <text x="380" y="278" text-anchor="middle" font-size="12">meta · docs · chunks</text>
+    <text x="380" y="298" text-anchor="middle" font-size="12">벡터는 BLOB</text>
+    <path d="M382 162 V228" fill="none" stroke="#718096" stroke-width="2"/>
+    <text x="392" y="200" font-size="12" fill="#718096">읽기</text>
+
+    <rect x="24" y="264" width="104" height="52" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="76" y="287" text-anchor="middle" font-size="14" font-weight="700">문서 갱신</text>
+    <text x="76" y="306" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace">PUT /documents</text>
+    <path d="M130 290 H170" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M180 290 l-11 -7 v14 z" fill="#2b6cb0"/>
+    <rect x="182" y="264" width="104" height="52" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="234" y="287" text-anchor="middle" font-size="14" font-weight="700">관리 키</text>
+    <text x="234" y="306" text-anchor="middle" font-size="12">판 번호 upsert</text>
+    <path d="M288 290 H296" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M306 290 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <text x="234" y="336" text-anchor="middle" font-size="13" fill="#c53030">키 없음 → 401</text>
+
+    <rect x="148" y="372" width="244" height="40" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="270" y="397" text-anchor="middle" font-size="13">볼륨 /data/rag.db (색인은 밖에)</text>
+    <rect x="404" y="372" width="256" height="40" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="532" y="397" text-anchor="middle" font-size="13">환경 변수 RAG_ADMIN_KEY (키도 밖에)</text>
+    <path d="M330 322 V364" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="5 4"/>
+  </g>
+</svg>
