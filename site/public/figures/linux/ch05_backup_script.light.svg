@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">완성한 backup.sh의 뼈대와 case의 세 갈래</title>
+  <desc id="desc">왼쪽은 backup.sh를 위에서 아래로 읽은 순서다. 셔뱅 #!/usr/bin/env bash, set -euo pipefail, 변수 dest와 stamp와 failed, 함수 log와 usage와 backup_one과 backup_all과 backup_list, 인수가 없으면 usage를 보이고 exit 2, mktemp -d로 임시 폴더를 만들고 trap으로 끝날 때 지우기, case "$1"로 갈래 나누기, 실패가 있으면 exit 1이다. 오른쪽은 case의 세 갈래다. list는 ls -1로 저장된 백업을 보여 주고, -f 목록파일은 while read로 한 줄씩, 폴더 이름들은 for로 하나씩 backup_one에 넘긴다. backup_one은 폴더가 없으면 return 1로 실패를 알리고, 있으면 tar로 임시 폴더에 묶은 뒤 mv로 backups에 옮긴다.</desc>
+  <rect width="680" height="410" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">backup.sh 한눈에 보기</text>
+
+    <g font-size="13">
+      <rect x="24" y="54" width="300" height="34" rx="8" fill="#e2e8f0" stroke="#718096"/>
+      <text x="38" y="76" font-family="ui-monospace, Menlo, Consolas, monospace">#!/usr/bin/env bash</text>
+      <rect x="24" y="96" width="300" height="34" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+      <text x="38" y="118" font-family="ui-monospace, Menlo, Consolas, monospace">set -euo pipefail</text>
+      <rect x="24" y="138" width="300" height="34" rx="8" fill="#ffffff" stroke="#1f2d3a"/>
+      <text x="38" y="160">변수 <tspan font-family="ui-monospace, Menlo, Consolas, monospace">dest stamp failed</tspan></text>
+      <rect x="24" y="180" width="300" height="34" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+      <text x="38" y="202">함수 <tspan font-family="ui-monospace, Menlo, Consolas, monospace">log usage backup_one …</tspan></text>
+      <rect x="24" y="222" width="300" height="34" rx="8" fill="#ffffff" stroke="#1f2d3a"/>
+      <text x="38" y="244">인수가 없으면 usage, <tspan font-family="ui-monospace, Menlo, Consolas, monospace">exit 2</tspan></text>
+      <rect x="24" y="264" width="300" height="34" rx="8" fill="#fefcbf" stroke="#1f2d3a"/>
+      <text x="38" y="286" font-family="ui-monospace, Menlo, Consolas, monospace">mktemp -d · trap … EXIT</text>
+      <rect x="24" y="306" width="300" height="34" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+      <text x="38" y="328" font-family="ui-monospace, Menlo, Consolas, monospace">case "$1" in … esac</text>
+      <rect x="24" y="348" width="300" height="34" rx="8" fill="#ffffff" stroke="#1f2d3a"/>
+      <text x="38" y="370">실패가 있으면 <tspan font-family="ui-monospace, Menlo, Consolas, monospace">exit 1</tspan></text>
+    </g>
+
+    <path d="M326 323 H350 V82 H368" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M378 82 l-10 -6 v12 z" fill="#2f855a"/>
+    <path d="M350 138 H368" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M378 138 l-10 -6 v12 z" fill="#2f855a"/>
+    <path d="M350 194 H368" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M378 194 l-10 -6 v12 z" fill="#2f855a"/>
+
+    <rect x="380" y="60" width="276" height="44" rx="8" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="394" y="80" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">list</text>
+    <text x="394" y="97" font-size="12">저장된 백업 보기(<tspan font-family="ui-monospace, Menlo, Consolas, monospace">ls -1</tspan>)</text>
+    <rect x="380" y="116" width="230" height="44" rx="8" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="394" y="136" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">-f 목록파일</text>
+    <text x="394" y="153" font-size="12">while read로 한 줄씩</text>
+    <rect x="380" y="172" width="230" height="44" rx="8" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="394" y="192" font-size="13" font-weight="700">폴더 이름들</text>
+    <text x="394" y="209" font-size="12">for로 하나씩</text>
+
+    <path d="M610 138 H634 V236" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+    <path d="M610 194 H634" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+    <path d="M634 246 l-6 -11 h12 z" fill="#2b6cb0"/>
+
+    <rect x="380" y="248" width="276" height="134" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="394" y="272" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">backup_one 폴더</text>
+    <text x="394" y="298" font-size="13">폴더가 없으면</text>
+    <text x="394" y="316" font-size="13" fill="#c53030" font-family="ui-monospace, Menlo, Consolas, monospace">log 건너뜀 → return 1</text>
+    <text x="394" y="342" font-size="13">있으면 임시 폴더에서 tar로 묶고</text>
+    <text x="394" y="362" font-size="13" fill="#2f855a" font-family="ui-monospace, Menlo, Consolas, monospace">mv → backups/이름-시각.tar.gz</text>
+  </g>
+</svg>

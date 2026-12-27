@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">이미지를 레지스트리에 올리고 서버에서 받아 바꾸고 되돌리기</title>
+  <desc id="desc">왼쪽 개발 컴퓨터에서 docker build로 hello-deploy:1.0.0을 만들고, docker tag로 localhost:5000/student/hello-deploy:1.0.0 이름을 붙여 docker push로 올린다. 가운데 레지스트리 localhost:5000 안의 이름공간 student, 저장소 hello-deploy에는 태그 1.0.0, 1.1.0, latest가 있다. 1.0.0은 다이제스트 sha256:f6a5…를, 1.1.0과 latest는 같은 다이제스트 sha256:5461…을 가리킨다. 오른쪽 서버는 .env의 APP_TAG를 1.1.0으로 바꾸고 docker compose pull과 docker compose up -d로 새 버전을 띄운다. 되돌릴 때는 APP_TAG를 1.0.0으로 고치고 docker compose up -d만 실행한다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">태그 붙여 올리고, 서버에서 받아 바꾸기</text>
+
+    <rect x="24" y="56" width="196" height="320" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="38" y="80" font-size="15" font-weight="700">개발 컴퓨터</text>
+    <rect x="36" y="94" width="172" height="56" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="46" y="116" font-size="13" font-weight="700">① 빌드</text>
+    <text x="46" y="138" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">hello-deploy:1.0.0</text>
+    <rect x="36" y="162" width="172" height="92" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="46" y="184" font-size="13" font-weight="700">② docker tag</text>
+    <text x="46" y="204" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">localhost:5000/</text>
+    <text x="46" y="222" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">student/</text>
+    <text x="46" y="240" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">hello-deploy:1.0.0</text>
+    <rect x="36" y="266" width="172" height="56" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="46" y="288" font-size="13" font-weight="700">③ docker push</text>
+    <text x="46" y="310" font-size="12">층과 매니페스트를 올린다</text>
+    <text x="38" y="352" font-size="12" fill="#718096">tag는 복사가 아니라</text>
+    <text x="38" y="368" font-size="12" fill="#718096">이름표를 하나 더 단다</text>
+
+    <rect x="242" y="56" width="196" height="320" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="256" y="80" font-size="15" font-weight="700">레지스트리</text>
+    <text x="256" y="100" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">localhost:5000</text>
+    <rect x="254" y="112" width="172" height="194" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="264" y="134" font-size="13" font-weight="700">이름공간/저장소</text>
+    <text x="264" y="152" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">student/hello-deploy</text>
+    <text x="264" y="176" font-size="12" fill="#718096">태그(이름표) → 다이제스트</text>
+    <rect x="264" y="186" width="152" height="30" rx="6" fill="#ffffff" stroke="#718096"/>
+    <text x="272" y="206" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">1.0.0 → f6a5…</text>
+    <rect x="264" y="224" width="152" height="30" rx="6" fill="#ffffff" stroke="#718096"/>
+    <text x="272" y="244" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">1.1.0 → 5461…</text>
+    <rect x="264" y="262" width="152" height="30" rx="6" fill="#fed7d7" stroke="#c53030"/>
+    <text x="272" y="282" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">latest → 5461…</text>
+    <text x="256" y="330" font-size="12" fill="#c53030">latest는 마지막에 붙인 것</text>
+    <text x="256" y="348" font-size="12" fill="#718096">다이제스트는 내용에서</text>
+    <text x="256" y="366" font-size="12" fill="#718096">계산해 바뀌지 않는다</text>
+
+    <rect x="460" y="56" width="196" height="320" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="474" y="80" font-size="15" font-weight="700">서버</text>
+    <rect x="472" y="94" width="172" height="40" rx="8" fill="#e2e8f0" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="482" y="119" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">.env  APP_TAG=1.1.0</text>
+    <rect x="472" y="146" width="172" height="84" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="482" y="168" font-size="13" font-weight="700">바꾸기</text>
+    <text x="482" y="190" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">docker compose pull</text>
+    <text x="482" y="210" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">docker compose up -d</text>
+    <rect x="472" y="242" width="172" height="84" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="482" y="264" font-size="13" font-weight="700">되돌리기</text>
+    <text x="482" y="286" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">APP_TAG=1.0.0</text>
+    <text x="482" y="306" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">docker compose up -d</text>
+    <text x="474" y="352" font-size="12" fill="#718096">이전 이미지가 남아 있어</text>
+    <text x="474" y="368" font-size="12" fill="#718096">받지 않고 바로 바뀐다</text>
+
+    <path d="M208 294 H244" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M254 294 l-11 -7 v14 z" fill="#2f855a"/>
+    <text x="231" y="284" font-size="12" fill="#2f855a" text-anchor="middle" font-weight="700">push</text>
+    <path d="M426 188 H462" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M472 188 l-11 -7 v14 z" fill="#2b6cb0"/>
+    <text x="449" y="178" font-size="12" fill="#2b6cb0" text-anchor="middle" font-weight="700">pull</text>
+  </g>
+</svg>

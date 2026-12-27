@@ -1,0 +1,220 @@
+- id: ch03-i01
+  rev: 1
+  placement: inline
+  section: '3-1'
+  objective: 1
+  type: mcq
+  prompt: "Ubuntu 24.04에서 apt가 어느 패키지 저장소를 쓰는지 적힌 기본 설정 파일은?"
+  choices: ["`/etc/apt/sources.list.d/ubuntu.sources`", "`/var/log/apt/history.log`", "`/usr/share/keyrings/ubuntu-archive-keyring.gpg`"]
+  answer: 0
+  explanation: "24.04부터 저장소 목록은 /etc/apt/sources.list.d/ubuntu.sources에 있다(그 전 버전은 /etc/apt/sources.list). history.log는 설치·제거 기록이고, keyring.gpg는 서명을 확인할 공개 열쇠 파일이라 저장소 목록이 아니다."
+  source:
+    quote: "Ubuntu 24.04부터는 `/etc/apt/sources.list.d/ubuntu.sources`다(그 전 버전은 `/etc/apt/sources.list`)."
+- id: ch03-i02
+  rev: 1
+  placement: inline
+  section: '3-2'
+  objective: 1
+  type: ox
+  prompt: "`sudo apt update`를 실행하면 설치된 패키지가 새 버전으로 올라간다."
+  answer: false
+  explanation: "apt update는 저장소에서 패키지 색인만 새로 받는다. 실제로 새 버전을 설치하는 것은 apt upgrade다. 오답 해설: 참으로 보면 update와 upgrade를 같은 일로 본 것이다. update 출력의 마지막 줄도 올릴 수 있는 패키지 수만 알려 준다."
+  source:
+    quote: "마지막 줄이 말하듯 **아직 아무것도 설치하거나 올리지 않았다**."
+- id: ch03-i03
+  rev: 1
+  placement: inline
+  section: '3-2'
+  objective: 1
+  type: mcq
+  prompt: "어떤 패키지를 새 버전으로 올리려면 설치된 다른 패키지를 지워야 한다. `sudo apt upgrade`는 어떻게 하는가?"
+  choices: ["다른 패키지를 지우고 새 버전을 설치한다", "그 패키지를 올리지 않고 남겨 둔다", "패키지 색인을 지우고 처음부터 다시 받는다"]
+  answer: 1
+  explanation: "upgrade는 설치된 패키지를 지우지 않으므로 그런 패키지는 올리지 않고 남겨 둔다. 지우는 것까지 허락하는 명령은 full-upgrade다. 색인을 새로 받는 것은 update가 하는 일이다."
+  source:
+    quote: "올리려면 다른 패키지를 지워야 하는 경우에는 그 패키지를 올리지 않고 남겨 둔다."
+- id: ch03-i04
+  rev: 1
+  placement: inline
+  section: '3-3'
+  objective: 2
+  type: mcq
+  prompt: "`apt search --names-only '^tree$'`에서 `--names-only`가 하는 일은?"
+  choices: ["찾은 패키지를 바로 설치한다", "설치된 패키지 중에서만 찾는다", "패키지 설명은 빼고 이름에서만 찾는다"]
+  answer: 2
+  explanation: "apt search는 이름과 설명을 모두 뒤지므로 결과가 많다. --names-only를 붙이면 이름에서만 찾는다. 설치는 apt install이 하고, 설치된 것만 보는 것은 apt list --installed다."
+  source:
+    quote: "`--names-only`를 붙이면 이름에서만 찾고, `'^tree$'`는 \"처음부터 끝까지 tree\"라는 뜻의 패턴이다."
+- id: ch03-i05
+  rev: 1
+  placement: inline
+  section: '3-4'
+  objective: 2
+  type: blank
+  prompt: "`/usr/bin/tree` 파일이 어느 패키지에서 왔는지 알아내는 dpkg 명령을 파일 경로까지 적는다."
+  answer: ["dpkg -S /usr/bin/tree", "dpkg --search /usr/bin/tree"]
+  explanation: "dpkg -S 경로는 그 파일을 깐 패키지 이름을 tree: /usr/bin/tree처럼 보여 준다. 반대 방향, 곧 패키지가 깐 파일 목록은 dpkg -L 이름이다."
+  source:
+    quote: "| 이 파일은 어느 패키지 것인가? | `dpkg -S 경로` |"
+- id: ch03-i06
+  rev: 1
+  placement: inline
+  section: '3-4'
+  objective: 2
+  type: ox
+  prompt: "`which cd`는 아무것도 출력하지 않는다. which는 PATH에서 실행 파일만 찾으므로 셸 내장 명령 cd를 찾지 못하기 때문이다."
+  answer: true
+  explanation: "which는 별도 프로그램이라 PATH의 실행 파일만 찾는다. 셸 내장 명령까지 알려면 command -v나 type을 쓴다. 오답 해설: 거짓으로 보면 which가 셸 내장 명령도 안다고 본 것이다. 본문의 실행에서 which cd는 아무것도 출력하지 않고 실패로 끝났다."
+  source:
+    quote: "`which`는 `PATH`에서 실행 파일만 찾는 별도 프로그램이라 `cd` 같은 셸 내장 명령은 찾지 못한다"
+- id: ch03-i07
+  rev: 1
+  placement: inline
+  section: '3-5'
+  objective: 2
+  type: mcq
+  prompt: "apt로 설치한 nginx의 설정 파일 `nginx.conf`는 어디에 있는가?"
+  choices: ["`/usr/sbin/nginx.conf`", "`/usr/share/doc/nginx/nginx.conf`", "`/usr/local/nginx/nginx.conf`", "`/etc/nginx/nginx.conf`"]
+  answer: 3
+  explanation: "패키지는 사람이 고치는 설정 파일을 /etc에 둔다. nginx의 설정은 nginx-common 패키지가 /etc/nginx/nginx.conf에 깐다. /usr/sbin에는 관리자용 실행 파일, /usr/share/doc에는 문서가 있고, /usr/local은 패키지 관리자가 건드리지 않는 곳이다."
+  source:
+    quote: "nginx-common: /etc/nginx/nginx.conf"
+- id: ch03-i08
+  rev: 1
+  placement: inline
+  section: '3-6'
+  objective: 3
+  type: mcq
+  prompt: "`dpkg -l nginx-common`의 상태가 `rc`로 나왔다. 무슨 뜻인가?"
+  choices: ["제거했지만 설정 파일이 남아 있다", "정상으로 설치되어 있다", "설치 중 오류가 나 다시 설치해야 한다"]
+  answer: 0
+  explanation: "첫 글자 r은 원하는 동작이 제거, 둘째 글자 c는 설정 파일만 남았다는 뜻이다. 정상 설치는 ii다. 다시 설치가 필요한 오류는 대문자 R 같은 대문자 표시로 나온다."
+  source:
+    quote: "원하는 동작은 제거(`r`)인데 설정 파일(`c`)이 남아 있다는 뜻이다."
+- id: ch03-i09
+  rev: 1
+  placement: inline
+  section: '3-6'
+  objective: 3
+  type: blank
+  prompt: "이미 remove해서 `rc` 상태인 `nginx-common`의 `/etc` 설정 파일까지 지우는 명령을 `sudo`부터 적는다."
+  answer: ["sudo apt purge nginx-common", "sudo apt purge -y nginx-common", "sudo apt-get purge nginx-common", "sudo apt-get purge -y nginx-common"]
+  explanation: "purge는 프로그램과 함께 /etc의 설정 파일까지 지우며, 이미 remove한 패키지에도 쓸 수 있다. remove나 autoremove는 설정 파일을 남긴다."
+  source:
+    quote: "설정까지 깨끗이 지우려면 `purge`를 쓴다. 이미 `remove`한 패키지에도 쓸 수 있다."
+- id: ch03-i10
+  rev: 1
+  placement: inline
+  section: '3-8'
+  objective: 4
+  type: mcq
+  prompt: "`apt policy tree`의 `Candidate` 줄은 무엇을 보여 주는가?"
+  choices: ["지금 설치되어 있는 버전", "tree를 처음 설치한 날짜", "Ubuntu 24.04 출시 때의 버전", "apt install이나 upgrade를 하면 깔릴 버전"]
+  answer: 3
+  explanation: "Candidate는 설치·업그레이드하면 깔릴 버전이다. 지금 깔린 버전은 Installed 줄이다. 출시 때 버전은 Version table의 noble 줄에서 보고, 설치 날짜는 apt policy가 보여 주지 않는다."
+  source:
+    quote: "`apt policy`의 `Installed`는 지금 깔린 버전, `Candidate`는 `apt install`이나 `upgrade`를 하면 깔릴 버전이다."
+- id: ch03-e01
+  rev: 1
+  placement: end
+  section: '3-2'
+  objective: 1
+  type: mcq
+  prompt: "새로 만든 Ubuntu 서버에서 처음 패키지를 설치하려 한다. 알맞은 순서는?"
+  choices: ["`sudo apt install 이름`만 하면 색인은 저절로 새로 받는다", "`sudo apt update`로 색인을 받은 뒤 `sudo apt install 이름`", "`sudo apt upgrade`를 먼저 하면 update는 필요 없다"]
+  answer: 1
+  explanation: "apt는 미리 받아 둔 패키지 색인을 보므로 먼저 update로 색인을 새로 받는다. 색인이 비어 있으면 install은 Unable to locate package로 실패한다. upgrade도 색인을 보고 일하므로 update를 대신하지 않는다."
+  source:
+    quote: "그래서 습관은 늘 `update` 다음 `upgrade`다."
+- id: ch03-e02
+  rev: 1
+  placement: end
+  section: '3-1'
+  objective: 1
+  type: ox
+  prompt: "`dpkg`는 패키지가 의존하는 다른 패키지를 저장소에서 찾아 함께 내려받는다."
+  answer: false
+  explanation: "dpkg는 받은 패키지 파일을 풀고 기록하는 아래층 도구라 의존성을 찾거나 내려받지 않는다. 그 일은 apt가 한다. 오답 해설: 참으로 보면 apt와 dpkg의 역할을 바꿔 본 것이다."
+  source:
+    quote: "`dpkg`는 패키지를 내려받거나 의존성을 찾아 주지 않는다."
+- id: ch03-e03
+  rev: 1
+  placement: end
+  section: '3-6'
+  objective: 3
+  type: mcq
+  prompt: "`sudo apt remove nginx` 뒤 `nginx-common`이 \"automatically installed and is no longer required\"라고 나왔다. 이것을 지우는 명령이 하는 일은?"
+  choices: ["직접 설치한 패키지를 모두 지운다", "모든 패키지의 설정 파일을 지운다", "의존성 때문에 자동으로 깔렸는데 이제 필요 없는 패키지를 지운다"]
+  answer: 2
+  explanation: "autoremove는 자동으로 깔렸고 이제 아무도 필요로 하지 않는 패키지를 지운다. 직접 설치한 패키지는 지우지 않고, 설정 파일은 남긴다(그래서 nginx-common이 rc가 되었다)."
+  source:
+    quote: "자동으로 깔렸는데 이제 아무도 필요로 하지 않는 패키지를 지우는 명령이 `autoremove`다."
+- id: ch03-e04
+  rev: 1
+  placement: end
+  section: '3-6'
+  objective: 3
+  type: ox
+  prompt: "`apt purge`로 패키지를 지워도 홈 폴더에 그 프로그램이 만든 파일은 지워지지 않는다."
+  answer: true
+  explanation: "purge는 프로그램 파일과 /etc의 설정 파일을 지우지만 홈 폴더의 파일이나 데이터베이스 같은 데이터는 지우지 않는다. 오답 해설: 거짓으로 보면 purge가 그 프로그램과 관련된 모든 것을 지운다고 본 것이다."
+  source:
+    quote: "`purge`도 홈 폴더(`~`)에 프로그램이 만든 파일과 데이터베이스 같은 데이터는 지우지 않는다."
+- id: ch03-e05
+  rev: 1
+  placement: end
+  section: '3-7'
+  objective: 4
+  type: mcq
+  prompt: "저장소 설정의 `Signed-By` 줄이 하는 일은?"
+  choices: ["패키지를 내려받을 서버 주소를 정한다", "이 저장소는 지정한 열쇠로 서명된 것만 믿도록 열쇠를 묶는다", "설치한 사람의 이름을 기록한다"]
+  answer: 1
+  explanation: "Signed-By는 그 저장소의 서명을 확인할 공개 열쇠 파일을 정해, 다른 열쇠로 서명된 것은 믿지 않게 한다. 서버 주소는 URIs 칸이고, 누가 설치했는지는 history.log에 남는다."
+  source:
+    quote: "`Signed-By`는 \"이 저장소는 이 열쇠로 서명된 것만 믿는다\"고 열쇠를 저장소마다 묶어 두는 설정이다."
+- id: ch03-e06
+  rev: 1
+  placement: end
+  section: '3-7'
+  objective: 4
+  type: ox
+  prompt: "블로그에서 복사한 `curl ... | sudo bash`는 내용을 확인하지 않은 스크립트를 root 권한으로 바로 실행한다."
+  answer: true
+  explanation: "파이프로 받은 스크립트를 곧바로 sudo bash에 넘기므로 읽어 볼 틈 없이 root로 실행된다. 꼭 써야 하면 파일로 받아 less로 읽은 뒤 실행한다. 오답 해설: 거짓으로 보면 curl이 받은 내용을 확인해 준다고 본 것이다."
+  source:
+    quote: "블로그에서 복사한 `curl ... | sudo bash`는 내용을 확인하지 않은 스크립트를 root로 바로 실행하는 것이다."
+- id: ch03-e07
+  rev: 1
+  placement: end
+  section: '3-5'
+  objective: 2
+  type: blank
+  prompt: "패키지 관리자가 건드리지 않아서, 직접 내려받아 설치하는 프로그램을 두는 곳 중 `/usr` 아래에 있는 최상위 디렉터리를 절대 경로로 적는다(그 아래 bin 같은 하위 폴더가 아니라)."
+  answer: ["/usr/local", "/usr/local/"]
+  explanation: "/usr/local과 /opt는 패키지 관리자가 건드리지 않는 곳이다. 그중 /usr 아래에 있는 것은 /usr/local이다. 그래야 apt가 깐 /usr/bin의 파일과 섞이지 않는다."
+  source:
+    quote: "반대로 `/usr/local`과 `/opt`는 **패키지 관리자가 건드리지 않는 곳**이다."
+- id: ch03-e08
+  rev: 1
+  placement: end
+  section: '3-9'
+  objective: 2
+  type: mcq
+  prompt: "설치 중 `E: Could not get lock /var/lib/dpkg/lock-frontend. It is held by process 723 (apt)`가 나왔다. 알맞은 대처는?"
+  choices: ["`sudo`를 빼고 다시 실행한다", "잠금 파일 `/var/lib/dpkg/lock-frontend`를 지운다", "다른 apt 작업이 끝날 때까지 기다린 뒤 다시 실행한다"]
+  answer: 2
+  explanation: "다른 apt(다른 창이나 자동 업데이트)가 실행 중이라 잠금이 걸린 것이다. 끝날 때까지 기다린다. 잠금 파일을 지우면 두 작업이 동시에 패키지 기록을 건드려 망가질 수 있고, sudo를 빼면 권한 오류가 난다."
+  source:
+    quote: "그 작업이 끝날 때까지 기다린다. 잠금 파일을 지우지 않는다"
+- id: ch03-e09
+  rev: 1
+  placement: end
+  section: '3-7'
+  objective: 4
+  type: mcq
+  prompt: "받아 둔 `.deb` 파일을 설치할 때 `sudo apt install ./파일.deb`와 `sudo dpkg -i 파일.deb`의 차이로 옳은 것은?"
+  choices: ["apt install은 의존성을 저장소에서 찾아 같이 깔고, dpkg -i는 찾아 주지 않는다", "dpkg -i만 저장소 서명을 확인한다", "둘 다 파일을 설치하지 않고 내용만 보여 준다"]
+  answer: 0
+  explanation: "./를 붙인 경로를 apt install에 주면 의존성도 저장소에서 찾아 깐다. dpkg -i는 의존성을 찾지 않는다. 받은 .deb 파일은 어느 쪽이든 저장소 서명 확인을 거치지 않는다."
+  source:
+    quote: "`sudo apt install ./파일.deb`처럼 `./`를 붙인 경로를 주면 의존성도 저장소에서 찾아 같이 깐다."

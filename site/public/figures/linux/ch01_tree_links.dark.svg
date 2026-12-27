@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">디렉터리 나무와 두 가지 링크</title>
+  <desc id="desc">왼쪽은 루트 디렉터리 / 아래의 주요 디렉터리다. /etc에는 설정 파일, /home에는 사용자 홈, /usr/bin에는 명령 프로그램, /usr/local에는 관리자가 직접 설치한 것, /opt에는 따로 받은 프로그램, /var/log에는 로그, /tmp에는 임시 파일, /dev에는 장치 파일, /proc에는 커널이 보여 주는 프로세스 정보가 있다. 오른쪽 위는 하드 링크다. notes.txt와 notes-hard.txt 두 이름이 같은 inode 하나를 가리키고 링크 수는 2다. 오른쪽 아래는 심볼릭 링크다. app-link.conf는 app.conf라는 이름을 담고 있고, app.conf가 inode를 가리킨다. app.conf를 지우면 app-link.conf는 끊긴 링크가 된다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="22" y="36" font-size="19" font-weight="700">디렉터리 나무와 두 가지 링크</text>
+
+    <rect x="20" y="52" width="310" height="330" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="36" y="64" width="40" height="28" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="56" y="84" text-anchor="middle" font-size="16" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">/</text>
+    <path d="M56 92 V346" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <g stroke="#a0aec0" stroke-width="2">
+      <path d="M56 114 H76"/><path d="M56 142 H76"/><path d="M56 170 H76"/><path d="M56 198 H76"/><path d="M56 226 H76"/>
+      <path d="M56 254 H76"/><path d="M56 282 H76"/><path d="M56 310 H76"/><path d="M56 338 H76"/>
+    </g>
+    <g font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="84" y="119">/etc</text>
+      <text x="84" y="147">/home</text>
+      <text x="84" y="175">/usr/bin</text>
+      <text x="84" y="203">/usr/local</text>
+      <text x="84" y="231">/opt</text>
+      <text x="84" y="259">/var/log</text>
+      <text x="84" y="287">/tmp</text>
+      <text x="84" y="315">/dev</text>
+      <text x="84" y="343">/proc</text>
+    </g>
+    <g font-size="13" fill="#e2e8f0">
+      <text x="186" y="119">설정 파일</text>
+      <text x="186" y="147">사용자 홈</text>
+      <text x="186" y="175">명령 프로그램</text>
+      <text x="186" y="203">직접 설치한 것</text>
+      <text x="186" y="231">따로 받은 프로그램</text>
+      <text x="186" y="259">로그</text>
+      <text x="186" y="287">임시 파일</text>
+      <text x="186" y="315">장치 파일</text>
+      <text x="186" y="343">커널이 보여 주는 정보</text>
+    </g>
+    <text x="36" y="370" font-size="12" fill="#a0aec0">드라이브 문자 없이 모든 것이 / 아래에 있다</text>
+
+    <rect x="346" y="52" width="314" height="330" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="362" y="78" font-size="15" font-weight="700">하드 링크(ln)</text>
+    <rect x="362" y="90" width="132" height="30" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="428" y="110" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">notes.txt</text>
+    <rect x="362" y="130" width="132" height="30" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="428" y="150" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">notes-hard.txt</text>
+    <rect x="520" y="92" width="126" height="66" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="583" y="114" text-anchor="middle" font-size="13" font-weight="700">inode 1057829</text>
+    <text x="583" y="132" text-anchor="middle" font-size="13">링크 수 2</text>
+    <text x="583" y="150" text-anchor="middle" font-size="12">권한·소유자·내용 위치</text>
+    <g fill="#68d391" stroke="#68d391" stroke-width="2">
+      <path d="M494 105 L510 112" fill="none"/><path d="M518 116 l-10 0 l4 -8 z" stroke="none"/>
+      <path d="M494 145 L510 138" fill="none"/><path d="M518 134 l-6 8 l-4 -8 z" stroke="none"/>
+    </g>
+    <text x="362" y="184" font-size="13">이름 둘이 같은 inode를 가리킨다.</text>
+    <text x="362" y="202" font-size="13">한쪽을 지워도 내용은 남는다.</text>
+
+    <path d="M362 216 H644" fill="none" stroke="#2d3748" stroke-width="2"/>
+    <text x="362" y="240" font-size="15" font-weight="700">심볼릭 링크(ln -s)</text>
+    <rect x="362" y="252" width="132" height="30" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="428" y="272" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">app-link.conf</text>
+    <rect x="362" y="310" width="132" height="30" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="428" y="330" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">app.conf</text>
+    <rect x="520" y="306" width="126" height="38" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="583" y="330" text-anchor="middle" font-size="13" font-weight="700">inode(내용)</text>
+    <g fill="#63b3ed" stroke="#63b3ed" stroke-width="2">
+      <path d="M428 282 V300" fill="none"/><path d="M428 308 l-5 -9 h10 z" stroke="none"/>
+    </g>
+    <text x="440" y="300" font-size="12" fill="#63b3ed">이름 "app.conf"를 담음</text>
+    <g fill="#68d391" stroke="#68d391" stroke-width="2">
+      <path d="M494 325 H510" fill="none"/><path d="M518 325 l-9 -5 v10 z" stroke="none"/>
+    </g>
+    <text x="362" y="366" font-size="13" fill="#fc8181">app.conf를 지우면 끊긴 링크가 된다.</text>
+  </g>
+</svg>

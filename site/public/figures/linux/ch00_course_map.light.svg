@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 412" role="img" aria-labelledby="title desc">
+  <title id="title">Linux 서버 기초 과정 지도</title>
+  <desc id="desc">과정은 네 줄로 이어진다. 첫 줄은 기초로 0장 실습 환경, 1장 파일 시스템과 링크, 2장 사용자와 권한이다. 둘째 줄은 도구로 3장 패키지 관리, 4장 텍스트 처리로 로그 읽기, 5장 셸 스크립트다. 셋째 줄은 운영으로 6장 서비스와 예약 작업, 7장 네트워크 확인, 8장 자원 확인과 장애 대응이다. 마지막 9장 종합 실습에서는 새 사용자, 키 로그인, 서비스 등록, 방화벽, 매일 백업, 점검 순서로 작은 서버를 처음부터 준비한다.</desc>
+  <rect width="680" height="412" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="22" y="38" font-size="19" font-weight="700">과정 지도: 0장부터 9장까지</text>
+
+    <text x="22" y="68" font-size="15" fill="#718096">기초: 실습 환경을 만들고 파일과 권한의 규칙을 익힌다</text>
+    <rect x="22" y="80" width="198" height="56" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="121" y="102" text-anchor="middle" font-size="16" font-weight="700">0장</text>
+    <text x="121" y="125" text-anchor="middle" font-size="15">실습 환경(WSL2)</text>
+    <rect x="241" y="80" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="340" y="102" text-anchor="middle" font-size="16" font-weight="700">1장</text>
+    <text x="340" y="125" text-anchor="middle" font-size="15">파일 시스템과 링크</text>
+    <rect x="460" y="80" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="559" y="102" text-anchor="middle" font-size="16" font-weight="700">2장</text>
+    <text x="559" y="125" text-anchor="middle" font-size="15">사용자, 그룹, 권한</text>
+
+    <text x="22" y="162" font-size="15" fill="#718096">도구: 프로그램을 설치하고, 로그를 읽고, 반복 작업을 스크립트로</text>
+    <rect x="22" y="174" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="121" y="196" text-anchor="middle" font-size="16" font-weight="700">3장</text>
+    <text x="121" y="219" text-anchor="middle" font-size="15">패키지 설치와 관리</text>
+    <rect x="241" y="174" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="340" y="196" text-anchor="middle" font-size="16" font-weight="700">4장</text>
+    <text x="340" y="219" text-anchor="middle" font-size="15">텍스트 처리로 로그 읽기</text>
+    <rect x="460" y="174" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="559" y="196" text-anchor="middle" font-size="16" font-weight="700">5장</text>
+    <text x="559" y="219" text-anchor="middle" font-size="15">셸 스크립트 작성</text>
+
+    <text x="22" y="256" font-size="15" fill="#718096">운영: 서버 프로그램을 돌리고, 연결과 자원을 살핀다</text>
+    <rect x="22" y="268" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="121" y="290" text-anchor="middle" font-size="16" font-weight="700">6장</text>
+    <text x="121" y="313" text-anchor="middle" font-size="15">서비스와 예약 작업</text>
+    <rect x="241" y="268" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="340" y="290" text-anchor="middle" font-size="16" font-weight="700">7장</text>
+    <text x="340" y="313" text-anchor="middle" font-size="15">네트워크 확인 명령</text>
+    <rect x="460" y="268" width="198" height="56" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="559" y="290" text-anchor="middle" font-size="16" font-weight="700">8장</text>
+    <text x="559" y="313" text-anchor="middle" font-size="15">자원 확인과 장애 대응</text>
+
+    <g fill="#718096" stroke="#718096" stroke-width="2">
+      <path d="M222 108 H231" fill="none"/><path d="M239 108 l-8 -5 v10 z" stroke="none"/>
+      <path d="M441 108 H450" fill="none"/><path d="M458 108 l-8 -5 v10 z" stroke="none"/>
+      <path d="M222 202 H231" fill="none"/><path d="M239 202 l-8 -5 v10 z" stroke="none"/>
+      <path d="M441 202 H450" fill="none"/><path d="M458 202 l-8 -5 v10 z" stroke="none"/>
+      <path d="M222 296 H231" fill="none"/><path d="M239 296 l-8 -5 v10 z" stroke="none"/>
+      <path d="M441 296 H450" fill="none"/><path d="M458 296 l-8 -5 v10 z" stroke="none"/>
+    </g>
+
+    <rect x="22" y="342" width="636" height="56" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="340" y="365" text-anchor="middle" font-size="17" font-weight="700">9장 종합 실습: 작은 서버 준비하기</text>
+    <text x="340" y="388" text-anchor="middle" font-size="15">새 사용자 → 키 로그인 → 서비스 등록 → 방화벽 → 매일 백업 → 점검</text>
+  </g>
+</svg>

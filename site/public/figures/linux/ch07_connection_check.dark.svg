@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">연결이 안 될 때 원인을 좁히는 여섯 단계</title>
+  <desc id="desc">연결이 안 될 때 확인하는 순서를 여섯 칸으로 보여 준다. 1 이름: getent hosts와 dig로 이름이 주소로 풀리는지 보고, 실패하면 Could not resolve host가 난다. 2 주소: ip addr로 내 인터페이스에 주소가 있는지 본다. 3 경로: ip route로 기본 게이트웨이를 보고 ping으로 닿는지 보며, 실패하면 100% packet loss가 난다. 4 포트: ss -tlnp로 서버가 그 포트를 어느 주소에서 듣는지 보고, 127.0.0.1이면 밖에서 못 들어온다. 5 서비스: curl -v로 HTTP 상태를 읽고, 듣는 프로그램이 없으면 Couldn't connect to server가 난다. 6 방화벽: sudo ufw status로 규칙을 보고, 막혀 있으면 응답 없이 Timeout was reached가 난다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">연결이 안 될 때: 이름 → 주소 → 경로 → 포트 → 서비스 → 방화벽</text>
+
+    <rect x="24" y="56" width="200" height="140" rx="12" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="38" y="82" font-size="16" font-weight="700">1 이름</text>
+    <text x="38" y="108" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">getent hosts 이름</text>
+    <text x="38" y="128" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">dig 이름</text>
+    <text x="38" y="158" font-size="12" fill="#fc8181">실패하면</text>
+    <text x="38" y="176" font-size="12" fill="#fc8181" font-family="ui-monospace, Menlo, Consolas, monospace">Could not resolve host</text>
+
+    <rect x="240" y="56" width="200" height="140" rx="12" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="254" y="82" font-size="16" font-weight="700">2 주소</text>
+    <text x="254" y="108" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">ip addr</text>
+    <text x="254" y="128" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">ip -br addr</text>
+    <text x="254" y="158" font-size="12" fill="#fc8181">인터페이스가 DOWN이거나</text>
+    <text x="254" y="176" font-size="12" fill="#fc8181">inet 줄이 없다</text>
+
+    <rect x="456" y="56" width="200" height="140" rx="12" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="470" y="82" font-size="16" font-weight="700">3 경로</text>
+    <text x="470" y="108" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">ip route</text>
+    <text x="470" y="128" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">ping -c 3 주소</text>
+    <text x="470" y="158" font-size="12" fill="#fc8181">실패하면</text>
+    <text x="470" y="176" font-size="12" fill="#fc8181" font-family="ui-monospace, Menlo, Consolas, monospace">100% packet loss</text>
+
+    <path d="M224 126 H236" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M240 126 l-8 -5 v10 z" fill="#e2e8f0"/>
+    <path d="M440 126 H452" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M456 126 l-8 -5 v10 z" fill="#e2e8f0"/>
+    <path d="M556 196 V208 H124 V220" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M124 226 l-5 -8 h10 z" fill="#e2e8f0"/>
+
+    <rect x="24" y="230" width="200" height="140" rx="12" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="38" y="256" font-size="16" font-weight="700">4 포트</text>
+    <text x="38" y="282" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">ss -tlnp</text>
+    <text x="38" y="312" font-size="12" fill="#fc8181">듣는 주소가 127.0.0.1이면</text>
+    <text x="38" y="330" font-size="12" fill="#fc8181">다른 컴퓨터는 못 들어온다</text>
+
+    <rect x="240" y="230" width="200" height="140" rx="12" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="254" y="256" font-size="16" font-weight="700">5 서비스</text>
+    <text x="254" y="282" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">curl -v 주소</text>
+    <text x="254" y="302" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">systemctl status</text>
+    <text x="254" y="330" font-size="12" fill="#fc8181">듣는 프로그램이 없으면</text>
+    <text x="254" y="348" font-size="12" fill="#fc8181" font-family="ui-monospace, Menlo, Consolas, monospace">Couldn't connect</text>
+
+    <rect x="456" y="230" width="200" height="140" rx="12" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="470" y="256" font-size="16" font-weight="700">6 방화벽</text>
+    <text x="470" y="282" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">sudo ufw status</text>
+    <text x="470" y="312" font-size="12" fill="#fc8181">막혀 있으면 응답 없이</text>
+    <text x="470" y="330" font-size="12" fill="#fc8181" font-family="ui-monospace, Menlo, Consolas, monospace">Timeout was reached</text>
+
+    <path d="M224 300 H236" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M240 300 l-8 -5 v10 z" fill="#e2e8f0"/>
+    <path d="M440 300 H452" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M456 300 l-8 -5 v10 z" fill="#e2e8f0"/>
+    <text x="24" y="392" font-size="12" fill="#a0aec0">위 줄은 "어디로 가나", 아래 줄은 "도착한 곳에서 받아 주나"를 본다</text>
+  </g>
+</svg>

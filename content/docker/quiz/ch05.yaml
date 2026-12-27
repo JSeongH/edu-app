@@ -1,0 +1,219 @@
+- id: ch05-i01
+  rev: 1
+  placement: inline
+  section: '5-1'
+  objective: 1
+  type: mcq
+  prompt: "`docker run -d -p 8051:80 nginx:1.27`에서 8051과 80은 각각 무엇인가?"
+  choices: ["8051은 컨테이너 포트, 80은 호스트 포트", "8051은 호스트 포트, 80은 컨테이너 포트", "둘 다 호스트 포트(8051번부터 80개)", "8051은 컨테이너 ID의 일부, 80은 포트"]
+  answer: 1
+  explanation: "-p는 `호스트포트:컨테이너포트` 순서다. 그래서 curl로 `127.0.0.1:8051`에 보낸 요청이 컨테이너의 80번 nginx에 닿았다. 순서를 거꾸로 읽으면 첫 보기가 되고, 포트 범위나 ID를 뜻하지는 않는다."
+  source:
+    quote: "순서를 헷갈리기 쉬운데, **왼쪽이 호스트, 오른쪽이 컨테이너**다."
+- id: ch05-i02
+  rev: 1
+  placement: inline
+  section: '5-2'
+  objective: 1
+  type: blank
+  prompt: "nginx 컨테이너의 80번 포트를 이 컴퓨터에서만 8052번으로 접속하게 공개하는 `docker run` 옵션을 값까지 적는다."
+  answer: ["-p 127.0.0.1:8052:80", "--publish 127.0.0.1:8052:80", "--publish=127.0.0.1:8052:80"]
+  explanation: "호스트 주소 127.0.0.1을 앞에 붙이면 이 컴퓨터 자신에게서 오는 연결만 받는다. 다른 주소로 접속하면 Couldn't connect to server로 거절된다."
+  source:
+    quote: "혼자 개발할 때는 앞에 `127.0.0.1:`을 붙여 이 컴퓨터에서 오는 연결만 받는다."
+- id: ch05-i03
+  rev: 1
+  placement: inline
+  section: '5-2'
+  objective: 1
+  type: ox
+  prompt: "Linux 서버에서 ufw로 8051번을 막아 두면, Docker가 `-p 8051:80`으로 공개한 포트도 외부에서 막힌다."
+  answer: false
+  explanation: "공식 문서는 Docker로 공개한 포트의 패킷이 ufw 규칙보다 먼저 컨테이너로 넘어가 방화벽 설정이 적용되지 않는다고 경고한다. 외부에 열 필요가 없으면 처음부터 127.0.0.1:로 공개한다. 오답 해설: 참으로 보면 ufw가 Docker의 포트 공개보다 먼저 적용된다고 본 것이다."
+  source:
+    quote: "Docker로 공개한 포트는 패킷이 ufw 규칙보다 먼저 컨테이너로 넘어가 **방화벽 설정이 적용되지 않는다**고 공식 문서가 경고한다."
+- id: ch05-i04
+  rev: 1
+  placement: inline
+  section: '5-3'
+  objective: 2
+  type: mcq
+  prompt: "Dockerfile에 `EXPOSE 80`이 있는 이미지를 `-p`나 `-P` 없이 띄웠다. 호스트에서는 어떻게 되나?"
+  choices: ["호스트의 80번 포트로 접속된다", "빈 높은 번호 포트로 자동 공개된다", "호스트의 포트로는 접속할 수 없다", "`127.0.0.1:80`으로만 접속된다"]
+  answer: 2
+  explanation: "EXPOSE는 포트를 실제로 공개하지 않는 문서일 뿐이라 net-nopub의 PORTS에는 ->가 없었다. 높은 번호 포트로 공개하는 것은 -P를 줄 때이고, 80번이나 `127.0.0.1:80`으로 공개하려면 -p를 적어야 한다."
+  source:
+    quote: "공식 문서는 `EXPOSE`가 실제로 포트를 공개하지 않으며, 이미지를 만든 사람과 컨테이너를 띄우는 사람 사이의 문서 역할을 한다고 적는다."
+- id: ch05-i05
+  rev: 1
+  placement: inline
+  section: '5-3'
+  objective: 2
+  type: mcq
+  prompt: "`-p 127.0.0.1:8054:8000`으로 공개했는데 `curl`이 `Connection reset by peer`로 실패한다. 컨테이너 안의 서버는 `--bind 127.0.0.1`로 떠 있다. 무엇을 고치나?"
+  choices: ["컨테이너 안의 서버를 `--bind 0.0.0.0`으로 띄운다", "`-p`를 `0.0.0.0:8054:8000`으로 바꾼다", "호스트 포트를 8000으로 바꾼다", "`--network host`로만 띄울 수 있다"]
+  answer: 0
+  explanation: "컨테이너 안의 127.0.0.1은 그 컨테이너 자신이라 -p로 들어온 연결을 받지 못한다. 안쪽 서버를 0.0.0.0으로 들으면 200이 돌아온다. 바깥 주소나 호스트 포트 번호를 바꿔도 안쪽 서버가 연결을 받지 못하는 것은 그대로이고, --network host는 분리를 없애는 다른 방식일 뿐 필요하지 않다."
+  source:
+    quote: "컨테이너 안의 `127.0.0.1`은 그 컨테이너 자신이므로, 밖에서 `-p`로 들어온 연결을 받지 못한다."
+- id: ch05-i06
+  rev: 1
+  placement: inline
+  section: '5-4'
+  objective: 3
+  type: mcq
+  prompt: "네트워크를 정하지 않고 띄운 두 컨테이너 중 하나에서 `wget http://net-nopub/`이 `bad address 'net-nopub'`로 실패했다. 이유는?"
+  choices: ["net-nopub의 nginx가 꺼졌다", "net-nopub을 `-p`로 공개하지 않았다", "alpine에는 wget이 없다", "기본 bridge에서는 컨테이너 이름으로 찾을 수 없다"]
+  answer: 3
+  explanation: "네트워크를 정하지 않은 컨테이너는 기본 bridge에 붙고, 여기서는 이름을 찾아 주지 않아 bad address가 난다. 서버가 꺼졌다면 이름은 찾고 연결이 실패하며, -p는 호스트에서 들어오는 길일 뿐이다. wget은 실행되어 오류를 냈으므로 alpine에 있다."
+  source:
+    quote: "그런데 기본 `bridge`에서는 컨테이너 **이름으로 찾을 수 없다**."
+- id: ch05-i07
+  rev: 1
+  placement: inline
+  section: '5-4'
+  objective: 3
+  type: blank
+  prompt: "`net-demo`라는 사용자 정의 네트워크를 만드는 명령을 적는다."
+  answer: ["docker network create net-demo"]
+  explanation: "docker network create로 만든 네트워크는 브리지 네트워크이고, --network net-demo로 붙인 컨테이너끼리 이름으로 찾는다."
+  source:
+    quote: "`docker network create`로 만들고 `--network`로 붙인다."
+- id: ch05-i08
+  rev: 1
+  placement: inline
+  section: '5-5'
+  objective: 3
+  type: ox
+  prompt: "같은 사용자 정의 네트워크의 앱 컨테이너가 redis 컨테이너에 접속하려면 redis를 `-p 6379:6379`로 공개해야 한다."
+  answer: false
+  explanation: "같은 네트워크의 컨테이너끼리는 공개하지 않은 포트에도 바로 접속한다. 본문의 net-redis도 -p 없이 PONG을 돌려주었다. -p는 호스트에서 들어오는 길이다. 오답 해설: 참으로 보면 컨테이너 사이 통신도 호스트 포트를 거친다고 본 것이다."
+  source:
+    quote: "`-p`는 **호스트에서** 컨테이너로 들어오는 길을 여는 것이고, 같은 네트워크의 컨테이너끼리는 공개하지 않은 포트에도 바로 접속한다."
+- id: ch05-i09
+  rev: 1
+  placement: inline
+  section: '5-6'
+  objective: 4
+  type: mcq
+  prompt: "Linux의 Docker Engine에서 컨테이너가 `host.docker.internal`이라는 이름으로 호스트의 서버에 접속하려면 `docker run`에 무엇을 붙이나?"
+  choices: ["`--network none`", "`--add-host=host.docker.internal:host-gateway`", "`-p 8059:8059`", "아무것도 붙이지 않아도 된다"]
+  answer: 1
+  explanation: "Linux의 Docker Engine에는 이 이름이 기본으로 없어 --add-host로 host-gateway(호스트 쪽 주소)에 이어 준다. 붙이지 않으면 bad address가 났다. --network none은 네트워크를 끊고, -p는 호스트에서 컨테이너로 들어오는 길이라 반대 방향이다. 자동으로 준비되는 것은 Docker Desktop이다."
+  source:
+    quote: "Linux의 Docker Engine(WSL 안에 직접 설치한 경우 포함)에서는 `--add-host=host.docker.internal:host-gateway`를 붙여야 생긴다."
+- id: ch05-i10
+  rev: 1
+  placement: inline
+  section: '5-7'
+  objective: 4
+  type: mcq
+  prompt: "컨테이너를 띄우다 `Bind for 127.0.0.1:8052 failed: port is already allocated`가 났다. 먼저 실행해 볼 명령은?"
+  choices: ["`docker ps --filter publish=8052`", "`docker network create net-demo`", "`docker image prune`", "`docker volume ls`"]
+  answer: 0
+  explanation: "이 문구는 다른 Docker 컨테이너가 그 호스트 포트를 쓴다는 뜻이라 publish 필터로 그 컨테이너를 찾는다. 네트워크를 만들거나 이미지·볼륨을 다루는 명령은 포트를 차지한 쪽을 알려 주지 않는다."
+  source:
+    quote: "| `Bind for 127.0.0.1:8052 failed: port is already allocated` | 다른 Docker 컨테이너 | `docker ps --filter publish=8052` |"
+- id: ch05-e01
+  rev: 1
+  placement: end
+  section: '5-1'
+  objective: 1
+  type: ox
+  prompt: "호스트 포트만 다르게 주면, 컨테이너 포트가 모두 80인 nginx 컨테이너 여러 개를 동시에 띄울 수 있다."
+  answer: true
+  explanation: "컨테이너마다 네트워크가 따로라 컨테이너 포트는 겹쳐도 되고, 겹치면 안 되는 것은 호스트 포트다. 오답 해설: 거짓으로 보면 컨테이너 포트도 호스트 포트처럼 하나만 쓸 수 있다고 본 것이다."
+  source:
+    quote: "호스트 포트는 컨테이너마다 달라야 하지만 컨테이너 포트는 같아도 된다."
+- id: ch05-e02
+  rev: 1
+  placement: end
+  section: '5-2'
+  objective: 1
+  type: mcq
+  prompt: "`-p 8051:80`처럼 호스트 주소를 적지 않고 공개하면 어느 주소에 열리나?"
+  choices: ["127.0.0.1에만", "컨테이너의 IP 주소에만", "공개되지 않는다", "호스트의 모든 주소(`0.0.0.0`과 `[::]`)"]
+  answer: 3
+  explanation: "주소를 적지 않으면 모든 주소에 열려 다른 기기도 접속할 수 있다. 본문에서도 다른 주소로 보낸 요청에 8051번은 200을 돌려주었다. 127.0.0.1에만 열려면 주소를 앞에 적어야 하고, 컨테이너 IP는 공개와 상관없는 내부 주소다."
+  source:
+    quote: "호스트 주소를 적지 않으면 Docker는 호스트의 **모든 주소**(`0.0.0.0`과 `[::]`)에 포트를 연다."
+- id: ch05-e03
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 2
+  type: blank
+  prompt: "이미지의 `EXPOSE`에 적힌 포트를 모두 호스트의 빈 높은 번호 포트에 공개하는 `docker run` 옵션을 적는다."
+  answer: ["-P", "--publish-all"]
+  explanation: "-P(--publish-all)는 EXPOSE된 포트를 호스트의 빈 높은 번호에 공개한다. 번호가 그때그때 정해지므로 docker port로 확인한다. 소문자 -p와 다르다."
+  source:
+    quote: "`-P`(`--publish-all`)는 `EXPOSE`에 적힌 포트를 모두 호스트의 빈 높은 번호 포트(여기서는 32769)에 공개한다."
+- id: ch05-e04
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 2
+  type: ox
+  prompt: "본문이 권하는 방식은 컨테이너 안의 서버를 `0.0.0.0`으로 듣게 하고, 바깥에 여는 범위는 `-p`의 `127.0.0.1:`로 정하는 것이다."
+  answer: true
+  explanation: "안쪽 서버는 0.0.0.0으로 들어야 -p로 들어온 연결을 받고, 누구에게 열지는 바깥의 -p 주소로 정한다. 안쪽과 바깥쪽 두 단계로 나눠 막는 것이다. 오답 해설: 거짓으로 보면 안쪽 서버도 127.0.0.1로 묶어야 안전하다고 본 것인데, 그러면 접속이 아예 안 된다."
+  source:
+    quote: "그래서 컨테이너 안의 서버는 `0.0.0.0`으로 듣고, 바깥 범위는 `-p`의 `127.0.0.1:`로 정한다."
+- id: ch05-e05
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 3
+  type: mcq
+  prompt: "사용자 정의 네트워크에서 컨테이너 이름을 IP 주소로 바꿔 주는 것과, 컨테이너가 쓰는 이름 서버 주소로 알맞은 것은?"
+  choices: ["호스트의 /etc/hosts, 127.0.0.1", "기본 bridge의 게이트웨이, 172.17.0.1", "Docker의 내장 DNS 서버, 127.0.0.11", "Docker Hub, docker.io"]
+  answer: 2
+  explanation: "사용자 정의 네트워크의 컨테이너는 /etc/resolv.conf에 nameserver 127.0.0.11이 적히고, Docker의 내장 DNS 서버가 이름을 찾아 준다. 기본 bridge의 게이트웨이는 5-6절에서 호스트 쪽 주소로 쓴 것이고, Docker Hub는 이미지를 받는 레지스트리다."
+  source:
+    quote: "사용자 정의 네트워크에 붙은 컨테이너는 `127.0.0.11`을 이름 서버로 쓴다."
+- id: ch05-e06
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 3
+  type: ox
+  prompt: "이미 실행 중인 컨테이너를 사용자 정의 네트워크에 붙이려면 컨테이너를 지우고 `--network`를 주어 다시 만들어야 한다."
+  answer: false
+  explanation: "사용자 정의 네트워크는 docker network connect로 실행 중인 컨테이너를 붙이고 disconnect로 뗄 수 있다. 본문도 기본 bridge에 있던 net-nopub을 붙였다 뗐다. 오답 해설: 참으로 보면 기본 bridge의 제약(실행 중에 붙이고 떼기 불가)을 사용자 정의 네트워크에도 적용한 것이다."
+  source:
+    quote: "이미 돌고 있는 컨테이너도 `docker network connect net-demo net-nopub`으로 붙일 수 있다."
+- id: ch05-e07
+  rev: 1
+  placement: end
+  section: '5-5'
+  objective: 3
+  type: mcq
+  prompt: "같은 네트워크 net-demo에 있는 앱 컨테이너의 설정에 redis 서버 주소로 적을 것은?"
+  choices: ["`net-redis:6379`", "`localhost:6379`", "`127.0.0.1:6379`", "`host.docker.internal:6379`"]
+  answer: 0
+  explanation: "같은 사용자 정의 네트워크에서는 컨테이너 이름이 주소다. 앱 컨테이너 안의 localhost와 127.0.0.1은 앱 컨테이너 자신이고, host.docker.internal은 호스트를 가리키는데 net-redis는 호스트에 포트를 공개하지 않았다."
+  source:
+    quote: "앱 컨테이너의 설정에는 `localhost:6379`가 아니라 `net-redis:6379`처럼 **컨테이너 이름**을 적는다."
+- id: ch05-e08
+  rev: 1
+  placement: end
+  section: '5-6'
+  objective: 4
+  type: mcq
+  prompt: "`--network host`로 띄우는 컨테이너에 `-p 9999:80`도 주었다. 어떻게 되나?"
+  choices: ["9999번이 컨테이너 80번으로 공개된다", "경고를 내고 `-p`를 무시한다", "오류로 컨테이너가 시작하지 않는다"]
+  answer: 1
+  explanation: "호스트 네트워크는 호스트의 네트워크를 그대로 쓰므로 포트 공개가 필요 없고, Published ports are discarded 경고와 함께 -p를 무시한다. 컨테이너는 그대로 실행되었다."
+  source:
+    quote: "적어 주면 경고를 내고 무시한다."
+- id: ch05-e09
+  rev: 1
+  placement: end
+  section: '5-7'
+  objective: 4
+  type: ox
+  prompt: "`failed to bind host port 127.0.0.1:8053/tcp: address already in use`는 Docker 밖의 프로그램이 그 호스트 포트를 쓰고 있을 때 나는 문구다."
+  answer: true
+  explanation: "다른 컨테이너가 차지했으면 port is already allocated가, Docker 밖의 프로그램이 차지했으면 address already in use가 났다. 이때는 ss -tlnp로 찾는다. 오답 해설: 거짓으로 보면 두 문구를 같은 뜻으로 본 것이다."
+  source:
+    quote: "| `failed to bind host port 127.0.0.1:8053/tcp: address already in use` | Docker 밖의 프로그램 |"

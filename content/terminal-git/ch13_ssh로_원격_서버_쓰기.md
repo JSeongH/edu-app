@@ -172,7 +172,7 @@ ssh lab 'cd ~/web-demo && nohup python3 -m http.server 8000 --bind 127.0.0.1 > s
 ssh lab 'tail -n 3 ~/web-demo/server.log'
 ~~~
 
-끌 때는 원격에서 12-3절처럼 PID를 찾아 `kill`한다. 접속을 끊었다가 같은 화면으로 돌아오고 싶다면 원격에서 `tmux`를 띄우고 그 안에서 작업한다. 서버가 계속 돌아야 하는 서비스라면 12-5절처럼 서비스 관리자나 Docker Compose에 맡긴다.
+끌 때는 원격에서 12-3절처럼 PID를 찾아 `kill`한다. 접속을 끊었다가 같은 화면으로 돌아오고 싶다면 원격에서 `tmux`를 띄우고 그 안에서 작업한다. 서버가 계속 돌아야 하는 서비스라면 12-5절처럼 서비스 관리자나 Docker Compose에 맡긴다. 원격 Ubuntu 서버를 처음부터 준비하는 과정은 [Linux 9장](/linux/ch09/)에서 이어 한다.
 
 원격 서버를 쓸 때 지킬 것을 모아 둔다.
 

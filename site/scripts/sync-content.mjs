@@ -71,6 +71,25 @@ const CODE_TAGS = {
 };
 // 과목 하나만 쓰는 태그 표. 있으면 언어 표보다 먼저 쓴다. prompt·reply는 실행하지 않는 글이다.
 const SUBJECT_TAGS = {
+	linux: {
+		bash: ['bash', '터미널 (Ubuntu)'],
+		output: ['text', '출력'],
+		sample: ['text', '출력 (실행마다 다름)'],
+		powershell: ['powershell', 'PowerShell (Windows)'],
+		text: ['text', '파일 내용'],
+		ini: ['ini', '설정 파일'],
+	},
+	docker: {
+		bash: ['bash', '터미널'],
+		output: ['text', '출력'],
+		sample: ['text', '출력 (실행마다 다름)'],
+		powershell: ['powershell', 'PowerShell (Windows)'],
+		dockerfile: ['dockerfile', 'Dockerfile'],
+		compose: ['yaml', 'compose.yaml'],
+		yaml: ['yaml', 'YAML'],
+		text: ['text', '파일 내용'],
+		python: ['python', 'Python'],
+	},
 	claude: {
 		bash: ['bash', '터미널'],
 		powershell: ['powershell', 'PowerShell'],
@@ -262,7 +281,7 @@ function convertQuiz(p, file) {
 		// C output choices are literal output: preserve newlines and characters
 		// such as < and backticks in web, no-JS and print views alike.
 		choicesHtml: (q.choices ?? []).map((c) =>
-			['c', 'dsa', 'terminal-git'].includes(p.subject) && q.type === 'predict'
+			['c', 'dsa', 'terminal-git', 'linux', 'docker'].includes(p.subject) && q.type === 'predict'
 				? `<pre><code>${String(c).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`
 				: html(String(c)),
 		),

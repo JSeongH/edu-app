@@ -1,0 +1,196 @@
+- id: ch00-i01
+  rev: 1
+  placement: inline
+  section: '0-2'
+  objective: 1
+  type: mcq
+  prompt: "호스트에서 친 `uname -r`과 `docker run --rm alpine:3.21 uname -r`의 결과가 같았다. 그 까닭으로 알맞은 것은?"
+  choices: ["alpine 이미지가 호스트와 같은 Ubuntu 배포판이라서", "컨테이너가 호스트의 Linux 커널을 그대로 나눠 쓰기 때문에", "컨테이너를 만들 때 호스트 커널의 복사본을 이미지에 설치하기 때문에", "Docker가 호스트의 출력을 대신 보여 주기 때문에"]
+  answer: 1
+  explanation: "컨테이너는 커널을 새로 띄우지 않고 호스트 커널 하나를 나눠 쓰므로 커널 판이 같다. alpine은 Ubuntu가 아니어서 /etc/os-release는 다르게 나왔다. 커널 복사본을 설치하는 것은 가상 머신에 가까운 설명이고, Docker는 컨테이너 안에서 실제로 명령을 실행한 결과를 보여 준다."
+  source:
+    quote: "컨테이너 안의 프로그램이 호스트 커널을 그대로 쓰기 때문이다."
+- id: ch00-i02
+  rev: 1
+  placement: inline
+  section: '0-2'
+  objective: 1
+  type: ox
+  prompt: "Windows에서 Docker Desktop은 Linux 커널 없이 Windows 커널 위에서 Linux 컨테이너를 바로 실행한다."
+  answer: false
+  explanation: "Linux 컨테이너는 Linux 커널이 있어야 돈다. Windows에는 Linux 커널이 없으므로 Docker Desktop은 작은 Linux 가상 머신을 두고 그 커널 위에서 컨테이너를 돌린다. 오답 해설: 참으로 보면 컨테이너가 어떤 커널 위에서든 돈다고 본 것이다."
+  source:
+    quote: "Windows와 macOS는 Linux 커널이 없으므로, Docker Desktop은 안에 작은 Linux 가상 머신을 두고 그 커널 위에서 컨테이너를 돌린다"
+- id: ch00-i03
+  rev: 1
+  placement: inline
+  section: '0-5'
+  objective: 3
+  type: mcq
+  prompt: "직접 설치한 Docker Engine에서 `sudo usermod -aG docker \"$USER\"`로 내 사용자를 docker 그룹에 넣었다. 공식 문서가 경고하는 점은?"
+  choices: ["docker 그룹에 들면 컨테이너를 만들 수 없게 된다", "그룹은 바로 반영되므로 다시 로그인하면 오히려 풀린다", "docker 그룹은 root 수준의 권한을 주므로 아무나 넣지 않는다", "docker 그룹은 Docker Desktop에서만 쓸 수 있다"]
+  answer: 2
+  explanation: "docker 그룹은 sudo 없이 데몬을 부를 수 있게 하는 대신 root 수준의 권한을 준다. 그룹에 들면 컨테이너를 만들 수 있게 되고, 그룹은 다시 로그인해야 반영된다(지금 셸은 newgrp docker). 이 그룹은 직접 설치한 Engine에서 쓰는 방법이다."
+  source:
+    quote: "공식 문서는 “`docker` 그룹은 root 수준의 권한을 준다”고 경고한다."
+- id: ch00-i04
+  rev: 1
+  placement: inline
+  section: '0-6'
+  objective: 4
+  type: mcq
+  prompt: "`docker version`을 쳤더니 `Client:` 부분은 나오고 `Server:` 부분 대신 오류가 나왔다. 무엇을 뜻하는가?"
+  choices: ["클라이언트가 데몬에 닿지 못했다(데몬이 꺼졌거나 클라이언트만 설치됨)", "hello-world 이미지가 아직 없다", "WSL이 아니라 Git Bash에서 실행했다", "컨테이너가 종료 코드 0으로 끝났다"]
+  answer: 0
+  explanation: "Server 부분은 데몬이 답해야 나온다. 오류가 나면 데몬에 닿지 못한 것이다. 이미지가 없는 것은 docker run에서 받으면 되는 일이고 docker version과 상관없다. Git Bash에서도 데몬이 돌면 Server 부분이 나오며, 종료 코드는 컨테이너 이야기다."
+  source:
+    quote: "`Server:` 부분이 나오지 않고 오류가 나면 데몬에 닿지 못한 것이다."
+- id: ch00-i05
+  rev: 1
+  placement: inline
+  section: '0-6'
+  objective: 4
+  type: blank
+  prompt: "`docker run hello-world`로 만든 컨테이너는 끝난 뒤에도 남는다. 끝날 때 저절로 지워지게 하려고 `docker run` 뒤에 붙이는 옵션을 적는다."
+  answer: ["--rm"]
+  explanation: "--rm을 붙이면 컨테이너가 끝날 때 지워진다. 붙이지 않으면 docker ps -a에 Exited 상태로 남아 docker rm으로 지워야 한다."
+  source:
+    quote: "실행할 때 `--rm`을 붙이면 끝날 때 저절로 지워진다."
+- id: ch00-i06
+  rev: 1
+  placement: inline
+  section: '0-7'
+  objective: 3
+  type: mcq
+  prompt: "Docker Desktop과 WSL Ubuntu를 쓴다. 컨테이너가 읽을 연습 프로젝트 폴더를 둘 곳으로 이 과정이 권하는 것은?"
+  choices: ["`/mnt/c/Users/student/docker-course`", "`~/docker-course`(WSL의 Linux 파일 시스템)", "Git Bash의 `/c/docker-course`", "어디든 속도와 동작이 같다"]
+  answer: 1
+  explanation: "컨테이너가 내 폴더의 파일을 읽을 때 Linux 파일 시스템(~ 아래)에 있어야 빠르고 파일 변경도 알아챈다. /mnt/c 아래의 Windows 폴더는 느리다고 공식 문서가 밝힌다. Git Bash 경로도 Windows 폴더이고, 경로 변환 문제까지 생길 수 있다."
+  source:
+    quote: "파일이 Linux 파일 시스템(`~` 아래)에 있어야 빠르고, 파일이 바뀐 것을 컨테이너가 알아챈다."
+- id: ch00-e01
+  rev: 1
+  placement: end
+  section: '0-1'
+  objective: 1
+  type: mcq
+  prompt: "앱 코드, 런타임, 라이브러리, 실행 명령까지 담아 컨테이너를 만들 때 쓰는 꾸러미를 무엇이라 하는가?"
+  choices: ["호스트", "데몬", "이미지", "커널"]
+  answer: 2
+  explanation: "컨테이너를 만들 때 쓰는 꾸러미가 이미지다. 호스트는 컨테이너를 실행하는 바깥 컴퓨터, 데몬은 뒤에서 요청을 받아 일하는 프로그램, 커널은 운영체제의 중심 부분이다."
+  source:
+    quote: "컨테이너를 만들 때 쓰는 꾸러미를 **이미지**(image)라고 한다."
+- id: ch00-e02
+  rev: 1
+  placement: end
+  section: '0-2'
+  objective: 1
+  type: ox
+  prompt: "가상 머신은 저마다 자기 커널을 가지지만, 컨테이너는 호스트의 커널 하나를 여러 개가 나눠 쓴다."
+  answer: true
+  explanation: "가상 머신은 운영체제 전체를 하나 더 설치하므로 커널도 따로 가진다. 컨테이너는 커널을 새로 띄우지 않고 호스트 커널을 나눠 쓴다. 오답 해설: 거짓으로 보면 컨테이너도 작은 가상 머신처럼 커널을 따로 띄운다고 본 것이다."
+  source:
+    quote: "호스트의 Linux 커널 하나를 여러 컨테이너가 **나눠 쓴다**."
+- id: ch00-e03
+  rev: 1
+  placement: end
+  section: '0-3'
+  objective: 2
+  type: mcq
+  prompt: "`docker run hello-world`를 쳤을 때 이미지를 받고 컨테이너를 만들어 실행하는 일을 실제로 하는 것은?"
+  choices: ["터미널 창", "Docker 클라이언트(`docker` 명령)", "Git Bash", "Docker 데몬(`dockerd`)"]
+  answer: 3
+  explanation: "Docker는 클라이언트-서버 구조다. docker 명령은 요청을 데몬에 보낼 뿐이고, 받기·만들기·실행은 데몬이 한다. 터미널과 Git Bash는 명령을 입력하는 곳이다."
+  source:
+    quote: "| Docker 데몬(`dockerd`) | 요청을 받아 이미지 받기, 만들기, 컨테이너 실행을 실제로 한다 |"
+- id: ch00-e04
+  rev: 1
+  placement: end
+  section: '0-3'
+  objective: 2
+  type: blank
+  prompt: "Linux에서 Docker 클라이언트와 데몬이 이야기할 때 보통 쓰는 소켓 파일의 경로를 적는다."
+  answer: ["/var/run/docker.sock", "unix:///var/run/docker.sock"]
+  explanation: "클라이언트는 /var/run/docker.sock 소켓으로 데몬에 요청한다. 데몬이 꺼져 있으면 이 소켓에 연결하지 못했다는 오류가 난다."
+  source:
+    quote: "Linux에서 클라이언트와 데몬은 보통 `/var/run/docker.sock`이라는 소켓 파일로 이야기한다."
+- id: ch00-e05
+  rev: 1
+  placement: end
+  section: '0-4'
+  objective: 3
+  type: ox
+  prompt: "직원 300명인 회사에서 업무로 Docker Desktop을 쓸 때도 구독 없이 무료로 쓸 수 있다."
+  answer: false
+  explanation: "무료인 소규모 기업은 직원 250명 미만이고 연 매출 1,000만 달러 미만이어야 한다. 300명이면 이 기준보다 큰 조직의 업무용이라 유료 구독이 필요하다. 오답 해설: 참으로 보면 Docker Desktop이 누구에게나 무료라고 본 것이다."
+  source:
+    quote: "| 직원 250명 미만 **그리고** 연 매출 1,000만 달러 미만인 소규모 기업 | 이 기준보다 큰 조직에서 업무로 쓸 때 |"
+- id: ch00-e06
+  rev: 1
+  placement: end
+  section: '0-4'
+  objective: 3
+  type: mcq
+  prompt: "WSL Ubuntu 안에 Docker Engine을 apt로 직접 설치해 두었는데 Docker Desktop도 설치하려 한다. 공식 문서의 권고는?"
+  choices: ["둘을 함께 두면 더 빠르므로 그대로 둔다", "Docker Desktop을 Hyper-V 모드로 설치하면 함께 써도 된다", "Docker Desktop을 먼저 설치한 뒤 Engine을 한 번 더 설치한다", "Docker Desktop을 설치하기 전에 WSL 안에 직접 설치한 Engine과 CLI를 지운다"]
+  answer: 3
+  explanation: "공식 문서는 둘을 함께 두면 충돌할 수 있으니 Docker Desktop 설치 전에 WSL 배포판 안의 Engine과 CLI를 지우라고 한다. 둘 중 하나만 쓴다. 함께 두어 빨라지는 일은 없고, 순서를 바꾸거나 모드를 바꿔도 충돌 문제는 그대로다."
+  source:
+    quote: "공식 문서는 Docker Desktop을 설치하기 전에 WSL 배포판 안에 직접 설치한 Docker Engine이나 CLI를 지우라고 한다."
+- id: ch00-e07
+  rev: 1
+  placement: end
+  section: '0-4'
+  objective: 3
+  type: blank
+  prompt: "PowerShell에서 설치된 배포판과 그 배포판이 WSL 1과 2 중 무엇으로 도는지(VERSION 열) 보는 명령을 적는다."
+  answer: ["wsl -l -v", "wsl --list --verbose", "wsl.exe -l -v", "wsl.exe --list --verbose"]
+  explanation: "wsl -l -v(긴 형태 wsl --list --verbose)는 배포판 목록과 VERSION 열을 보여 준다. Docker Desktop의 WSL 2 백엔드를 쓰려면 이 값이 2여야 한다."
+  source:
+    quote: "`wsl -l -v` 결과의 `VERSION` 열이 2여야 한다."
+- id: ch00-e08
+  rev: 1
+  placement: end
+  section: '0-6'
+  objective: 4
+  type: mcq
+  prompt: "`docker ps -a`에서 hello-world 컨테이너의 상태가 `Exited (0) Less than a second ago`로 나왔다. 알맞은 해석은?"
+  choices: ["프로그램이 0을 돌려주며 성공으로 끝났고, 멈춘 컨테이너가 남아 있다", "컨테이너가 0초 동안 실행 중이다", "이미지를 0번 받았다는 뜻이다", "오류로 끝나 컨테이너가 이미 지워졌다"]
+  answer: 0
+  explanation: "Exited는 멈춘 상태, 괄호 안 0은 성공을 뜻한다. 멈춘 컨테이너는 지워지지 않고 남아 docker ps -a에 보인다. 실행 중이면 Up으로 나오고, 지워졌다면 목록에 없다."
+  source:
+    quote: "`Exited (0)`은 프로그램이 성공을 뜻하는 0을 돌려주고 끝났다는 뜻이다."
+- id: ch00-e09
+  rev: 1
+  placement: end
+  section: '0-6'
+  objective: 4
+  type: ox
+  prompt: "hello-world 출력의 2단계에서 Docker Hub로부터 이미지를 받은 것은 클라이언트가 아니라 데몬이다."
+  answer: true
+  explanation: "출력 2단계는 The Docker daemon pulled the image라고 적는다. 클라이언트는 1단계에서 데몬에 연결하고 4단계에서 출력을 받아 터미널에 찍는다. 오답 해설: 거짓으로 보면 docker 명령이 직접 이미지를 받는다고 본 것이다."
+  source:
+    quote: "| 2 | 데몬이 Docker Hub에서 이미지를 받았다."
+- id: ch00-e10
+  rev: 1
+  placement: end
+  section: '0-9'
+  objective: 2
+  type: mcq
+  prompt: "직접 설치한 Docker Engine에서 `docker ps`를 쳤더니 `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock`이 나왔다. 원인은?"
+  choices: ["hello-world 이미지가 지워졌다", "Docker Desktop의 WSL 연동이 꺼져 있다", "내 사용자가 docker 그룹에 없다", "WSL 배포판이 WSL 1로 돈다"]
+  answer: 2
+  explanation: "소켓 파일은 root와 docker 그룹에만 열려 있어 그룹에 없는 사용자는 permission denied를 받는다. 이미지와는 상관없고, WSL 연동이 꺼져 있으면 docker 명령 자체를 찾지 못한다(command not found)."
+  source:
+    quote: "| `permission denied while trying to connect to the docker API at unix:///var/run/docker.sock` | 내 사용자가 `docker` 그룹에 없다 |"
+- id: ch00-e11
+  rev: 1
+  placement: end
+  section: '0-7'
+  objective: 3
+  type: ox
+  prompt: "Git Bash에서 `docker` 명령에 컨테이너 안 경로 `/app`을 인수로 주면 언제나 그대로 전달된다."
+  answer: false
+  explanation: "Git Bash(MSYS2 기반)는 Windows 프로그램을 부를 때 Unix 경로처럼 보이는 인수를 Windows 경로로 바꾼다. docker.exe는 Windows 프로그램이라 /app이 엉뚱한 경로로 바뀔 수 있다. 그래서 WSL Ubuntu 터미널에서 실행한다. 오답 해설: 참으로 보면 Git Bash가 인수를 건드리지 않는다고 본 것이다."
+  source:
+    quote: "`docker.exe`는 Windows 프로그램이라, 컨테이너 안 경로로 쓴 `/app` 같은 인수가 `C:/Program Files/Git/app` 같은 엉뚱한 경로로 바뀔 수 있다"

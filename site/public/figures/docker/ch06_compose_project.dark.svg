@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">compose.yaml 하나로 띄운 visits 프로젝트</title>
+  <desc id="desc">왼쪽은 compose.yaml이다. services 아래에 build로 이미지를 만드는 web과 redis:8 이미지를 쓰는 redis가 있고, 맨 아래 volumes에 redis-data를 선언했다. 오른쪽은 docker compose up -d가 만든 visits 프로젝트다. visits_default 네트워크 안에 visits-web-1과 visits-redis-1 컨테이너가 있다. 이 컴퓨터의 127.0.0.1:8080이 web의 8000번으로 이어지고, web은 서비스 이름 redis로 6379번에 접속하며 redis는 포트를 밖에 열지 않는다. redis의 /data에는 visits_redis-data 볼륨이 연결된다. 점선 화살표는 redis가 healthy가 된 뒤에 web이 시작한다는 뜻이다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fc8181"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">compose.yaml 하나로 띄운 visits 프로젝트</text>
+
+    <rect x="24" y="56" width="208" height="320" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="82" font-size="15" font-weight="700">compose.yaml</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="40" y="112">services:</text>
+      <text x="56" y="136">web:</text>
+      <text x="72" y="158" fill="#63b3ed">build: .</text>
+      <text x="72" y="180" fill="#63b3ed">ports: …8080:8000</text>
+      <text x="72" y="202" fill="#fc8181">depends_on: redis</text>
+      <text x="56" y="226">redis:</text>
+      <text x="72" y="248" fill="#68d391">image: redis:8</text>
+      <text x="72" y="270" fill="#68d391">healthcheck: …</text>
+      <text x="72" y="292" fill="#68d391">volumes: redis-data</text>
+      <text x="40" y="318">volumes:</text>
+      <text x="56" y="340">redis-data:</text>
+    </g>
+
+    <rect x="252" y="56" width="404" height="320" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="268" y="82" font-size="15" font-weight="700">docker compose up -d → 프로젝트 visits</text>
+
+    <rect x="268" y="96" width="172" height="34" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="354" y="118" text-anchor="middle" font-size="13">이 컴퓨터 127.0.0.1:8080</text>
+
+    <rect x="268" y="148" width="372" height="152" rx="10" fill="#232a35" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="456" y="166" font-size="12" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">네트워크 visits_default</text>
+
+    <rect x="284" y="176" width="140" height="80" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="354" y="200" text-anchor="middle" font-size="15" font-weight="700">web</text>
+    <text x="354" y="222" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">visits-web-1</text>
+    <text x="354" y="242" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">:8000</text>
+
+    <rect x="484" y="176" width="140" height="80" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="554" y="200" text-anchor="middle" font-size="15" font-weight="700">redis</text>
+    <text x="554" y="222" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">visits-redis-1</text>
+    <text x="554" y="242" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">:6379 (healthy)</text>
+
+    <path d="M354 130 V174" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M424 200 H482" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M484 236 H426" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrowRed)"/>
+    <text x="284" y="276" font-size="12">web → redis:6379 (서비스 이름, ports 없음)</text>
+    <text x="284" y="292" font-size="12" fill="#fc8181">점선: redis가 healthy가 된 뒤 web 시작</text>
+
+    <path d="M554 256 V318" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="562" y="312" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">/data</text>
+    <rect x="444" y="320" width="196" height="40" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="542" y="345" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">볼륨 visits_redis-data</text>
+    <text x="268" y="340" font-size="12" fill="#a0aec0">down: 볼륨은 남는다</text>
+    <text x="268" y="358" font-size="12" fill="#a0aec0">down -v: 볼륨도 지운다</text>
+  </g>
+</svg>

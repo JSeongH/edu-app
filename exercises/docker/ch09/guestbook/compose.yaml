@@ -1,0 +1,37 @@
+name: guestbook
+services:
+  app:
+    build:
+      context: ./app
+      args:
+        APP_VERSION: ${APP_TAG:?APP_TAG를 .env에 적는다}
+    image: localhost:5000/student/guestbook-app:${APP_TAG}
+    environment:
+      DB_PATH: /data/guestbook.db
+      ADMIN_TOKEN_FILE: /run/secrets/admin_token
+    secrets:
+      - admin_token
+    volumes:
+      - guestbook-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+  web:
+    image: nginx:1.27
+    ports:
+      - "127.0.0.1:8084:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+secrets:
+  admin_token:
+    file: ./secrets/admin_token.txt
+volumes:
+  guestbook-data:

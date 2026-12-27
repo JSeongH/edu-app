@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">층과 빌드 캐시, 멀티 스테이지 빌드로 줄인 이미지 크기</title>
+  <desc id="desc">왼쪽은 Dockerfile.single의 지시어가 위에서부터 층으로 쌓이는 모습이다. FROM golang:1.24-alpine, COPY go.mod, RUN go mod download는 캐시를 다시 쓰고(CACHED), main.go를 고쳐 COPY . .에서 캐시가 깨지면 그 아래 RUN go build도 다시 실행된다. 오른쪽 위는 멀티 스테이지 빌드다. golang:1.24-alpine 빌드 단계에서 만든 실행 파일만 COPY --from=build로 alpine:3.21이나 scratch 실행 단계에 옮긴다. 오른쪽 아래 막대는 같은 앱의 이미지 크기로, 한 단계 빌드 516MB, alpine 위 멀티 스테이지 24.9MB, scratch 위 멀티 스테이지 12.8MB다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">층은 위에서부터 쌓이고, 깨진 곳부터 다시 만든다</text>
+
+    <rect x="24" y="56" width="304" height="320" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="40" y="80" font-size="15" font-weight="700">Dockerfile.single 다시 빌드</text>
+    <text x="40" y="100" font-size="12" fill="#718096">main.go를 고친 뒤</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <rect x="40" y="112" width="272" height="36" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="52" y="135">FROM golang:1.24-alpine</text>
+      <rect x="40" y="156" width="272" height="36" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="52" y="179">COPY go.mod ./</text>
+      <rect x="40" y="200" width="272" height="36" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="52" y="223">RUN go mod download</text>
+      <rect x="40" y="244" width="272" height="36" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+      <text x="52" y="267">COPY . .</text>
+      <rect x="40" y="288" width="272" height="36" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+      <text x="52" y="311">RUN go build</text>
+    </g>
+    <text x="300" y="179" font-size="12" fill="#2f855a" font-weight="700" text-anchor="end">CACHED</text>
+    <text x="300" y="223" font-size="12" fill="#2f855a" font-weight="700" text-anchor="end">CACHED</text>
+    <text x="300" y="267" font-size="12" fill="#c53030" font-weight="700" text-anchor="end">깨짐</text>
+    <text x="300" y="311" font-size="12" fill="#c53030" font-weight="700" text-anchor="end">다시 실행</text>
+    <text x="40" y="346" font-size="13">한 단계가 깨지면 그 아래는 모두 다시</text>
+    <text x="40" y="364" font-size="12" fill="#718096">잘 안 바뀌는 단계를 위에, 자주 바뀌는 단계를 아래에</text>
+
+    <rect x="352" y="56" width="304" height="320" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="368" y="80" font-size="15" font-weight="700">멀티 스테이지 빌드</text>
+    <rect x="368" y="94" width="128" height="62" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="432" y="116" text-anchor="middle" font-size="13" font-weight="700">build 단계</text>
+    <text x="432" y="134" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">golang</text>
+    <text x="432" y="150" text-anchor="middle" font-size="12">컴파일러 + 캐시</text>
+    <rect x="516" y="94" width="124" height="62" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="578" y="116" text-anchor="middle" font-size="13" font-weight="700">실행 단계</text>
+    <text x="578" y="134" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">alpine · scratch</text>
+    <text x="578" y="150" text-anchor="middle" font-size="12">실행 파일만</text>
+    <path d="M496 125 H506" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M516 125 l-11 -7 v14 z" fill="#2f855a"/>
+    <text x="368" y="178" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#2f855a">COPY --from=build /out/hello</text>
+
+    <text x="368" y="210" font-size="14" font-weight="700">같은 앱의 이미지 크기</text>
+    <text x="368" y="236" font-size="12">한 단계 (single)</text>
+    <rect x="368" y="244" width="232" height="18" rx="4" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="606" y="258" font-size="12">516MB</text>
+    <text x="368" y="286" font-size="12">멀티 스테이지 + alpine</text>
+    <rect x="368" y="294" width="11" height="18" rx="3" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="386" y="308" font-size="12">24.9MB</text>
+    <text x="368" y="334" font-size="12">멀티 스테이지 + scratch</text>
+    <rect x="368" y="342" width="6" height="18" rx="2" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="381" y="356" font-size="12">12.8MB</text>
+  </g>
+</svg>

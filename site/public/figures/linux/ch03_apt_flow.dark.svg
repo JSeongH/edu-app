@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">apt update, apt install, dpkg, remove와 purge의 흐름</title>
+  <desc id="desc">왼쪽 패키지 저장소에서 sudo apt update는 패키지 색인만 받아 /var/lib/apt/lists에 둔다. sudo apt install tree는 색인을 보고 .deb 파일과 의존성을 받아 서명을 확인한 뒤 dpkg에게 넘긴다. dpkg는 실행 파일을 /usr/bin, 설정 파일을 /etc, 문서를 /usr/share/doc에 풀어 놓는다. 아래쪽에서 apt remove는 프로그램을 지우고 /etc의 설정 파일을 남겨 상태가 rc가 되고, apt purge는 설정 파일까지 지운다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">저장소에서 내 컴퓨터까지: apt와 dpkg</text>
+
+    <rect x="24" y="58" width="170" height="156" rx="12" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="40" y="84" font-size="15" font-weight="700">패키지 저장소</text>
+    <text x="40" y="106" font-size="12" fill="#a0aec0">archive.ubuntu.com</text>
+    <text x="40" y="132" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">noble</text>
+    <text x="40" y="150" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">noble-updates</text>
+    <text x="40" y="168" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">noble-security</text>
+    <text x="40" y="196" font-size="13">색인 · .deb · 서명</text>
+
+    <text x="278" y="86" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">sudo apt update</text>
+    <path d="M196 96 H350" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M360 96 l-11 -7 v14 z" fill="#63b3ed"/>
+    <text x="278" y="170" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">sudo apt install tree</text>
+    <path d="M196 180 H350" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M360 180 l-11 -7 v14 z" fill="#68d391"/>
+
+    <rect x="362" y="64" width="294" height="62" rx="10" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="378" y="88" font-size="14" font-weight="700">① 패키지 색인만 받는다</text>
+    <text x="378" y="110" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">/var/lib/apt/lists</text>
+    <text x="530" y="110" font-size="12" fill="#a0aec0">설치는 아직</text>
+
+    <rect x="362" y="148" width="294" height="62" rx="10" fill="#17181c" stroke="#68d391" stroke-width="2"/>
+    <text x="378" y="172" font-size="14" font-weight="700">② .deb와 의존성을 받는다</text>
+    <text x="378" y="194" font-size="13">서명이 맞지 않으면 설치 거부</text>
+
+    <path d="M509 212 V238" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M509 248 l-7 -11 h14 z" fill="#68d391"/>
+
+    <rect x="24" y="250" width="632" height="74" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="274" font-size="14" font-weight="700">③ dpkg가 파일을 풀어 놓는다</text>
+    <rect x="40" y="284" width="190" height="30" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="135" y="304" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">/usr/bin  실행 파일</text>
+    <rect x="245" y="284" width="190" height="30" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="340" y="304" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">/etc  설정 파일</text>
+    <rect x="450" y="284" width="190" height="30" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="545" y="304" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">/usr/share/doc  문서</text>
+
+    <rect x="24" y="338" width="310" height="64" rx="12" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="362" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">apt remove</text>
+    <text x="40" y="386" font-size="13">프로그램만 지움, /etc 설정은 남음(rc)</text>
+    <rect x="346" y="338" width="310" height="64" rx="12" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="362" y="362" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">apt purge</text>
+    <text x="362" y="386" font-size="13">/etc 설정 파일까지 지움</text>
+  </g>
+</svg>

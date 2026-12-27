@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">빌드 컨텍스트에서 이미지를 만들고, 이미지로 컨테이너를 실행하기</title>
+  <desc id="desc">왼쪽 빌드 컨텍스트 폴더 ch02-memo-api에는 Dockerfile, app.py, .dockerignore, .env, server.log가 있다. .dockerignore에 적은 .env와 server.log는 빌더로 보내지 않는다. docker build -t memo-api:1.2 . 명령은 이 폴더를 빌더에 보내 가운데의 이미지를 만든다. 이미지는 FROM python:3.12-slim, WORKDIR /app, COPY . ., RUN useradd 네 단계로 쌓이고 ENV, USER, EXPOSE, CMD는 설정으로 붙는다. docker run으로 오른쪽 컨테이너를 실행하면 PID 1이 python app.py이고 8000번 포트를 듣는다. 아래쪽은 비교다. exec 형식 CMD ["python", "app.py"]이면 docker stop의 TERM 신호를 python이 직접 받아 곧바로 종료 코드 0으로 끝난다. 셸 형식 CMD python app.py이면 PID 1이 /bin/sh -c이고 신호를 python에 전하지 않아, 10초 뒤 KILL로 끝나고 종료 코드는 137이다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
+    </marker>
+  </defs>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">Dockerfile로 이미지를 만들고 실행하기</text>
+
+    <rect x="24" y="52" width="180" height="186" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="38" y="74" font-size="14" font-weight="700">빌드 컨텍스트</text>
+    <text x="38" y="92" font-size="12" fill="#a0aec0" font-family="ui-monospace, Menlo, Consolas, monospace">ch02-memo-api/</text>
+    <g font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="44" y="118">Dockerfile</text>
+      <text x="44" y="140">app.py</text>
+      <text x="44" y="162">.dockerignore</text>
+      <text x="44" y="184" fill="#fc8181">.env</text>
+      <text x="44" y="206" fill="#fc8181">server.log</text>
+    </g>
+    <text x="134" y="184" font-size="12" fill="#fc8181">← 제외</text>
+    <text x="134" y="206" font-size="12" fill="#fc8181">← 제외</text>
+    <line x1="44" y1="179" x2="78" y2="179" stroke="#fc8181" stroke-width="1.5"/>
+    <line x1="44" y1="201" x2="124" y2="201" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="38" y="228" font-size="12" fill="#a0aec0">.dockerignore에 적은 것</text>
+
+    <line x1="206" y1="120" x2="250" y2="120" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="228" y="108" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">build</text>
+
+    <rect x="254" y="52" width="220" height="186" rx="12" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="268" y="74" font-size="14" font-weight="700">이미지 memo-api:1.2</text>
+    <g font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <rect x="268" y="84" width="192" height="22" rx="4" fill="#17181c" stroke="#a0aec0"/>
+      <text x="276" y="99">1 FROM python:3.12-slim</text>
+      <rect x="268" y="110" width="192" height="22" rx="4" fill="#17181c" stroke="#a0aec0"/>
+      <text x="276" y="125">2 WORKDIR /app</text>
+      <rect x="268" y="136" width="192" height="22" rx="4" fill="#17181c" stroke="#a0aec0"/>
+      <text x="276" y="151">3 COPY . .</text>
+      <rect x="268" y="162" width="192" height="22" rx="4" fill="#17181c" stroke="#a0aec0"/>
+      <text x="276" y="177">4 RUN useradd … memo</text>
+    </g>
+    <text x="268" y="206" font-size="12">설정: ENV · USER memo</text>
+    <text x="268" y="224" font-size="12">EXPOSE 8000 · CMD</text>
+
+    <line x1="476" y1="120" x2="502" y2="120" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="490" y="108" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">run</text>
+
+    <rect x="506" y="52" width="150" height="186" rx="12" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="520" y="74" font-size="14" font-weight="700">컨테이너</text>
+    <text x="520" y="98" font-size="12">PID 1</text>
+    <text x="520" y="116" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">python app.py</text>
+    <text x="520" y="140" font-size="12">사용자 memo</text>
+    <text x="520" y="158" font-size="12">8000번 포트를 듣는다</text>
+    <text x="520" y="186" font-size="12" fill="#a0aec0">밖에서 접속하려면</text>
+    <text x="520" y="204" font-size="12" fill="#a0aec0" font-family="ui-monospace, Menlo, Consolas, monospace">-p 127.0.0.1:</text>
+    <text x="520" y="220" font-size="12" fill="#a0aec0" font-family="ui-monospace, Menlo, Consolas, monospace">8000:8000</text>
+
+    <text x="24" y="272" font-size="15" font-weight="700">docker stop이 보낸 TERM 신호는 누구에게 가나</text>
+
+    <rect x="24" y="284" width="310" height="96" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="38" y="306" font-size="13" font-weight="700">exec 형식</text>
+    <text x="38" y="326" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">CMD ["python", "app.py"]</text>
+    <text x="38" y="348" font-size="12">PID 1 = python. TERM을 직접 받는다</text>
+    <text x="38" y="368" font-size="12" fill="#68d391">0.1초 만에 끝남 · Exited (0)</text>
+
+    <rect x="346" y="284" width="310" height="96" rx="10" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="360" y="306" font-size="13" font-weight="700">셸 형식</text>
+    <text x="360" y="326" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">CMD python app.py</text>
+    <text x="360" y="348" font-size="12">PID 1 = /bin/sh -c. python에 전하지 않는다</text>
+    <text x="360" y="368" font-size="12" fill="#fc8181">10초 뒤 KILL · Exited (137)</text>
+  </g>
+</svg>

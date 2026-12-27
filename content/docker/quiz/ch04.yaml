@@ -1,0 +1,231 @@
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: '4-1'
+  objective: 1
+  type: mcq
+  prompt: "컨테이너 안에서 만든 파일(쓰기 층의 파일)이 사라지는 때는?"
+  choices: ["컨테이너가 멈출 때(exited)", "`docker rm`이나 `--rm`으로 컨테이너를 지울 때", "`docker diff`를 실행할 때", "같은 이미지로 다른 컨테이너를 만들 때"]
+  answer: 1
+  explanation: "쓰기 층은 컨테이너와 함께 지워진다. 멈추기만 한 컨테이너는 쓰기 층이 남아 있다. docker diff는 바뀐 파일을 보여 주기만 하고, 다른 컨테이너는 자기 쓰기 층을 따로 가지므로 기존 컨테이너의 파일에 영향이 없다."
+  source:
+    quote: "사라지는 때는 `docker rm`이나 `--rm`으로 컨테이너를 지울 때다."
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: '4-2'
+  objective: 1
+  type: ox
+  prompt: "`-v`에 아직 없는 볼륨 이름을 적으면 오류가 나고 컨테이너가 시작하지 않는다."
+  answer: false
+  explanation: "Docker는 그 이름으로 빈 볼륨을 새로 만들어 연결한다. 그래서 이름을 잘못 쓰면 데이터가 사라진 것처럼 보인다. 오답 해설: 참으로 보면 --mount의 바인드 마운트처럼 없는 대상에 오류를 낸다고 본 것이다."
+  source:
+    quote: "`-v`에 없는 볼륨 이름을 적으면 Docker가 그 이름으로 볼륨을 새로 만든다."
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: '4-2'
+  objective: 1
+  type: mcq
+  prompt: "`docker volume rm vol-memo`가 `volume is in use`로 실패했다. 원인은?"
+  choices: ["볼륨 안에 파일이 남아 있다", "볼륨 이름을 잘못 적었다", "볼륨을 읽기 전용으로 만들었다", "그 볼륨을 쓰는 컨테이너가 있다(멈춘 컨테이너 포함)"]
+  answer: 3
+  explanation: "쓰는 컨테이너가 있으면 볼륨을 지울 수 없고, 멈춘 컨테이너도 쓰는 것으로 친다. 파일이 있어도 쓰는 컨테이너가 없으면 지워진다. 이름이 틀리면 없는 볼륨이라는 다른 오류가 나며, 읽기 전용은 연결 방식일 뿐 지우기와 상관없다."
+  source:
+    quote: "멈춘 컨테이너도 쓰는 것으로 친다."
+- id: ch04-i04
+  rev: 1
+  placement: inline
+  section: '4-3'
+  objective: 2
+  type: mcq
+  prompt: "`-v \"$PWD/site\":/usr/share/nginx/html:ro`에서 끝의 `:ro`는 무엇을 정하나?"
+  choices: ["컨테이너가 그 경로를 읽기만 한다", "호스트가 그 폴더를 읽기만 한다", "root만 그 경로에 쓸 수 있다", "site라는 볼륨을 새로 만든다"]
+  answer: 0
+  explanation: ":ro는 읽기 전용 연결이라 컨테이너가 쓰려 하면 Read-only file system으로 실패한다. 호스트에서는 그대로 고칠 수 있었다(고친 화면). root도 쓸 수 없으며, 앞부분이 /로 시작하므로 볼륨이 아니라 바인드 마운트다."
+  source:
+    quote: "끝에 붙인 `:ro`는 읽기 전용(read-only)이다."
+- id: ch04-i05
+  rev: 1
+  placement: inline
+  section: '4-3'
+  objective: 2
+  type: ox
+  prompt: "빈 호스트 폴더를 nginx의 html 경로에 바인드 마운트하면, 이미지에 있던 기본 index.html이 그 폴더로 복사된다."
+  answer: false
+  explanation: "바인드 마운트는 컨테이너 경로의 원래 파일을 가릴 뿐 복사하지 않으므로 경로가 비어 보인다. 오답 해설: 참으로 보면 빈 새 볼륨에 이미지 파일이 복사되는 동작과 섞은 것이다."
+  source:
+    quote: "바인드 마운트는 컨테이너 경로에 원래 있던 파일을 **가린다**."
+- id: ch04-i06
+  rev: 1
+  placement: inline
+  section: '4-4'
+  objective: 2
+  type: blank
+  prompt: "호스트에 없는 경로를 바인드 마운트할 때 빈 폴더를 만들지 않고 오류를 내는 `docker run` 옵션 이름을 적는다."
+  answer: ["--mount"]
+  explanation: "--mount는 없는 호스트 경로에 bind source path does not exist 오류를 낸다. -v는 빈 폴더를 만들어 연결하므로 경로 오타를 알아채기 어렵다."
+  source:
+    quote: "호스트에 없는 경로를 바인드 마운트하면 `-v`는 빈 폴더를 만들어 연결하고, `--mount`는 오류를 낸다."
+- id: ch04-i07
+  rev: 1
+  placement: inline
+  section: '4-5'
+  objective: 3
+  type: mcq
+  prompt: "root로 도는 컨테이너가 바인드 마운트한 폴더에 만든 파일을 호스트의 내 계정으로 고칠 수 없다. 다음부터 컨테이너를 띄울 때 붙일 옵션은?"
+  choices: ["`:ro`", "`--tmpfs /out`", "`--user \"$(id -u):$(id -g)\"`", "`-v out:/out`"]
+  answer: 2
+  explanation: "--user로 내 UID와 GID로 실행하면 만든 파일의 주인이 내가 된다. :ro는 쓰기 자체를 막고, tmpfs는 메모리에만 두어 호스트에 파일이 남지 않으며, -v out:/out은 /가 없어 out이라는 볼륨을 만든다."
+  source:
+    quote: '`--user "$(id -u):$(id -g)"`는 컨테이너 안의 프로그램을 내 UID와 GID로 실행해, 만든 파일의 주인이 나(1000)가 된다.'
+- id: ch04-i08
+  rev: 1
+  placement: inline
+  section: '4-6'
+  objective: 4
+  type: mcq
+  prompt: "tar 컨테이너로 볼륨을 백업할 때 볼륨을 `vol-memo:/data:ro`처럼 읽기 전용으로 연결하는 이유는?"
+  choices: ["tar는 읽기 전용 경로에서만 돈다", "백업하는 동안 볼륨을 고치지 않게 하려고", "압축률을 높이려고", "볼륨을 호스트 폴더로 옮기려고"]
+  answer: 1
+  explanation: "백업용 컨테이너는 읽기만 하면 되므로 :ro로 실수로 볼륨을 바꾸는 일을 막는다. tar는 쓰기 가능한 경로에서도 돌고, :ro는 압축률과 상관없으며, 호스트로 꺼내는 것은 /backup 바인드 마운트가 한다."
+  source:
+    quote: "볼륨은 `:ro`로 연결해 백업 중에 고치지 않게 한다."
+- id: ch04-i09
+  rev: 1
+  placement: inline
+  section: '4-7'
+  objective: 4
+  type: mcq
+  prompt: "데이터가 든 `vol-pgdata` 볼륨으로 `postgres:17` 컨테이너를 새로 만들면서 `POSTGRES_PASSWORD`만 다른 값으로 바꿨다. 결과는?"
+  choices: ["비밀번호가 새 값으로 바뀐다", "데이터가 지워지고 새로 초기화된다", "볼륨에 데이터가 있어 초기화를 건너뛰므로 비밀번호는 그대로다", "비밀번호가 달라 컨테이너가 시작하지 않는다"]
+  answer: 2
+  explanation: "초기 설정 변수는 볼륨이 비어 있을 때 한 번만 효과가 있다. 데이터가 있으면 Skipping initialization으로 초기화를 건너뛰므로 데이터도 지워지지 않고 비밀번호도 바뀌지 않으며, 컨테이너는 정상으로 시작한다."
+  source:
+    quote: "볼륨을 그대로 두고 비밀번호 변수만 바꿔도 비밀번호는 바뀌지 않는다."
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: '4-1'
+  objective: 1
+  type: blank
+  prompt: "컨테이너 `vol-temp`의 쓰기 층에서 더하거나 바꾸거나 지운 파일 목록을 보는 명령을 적는다."
+  answer: ["docker diff vol-temp", "docker container diff vol-temp"]
+  explanation: "docker diff는 쓰기 층의 변화를 A(더함), C(바뀜), D(지움)로 보여 준다."
+  source:
+    quote: "`docker diff`는 쓰기 층에서 바뀐 파일을 보여 준다."
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 1
+  type: ox
+  prompt: "`--rm`으로 띄운 컨테이너가 끝나면, 거기 연결한 이름 있는 볼륨도 함께 지워진다."
+  answer: false
+  explanation: "--rm은 익명 볼륨만 함께 지우고 이름 있는 볼륨은 남긴다. 그래서 첫 컨테이너가 쓴 메모를 둘째 컨테이너가 읽을 수 있었다. 오답 해설: 참으로 보면 익명 볼륨과 이름 있는 볼륨을 구분하지 않은 것이다."
+  source:
+    quote: "`--rm`으로 띄운 컨테이너의 익명 볼륨은 컨테이너와 함께 지워지지만, 이름 있는 볼륨은 지워지지 않는다."
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: '4-2'
+  objective: 1
+  type: mcq
+  prompt: "비어 있는 새 볼륨을 `nginx:1.27`의 `/usr/share/nginx/html`에 연결하면 그 경로에는 무엇이 보이나?"
+  choices: ["아무것도 없다", "호스트의 현재 폴더 파일", "오류가 나서 컨테이너가 시작하지 않는다", "이미지에 있던 index.html과 50x.html"]
+  answer: 3
+  explanation: "빈 새 볼륨을 파일이 있는 경로에 연결하면 이미지의 파일이 볼륨으로 복사된다. 경로가 비어 보이는 것은 빈 폴더를 바인드 마운트할 때이고, 호스트 폴더가 보이는 것도 바인드 마운트다."
+  source:
+    quote: "비어 있는 새 볼륨을 이미지에 파일이 있는 경로에 연결하면, 그 파일이 볼륨으로 복사된다."
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: '4-3'
+  objective: 2
+  type: mcq
+  prompt: "개발 중 HTML을 고칠 때마다 이미지를 다시 빌드하지 않고 바로 결과를 보려면 무엇을 쓰나?"
+  choices: ["이름 있는 볼륨", "tmpfs 마운트", "호스트 폴더의 바인드 마운트", "컨테이너 쓰기 층에 파일 복사"]
+  answer: 2
+  explanation: "바인드 마운트는 호스트의 파일을 그대로 보여 주므로 호스트에서 고치면 컨테이너에서도 바로 바뀐다. 볼륨은 Docker가 관리하는 공간이라 호스트 편집기로 바로 고치기 어렵고, tmpfs는 메모리에만 있으며, 쓰기 층에 복사하면 고칠 때마다 다시 복사해야 한다."
+  source:
+    quote: "개발 중에 이미지를 다시 빌드하지 않고 결과를 보는 데 쓴다."
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 2
+  type: ox
+  prompt: "`-v site:/data`처럼 앞부분에 `/`도 `./`도 없으면 지금 폴더의 site가 아니라 site라는 이름의 볼륨이 새로 생긴다."
+  answer: true
+  explanation: "-v는 앞부분이 경로(/, ./로 시작)이면 바인드 마운트, 그냥 이름이면 볼륨으로 본다. 오답 해설: 거짓으로 보면 이름만 적어도 상대 경로로 해석한다고 본 것이다."
+  source:
+    quote: "`site:/data`처럼 `/`도 `./`도 없이 쓰면 `site`라는 이름의 볼륨이 새로 생긴다."
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: '4-4'
+  objective: 2
+  type: mcq
+  prompt: "tmpfs 마운트에 둔 파일은 어떻게 되나?"
+  choices: ["디스크에 쓰지 않고, 컨테이너가 멈추면 사라진다", "호스트 폴더에 저장되어 남는다", "이름 있는 볼륨으로 옮겨져 남는다"]
+  answer: 0
+  explanation: "tmpfs는 호스트 메모리에만 두므로 남기면 안 되는 임시 파일에 쓴다. 호스트 폴더에 남는 것은 바인드 마운트, 컨테이너가 바뀌어도 남는 것은 볼륨이다."
+  source:
+    quote: "디스크에 쓰지 않고, 컨테이너가 멈추면 내용이 사라진다."
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: '4-5'
+  objective: 3
+  type: ox
+  prompt: "바인드 마운트한 폴더에 생기는 파일의 주인은 컨테이너 안에서 프로그램이 어떤 UID로 도느냐에 따라 정해진다."
+  answer: true
+  explanation: "호스트와 컨테이너가 같은 파일을 보고, 파일 주인은 숫자 UID로 저장되므로 컨테이너의 UID가 그대로 호스트 파일의 주인이 된다. root로 돌면 주인이 0이 된다. 오답 해설: 거짓으로 보면 호스트 폴더의 주인이 새 파일에 그대로 물려진다고 본 것이다."
+  source:
+    quote: "바인드 마운트는 같은 파일을 호스트와 컨테이너가 함께 보므로, 컨테이너 안에서 어떤 UID로 실행되느냐가 호스트 파일의 주인을 정한다."
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: '4-5'
+  objective: 3
+  type: mcq
+  prompt: "데이터베이스처럼 정해진 UID로 도는 이미지의 데이터 폴더로 본문이 권하는 것은?"
+  choices: ["바인드 마운트 대신 볼륨", "`chmod 777`로 연 호스트 폴더의 바인드 마운트", "`--user 0:0`으로 root 실행", "컨테이너의 쓰기 층"]
+  answer: 0
+  explanation: "볼륨은 이미지가 정한 주인 그대로 쓰이므로 UID를 맞출 필요가 없다. chmod 777은 다른 사용자에게도 쓰기를 열어 권하지 않고, root 실행은 호스트에 root 파일을 만들며, 쓰기 층은 컨테이너를 지우면 사라진다."
+  source:
+    quote: "바인드 마운트 대신 볼륨을 쓴다. 볼륨은 이미지가 정한 주인 그대로 쓰인다"
+- id: ch04-e09
+  rev: 1
+  placement: end
+  section: '4-6'
+  objective: 4
+  type: blank
+  prompt: "볼륨이 `/data`, 백업 폴더가 `/backup`에 연결된 컨테이너에서 `/data` 안의 모든 것을 gzip으로 묶어 `/backup/vol-memo.tgz`를 만드는 tar 명령을 적는다."
+  answer: ["tar czf /backup/vol-memo.tgz -C /data .", "tar -czf /backup/vol-memo.tgz -C /data .", "tar zcf /backup/vol-memo.tgz -C /data .", "tar -zcf /backup/vol-memo.tgz -C /data ."]
+  explanation: "c는 묶기, z는 gzip, f 뒤는 만들 파일이다. -C /data로 그 안에 들어가 .(전부)을 묶으므로 풀 때 경로 앞부분이 붙지 않는다."
+  source:
+    quote: "`tar czf 파일 -C /data .`는 `/data` 안으로 들어가 그 안의 모든 것을 gzip으로 묶는다."
+- id: ch04-e10
+  rev: 1
+  placement: end
+  section: '4-7'
+  objective: 4
+  type: mcq
+  prompt: "`postgres:17`을 `-v` 없이 띄웠다가 `docker rm`으로 지웠다. 데이터가 든 볼륨은 어떻게 되나?"
+  choices: ["컨테이너와 함께 지워진다", "익명 볼륨으로 남는다", "`postgres-data`라는 이름 있는 볼륨으로 남는다", "VOLUME이 없어 볼륨이 처음부터 생기지 않는다"]
+  answer: 1
+  explanation: "이미지의 VOLUME 지시어 때문에 익명 볼륨이 생기고, docker rm만으로는 지워지지 않아 이름 모를 채로 남는다. 함께 지우려면 docker rm -v를 쓴다. 이름 있는 볼륨은 -v로 이름을 줄 때만 생긴다."
+  source:
+    quote: "컨테이너를 `docker rm`으로 지우면 그 볼륨은 이름 모를 채로 남고, `docker rm -v`로 지워야 함께 지워진다."
+- id: ch04-e11
+  rev: 1
+  placement: end
+  section: '4-7'
+  objective: 4
+  type: ox
+  prompt: "`docker volume prune -a`는 쓰지 않는 이름 있는 볼륨까지 지운다."
+  answer: true
+  explanation: "옵션 없이는 쓰지 않는 익명 볼륨만 지우고, -a를 붙이면 이름 있는 볼륨까지 지운다. 멈춘 데이터베이스 컨테이너를 지운 뒤라면 그 볼륨도 대상이 된다. 오답 해설: 거짓으로 보면 이름 있는 볼륨은 어떤 prune으로도 지워지지 않는다고 본 것이다."
+  source:
+    quote: "`-a`를 붙이면 쓰지 않는 이름 있는 볼륨까지 지운다."

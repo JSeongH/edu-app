@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">가상 머신과 컨테이너의 차이, 그리고 Docker 과정의 순서</title>
+  <desc id="desc">위쪽 왼쪽은 가상 머신이다. 하드웨어 위에 하이퍼바이저가 있고, 가상 머신마다 게스트 운영체제와 커널을 따로 가진 채 앱 하나씩을 실행한다. 위쪽 오른쪽은 컨테이너다. 하드웨어 위에 호스트 운영체제와 Linux 커널이 하나만 있고, 그 위의 Docker Engine이 앱과 라이브러리만 담은 컨테이너 세 개를 실행한다. 컨테이너들은 커널 하나를 나눠 쓴다. 아래쪽은 과정의 순서다. 0장 설치, 1장 이미지와 컨테이너, 2장 Dockerfile, 3장 층과 빌드 캐시, 4장 볼륨, 5장 네트워크와 포트, 6장 Compose, 7장 설정과 보안, 8장 레지스트리와 배포, 9장 문제 해결과 종합 실습으로 이어진다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">컨테이너는 커널 하나를 나눠 쓴다</text>
+
+    <rect x="24" y="50" width="308" height="190" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="72" font-size="15" font-weight="700">가상 머신</text>
+    <rect x="40" y="82" width="134" height="84" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="107" y="104" text-anchor="middle" font-size="13">앱 A</text>
+    <rect x="50" y="116" width="114" height="40" rx="6" fill="#17181c" stroke="#fc8181" stroke-width="1"/>
+    <text x="107" y="134" text-anchor="middle" font-size="12">게스트 OS</text>
+    <text x="107" y="150" text-anchor="middle" font-size="12">+ 커널</text>
+    <rect x="182" y="82" width="134" height="84" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="249" y="104" text-anchor="middle" font-size="13">앱 B</text>
+    <rect x="192" y="116" width="114" height="40" rx="6" fill="#17181c" stroke="#fc8181" stroke-width="1"/>
+    <text x="249" y="134" text-anchor="middle" font-size="12">게스트 OS</text>
+    <text x="249" y="150" text-anchor="middle" font-size="12">+ 커널</text>
+    <rect x="40" y="174" width="276" height="26" rx="6" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="178" y="192" text-anchor="middle" font-size="13">하이퍼바이저</text>
+    <rect x="40" y="206" width="276" height="26" rx="6" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="178" y="224" text-anchor="middle" font-size="13">하드웨어</text>
+
+    <rect x="348" y="50" width="308" height="190" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="364" y="72" font-size="15" font-weight="700">컨테이너</text>
+    <rect x="364" y="82" width="88" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="408" y="104" text-anchor="middle" font-size="13">앱 A</text>
+    <text x="408" y="122" text-anchor="middle" font-size="12">+ 라이브러리</text>
+    <rect x="458" y="82" width="88" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="502" y="104" text-anchor="middle" font-size="13">앱 B</text>
+    <text x="502" y="122" text-anchor="middle" font-size="12">+ 라이브러리</text>
+    <rect x="552" y="82" width="88" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="596" y="104" text-anchor="middle" font-size="13">앱 C</text>
+    <text x="596" y="122" text-anchor="middle" font-size="12">+ 라이브러리</text>
+    <rect x="364" y="142" width="276" height="26" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="1"/>
+    <text x="502" y="160" text-anchor="middle" font-size="13">Docker Engine</text>
+    <rect x="364" y="174" width="276" height="26" rx="6" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="502" y="192" text-anchor="middle" font-size="13" font-weight="700">호스트 OS + Linux 커널 (하나)</text>
+    <rect x="364" y="206" width="276" height="26" rx="6" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="502" y="224" text-anchor="middle" font-size="13">하드웨어</text>
+
+    <text x="24" y="270" font-size="15" font-weight="700">이 과정의 순서</text>
+    <text x="150" y="270" font-size="12" fill="#a0aec0">0~2장 기본 · 3~5장 이미지·저장·네트워크 · 6~8장 여러 서비스와 배포 · 9장 종합</text>
+
+    <rect x="24" y="282" width="122" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="85" y="303" text-anchor="middle" font-size="13" font-weight="700">0장</text>
+    <text x="85" y="323" text-anchor="middle" font-size="12">설치와 확인</text>
+    <rect x="151" y="282" width="122" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="212" y="303" text-anchor="middle" font-size="13" font-weight="700">1장</text>
+    <text x="212" y="323" text-anchor="middle" font-size="12">이미지와 컨테이너</text>
+    <rect x="278" y="282" width="122" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="339" y="303" text-anchor="middle" font-size="13" font-weight="700">2장</text>
+    <text x="339" y="323" text-anchor="middle" font-size="12">Dockerfile</text>
+    <rect x="405" y="282" width="122" height="52" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="466" y="303" text-anchor="middle" font-size="13" font-weight="700">3장</text>
+    <text x="466" y="323" text-anchor="middle" font-size="12">층과 빌드 캐시</text>
+    <rect x="532" y="282" width="122" height="52" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="593" y="303" text-anchor="middle" font-size="13" font-weight="700">4장</text>
+    <text x="593" y="323" text-anchor="middle" font-size="12">볼륨과 마운트</text>
+
+    <rect x="24" y="346" width="122" height="52" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="85" y="367" text-anchor="middle" font-size="13" font-weight="700">5장</text>
+    <text x="85" y="387" text-anchor="middle" font-size="12">네트워크와 포트</text>
+    <rect x="151" y="346" width="122" height="52" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="212" y="367" text-anchor="middle" font-size="13" font-weight="700">6장</text>
+    <text x="212" y="387" text-anchor="middle" font-size="12">Compose</text>
+    <rect x="278" y="346" width="122" height="52" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="339" y="367" text-anchor="middle" font-size="13" font-weight="700">7장</text>
+    <text x="339" y="387" text-anchor="middle" font-size="12">설정과 보안</text>
+    <rect x="405" y="346" width="122" height="52" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="466" y="367" text-anchor="middle" font-size="13" font-weight="700">8장</text>
+    <text x="466" y="387" text-anchor="middle" font-size="12">레지스트리와 배포</text>
+    <rect x="532" y="346" width="122" height="52" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="593" y="367" text-anchor="middle" font-size="13" font-weight="700">9장</text>
+    <text x="593" y="387" text-anchor="middle" font-size="12">문제 해결과 종합</text>
+  </g>
+</svg>
