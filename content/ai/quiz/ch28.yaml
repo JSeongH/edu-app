@@ -253,3 +253,57 @@
   explanation: 선의 위치나 방향이 압축 과정에서 사라질 수 있다.
   source:
     quote: 1위 거리가 0이어도 원본 사진은 서로 다르다
+
+- id: ch28-i11
+  rev: 1
+  placement: inline
+  section: 28-6
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "모든 사진에 같은 벡터를 내는 무너진 인코더를 두 손실로 쟀다. 맞는 설명은?"
+  choices: ["가깝게만 하는 손실은 0, 대조 손실은 log 4로 높다","두 손실 모두 0이다","대조 손실은 0, 가깝게만 하는 손실은 높다"]
+  answer: 0
+  explanation: "같은 벡터끼리의 거리는 0이라 가깝게만 하는 손실은 가장 작다. 대조 손실은 네 후보가 모두 1/4의 확률을 받아 log 4 ≈ 1.386이 된다. 그래서 대조 손실은 무너짐을 나쁜 점수로 막는다."
+  source:
+    quote: "무너짐 0.0 1.386"
+
+- id: ch28-i12
+  rev: 1
+  placement: inline
+  section: 28-7
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: "768차원 벡터 위에 10종류를 나누는 선형 분류기 하나만 학습한다. 가중치와 편향을 합친 매개변수 수는?"
+  answer: ["7690","7,690","7690개"]
+  explanation: "768 × 10 + 10 = 7,690이다. 인코더 약 8,600만 개의 0.01%도 안 된다."
+  source:
+    quote: "7690 0.0089%"
+
+- id: ch28-e09
+  rev: 1
+  placement: end
+  section: 28-6
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "흠집이 왼쪽에 있는지 오른쪽에 있는지가 중요한 검사라면, 두 보기를 만들 때 좌우 뒤집기를 넣는 것이 좋다."
+  answer: false
+  explanation: "뒤집기를 같은 것으로 가르치면 표현이 좌우를 덜 구별한다. 어떤 변형을 같은 것으로 가르치느냐가 표현을 정한다. 오답 해설: 참으로 보면 변형이 많을수록 늘 좋다고 본 것이다."
+  source:
+    quote: "좌우 뒤집기를 같은 것으로 가르치면 표현은 좌우를 덜 구별한다"
+
+- id: ch28-e10
+  rev: 1
+  placement: end
+  section: 28-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "인코더는 얼린 채 벡터 위에 선형 분류기 하나만 학습하는 방법의 이름은?"
+  choices: ["선형 탐침","미세조정","k-최근접 이웃"]
+  answer: 0
+  explanation: "선형 탐침은 분류기의 가중치만 학습한다. 미세조정은 인코더까지 바꾸고, k-최근접 이웃은 아무것도 학습하지 않는다."
+  source:
+    quote: "인코더는 얼린 채 벡터 위에 선형 분류기 하나만 학습한다"

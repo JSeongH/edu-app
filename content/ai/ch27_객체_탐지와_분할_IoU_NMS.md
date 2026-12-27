@@ -4,7 +4,7 @@ description: 겹치는 상자 세 개를 점수순으로 걸러 내고, 상자�
 chapter: 27
 order: 27
 minutes:
-  read: 60
+  read: 90
   practice: 60
 objectives:
   - text: 분류와 탐지, 의미 분할과 개체 분할의 출력을 구별한다
@@ -17,12 +17,14 @@ objectives:
     check: quiz
   - text: 후보 제거와 마스크 평가를 구현하고 경계 조건을 검산한다
     check: notebook
+  - text: IoU 기준을 바꿔 AP를 계산하고 탐지·분할 모델의 갈래와 점수 이름을 구별한다
+    check: quiz
 prerequisites: [5, 12]
 ---
 
 컨베이어 벨트에 ㄴ자 금속 부품 두 개가 놓여 있다. 카메라는 부품 상자를 세 개 그렸다. 로봇이 세 번 집으러 가야 할까? 상자 안을 모두 금속으로 보고 집게를 내리면 빈 곳을 짚을 수도 있다. 이번 장에서는 **몇 개가 어디에 있는가**와 **어느 픽셀이 금속인가**를 따로 확인한다.
 
-[문제 노트북](/notebooks/ai/문제/ch27_객체_탐지와_분할_IoU_NMS.ipynb)에서 먼저 풀고 [해설 노트북](/notebooks/ai/해설/ch27_객체_탐지와_분할_IoU_NMS.ipynb)으로 결과를 확인하자. 파이썬 표준 라이브러리만 사용한다. 읽기와 실습에 각각 60분을 잡는다.
+[문제 노트북](/notebooks/ai/문제/ch27_객체_탐지와_분할_IoU_NMS.ipynb)에서 먼저 풀고 [해설 노트북](/notebooks/ai/해설/ch27_객체_탐지와_분할_IoU_NMS.ipynb)으로 결과를 확인하자. 파이썬 표준 라이브러리만 사용한다. 읽기 90분, 실습 60분을 잡는다.
 
 ## 27-1. 같은 사진에 네 가지 정답 달기
 
@@ -180,9 +182,120 @@ print(round(1 - (fp + fn) / len(truth), 3))
 
 ::quiz{id="ch27-i10"}
 
-## 27-6. 실습과 참고 자료
+## 27-6. 점수 문턱을 바꿔 가며 세는 AP
+
+27-4절에서는 NMS가 남긴 예측을 모두 썼다. 실제 탐지기는 점수가 낮은 예측도 많이 낸다. 점수 문턱을 높이면 남는 예측이 줄어 정밀도는 오르고 재현율은 내려간다. 문턱 하나를 골라 정밀도와 재현율을 적으면 다른 문턱에서의 성능을 알 수 없다. 그래서 탐지 평가는 문턱을 모든 점수로 바꿔 가며 얻은 정밀도·재현율 곡선 아래 넓이를 쓴다. 이것을 **평균 정밀도**(average precision, AP)라고 한다. 5장에서 임계값을 바꿔 가며 ROC 곡선을 그리고 AUC를 잰 것과 같은 생각을, 탐지에서는 정밀도와 재현율로 한다.
+
+계산 순서는 이렇다.
+
+1. 예측을 점수가 높은 순서로 놓는다.
+2. 27-4절의 규칙으로 예측마다 정답과 이어지는지(맞음) 아닌지(틀림) 표시한다. 이때 정답과 겹쳐야 하는 최소 IoU를 정한다.
+3. 위에서부터 한 줄씩 내려가며 그때까지의 재현율과 정밀도를 적는다.
+4. 재현율이 늘어나는 구간마다, 그 재현율 이상에서 나온 가장 높은 정밀도를 높이로 삼아 넓이를 더한다.
+
+4번에서 “이상에서 나온 가장 높은 정밀도”를 쓰는 까닭은 곡선의 들쭉날쭉함을 펴기 위해서다. 뒤에서 정밀도가 다시 올라간다면 그 문턱을 고르면 되기 때문이다. 27-4절의 예측 A, B, C와 정답 A, C로 계산해 보자.
+
+```python
+def match(preds, truths, threshold):
+    """점수순 예측마다 아직 짝이 없는 정답 중 IoU가 가장 큰 것과 잇는다. 이으면 True."""
+    free, flags = list(truths), []
+    for box in preds:
+        best = max(free, key=lambda t: iou(box, t), default=None)
+        ok = best is not None and iou(box, best) >= threshold
+        if ok:
+            free.remove(best)
+        flags.append(ok)
+    return flags
+
+def average_precision(flags, n_truth):
+    tp, points = 0, []
+    for i, ok in enumerate(flags, 1):
+        tp += ok
+        points.append((tp / n_truth, tp / i))   # (재현율, 정밀도)
+    ap, prev = 0.0, 0.0
+    for k, (r, _) in enumerate(points):
+        p = max(q for _, q in points[k:])        # 이 재현율 이상에서 가장 높은 정밀도
+        ap += (r - prev) * p
+        prev = r
+    return [(round(r, 3), round(p, 3)) for r, p in points], round(ap, 3)
+
+preds, truths = [A, B, C], [A, C]                # 점수순: A 0.95, B 0.90, C 0.80
+for threshold in (0.5, 0.75):
+    flags = match(preds, truths, threshold)
+    print(threshold, flags, *average_precision(flags, len(truths)))
+```
+
+```output
+0.5 [True, True, False] [(0.5, 1.0), (1.0, 1.0), (1.0, 0.667)] 1.0
+0.75 [True, False, True] [(0.5, 1.0), (0.5, 0.5), (1.0, 0.667)] 0.833
+```
+
+IoU 0.5 기준에서는 한 칸 밀린 B가 정답 C와 정확히 0.5로 이어져 맞은 것이 된다. 그러면 위치가 정확한 C가 틀린 것이 되지만, 재현율이 이미 1이라 AP는 1.0이다. 0.75 기준에서는 B가 틀리고 C가 맞는다. 재현율 0.5에서 1.0으로 가는 구간의 높이가 0.667로 떨어져 AP는 0.5 × 1.0 + 0.5 × 0.667 ≈ 0.833이다.
+
+같은 예측인데 IoU 기준에 따라 점수가 다르다. 0.5 기준은 상자가 대충 맞아도 봐준다. 로봇 집게처럼 위치가 중요하면 엄한 기준이 필요하다. 그래서 COCO 데이터셋의 평가는 IoU 기준을 0.50부터 0.95까지 0.05 간격으로 열 개 두고 AP를 평균한다. 이 장의 예로 해 보자.
+
+```python
+thresholds = [round(0.5 + 0.05 * i, 2) for i in range(10)]
+aps = [average_precision(match(preds, truths, t), len(truths))[1] for t in thresholds]
+print(thresholds)
+print(aps, round(sum(aps) / len(aps), 3))
+```
+
+```output
+[0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
+[1.0, 0.833, 0.833, 0.833, 0.833, 0.833, 0.833, 0.833, 0.833, 0.833] 0.85
+```
+
+논문과 모델 카드에서 흔히 보는 이름을 정리한다.
+
+| 이름 | 뜻 |
+|---|---|
+| AP50 | IoU 0.5 기준의 AP. PASCAL VOC가 쓰던 기준이다 |
+| AP75 | IoU 0.75 기준의 AP. 위치를 엄하게 본다 |
+| AP(COCO) | IoU 0.50~0.95의 열 기준에서 얻은 AP의 평균 |
+| mAP | 클래스마다 AP를 구해 평균한 값. COCO 문서는 AP와 mAP를 같은 뜻으로 쓴다 |
+
+실제 도구는 재현율을 101개 지점에서 읽는 등 넓이를 계산하는 방법이 조금씩 다르다. 같은 표에 놓인 숫자인지 확인하려면 어느 데이터셋의 어떤 계산법인지 함께 적는다. 정답이 없는 클래스, 아주 작은 물체를 따로 세는 규칙도 데이터셋마다 정해 둔다.
+
+::quiz{id="ch27-i11"}
+
+::quiz{id="ch27-i12"}
+
+## 27-7. 탐지와 분할 모델의 지도
+
+27-3~27-6절의 IoU, NMS, AP는 모델의 구조와 상관없이 쓴다. 모델은 크게 세 갈래로 나뉜다. 이름과 구조를 알아 두면 모델 카드를 읽을 때 무엇을 비교해야 할지 보인다.
+
+| 갈래 | 대표 모델 | 상자를 만드는 방법 | NMS |
+|---|---|---|---|
+| 2단계 탐지 | Faster R-CNN, Mask R-CNN | 먼저 물체가 있을 만한 영역 후보를 뽑고, 후보마다 종류와 상자를 다시 다듬는다. Mask R-CNN은 후보마다 마스크도 낸다 | 쓴다 |
+| 1단계 탐지 | YOLO 계열, SSD | 특징 지도의 칸마다 상자와 점수를 한 번에 낸다. 빠르다 | 쓴다(NMS 없이 학습하는 판도 있다) |
+| 집합 예측 | DETR 계열 | 트랜스포머(14장)가 정해진 개수의 상자를 한 번에 내고, 학습할 때 예측과 정답을 일대일로 짝짓는다 | 쓰지 않는다 |
+
+집합 예측은 학습할 때 27-4절의 연결 문제를 정면으로 푼다. 예측 상자와 정답 상자의 모든 짝에 비용(분류 손실과 상자 거리)을 매기고, 전체 비용이 가장 작은 일대일 짝을 찾는다. 이 짝짓기를 **헝가리안 정합**(Hungarian matching)이라고 한다. 정답 하나에 예측 하나만 이어지도록 학습하므로 비슷한 상자가 쌓이지 않고, 그래서 NMS가 필요 없다.
+
+분할 쪽에는 U-Net처럼 이미지를 줄였다가 다시 키우며 칸마다 클래스를 내는 모델이 오래 쓰였다. 최근에는 점이나 상자를 입력으로 받아 그 물체의 마스크를 내는 **프롬프트 분할** 모델(Segment Anything 계열)도 많이 쓴다. 이런 모델은 마스크를 잘 그리지만 “무엇인지”는 따로 알려 줘야 한다. 탐지기가 상자를 주고 분할 모델이 마스크를 다듬는 식으로 이어 붙인다.
+
+분할 성능은 27-5절의 IoU와 함께 **다이스 계수**(Dice coefficient)로도 보고한다. 공통 칸을 두 마스크의 칸 수 평균으로 나눈 값이다. IoU와 같은 순서를 매기지만 숫자는 더 크게 나오므로, 두 이름을 섞어 비교하지 않는다.
+
+```python
+dice = 2 * tp / (2 * tp + fp + fn)               # 27-5절의 tp, fp, fn
+m_iou = tp / (tp + fp + fn)
+print(round(dice, 3), round(m_iou, 3), round(2 * m_iou / (1 + m_iou), 3))
+```
+
+```output
+0.8 0.667 0.8
+```
+
+다이스는 IoU에서 2 × IoU / (1 + IoU)로 바로 구할 수 있다. 0.667의 IoU가 다이스로는 0.8이다. 모델 카드에 “분할 점수 0.8”이라고만 적혀 있으면 어느 쪽인지 먼저 확인한다.
+
+::quiz{id="ch27-i13"}
+
+## 27-8. 실습과 참고 자료
 
 실습에서 부품 상자와 위치가 같은 다른 종류의 후보를 하나 추가한다. 클래스 구분을 끄면 어떤 후보가 사라지는지 확인하자. 이어서 마스크의 오탐과 누락을 다른 기호로 표시하고 집게가 빈 곳을 짚을 수 있는 위치를 찾아보자.
 
 - [Torchvision NMS 설명](https://docs.pytorch.org/vision/stable/generated/torchvision.ops.nms.html)에서 임계값과 같은 경우의 처리와 동점에 관한 주의점을 확인한다.
 - [Mask R-CNN 논문](https://arxiv.org/abs/1703.06870)의 그림 1에서 상자와 개체별 마스크가 함께 표시된 결과를 살펴본다.
+- [COCO 탐지 평가 설명](https://cocodataset.org/#detection-eval)에서 AP, AP50, AP75와 IoU 기준 열 개의 평균, 물체 크기별 AP를 확인한다.
+- [DETR 논문](https://arxiv.org/abs/2005.12872)은 헝가리안 정합으로 NMS 없이 상자 집합을 예측하는 방법을, [Segment Anything 논문](https://arxiv.org/abs/2304.02643)은 점과 상자로 마스크를 요청하는 분할 모델을 소개한다.

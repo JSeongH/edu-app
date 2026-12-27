@@ -357,3 +357,8 @@
 - {term: 계획 후 실행, english: plan-and-execute, defined_in: ch39}
 - {term: 재계획, english: replanning, defined_in: ch39}
 - {term: 상관된 오류, english: correlated errors, defined_in: ch40}
+- {term: 평균 정밀도, english: average precision, defined_in: ch27}
+- {term: 헝가리안 정합, english: Hungarian matching, defined_in: ch27}
+- {term: 다이스 계수, english: Dice coefficient, defined_in: ch27}
+- {term: 표현 붕괴, english: representation collapse, defined_in: ch28}
+- {term: 선형 탐침, english: linear probing, defined_in: ch28}
