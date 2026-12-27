@@ -55,3 +55,27 @@
 - term: 개인 액세스 토큰
   english: personal access token
   defined_in: ch09
+- term: 환경 변수
+  english: environment variable
+  defined_in: ch11
+- term: 자식 프로세스
+  english: child process
+  defined_in: ch11
+- term: 프로세스
+  english: process
+  defined_in: ch12
+- term: 신호
+  english: signal
+  defined_in: ch12
+- term: 포트
+  english: port
+  defined_in: ch12
+- term: 지문
+  english: fingerprint
+  defined_in: ch13
+- term: 암호 문구
+  english: passphrase
+  defined_in: ch13
+- term: 포트 전달
+  english: port forwarding
+  defined_in: ch13

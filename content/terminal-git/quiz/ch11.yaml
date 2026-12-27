@@ -1,0 +1,184 @@
+- id: ch11-i01
+  rev: 1
+  placement: inline
+  section: '11-1'
+  objective: 1
+  type: mcq
+  prompt: "`name=연습`만 실행하고 `bash -c 'printf \"%s\\n\" \"${name:-없음}\"'`을 실행했다. 무엇이 출력되는가?"
+  choices: ["연습", "없음", "name"]
+  answer: 1
+  explanation: "export하지 않은 셸 변수는 자식 프로세스에 전달되지 않는다. 그래서 자식 Bash에는 name이 없고 대신 쓴 값 없음이 나온다. export한 뒤라면 연습이 나온다."
+  source:
+    quote: "`export`하기 전에는 자식이 `name`을 보지 못했다."
+- id: ch11-i02
+  rev: 1
+  placement: inline
+  section: '11-1'
+  objective: 1
+  type: ox
+  prompt: "`name = 연습`처럼 등호 앞뒤에 공백을 넣어도 변수가 만들어진다."
+  answer: false
+  explanation: "공백을 넣으면 셸은 name을 명령 이름으로, =와 연습을 인수로 읽어 command not found를 낸다. 변수를 정할 때는 등호 앞뒤에 공백을 넣지 않는다."
+  source:
+    quote: "등호 앞뒤에 공백을 넣지 않는다."
+- id: ch11-i03
+  rev: 1
+  placement: inline
+  section: '11-2'
+  objective: 2
+  type: mcq
+  prompt: "`GREETING=안녕 bash -c '…'`을 실행한 뒤 같은 셸에서 `$GREETING`의 값은 어떻게 되는가?"
+  choices: ["안녕이 남는다", "자식이 끝날 때 오류가 난다", "명령 앞에 붙인 값이라 지금 셸에는 남지 않는다"]
+  answer: 2
+  explanation: "명령 앞에 붙인 이름=값은 그 명령의 환경에만 들어간다. 지금 셸에는 남지 않으므로 다음 명령부터는 원래 상태다."
+  source:
+    quote: "그 명령의 환경에만 들어가고 지금 셸에는 남지 않는다."
+- id: ch11-i04
+  rev: 1
+  placement: inline
+  section: '11-3'
+  objective: 3
+  type: mcq
+  prompt: "같은 이름의 실행 파일이 PATH의 두 폴더에 있다. 어느 쪽이 실행되는가?"
+  choices: ["PATH에서 앞에 적힌 폴더의 파일", "PATH에서 뒤에 적힌 폴더의 파일", "더 최근에 설치한 파일"]
+  answer: 0
+  explanation: "셸은 PATH의 폴더를 앞에서부터 차례로 보고 처음 찾은 파일을 실행한다. 설치 시각은 보지 않는다. 그래서 옛 버전이 나오면 command -v로 실행될 파일을 먼저 확인한다."
+  source:
+    quote: "같은 이름의 프로그램이 두 폴더에 있으면 앞 폴더의 것이 실행된다."
+- id: ch11-i05
+  rev: 1
+  placement: inline
+  section: '11-3'
+  objective: 3
+  type: blank
+  prompt: "`hello`처럼 셸이 명령을 찾지 못해 `command not found`가 나왔을 때 `$?`로 보이는 종료 상태 숫자는?"
+  answer: ["127"]
+  explanation: "명령을 찾지 못하면 Bash는 종료 상태 127을 남긴다. 0이 아닌 값이므로 실패다."
+  source:
+    quote: "`hello`는 `command not found`로 실패하고 종료 상태는 127이다(4-4절)."
+- id: ch11-i06
+  rev: 1
+  placement: inline
+  section: '11-4'
+  objective: 3
+  type: ox
+  prompt: "`~/.bashrc`에 설정을 더할 때 `>`를 쓰면 기존 설정 끝에 한 줄이 덧붙는다."
+  answer: false
+  explanation: "> 하나는 파일을 덮어써 기존 설정을 모두 지운다. 덧붙이려면 >>를 쓴다(4-2절)."
+  source:
+    quote: "`>` 하나로 쓰면 원래 설정이 모두 지워지므로 특히 조심한다."
+- id: ch11-i07
+  rev: 1
+  placement: inline
+  section: '11-5'
+  objective: 4
+  type: mcq
+  prompt: "API 키를 명령 기록과 화면에 남기지 않고 환경 변수에 넣는 방법으로 이 장이 든 것은?"
+  choices: ["`export ANTHROPIC_API_KEY=\"키\"`를 그대로 친다", "`~/.bashrc`에 키를 적는다", "`read -rs ANTHROPIC_API_KEY`로 입력받고 export한다"]
+  answer: 2
+  explanation: "read -rs는 입력을 화면에 보이지 않게 받고, 명령에 키가 없으니 기록에도 남지 않는다. 그대로 치면 ~/.bash_history에 남고, 설정 파일에 적으면 파일을 보여 줄 때 함께 나간다."
+  source:
+    quote: "`read -rs`는 화면에 보이지 않게 값을 입력받는다."
+- id: ch11-i08
+  rev: 1
+  placement: inline
+  section: '11-5'
+  objective: 4
+  type: ox
+  prompt: "`.gitignore`에 `.env`를 넣었다면 `git status --short`에 `.env`가 보이지 않아야 한다."
+  answer: true
+  explanation: "무시 규칙에 걸린 파일은 추적하지 않은 파일 목록에도 나오지 않는다. git check-ignore -v로 어느 규칙에 걸렸는지 확인할 수 있다. 오답 해설: 거짓으로 보면 무시한 파일도 ?? 줄로 보인다고 본 것이다."
+  source:
+    quote: "`git status`에 `.env`가 보이지 않으면 된다."
+- id: ch11-e01
+  rev: 1
+  placement: end
+  section: '11-1'
+  objective: 1
+  type: blank
+  prompt: "셸 변수 `name`을 자식 프로세스도 읽을 수 있게 하는 명령을 적는다."
+  answer: ["export name"]
+  explanation: "export는 변수를 환경 변수로 내보낸다. 파이썬, Node, Git처럼 셸에서 실행한 프로그램은 내보낸 변수만 물려받는다."
+  source:
+    quote: "자식은 부모가 **내보낸** 변수만 물려받는다."
+- id: ch11-e02
+  rev: 1
+  placement: end
+  section: '11-4'
+  objective: 1
+  type: ox
+  prompt: "한 터미널 창에서 export한 환경 변수는 새로 연 다른 터미널 창에도 자동으로 들어 있다."
+  answer: false
+  explanation: "export는 그 셸과 그 셸이 실행하는 자식에게만 적용된다. 새 창은 새 셸이라 설정 파일에 적어야 매번 들어간다(11-4절)."
+  source:
+    quote: "`export`는 그 터미널 창에만 적용된다."
+- id: ch11-e03
+  rev: 1
+  placement: end
+  section: '11-2'
+  objective: 2
+  type: mcq
+  prompt: "비밀값이 있을 수 있는 화면에서 피해야 하는 명령은?"
+  choices: ["`printenv HOME`", "`printenv`", "`unset name`"]
+  answer: 1
+  explanation: "printenv만 치면 모든 환경 변수가 화면에 나와 API 키까지 보일 수 있다. printenv HOME은 홈 폴더 하나만, unset은 변수를 지울 뿐이다."
+  source:
+    quote: "`printenv`만 치면 모든 환경 변수가 나오므로, 비밀값이 있을 수 있는 화면에서는 쓰지 않는다(11-5절)."
+- id: ch11-e04
+  rev: 1
+  placement: end
+  section: '11-3'
+  objective: 3
+  type: mcq
+  prompt: "연습 폴더의 `bin`을 PATH에 더하는 올바른 명령은?"
+  choices: ["`export PATH=\"$PWD/bin\"`", "`export PATH=\"$PWD/bin:$PATH\"`", "`PATH = \"$PWD/bin\"`"]
+  answer: 1
+  explanation: "원래 값을 뒤에 붙여야 기존 명령을 잃지 않는다. 첫 보기는 ls와 git도 찾지 못하게 만들고, 셋째는 공백 때문에 변수 정하기가 아니다."
+  source:
+    quote: "원래 값을 뒤에 붙여야 기존 명령을 잃지 않는다."
+- id: ch11-e05
+  rev: 1
+  placement: end
+  section: '11-3'
+  objective: 3
+  type: ox
+  prompt: "가상환경을 켜면 그 가상환경의 폴더가 PATH 맨 앞에 더해지므로 `python`이 가상환경의 파이썬을 가리키게 된다."
+  answer: true
+  explanation: "켜기 명령이 PATH 맨 앞에 가상환경 폴더를 더하므로 같은 이름의 명령 중 가상환경의 것이 먼저 찾아진다. 오답 해설: 거짓으로 보면 가상환경이 PATH와 상관없이 동작한다고 본 것이다."
+  source:
+    quote: "켜기 명령이 그 가상환경의 폴더를 `PATH` 맨 앞에 더하기 때문이다."
+- id: ch11-e06
+  rev: 1
+  placement: end
+  section: '11-4'
+  objective: 3
+  type: mcq
+  prompt: "macOS 기본 셸(Zsh)에서 창을 열 때마다 읽는 설정 파일은?"
+  choices: ["`~/.zshrc`", "`~/.gitignore`", "`~/.bash_history`"]
+  answer: 0
+  explanation: "Zsh는 ~/.zshrc를, Linux의 Bash와 Git Bash는 ~/.bashrc를 읽는다. ~/.bash_history는 친 명령의 기록이고 .gitignore는 Git의 무시 규칙이다."
+  source:
+    quote: "| macOS의 Zsh | `~/.zshrc` |"
+- id: ch11-e07
+  rev: 1
+  placement: end
+  section: '11-5'
+  objective: 4
+  type: mcq
+  prompt: "저장소에 함께 올려 어떤 환경 변수가 필요한지 알리는 파일로 이 장이 권한 것은?"
+  choices: ["값을 채운 `.env`", "`~/.bashrc`", "값을 비운 `.env.example`"]
+  answer: 2
+  explanation: ".env.example에는 이름만 적고 값을 비워 올린다. 값을 채운 .env는 .gitignore로 빼고, 셸 설정 파일은 저장소와 상관없다."
+  source:
+    quote: "저장소에는 값을 비운 `.env.example`을 올려 어떤 이름이 필요한지만 알린다."
+- id: ch11-e08
+  rev: 1
+  placement: end
+  section: '11-5'
+  objective: 4
+  type: ox
+  prompt: "API 키가 제대로 들어갔는지 확인하려면 `echo \"$ANTHROPIC_API_KEY\"`로 화면에 찍어 보는 것이 가장 안전하다."
+  answer: false
+  explanation: "값을 화면에 찍으면 화면 공유나 복사로 나간다. [ -n \"$ANTHROPIC_API_KEY\" ]처럼 비어 있지 않은지만 확인한다. 오답 해설: 참으로 보면 확인을 위해 값을 직접 봐야 한다고 본 것이다."
+  source:
+    quote: "`printenv`나 `echo`로 키를 화면에 찍어 확인하지 않는다."
