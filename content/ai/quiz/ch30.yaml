@@ -215,3 +215,43 @@
   explanation: '왼쪽 끝에서 평가한 속도 0, 0.5, 1, 1.5의 합을 4로 나눈다.'
   source:
     quote: '각 구간의 왼쪽 끝 속도를 쓴다'
+
+- id: ch30-i10
+  rev: 1
+  placement: inline
+  section: 30-6
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "조건 없는 추정이 1.53, 조건부 추정이 3일 때 안내 계수 w = 2로 섞은 추정은?"
+  choices: ["2.27","3.0","4.47"]
+  answer: 2
+  explanation: "1.53 + 2 × (3 − 1.53) = 4.47이다. w를 1보다 키우면 조건 쪽으로 더 밀려 훈련 자료에 없는 값까지 나간다. 3.0은 w = 1일 때다."
+  source:
+    quote: "2 4.47"
+
+- id: ch30-i11
+  rev: 1
+  placement: inline
+  section: 30-7
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "1차원 프레셰 거리로 재면, 실제 자료가 3과 −3 반반일 때 모든 표본을 0으로 만든 결과가 모두 3으로 만든 결과보다 점수가 좋게 나온다."
+  answer: true
+  explanation: "평균값 0만 낸 결과는 9, 한쪽만 낸 결과는 18이다. 평균과 표준편차만 비교하므로 두 봉우리 분포의 모양 차이를 보지 못한다. 오답 해설: 거짓으로 보면 FID가 분포의 모든 차이를 잡는다고 본 것이다."
+  source:
+    quote: "평균값만 내는 결과(9)가 한쪽만 만드는 결과보다 낫게 나온다"
+
+- id: ch30-e09
+  rev: 1
+  placement: end
+  section: 30-6
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: "20단계로 생성하면서 단계마다 조건 있는 예측과 조건 없는 예측을 따로 한 번씩 구한다. 모델 호출 수는?"
+  answer: ["40","40회","40번"]
+  explanation: "분류기 없는 안내는 단계마다 두 예측이 필요해 호출이 두 배다. 두 입력을 한 묶음으로 넣어 계산하기도 한다."
+  source:
+    quote: "30-4절의 20단계는 CFG를 쓰면 40회 호출이 된다"

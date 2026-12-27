@@ -364,3 +364,4 @@
 - {term: 선형 탐침, english: linear probing, defined_in: ch28}
 - {term: 사후 붕괴, english: posterior collapse, defined_in: ch29}
 - {term: VQ-VAE, english: vector quantized VAE, defined_in: ch29}
+- {term: 분류기 없는 안내, english: classifier-free guidance, defined_in: ch30}
