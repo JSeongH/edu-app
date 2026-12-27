@@ -1,0 +1,302 @@
+- id: ch50-i01
+  rev: 1
+  placement: inline
+  section: 50-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "강의 노트와 상관없는 질문을 받아 서비스가 근거를 찾지 못했다고 판단했다. 이 장의 규칙에 맞는 응답은?"
+  choices: ["상태 코드 404와 오류 메시지","상태 코드 200과 본문의 status no_evidence","상태 코드 500과 빈 본문"]
+  answer: 1
+  explanation: "근거가 없다는 것도 서비스가 정상적으로 내린 결론이므로 200으로 보내고 본문에서 결론을 알린다. 404는 없는 경로, 500은 서버 코드의 예외에 쓴다."
+  source:
+    quote: "근거가 없다는 것도 서비스가 정상적으로 내린 결론이다"
+
+- id: ch50-i02
+  rev: 1
+  placement: inline
+  section: 50-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: "rag 문서를 이미 저장된 것과 같은 판 번호로 다시 upsert했다. 함수가 돌려주는 글자는?"
+  answer: ["그대로"]
+  explanation: "저장된 판이 보낸 판보다 작지 않으면 아무것도 바꾸지 않고 '그대로'를 돌려준다. 그래서 같은 요청을 여러 번 보내도 결과가 같다."
+  source:
+    quote: "같은 판을 다시 넣으면 “그대로”를 돌려주고 아무것도 하지 않는다"
+
+- id: ch50-i03
+  rev: 1
+  placement: inline
+  section: 50-3
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: "새 판의 문서를 넣을 때 옛 청크 지우기와 새 청크 넣기를 한 트랜잭션으로 묶으면, 중간에 예외가 나도 옛 청크는 지워졌는데 새 청크는 반만 들어간 상태가 남지 않는다."
+  answer: true
+  explanation: "트랜잭션 블록 안에서 예외가 나면 블록 안의 변경이 모두 되돌려진다. 오답 해설: 거짓으로 보면 지우기가 먼저 확정된다고 본 것이다. 묶지 않았을 때 생기는 문제가 바로 그 상태다."
+  source:
+    quote: "중간에 예외가 나면 블록 안의 변경을 모두 되돌린다"
+
+- id: ch50-i04
+  rev: 1
+  placement: inline
+  section: 50-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "POST /search에 {\"question\": \"\"}을 보냈다. 이 장의 AskIn 형식에서 돌아오는 상태 코드는?"
+  choices: ["200","401","422"]
+  answer: 2
+  explanation: "question은 최소 한 글자여야 하므로 search 함수에 들어가기 전에 422로 거절된다. 401은 관리 키가 없을 때다."
+  source:
+    quote: "빈 질문은 search 함수에 들어가기도 전에 422로 거절된다"
+
+- id: ch50-i05
+  rev: 1
+  placement: inline
+  section: 50-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "SQLite 조회와 numpy 계산을 하는 경로 함수는 async def로 적어야 여러 요청을 동시에 더 잘 처리한다."
+  answer: false
+  explanation: "기다리는 동안 다른 일을 넘겨주지 않는 코드를 async def 안에 넣으면 그 요청이 끝날 때까지 다른 요청이 모두 멈춘다. 이런 코드는 def로 적어 FastAPI가 스레드 묶음에서 실행하게 한다."
+  source:
+    quote: "SQLite와 numpy처럼 기다리는 동안 다른 일을 넘겨주지 않는 코드는 `def`로 적는다"
+
+- id: ch50-i06
+  rev: 1
+  placement: inline
+  section: 50-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "가장 가까운 청크의 점수가 문턱보다 낮을 때 /ask가 하는 일로 맞는 것은?"
+  choices: ["상위 k개 청크를 근거로 생성기에 답을 쓰게 한다","no_evidence와 빈 sources를 돌려준다","문턱을 넘을 때까지 k를 늘려 다시 검색한다"]
+  answer: 1
+  explanation: "근거가 약한 청크로 답을 쓰게 하면 그럴듯한 엉뚱한 답이 나온다. k를 늘려도 더 먼 청크가 붙을 뿐 가까워지지 않는다."
+  source:
+    quote: "가장 간단한 규칙은 가장 높은 점수에 문턱을 두는 것이다"
+
+- id: ch50-i07
+  rev: 1
+  placement: inline
+  section: 50-6
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "서버를 띄울 때 RAG_ADMIN_KEY를 정하지 않았다면, 이 장의 authorized 함수는 X-API-Key 머리글이 없는 요청도 통과시킨다."
+  answer: false
+  explanation: "expected가 빈 문자열이면 bool(expected)가 False라서 누구도 통과하지 못한다. 키를 정하지 않은 실수가 누구나 고칠 수 있는 서버로 이어지지 않게 한 장치다."
+  source:
+    quote: "키가 설정되지 않았으면 아무도 통과하지 못한다."
+
+- id: ch50-i08
+  rev: 1
+  placement: inline
+  section: 50-6
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: "판 2의 overfit 문서를 넣은 뒤, 늦게 도착한 판 1의 overfit 문서를 관리 키와 함께 PUT으로 보냈다. 응답 본문의 result 값은?"
+  answer: ["그대로"]
+  explanation: "upsert는 저장된 판(2)보다 크지 않은 판을 받으면 아무것도 바꾸지 않는다. 늦게 온 옛 판이 새 판을 덮어쓰지 못한다."
+  source:
+    quote: "늦게 도착한 옛 판이 새 판을 덮어쓰지 못한다"
+
+- id: ch50-i09
+  rev: 1
+  placement: inline
+  section: 50-7
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: "언어 모델 생성기로 바꿔도 지켜야 하고, 정답을 몰라도 확인할 수 있는 시험은?"
+  choices: ["답에 붙은 근거 번호가 모두 sources 안에 있는지","평가 세트의 recall@1이 8/8인지","/ask의 p95가 3ms 이하인지"]
+  answer: 0
+  explanation: "계약 시험은 응답의 모양과 약속만 본다. recall@1은 정답 문서를 알아야 하는 품질 평가이고, 지연은 생성기를 바꾸면 당연히 달라진다."
+  source:
+    quote: "계약 시험은 정답을 몰라도 쓸 수 있다"
+
+- id: ch50-i10
+  rev: 1
+  placement: inline
+  section: 50-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "Dockerfile에서 requirements.txt를 복사해 패키지를 설치한 다음에 app 폴더를 복사하는 까닭은?"
+  choices: ["코드만 고쳤을 때 설치 층을 다시 쓰게 해 빌드를 빠르게 하려고","app 폴더가 있으면 pip이 설치를 거부하므로","컨테이너를 root가 아닌 사용자로 실행하려고"]
+  answer: 0
+  explanation: "Docker는 줄마다 결과를 층으로 저장하고 앞 줄의 입력이 그대로면 다시 만들지 않는다. root가 아닌 사용자는 useradd와 USER 줄이 맡는다."
+  source:
+    quote: "코드만 고쳤을 때 설치를 건너뛰어 빌드가 빨라진다"
+
+- id: ch50-i11
+  rev: 1
+  placement: inline
+  section: 50-9
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "pgvector에서 `ORDER BY embedding <=> $1`은 코사인 유사도가 큰 청크부터 나오도록 내림차순으로 정렬한다."
+  answer: false
+  explanation: "<=>는 코사인 거리(1 − 코사인 유사도)라서 작을수록 가깝다. 그래서 오름차순 정렬이 가까운 순서이고, 점수로 보여 줄 때 1에서 뺀다."
+  source:
+    quote: "작을수록 가깝다. 그래서 `ORDER BY … <=>`는 오름차순이고"
+
+- id: ch50-i12
+  rev: 1
+  placement: inline
+  section: 50-10
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "uvicorn의 워커 프로세스를 늘리면 프로세스마다 메모리를 따로 쓰므로, 임베딩 모델을 쓰는 서비스는 모델을 프로세스마다 불러온다."
+  answer: true
+  explanation: "워커는 서로 메모리를 나누지 않는 별도 프로세스다. 오답 해설: 거짓으로 보면 워커가 한 모델을 함께 쓴다고 본 것이다."
+  source:
+    quote: "프로세스마다 메모리를 따로 쓰므로 e5 같은 모델을 각자 불러온다"
+
+- id: ch50-e01
+  rev: 1
+  placement: end
+  section: 50-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: "노트북에서는 커널을 재시작하면 사라지던 색인을 서비스에서는 파일이나 데이터베이스에 둔다. 표의 네 가지 중 어느 것에 해당하나?"
+  choices: ["계약","상태","동시 요청"]
+  answer: 1
+  explanation: "서버가 다시 켜져도 그대로 써야 하는 것은 상태다. 계약은 요청·응답의 모양, 동시 요청은 겹치는 요청끼리 값을 덮어쓰지 않는 문제다."
+  source:
+    quote: "색인을 파일이나 데이터베이스에 두고, 서버가 다시 켜져도 그대로 쓴다"
+
+- id: ch50-e02
+  rev: 1
+  placement: end
+  section: 50-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "임베딩 방식을 char2-hash-512에서 e5로 바꾼 프로그램이 옛 rag.db를 열면 open_store는 어떻게 하나?"
+  choices: ["옛 벡터를 그대로 쓰고 경고만 남긴다","RuntimeError를 내며 시작하지 않는다","바뀐 문서만 골라 다시 임베딩한다"]
+  answer: 1
+  explanation: "질문 벡터와 청크 벡터가 다른 공간에 놓이면 오류 없이 엉뚱한 결과만 나와 알아차리기 어렵다. 그래서 meta 표의 이름이 다르면 아예 시작하지 않는다. 임베딩을 바꾸면 바뀌지 않은 문서도 전부 다시 임베딩해야 한다."
+  source:
+    quote: "open_store는 이때 아예 시작하지 않는다"
+
+- id: ch50-e03
+  rev: 1
+  placement: end
+  section: 50-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "다음 코드의 출력은?"
+  code: |
+    def upsert(stored, version):
+        if stored is not None and stored >= version:
+            return "그대로"
+        return "갱신" if stored is not None else "추가"
+    print(upsert(None, 1), upsert(2, 2), upsert(2, 3))
+  choices: ["추가 그대로 갱신","추가 갱신 갱신","갱신 그대로 갱신"]
+  answer: 0
+  explanation: "저장된 판이 없으면 추가, 같거나 더 큰 판이 있으면 그대로, 더 작은 판만 있으면 갱신이다."
+  source:
+    quote: "return \"갱신\" if row else \"추가\""
+
+- id: ch50-e04
+  rev: 1
+  placement: end
+  section: 50-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "서버가 켜질 때 한 번, 꺼질 때 한 번 실행할 코드를 FastAPI에서 부르는 이름(영문)은?"
+  answer: ["lifespan"]
+  explanation: "yield 앞은 켜질 때, 뒤는 꺼질 때 실행된다. 이 장에서는 켜질 때 색인 파일과 임베딩 방식을 점검한다."
+  source:
+    quote: "서버가 켜질 때 한 번, 꺼질 때 한 번 실행할 코드다"
+
+- id: ch50-e05
+  rev: 1
+  placement: end
+  section: 50-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "Depends(get_con)으로 연결을 받으면 요청마다 자기 연결을 쓰므로, 동시에 들어온 요청이 한 연결을 나눠 쓰다 엉키지 않는다."
+  answer: true
+  explanation: "get_con은 요청마다 연결을 열고 응답 뒤에 닫는다. 오답 해설: 거짓으로 보면 모든 요청이 연결 하나를 함께 쓴다고 본 것이다."
+  source:
+    quote: "요청마다 자기 연결을 쓰므로 동시에 들어온 요청이 한 연결을 나눠 쓰다 엉키지 않는다"
+
+- id: ch50-e06
+  rev: 1
+  placement: end
+  section: 50-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "생성기를 generate라는 이름 하나로 갈아 끼우게 나눠 두면, 추출형 답변을 Claude API로 바꿔도 /ask의 요청과 응답 형식은 바뀌지 않는다."
+  answer: true
+  explanation: "검색, 문턱, 응답 모양은 그대로이고 답의 글만 다른 함수가 만든다. 오답 해설: 거짓으로 보면 모델을 바꾸면 API도 새로 만들어야 한다고 본 것이다."
+  source:
+    quote: "언어 모델을 붙여도 API의 계약은 그대로다"
+
+- id: ch50-e07
+  rev: 1
+  placement: end
+  section: 50-6
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "관리 키를 `==` 대신 secrets.compare_digest로 비교하는 까닭은?"
+  choices: ["한글 키를 비교할 수 있어서","응답 시간으로 몇 번째 글자까지 맞혔는지 짐작할 여지를 줄이려고","키를 암호화해 저장하려고"]
+  answer: 1
+  explanation: "==는 다른 글자를 만나면 바로 멈춘다. compare_digest는 이 시간 차이를 줄이도록 만든 비교 함수이고, 저장 방식과는 상관이 없다."
+  source:
+    quote: "compare_digest는 이 차이를 줄이도록 만든 비교 함수다"
+
+- id: ch50-e08
+  rev: 1
+  placement: end
+  section: 50-7
+  objective: 5
+  type: blank
+  difficulty: 2
+  prompt: "문턱을 올리면 모르는 질문은 잘 걸러지지만, 아는 질문의 응답 status도 이것이 되기 시작한다. 그 값(영문)은?"
+  answer: ["no_evidence"]
+  explanation: "문턱은 두 숫자를 반대로 움직인다. 그래서 검증 질문으로 정하고 평가 세트로 다시 확인한다."
+  source:
+    quote: "아는 질문도 no_evidence가 되기 시작한다"
+
+- id: ch50-e09
+  rev: 1
+  placement: end
+  section: 50-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "관리 키와 색인 파일을 이미지 안에 넣지 않는 이유를 바르게 짝지은 것은?"
+  choices: ["키: 이미지 안의 파일과 환경 변수는 꺼내 볼 수 있다 / 색인: 컨테이너를 지우면 그 안에서 만든 파일도 사라진다","키: 이미지가 너무 커진다 / 색인: SQLite는 컨테이너 안에서 열 수 없다","키: Docker가 비밀값을 지운다 / 색인: 볼륨은 읽기 전용이다"]
+  answer: 0
+  explanation: "키는 컨테이너를 띄울 때 환경 변수로 넘기고, 색인은 볼륨에 둬서 이미지를 바꿔도 남게 한다. 다른 보기의 이유는 사실이 아니다."
+  source:
+    quote: "이미지 안의 파일과 환경 변수는 꺼내 볼 수 있다"
+
+- id: ch50-e10
+  rev: 1
+  placement: end
+  section: 50-9
+  objective: 6
+  type: mcq
+  difficulty: 3
+  prompt: "pgvector에 HNSW 색인을 붙인 뒤 확인할 것으로 가장 알맞은 것은?"
+  choices: ["같은 질문으로 전수 검색 결과와 비교해 재현율을 잰다","색인을 붙였으니 결과가 전수 검색과 같다고 보고 넘어간다","벡터 차원을 줄여 색인 크기를 맞춘다"]
+  answer: 0
+  explanation: "근사 검색은 빨라지는 대신 정확한 상위 k 중 일부를 놓칠 수 있다. 모자라면 hnsw.ef_search를 늘린다. 차원은 임베딩 모델이 정하므로 색인 때문에 바꾸지 않는다."
+  source:
+    quote: "같은 질문으로 전수 검색 결과와 비교해 재현율을 재고"

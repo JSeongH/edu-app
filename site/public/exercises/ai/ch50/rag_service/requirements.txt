@@ -1,0 +1,6 @@
+fastapi==0.168.5
+uvicorn==0.58.0
+numpy==2.5.1
+# 아래 둘은 시험(pytest)에 쓴다. 이미지를 더 작게 하려면 requirements-dev.txt로 나눈다
+httpx==0.29.0
+pytest==9.1.1

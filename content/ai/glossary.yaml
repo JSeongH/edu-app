@@ -346,3 +346,11 @@
 - {term: 충실도, english: faithfulness, defined_in: ch17}
 - {term: 답변 관련성, english: answer relevancy, defined_in: ch17}
 - {term: 간접 프롬프트 주입, english: indirect prompt injection, defined_in: ch17}
+- {term: 특성 해싱, english: feature hashing, defined_in: ch50}
+- {term: 멱등성, english: idempotency, defined_in: ch50}
+- {term: 트랜잭션, english: transaction, defined_in: ch50}
+- {term: 미들웨어, english: middleware, defined_in: ch50}
+- {term: 추출형 답변, english: extractive answer, defined_in: ch50}
+- {term: 컨테이너, english: container, defined_in: ch50}
+- {term: 볼륨, english: volume, defined_in: ch50}
+- {term: 코사인 거리, english: cosine distance, defined_in: ch50}

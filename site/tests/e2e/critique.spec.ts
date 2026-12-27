@@ -39,7 +39,7 @@ test('전체 메뉴: AI 장은 부로 묶이고 읽는 장이 든 부만 펼쳐�
 	await page.getByRole('button', { name: /전체 메뉴/ }).click();
 	const open = page.locator('.sidebar-content details details[open] > summary');
 	await expect(open).toHaveText([/6부 이미지 생성과 이해/]);
-	expect(await page.locator('.sidebar-content a[href^="/ai/ch"]').count()).toBe(50);
+	expect(await page.locator('.sidebar-content a[href^="/ai/ch"]').count()).toBe(51);
 	// 묶어도 이전·다음 장 순서는 그대로다(부가 바뀌는 자리)
 	await page.goto('/ai/ch05/');
 	await expect(page.locator('.pagination-links a[rel="next"]')).toHaveAttribute('href', '/ai/ch06/');
