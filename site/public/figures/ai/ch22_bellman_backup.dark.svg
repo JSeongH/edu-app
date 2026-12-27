@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">벨만 기대 방정식의 백업 · V(A)는 평균을 두 번 내서 구한다</title>
+  <desc id="desc">상태 A에서 정책은 중간 배송과 계속을 각각 0.5 확률로 고른다. 중간 배송은 보상 3으로 끝나 Q가 3이다. 계속은 보상 0으로 B에 가고, B에서는 환경이 성공 0.75(보상 8)와 실패 0.25(보상 0)를 정해 V(B)가 6이다. 할인율 0.8로 Q(A, 계속)은 0 + 0.8×6 = 4.8이고, V(A)는 0.5×3 + 0.5×4.8 = 3.9다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">벨만 백업 · V(A)는 평균을 두 번 내서 구한다 (γ = 0.8)</text>
+    <text x="280" y="60" text-anchor="middle" font-size="15" fill="#63b3ed">② 정책이 행동을 고른다</text>
+    <text x="540" y="60" text-anchor="middle" font-size="15" fill="#68d391">① 환경이 결과를 정한다</text>
+    <rect x="20" y="150" width="130" height="80" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="85" y="182" text-anchor="middle" font-size="17" font-weight="700">상태 A</text>
+    <text x="85" y="210" text-anchor="middle" font-size="16">V(A) = 3.9</text>
+    <rect x="190" y="70" width="180" height="64" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="280" y="96" text-anchor="middle" font-size="16" font-weight="700">중간 배송</text>
+    <text x="280" y="121" text-anchor="middle" font-size="15">π = 0.5 · Q = 3</text>
+    <rect x="190" y="230" width="180" height="64" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="280" y="256" text-anchor="middle" font-size="16" font-weight="700">계속</text>
+    <text x="280" y="281" text-anchor="middle" font-size="15">π = 0.5 · Q = 4.8</text>
+    <rect x="415" y="70" width="120" height="64" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="475" y="96" text-anchor="middle" font-size="16" font-weight="700">끝</text>
+    <text x="475" y="121" text-anchor="middle" font-size="15">r = 3</text>
+    <rect x="415" y="230" width="120" height="64" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="475" y="256" text-anchor="middle" font-size="16" font-weight="700">B · r = 0</text>
+    <text x="475" y="281" text-anchor="middle" font-size="15">V(B) = 6</text>
+    <rect x="565" y="190" width="100" height="56" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="615" y="213" text-anchor="middle" font-size="15" font-weight="700">성공 0.75</text>
+    <text x="615" y="235" text-anchor="middle" font-size="15">r = 8</text>
+    <rect x="565" y="280" width="100" height="56" rx="10" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="615" y="303" text-anchor="middle" font-size="15" font-weight="700">실패 0.25</text>
+    <text x="615" y="325" text-anchor="middle" font-size="15">r = 0</text>
+    <path d="M150 180 L182 110" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M186 102 l-10 6 l9 5 z" fill="#e2e8f0"/>
+    <path d="M150 200 L182 254" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M186 262 l-1 -12 l-9 5 z" fill="#e2e8f0"/>
+    <path d="M370 102 H405" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M413 102 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <path d="M370 262 H405" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M413 262 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <path d="M535 252 L556 224" fill="none" stroke="#68d391" stroke-width="2"/>
+    <path d="M561 217 l-11 5 l8 6 z" fill="#68d391"/>
+    <path d="M535 272 L556 300" fill="none" stroke="#fc8181" stroke-width="2"/>
+    <path d="M561 307 l-3 -12 l-8 6 z" fill="#fc8181"/>
+    <text x="30" y="372" font-size="15"><tspan fill="#68d391" font-weight="700">①</tspan> V(B) = 0.75×8 + 0.25×0 = 6,  Q(A, 계속) = 0 + 0.8×6 = 4.8</text>
+    <text x="30" y="398" font-size="15"><tspan fill="#63b3ed" font-weight="700">②</tspan> V(A) = 0.5×3 + 0.5×4.8 = 3.9</text>
+  </g>
+</svg>

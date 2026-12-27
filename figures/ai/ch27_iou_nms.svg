@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="title desc">
+  <title id="title">IoU로 겹침을 재고 NMS로 겹친 후보를 지운다</title>
+  <desc id="desc">같은 부품 후보 상자 세 개가 있다. A는 x 0~3(점수 0.95), B는 x 1~4(0.90), C는 x 2~5(0.80)이고 세로는 셋 다 0~3이다. IoU(A, B)와 IoU(B, C)는 6/12 = 0.5, IoU(A, C)는 3/15 = 0.2다. 임계값 0.4로 NMS를 하면 점수가 가장 높은 A를 남기고, B는 A와 IoU 0.5가 0.4를 넘어 지우며, C는 A와 IoU 0.2라 남긴다. 결과는 A와 C다.</desc>
+  <rect width="680" height="370" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">IoU로 겹침을 재고, NMS로 겹친 후보를 지운다</text>
+    <text x="24" y="60" font-size="15" fill="#718096">상자의 가로 범위 (세로는 셋 다 0~3)</text>
+    <path d="M100 70 V236" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M150 70 V236" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M200 70 V236" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M250 70 V236" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M300 70 V236" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M350 70 V236" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="24" y="104" font-size="16" font-weight="700">A 0.95</text>
+    <rect x="100" y="78" width="50" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <rect x="150" y="78" width="50" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <rect x="200" y="78" width="50" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="24" y="160" font-size="16" font-weight="700">B 0.90</text>
+    <rect x="150" y="134" width="50" height="40" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <rect x="200" y="134" width="50" height="40" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <rect x="250" y="134" width="50" height="40" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="24" y="216" font-size="16" font-weight="700">C 0.80</text>
+    <rect x="200" y="190" width="50" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <rect x="250" y="190" width="50" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <rect x="300" y="190" width="50" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="100" y="254" text-anchor="middle" font-size="15">0</text>
+    <text x="150" y="254" text-anchor="middle" font-size="15">1</text>
+    <text x="200" y="254" text-anchor="middle" font-size="15">2</text>
+    <text x="250" y="254" text-anchor="middle" font-size="15">3</text>
+    <text x="300" y="254" text-anchor="middle" font-size="15">4</text>
+    <text x="350" y="254" text-anchor="middle" font-size="15">5</text>
+    <text x="24" y="290" font-size="15">IoU(A, B) = 6 / 12 = 0.5</text>
+    <text x="24" y="315" font-size="15">IoU(B, C) = 6 / 12 = 0.5</text>
+    <text x="24" y="340" font-size="15">IoU(A, C) = 3 / 15 = 0.2</text>
+    <text x="525" y="60" text-anchor="middle" font-size="15" fill="#718096">점수순 NMS, 임계값 0.4</text>
+    <rect x="390" y="72" width="270" height="60" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="406" y="97" font-size="16" font-weight="700">1. A (0.95) · 남김</text>
+    <text x="406" y="121" font-size="15">가장 높은 점수</text>
+    <rect x="390" y="144" width="270" height="60" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="406" y="169" font-size="16" font-weight="700">2. B (0.90) · 제거</text>
+    <text x="406" y="193" font-size="15">A와 IoU 0.5 &gt; 0.4</text>
+    <rect x="390" y="216" width="270" height="60" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="406" y="241" font-size="16" font-weight="700">3. C (0.80) · 남김</text>
+    <text x="406" y="265" font-size="15">A와 IoU 0.2 ≤ 0.4</text>
+    <text x="525" y="308" text-anchor="middle" font-size="16" font-weight="700">결과 [A, C]</text>
+    <text x="525" y="334" text-anchor="middle" font-size="15" fill="#718096">지워진 B는 C를 지우지 못한다</text>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-labelledby="title desc">
+  <title id="title">배열 스택의 push와 pop</title>
+  <desc id="desc">용량이 4인 배열 스택에 push(10), push(20), push(30)을 차례로 하면 값이 data[0]부터 위로 쌓이고 size는 1, 2, 3이 된다. 이어서 pop()을 하면 마지막에 넣은 30이 꼭대기에서 나오고 size는 2가 되며, 꼭대기는 20이 된다.</desc>
+  <rect width="680" height="350" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="34" font-size="19" font-weight="700">스택: 꼭대기에서만 넣고 꺼낸다</text>
+    <text x="20" y="58" font-size="15" fill="#718096">용량 4인 배열 스택. 파란 칸이 꼭대기 data[size - 1]이다.</text>
+    <text x="78" y="256" text-anchor="end" font-size="15" fill="#718096">[0]</text>
+    <text x="78" y="216" text-anchor="end" font-size="15" fill="#718096">[1]</text>
+    <text x="78" y="176" text-anchor="end" font-size="15" fill="#718096">[2]</text>
+    <text x="78" y="136" text-anchor="end" font-size="15" fill="#718096">[3]</text>
+    <text x="130" y="94" text-anchor="middle" font-size="16" font-weight="700">push(10)</text>
+    <rect x="86" y="230" width="88" height="40" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="130" y="257" text-anchor="middle" font-size="18">10</text>
+    <rect x="86" y="190" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="86" y="150" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="86" y="110" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="130" y="296" text-anchor="middle" font-size="16">size=1</text>
+    <text x="270" y="94" text-anchor="middle" font-size="16" font-weight="700">push(20)</text>
+    <rect x="226" y="230" width="88" height="40" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="270" y="257" text-anchor="middle" font-size="18">10</text>
+    <rect x="226" y="190" width="88" height="40" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="270" y="217" text-anchor="middle" font-size="18">20</text>
+    <rect x="226" y="150" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="226" y="110" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="270" y="296" text-anchor="middle" font-size="16">size=2</text>
+    <text x="410" y="94" text-anchor="middle" font-size="16" font-weight="700">push(30)</text>
+    <rect x="366" y="230" width="88" height="40" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="410" y="257" text-anchor="middle" font-size="18">10</text>
+    <rect x="366" y="190" width="88" height="40" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="410" y="217" text-anchor="middle" font-size="18">20</text>
+    <rect x="366" y="150" width="88" height="40" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="410" y="177" text-anchor="middle" font-size="18">30</text>
+    <rect x="366" y="110" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="410" y="296" text-anchor="middle" font-size="16">size=3</text>
+    <text x="550" y="94" text-anchor="middle" font-size="16" font-weight="700">pop() → 30</text>
+    <rect x="506" y="230" width="88" height="40" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="550" y="257" text-anchor="middle" font-size="18">10</text>
+    <rect x="506" y="190" width="88" height="40" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="550" y="217" text-anchor="middle" font-size="18">20</text>
+    <rect x="506" y="150" width="88" height="40" fill="#fed7d7" stroke="#c53030" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="550" y="176" text-anchor="middle" font-size="15" fill="#c53030">꺼냄</text>
+    <rect x="506" y="110" width="88" height="40" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="550" y="296" text-anchor="middle" font-size="16">size=2</text>
+    <path d="M596 170 H608" fill="none" stroke="#2f855a" stroke-width="2.5"/><path d="M617 170 l-9 -6 v12 z" fill="#2f855a"/>
+    <rect x="620" y="150" width="46" height="40" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="643" y="177" text-anchor="middle" font-size="18">30</text>
+    <text x="643" y="140" text-anchor="middle" font-size="15" fill="#2f855a">out</text>
+    <text x="20" y="330" font-size="15">나중에 넣은 30이 먼저 나온다(후입선출). push와 pop은 꼭대기 한 칸만 바꾸므로 O(1)이다.</text>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-labelledby="title desc">
+  <title id="title">원형 큐에서 head와 뒤 위치가 배열 끝을 돌아가는 모습</title>
+  <desc id="desc">용량 4인 원형 큐에 10, 20, 30을 넣고 10을 꺼내면 head는 1, size는 2이고 인덱스 0은 빈 칸이 된다. 이어서 40을 넣으면 (1 + 2) % 4 = 3번 칸에, 50을 넣으면 (1 + 3) % 4 = 0번 칸에 들어간다. 50은 배열 끝을 돌아 앞의 빈 칸을 다시 쓴다. 이제 size는 4로 가득 찼고, 꺼내는 순서는 head부터 20, 30, 40, 50이다.</desc>
+  <rect width="680" height="350" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="34" font-size="19" font-weight="700">원형 큐: 뒤 위치 (head + size) % 4가 끝을 돌아 0으로</text>
+    <text x="20" y="62" font-size="16" font-weight="700">① 10, 20, 30을 넣고 10을 꺼낸 뒤</text>
+    <text x="160" y="84" text-anchor="middle" font-size="15" fill="#718096">0</text>
+    <text x="240" y="84" text-anchor="middle" font-size="15" fill="#718096">1</text>
+    <text x="320" y="84" text-anchor="middle" font-size="15" fill="#718096">2</text>
+    <text x="400" y="84" text-anchor="middle" font-size="15" fill="#718096">3</text>
+    <rect x="120" y="92" width="80" height="44" fill="#fed7d7" stroke="#c53030" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="160" y="120" text-anchor="middle" font-size="15" fill="#c53030">10 꺼냄</text>
+    <rect x="200" y="92" width="80" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="240" y="120" text-anchor="middle" font-size="18">20</text>
+    <rect x="280" y="92" width="80" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="320" y="120" text-anchor="middle" font-size="18">30</text>
+    <rect x="360" y="92" width="80" height="44" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="458" y="110" font-size="16">head=1, size=2</text>
+    <text x="458" y="131" font-size="15" fill="#718096">다음 뒤: (1 + 2) % 4 = 3</text>
+    <text x="200" y="158" font-size="15" fill="#2b6cb0">▲ head</text>
+    <text x="20" y="194" font-size="16" font-weight="700">② enqueue(40), enqueue(50) 뒤</text>
+    <path d="M400 234 V214 H160 V226" fill="none" stroke="#2b6cb0" stroke-width="2.5"/><path d="M160 235 l-6 -10 h12 z" fill="#2b6cb0"/>
+    <text x="414" y="218" font-size="15" fill="#2b6cb0">50: (1 + 3) % 4 = 0번 칸</text>
+    <rect x="120" y="236" width="80" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="160" y="264" text-anchor="middle" font-size="18">50</text>
+    <rect x="200" y="236" width="80" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="240" y="264" text-anchor="middle" font-size="18">20</text>
+    <rect x="280" y="236" width="80" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="320" y="264" text-anchor="middle" font-size="18">30</text>
+    <rect x="360" y="236" width="80" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="400" y="264" text-anchor="middle" font-size="18">40</text>
+    <text x="458" y="254" font-size="16">head=1, size=4</text>
+    <text x="458" y="275" font-size="15" fill="#c53030">가득 참: 다음 enqueue 실패</text>
+    <text x="200" y="302" font-size="15" fill="#2b6cb0">▲ head</text>
+    <text x="20" y="334" font-size="16" font-weight="700" fill="#2f855a">꺼내는 순서는 head부터: 20 → 30 → 40 → 50</text>
+  </g>
+</svg>

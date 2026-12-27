@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372" role="img" aria-labelledby="title desc">
+  <title id="title">폴더 트리에서 읽는 상대 경로와 절대 경로</title>
+  <desc id="desc">루트 / 아래에 home, 그 아래 mina가 있고, mina 안에 project와 notes가 있다. 현재 위치는 project다. 상대 경로 ../notes는 project에서 부모 폴더 mina로 올라간 뒤 notes로 간다. 절대 경로 /home/mina/notes는 루트에서 home, mina를 거쳐 notes로 가며 현재 위치와 관계없다.</desc>
+  <rect width="680" height="372" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="32" y="38" font-size="19" font-weight="700">현재 위치에서 읽는 경로</text>
+
+    <g fill="none" stroke="#a0aec0" stroke-width="2">
+      <path d="M48 100 V136 H62"/>
+      <path d="M78 154 V190 H92"/>
+      <path d="M108 208 V244 H122"/>
+      <path d="M108 244 V298 H122"/>
+    </g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" text-anchor="middle">
+      <rect x="32" y="64" width="104" height="36" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="84" y="88">/</text>
+      <rect x="62" y="118" width="104" height="36" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="114" y="142">home</text>
+      <rect x="92" y="172" width="104" height="36" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="144" y="196">mina</text>
+      <rect x="122" y="226" width="104" height="36" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+      <text x="174" y="250">project</text>
+      <rect x="122" y="280" width="104" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+      <text x="174" y="304">notes</text>
+    </g>
+    <text x="236" y="249" font-size="15" font-weight="700" fill="#63b3ed">현재 위치</text>
+    <text x="236" y="303" font-size="15" font-weight="700" fill="#68d391">가리킬 곳</text>
+
+    <rect x="330" y="64" width="326" height="124" rx="10" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="348" y="94" font-size="17" font-weight="700">상대 경로</text>
+    <text x="436" y="94" font-size="17" font-weight="700" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">../notes</text>
+    <text x="348" y="124" font-size="15" fill="#a0aec0">현재 위치 project에서 출발한다</text>
+    <text x="348" y="162" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">project → ..(mina) → notes</text>
+
+    <rect x="330" y="208" width="326" height="124" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="348" y="238" font-size="17" font-weight="700">절대 경로</text>
+    <text x="436" y="238" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">/home/mina/notes</text>
+    <text x="348" y="268" font-size="15" fill="#a0aec0">루트 /에서 출발해 현재 위치와 관계없다</text>
+    <text x="348" y="306" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">/ → home → mina → notes</text>
+
+    <text x="340" y="358" text-anchor="middle" font-size="15" fill="#a0aec0">경로의 . 은 현재 폴더, .. 은 부모 폴더를 뜻한다</text>
+  </g>
+</svg>

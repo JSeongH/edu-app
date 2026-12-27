@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">SFT, 선호 쌍, DPO와 확률비</title>
+  <desc id="desc">SFT는 질문 X와 모범 답안 A로 다음 토큰을 맞힌다. 선호 쌍은 (X, A, B)와 (X, A, C)처럼 선택한 답과 탈락한 답을 함께 기록한다. DPO는 보상 모델 없이 기준 모델과 비교한다. 기준 모델에서 A 0.4, B 0.2로 A 대 B가 2였는데, 두 번째 모델은 A 0.3, B 0.05로 6이 됐다. A의 확률은 줄었지만 확률비가 기준의 3배가 되어 β = 1에서 손실이 0.6931에서 0.2877로 내려간다.</desc>
+  <rect width="680" height="410" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="340" y="38" text-anchor="middle" font-size="19" font-weight="700">선택한 답의 확률이 줄어도 DPO 손실이 내려가는 이유</text>
+    <rect x="24" y="60" width="190" height="88" rx="10" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="119" y="85" text-anchor="middle" font-size="16" font-weight="700">1. SFT</text>
+    <text x="119" y="110" text-anchor="middle" font-size="15">X와 모범 답안 A</text>
+    <text x="119" y="133" text-anchor="middle" font-size="15">다음 토큰 맞히기</text>
+    <rect x="249" y="60" width="190" height="88" rx="10" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="344" y="85" text-anchor="middle" font-size="16" font-weight="700">2. 선호 쌍</text>
+    <text x="344" y="110" text-anchor="middle" font-size="15">(X, A, B) 동작 기준</text>
+    <text x="344" y="133" text-anchor="middle" font-size="15">(X, A, C) 범위 기준</text>
+    <rect x="474" y="60" width="182" height="88" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="565" y="85" text-anchor="middle" font-size="16" font-weight="700">3. DPO</text>
+    <text x="565" y="110" text-anchor="middle" font-size="15">보상 모델 없이</text>
+    <text x="565" y="133" text-anchor="middle" font-size="15">기준 모델과 비교</text>
+    <path d="M216 104 L240 104" fill="none" stroke="#e2e8f0" stroke-width="2.5"/><path d="M246 104 l-9 -6 v12 z" fill="#e2e8f0"/>
+    <path d="M441 104 L465 104" fill="none" stroke="#e2e8f0" stroke-width="2.5"/><path d="M471 104 l-9 -6 v12 z" fill="#e2e8f0"/>
+    <text x="40" y="194" font-size="16" font-weight="700">기준 모델 (고정)</text>
+    <text x="40" y="224" font-size="15">A</text>
+    <rect x="62" y="210" width="100" height="20" rx="3" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="172" y="225" font-size="15">0.4</text>
+    <text x="40" y="258" font-size="15">B</text>
+    <rect x="62" y="244" width="50" height="20" rx="3" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="122" y="259" font-size="15">0.2</text>
+    <text x="40" y="294" font-size="16">A 대 B = 2</text>
+    <path d="M232 244 L330 244" fill="none" stroke="#63b3ed" stroke-width="3"/><path d="M338 244 l-12 -8 v16 z" fill="#63b3ed"/>
+    <text x="284" y="232" text-anchor="middle" font-size="15" fill="#63b3ed">학습</text>
+    <text x="370" y="194" font-size="16" font-weight="700">두 번째 모델</text>
+    <text x="370" y="224" font-size="15">A</text>
+    <rect x="392" y="210" width="75" height="20" rx="3" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="477" y="225" font-size="15">0.3 (줄었다)</text>
+    <text x="370" y="258" font-size="15">B</text>
+    <rect x="392" y="244" width="13" height="20" rx="3" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="415" y="259" font-size="15">0.05 (더 큰 비율로 줄었다)</text>
+    <text x="370" y="294" font-size="16">A 대 B = 6</text>
+    <text x="40" y="324" font-size="15" fill="#a0aec0">초록 막대: 선택한 답 A, 빨강 막대: 탈락한 답 B</text>
+    <rect x="24" y="340" width="632" height="48" rx="10" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="340" y="370" text-anchor="middle" font-size="16" font-weight="700">확률비가 기준의 3배 → β = 1에서 손실 0.6931 → 0.2877</text>
+  </g>
+</svg>

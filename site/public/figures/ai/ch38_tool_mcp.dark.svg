@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 456" role="img" aria-labelledby="title desc">
+  <title id="title">도구 호출 고리와 MCP의 세 역할</title>
+  <desc id="desc">사용자가 월요일 수학 강의실을 묻는다. 호스트인 학습 앱 안에서 모델은 lookup에 월, 수학을 넘기자고 제안만 한다. 호스트는 허용 목록과 인자를 검사해 ready로 판정하고, MCP 클라이언트가 tools/call 요청(id 7)을 MCP 서버에 보낸다. 서버는 lookup을 실행해 R1: 101호를 resultType complete로 돌려준다. 이 관측을 근거로 월요일 수학은 101호라고 답한다.</desc>
+  <rect width="700" height="456" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="350" y="34" text-anchor="middle" font-size="19" font-weight="700">모델은 제안하고, 호스트가 판정하고, 서버가 실행한다</text>
+    <rect x="150" y="52" width="290" height="358" rx="14" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="166" y="78" font-size="16" font-weight="700" fill="#63b3ed">호스트 (학습 앱)</text>
+    <rect x="20" y="92" width="116" height="80" rx="10" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="78" y="116" text-anchor="middle" font-size="16" font-weight="700">사용자</text>
+    <text x="78" y="140" text-anchor="middle" font-size="15">월요일 수학은</text>
+    <text x="78" y="160" text-anchor="middle" font-size="15">몇 호?</text>
+    <rect x="166" y="96" width="258" height="70" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="182" y="122" font-size="16" font-weight="700">모델</text>
+    <text x="182" y="148" font-size="15">제안: lookup(월, 수학)</text>
+    <rect x="166" y="196" width="258" height="70" rx="10" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="182" y="222" font-size="16" font-weight="700">실행 판정</text>
+    <text x="182" y="248" font-size="15">허용 목록·인자 검사 → ready</text>
+    <rect x="166" y="296" width="258" height="96" rx="10" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="182" y="322" font-size="16" font-weight="700">MCP 클라이언트</text>
+    <text x="182" y="348" font-size="15">tools/call · id 7</text>
+    <text x="182" y="372" font-size="15">돌아온 결과를 관측으로</text>
+    <rect x="548" y="270" width="132" height="122" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="614" y="296" text-anchor="middle" font-size="16" font-weight="700">MCP 서버</text>
+    <text x="614" y="322" text-anchor="middle" font-size="15">lookup 실행</text>
+    <text x="614" y="348" text-anchor="middle" font-size="15">R1: 101호</text>
+    <text x="614" y="372" text-anchor="middle" font-size="15">complete</text>
+    <rect x="20" y="290" width="116" height="80" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="78" y="314" text-anchor="middle" font-size="16" font-weight="700">답변</text>
+    <text x="78" y="338" text-anchor="middle" font-size="15">월요일 수학은</text>
+    <text x="78" y="358" text-anchor="middle" font-size="15">101호다</text>
+    <g fill="none" stroke="#e2e8f0" stroke-width="2.5">
+      <path d="M136 131 L156 131"/><path d="M295 166 L295 186"/><path d="M295 266 L295 286"/>
+      <path d="M424 320 L538 320"/><path d="M548 362 L434 362"/><path d="M166 330 L146 330"/>
+    </g>
+    <g fill="#e2e8f0">
+      <path d="M162 131 l-9 -6 v12 z"/><path d="M295 192 l-6 -9 h12 z"/><path d="M295 292 l-6 -9 h12 z"/>
+      <path d="M544 320 l-9 -6 v12 z"/><path d="M428 362 l9 -6 v12 z"/><path d="M140 330 l9 -6 v12 z"/>
+    </g>
+    <text x="490" y="310" text-anchor="middle" font-size="15">요청</text>
+    <text x="490" y="384" text-anchor="middle" font-size="15">결과</text>
+    <text x="350" y="440" text-anchor="middle" font-size="15" fill="#a0aec0">허용 목록 밖의 도구는 forbidden, 인자가 모자라면 invalid_args로 멈춘다</text>
+  </g>
+</svg>

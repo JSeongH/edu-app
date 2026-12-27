@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350" role="img" aria-labelledby="title desc">
+  <title id="title">연결 리스트의 머리에 노드를 삽입하는 두 단계</title>
+  <desc id="desc">head가 값 2인 노드를 가리키고, 그 노드의 next가 값 3인 노드를, 값 3인 노드의 next가 NULL을 가리킨다. push_front로 값 1을 넣을 때 ① 새 노드의 next가 기존 머리인 2를 가리키게 하고, ② head가 새 노드를 가리키게 바꾼다. head에서 2로 가던 이전 연결은 사라진다. 결과는 1, 2, 3, NULL 순서다.</desc>
+  <rect width="680" height="350" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">연결 리스트: push_front(&amp;head, 1)의 두 단계</text>
+
+    <!-- head 포인터 -->
+    <rect x="20" y="196" width="80" height="48" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="60" y="226" text-anchor="middle" font-size="17">head</text>
+
+    <!-- 새 노드 -->
+    <rect x="200" y="86" width="70" height="48" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <rect x="270" y="86" width="60" height="48" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="235" y="117" text-anchor="middle" font-size="18">1</text>
+    <text x="300" y="116" text-anchor="middle" font-size="15">next</text>
+    <text x="200" y="76" font-size="15" fill="#63b3ed">새 노드 node (malloc)</text>
+
+    <!-- 기존 노드 -->
+    <rect x="200" y="196" width="70" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="270" y="196" width="60" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="235" y="227" text-anchor="middle" font-size="18">2</text>
+    <text x="300" y="226" text-anchor="middle" font-size="15">next</text>
+    <rect x="420" y="196" width="70" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="490" y="196" width="70" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="455" y="227" text-anchor="middle" font-size="18">3</text>
+    <text x="525" y="226" text-anchor="middle" font-size="15">NULL</text>
+    <path d="M330 220 H408" fill="none" stroke="#e2e8f0" stroke-width="2"/><path d="M418 220 l-11 -6 v12 z" fill="#e2e8f0"/>
+
+    <!-- 이전 head 연결(끊김) -->
+    <path d="M100 220 H188" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="6 5"/><path d="M198 220 l-11 -6 v12 z" fill="#fc8181"/>
+    <text x="60" y="270" font-size="15" fill="#fc8181">이전 연결(②에서 바뀜)</text>
+
+    <!-- ① node->next = *head -->
+    <path d="M300 134 C300 164 252 160 246 184" fill="none" stroke="#63b3ed" stroke-width="2.5"/><path d="M244 195 l-6 -12 l12 2 z" fill="#63b3ed"/>
+    <text x="350" y="156" font-size="16" fill="#63b3ed">① node-&gt;next = *head</text>
+    <text x="350" y="177" font-size="15" fill="#a0aec0">새 노드가 기존 머리 2를 가리킨다</text>
+
+    <!-- ② *head = node -->
+    <path d="M60 196 V110 H188" fill="none" stroke="#63b3ed" stroke-width="2.5"/><path d="M198 110 l-11 -6 v12 z" fill="#63b3ed"/>
+    <text x="70" y="100" font-size="16" fill="#63b3ed">② *head = node</text>
+
+    <text x="20" y="312" font-size="17" font-weight="700" fill="#68d391">결과: head → 1 → 2 → 3 → NULL</text>
+    <text x="20" y="336" font-size="15" fill="#a0aec0">순서를 바꿔 ②부터 하면 2에 닿는 길을 잃는다. 할당이 실패하면 리스트를 바꾸지 않는다.</text>
+  </g>
+</svg>

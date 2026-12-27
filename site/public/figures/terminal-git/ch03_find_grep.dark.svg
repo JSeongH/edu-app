@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 372" role="img" aria-labelledby="title desc">
+  <title id="title">find는 이름으로, grep은 내용으로 찾는다</title>
+  <desc id="desc">find . -name '*.txt'는 현재 폴더와 하위 폴더에서 이름이 .txt로 끝나는 파일을 찾아 ./blank.txt와 ./memo.txt 같은 경로를 출력한다. grep -r -n 'TODO' docs는 docs 아래 파일 내용에서 TODO가 있는 줄을 찾아 docs/plan.txt:1:TODO: add a summary를 출력한다. 이 결과는 파일 이름, 줄 번호, 일치한 줄로 나뉜다. 일치하는 줄이 없으면 grep은 아무것도 출력하지 않고 종료 상태 1을 남긴다.</desc>
+  <rect width="680" height="372" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="38" font-size="19" font-weight="700">이름은 find, 내용은 grep으로 찾는다</text>
+
+    <text x="24" y="72" font-size="16" font-weight="700">이름으로 찾기</text>
+    <rect x="24" y="84" width="250" height="64" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="149" y="110" text-anchor="middle" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">find . -name '*.txt'</text>
+    <text x="149" y="134" text-anchor="middle" font-size="15" fill="#a0aec0">범위: 현재 폴더와 하위 폴더</text>
+    <path d="M276 116 H300" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+    <path d="M310 116 l-11 -7 v14 z" fill="#e2e8f0"/>
+    <rect x="312" y="84" width="344" height="64" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <g font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="328" y="110">./blank.txt</text>
+      <text x="328" y="134">./memo.txt</text>
+    </g>
+    <text x="484" y="170" text-anchor="middle" font-size="15" fill="#a0aec0">이름이 맞는 파일의 경로 · 순서는 다를 수 있다</text>
+
+    <text x="24" y="210" font-size="16" font-weight="700">내용으로 찾기</text>
+    <rect x="24" y="222" width="250" height="64" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="149" y="248" text-anchor="middle" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">grep -r -n 'TODO' docs</text>
+    <text x="149" y="272" text-anchor="middle" font-size="15" fill="#a0aec0">범위: docs 아래 파일 내용</text>
+    <path d="M276 254 H300" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+    <path d="M310 254 l-11 -7 v14 z" fill="#e2e8f0"/>
+    <rect x="312" y="222" width="344" height="64" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="326" y="254" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">docs/plan.txt:1:TODO: add a summary</text>
+    <g fill="none" stroke="#68d391" stroke-width="2">
+      <path d="M327 266 H442"/><path d="M453 266 H460"/><path d="M471 266 H640"/>
+    </g>
+    <g font-size="15" fill="#a0aec0" text-anchor="middle">
+      <text x="384" y="308">파일 이름</text>
+      <text x="456" y="308">줄 번호</text>
+      <text x="556" y="308">일치한 줄</text>
+    </g>
+
+    <text x="340" y="350" text-anchor="middle" font-size="15" fill="#a0aec0">일치하는 줄이 없으면 grep은 아무것도 출력하지 않고 종료 상태 1을 남긴다</text>
+  </g>
+</svg>

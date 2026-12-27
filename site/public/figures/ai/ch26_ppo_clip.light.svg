@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">PPO-Clip 점수 L을 확률비 r에 따라 그린 두 그래프</title>
+  <desc id="desc">가로축은 확률비 r(0에서 2), 세로축은 한 기록의 점수 L이고 허용 폭 ε는 0.2라 경계는 0.8과 1.2다. 왼쪽 A = 2인 좋았던 행동은 L = 2r로 오르다가 r이 1.2를 넘으면 2.4에서 평평해진다. r = 1.5에서 자르기 전 값은 3이지만 채택한 값은 2.4다. 오른쪽 A = −2인 나빴던 행동은 r이 0.8보다 작으면 −1.6에서 평평하고, 0.8 이상에서는 −2r로 계속 내려가 r = 1.5에서 −3이다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">PPO-Clip · ε = 0.2이면 확률비 r을 0.8~1.2에서 자른다</text>
+    <text x="190" y="70" text-anchor="middle" font-size="16" font-weight="700">좋았던 행동 A = 2</text>
+    <text x="520" y="70" text-anchor="middle" font-size="16" font-weight="700">나빴던 행동 A = −2</text>
+    <rect x="70" y="90" width="240" height="200" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="400" y="90" width="240" height="200" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M166 90 V290 M214 90 V290 M496 90 V290 M544 90 V290" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M70 290 H310" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M400 90 H640" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M214 170 L310 90" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M70 290 L214 170 H310" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+    <circle cx="130" cy="240" r="5" fill="#2b6cb0"/>
+    <circle cx="190" cy="190" r="5" fill="#2b6cb0"/>
+    <circle cx="250" cy="170" r="5" fill="#2b6cb0"/>
+    <circle cx="250" cy="140" r="5" fill="#ffffff" stroke="#718096" stroke-width="2"/>
+    <text x="238" y="132" text-anchor="end" font-size="15" fill="#718096">자르기 전 3</text>
+    <text x="306" y="196" text-anchor="end" font-size="15" fill="#2b6cb0">2.4에서 평평</text>
+    <path d="M400 90 L496 170" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M400 170 H496 L640 290" fill="none" stroke="#c53030" stroke-width="3"/>
+    <circle cx="460" cy="170" r="5" fill="#c53030"/>
+    <circle cx="520" cy="190" r="5" fill="#c53030"/>
+    <circle cx="580" cy="240" r="5" fill="#c53030"/>
+    <circle cx="460" cy="140" r="5" fill="#ffffff" stroke="#718096" stroke-width="2"/>
+    <text x="470" y="128" font-size="15" fill="#718096">자르기 전 −1</text>
+    <text x="406" y="198" font-size="15" fill="#c53030">−1.6에서 평평</text>
+    <text x="62" y="295" text-anchor="end" font-size="15">0</text>
+    <text x="62" y="175" text-anchor="end" font-size="15">2.4</text>
+    <text x="62" y="95" text-anchor="end" font-size="15">4</text>
+    <text x="392" y="95" text-anchor="end" font-size="15">0</text>
+    <text x="392" y="175" text-anchor="end" font-size="15">−1.6</text>
+    <text x="392" y="295" text-anchor="end" font-size="15">−4</text>
+    <text x="70" y="310" text-anchor="middle" font-size="15">0</text>
+    <text x="166" y="310" text-anchor="middle" font-size="15">0.8</text>
+    <text x="214" y="310" text-anchor="middle" font-size="15">1.2</text>
+    <text x="310" y="310" text-anchor="middle" font-size="15">2</text>
+    <text x="400" y="310" text-anchor="middle" font-size="15">0</text>
+    <text x="496" y="310" text-anchor="middle" font-size="15">0.8</text>
+    <text x="544" y="310" text-anchor="middle" font-size="15">1.2</text>
+    <text x="640" y="310" text-anchor="middle" font-size="15">2</text>
+    <text x="190" y="334" text-anchor="middle" font-size="15">확률비 r (세로: 점수 L)</text>
+    <text x="520" y="334" text-anchor="middle" font-size="15">확률비 r (세로: 점수 L)</text>
+    <path d="M60 368 H80" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+    <path d="M84 368 H104" fill="none" stroke="#c53030" stroke-width="3"/>
+    <text x="112" y="373" font-size="15">채택한 값 min(rA, clip(r)A) · 점은 r = 0.5, 1, 1.5</text>
+    <path d="M500 368 H530" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="538" y="373" font-size="15" fill="#718096">그대로 rA</text>
+  </g>
+</svg>

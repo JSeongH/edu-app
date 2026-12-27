@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">삽입 정렬이 7, 3, 5, 2를 정렬하는 회차</title>
+  <desc id="desc">처음 배열은 7, 3, 5, 2다. i가 1일 때 key 3보다 큰 7을 오른쪽으로 한 칸 밀고 3을 넣어 3, 7, 5, 2가 된다. i가 2일 때 key 5보다 큰 7을 밀고 5를 넣어 3, 5, 7, 2가 된다. i가 3일 때 key 2보다 큰 7, 5, 3을 차례로 밀고 2를 맨 앞에 넣어 2, 3, 5, 7이 된다. 회차마다 앞쪽 정렬된 구간이 한 칸씩 늘어난다.</desc>
+  <rect width="680" height="380" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">삽입 정렬: key를 정렬된 앞 구간의 제자리에 끼운다</text>
+    <text x="20" y="81" font-size="16" font-weight="700">처음</text>
+    <text x="20" y="103" font-size="15" fill="#a0aec0">values = {7, 3, 5, 2}</text>
+    <rect x="330" y="62" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="362" y="92" text-anchor="middle" font-size="18">7</text>
+    <rect x="394" y="62" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="426" y="92" text-anchor="middle" font-size="18">3</text>
+    <rect x="458" y="62" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="490" y="92" text-anchor="middle" font-size="18">5</text>
+    <rect x="522" y="62" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="554" y="92" text-anchor="middle" font-size="18">2</text>
+    <path d="M458 112 V124" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M458 132 l-5 -8 h10 z" fill="#a0aec0"/>
+    <text x="20" y="153" font-size="16" font-weight="700">i=1, key=3</text>
+    <text x="20" y="175" font-size="15" fill="#a0aec0">7을 오른쪽으로 한 칸</text>
+    <rect x="330" y="134" width="64" height="46" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="362" y="164" text-anchor="middle" font-size="18">3</text>
+    <rect x="394" y="134" width="64" height="46" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="426" y="164" text-anchor="middle" font-size="18">7</text>
+    <rect x="458" y="134" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="490" y="164" text-anchor="middle" font-size="18">5</text>
+    <rect x="522" y="134" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="554" y="164" text-anchor="middle" font-size="18">2</text>
+    <path d="M458 184 V196" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M458 204 l-5 -8 h10 z" fill="#a0aec0"/>
+    <text x="20" y="225" font-size="16" font-weight="700">i=2, key=5</text>
+    <text x="20" y="247" font-size="15" fill="#a0aec0">7을 오른쪽으로 한 칸</text>
+    <rect x="330" y="206" width="64" height="46" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="362" y="236" text-anchor="middle" font-size="18">3</text>
+    <rect x="394" y="206" width="64" height="46" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="426" y="236" text-anchor="middle" font-size="18">5</text>
+    <rect x="458" y="206" width="64" height="46" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="490" y="236" text-anchor="middle" font-size="18">7</text>
+    <rect x="522" y="206" width="64" height="46" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="554" y="236" text-anchor="middle" font-size="18">2</text>
+    <path d="M458 256 V268" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M458 276 l-5 -8 h10 z" fill="#a0aec0"/>
+    <text x="20" y="297" font-size="16" font-weight="700">i=3, key=2</text>
+    <text x="20" y="319" font-size="15" fill="#a0aec0">7, 5, 3을 오른쪽으로 한 칸씩</text>
+    <rect x="330" y="278" width="64" height="46" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="362" y="308" text-anchor="middle" font-size="18">2</text>
+    <rect x="394" y="278" width="64" height="46" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="426" y="308" text-anchor="middle" font-size="18">3</text>
+    <rect x="458" y="278" width="64" height="46" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="490" y="308" text-anchor="middle" font-size="18">5</text>
+    <rect x="522" y="278" width="64" height="46" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="554" y="308" text-anchor="middle" font-size="18">7</text>
+    <rect x="20" y="346" width="18" height="18" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="46" y="361" font-size="15">이번에 넣은 key</text>
+    <rect x="190" y="346" width="18" height="18" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="216" y="361" font-size="15">정렬된 앞 구간. 큰 값만 밀어서 같은 값은 순서가 그대로다.</text>
+  </g>
+</svg>

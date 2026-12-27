@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" role="img" aria-labelledby="title desc">
+  <title id="title">GRPO의 그룹 상대 이점</title>
+  <desc id="desc">사과 개수만 바꾼 네 질문마다 후보 네 개를 채점해 정답 1, 오답 0을 준다. 이점은 보상에서 그룹 평균을 빼고 그룹 표준편차로 나눈 값이다. 사과 8개 질문은 보상 0, 1, 1, 0이고 이점은 −1, +1, +1, −1이다. 모두 맞힌 사과 6개와 모두 틀린 사과 9개는 표준편차가 0이라 이점이 모두 0이다. 사과 7개 질문은 유일한 정답의 이점이 +1.732, 나머지가 −0.577이다.</desc>
+  <rect width="680" height="440" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="38" text-anchor="middle" font-size="19" font-weight="700">GRPO: 같은 질문의 후보끼리 비교한 이점</text>
+    <rect x="25" y="58" width="150" height="300" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="100" y="86" text-anchor="middle" font-size="16" font-weight="700">사과 8개</text>
+    <text x="58" y="112" text-anchor="middle" font-size="15" fill="#718096">보상</text>
+    <text x="129" y="112" text-anchor="middle" font-size="15" fill="#718096">이점</text>
+    <rect x="33" y="124" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="58" y="147" text-anchor="middle" font-size="16">0</text>
+    <rect x="89" y="124" width="80" height="34" rx="6" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="129" y="147" text-anchor="middle" font-size="16" fill="#1f2d3a">-1.0</text>
+    <rect x="33" y="166" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="58" y="189" text-anchor="middle" font-size="16">1</text>
+    <rect x="89" y="166" width="80" height="34" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="129" y="189" text-anchor="middle" font-size="16" fill="#1f2d3a">+1.0</text>
+    <rect x="33" y="208" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="58" y="231" text-anchor="middle" font-size="16">1</text>
+    <rect x="89" y="208" width="80" height="34" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="129" y="231" text-anchor="middle" font-size="16" fill="#1f2d3a">+1.0</text>
+    <rect x="33" y="250" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="58" y="273" text-anchor="middle" font-size="16">0</text>
+    <rect x="89" y="250" width="80" height="34" rx="6" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="129" y="273" text-anchor="middle" font-size="16" fill="#1f2d3a">-1.0</text>
+    <text x="100" y="316" text-anchor="middle" font-size="15">평균 0.5</text>
+    <text x="100" y="340" text-anchor="middle" font-size="15">표준편차 0.5</text>
+    <rect x="185" y="58" width="150" height="300" rx="12" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="260" y="86" text-anchor="middle" font-size="16" font-weight="700">사과 6개</text>
+    <text x="218" y="112" text-anchor="middle" font-size="15" fill="#718096">보상</text>
+    <text x="289" y="112" text-anchor="middle" font-size="15" fill="#718096">이점</text>
+    <rect x="193" y="124" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="218" y="147" text-anchor="middle" font-size="16">1</text>
+    <rect x="249" y="124" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="289" y="147" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <rect x="193" y="166" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="218" y="189" text-anchor="middle" font-size="16">1</text>
+    <rect x="249" y="166" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="289" y="189" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <rect x="193" y="208" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="218" y="231" text-anchor="middle" font-size="16">1</text>
+    <rect x="249" y="208" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="289" y="231" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <rect x="193" y="250" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="218" y="273" text-anchor="middle" font-size="16">1</text>
+    <rect x="249" y="250" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="289" y="273" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <text x="260" y="316" text-anchor="middle" font-size="15">평균 1</text>
+    <text x="260" y="340" text-anchor="middle" font-size="15">표준편차 0</text>
+    <rect x="345" y="58" width="150" height="300" rx="12" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="420" y="86" text-anchor="middle" font-size="16" font-weight="700">사과 9개</text>
+    <text x="378" y="112" text-anchor="middle" font-size="15" fill="#718096">보상</text>
+    <text x="449" y="112" text-anchor="middle" font-size="15" fill="#718096">이점</text>
+    <rect x="353" y="124" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="378" y="147" text-anchor="middle" font-size="16">0</text>
+    <rect x="409" y="124" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="449" y="147" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <rect x="353" y="166" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="378" y="189" text-anchor="middle" font-size="16">0</text>
+    <rect x="409" y="166" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="449" y="189" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <rect x="353" y="208" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="378" y="231" text-anchor="middle" font-size="16">0</text>
+    <rect x="409" y="208" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="449" y="231" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <rect x="353" y="250" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="378" y="273" text-anchor="middle" font-size="16">0</text>
+    <rect x="409" y="250" width="80" height="34" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="449" y="273" text-anchor="middle" font-size="16" fill="#718096">0</text>
+    <text x="420" y="316" text-anchor="middle" font-size="15">평균 0</text>
+    <text x="420" y="340" text-anchor="middle" font-size="15">표준편차 0</text>
+    <rect x="505" y="58" width="150" height="300" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="580" y="86" text-anchor="middle" font-size="16" font-weight="700">사과 7개</text>
+    <text x="538" y="112" text-anchor="middle" font-size="15" fill="#718096">보상</text>
+    <text x="609" y="112" text-anchor="middle" font-size="15" fill="#718096">이점</text>
+    <rect x="513" y="124" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="538" y="147" text-anchor="middle" font-size="16">0</text>
+    <rect x="569" y="124" width="80" height="34" rx="6" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="609" y="147" text-anchor="middle" font-size="16" fill="#1f2d3a">-0.577</text>
+    <rect x="513" y="166" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="538" y="189" text-anchor="middle" font-size="16">0</text>
+    <rect x="569" y="166" width="80" height="34" rx="6" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="609" y="189" text-anchor="middle" font-size="16" fill="#1f2d3a">-0.577</text>
+    <rect x="513" y="208" width="50" height="34" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="538" y="231" text-anchor="middle" font-size="16">0</text>
+    <rect x="569" y="208" width="80" height="34" rx="6" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="609" y="231" text-anchor="middle" font-size="16" fill="#1f2d3a">-0.577</text>
+    <rect x="513" y="250" width="50" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="538" y="273" text-anchor="middle" font-size="16">1</text>
+    <rect x="569" y="250" width="80" height="34" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="609" y="273" text-anchor="middle" font-size="16" fill="#1f2d3a">+1.732</text>
+    <text x="580" y="316" text-anchor="middle" font-size="15">평균 0.25</text>
+    <text x="580" y="340" text-anchor="middle" font-size="15">표준편차 약 0.433</text>
+    <text x="340" y="388" text-anchor="middle" font-size="15">이점 = (보상 - 그룹 평균) ÷ 그룹 표준편차, 표준편차가 0이면 모두 0</text>
+    <text x="340" y="418" text-anchor="middle" font-size="16" font-weight="700">모두 맞힌 사과 6개, 모두 틀린 사과 9개는 학습 신호가 0이다</text>
+  </g>
+</svg>

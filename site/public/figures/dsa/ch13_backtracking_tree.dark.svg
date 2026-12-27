@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">4-퀸 문제의 백트래킹 탐색 트리와 가지치기</title>
+  <desc id="desc">4×4 판에 행마다 퀸을 하나씩 놓는다. 노드는 (행, 열) 위치다. 0행 0열에 놓으면 1행 2열 아래로는 2행에 놓을 칸이 없고, 1행 3열과 2행 1열 아래로는 3행에 놓을 칸이 없어 돌아온다. 0행 1열에 놓으면 1행 3열, 2행 0열, 3행 2열로 내려가 해를 찾는다. 0행 2열과 3열은 앞의 두 가지와 좌우 대칭이다. 공격받는 칸은 continue로 건너뛰어 그 아래 배치를 만들지 않으므로, n이 4일 때 호출은 17번, 해는 2개다. n이 8이면 가지치기 없이 19,173,961번인 호출이 2,057번으로 준다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">백트래킹: 4-퀸 탐색 트리에서 막히면 돌아온다</text>
+    <text x="20" y="58" font-size="15" fill="#a0aec0">노드는 퀸을 놓은 (행, 열). 행마다 열 0부터 3까지 차례로 시도한다.</text>
+    <path d="M340 109 L110 141" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M340 109 L470 141" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M340 109 L590 141" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M110 175 L60 207" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M110 175 L170 207" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M170 241 L170 273" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M340 109 L290 141" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M290 175 L290 207" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M290 241 L290 273" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M290 307 L290 339" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <rect x="292" y="75" width="96" height="34" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="340" y="98" text-anchor="middle" font-size="16" fill="#e2e8f0">place(0)</text>
+    <rect x="78" y="141" width="64" height="34" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="110" y="164" text-anchor="middle" font-size="16" fill="#e2e8f0">(0,0)</text>
+    <rect x="258" y="141" width="64" height="34" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="290" y="164" text-anchor="middle" font-size="16" fill="#e2e8f0">(0,1)</text>
+    <rect x="438" y="141" width="64" height="34" rx="8" fill="#232a35" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="470" y="164" text-anchor="middle" font-size="16" fill="#a0aec0">(0,2)</text>
+    <rect x="558" y="141" width="64" height="34" rx="8" fill="#232a35" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="590" y="164" text-anchor="middle" font-size="16" fill="#a0aec0">(0,3)</text>
+    <rect x="28" y="207" width="64" height="34" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="60" y="230" text-anchor="middle" font-size="16" fill="#e2e8f0">(1,2)</text>
+    <rect x="138" y="207" width="64" height="34" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="170" y="230" text-anchor="middle" font-size="16" fill="#e2e8f0">(1,3)</text>
+    <rect x="258" y="207" width="64" height="34" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="290" y="230" text-anchor="middle" font-size="16" fill="#e2e8f0">(1,3)</text>
+    <rect x="138" y="273" width="64" height="34" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="170" y="296" text-anchor="middle" font-size="16" fill="#e2e8f0">(2,1)</text>
+    <rect x="258" y="273" width="64" height="34" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="290" y="296" text-anchor="middle" font-size="16" fill="#e2e8f0">(2,0)</text>
+    <rect x="258" y="339" width="64" height="34" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2.5"/>
+    <text x="290" y="362" text-anchor="middle" font-size="16" fill="#e2e8f0">(3,2)</text>
+    <text x="60" y="262" text-anchor="middle" font-size="15" fill="#fc8181">2행 막힘</text>
+    <text x="170" y="328" text-anchor="middle" font-size="15" fill="#fc8181">3행 막힘</text>
+    <text x="330" y="362" font-size="16" font-weight="700" fill="#68d391">해: 열 1, 3, 0, 2</text>
+    <text x="530" y="200" text-anchor="middle" font-size="15" fill="#a0aec0">왼쪽 두 가지와</text>
+    <text x="530" y="220" text-anchor="middle" font-size="15" fill="#a0aec0">좌우 대칭</text>
+    <rect x="372" y="244" width="290" height="62" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="386" y="270" font-size="15">가지치기: 공격받는 칸은 continue</text>
+    <text x="386" y="292" font-size="15">그 아래 배치는 아예 만들지 않는다</text>
+    <text x="20" y="398" font-size="16" font-weight="700">n=4: 호출 17번, 해 2개</text>
+    <text x="236" y="398" font-size="15" fill="#a0aec0">n=8: 가지치기 없이 19,173,961번 → 가지치기로 2,057번</text>
+  </g>
+</svg>

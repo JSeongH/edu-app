@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">입력 크기별 n log n과 n제곱의 연산 횟수</title>
+  <desc id="desc">n이 1,000이면 n log n은 9,000, n제곱은 1,000,000이다. n이 100,000이면 n log n은 1,600,000, n제곱은 10의 10제곱이다. n이 1,000,000이면 n log n은 19,000,000, n제곱은 10의 12제곱이다. 가로축은 10배마다 같은 간격이고, 1초에 약 10의 8제곱 번이라는 어림을 점선으로 그렸다. n log n 막대는 모두 점선 안쪽에 있지만, n제곱 막대는 n이 100,000부터 점선을 크게 넘는다.</desc>
+  <rect width="680" height="380" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="34" font-size="19" font-weight="700">n이 커질 때 연산 횟수: n log n과 n²</text>
+    <text x="20" y="58" font-size="15" fill="#718096">가로축은 10배마다 같은 간격이다(로그 눈금).</text>
+
+    <!-- 격자 -->
+    <g stroke="#e2e8f0" stroke-width="1.5">
+      <path d="M190 74 V314"/><path d="M325 74 V314"/><path d="M460 74 V314"/><path d="M595 74 V314"/>
+    </g>
+
+    <!-- n = 1,000 -->
+    <text x="20" y="92" font-size="16" font-weight="700">n = 1,000</text>
+    <text x="180" y="115" text-anchor="end" font-size="15">n log n</text>
+    <rect x="190" y="100" width="43" height="20" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="241" y="115" font-size="15">9,000</text>
+    <text x="180" y="141" text-anchor="end" font-size="15">n²</text>
+    <rect x="190" y="126" width="135" height="20" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="333" y="141" font-size="15">10<tspan dy="-7" font-size="15">6</tspan></text>
+
+    <!-- n = 100,000 -->
+    <text x="20" y="174" font-size="16" font-weight="700">n = 100,000</text>
+    <text x="180" y="197" text-anchor="end" font-size="15">n log n</text>
+    <rect x="190" y="182" width="144" height="20" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="328" y="197" text-anchor="end" font-size="15">1,600,000</text>
+    <text x="180" y="223" text-anchor="end" font-size="15">n²</text>
+    <rect x="190" y="208" width="315" height="20" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="513" y="223" font-size="15">10<tspan dy="-7" font-size="15">10</tspan></text>
+
+    <!-- n = 1,000,000 -->
+    <text x="20" y="256" font-size="16" font-weight="700">n = 1,000,000</text>
+    <text x="180" y="279" text-anchor="end" font-size="15">n log n</text>
+    <rect x="190" y="264" width="193" height="20" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="376" y="279" text-anchor="end" font-size="15">19,000,000</text>
+    <text x="180" y="305" text-anchor="end" font-size="15">n²</text>
+    <rect x="190" y="290" width="405" height="20" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="603" y="305" font-size="15">10<tspan dy="-7" font-size="15">12</tspan></text>
+
+    <!-- 1초 어림선 10^8 -->
+    <path d="M415 74 V314" fill="none" stroke="#c53030" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="421" y="88" font-size="15" fill="#c53030">10<tspan dy="-7" font-size="15">8</tspan></text>
+
+    <!-- 축 -->
+    <path d="M190 314 H600" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <g font-size="15" fill="#718096">
+      <text x="177" y="334">10<tspan dy="-7" font-size="15">3</tspan></text><text x="312" y="334">10<tspan dy="-7" font-size="15">6</tspan></text><text x="447" y="334">10<tspan dy="-7" font-size="15">9</tspan></text><text x="578" y="334">10<tspan dy="-7" font-size="15">12</tspan></text>
+    </g>
+    <text x="20" y="364" font-size="15" fill="#c53030">점선: C로 1초에 약 10<tspan dy="-7" font-size="15">8</tspan><tspan dy="7">번(어림)</tspan>. n = 100,000이면 n²은 이 선을 크게 넘는다.</text>
+  </g>
+</svg>

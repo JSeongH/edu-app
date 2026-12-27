@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" role="img" aria-labelledby="title desc">
+  <title id="title">오토인코더와 변분 오토인코더의 구조 비교</title>
+  <desc id="desc">오토인코더는 입력 [8, 2]를 인코더 z = (왼 − 오)/2로 한 점 z = 3에 압축하고, 디코더 [5 + z, 5 − z]가 [8, 2]로 복원한다. 변분 오토인코더의 인코더는 평균 μ = 3, 표준편차 σ = 2인 분포를 내고, 잡음 ε = 1을 뽑아 z = μ + σε = 5를 만들어 디코더가 [10, 0]을 낸다. 새 사진을 만들 때는 원본 없이 표준정규 사전분포에서 같은 ε = 1을 써 z = 1이 되고 디코더가 [6, 4]를 낸다.</desc>
+  <rect width="680" height="450" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">오토인코더와 VAE · 잠재값 z를 어떻게 얻는가</text>
+    <text x="20" y="62" font-size="16" font-weight="700" fill="#2b6cb0">오토인코더 (AE) · 한 점으로 압축</text>
+    <rect x="20" y="72" width="90" height="80" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="65" y="106" text-anchor="middle" font-size="16" font-weight="700">[8, 2]</text>
+    <text x="65" y="130" text-anchor="middle" font-size="15">입력</text>
+    <rect x="135" y="72" width="160" height="80" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="215" y="106" text-anchor="middle" font-size="16" font-weight="700">인코더</text>
+    <text x="215" y="130" text-anchor="middle" font-size="15">z = (왼 − 오) / 2</text>
+    <rect x="320" y="72" width="150" height="80" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="395" y="106" text-anchor="middle" font-size="16" font-weight="700">z = 3</text>
+    <text x="395" y="130" text-anchor="middle" font-size="15">한 점</text>
+    <rect x="495" y="72" width="165" height="80" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="577.5" y="94" text-anchor="middle" font-size="16" font-weight="700">디코더</text>
+    <text x="577.5" y="118" text-anchor="middle" font-size="15">[5 + z, 5 − z]</text>
+    <text x="577.5" y="142" text-anchor="middle" font-size="15">= [8, 2]</text>
+    <text x="20" y="202" font-size="16" font-weight="700" fill="#2b6cb0">변분 오토인코더 (VAE) · 분포로 압축해 복원</text>
+    <rect x="20" y="212" width="90" height="80" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="65" y="246" text-anchor="middle" font-size="16" font-weight="700">[8, 2]</text>
+    <text x="65" y="270" text-anchor="middle" font-size="15">입력</text>
+    <rect x="135" y="212" width="160" height="80" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="215" y="246" text-anchor="middle" font-size="16" font-weight="700">인코더</text>
+    <text x="215" y="270" text-anchor="middle" font-size="15">μ = 3, σ = 2</text>
+    <rect x="320" y="212" width="150" height="80" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="395" y="246" text-anchor="middle" font-size="16" font-weight="700">z = μ + σε</text>
+    <text x="395" y="270" text-anchor="middle" font-size="15">ε = 1 → z = 5</text>
+    <rect x="495" y="212" width="165" height="80" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="577.5" y="234" text-anchor="middle" font-size="16" font-weight="700">디코더</text>
+    <text x="577.5" y="258" text-anchor="middle" font-size="15">[5 + z, 5 − z]</text>
+    <text x="577.5" y="282" text-anchor="middle" font-size="15">= [10, 0]</text>
+    <text x="20" y="342" font-size="16" font-weight="700" fill="#2b6cb0">VAE로 새로 만들기 · 원본 없이 사전분포에서</text>
+    <rect x="20" y="352" width="275" height="80" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="157.5" y="386" text-anchor="middle" font-size="16" font-weight="700">사전분포 N(0, 1)</text>
+    <text x="157.5" y="410" text-anchor="middle" font-size="15">평균 0, 분산 1에서 ε = 1</text>
+    <rect x="320" y="352" width="150" height="80" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="395" y="386" text-anchor="middle" font-size="16" font-weight="700">z = 0 + 1 × 1</text>
+    <text x="395" y="410" text-anchor="middle" font-size="15">z = 1</text>
+    <rect x="495" y="352" width="165" height="80" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="577.5" y="374" text-anchor="middle" font-size="16" font-weight="700">같은 디코더</text>
+    <text x="577.5" y="398" text-anchor="middle" font-size="15">[5 + z, 5 − z]</text>
+    <text x="577.5" y="422" text-anchor="middle" font-size="15">= [6, 4]</text>
+    <path d="M110 112 H127" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M135 112 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M295 112 H312" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M320 112 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M470 112 H487" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M495 112 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M110 252 H127" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M135 252 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M295 252 H312" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M320 252 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M470 252 H487" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M495 252 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M295 392 H312" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M320 392 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M470 392 H487" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M495 392 l-10 -6 v12 z" fill="#1f2d3a"/>
+  </g>
+</svg>
