@@ -365,3 +365,4 @@
 - {term: 사후 붕괴, english: posterior collapse, defined_in: ch29}
 - {term: VQ-VAE, english: vector quantized VAE, defined_in: ch29}
 - {term: 분류기 없는 안내, english: classifier-free guidance, defined_in: ch30}
+- {term: 제로샷 분류, english: zero-shot classification, defined_in: ch31}

@@ -238,3 +238,57 @@
     오답 해설: "거짓"을 고르면 검색 상위의 오답 후보가 언제나 진짜 오답이라고 본 것이다.
   source:
     quote: 그 문단을 음성 예로 넣으면 맞는 문단을 멀리 밀어내도록 학습한다.
+
+- id: ch31-i10
+  rev: 1
+  placement: inline
+  section: 31-6
+  objective: 7
+  type: ox
+  difficulty: 2
+  prompt: "제로샷 분류에서 문장 틀을 고를 때는 테스트 사진에서 정확도가 가장 높은 틀을 고르면 된다."
+  answer: false
+  explanation: "틀은 따로 둔 검증 사진으로 고른다. 테스트 사진으로 고르면 테스트에 맞춘 점수가 되어 새 사진에서의 성능을 부풀린다. 오답 해설: 참으로 보면 틀 선택도 학습의 일부라는 점을 놓친 것이다."
+  source:
+    quote: "틀을 고를 때는 테스트 사진이 아니라 따로 둔 검증 사진으로 고른다"
+
+- id: ch31-i11
+  rev: 1
+  placement: inline
+  section: 31-7
+  objective: 7
+  type: blank
+  difficulty: 2
+  prompt: "336×336 사진을 14픽셀 패치로 나누면 시각 토큰은 몇 개인가?"
+  answer: ["576","576개"]
+  explanation: "가로와 세로가 각각 336 / 14 = 24칸이라 24 × 24 = 576개다. 조각 넷과 줄인 전체 한 장을 쓰면 다섯 배인 2,880개가 된다."
+  source:
+    quote: "576 2880"
+
+- id: ch31-e10
+  rev: 1
+  placement: end
+  section: 31-6
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: "문장 틀 여러 개로 만든 텍스트 벡터를 종류별로 평균해 쓰는 방법에 대한 설명으로 맞는 것은?"
+  choices: ["평균 벡터를 한 번 계산해 두면 사진마다 드는 비용은 늘지 않는다","사진마다 틀 수만큼 이미지 인코더를 다시 돌려야 한다","라벨 붙은 사진으로 텍스트 인코더를 다시 학습해야 한다"]
+  answer: 0
+  explanation: "텍스트 벡터는 사진과 상관없이 미리 계산해 평균할 수 있다. 이미지 인코더는 사진마다 한 번이면 되고 학습도 필요 없다."
+  source:
+    quote: "평균 벡터는 한 번만 계산해 두면 되므로 사진마다 드는 비용은 늘지 않는다"
+
+- id: ch31-e11
+  rev: 1
+  placement: end
+  section: 31-7
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: "사진 토큰을 28×28 픽셀 칸의 개수로 세는 API에서 1000×1000 사진의 토큰 수는? (최대 해상도 안이라 줄이지 않는다)"
+  choices: ["1,000","1,296","1,369"]
+  answer: 1
+  explanation: "1000 / 28을 올림하면 36이라 36 × 36 = 1,296이다. 1,369는 37 × 37로 칸 수를 하나 더 센 값이다."
+  source:
+    quote: "1000×1000 사진은 1,296개"
