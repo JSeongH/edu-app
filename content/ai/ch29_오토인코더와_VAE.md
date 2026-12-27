@@ -198,4 +198,4 @@ for x in [[9, 3], [6, 6], [5, 5]]:
 
 노트북에서 먼저 같은 z로 압축되는 두 입력을 찾는다. 다음으로 난수 시드를 고정하고 같은 잡음 목록을 두 번 사용한다. 분산을 1에서 4로 바꿨을 때 관측한 표본의 분산도 네 배가 되는지 확인한다. 마지막에는 새 표본을 만들 때 인코더를 호출하지 않는 이유를 설명해 보자.
 
-이 실습은 정해진 변환으로 계산 경로를 확인한다. 실제 학습 과정은 [VAE 원 논문 2절](https://arxiv.org/abs/1312.6114)과 [GAN 원 논문 1절](https://arxiv.org/abs/1406.2661)에서 더 읽을 수 있다. β의 효과는 [β-VAE 논문](https://openreview.net/forum?id=Sy2fzU9gl)에서, 코드북을 쓰는 이산 잠재값은 [VQ-VAE 논문](https://arxiv.org/abs/1711.00937)에서 확인한다.
+이 실습은 정해진 변환으로 계산 경로를 확인한다. 실제 학습 과정은 [VAE 원 논문 2절](https://arxiv.org/abs/1312.6114)과 [GAN 원 논문 1절](https://arxiv.org/abs/1406.2661)에서 더 읽을 수 있다. β의 효과는 [β-VAE 논문](https://mlanthology.org/iclr/2017/higgins2017iclr-beta)에서, 코드북을 쓰는 이산 잠재값은 [VQ-VAE 논문](https://arxiv.org/abs/1711.00937)에서 확인한다.
