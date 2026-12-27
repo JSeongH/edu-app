@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "categories": {
     "ai": "AI 개발자",
     "embedded": "임베디드",
@@ -7,6 +7,95 @@
     "algo": "알고리즘"
   },
   "jobs": [
+    {
+      "id": "n23",
+      "cat": "ai",
+      "title": "AI 개발자 (헬스케어 · 의료 음성인식·LLM)",
+      "company": "비트컴퓨터",
+      "loc": "서울 서초구 · 마감 2026-12-31",
+      "level": "경력 무관(신입 지원 가능) · 학력무관, 졸업 예정자 지원 가능",
+      "deadline": "2026-12-31",
+      "entry": true,
+      "undergrad": true,
+      "desc": "의료 음성인식(STT) 모델 파인튜닝과 진료 음성 구조화 기능 개발, 소형 LLM(sLM)·STT 서빙 환경 구성과 최적화.",
+      "tags": [
+        "LLM",
+        "STT",
+        "vLLM",
+        "헬스케어",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ai-gaebalja-mojib-helseukeeo-yiryo-eumseonginsig-llm-ju-biteukeompyuteo-phrdbjgo",
+      "source": "freehire",
+      "found": "2026-12-27"
+    },
+    {
+      "id": "n24",
+      "cat": "ai",
+      "title": "AI 어플리케이션 개발자 (신입/경력)",
+      "company": "엘핀",
+      "loc": "서울 강서구 · 마감 2027-01-29",
+      "level": "신입 / 경력 1년 이상 · 대졸(4년) 이상, 졸업 예정자 지원 가능",
+      "deadline": "2027-01-29",
+      "entry": true,
+      "undergrad": true,
+      "desc": "영상·이미지·무선신호 연계 AI 모델 개발과 튜닝, AI 활용 서비스 개발과 고도화(백엔드·서버 연동 우대). 2명 모집.",
+      "tags": [
+        "Python",
+        "AI모델",
+        "백엔드연동",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ai-eopeulrikeisyeon-gaebalja-mojib-ju-elpin-lwztvvg5",
+      "source": "freehire",
+      "found": "2026-12-27"
+    },
+    {
+      "id": "n25",
+      "cat": "ai",
+      "title": "인공지능 개발자 (신입/경력, 피지컬 AI)",
+      "company": "와이티",
+      "loc": "대전 유성구 · 마감 2027-01-23",
+      "level": "신입 / 경력 1~5년 · 대졸(4년) 이상, 졸업 예정자 지원 가능",
+      "deadline": "2027-01-23",
+      "opens": "2026-12-24",
+      "entry": true,
+      "undergrad": true,
+      "desc": "NVIDIA Omniverse·Isaac 기반 피지컬 AI와 디지털 트윈 3D 시뮬레이션 개발, 초기 개발 환경 구축과 검증.",
+      "tags": [
+        "피지컬AI",
+        "디지털트윈",
+        "Omniverse",
+        "Isaac",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ingongjineung-sinib-gyeongryeog-gaebalja-caeyong-jeonggyujig-ju-waiti-e4lkkoxf",
+      "source": "freehire",
+      "found": "2026-12-27"
+    },
+    {
+      "id": "n26",
+      "cat": "ai",
+      "title": "AI 솔루션 개발자 (신입/경력, 비전 AI)",
+      "company": "엠엔비젼",
+      "loc": "대구 달서구 · 마감 2027-01-01",
+      "level": "경력 무관(신입 지원 가능) · 대졸(4년) 이상, 대구 지역 대학 졸업자 필수",
+      "deadline": "2027-01-01",
+      "opens": "2026-12-02",
+      "entry": true,
+      "undergrad": true,
+      "desc": "머신비전용 객체 탐지·분할·추적 AI 모델 개발, PyTorch·ONNX 추론 최적화와 임베디드 보드 배포.",
+      "tags": [
+        "비전AI",
+        "PyTorch",
+        "ONNX",
+        "임베디드배포",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ai-solrusyeon-gaebalja-mojib-sinib-gyeongryeog-ju-emenbijyeon-kbjxgg6v",
+      "source": "freehire",
+      "found": "2026-12-27"
+    },
     {
       "id": "n21",
       "cat": "ai",
