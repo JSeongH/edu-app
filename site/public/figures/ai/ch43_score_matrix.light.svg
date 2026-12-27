@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img" aria-labelledby="title desc">
+  <title id="title">사용자와 강의의 점수표에서 상위 두 강의 추천</title>
+  <desc id="desc">기존 사용자 민, 준, 솔, 진과 강의 A부터 E까지의 점수표다. 점수는 사용자 벡터와 강의 벡터의 내적이다. 이미 들은 강의는 빼고 점수가 높은 두 강의를 추천하며 동점이면 알파벳순으로 정한다. 민은 C와 D, 준은 D와 C, 솔은 A와 D, 진은 C와 D를 추천받는다. 다음 선택은 민 C, 준 D, 솔 A로 적중하고, 진은 B를 골라 놓친다. 민과 진은 똑같이 A만 들어 같은 행과 같은 목록을 받는다.</desc>
+  <rect width="700" height="440" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="350" y="34" text-anchor="middle" font-size="19" font-weight="700">점수표에서 들은 강의를 빼고 위 두 강의를 추천한다</text>
+    <text x="350" y="60" text-anchor="middle" font-size="15" fill="#718096">점수 = 사용자 벡터와 강의 벡터의 내적 · 사용자 벡터 = 들은 강의 벡터의 평균</text>
+    <text x="136" y="102" text-anchor="middle" font-size="16" font-weight="700">A</text>
+    <text x="136" y="123" text-anchor="middle" font-size="15" fill="#718096">(3, 0)</text>
+    <text x="208" y="102" text-anchor="middle" font-size="16" font-weight="700">B</text>
+    <text x="208" y="123" text-anchor="middle" font-size="15" fill="#718096">(0, 3)</text>
+    <text x="280" y="102" text-anchor="middle" font-size="16" font-weight="700">C</text>
+    <text x="280" y="123" text-anchor="middle" font-size="15" fill="#718096">(2, 1)</text>
+    <text x="352" y="102" text-anchor="middle" font-size="16" font-weight="700">D</text>
+    <text x="352" y="123" text-anchor="middle" font-size="15" fill="#718096">(1, 2)</text>
+    <text x="424" y="102" text-anchor="middle" font-size="16" font-weight="700">E</text>
+    <text x="424" y="123" text-anchor="middle" font-size="15" fill="#718096">(1, 1)</text>
+    <text x="516" y="112" text-anchor="middle" font-size="15" fill="#718096">추천 2개</text>
+    <text x="626" y="112" text-anchor="middle" font-size="15" fill="#718096">다음 선택</text>
+    <text x="56" y="154" text-anchor="middle" font-size="16" font-weight="700">민</text>
+    <text x="56" y="175" text-anchor="middle" font-size="15" fill="#718096">(3, 0)</text>
+    <rect x="103" y="135" width="66" height="46" rx="6" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+    <text x="136" y="156" text-anchor="middle" font-size="16" fill="#718096">9</text>
+    <text x="136" y="175" text-anchor="middle" font-size="15" fill="#718096">들음</text>
+    <rect x="175" y="135" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="208" y="164" text-anchor="middle" font-size="17" fill="#1f2d3a">0</text>
+    <rect x="247" y="135" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="280" y="164" text-anchor="middle" font-size="17" fill="#1f2d3a">6</text>
+    <rect x="319" y="135" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="352" y="164" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <rect x="391" y="135" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="424" y="164" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <text x="516" y="164" text-anchor="middle" font-size="16">C, D</text>
+    <rect x="572" y="138" width="108" height="40" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="626" y="164" text-anchor="middle" font-size="16">C · 적중</text>
+    <text x="56" y="206" text-anchor="middle" font-size="16" font-weight="700">준</text>
+    <text x="56" y="227" text-anchor="middle" font-size="15" fill="#718096">(0, 3)</text>
+    <rect x="103" y="187" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="136" y="216" text-anchor="middle" font-size="17" fill="#1f2d3a">0</text>
+    <rect x="175" y="187" width="66" height="46" rx="6" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+    <text x="208" y="208" text-anchor="middle" font-size="16" fill="#718096">9</text>
+    <text x="208" y="227" text-anchor="middle" font-size="15" fill="#718096">들음</text>
+    <rect x="247" y="187" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="280" y="216" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <rect x="319" y="187" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="352" y="216" text-anchor="middle" font-size="17" fill="#1f2d3a">6</text>
+    <rect x="391" y="187" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="424" y="216" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <text x="516" y="216" text-anchor="middle" font-size="16">D, C</text>
+    <rect x="572" y="190" width="108" height="40" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="626" y="216" text-anchor="middle" font-size="16">D · 적중</text>
+    <text x="56" y="258" text-anchor="middle" font-size="16" font-weight="700">솔</text>
+    <text x="56" y="279" text-anchor="middle" font-size="15" fill="#718096">(2, 1)</text>
+    <rect x="103" y="239" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="136" y="268" text-anchor="middle" font-size="17" fill="#1f2d3a">6</text>
+    <rect x="175" y="239" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="208" y="268" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <rect x="247" y="239" width="66" height="46" rx="6" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+    <text x="280" y="260" text-anchor="middle" font-size="16" fill="#718096">5</text>
+    <text x="280" y="279" text-anchor="middle" font-size="15" fill="#718096">들음</text>
+    <rect x="319" y="239" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="352" y="268" text-anchor="middle" font-size="17" fill="#1f2d3a">4</text>
+    <rect x="391" y="239" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="424" y="268" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <text x="516" y="268" text-anchor="middle" font-size="16">A, D</text>
+    <rect x="572" y="242" width="108" height="40" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="626" y="268" text-anchor="middle" font-size="16">A · 적중</text>
+    <text x="56" y="310" text-anchor="middle" font-size="16" font-weight="700">진</text>
+    <text x="56" y="331" text-anchor="middle" font-size="15" fill="#718096">(3, 0)</text>
+    <rect x="103" y="291" width="66" height="46" rx="6" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+    <text x="136" y="312" text-anchor="middle" font-size="16" fill="#718096">9</text>
+    <text x="136" y="331" text-anchor="middle" font-size="15" fill="#718096">들음</text>
+    <rect x="175" y="291" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="208" y="320" text-anchor="middle" font-size="17" fill="#1f2d3a">0</text>
+    <rect x="247" y="291" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="280" y="320" text-anchor="middle" font-size="17" fill="#1f2d3a">6</text>
+    <rect x="319" y="291" width="66" height="46" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="352" y="320" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <rect x="391" y="291" width="66" height="46" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="424" y="320" text-anchor="middle" font-size="17" fill="#1f2d3a">3</text>
+    <text x="516" y="320" text-anchor="middle" font-size="16">C, D</text>
+    <rect x="572" y="294" width="108" height="40" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="626" y="320" text-anchor="middle" font-size="16">B · 놓침</text>
+    <text x="350" y="370" text-anchor="middle" font-size="15">들음 칸은 후보에서 빼고 파랑 칸 두 개를 추천한다 · 동점이면 알파벳순</text>
+    <text x="350" y="398" text-anchor="middle" font-size="16" font-weight="700">민과 진은 기록이 같아 같은 목록을 받고, 진의 다음 선택 B는 놓친다</text>
+    <text x="350" y="426" text-anchor="middle" font-size="15" fill="#718096">기록이 없는 신규 사용자에게는 인기순 A, B를 보여 준다</text>
+  </g>
+</svg>

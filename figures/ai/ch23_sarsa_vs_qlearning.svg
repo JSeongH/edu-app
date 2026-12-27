@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="title desc">
+  <title id="title">같은 전이에서 갈라지는 SARSA와 Q-learning의 목표값</title>
+  <desc id="desc">S에서 좁은 길을 골라 보상 0을 받고 N에 왔다. 지금 Q(S, 좁은 길)은 2, Q(N, 0)은 6, Q(N, 1)은 -14이고 탐험으로 다음 행동 1이 뽑혔다. SARSA는 실제 다음 행동의 값 -14를 읽어 목표가 -14가 되고 Q(S, 좁은 길)은 2 + 0.25×(-16) = -2가 된다. Q-learning은 가장 큰 값 6을 읽어 목표가 6이 되고 Q(S, 좁은 길)은 2 + 0.25×4 = 3이 된다.</desc>
+  <rect width="680" height="370" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">같은 전이, 다른 목표값 · SARSA와 Q-learning</text>
+    <rect x="24" y="60" width="180" height="70" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="114" y="88" text-anchor="middle" font-size="17" font-weight="700">S</text>
+    <text x="114" y="114" text-anchor="middle" font-size="15">Q(S, 좁은 길) = 2</text>
+    <path d="M204 95 H288" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M296 95 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <text x="250" y="86" text-anchor="middle" font-size="15">좁은 길</text>
+    <text x="250" y="116" text-anchor="middle" font-size="15">r = 0</text>
+    <rect x="300" y="50" width="220" height="90" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="410" y="76" text-anchor="middle" font-size="17" font-weight="700">N</text>
+    <text x="410" y="101" text-anchor="middle" font-size="15">Q(N, 0) = 6 정확히 배송</text>
+    <text x="410" y="125" text-anchor="middle" font-size="15">Q(N, 1) = −14 오배송</text>
+    <rect x="540" y="50" width="120" height="90" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="600" y="76" text-anchor="middle" font-size="16" font-weight="700">a′ = 1</text>
+    <text x="600" y="101" text-anchor="middle" font-size="15">탐험으로</text>
+    <text x="600" y="125" text-anchor="middle" font-size="15">뽑힌 다음 행동</text>
+    <path d="M360 140 L210 174" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M202 176 l12 -8 l2 11 z" fill="#c53030"/>
+    <path d="M460 140 L490 172" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M496 179 l-3 -12 l-8 7 z" fill="#2b6cb0"/>
+    <rect x="24" y="182" width="310" height="128" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="179" y="210" text-anchor="middle" font-size="16" font-weight="700">SARSA · 실제 다음 행동 a′</text>
+    <text x="40" y="238" font-size="15">읽는 값 Q(N, 1) = −14</text>
+    <text x="40" y="263" font-size="15">목표 y = 0 + 1 × (−14) = −14</text>
+    <text x="40" y="290" font-size="15" font-weight="700">Q(S, 좁은 길) = 2 + 0.25×(−16) = −2</text>
+    <rect x="346" y="182" width="310" height="128" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="501" y="210" text-anchor="middle" font-size="16" font-weight="700">Q-learning · 가장 큰 Q</text>
+    <text x="362" y="238" font-size="15">읽는 값 max Q(N, ·) = 6</text>
+    <text x="362" y="263" font-size="15">목표 y = 0 + 1 × 6 = 6</text>
+    <text x="362" y="290" font-size="15" font-weight="700">Q(S, 좁은 길) = 2 + 0.25×4 = 3</text>
+    <text x="340" y="345" text-anchor="middle" font-size="15" fill="#718096">학습률 α = 0.25, 할인율 γ = 1. 실제 선택이 최댓값 행동이면 두 목표는 같다.</text>
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 396" role="img" aria-labelledby="title desc">
+  <title id="title">파이프와 리다이렉션으로 흐르는 명령 결과</title>
+  <desc id="desc">ls | grep -F '.txt'에서 ls의 표준 출력은 파이프를 지나 grep의 표준 입력이 되고, grep의 표준 출력 blank.txt, memo.txt, todo.txt가 화면에 나온다. 표준 오류는 파이프로 가지 않고 바로 화면에 나온다. 리다이렉션에서 printf '%s\n' '오늘 할 일' &gt; todo.txt는 파일에 새로 쓰거나 덮어쓰고, printf '%s\n' '문서 읽기' &gt;&gt; todo.txt는 파일 끝에 덧붙인다.</desc>
+  <rect width="680" height="396" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="38" font-size="19" font-weight="700">명령 결과가 흐르는 길</text>
+
+    <text x="24" y="68" font-size="16" font-weight="700">파이프: 앞 명령의 출력이 다음 명령의 입력이 된다</text>
+    <rect x="24" y="84" width="76" height="48" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="62" y="114" text-anchor="middle" font-size="17" font-family="ui-monospace, Menlo, Consolas, monospace">ls</text>
+    <path d="M102 108 H216" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M227 108 l-12 -7 v14 z" fill="#63b3ed"/>
+    <circle cx="163" cy="108" r="14" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="163" y="115" text-anchor="middle" font-size="19" font-weight="700" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">|</text>
+    <text x="163" y="142" text-anchor="middle" font-size="15" fill="#63b3ed">출력 → 입력</text>
+    <rect x="230" y="84" width="180" height="48" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="320" y="114" text-anchor="middle" font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace">grep -F '.txt'</text>
+    <path d="M412 108 H436" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+    <path d="M447 108 l-11 -7 v14 z" fill="#e2e8f0"/>
+    <rect x="450" y="76" width="206" height="104" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="466" y="98" font-size="15" font-weight="700">화면</text>
+    <g font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="520" y="98">blank.txt</text>
+      <text x="520" y="122">memo.txt</text>
+      <text x="520" y="146">todo.txt</text>
+    </g>
+    <path d="M62 134 V200 H553 V192" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="7 5"/>
+    <path d="M553 182 l-6 11 h12 z" fill="#fc8181"/>
+    <text x="300" y="222" text-anchor="middle" font-size="15" fill="#fc8181">표준 오류는 파이프로 가지 않고 바로 화면에 나온다</text>
+
+    <text x="24" y="264" font-size="16" font-weight="700">리다이렉션: 표준 출력을 파일로 보낸다</text>
+    <g font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <rect x="24" y="276" width="270" height="40" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="38" y="301">printf '%s\n' '오늘 할 일'</text>
+      <rect x="24" y="332" width="270" height="40" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="38" y="357">printf '%s\n' '문서 읽기'</text>
+    </g>
+    <path d="M296 296 H436" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+    <path d="M447 296 l-11 -7 v14 z" fill="#e2e8f0"/>
+    <path d="M296 352 H436" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M447 352 l-11 -7 v14 z" fill="#63b3ed"/>
+    <text x="306" y="284" font-size="16" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;</text>
+    <text x="322" y="284" font-size="15">덮어쓰기</text>
+    <text x="306" y="340" font-size="16" font-weight="700" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;&gt;</text>
+    <text x="332" y="340" font-size="15" fill="#63b3ed">끝에 덧붙이기</text>
+    <rect x="450" y="244" width="206" height="136" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="466" y="268" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">todo.txt</text>
+    <path d="M450 278 H656" fill="none" stroke="#a0aec0" stroke-width="1"/>
+    <text x="466" y="301" font-size="16">오늘 할 일</text>
+    <path d="M462 324 H644" fill="none" stroke="#a0aec0" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="466" y="357" font-size="16">문서 읽기</text>
+  </g>
+</svg>

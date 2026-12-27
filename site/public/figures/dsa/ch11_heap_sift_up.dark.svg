@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">최소 힙의 배열과 트리 대응, 위로 올리기</title>
+  <desc id="desc">최소 힙 배열 [3, 7, 5]에 2를 넣는다. 2는 마지막 칸인 인덱스 3에 들어가며, 트리에서는 인덱스 1인 7의 왼쪽 자식이다. 부모 인덱스는 (i - 1) / 2로 구한다. 2가 부모 7보다 작으므로 위로 올라가 인덱스 1이 되고, 다시 루트의 3보다 작으므로 인덱스 0까지 올라간다. 결과 배열은 [2, 3, 5, 7]이고 모든 부모가 자식보다 작거나 같다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">최소 힙: 배열 칸 i의 부모는 (i - 1) / 2</text>
+    <text x="20" y="66" font-size="16" font-weight="700">push(2): 마지막 칸에 두고 올린다</text>
+    <text x="400" y="66" font-size="16" font-weight="700">결과: 루트가 최솟값 2</text>
+    <path d="M200 110 L130 190" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M200 110 L270 190" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M130 190 L90 270" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M510 110 L440 190" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M510 110 L580 190" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M440 190 L400 270" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M86 237 L100 209" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M105 201 L94 209 L105 214 z" fill="#63b3ed"/>
+    <text x="62" y="230" text-anchor="middle" font-size="17" fill="#63b3ed">①</text>
+    <path d="M135 157 L167 121" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M173 114 L160 119 L169 127 z" fill="#63b3ed"/>
+    <text x="126" y="138" text-anchor="middle" font-size="17" fill="#63b3ed">②</text>
+    <circle cx="200" cy="110" r="22" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="200" y="117" text-anchor="middle" font-size="19">3</text>
+    <circle cx="130" cy="190" r="22" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="130" y="197" text-anchor="middle" font-size="19">7</text>
+    <circle cx="270" cy="190" r="22" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="270" y="197" text-anchor="middle" font-size="19">5</text>
+    <circle cx="90" cy="270" r="22" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="90" y="277" text-anchor="middle" font-size="19">2</text>
+    <circle cx="510" cy="110" r="22" fill="#1c4532" stroke="#68d391" stroke-width="2.5"/>
+    <text x="510" y="117" text-anchor="middle" font-size="19">2</text>
+    <circle cx="440" cy="190" r="22" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="440" y="197" text-anchor="middle" font-size="19">3</text>
+    <circle cx="580" cy="190" r="22" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="580" y="197" text-anchor="middle" font-size="19">5</text>
+    <circle cx="400" cy="270" r="22" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="400" y="277" text-anchor="middle" font-size="19">7</text>
+    <text x="150" y="262" font-size="15" fill="#63b3ed">① 2 &lt; 7: 7이 칸 3으로</text>
+    <text x="150" y="284" font-size="15" fill="#63b3ed">② 2 &lt; 3: 3이 칸 1로</text>
+    <path d="M336 190 H356" fill="none" stroke="#a0aec0" stroke-width="3"/><path d="M366 190 l-11 -7 v14 z" fill="#a0aec0"/>
+    <rect x="96" y="318" width="52" height="38" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="122" y="344" text-anchor="middle" font-size="18">3</text>
+    <text x="122" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[0]</text>
+    <rect x="148" y="318" width="52" height="38" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="174" y="344" text-anchor="middle" font-size="18">7</text>
+    <text x="174" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[1]</text>
+    <rect x="200" y="318" width="52" height="38" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="226" y="344" text-anchor="middle" font-size="18">5</text>
+    <text x="226" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[2]</text>
+    <rect x="252" y="318" width="52" height="38" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="278" y="344" text-anchor="middle" font-size="18">2</text>
+    <text x="278" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[3]</text>
+    <rect x="406" y="318" width="52" height="38" fill="#1c4532" stroke="#68d391" stroke-width="2.5"/>
+    <text x="432" y="344" text-anchor="middle" font-size="18">2</text>
+    <text x="432" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[0]</text>
+    <rect x="458" y="318" width="52" height="38" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="484" y="344" text-anchor="middle" font-size="18">3</text>
+    <text x="484" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[1]</text>
+    <rect x="510" y="318" width="52" height="38" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="536" y="344" text-anchor="middle" font-size="18">5</text>
+    <text x="536" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[2]</text>
+    <rect x="562" y="318" width="52" height="38" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="588" y="344" text-anchor="middle" font-size="18">7</text>
+    <text x="588" y="376" text-anchor="middle" font-size="15" fill="#a0aec0">[3]</text>
+    <text x="20" y="342" font-size="15" fill="#a0aec0">배열</text>
+    <text x="20" y="404" font-size="15">부모 칸은 (3 - 1) / 2 = 1, (1 - 1) / 2 = 0. 높이만큼만 올라가므로 push는 O(log n)이다.</text>
+  </g>
+</svg>

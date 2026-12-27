@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 384" role="img" aria-labelledby="title desc">
+  <title id="title">분리 조건과 혼입 조건의 훈련 자료와 손실</title>
+  <desc id="desc">분리 조건은 기본 묶음 4건과 다른 묶음 4건으로, 혼입 조건은 기본 묶음 4건과 공백을 더 넣은 평가 E의 복사본 4건으로 학습한다. 160회 갱신 뒤 훈련 손실은 둘 다 0.4308이다. 평가 E 손실은 분리 2.3071, 혼입 0.4308이고, 두 모델이 처음 보는 추가 확인 H 손실은 둘 다 2.3071이다. 공백을 맞추는 정제 뒤 비교하면 혼입 조건의 훈련 자료에서 E의 네 건이 모두 발견된다.</desc>
+  <rect width="680" height="384" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="340" y="38" text-anchor="middle" font-size="19" font-weight="700">시험지 복사본이 훈련에 섞이면 E 손실만 낮아진다</text>
+    <text x="231" y="78" text-anchor="middle" font-size="16" font-weight="700">훈련 자료 8건</text>
+    <text x="512" y="78" text-anchor="middle" font-size="16" font-weight="700">160회 갱신 뒤 손실</text>
+    <g font-size="15" fill="#a0aec0" text-anchor="middle">
+      <text x="422" y="100">훈련</text><text x="512" y="100">평가 E</text><text x="602" y="100">추가 확인 H</text>
+    </g>
+    <rect x="24" y="110" width="62" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="55" y="144" text-anchor="middle" font-size="16" font-weight="700">분리</text>
+    <rect x="96" y="110" width="130" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="161" y="134" text-anchor="middle" font-size="15">기본 묶음</text><text x="161" y="155" text-anchor="middle" font-size="15">4건</text>
+    <rect x="236" y="110" width="130" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="301" y="134" text-anchor="middle" font-size="15">다른 묶음</text><text x="301" y="155" text-anchor="middle" font-size="15">4건</text>
+    <rect x="24" y="180" width="62" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="55" y="214" text-anchor="middle" font-size="16" font-weight="700">혼입</text>
+    <rect x="96" y="180" width="130" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="161" y="204" text-anchor="middle" font-size="15">기본 묶음</text><text x="161" y="225" text-anchor="middle" font-size="15">4건</text>
+    <rect x="236" y="180" width="130" height="56" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="301" y="204" text-anchor="middle" font-size="15">E 복사본 4건</text><text x="301" y="225" text-anchor="middle" font-size="15">(공백만 더함)</text>
+    <g font-size="16" text-anchor="middle">
+      <rect x="380" y="110" width="84" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/><text x="422" y="144">0.4308</text>
+      <rect x="470" y="110" width="84" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/><text x="512" y="144">2.3071</text>
+      <rect x="560" y="110" width="84" height="56" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/><text x="602" y="144">2.3071</text>
+      <rect x="380" y="180" width="84" height="56" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/><text x="422" y="214">0.4308</text>
+      <rect x="470" y="180" width="84" height="56" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/><text x="512" y="214">0.4308</text>
+      <rect x="560" y="180" width="84" height="56" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/><text x="602" y="214">2.3071</text>
+    </g>
+    <rect x="24" y="258" width="620" height="66" rx="10" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="40" y="285" font-size="15">정제 검사: 앞뒤 공백을 없애고 단어 사이를 한 칸으로 맞춘 뒤 비교한다</text>
+    <text x="40" y="310" font-size="15">→ 혼입 조건의 훈련 자료에서 평가 E의 네 건이 모두 발견된다</text>
+    <text x="340" y="358" text-anchor="middle" font-size="16" font-weight="700">두 모델이 처음 보는 H에서는 손실이 2.3071로 같다</text>
+  </g>
+</svg>

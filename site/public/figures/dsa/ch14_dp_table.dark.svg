@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="title desc">
+  <title id="title">계단 오르기 문제의 동적 계획법 표 채우기</title>
+  <desc id="desc">한 번에 1칸 또는 2칸씩 올라 i번째 칸에 도착하는 방법 수를 ways[i]에 적는다. 초기값은 ways[1] = 1, ways[2] = 2다. i를 3부터 늘리며 ways[i] = ways[i - 1] + ways[i - 2]로 채우면 ways[3] = 3, ways[4] = 5, ways[5] = 8이다. ways[5]는 이미 채운 ways[4]의 5와 ways[3]의 3을 더해 8이 된다.</desc>
+  <rect width="680" height="340" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">동적 계획법: 작은 칸의 답으로 다음 칸을 채운다</text>
+    <text x="20" y="58" font-size="15" fill="#a0aec0">계단을 1칸 또는 2칸씩 오른다. ways[i]는 i번째 칸에 도착하는 방법 수다.</text>
+    <text x="180" y="94" font-size="15" fill="#a0aec0">채우는 순서: i = 3, 4, 5</text>
+    <path d="M370 89 H568" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M578 89 l-10 -5 v10 z" fill="#a0aec0"/>
+    <text x="164" y="130" text-anchor="end" font-size="16" font-weight="700">i</text>
+    <text x="164" y="173" text-anchor="end" font-size="16" font-weight="700">ways[i]</text>
+    <rect x="180" y="104" width="80" height="40" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="220" y="130" text-anchor="middle" font-size="16" fill="#a0aec0">1</text>
+    <rect x="180" y="144" width="80" height="46" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="220" y="174" text-anchor="middle" font-size="19">1</text>
+    <rect x="260" y="104" width="80" height="40" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="300" y="130" text-anchor="middle" font-size="16" fill="#a0aec0">2</text>
+    <rect x="260" y="144" width="80" height="46" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="300" y="174" text-anchor="middle" font-size="19">2</text>
+    <rect x="340" y="104" width="80" height="40" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="380" y="130" text-anchor="middle" font-size="16" fill="#a0aec0">3</text>
+    <rect x="340" y="144" width="80" height="46" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="380" y="174" text-anchor="middle" font-size="19">3</text>
+    <rect x="420" y="104" width="80" height="40" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="460" y="130" text-anchor="middle" font-size="16" fill="#a0aec0">4</text>
+    <rect x="420" y="144" width="80" height="46" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="460" y="174" text-anchor="middle" font-size="19">5</text>
+    <rect x="500" y="104" width="80" height="40" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="540" y="130" text-anchor="middle" font-size="16" fill="#a0aec0">5</text>
+    <rect x="500" y="144" width="80" height="46" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="540" y="174" text-anchor="middle" font-size="19">8</text>
+    <path d="M380 192 C390 238 520 238 532 198" fill="none" stroke="#63b3ed" stroke-width="2.5"/><path d="M534 191 l-9 9 l12 3 z" fill="#63b3ed"/>
+    <path d="M460 192 C466 218 524 218 538 200" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="20" y="266" font-size="17" fill="#63b3ed"><tspan font-weight="700">ways[5]</tspan> = ways[4] + ways[3] = 5 + 3 = 8</text>
+    <text x="20" y="290" font-size="15" fill="#a0aec0">마지막에 1칸 올랐거나(4번 칸에서) 2칸 올랐다(3번 칸에서). 두 경우는 겹치지 않는다.</text>
+    <rect x="20" y="306" width="18" height="18" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="46" y="321" font-size="15">초기값 ways[1], ways[2]</text>
+    <rect x="250" y="306" width="18" height="18" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="276" y="321" font-size="15">이미 채운 칸</text>
+    <rect x="400" y="306" width="18" height="18" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="426" y="321" font-size="15">지금 채우는 칸</text>
+  </g>
+</svg>

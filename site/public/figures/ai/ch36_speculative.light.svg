@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">추측 디코딩에서 초안을 검사하는 과정</title>
+  <desc id="desc">시작 문맥이 00일 때 초안 모델인 학생은 문맥 00, 01, 10에서 차례로 1, 0, 1을 제안한다. 목표 모델인 교사는 같은 위치에서 1, 0, 0을 고르고, 초안 뒤 다음 위치의 예측 0도 함께 낸다. 처음 두 토큰은 일치해 받아들이고, 세 번째는 교사의 0으로 바꾼다. 처음 어긋난 위치 뒤의 예측은 버리므로 출력은 1, 0, 0이다.</desc>
+  <rect width="680" height="410" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="38" text-anchor="middle" font-size="19" font-weight="700">추측 디코딩: 학생이 초안을 내고 교사가 검사한다</text>
+    <text x="340" y="64" text-anchor="middle" font-size="15" fill="#718096">시작 문맥 00 · 두 모델 모두 확률이 가장 높은 토큰을 고른다</text>
+    <g font-size="15" fill="#718096" text-anchor="middle">
+      <text x="290" y="98">문맥 00</text><text x="380" y="98">문맥 01</text><text x="470" y="98">문맥 10</text>
+    </g>
+    <text x="24" y="124" font-size="16" font-weight="700">초안 모델 (학생)</text>
+    <text x="24" y="146" font-size="15" fill="#718096">세 토큰을 제안</text>
+    <g font-size="18" text-anchor="middle">
+      <rect x="255" y="106" width="70" height="44" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.5"/><text x="290" y="135">1</text>
+      <rect x="345" y="106" width="70" height="44" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.5"/><text x="380" y="135">0</text>
+      <rect x="435" y="106" width="70" height="44" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.5"/><text x="470" y="135">1</text>
+    </g>
+    <g font-size="15" text-anchor="middle">
+      <text x="290" y="174" fill="#2f855a">일치</text><text x="380" y="174" fill="#2f855a">일치</text><text x="470" y="174" fill="#c53030">다름</text>
+    </g>
+    <text x="24" y="206" font-size="16" font-weight="700">목표 모델 (교사)</text>
+    <text x="24" y="228" font-size="15" fill="#718096">위치마다 고른 토큰</text>
+    <g font-size="18" text-anchor="middle">
+      <rect x="255" y="188" width="70" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/><text x="290" y="217">1</text>
+      <rect x="345" y="188" width="70" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/><text x="380" y="217">0</text>
+      <rect x="435" y="188" width="70" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/><text x="470" y="217">0</text>
+      <rect x="525" y="188" width="70" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/><text x="560" y="217">0</text>
+    </g>
+    <text x="560" y="252" text-anchor="middle" font-size="15" fill="#718096">초안 뒤 다음</text>
+    <text x="24" y="290" font-size="16" font-weight="700">받아들인 출력</text>
+    <g font-size="18" text-anchor="middle">
+      <rect x="255" y="268" width="70" height="44" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/><text x="290" y="297">1</text>
+      <rect x="345" y="268" width="70" height="44" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/><text x="380" y="297">0</text>
+      <rect x="435" y="268" width="70" height="44" rx="8" fill="#c6f6d5" stroke="#2b6cb0" stroke-width="3"/><text x="470" y="297">0</text>
+      <rect x="525" y="268" width="70" height="44" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2" stroke-dasharray="6 4"/><text x="560" y="296" font-size="16">버림</text>
+    </g>
+    <text x="470" y="332" text-anchor="middle" font-size="15" fill="#2b6cb0">교사 것으로 교체</text>
+    <text x="340" y="364" text-anchor="middle" font-size="15">처음 어긋난 위치에서 교사의 토큰으로 바꾸고, 그 뒤의 예측은 버린다</text>
+    <text x="340" y="390" text-anchor="middle" font-size="15" fill="#718096">초안이 모두 맞으면 교사의 다음 토큰까지 하나 더 받는다</text>
+  </g>
+</svg>

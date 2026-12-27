@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 452" role="img" aria-labelledby="title desc">
+  <title id="title">되돌리기 명령이 바꾸는 곳</title>
+  <desc id="desc">git restore --staged README.md는 스테이징 선택만 취소하고 수정은 작업 트리에 남긴다. git restore README.md는 작업 트리 편집을 버리고 스테이징 영역의 내용으로 돌아간다. 이미 만든 커밋 Add wrong sentence를 취소할 때 git revert --no-edit HEAD는 기존 커밋을 그대로 두고 반대 변경을 담은 새 커밋 Revert "Add wrong sentence"를 더한다. git reset HEAD~1은 브랜치를 부모 커밋으로 옮겨 Add wrong sentence를 브랜치에서 빼며, 아직 push하지 않은 내 커밋에만 쓴다. --soft는 변경을 스테이징 영역에, --mixed는 작업 트리에 남기고, --hard는 변경까지 버린다.</desc>
+  <rect width="680" height="452" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">되돌리기 명령이 바꾸는 곳</text>
+
+    <rect x="24" y="56" width="160" height="134" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="104" y="86" text-anchor="middle" font-size="16" font-weight="700">작업 트리</text>
+    <rect x="40" y="112" width="128" height="32" rx="7" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="104" y="133" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">README.md</text>
+    <text x="104" y="172" text-anchor="middle" font-size="15" fill="#a0aec0">편집한 내용</text>
+
+    <rect x="496" y="56" width="160" height="134" rx="12" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="576" y="86" text-anchor="middle" font-size="16" font-weight="700">스테이징 영역</text>
+    <rect x="512" y="112" width="128" height="32" rx="7" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="576" y="133" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">README.md</text>
+    <text x="576" y="172" text-anchor="middle" font-size="15" fill="#a0aec0">고른 변경</text>
+
+    <text x="340" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">git restore --staged README.md</text>
+    <path d="M494 100 H200" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M188 100 l12 -7 v14 z" fill="#63b3ed"/>
+    <text x="340" y="122" text-anchor="middle" font-size="15" fill="#63b3ed">스테이징 선택만 취소 · 수정은 남는다</text>
+
+    <text x="340" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#fc8181" font-family="ui-monospace, Menlo, Consolas, monospace">git restore README.md</text>
+    <path d="M494 160 H200" fill="none" stroke="#fc8181" stroke-width="3"/>
+    <path d="M188 160 l12 -7 v14 z" fill="#fc8181"/>
+    <text x="340" y="182" text-anchor="middle" font-size="15" fill="#fc8181">작업 트리 편집을 버린다</text>
+
+    <path d="M24 206 H656" fill="none" stroke="#2d3748" stroke-width="2"/>
+    <text x="24" y="232" font-size="16" font-weight="700">이미 만든 커밋 Add wrong sentence를 취소할 때</text>
+
+    <text x="24" y="260" font-size="15" font-weight="700" fill="#68d391" font-family="ui-monospace, Menlo, Consolas, monospace">git revert --no-edit HEAD</text>
+    <text x="270" y="260" font-size="15">반대 변경을 담은 새 커밋 · 공유한 커밋에 쓴다</text>
+    <path d="M60 288 H440" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+    <circle cx="60" cy="288" r="12" fill="#17181c" stroke="#e2e8f0" stroke-width="2.5"/>
+    <circle cx="220" cy="288" r="12" fill="#17181c" stroke="#e2e8f0" stroke-width="2.5"/>
+    <circle cx="440" cy="288" r="12" fill="#1c4532" stroke="#68d391" stroke-width="2.5"/>
+    <rect x="466" y="276" width="58" height="24" rx="6" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="495" y="293" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">main</text>
+    <path d="M454 288 H466" fill="none" stroke="#63b3ed" stroke-width="2"/>
+    <text x="60" y="318" text-anchor="middle" font-size="15" fill="#a0aec0">이전 커밋</text>
+    <text x="220" y="318" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">Add wrong sentence</text>
+    <text x="440" y="318" text-anchor="middle" font-size="15" fill="#68d391" font-family="ui-monospace, Menlo, Consolas, monospace">Revert "Add wrong sentence"</text>
+
+    <text x="24" y="352" font-size="15" font-weight="700" fill="#fc8181" font-family="ui-monospace, Menlo, Consolas, monospace">git reset HEAD~1</text>
+    <text x="180" y="352" font-size="15">브랜치를 부모 커밋으로 옮긴다 · push 전 내 커밋에만</text>
+    <path d="M60 380 H220" fill="none" stroke="#a0aec0" stroke-width="2.5" stroke-dasharray="6 5"/>
+    <circle cx="60" cy="380" r="12" fill="#17181c" stroke="#e2e8f0" stroke-width="2.5"/>
+    <circle cx="220" cy="380" r="12" fill="#17181c" stroke="#a0aec0" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <rect x="86" y="368" width="58" height="24" rx="6" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="115" y="385" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">main</text>
+    <text x="60" y="410" text-anchor="middle" font-size="15" fill="#a0aec0" font-family="ui-monospace, Menlo, Consolas, monospace">HEAD~1</text>
+    <text x="220" y="410" text-anchor="middle" font-size="15" fill="#a0aec0">브랜치에서 빠진 커밋</text>
+    <text x="24" y="438" font-size="15" fill="#a0aec0">--soft는 변경을 스테이징 영역에, --mixed는 작업 트리에 남기고, --hard는 버린다</text>
+  </g>
+</svg>

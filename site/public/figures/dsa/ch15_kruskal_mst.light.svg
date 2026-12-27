@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 432" role="img" aria-labelledby="title desc">
+  <title id="title">크루스칼 알고리즘이 유니온 파인드로 최소 신장 트리 간선을 고르는 과정</title>
+  <desc id="desc">정점 5개, 간선 7개의 그래프다. 간선은 0—1 가중치 4, 0—2 가중치 3, 1—2 가중치 1, 1—3 가중치 2, 2—3 가중치 4, 3—4 가중치 2, 2—4 가중치 5다. 가중치 순으로 1—2, 1—3, 3—4, 0—2를 차례로 본다. 네 간선 모두 두 끝의 대표가 달라 고르고 묶음을 합친다. 묶음은 {1, 2}, {1, 2, 3}, {1, 2, 3, 4}, {0, 1, 2, 3, 4}로 커진다. 간선이 V - 1 = 4개가 되어 멈추므로 0—1, 2—3, 2—4는 보지 않는다. 0—1을 봤다면 0과 1의 대표가 같아 사이클이 생기므로 건너뛰었을 것이다. 총 가중치는 8이다.</desc>
+  <rect width="680" height="432" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="34" font-size="19" font-weight="700">크루스칼: 가벼운 간선부터, 대표가 다를 때만 고른다</text>
+    <path d="M60 214 L170 124" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M60 214 L170 304" fill="none" stroke="#2f855a" stroke-width="5"/>
+    <path d="M170 124 L170 304" fill="none" stroke="#2f855a" stroke-width="5"/>
+    <path d="M170 124 L290 124" fill="none" stroke="#2f855a" stroke-width="5"/>
+    <path d="M170 304 L290 124" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M290 124 L290 304" fill="none" stroke="#2f855a" stroke-width="5"/>
+    <path d="M170 304 L290 304" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="104" y="160" text-anchor="end" font-size="17" font-weight="700" fill="#718096">4</text>
+    <text x="104" y="278" text-anchor="end" font-size="17" font-weight="700" fill="#2f855a">3</text>
+    <text x="158" y="219" text-anchor="end" font-size="17" font-weight="700" fill="#2f855a">1</text>
+    <text x="230" y="114" text-anchor="middle" font-size="17" font-weight="700" fill="#2f855a">2</text>
+    <text x="244" y="232" font-size="17" font-weight="700" fill="#718096">4</text>
+    <text x="304" y="219" font-size="17" font-weight="700" fill="#2f855a">2</text>
+    <text x="230" y="328" text-anchor="middle" font-size="17" font-weight="700" fill="#718096">5</text>
+    <circle cx="60" cy="214" r="22" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="60" y="221" text-anchor="middle" font-size="19">0</text>
+    <circle cx="170" cy="124" r="22" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="170" y="131" text-anchor="middle" font-size="19">1</text>
+    <circle cx="170" cy="304" r="22" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="170" y="311" text-anchor="middle" font-size="19">2</text>
+    <circle cx="290" cy="124" r="22" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="290" y="131" text-anchor="middle" font-size="19">3</text>
+    <circle cx="290" cy="304" r="22" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="290" y="311" text-anchor="middle" font-size="19">4</text>
+    <text x="20" y="364" font-size="16" font-weight="700" fill="#2f855a">total=8 edges=4</text>
+    <text x="352" y="70" font-size="16" font-weight="700">정렬된 간선을 앞에서부터 본다</text>
+    <g font-size="15" fill="#718096"><text x="364" y="100">간선(w)</text><text x="446" y="100">판정</text><text x="530" y="100">합친 뒤 묶음</text></g>
+    <rect x="352" y="110" width="312" height="30" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="364" y="131" font-size="16">1—2 (1)</text>
+    <text x="446" y="131" font-size="16" fill="#2f855a">고름</text>
+    <text x="530" y="131" font-size="16">{1, 2}</text>
+    <rect x="352" y="144" width="312" height="30" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="364" y="165" font-size="16">1—3 (2)</text>
+    <text x="446" y="165" font-size="16" fill="#2f855a">고름</text>
+    <text x="530" y="165" font-size="16">{1, 2, 3}</text>
+    <rect x="352" y="178" width="312" height="30" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="364" y="199" font-size="16">3—4 (2)</text>
+    <text x="446" y="199" font-size="16" fill="#2f855a">고름</text>
+    <text x="530" y="199" font-size="16">{1, 2, 3, 4}</text>
+    <rect x="352" y="212" width="312" height="30" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="364" y="233" font-size="16">0—2 (3)</text>
+    <text x="446" y="233" font-size="16" fill="#2f855a">고름</text>
+    <text x="530" y="233" font-size="16">{0, 1, 2, 3, 4}</text>
+    <rect x="352" y="246" width="312" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="364" y="267" font-size="16" fill="#718096">0—1 (4)</text>
+    <text x="446" y="267" font-size="16" fill="#718096">보지 않음</text>
+    <rect x="352" y="280" width="312" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="364" y="301" font-size="16" fill="#718096">2—3 (4)</text>
+    <text x="446" y="301" font-size="16" fill="#718096">보지 않음</text>
+    <rect x="352" y="314" width="312" height="30" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="364" y="335" font-size="16" fill="#718096">2—4 (5)</text>
+    <text x="446" y="335" font-size="16" fill="#718096">보지 않음</text>
+    <text x="352" y="370" font-size="15" fill="#718096">4개(V - 1)를 고르면 멈춘다.</text>
+    <text x="20" y="398" font-size="15">고를 때마다 두 끝의 대표 find(a), find(b)가 달라 unite로 합친다.</text>
+    <text x="20" y="420" font-size="15" fill="#c53030">0—1을 봤다면 0과 1의 대표가 이미 같아 사이클이 생기므로 건너뛴다.</text>
+  </g>
+</svg>

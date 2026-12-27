@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370" role="img" aria-labelledby="title desc">
+  <title id="title">확산 모델에서 잡음을 더하고 예측한 잡음을 빼는 흐름</title>
+  <desc id="desc">원본 x = 3과 잡음 ε = −1을 y = a·x + b·ε로 섞는다. a = 1, b = 0이면 y = 3, a = 0.6, b = 0.8이면 y = 1, a = 0, b = 1이면 y = −1이고 마지막에는 원본 정보가 없다. 되돌릴 때는 모델이 잡음을 예측해 추정 x = (y − b × 예측 잡음)/a를 계산한다. y = 1에서 예측 잡음이 −1이면 (1 + 0.8)/0.6 = 3으로 원본이 나오고, −0.7이면 (1 + 0.56)/0.6 = 2.6이 된다.</desc>
+  <rect width="680" height="370" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">확산 · 잡음을 섞어 문제를 만들고, 예측한 잡음을 빼서 되돌린다</text>
+    <text x="340" y="58" text-anchor="middle" font-size="15" fill="#718096">원본 x = 3, 잡음 ε = −1, 관측값 y = a·x + b·ε (a² + b² = 1)</text>
+    <rect x="25" y="80" width="170" height="80" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="110" y="112" text-anchor="middle" font-size="16" font-weight="700">원본 y = 3</text>
+    <text x="110" y="138" text-anchor="middle" font-size="15">a = 1, b = 0</text>
+    <rect x="255" y="80" width="170" height="80" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="340" y="112" text-anchor="middle" font-size="16" font-weight="700">관측 y = 1</text>
+    <text x="340" y="138" text-anchor="middle" font-size="15">a = 0.6, b = 0.8</text>
+    <rect x="485" y="80" width="170" height="80" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="570" y="106" text-anchor="middle" font-size="16" font-weight="700">관측 y = −1</text>
+    <text x="570" y="129" text-anchor="middle" font-size="15">a = 0, b = 1</text>
+    <text x="570" y="151" text-anchor="middle" font-size="15" fill="#718096">원본 정보 없음</text>
+    <path d="M195 120 H245" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M253 120 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M425 120 H475" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M483 120 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <text x="225" y="110" text-anchor="middle" font-size="15">더하기</text>
+    <text x="455" y="110" text-anchor="middle" font-size="15">더하기</text>
+    <path d="M320 160 V186 H110 V170" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M110 162 l-6 10 h12 z" fill="#2b6cb0"/>
+    <text x="215" y="210" text-anchor="middle" font-size="15" fill="#2b6cb0">잡음 빼기: 추정 x = (y − b × 예측 잡음) / a</text>
+    <rect x="40" y="232" width="290" height="74" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="185" y="261" text-anchor="middle" font-size="16" font-weight="700">예측 잡음 −1 (맞힘)</text>
+    <text x="185" y="288" text-anchor="middle" font-size="15">추정 x = (1 + 0.8) / 0.6 = 3</text>
+    <rect x="350" y="232" width="290" height="74" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="495" y="261" text-anchor="middle" font-size="16" font-weight="700">예측 잡음 −0.7 (빗나감)</text>
+    <text x="495" y="288" text-anchor="middle" font-size="15">추정 x = (1 + 0.56) / 0.6 = 2.6</text>
+    <text x="340" y="340" text-anchor="middle" font-size="15" fill="#718096">잡음 예측 오차는 b/a배로 커지거나 줄어든다. a = 0이면 나눌 수 없다.</text>
+  </g>
+</svg>

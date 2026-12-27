@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" role="img" aria-labelledby="title desc">
+  <title id="title">관찰에 따라 도구를 고르는 도우미의 반복 고리</title>
+  <desc id="desc">도우미는 멈출 조건 확인, 도구 고르기, 요일과 과목을 그대로 넘겨 조회하기, 관찰을 이력에 추가하기를 반복한다. 관찰에 따라 선택하는 방식은 busy면 원본 live를, down이면 복제본 copy를 고른다. 멈출 때는 마지막 상태가 ok면 answered, forbidden이면 denied, 두 번 시도했으면 exhausted다. 월요일 수학에서 첫 원본 조회가 down이면 남은 횟수 1로 복제본을 고르고, 복제본이 ok와 R1의 101호를 돌려주면 남은 횟수 0에서 answered로 끝난다.</desc>
+  <rect width="700" height="440" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="350" y="34" text-anchor="middle" font-size="19" font-weight="700">관찰을 이력에 남기고, 다음 행동을 고르고, 멈출 때를 확인한다</text>
+    <rect x="24" y="60" width="190" height="88" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="40" y="86" font-size="16" font-weight="700">2. 도구 고르기</text>
+    <text x="40" y="112" font-size="15">busy → live (원본)</text>
+    <text x="40" y="134" font-size="15">down → copy (복제본)</text>
+    <rect x="244" y="60" width="150" height="88" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="260" y="86" font-size="16" font-weight="700">3. 조회</text>
+    <text x="260" y="112" font-size="15">요일·과목을</text>
+    <text x="260" y="134" font-size="15">그대로 전달</text>
+    <rect x="244" y="190" width="150" height="88" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="260" y="216" font-size="16" font-weight="700">4. 이력에 추가</text>
+    <text x="260" y="242" font-size="15">도구, 상태값,</text>
+    <text x="260" y="264" font-size="15">반환 행</text>
+    <rect x="24" y="190" width="190" height="88" rx="10" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="40" y="216" font-size="16" font-weight="700">1. 멈출까?</text>
+    <text x="40" y="242" font-size="15">마지막 상태와</text>
+    <text x="40" y="264" font-size="15">시도 횟수 확인</text>
+    <g fill="none" stroke="#1f2d3a" stroke-width="2.5">
+      <path d="M119 190 L119 156"/><path d="M214 104 L236 104"/><path d="M319 148 L319 182"/><path d="M244 234 L222 234"/><path d="M119 278 L119 306"/>
+    </g>
+    <g fill="#1f2d3a">
+      <path d="M119 150 l-6 9 h12 z"/><path d="M242 104 l-9 -6 v12 z"/><path d="M319 188 l-6 -9 h12 z"/><path d="M216 234 l9 -6 v12 z"/><path d="M119 312 l-6 -9 h12 z"/>
+    </g>
+    <text x="128" y="176" font-size="15" fill="#718096">계속</text>
+    <text x="128" y="298" font-size="15" fill="#718096">멈춤</text>
+    <rect x="24" y="314" width="214" height="104" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="40" y="340" font-size="16" font-weight="700">종료 사유</text>
+    <text x="40" y="364" font-size="15">ok → answered</text>
+    <text x="40" y="386" font-size="15">forbidden → denied</text>
+    <text x="40" y="408" font-size="15">두 번 시도 → exhausted</text>
+    <text x="414" y="78" font-size="16" font-weight="700">월요일 수학, 첫 조회가 down</text>
+    <rect x="414" y="92" width="266" height="64" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="428" y="117" font-size="15" font-weight="700">시작 · 남은 횟수 2</text>
+    <text x="428" y="141" font-size="15">이력 없음 → live 선택</text>
+    <rect x="414" y="172" width="266" height="64" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="428" y="197" font-size="15" font-weight="700">첫 조회 뒤 · 남은 1</text>
+    <text x="428" y="221" font-size="15">live: down → copy 선택</text>
+    <rect x="414" y="252" width="266" height="64" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="428" y="277" font-size="15" font-weight="700">둘째 조회 뒤 · 남은 0</text>
+    <text x="428" y="301" font-size="15">copy: ok, R1 101호 → answered</text>
+    <g fill="#718096"><path d="M547 156 l-6 0 l6 14 l6 -14 z"/><path d="M547 236 l-6 0 l6 14 l6 -14 z"/></g>
+    <text x="414" y="354" font-size="15" fill="#718096">질문마다 빈 이력에서 시작한다</text>
+    <text x="414" y="378" font-size="15" fill="#718096">권한 거부가 나오면 남은 횟수와</text>
+    <text x="414" y="400" font-size="15" fill="#718096">관계없이 바로 멈춘다</text>
+  </g>
+</svg>
