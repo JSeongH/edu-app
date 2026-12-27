@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 436" role="img" aria-labelledby="title desc">
+  <title id="title">나무 자르기에서 판정이 참에서 거짓으로 바뀌는 경계를 이진 탐색으로 찾는 과정</title>
+  <desc id="desc">나무 높이 20, 15, 10, 17에서 7 이상을 얻는 가장 높은 절단 높이를 찾는다. 높이 후보 0부터 20까지 가운데 0부터 15까지는 얻는 양이 7 이상이라 참이고, 16부터 20까지는 거짓이다. 높이 14, 15, 16에서 얻는 양은 10, 7, 5다. 구간 [lo, hi)를 [0, 21)에서 시작해 mid 10은 참이라 lo를 11로, mid 16은 거짓이라 hi를 16으로, mid 13은 참이라 lo를 14로, mid 15는 참이라 lo를 16으로 바꾼다. lo와 hi가 16에서 만나므로 답은 lo - 1인 15다.</desc>
+  <rect width="680" height="436" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="34" font-size="19" font-weight="700">매개 변수 탐색: 판정이 참에서 거짓으로 바뀌는 경계를 찾는다</text>
+    <text x="20" y="58" font-size="14" fill="#718096">18-3절 나무 20, 15, 10, 17, need = 7. 판정: 높이 h로 잘라 7 이상을 얻는가?</text>
+    <path d="M42 96 V90 H518 V96" fill="none" stroke="#2f855a" stroke-width="1.5"/>
+    <path d="M522 96 V90 H668 V96" fill="none" stroke="#c53030" stroke-width="1.5"/>
+    <text x="280" y="82" font-size="14" font-weight="700" text-anchor="middle" fill="#2f855a">참: 얻는 양 ≥ 7</text>
+    <text x="595" y="82" font-size="14" font-weight="700" text-anchor="middle" fill="#c53030">거짓: 얻는 양 &lt; 7</text>
+    <text x="20" y="119" font-size="14" fill="#718096" text-anchor="start">h</text>
+    <rect x="40" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="70" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="100" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="130" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="160" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="190" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="220" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="250" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="280" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="310" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="340" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="370" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="400" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="430" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="460" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="490" y="100" width="30" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="1"/>
+    <rect x="520" y="100" width="30" height="32" fill="#fed7d7" stroke="#c53030" stroke-width="1"/>
+    <rect x="550" y="100" width="30" height="32" fill="#fed7d7" stroke="#c53030" stroke-width="1"/>
+    <rect x="580" y="100" width="30" height="32" fill="#fed7d7" stroke="#c53030" stroke-width="1"/>
+    <rect x="610" y="100" width="30" height="32" fill="#fed7d7" stroke="#c53030" stroke-width="1"/>
+    <rect x="640" y="100" width="30" height="32" fill="#fed7d7" stroke="#c53030" stroke-width="1"/>
+    <rect x="490" y="100" width="30" height="32" fill="none" stroke="#2f855a" stroke-width="3"/>
+    <g font-size="14" text-anchor="middle">
+    <text x="55" y="121">0</text>
+    <text x="85" y="121">1</text>
+    <text x="115" y="121">2</text>
+    <text x="145" y="121">3</text>
+    <text x="175" y="121">4</text>
+    <text x="205" y="121">5</text>
+    <text x="235" y="121">6</text>
+    <text x="265" y="121">7</text>
+    <text x="295" y="121">8</text>
+    <text x="325" y="121">9</text>
+    <text x="355" y="121">10</text>
+    <text x="385" y="121">11</text>
+    <text x="415" y="121">12</text>
+    <text x="445" y="121">13</text>
+    <text x="475" y="121">14</text>
+    <text x="505" y="121">15</text>
+    <text x="535" y="121">16</text>
+    <text x="565" y="121">17</text>
+    <text x="595" y="121">18</text>
+    <text x="625" y="121">19</text>
+    <text x="655" y="121">20</text>
+    </g>
+    <path d="M520 94 V138" fill="none" stroke="#1f2d3a" stroke-width="3"/>
+    <text x="452" y="154" font-size="13" text-anchor="end" fill="#718096">얻는 양</text>
+    <text x="475" y="154" font-size="13" text-anchor="middle">10</text>
+    <text x="505" y="154" font-size="13" text-anchor="middle">7</text>
+    <text x="535" y="154" font-size="13" text-anchor="middle">5</text>
+    <text x="20" y="186" font-size="15" font-weight="700">이진 탐색 [lo, hi): 참이면 lo = mid + 1, 거짓이면 hi = mid</text>
+    <text x="40" y="214" font-size="14"><tspan font-weight="700">1회</tspan>  [0, 21)  mid = 10: 얻는 양 22 ≥ 7, <tspan fill="#2f855a" font-weight="700">참</tspan> → lo = 11</text>
+    <rect x="40" y="222" width="630" height="12" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <rect x="340" y="222" width="30" height="12" fill="#2b6cb0"/>
+    <text x="40" y="260" font-size="14"><tspan font-weight="700">2회</tspan>  [11, 21)  mid = 16: 얻는 양 5 &lt; 7, <tspan fill="#c53030" font-weight="700">거짓</tspan> → hi = 16</text>
+    <rect x="370" y="268" width="300" height="12" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <rect x="520" y="268" width="30" height="12" fill="#2b6cb0"/>
+    <text x="40" y="306" font-size="14"><tspan font-weight="700">3회</tspan>  [11, 16)  mid = 13: 얻는 양 13 ≥ 7, <tspan fill="#2f855a" font-weight="700">참</tspan> → lo = 14</text>
+    <rect x="370" y="314" width="150" height="12" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <rect x="430" y="314" width="30" height="12" fill="#2b6cb0"/>
+    <text x="40" y="352" font-size="14"><tspan font-weight="700">4회</tspan>  [14, 16)  mid = 15: 얻는 양 7 ≥ 7, <tspan fill="#2f855a" font-weight="700">참</tspan> → lo = 16</text>
+    <rect x="460" y="360" width="60" height="12" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <rect x="490" y="360" width="30" height="12" fill="#2b6cb0"/>
+    <text x="20" y="396" font-size="16" font-weight="700" fill="#2f855a">lo = hi = 16에서 멈추고 답은 lo - 1 = 15 (need 7 -&gt; 15)</text>
+    <text x="20" y="420" font-size="14" fill="#718096">파란 막대는 남은 구간 [lo, hi), 진한 칸은 mid다. 후보 21개를 판정 4번으로 줄인다.</text>
+  </g>
+</svg>
