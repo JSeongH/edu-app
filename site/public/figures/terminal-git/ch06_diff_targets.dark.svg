@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">git diff와 git diff --staged가 비교하는 곳, 그리고 커밋 기록</title>
+  <desc id="desc">README의 제목 변경만 스테이징한 상태다. 작업 트리는 # Practice project와 Edit this file.이고, 스테이징 영역은 # Practice project와 Edit this README.이며, 마지막 커밋은 # Demo project와 Edit this README.이다. git diff는 작업 트리와 스테이징 영역을 비교해 아직 스테이징하지 않은 마지막 줄 변경을 보여 준다. git diff --staged는 스테이징 영역과 마지막 커밋을 비교해 다음 커밋에 들어갈 제목 변경을 보여 준다. git log --oneline에는 Add practice README, Clarify project title, Clarify README usage 세 커밋이 쌓인다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">diff가 비교하는 두 쌍</text>
+
+    <path d="M117 96 V84 H340 V96" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="96" y="74" font-size="15" font-weight="700" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">git diff</text>
+    <text x="180" y="74" font-size="15" fill="#63b3ed">아직 스테이징하지 않은 변경</text>
+
+    <rect x="24" y="100" width="186" height="96" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="117" y="124" text-anchor="middle" font-size="16" font-weight="700">작업 트리</text>
+    <rect x="247" y="100" width="186" height="96" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="340" y="124" text-anchor="middle" font-size="16" font-weight="700">스테이징 영역</text>
+    <rect x="470" y="100" width="186" height="96" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="563" y="124" text-anchor="middle" font-size="16" font-weight="700">마지막 커밋</text>
+    <g font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="38" y="154"># Practice project</text>
+      <text x="38" y="178" font-weight="700" fill="#63b3ed">Edit this file.</text>
+      <text x="261" y="154" font-weight="700" fill="#68d391"># Practice project</text>
+      <text x="261" y="178">Edit this README.</text>
+      <text x="484" y="154"># Demo project</text>
+      <text x="484" y="178">Edit this README.</text>
+    </g>
+
+    <path d="M340 200 V212 H563 V200" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <text x="298" y="236" font-size="15" font-weight="700" fill="#68d391" font-family="ui-monospace, Menlo, Consolas, monospace">git diff --staged</text>
+    <text x="464" y="236" font-size="15" fill="#68d391">다음 커밋에 들어갈 변경</text>
+
+    <path d="M24 262 H656" fill="none" stroke="#2d3748" stroke-width="2"/>
+    <text x="24" y="290" font-size="16" font-weight="700">git log --oneline으로 보는 커밋 기록</text>
+    <path d="M120 322 H556" fill="none" stroke="#e2e8f0" stroke-width="3"/>
+    <circle cx="120" cy="322" r="13" fill="#17181c" stroke="#e2e8f0" stroke-width="2.5"/>
+    <circle cx="340" cy="322" r="13" fill="#17181c" stroke="#e2e8f0" stroke-width="2.5"/>
+    <circle cx="556" cy="322" r="13" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <g font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">
+      <text x="120" y="356" font-weight="700">8b3eb5e</text>
+      <text x="120" y="378">Add practice README</text>
+      <text x="340" y="356" font-weight="700">7c20de5</text>
+      <text x="340" y="378">Clarify project title</text>
+      <text x="556" y="356" font-weight="700">60fe676</text>
+      <text x="556" y="378">Clarify README usage</text>
+    </g>
+    <text x="656" y="408" text-anchor="end" font-size="15" fill="#a0aec0">왼쪽이 먼저 만든 커밋 · 해시는 사람마다 다르다</text>
+  </g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 404" role="img" aria-labelledby="title desc">
+  <title id="title">복사, 이름 바꾸기, 삭제가 폴더를 바꾸는 순서</title>
+  <desc id="desc">terminal-git-practice 폴더에서 printf로 memo.txt를 만든다. cp -i memo.txt memo-copy.txt는 원본을 남기고 복사본 memo-copy.txt를 만든다. mv -i memo-copy.txt completed.txt는 복사본의 이름만 completed.txt로 바꾼다. rm -i completed.txt는 completed.txt를 지우며, 지운 파일은 휴지통으로 가지 않는다. memo.txt는 끝까지 남는다.</desc>
+  <rect width="680" height="404" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="38" font-size="19" font-weight="700">복사하고, 이름을 바꾸고, 지우는 흐름</text>
+    <text x="24" y="62" font-size="15" fill="#718096">terminal-git-practice 폴더 · blank.txt는 생략</text>
+    <text x="384" y="62" font-size="15" fill="#718096">명령을 실행한 뒤 폴더 안</text>
+
+    <g fill="none" stroke="#718096" stroke-width="2">
+      <path d="M36 118 V138"/><path d="M36 194 V214"/><path d="M36 270 V290"/>
+    </g>
+    <g fill="#718096">
+      <path d="M36 144 l-6 -9 h12 z"/><path d="M36 220 l-6 -9 h12 z"/><path d="M36 296 l-6 -9 h12 z"/>
+    </g>
+    <g font-size="15" font-weight="700" text-anchor="middle">
+      <circle cx="36" cy="102" r="14" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="36" y="107">1</text>
+      <circle cx="36" cy="178" r="14" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="36" y="183">2</text>
+      <circle cx="36" cy="254" r="14" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="36" y="259">3</text>
+      <circle cx="36" cy="330" r="14" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/><text x="36" y="335">4</text>
+    </g>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15">
+      <text x="62" y="100">printf '%s\n' '첫 메모' &gt; memo.txt</text>
+      <text x="62" y="176">cp -i memo.txt memo-copy.txt</text>
+      <text x="62" y="252">mv -i memo-copy.txt completed.txt</text>
+      <text x="62" y="328">rm -i completed.txt</text>
+    </g>
+    <g font-size="15" fill="#718096">
+      <text x="62" y="122">memo.txt를 새로 만든다</text>
+      <text x="62" y="198">원본을 남기고 복사본을 만든다</text>
+      <text x="62" y="274">같은 폴더 안에서 이름만 바뀐다</text>
+      <text x="62" y="350" fill="#c53030">지운 파일은 휴지통으로 가지 않는다</text>
+    </g>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" text-anchor="middle">
+      <rect x="384" y="83" width="104" height="38" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="436" y="108">memo.txt</text>
+
+      <rect x="384" y="159" width="104" height="38" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="436" y="184">memo.txt</text>
+      <rect x="500" y="159" width="156" height="38" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+      <text x="578" y="184">memo-copy.txt</text>
+
+      <rect x="384" y="235" width="104" height="38" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="436" y="260">memo.txt</text>
+      <rect x="500" y="235" width="156" height="38" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="578" y="260">completed.txt</text>
+
+      <rect x="384" y="311" width="104" height="38" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="436" y="336">memo.txt</text>
+      <rect x="500" y="311" width="156" height="38" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="578" y="336" fill="#c53030">completed.txt</text>
+    </g>
+    <path d="M512 331 H644" fill="none" stroke="#c53030" stroke-width="2"/>
+
+    <text x="340" y="388" text-anchor="middle" font-size="15" fill="#718096">-i는 덮어쓰거나 지우기 전에 묻는다 · rmdir은 빈 폴더만 지운다</text>
+  </g>
+</svg>

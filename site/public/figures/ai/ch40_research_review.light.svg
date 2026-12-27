@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420" role="img" aria-labelledby="title desc">
+  <title id="title">재검색과 검토가 서로 다른 오류를 고친다</title>
+  <desc id="desc">첫 검색은 과목 이름으로 찾아 첫 행만 보여 준다. 더 볼 행이 있을 때만 요일과 과목으로 다시 찾아 일치하는 모든 행으로 목록을 바꾼다. 초안 작성자가 답을 쓰고, 검토자는 요일과 과목이 맞는 행의 강의실 열로 답을 다시 계산한다. 재검색은 Q4 목요일 음악에서 R3만 보던 목록을 R3과 R4로 바꿔 unknown으로 고친다. 검토는 Q5 금요일 국어의 999를 401로, Q6 화요일 수학의 101을 unknown으로 고친다. 정답 수는 기본 3/6, 재검색만 4/6, 검토만 5/6, 둘 다 6/6이다.</desc>
+  <rect width="700" height="420" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="350" y="34" text-anchor="middle" font-size="19" font-weight="700">빠진 행은 재검색이, 잘못 읽은 행은 검토가 고친다</text>
+    <text x="261" y="64" text-anchor="middle" font-size="15" fill="#718096">더 볼 행이 있을 때만</text>
+    <rect x="20" y="74" width="138" height="88" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="89" y="99" text-anchor="middle" font-size="16" font-weight="700">첫 검색</text>
+    <text x="89" y="123" text-anchor="middle" font-size="15">과목 이름으로</text>
+    <text x="89" y="145" text-anchor="middle" font-size="15">첫 행만</text>
+    <rect x="192" y="74" width="138" height="88" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="7 4"/>
+    <text x="261" y="99" text-anchor="middle" font-size="16" font-weight="700">재검색</text>
+    <text x="261" y="123" text-anchor="middle" font-size="15">요일 + 과목</text>
+    <text x="261" y="145" text-anchor="middle" font-size="15">모든 행으로 교체</text>
+    <rect x="364" y="74" width="138" height="88" rx="10" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="433" y="99" text-anchor="middle" font-size="16" font-weight="700">초안 작성자</text>
+    <text x="433" y="123" text-anchor="middle" font-size="15">받은 행을 다 쓰고</text>
+    <text x="433" y="145" text-anchor="middle" font-size="15">비고 숫자 먼저</text>
+    <rect x="536" y="74" width="144" height="88" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="608" y="99" text-anchor="middle" font-size="16" font-weight="700">검토자</text>
+    <text x="608" y="123" text-anchor="middle" font-size="15">맞는 행에서</text>
+    <text x="608" y="145" text-anchor="middle" font-size="15">강의실 열만 읽음</text>
+    <g fill="none" stroke="#1f2d3a" stroke-width="2.5">
+      <path d="M158 118 L184 118"/><path d="M330 118 L356 118"/><path d="M502 118 L528 118"/>
+      <path d="M89 162 L89 184 L433 184 L433 170"/>
+    </g>
+    <g fill="#1f2d3a"><path d="M190 118 l-9 -6 v12 z"/><path d="M362 118 l-9 -6 v12 z"/><path d="M534 118 l-9 -6 v12 z"/><path d="M433 164 l-6 9 h12 z"/></g>
+    <text x="261" y="204" text-anchor="middle" font-size="15" fill="#718096">없으면 그대로</text>
+    <rect x="20" y="226" width="320" height="94" rx="10" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="36" y="252" font-size="16" font-weight="700">재검색이 고친 질문</text>
+    <text x="36" y="278" font-size="15">Q4 목 음악: R3만 → R3, R4</text>
+    <text x="36" y="302" font-size="15">301과 302가 충돌 → unknown</text>
+    <rect x="360" y="226" width="320" height="94" rx="10" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="376" y="252" font-size="16" font-weight="700">검토가 고친 질문</text>
+    <text x="376" y="278" font-size="15">Q5 금 국어: 999 → 401</text>
+    <text x="376" y="302" font-size="15">Q6 화 수학: 101 → unknown</text>
+    <text x="350" y="356" text-anchor="middle" font-size="16" font-weight="700">정답 수: 기본 3/6 · 재검색만 4/6 · 검토만 5/6 · 둘 다 6/6</text>
+    <text x="350" y="390" text-anchor="middle" font-size="15" fill="#718096">검토자도 R3만 받으면 Q4의 301호에 동의한다</text>
+  </g>
+</svg>

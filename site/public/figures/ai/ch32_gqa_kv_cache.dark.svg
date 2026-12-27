@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 446" role="img" aria-labelledby="title desc">
+  <title id="title">GQA의 헤드 묶음과 KV 캐시 크기</title>
+  <desc id="desc">질의 헤드 8개 가운데 0~3번은 KV 헤드 0번을, 4~7번은 KV 헤드 1번을 함께 쓴다. 캐시에는 KV 헤드만 저장하므로 크기는 2 × B × L × T × H × D × S이고 H는 KV 헤드 수다. 4,096토큰, 32층, 헤드 차원 128, 원소 2바이트, 요청 1개일 때 KV 헤드 32개는 2,048 MiB, 8개는 512 MiB, 1개는 64 MiB다.</desc>
+  <rect width="680" height="446" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="340" y="38" text-anchor="middle" font-size="19" font-weight="700">GQA: 질의 헤드 8개가 KV 헤드 2개를 나눠 쓴다</text>
+    <text x="51" y="68" font-size="15" fill="#a0aec0">질의 헤드 (캐시에 저장하지 않는다)</text>
+    <g font-size="16" text-anchor="middle">
+      <rect x="51" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="81" y="104">Q0</text>
+      <rect x="125" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="155" y="104">Q1</text>
+      <rect x="199" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="229" y="104">Q2</text>
+      <rect x="273" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="303" y="104">Q3</text>
+      <rect x="347" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="377" y="104">Q4</text>
+      <rect x="421" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="451" y="104">Q5</text>
+      <rect x="495" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="525" y="104">Q6</text>
+      <rect x="569" y="78" width="60" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="599" y="104">Q7</text>
+    </g>
+    <g fill="none" stroke="#a0aec0" stroke-width="2">
+      <path d="M81 118 L170 168"/><path d="M155 118 L182 168"/><path d="M229 118 L202 168"/><path d="M303 118 L214 168"/>
+      <path d="M377 118 L496 168"/><path d="M451 118 L508 168"/><path d="M525 118 L528 168"/><path d="M599 118 L540 168"/>
+    </g>
+    <rect x="102" y="168" width="180" height="46" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="192" y="197" text-anchor="middle" font-size="16">KV 0: 키 + 값</text>
+    <rect x="428" y="168" width="180" height="46" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="518" y="197" text-anchor="middle" font-size="16">KV 1: 키 + 값</text>
+    <text x="340" y="244" text-anchor="middle" font-size="15" fill="#a0aec0">캐시에는 KV 헤드만 저장한다: MHA 8개, 이 GQA 예 2개, MQA 1개</text>
+    <rect x="70" y="256" width="540" height="34" rx="8" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="340" y="279" text-anchor="middle" font-size="16">캐시 바이트 = 2 × B × L × T × H × D × S   (H = KV 헤드 수)</text>
+    <text x="340" y="314" text-anchor="middle" font-size="15" fill="#a0aec0">4,096토큰 · 32층 · D = 128 · 원소 2바이트 · 요청 1개일 때</text>
+    <g font-size="16">
+      <text x="50" y="345">KV 헤드 32개</text>
+      <rect x="165" y="328" width="380" height="24" rx="4" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="555" y="345">2,048 MiB</text>
+      <text x="50" y="379">KV 헤드 8개</text>
+      <rect x="165" y="362" width="95" height="24" rx="4" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="270" y="379">512 MiB</text>
+      <text x="50" y="413">KV 헤드 1개</text>
+      <rect x="165" y="396" width="12" height="24" rx="3" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="187" y="413">64 MiB</text>
+    </g>
+    <text x="630" y="413" text-anchor="end" font-size="15" fill="#a0aec0">32개 → 8개면 4분의 1</text>
+  </g>
+</svg>

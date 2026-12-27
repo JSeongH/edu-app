@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" role="img" aria-labelledby="title desc">
+  <title id="title">요청 하나에 실리는 것과 /usage의 네 항목</title>
+  <desc id="desc">요청마다 시스템 지시, CLAUDE.md, 도구 설명, 지금까지의 대화, 새 질문이 함께 실린다. Claude가 도구를 쓰면 그 결과를 담아 요청을 다시 보낸다. /usage의 Session 부분은 토큰을 입력, 출력, 캐시 쓰기, 캐시 읽기로 나눠 보여 준다. 캐시 읽기는 새로 처리하는 입력보다 훨씬 싸므로 네 숫자를 그냥 더해 비교하지 않는다.</desc>
+  <rect width="680" height="440" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">요청 하나의 토큰은 어떻게 세어지나</text>
+    <text x="24" y="72" font-size="16" font-weight="700">요청마다 실리는 것</text>
+    <rect x="24" y="84" width="220" height="36" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="134" y="108" text-anchor="middle" font-size="16">시스템 지시</text>
+    <rect x="24" y="124" width="220" height="36" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="134" y="148" text-anchor="middle" font-size="16">CLAUDE.md</text>
+    <rect x="24" y="164" width="220" height="36" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="134" y="188" text-anchor="middle" font-size="16">도구 설명</text>
+    <rect x="24" y="204" width="220" height="36" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="134" y="228" text-anchor="middle" font-size="16">지금까지의 대화</text>
+    <rect x="24" y="244" width="220" height="36" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="134" y="268" text-anchor="middle" font-size="16" font-weight="700">새 질문</text>
+    <path d="M246 182 H276" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M284 182 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="286" y="152" width="110" height="60" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="341" y="188" text-anchor="middle" font-size="18" font-weight="700">Claude</text>
+    <path d="M341 214 V300 H134 V292" fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 5"/>
+    <path d="M134 283 l-7 11 h14 z" fill="#2b6cb0"/>
+    <text x="150" y="324" font-size="15" fill="#2b6cb0">도구를 쓰면 결과를 담아 다시 보낸다</text>
+    <path d="M398 182 H420" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M428 182 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <text x="440" y="72" font-size="16" font-weight="700">/usage의 Session</text>
+    <rect x="430" y="84" width="226" height="56" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="446" y="106" font-size="16" font-weight="700">입력(input)</text>
+    <text x="446" y="129" font-size="15">새로 처리한 입력</text>
+    <rect x="430" y="146" width="226" height="56" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="446" y="168" font-size="16" font-weight="700">출력(output)</text>
+    <text x="446" y="191" font-size="15">답과 생각하는 데 쓴 토큰</text>
+    <rect x="430" y="208" width="226" height="56" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="446" y="230" font-size="16" font-weight="700">캐시 쓰기</text>
+    <text x="446" y="253" font-size="15">저장하며 처리한 입력</text>
+    <rect x="430" y="270" width="226" height="56" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="446" y="292" font-size="16" font-weight="700">캐시 읽기</text>
+    <text x="446" y="315" font-size="15">저장해 둔 것을 다시 읽은 입력</text>
+    <rect x="24" y="352" width="632" height="68" rx="10" fill="#fefcbf"/>
+    <text x="340" y="380" text-anchor="middle" font-size="16" font-weight="700">캐시 읽기는 새로 처리하는 입력보다 훨씬 싸다.</text>
+    <text x="340" y="405" text-anchor="middle" font-size="15">그래서 네 숫자를 그냥 더해 비교하지 않는다.</text>
+  </g>
+</svg>

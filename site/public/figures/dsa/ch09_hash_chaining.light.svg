@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">해시 테이블의 버킷과 충돌을 연결 리스트로 처리하는 모습</title>
+  <desc id="desc">버킷이 10개이고 해시 함수는 key % 10이다. 12 % 10과 22 % 10은 모두 2라서 두 키가 버킷 2에서 충돌한다. 버킷 2에는 연결 리스트가 22, 12, NULL 순서로 이어진다. 새 노드를 머리에 붙였기 때문에 나중에 넣은 22가 앞에 있다. 17 % 10은 7이라 버킷 7에 17 하나가 있다. contains(22)는 버킷 2만 훑어 찾고, contains(25)는 빈 버킷 5를 보고 없다고 판단한다.</desc>
+  <rect width="680" height="410" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="34" font-size="19" font-weight="700">해시 테이블: 같은 버킷에 온 키는 연결 리스트로 잇는다</text>
+    <text x="20" y="58" font-size="15" fill="#718096">BUCKET_COUNT = 10, 버킷 번호 = key % 10</text>
+    <text x="288" y="78" text-anchor="middle" font-size="15" fill="#718096">buckets</text>
+    <rect x="260" y="84" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="104" text-anchor="middle" font-size="15" fill="#718096">0</text>
+    <rect x="260" y="112" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="132" text-anchor="middle" font-size="15" fill="#718096">1</text>
+    <rect x="260" y="140" width="56" height="28" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="288" y="160" text-anchor="middle" font-size="15">2</text>
+    <rect x="260" y="168" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="188" text-anchor="middle" font-size="15" fill="#718096">3</text>
+    <rect x="260" y="196" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="216" text-anchor="middle" font-size="15" fill="#718096">4</text>
+    <rect x="260" y="224" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="244" text-anchor="middle" font-size="15" fill="#718096">5</text>
+    <rect x="260" y="252" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="272" text-anchor="middle" font-size="15" fill="#718096">6</text>
+    <rect x="260" y="280" width="56" height="28" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="288" y="300" text-anchor="middle" font-size="15">7</text>
+    <rect x="260" y="308" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="328" text-anchor="middle" font-size="15" fill="#718096">8</text>
+    <rect x="260" y="336" width="56" height="28" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="288" y="356" text-anchor="middle" font-size="15" fill="#718096">9</text>
+    <rect x="20" y="114" width="170" height="32" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="105" y="136" text-anchor="middle" font-size="16">12 % 10 = 2</text>
+    <rect x="20" y="162" width="170" height="32" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="105" y="184" text-anchor="middle" font-size="16">22 % 10 = 2</text>
+    <rect x="20" y="278" width="170" height="32" rx="6" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="105" y="300" text-anchor="middle" font-size="16">17 % 10 = 7</text>
+    <g fill="none" stroke="#2b6cb0" stroke-width="2"><path d="M190 130 L248 151"/><path d="M190 178 L248 157"/><path d="M190 294 H248"/></g>
+    <g fill="#2b6cb0"><path d="M258 154 l-12 -1 l4 -9 z"/><path d="M258 155 l-8 8 l-3 -9 z"/><path d="M258 294 l-11 -6 v12 z"/></g>
+    <path d="M316 154 H339" fill="none" stroke="#1f2d3a" stroke-width="2"/><path d="M348 154 l-10 -5 v10 z" fill="#1f2d3a"/>
+    <rect x="350" y="140" width="60" height="28" rx="4" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="380" y="160" text-anchor="middle" font-size="16">22</text>
+    <path d="M410 154 H429" fill="none" stroke="#1f2d3a" stroke-width="2"/><path d="M438 154 l-10 -5 v10 z" fill="#1f2d3a"/>
+    <rect x="440" y="140" width="60" height="28" rx="4" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="470" y="160" text-anchor="middle" font-size="16">12</text>
+    <path d="M500 154 H519" fill="none" stroke="#1f2d3a" stroke-width="2"/><path d="M528 154 l-10 -5 v10 z" fill="#1f2d3a"/>
+    <text x="532" y="160" font-size="15" fill="#718096">NULL</text>
+    <path d="M316 294 H339" fill="none" stroke="#1f2d3a" stroke-width="2"/><path d="M348 294 l-10 -5 v10 z" fill="#1f2d3a"/>
+    <rect x="350" y="280" width="60" height="28" rx="4" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="380" y="300" text-anchor="middle" font-size="16">17</text>
+    <path d="M410 294 H429" fill="none" stroke="#1f2d3a" stroke-width="2"/><path d="M438 294 l-10 -5 v10 z" fill="#1f2d3a"/>
+    <text x="442" y="300" font-size="15" fill="#718096">NULL</text>
+    <text x="350" y="194" font-size="15" fill="#c53030">충돌: 12와 22가 모두 버킷 2</text>
+    <text x="350" y="214" font-size="15" fill="#718096">새 노드를 머리에 붙여 22가 앞에 온다</text>
+    <text x="20" y="390" font-size="15">contains(22)는 버킷 2만 훑어 찾고(1), contains(25)는 빈 버킷 5를 보고 없다(0).</text>
+  </g>
+</svg>

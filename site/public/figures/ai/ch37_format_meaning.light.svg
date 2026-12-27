@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" role="img" aria-labelledby="title desc">
+  <title id="title">지시문과 맥락으로 만든 요청, 형식과 의미의 두 검사</title>
+  <desc id="desc">요청은 바뀌지 않는 지시문(작업, 판정, 출력)과 요청마다 달라지는 맥락(질문, 자료)으로 이루어진다. 받은 답은 형식 검사와 의미 채점을 따로 거친다. 월요일 수학에 대해 101호라는 문장은 뜻은 맞지만 형식에서 탈락하고, status found와 room 999인 JSON은 형식은 통과하지만 뜻이 틀리다. status found와 room 101인 JSON만 두 검사를 모두 통과해 앱에 띄울 수 있다.</desc>
+  <rect width="680" height="392" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="36" text-anchor="middle" font-size="19" font-weight="700">요청은 지시문과 맥락으로, 답은 형식과 의미로 따로 본다</text>
+    <rect x="24" y="60" width="232" height="118" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="40" y="86" font-size="16" font-weight="700">지시문 · 늘 같다</text>
+    <text x="40" y="112" font-size="15">작업: 강의실 찾기</text>
+    <text x="40" y="136" font-size="15">판정: 강의실 열만 사용</text>
+    <text x="40" y="160" font-size="15">출력: status·room JSON</text>
+    <rect x="24" y="190" width="232" height="94" rx="10" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="40" y="216" font-size="16" font-weight="700">맥락 · 요청마다 바뀐다</text>
+    <text x="40" y="242" font-size="15">질문: 월요일 수학은 몇 호?</text>
+    <text x="40" y="266" font-size="15">자료: 시간표 다섯 행</text>
+    <path d="M258 172 L280 172" fill="none" stroke="#1f2d3a" stroke-width="2.5"/><path d="M286 172 l-9 -6 v12 z" fill="#1f2d3a"/>
+    <g font-size="15" fill="#718096" text-anchor="middle">
+      <text x="405" y="82">받은 답 (월요일 수학)</text><text x="554" y="82">형식</text><text x="622" y="82">의미</text>
+    </g>
+    <rect x="290" y="94" width="230" height="44" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="304" y="122" font-size="16">101호</text>
+    <rect x="290" y="146" width="230" height="58" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="304" y="170" font-size="15">{"status":"found",</text>
+    <text x="304" y="192" font-size="15">"room":999}</text>
+    <rect x="290" y="212" width="230" height="58" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <text x="304" y="236" font-size="15">{"status":"found",</text>
+    <text x="304" y="258" font-size="15">"room":101}</text>
+    <g font-size="15" text-anchor="middle">
+      <rect x="526" y="94" width="58" height="44" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/><text x="555" y="121">탈락</text>
+      <rect x="592" y="94" width="58" height="44" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/><text x="621" y="121">맞음</text>
+      <rect x="526" y="146" width="58" height="58" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/><text x="555" y="180">통과</text>
+      <rect x="592" y="146" width="58" height="58" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/><text x="621" y="180">틀림</text>
+      <rect x="526" y="212" width="58" height="58" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/><text x="555" y="246">통과</text>
+      <rect x="592" y="212" width="58" height="58" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/><text x="621" y="246">맞음</text>
+    </g>
+    <text x="470" y="300" text-anchor="middle" font-size="16" font-weight="700">형식과 의미를 모두 통과해야 그대로 쓴다</text>
+    <text x="340" y="340" text-anchor="middle" font-size="15">형식 검사는 키·자료형·범위만 본다. 999가 정답인지는 시간표와 대조해야 안다.</text>
+    <text x="340" y="366" text-anchor="middle" font-size="15" fill="#718096">앱은 형식만 보고 둘째 답을 띄웠고, 학생은 첫째 답에서 맞는 방을 읽었다</text>
+  </g>
+</svg>

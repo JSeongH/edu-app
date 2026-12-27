@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" role="img" aria-labelledby="title desc">
+  <title id="title">겪은 불편에 맞춰 고르는 Claude Code 도구</title>
+  <desc id="desc">같은 규칙을 두 번 틀렸으면 CLAUDE.md, 같은 절차를 세 번째 붙여 넣으면 스킬을 고른다. 이 둘은 부탁이다. 긴 출력이나 새로운 눈의 검토자가 필요하면 서브에이전트, 바깥 서비스 자료를 계속 복사해 오면 CLI 또는 MCP를 고른다. 예외 없이 매번 일어나야 하면 훅, 하지 말아야 할 도구 호출이 있으면 거부 규칙을 고른다. 이 둘은 Claude Code가 적용하는 강제다.</desc>
+  <rect width="680" height="450" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">겪은 불편 → 고를 도구</text>
+    <text x="24" y="114" font-size="16" font-weight="700" fill="#2b6cb0">부탁</text>
+    <path d="M126 64 V156" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+    <text x="140" y="90" font-size="16">같은 명령이나 규칙을 두 번 틀렸다</text>
+    <path d="M462 85 H502" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M510 85 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="514" y="64" width="142" height="42" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="585" y="91" text-anchor="middle" font-size="16" font-weight="700">CLAUDE.md</text>
+    <text x="140" y="142" font-size="16">같은 절차를 세 번째 붙여 넣는다</text>
+    <path d="M462 137 H502" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M510 137 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="514" y="116" width="142" height="42" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="585" y="143" text-anchor="middle" font-size="16" font-weight="700">스킬</text>
+    <text x="24" y="232" font-size="16" font-weight="700">맡기기와</text>
+    <text x="24" y="254" font-size="16" font-weight="700">연결</text>
+    <path d="M126 182 V274" fill="none" stroke="#1f2d3a" stroke-width="3"/>
+    <text x="140" y="208" font-size="16">긴 출력, 새로운 눈의 검토자가 필요하다</text>
+    <path d="M462 203 H502" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M510 203 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="514" y="182" width="142" height="42" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="585" y="209" text-anchor="middle" font-size="16" font-weight="700">서브에이전트</text>
+    <text x="140" y="260" font-size="16">바깥 서비스 자료를 계속 복사해 온다</text>
+    <path d="M462 255 H502" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M510 255 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="514" y="234" width="142" height="42" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="585" y="261" text-anchor="middle" font-size="16" font-weight="700">CLI 또는 MCP</text>
+    <text x="24" y="350" font-size="16" font-weight="700" fill="#c53030">강제</text>
+    <path d="M126 300 V392" fill="none" stroke="#c53030" stroke-width="3"/>
+    <text x="140" y="326" font-size="16">예외 없이 매번 일어나야 한다</text>
+    <path d="M462 321 H502" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M510 321 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="514" y="300" width="142" height="42" rx="8" fill="#fefcbf" stroke="#c53030" stroke-width="2"/>
+    <text x="585" y="327" text-anchor="middle" font-size="16" font-weight="700">훅</text>
+    <text x="140" y="378" font-size="16">하지 말아야 할 도구 호출이 있다</text>
+    <path d="M462 373 H502" fill="none" stroke="#1f2d3a" stroke-width="2.5"/>
+    <path d="M510 373 l-11 -7 v14 z" fill="#1f2d3a"/>
+    <rect x="514" y="352" width="142" height="42" rx="8" fill="#fefcbf" stroke="#c53030" stroke-width="2"/>
+    <text x="585" y="379" text-anchor="middle" font-size="16" font-weight="700">거부 규칙</text>
+    <text x="24" y="430" font-size="15" fill="#718096">부탁은 Claude가 판단해 따르고, 강제는 Claude Code가 직접 적용한다.</text>
+  </g>
+</svg>

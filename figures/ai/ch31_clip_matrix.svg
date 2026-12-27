@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">CLIP 대조 학습의 문장과 사진 점수표</title>
+  <desc id="desc">세 문장 왼쪽 빨강, 오른쪽 빨강, 왼쪽 파랑을 행에, 사진 A(왼쪽 빨간 원), B(오른쪽 빨간 원), C(왼쪽 파란 원)를 열에 놓은 코사인 유사도 표다. 첫 행은 1, 0.96, 0.8, 둘째 행은 0.96, 1, 0.6, 셋째 행은 0.8, 0.6, 1이다. 대각선이 짝이 맞는 정답 쌍이고 대조 학습은 각 행과 열에서 이 칸의 상대 점수를 높인다. 0.96은 위치만 다른 어려운 비교 후보다. 첫 행을 온도 0.1로 소프트맥스하면 A 0.554, B 0.371, C 0.075이고 온도 0.01이면 A가 0.982다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">CLIP 대조 학습 · 짝이 맞는 대각선 칸의 점수를 높인다</text>
+    <text x="114" y="78" text-anchor="middle" font-size="15" fill="#718096">이미지 인코더 →</text>
+    <text x="114" y="114" text-anchor="middle" font-size="15" fill="#718096">↓ 텍스트 인코더</text>
+    <rect x="228" y="56" width="32" height="32" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <rect x="260" y="56" width="32" height="32" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="244" cy="72" r="10" fill="#c53030"/>
+    <text x="260" y="114" text-anchor="middle" font-size="16" font-weight="700">사진 A</text>
+    <rect x="318" y="56" width="32" height="32" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <rect x="350" y="56" width="32" height="32" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="366" cy="72" r="10" fill="#c53030"/>
+    <text x="350" y="114" text-anchor="middle" font-size="16" font-weight="700">사진 B</text>
+    <rect x="408" y="56" width="32" height="32" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <rect x="440" y="56" width="32" height="32" fill="#ffffff" stroke="#718096" stroke-width="1.5"/>
+    <circle cx="424" cy="72" r="10" fill="#2b6cb0"/>
+    <text x="440" y="114" text-anchor="middle" font-size="16" font-weight="700">사진 C</text>
+    <rect x="24" y="132" width="180" height="48" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="114" y="162" text-anchor="middle" font-size="16">“왼쪽 빨강”</text>
+    <rect x="215" y="126" width="90" height="60" fill="#c6f6d5" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="260" y="162" text-anchor="middle" font-size="17" font-weight="700">1</text>
+    <rect x="305" y="126" width="90" height="60" fill="#fefcbf" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="350" y="162" text-anchor="middle" font-size="17">0.96</text>
+    <rect x="395" y="126" width="90" height="60" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="440" y="162" text-anchor="middle" font-size="17">0.8</text>
+    <rect x="24" y="192" width="180" height="48" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="114" y="222" text-anchor="middle" font-size="16">“오른쪽 빨강”</text>
+    <rect x="215" y="186" width="90" height="60" fill="#fefcbf" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="260" y="222" text-anchor="middle" font-size="17">0.96</text>
+    <rect x="305" y="186" width="90" height="60" fill="#c6f6d5" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="350" y="222" text-anchor="middle" font-size="17" font-weight="700">1</text>
+    <rect x="395" y="186" width="90" height="60" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="440" y="222" text-anchor="middle" font-size="17">0.6</text>
+    <rect x="24" y="252" width="180" height="48" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="114" y="282" text-anchor="middle" font-size="16">“왼쪽 파랑”</text>
+    <rect x="215" y="246" width="90" height="60" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="260" y="282" text-anchor="middle" font-size="17">0.8</text>
+    <rect x="305" y="246" width="90" height="60" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="350" y="282" text-anchor="middle" font-size="17">0.6</text>
+    <rect x="395" y="246" width="90" height="60" fill="#c6f6d5" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="440" y="282" text-anchor="middle" font-size="17" font-weight="700">1</text>
+    <rect x="216" y="127" width="88" height="58" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <rect x="306" y="127" width="88" height="58" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <rect x="216" y="187" width="88" height="58" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <rect x="306" y="187" width="88" height="58" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <rect x="396" y="247" width="88" height="58" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <text x="505" y="146" font-size="15"><tspan fill="#2f855a" font-weight="700">초록</tspan> 정답 쌍</text>
+    <text x="505" y="172" font-size="15"><tspan font-weight="700">노랑</tspan> 위치만 다른</text>
+    <text x="505" y="194" font-size="15">어려운 비교 후보</text>
+    <text x="505" y="232" font-size="15">행: 문장 → 사진 찾기</text>
+    <text x="505" y="258" font-size="15">열: 사진 → 문장 찾기</text>
+    <text x="505" y="284" font-size="15">두 방향 손실을 평균</text>
+    <text x="340" y="342" text-anchor="middle" font-size="15">첫 행을 온도 τ = 0.1로 소프트맥스하면 A 0.554, B 0.371, C 0.075</text>
+    <text x="340" y="368" text-anchor="middle" font-size="15" fill="#718096">τ = 0.01이면 A가 0.982다. 코사인 0.96을 맞을 확률 96%로 읽지 않는다.</text>
+  </g>
+</svg>

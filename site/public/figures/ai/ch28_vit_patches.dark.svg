@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="title desc">
+  <title id="title">ViT가 사진을 패치 토큰으로 바꾸는 과정</title>
+  <desc id="desc">4×4 흑백 사진 Q는 왼쪽 첫 열의 위 두 칸만 흠집 1이다. 2×2 패치 네 개로 자르고 행 순서로 펼치면 왼쪽 위 패치는 [1, 0, 1, 0], 나머지 세 패치는 [0, 0, 0, 0]이다. 모든 패치에 같은 선형 변환을 적용하고 자리별 위치 벡터를 더해 패치 토큰 네 개를 만든 뒤 트랜스포머 인코더에 넣는다. 실제로는 224×224 RGB 사진을 16×16으로 잘라 14×14 = 196개 패치가 생기고, 한 패치의 성분은 768개, 분류용 토큰을 붙이면 197개다.</desc>
+  <rect width="680" height="360" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="340" y="32" text-anchor="middle" font-size="19" font-weight="700">ViT · 사진을 패치로 자르고 펼쳐 토큰으로 만든다</text>
+    <text x="110" y="66" text-anchor="middle" font-size="15" fill="#a0aec0">사진 Q (4×4, 1은 흠집)</text>
+    <text x="329" y="66" text-anchor="middle" font-size="15" fill="#a0aec0">2×2 패치를 펼친 벡터</text>
+    <rect x="30" y="80" width="40" height="40" fill="#1e3a5f" stroke="#a0aec0" stroke-width="1"/>
+    <text x="50" y="106" text-anchor="middle" font-size="16">1</text>
+    <rect x="70" y="80" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="90" y="106" text-anchor="middle" font-size="16">0</text>
+    <rect x="110" y="80" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="130" y="106" text-anchor="middle" font-size="16">0</text>
+    <rect x="150" y="80" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="170" y="106" text-anchor="middle" font-size="16">0</text>
+    <rect x="30" y="120" width="40" height="40" fill="#1e3a5f" stroke="#a0aec0" stroke-width="1"/>
+    <text x="50" y="146" text-anchor="middle" font-size="16">1</text>
+    <rect x="70" y="120" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="90" y="146" text-anchor="middle" font-size="16">0</text>
+    <rect x="110" y="120" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="130" y="146" text-anchor="middle" font-size="16">0</text>
+    <rect x="150" y="120" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="170" y="146" text-anchor="middle" font-size="16">0</text>
+    <rect x="30" y="160" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="50" y="186" text-anchor="middle" font-size="16">0</text>
+    <rect x="70" y="160" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="90" y="186" text-anchor="middle" font-size="16">0</text>
+    <rect x="110" y="160" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="130" y="186" text-anchor="middle" font-size="16">0</text>
+    <rect x="150" y="160" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="170" y="186" text-anchor="middle" font-size="16">0</text>
+    <rect x="30" y="200" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="50" y="226" text-anchor="middle" font-size="16">0</text>
+    <rect x="70" y="200" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="90" y="226" text-anchor="middle" font-size="16">0</text>
+    <rect x="110" y="200" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="130" y="226" text-anchor="middle" font-size="16">0</text>
+    <rect x="150" y="200" width="40" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="170" y="226" text-anchor="middle" font-size="16">0</text>
+    <path d="M110 80 V240 M30 160 H190" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <rect x="30" y="80" width="160" height="160" fill="none" stroke="#63b3ed" stroke-width="3"/>
+    <path d="M190 160 H214" fill="none" stroke="#e2e8f0" stroke-width="2.5"/>
+    <path d="M222 160 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <rect x="226" y="80" width="206" height="36" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="238" y="104" font-size="15">왼쪽 위</text>
+    <text x="420" y="104" text-anchor="end" font-size="15">[1, 0, 1, 0]</text>
+    <path d="M432 98 H462" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M470 98 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <rect x="226" y="124" width="206" height="36" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="238" y="148" font-size="15">오른쪽 위</text>
+    <text x="420" y="148" text-anchor="end" font-size="15">[0, 0, 0, 0]</text>
+    <path d="M432 142 H462" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M470 142 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <rect x="226" y="168" width="206" height="36" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="238" y="192" font-size="15">왼쪽 아래</text>
+    <text x="420" y="192" text-anchor="end" font-size="15">[0, 0, 0, 0]</text>
+    <path d="M432 186 H462" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M470 186 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <rect x="226" y="212" width="206" height="36" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="238" y="236" font-size="15">오른쪽 아래</text>
+    <text x="420" y="236" text-anchor="end" font-size="15">[0, 0, 0, 0]</text>
+    <path d="M432 230 H462" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M470 230 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <rect x="472" y="80" width="186" height="168" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="565" y="110" text-anchor="middle" font-size="15">모든 패치에</text>
+    <text x="565" y="134" text-anchor="middle" font-size="15" font-weight="700">같은 선형 변환</text>
+    <text x="565" y="160" text-anchor="middle" font-size="15">+ 자리별 위치 벡터</text>
+    <text x="565" y="190" text-anchor="middle" font-size="15" font-weight="700">→ 패치 토큰 4개</text>
+    <text x="565" y="216" text-anchor="middle" font-size="15">→ 트랜스포머</text>
+    <text x="565" y="238" text-anchor="middle" font-size="15">인코더</text>
+    <rect x="30" y="272" width="628" height="66" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="344" y="299" text-anchor="middle" font-size="15">실제 크기: 224×224 RGB 사진을 16×16으로 자르면 14×14 = 196개 패치</text>
+    <text x="344" y="324" text-anchor="middle" font-size="15">한 패치의 성분은 16×16×3 = 768개, 분류용 토큰을 앞에 붙이면 197개</text>
+  </g>
+</svg>

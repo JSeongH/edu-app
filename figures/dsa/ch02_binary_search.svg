@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="title desc">
+  <title id="title">이진 탐색으로 17을 찾으며 범위를 줄이는 과정</title>
+  <desc id="desc">정렬된 배열 2, 5, 8, 12, 17, 23, 31에서 17을 찾는다. 1회에는 구간 [0, 7)의 가운데 인덱스 3의 12와 비교하고, 17이 더 크므로 low를 4로 바꾼다. 2회에는 구간 [4, 7)의 가운데 인덱스 5의 23과 비교하고, 17이 더 작으므로 high를 5로 바꾼다. 3회에는 구간 [4, 5)의 인덱스 4에서 17을 찾는다. 비교는 세 번이다. 같은 값을 선형 탐색으로 찾으면 앞에서부터 다섯 번 비교한다.</desc>
+  <rect width="680" height="340" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="20" y="36" font-size="19" font-weight="700">이진 탐색: 17을 찾으며 후보 구간을 절반씩 줄인다</text>
+    <text x="20" y="72" font-size="15" fill="#718096">인덱스</text>
+    
+<g font-size="15" fill="#718096" text-anchor="middle">
+    <text x="246" y="72">0</text>
+    <text x="306" y="72">1</text>
+    <text x="366" y="72">2</text>
+    <text x="426" y="72">3</text>
+    <text x="486" y="72">4</text>
+    <text x="546" y="72">5</text>
+    <text x="606" y="72">6</text>
+    </g>
+    <text x="20" y="100" font-size="16" font-weight="700">1회  구간 [0, 7)</text>
+    <text x="20" y="122" font-size="15">mid=3: 12 &lt; 17 → low=4</text>
+    <rect x="216" y="82" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="246" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">2</text>
+    <rect x="276" y="82" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="306" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">5</text>
+    <rect x="336" y="82" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="366" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">8</text>
+    <rect x="396" y="82" width="60" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="426" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">12</text>
+    <rect x="456" y="82" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="486" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">17</text>
+    <rect x="516" y="82" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="546" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">23</text>
+    <rect x="576" y="82" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="606" y="111" text-anchor="middle" font-size="18" fill="#1f2d3a">31</text>
+    <text x="20" y="174" font-size="16" font-weight="700">2회  구간 [4, 7)</text>
+    <text x="20" y="196" font-size="15">mid=5: 23 &gt; 17 → high=5</text>
+    <rect x="216" y="156" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="246" y="185" text-anchor="middle" font-size="18" fill="#718096">2</text>
+    <rect x="276" y="156" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="306" y="185" text-anchor="middle" font-size="18" fill="#718096">5</text>
+    <rect x="336" y="156" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="366" y="185" text-anchor="middle" font-size="18" fill="#718096">8</text>
+    <rect x="396" y="156" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="426" y="185" text-anchor="middle" font-size="18" fill="#718096">12</text>
+    <rect x="456" y="156" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="486" y="185" text-anchor="middle" font-size="18" fill="#1f2d3a">17</text>
+    <rect x="516" y="156" width="60" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2.5"/>
+    <text x="546" y="185" text-anchor="middle" font-size="18" fill="#1f2d3a">23</text>
+    <rect x="576" y="156" width="60" height="44" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="606" y="185" text-anchor="middle" font-size="18" fill="#1f2d3a">31</text>
+    <text x="20" y="248" font-size="16" font-weight="700">3회  구간 [4, 5)</text>
+    <text x="20" y="270" font-size="15" fill="#2f855a">mid=4: 17 = 17 → 찾음</text>
+    <rect x="216" y="230" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="246" y="259" text-anchor="middle" font-size="18" fill="#718096">2</text>
+    <rect x="276" y="230" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="306" y="259" text-anchor="middle" font-size="18" fill="#718096">5</text>
+    <rect x="336" y="230" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="366" y="259" text-anchor="middle" font-size="18" fill="#718096">8</text>
+    <rect x="396" y="230" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="426" y="259" text-anchor="middle" font-size="18" fill="#718096">12</text>
+    <rect x="456" y="230" width="60" height="44" fill="#c6f6d5" stroke="#2f855a" stroke-width="2.5"/>
+    <text x="486" y="259" text-anchor="middle" font-size="18" fill="#1f2d3a">17</text>
+    <rect x="516" y="230" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="546" y="259" text-anchor="middle" font-size="18" fill="#718096">23</text>
+    <rect x="576" y="230" width="60" height="44" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="606" y="259" text-anchor="middle" font-size="18" fill="#718096">31</text>
+
+    <text x="20" y="304" font-size="16" font-weight="700" fill="#2f855a">결과: index=4, comparisons=3</text>
+    <text x="20" y="328" font-size="15" fill="#718096">흐린 칸은 버린 후보다. 선형 탐색이라면 2, 5, 8, 12, 17을 차례로 다섯 번 비교한다.</text>
+  </g>
+</svg>

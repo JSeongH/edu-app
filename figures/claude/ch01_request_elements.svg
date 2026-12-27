@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">요청을 점검하는 다섯 요소</title>
+  <desc id="desc">신입 회원 안내문을 예로 든 다섯 요소. 목적은 결과를 어디에 쓰는지, 맥락은 Claude가 모르는 사정, 제약은 넘으면 안 되는 선, 완료 기준은 끝났다고 할 수 있는 조건, 예시는 원하는 모양이다. 빠졌을 때 결과가 달라질 요소만 적는다.</desc>
+  <rect width="680" height="410" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="30" y="38" font-size="19" font-weight="700">요청을 점검하는 다섯 요소</text>
+    <text x="650" y="38" text-anchor="end" font-size="15" fill="#718096">예: 신입 회원 안내문</text>
+    <rect x="30" y="58" width="120" height="50" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="90" y="89" text-anchor="middle" font-size="17" font-weight="700">목적</text>
+    <rect x="164" y="58" width="486" height="50" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="78" font-size="15" fill="#718096">결과를 어디에 쓰는가</text>
+    <text x="180" y="100" font-size="16">처음 오는 신입 회원에게 보낼 안내문이다</text>
+    <rect x="30" y="118" width="120" height="50" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="90" y="149" text-anchor="middle" font-size="17" font-weight="700">맥락</text>
+    <rect x="164" y="118" width="486" height="50" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="138" font-size="15" fill="#718096">Claude가 모르는 사정은 무엇인가</text>
+    <text x="180" y="160" font-size="16">회원은 모임 장소를 모른다</text>
+    <rect x="30" y="178" width="120" height="50" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="90" y="209" text-anchor="middle" font-size="17" font-weight="700">제약</text>
+    <rect x="164" y="178" width="486" height="50" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="198" font-size="15" fill="#718096">넘으면 안 되는 선은 무엇인가</text>
+    <text x="180" y="220" font-size="16">다섯 줄 이하, 원문에 없는 내용은 넣지 않는다</text>
+    <rect x="30" y="238" width="120" height="50" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="90" y="269" text-anchor="middle" font-size="17" font-weight="700">완료 기준</text>
+    <rect x="164" y="238" width="486" height="50" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="258" font-size="15" fill="#718096">무엇을 보면 끝났다고 할 수 있는가</text>
+    <text x="180" y="280" font-size="16">날짜, 장소, 준비물, 신청 마감이 모두 있다</text>
+    <rect x="30" y="298" width="120" height="50" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="90" y="329" text-anchor="middle" font-size="17" font-weight="700">예시</text>
+    <rect x="164" y="298" width="486" height="50" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="318" font-size="15" fill="#718096">원하는 모양을 보여 줄 수 있는가</text>
+    <text x="180" y="340" font-size="16">지난달에 보낸 안내문</text>
+    <rect x="30" y="362" width="620" height="34" rx="8" fill="#fefcbf"/>
+    <text x="340" y="384" text-anchor="middle" font-size="15">다섯 칸을 늘 다 채우지 않는다. 빠졌을 때 결과가 달라질 요소만 적는다.</text>
+  </g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 410" role="img" aria-labelledby="title desc">
+  <title id="title">이진 탐색 트리에서 4와 7을 찾는 경로</title>
+  <desc id="desc">루트 5의 왼쪽 자식은 2, 오른쪽 자식은 8이다. 2의 자식은 1과 4이고, 8의 오른쪽 자식은 9다. 4를 찾을 때는 4가 5보다 작아 왼쪽 2로, 2보다 커서 오른쪽 4로 내려가 찾는다. 7을 찾을 때는 5보다 커서 오른쪽 8로, 8보다 작아 왼쪽으로 가지만 그 자리가 NULL이라 없다고 판단한다. 탐색은 한 경로만 내려가므로 비용은 트리 높이에 비례한다.</desc>
+  <rect width="680" height="410" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">이진 탐색 트리: 비교 결과에 따라 한쪽으로만 내려간다</text>
+    <text x="20" y="58" font-size="15" fill="#a0aec0">작은 키는 왼쪽, 큰 키는 오른쪽 하위 트리에 있다.</text>
+
+    <!-- 간선 -->
+    <path d="M340 100 L190 186" fill="none" stroke="#63b3ed" stroke-width="4"/>
+    <path d="M190 186 L110 276" fill="none" stroke="#a0aec0" stroke-width="2"/>
+    <path d="M190 186 L270 276" fill="none" stroke="#63b3ed" stroke-width="4"/>
+    <path d="M340 100 L490 186" fill="none" stroke="#fc8181" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M490 186 L444 254" fill="none" stroke="#fc8181" stroke-width="3" stroke-dasharray="7 5"/>
+    <path d="M490 186 L570 276" fill="none" stroke="#a0aec0" stroke-width="2"/>
+
+    <!-- 간선 설명 -->
+    <text x="252" y="132" text-anchor="end" font-size="15" fill="#63b3ed">4 &lt; 5 → 왼쪽</text>
+    <text x="240" y="226" font-size="15" fill="#63b3ed">4 &gt; 2 → 오른쪽</text>
+    <text x="428" y="132" font-size="15" fill="#fc8181">7 &gt; 5 → 오른쪽</text>
+
+    <!-- 노드 -->
+    <circle cx="340" cy="100" r="25" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="340" y="107" text-anchor="middle" font-size="19">5</text>
+    <circle cx="190" cy="186" r="25" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="190" y="193" text-anchor="middle" font-size="19">2</text>
+    <circle cx="490" cy="186" r="25" fill="#17181c" stroke="#fc8181" stroke-width="2.5"/>
+    <text x="490" y="193" text-anchor="middle" font-size="19">8</text>
+    <circle cx="110" cy="276" r="25" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="110" y="283" text-anchor="middle" font-size="19">1</text>
+    <circle cx="270" cy="276" r="25" fill="#1c4532" stroke="#68d391" stroke-width="3"/>
+    <text x="270" y="283" text-anchor="middle" font-size="19">4</text>
+    <circle cx="570" cy="276" r="25" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="570" y="283" text-anchor="middle" font-size="19">9</text>
+    <rect x="404" y="256" width="66" height="34" rx="6" fill="#5a2626" stroke="#fc8181" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="437" y="279" text-anchor="middle" font-size="15" fill="#fc8181">NULL</text>
+    <text x="437" y="314" text-anchor="middle" font-size="15" fill="#fc8181">7 &lt; 8 → 왼쪽은 NULL</text>
+
+    <!-- 결과 -->
+    <text x="20" y="352" font-size="16" fill="#68d391"><tspan font-weight="700">contains(4)</tspan>: 5 → 2 → 4, 세 번 비교해 찾는다(found=1)</text>
+    <text x="20" y="376" font-size="16" fill="#fc8181"><tspan font-weight="700">contains(7)</tspan>: 5 → 8 → NULL, 없다(missing=0)</text>
+    <text x="20" y="398" font-size="15" fill="#a0aec0">내려가는 경로가 하나뿐이라 탐색 비용은 트리 높이 h에 비례하는 O(h)다.</text>
+  </g>
+</svg>

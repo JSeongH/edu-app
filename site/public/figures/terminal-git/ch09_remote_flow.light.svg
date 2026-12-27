@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 432" role="img" aria-labelledby="title desc">
+  <title id="title">로컬 복제본과 원격 저장소가 주고받는 흐름</title>
+  <desc id="desc">원격 저장소 practice-remote.git은 origin이라는 이름으로 연결된다. 동료 복제본 teammate-clone에서 커밋 Add teammate note를 git push로 원격에 보낸다. 내 복제본 practice-clone은 git fetch origin으로 원격의 새 커밋을 받아 origin/main만 갱신하고, git pull --ff-only로 main까지 빨리 감는다. 그다음 내 커밋 Add my note를 git push로 원격에 보낸다. 원격에 다른 사람의 새 커밋이 있으면 push는 거절된다.</desc>
+  <rect width="680" height="432" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">원격 저장소와 주고받는 길</text>
+
+    <rect x="24" y="54" width="632" height="72" rx="12" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="340" y="83" text-anchor="middle" font-size="17" font-weight="700">원격 저장소 origin</text>
+    <text x="340" y="109" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">practice-remote.git</text>
+
+    <rect x="24" y="282" width="336" height="84" rx="12" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="192" y="308" text-anchor="middle" font-size="16" font-weight="700">내 복제본</text>
+    <text x="192" y="331" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">practice-clone</text>
+    <text x="192" y="354" text-anchor="middle" font-size="15" fill="#718096" font-family="ui-monospace, Menlo, Consolas, monospace">main · origin/main</text>
+
+    <rect x="410" y="282" width="246" height="84" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="533" y="308" text-anchor="middle" font-size="16" font-weight="700">동료 복제본</text>
+    <text x="533" y="331" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">teammate-clone</text>
+
+    <path d="M533 280 V140" fill="none" stroke="#1f2d3a" stroke-width="3"/>
+    <path d="M533 128 l-7 12 h14 z" fill="#1f2d3a"/>
+    <rect x="471" y="172" width="124" height="30" rx="15" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="533" y="192" text-anchor="middle" font-size="15" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">① git push</text>
+    <rect x="450" y="211" width="166" height="22" fill="#f7fafc"/>
+    <text x="533" y="226" text-anchor="middle" font-size="15" fill="#718096" font-family="ui-monospace, Menlo, Consolas, monospace">Add teammate note</text>
+
+    <path d="M130 128 V268" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+    <path d="M130 280 l-7 -12 h14 z" fill="#2b6cb0"/>
+    <rect x="28" y="150" width="204" height="30" rx="15" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="130" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#2b6cb0" font-family="ui-monospace, Menlo, Consolas, monospace">② git fetch origin</text>
+    <rect x="22" y="212" width="216" height="30" rx="15" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="130" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#2b6cb0" font-family="ui-monospace, Menlo, Consolas, monospace">③ git pull --ff-only</text>
+
+    <path d="M312 280 V140" fill="none" stroke="#2f855a" stroke-width="3"/>
+    <path d="M312 128 l-7 12 h14 z" fill="#2f855a"/>
+    <rect x="252" y="172" width="120" height="30" rx="15" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="312" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#2f855a" font-family="ui-monospace, Menlo, Consolas, monospace">④ git push</text>
+    <rect x="256" y="211" width="112" height="22" fill="#f7fafc"/>
+    <text x="312" y="226" text-anchor="middle" font-size="15" fill="#718096" font-family="ui-monospace, Menlo, Consolas, monospace">Add my note</text>
+
+    <text x="24" y="394" font-size="15">fetch는 origin/main만 갱신하고, pull --ff-only는 main까지 빨리 감는다.</text>
+    <text x="24" y="416" font-size="15" fill="#718096">push는 내 커밋을 원격에 보낸다. 원격에 남의 새 커밋이 있으면 거절된다.</text>
+  </g>
+</svg>

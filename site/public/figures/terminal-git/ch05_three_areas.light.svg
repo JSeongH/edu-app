@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">작업 트리, 스테이징 영역, 커밋 이력</title>
+  <desc id="desc">작업 트리에는 지금 편집하는 README.md와 .gitignore가 있고, debug.log는 .gitignore의 *.log 규칙으로 무시된다. git add는 변경을 스테이징 영역으로 골라 다음 커밋 후보로 만든다. git commit은 스테이징된 변경을 커밋 이력에 스냅샷으로 기록한다. 새 저장소는 아직 No commits yet 상태다. git status는 새 파일을 Untracked files, 스테이징한 파일을 Changes to be committed로 보여 준다.</desc>
+  <rect width="680" height="380" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="38" font-size="19" font-weight="700">Git이 보는 세 영역</text>
+
+    <path d="M119 106 C150 62 300 62 331 98" fill="none" stroke="#2b6cb0" stroke-width="3"/>
+    <path d="M336 106 l-12 -4 l8 -9 z" fill="#2b6cb0"/>
+    <text x="225" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#2b6cb0" font-family="ui-monospace, Menlo, Consolas, monospace">git add</text>
+    <path d="M340 106 C371 62 521 62 552 98" fill="none" stroke="#2f855a" stroke-width="3"/>
+    <path d="M557 106 l-12 -4 l8 -9 z" fill="#2f855a"/>
+    <text x="446" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#2f855a" font-family="ui-monospace, Menlo, Consolas, monospace">git commit</text>
+
+    <rect x="24" y="110" width="190" height="190" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="119" y="140" text-anchor="middle" font-size="17" font-weight="700">작업 트리</text>
+    <text x="119" y="164" text-anchor="middle" font-size="15" fill="#718096">지금 편집하는 파일</text>
+    <g font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <rect x="40" y="180" width="158" height="32" rx="7" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.2"/>
+      <text x="54" y="201">README.md</text>
+      <rect x="40" y="218" width="158" height="32" rx="7" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.2"/>
+      <text x="54" y="239">.gitignore</text>
+      <rect x="40" y="256" width="158" height="32" rx="7" fill="#ffffff" stroke="#718096" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="54" y="277" fill="#718096">debug.log</text>
+    </g>
+    <text x="186" y="277" text-anchor="end" font-size="15" fill="#718096">무시</text>
+
+    <rect x="245" y="110" width="190" height="190" rx="12" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="340" y="140" text-anchor="middle" font-size="17" font-weight="700">스테이징 영역</text>
+    <text x="340" y="164" text-anchor="middle" font-size="15" fill="#718096">다음 커밋에 넣을 변경</text>
+    <rect x="261" y="180" width="158" height="32" rx="7" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="275" y="201" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace">README.md</text>
+    <text x="340" y="240" text-anchor="middle" font-size="15">add한 변경만 들어온다</text>
+    <text x="340" y="264" text-anchor="middle" font-size="15" fill="#718096">저장만으로는 오지 않는다</text>
+
+    <rect x="466" y="110" width="190" height="190" rx="12" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="561" y="140" text-anchor="middle" font-size="17" font-weight="700">커밋 이력</text>
+    <text x="561" y="164" text-anchor="middle" font-size="15" fill="#718096">저장소에 남는 스냅샷</text>
+    <circle cx="561" cy="204" r="16" fill="#ffffff" stroke="#2f855a" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <text x="561" y="244" text-anchor="middle" font-size="15">commit하면 생긴다</text>
+    <text x="561" y="268" text-anchor="middle" font-size="15" fill="#718096" font-family="ui-monospace, Menlo, Consolas, monospace">No commits yet</text>
+
+    <rect x="24" y="314" width="632" height="54" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="340" y="336" text-anchor="middle" font-size="15" font-weight="700">git status로 파일이 어느 영역에 있는지 읽는다</text>
+    <text x="340" y="358" text-anchor="middle" font-size="15" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#718096">Untracked files  ·  Changes to be committed</text>
+  </g>
+</svg>
