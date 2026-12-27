@@ -196,3 +196,106 @@
   explanation: "재할당 때 기존 원소를 옮길 수 있어 그 한 번은 O(n) 작업이 될 수 있다. 여러 번 추가한 분할 상환 비용과 개별 최악 비용을 구분한다."
   source:
     quote: "재할당이 일어나는 `push` 한 번은 $O(n)$일 수 있다."
+- id: ch04-i04
+  rev: 1
+  placement: inline
+  section: '4-5'
+  objective: 5
+  type: predict
+  prompt: "후위 표기식 `9 3 - 2 /`를 스택으로 계산한 결과는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        const char *expr = "9 3 - 2 /";
+        int stack[8], size = 0;
+        for (const char *p = expr; *p != '\0'; ++p) {
+            if (*p == ' ') continue;
+            if (*p >= '0' && *p <= '9') {
+                stack[size++] = *p - '0';
+                continue;
+            }
+            int right = stack[--size];
+            int left = stack[--size];
+            stack[size++] = *p == '-' ? left - right : left / right;
+        }
+        printf("%d\n", stack[0]);
+        return 0;
+    }
+  choices: ["-3", "0", "3"]
+  answer: 2
+  explanation: "`9 3 -`에서 먼저 꺼낸 3이 오른쪽 피연산자라 9 - 3 = 6이고, `6 2 /`는 3이다. -3은 뺄셈에서만 순서를 바꿔 3 - 9 = -6을 2로 나눈 값이고, 0은 두 연산 모두 순서를 바꿔 2 / -6을 계산한 값이다."
+  source:
+    quote: "먼저 꺼낸 값이 오른쪽 피연산자다."
+- id: ch04-i05
+  rev: 1
+  placement: inline
+  section: '4-5'
+  objective: 5
+  type: mcq
+  prompt: "후위 표기식 `1 2 3 +`를 끝까지 읽었을 때의 판정으로 옳은 것은 무엇인가?"
+  choices: ["스택에 값이 둘 남으므로 연산자가 모자란 식이다", "스택에 값이 하나 남으므로 답은 5다", "`+`를 만났을 때 피연산자가 모자라 중간에 멈춘다"]
+  answer: 0
+  explanation: "`2 3 +`가 5가 되어 스택에는 1과 5가 남는다. 식이 끝났는데 값이 둘 이상이면 연산자가 모자란 잘못된 식이다. `+`를 만났을 때는 값이 셋 있었으므로 피연산자가 모자라지 않았고, 남은 값이 하나가 아니므로 5를 답으로 볼 수도 없다."
+  source:
+    quote: "연산자를 만났을 때 원소가 둘보다 적으면 피연산자가 모자라고, 식이 끝났는데 둘 이상 남으면 연산자가 모자란다."
+- id: ch04-i06
+  rev: 1
+  placement: inline
+  section: '4-6'
+  objective: 6
+  type: predict
+  prompt: "배열 {3, 5, 2, 7}의 다음 큰 수를 단조 스택으로 구하면 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        const int a[4] = {3, 5, 2, 7};
+        int next[4] = {-1, -1, -1, -1};
+        int stack[4], size = 0;
+        for (int i = 0; i < 4; ++i) {
+            while (size > 0 && a[stack[size - 1]] < a[i]) next[stack[--size]] = a[i];
+            stack[size++] = i;
+        }
+        printf("%d %d %d %d\n", next[0], next[1], next[2], next[3]);
+        return 0;
+    }
+  choices: ["7 7 7 -1", "5 7 7 -1", "5 -1 7 -1"]
+  answer: 1
+  explanation: "3은 5가 들어올 때 꺼내져 5가 되고, 5와 2는 7이 들어올 때 꺼내져 7이 된다. 7은 끝까지 남아 -1이다. `7 7 7 -1`은 오른쪽의 가장 큰 값을 적은 것이고, `5 -1 7 -1`은 바로 오른쪽 원소 하나만 비교한 것이다."
+  source:
+    quote: "새 값이 꼭대기의 값보다 크면, 꼭대기 원소의 다음 큰 수는 바로 새 값이다."
+- id: ch04-i07
+  rev: 1
+  placement: inline
+  section: '4-6'
+  objective: 6
+  type: mcq
+  prompt: "반복문 안에 `while`이 있는데도 단조 스택으로 다음 큰 수를 구하는 시간이 O(n)인 이유는 무엇인가?"
+  choices: ["인덱스마다 스택에 한 번 들어가고 많아야 한 번 나온다", "`while`은 반복마다 많아야 한 번 돈다", "배열을 먼저 정렬해 두고 시작한다"]
+  answer: 0
+  explanation: "꺼내기 횟수의 합은 넣은 횟수 n을 넘지 않으므로 모든 반복의 `while`을 합해도 n번 이하다. 한 반복에서는 `while`이 여러 번 돌 수 있다. 예제의 76은 한 번에 두 원소를 꺼낸다. 정렬은 하지 않으며, 정렬하면 원래 순서가 사라져 다음 큰 수를 구할 수 없다."
+  source:
+    quote: "인덱스 하나는 스택에 정확히 한 번 들어가고 많아야 한 번 나온다."
+- id: ch04-e11
+  rev: 1
+  placement: end
+  section: '4-5'
+  objective: 5
+  type: ox
+  prompt: "후위 표기식 `2 7 -`의 값은 5다."
+  answer: false
+  explanation: "먼저 꺼낸 7이 오른쪽 피연산자, 그다음 꺼낸 2가 왼쪽 피연산자이므로 2 - 7 = -5다. 5는 두 피연산자의 순서를 바꾼 결과다."
+  source:
+    quote: "`2 7 -`에서 7이 먼저 나오므로 `right`가 7, `left`가 2이고 결과는 2 - 7 = -5다."
+- id: ch04-e12
+  rev: 1
+  placement: end
+  section: '4-6'
+  objective: 6
+  type: blank
+  prompt: "기온 {73, 74, 75, 71, 69, 72, 76, 73}에서 인덱스 2의 75보다 따뜻한 날이 오기까지 기다리는 날 수를 숫자로 적는다."
+  answer: ["4", "4일"]
+  explanation: "75보다 큰 첫 값은 인덱스 6의 76이다. 단조 스택에서 75의 인덱스는 76이 들어올 때 꺼내지며, 기다린 날은 6 - 2 = 4다."
+  source:
+    quote: "75의 답은 인덱스 6의 76이 들어올 때 정해지며, 기다린 날은 6 - 2 = 4다."

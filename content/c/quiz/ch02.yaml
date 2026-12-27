@@ -199,8 +199,8 @@
 - id: ch02-e10
   rev: 2
   placement: end
-  section: '2-7'
-  objective: 4
+  section: '2-9'
+  objective: 5
   type: mcq
   prompt: "실습 문제 03에서 등급 판정 결과는 89점과 90점에 대해 각각 무엇인가? 점수 자체 출력은 제외한다."
   choices: ["`high`, `high`","`mid`, `high`","`mid`, `mid`"]
@@ -208,3 +208,95 @@
   explanation: "89점은 `mid` 범위의 끝이고 90점은 `high` 범위의 시작이다. 두 값의 출력이 같다면 경계를 다시 확인해야 한다."
   source:
     quote: "-1과 101은 `invalid`, 0과 69는 `low`, 70과 89는 `mid`, 90과 100은 `high`"
+- id: ch02-i06
+  rev: 1
+  placement: inline
+  section: '2-7'
+  objective: 4
+  type: predict
+  prompt: "프로그램의 출력을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        unsigned int x = 6u;
+
+        printf("%u %u\n", x & 3u, x | 1u);
+        return 0;
+    }
+  choices: ["1 7", "2 7", "2 6"]
+  answer: 1
+  explanation: "6은 2진수 110, 3은 011이므로 자리마다 `&`를 하면 010, 즉 2다. `6 | 1`은 0번 비트를 켜서 111, 즉 7이다. `1 7`은 `&`를 `&&`처럼 참과 거짓으로 계산해 1을 얻은 오답이고, `2 6`은 `|`가 꺼져 있던 0번 비트를 켜는 것을 놓친 오답이다."
+  source:
+    quote: "`&&`는 두 값을 각각 참과 거짓으로 보고 0 또는 1을 내지만, `&`는 비트마다 계산한다."
+- id: ch02-i07
+  rev: 1
+  placement: inline
+  section: '2-7'
+  objective: 4
+  type: mcq
+  prompt: "`int`와 `unsigned int`가 모두 32비트인 환경에서 31번 비트만 1인 값을 정의된 방법으로 만드는 식은 무엇인가?"
+  choices: ["`1 << 31`", "`1 << 32`", "`1u << 31`"]
+  answer: 2
+  explanation: "`1u`는 `unsigned int` 상수이고 시프트 횟수 31은 비트 수 32보다 작으므로 결과가 정의된다. `1 << 31`은 부호 있는 `int`의 시프트 결과가 `int`로 표현되지 않아 정의되지 않은 동작이다. `1 << 32`는 시프트 횟수가 자료형의 비트 수 이상이라 역시 정의되지 않은 동작이다."
+  source:
+    quote: "그래서 비트를 다룰 때는 `unsigned int` 값과 `1u` 같은 상수를 쓰고, 시프트 횟수를 0 이상 비트 수 미만으로 둔다."
+- id: ch02-i08
+  rev: 1
+  placement: inline
+  section: '2-8'
+  objective: 4
+  type: mcq
+  prompt: "괄호 없이 쓴 `x & 1 == 0`은 어떻게 묶이는가?"
+  choices: ["`x & (1 == 0)`", "`(x & 1) == 0`", "`(x & 1) && (x == 0)`"]
+  answer: 0
+  explanation: "`==`가 `&`보다 먼저 묶이므로 `1 == 0`을 먼저 계산하고, 그 결과 0과 `x`를 `&`로 묶는다. 그래서 값은 언제나 0이다. `(x & 1) == 0`은 의도한 짝수 검사이지만 괄호를 직접 써야 그렇게 묶인다. `&&`는 식에 없으므로 세 번째 보기는 맞지 않다."
+  source:
+    quote: "그래서 짝수인지 확인하려고 아래처럼 쓰면 `x & (1 == 0)`, 즉 `x & 0`이 되어 `x`와 관계없이 0이다."
+- id: ch02-i09
+  rev: 1
+  placement: inline
+  section: '2-8'
+  objective: 4
+  type: blank
+  prompt: "`unsigned int s = 5u;` 다음에 `s = s | (1u << 1);`을 실행하면 `s`는 얼마인가? 10진 정수로 적는다."
+  answer: ["7"]
+  explanation: "5는 2진수 101이고 `1u << 1`은 1번 비트만 1인 010이다. 두 값을 `|`로 묶으면 111, 즉 7이다."
+  source:
+    quote: "`1u << k`는 `k`번 비트만 1인 값이다."
+- id: ch02-e11
+  rev: 1
+  placement: end
+  section: '2-7'
+  objective: 4
+  type: ox
+  prompt: "`int`가 32비트인 환경에서 `1 << 31`은 정의된 결과를 내므로, 31번 비트를 켜는 데 그대로 써도 된다."
+  answer: false
+  explanation: "1을 31칸 옮긴 값은 32비트 `int`로 표현되지 않으므로 정의되지 않은 동작이다. 31번 비트를 켤 때는 `unsigned int` 상수 `1u`를 써서 `1u << 31`로 만든다."
+  source:
+    quote: "`int`가 32비트인 환경의 `1 << 31`처럼 시프트 결과가 `int`로 표현되지 않으면 정의되지 않은 동작"
+- id: ch02-e12
+  rev: 1
+  placement: end
+  section: '2-8'
+  objective: 4
+  type: predict
+  prompt: "프로그램의 출력을 고른다."
+  code: |
+    #include <stdio.h>
+
+    int main(void)
+    {
+        unsigned int s = 12u;
+
+        s = s & ~(1u << 2);
+        s = s ^ (1u << 0);
+        printf("%u %u\n", s, (s >> 3) & 1u);
+        return 0;
+    }
+  choices: ["13 1", "9 0", "9 1"]
+  answer: 2
+  explanation: "12는 1100이다. 2번 비트를 끄면 1000(8)이 되고, 0번 비트를 뒤집으면 1001(9)이 된다. 9의 3번 비트는 1이므로 두 번째 값은 1이다. `13 1`은 2번 비트를 끄는 줄을 건너뛰고 12에서 0번 비트만 뒤집은 결과이고, `9 0`은 1001의 3번 비트를 0으로 잘못 읽은 결과다."
+  source:
+    quote: "끄기에 쓰는 `~(1u << k)`는 `k`번 비트만 0이고 나머지가 모두 1인 값이다."

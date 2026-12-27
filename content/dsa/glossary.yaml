@@ -175,6 +175,7 @@
 - term: 다익스트라 알고리즘
   english: "Dijkstra's algorithm"
   defined_in: ch12
+  taught_in: ch17
 - term: 격자
   english: grid
   defined_in: ch12
@@ -241,3 +242,179 @@
 - term: 신장 트리
   english: spanning tree
   defined_in: ch15
+- term: 증가 배율
+  english: growth factor
+  defined_in: ch03
+- term: 호출 스택
+  english: call stack
+  defined_in: ch04
+- term: 피연산자
+  english: operand
+  defined_in: ch04
+- term: 중위 표기법
+  english: infix notation
+  defined_in: ch04
+- term: 후위 표기법
+  english: postfix notation
+  defined_in: ch04
+- term: 다음 큰 수
+  english: next greater element
+  defined_in: ch04
+- term: 단조 스택
+  english: monotonic stack
+  defined_in: ch04
+- term: 덱
+  english: deque
+  defined_in: ch05
+- term: 원형 버퍼
+  english: circular buffer
+  defined_in: ch05
+- term: 더미 노드
+  english: dummy node
+  defined_in: ch06
+- term: 플로이드의 사이클 찾기 알고리즘
+  english: Floyd's cycle-finding algorithm
+  defined_in: ch06
+- term: 이중 연결 리스트
+  english: doubly linked list
+  defined_in: ch06
+- term: 분할
+  english: partition
+  defined_in: ch07
+- term: 피벗
+  english: pivot
+  defined_in: ch07
+- term: 세 갈래 분할
+  english: three-way partitioning
+  defined_in: ch07
+- term: 계수 정렬
+  english: counting sort
+  defined_in: ch07
+- term: 후속자
+  english: successor
+  defined_in: ch08
+- term: 전위 순회
+  english: preorder traversal
+  defined_in: ch08
+- term: 후위 순회
+  english: postorder traversal
+  defined_in: ch08
+- term: 균형 이진 탐색 트리
+  english: balanced binary search tree
+  defined_in: ch08
+- term: 회전
+  english: rotation
+  defined_in: ch08
+- term: AVL 트리
+  english: AVL tree
+  defined_in: ch08
+- term: 레드-블랙 트리
+  english: red-black tree
+  defined_in: ch08
+- term: 개방 주소법
+  english: open addressing
+  defined_in: ch09
+- term: 선형 탐사
+  english: linear probing
+  defined_in: ch09
+- term: 삭제 표시
+  english: tombstone
+  defined_in: ch09
+- term: 재해시
+  english: rehashing
+  defined_in: ch09
+- term: 인접 행렬
+  english: adjacency matrix
+  defined_in: ch10
+- term: 희소 그래프
+  english: sparse graph
+  defined_in: ch10
+- term: 조밀한 그래프
+  english: dense graph
+  defined_in: ch10
+- term: 차수
+  english: degree
+  defined_in: ch10
+- term: 이분 그래프
+  english: bipartite graph
+  defined_in: ch10
+- term: 아래에서 위로 힙 만들기
+  english: bottom-up heap construction
+  defined_in: ch11
+- term: 최대 힙
+  english: max-heap
+  defined_in: ch11
+- term: 벨만-포드 알고리즘
+  english: Bellman-Ford algorithm
+  defined_in: ch12
+  taught_in: ch17
+- term: 탐욕 알고리즘
+  english: greedy algorithm
+  defined_in: ch14
+  taught_in: ch16
+- term: 가중치
+  english: weight
+  defined_in: ch15
+- term: 탐욕 선택 속성
+  english: greedy choice property
+  defined_in: ch16
+- term: 교환 논증
+  english: exchange argument
+  defined_in: ch16
+- term: 반례
+  english: counterexample
+  defined_in: ch16
+- term: 활동 선택 문제
+  english: activity selection problem
+  defined_in: ch16
+- term: 분할 가능한 배낭 문제
+  english: fractional knapsack problem
+  defined_in: ch16
+- term: 가중치 그래프
+  english: weighted graph
+  defined_in: ch17
+- term: 완화
+  english: relaxation
+  defined_in: ch17
+- term: 단일 출발점 최단 경로
+  english: single-source shortest path
+  defined_in: ch17
+- term: 지연 삭제
+  english: lazy deletion
+  defined_in: ch17
+- term: 음수 사이클
+  english: negative cycle
+  defined_in: ch17
+- term: 모든 쌍 최단 경로
+  english: all-pairs shortest path
+  defined_in: ch17
+- term: 플로이드-워셜 알고리즘
+  english: Floyd-Warshall algorithm
+  defined_in: ch17
+- term: 매개 변수 탐색
+  english: parametric search
+  defined_in: ch18
+- term: 결정 문제
+  english: decision problem
+  defined_in: ch18
+- term: 단조성
+  english: monotonicity
+  defined_in: ch18
+- term: 시뮬레이션
+  english: simulation
+  defined_in: ch19
+- term: 방향 배열
+  english: direction array
+  defined_in: ch19
+- term: 2차원 누적 합
+  english: 2D prefix sum
+  defined_in: ch19
+- term: 포함-배제 원리
+  english: inclusion-exclusion principle
+  defined_in: ch19
+- term: 생명 게임
+  english: Game of Life
+  defined_in: ch19
+- term: 점유율
+  english: occupancy
+  defined_in: ch09
