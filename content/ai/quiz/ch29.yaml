@@ -201,3 +201,43 @@
   explanation: 분산 9의 제곱근 3에 음수 잡음을 곱해 평균 2에서 3을 뺀다.
   source:
     quote: 표준편차 σ는 분산의 양의 제곱근이다
+
+- id: ch29-i08
+  rev: 1
+  placement: inline
+  section: 29-6
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "손실을 복원 + β × KL로 두고 β를 0에서 16까지 키웠다. 입력 [8, 2]에 대해 인코더가 고르는 평균은 어떻게 움직이나?"
+  choices: ["3에서 0 쪽으로 줄어든다","3에 그대로 머문다","3보다 커진다"]
+  answer: 0
+  explanation: "β가 커질수록 KL 항이 평균을 사전분포의 중심 0으로 끌어당긴다. β = 0, 1, 4, 16에서 평균은 3, 2, 1, 0.33이었고 복원 오차는 늘었다."
+  source:
+    quote: "β가 커질수록 평균이 사전분포의 중심 0으로 끌려가고, 복원 오차는 늘어난다"
+
+- id: ch29-i09
+  rev: 1
+  placement: inline
+  section: 29-7
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: "정상 부품으로 정한 문턱 0.01에서, 표식이 없는 결함 [5, 5]의 복원 오차는 얼마인가?"
+  answer: ["0","0.0"]
+  explanation: "[5, 5]는 z = 0으로 압축되고 디코더가 [5, 5]를 그대로 만들어 오차가 0이다. 잠재 공간 안에서 표현할 수 있는 이상이라 복원 오차로는 놓친다."
+  source:
+    quote: "[5, 5] 0.0 정상"
+
+- id: ch29-e10
+  rev: 1
+  placement: end
+  section: 29-6
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "학습 기록에서 KL 항이 계속 0에 가깝게 붙어 있다면, 인코더가 입력의 정보를 잠재값에 잘 담고 있다는 뜻이다."
+  answer: false
+  explanation: "KL이 0이면 입력별 잠재 분포가 사전분포와 같다는 뜻이라 z로 어느 입력인지 알 수 없다. 사후 붕괴를 의심한다. 오답 해설: 참으로 보면 손실 항 하나가 작다는 사실을 표현의 품질로 읽은 것이다."
+  source:
+    quote: "학습 기록에서 KL 항이 0에 가깝게 붙어 있으면 의심한다"
