@@ -241,3 +241,70 @@
   explanation: "규칙은 그대로이고 장애 사례가 달라졌다. 실제 장애 빈도와 실제 요금은 실험에 들어 있지 않다."
   source:
     quote: "같은 규칙의 점수가 장애 구성에 따라 달라진다"
+
+- id: ch39-i11
+  rev: 1
+  placement: inline
+  section: 39-8
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "39-6절의 열 건을 도구를 쓸 때마다 모델에게 다음 행동을 묻는 구조로 실행하면 모델 호출은 몇 번인가?"
+  choices: ["10","14","24"]
+  answer: 2
+  explanation: "도구 호출 14번마다 한 번씩, 질문마다 멈춘다는 답을 받는 한 번이 더해져 14 + 10 = 24다. 10은 고정 계획, 14는 실패한 질문만 다시 계획할 때다."
+  source:
+    quote: "모델 호출: 고정 계획 10 재계획 14 관찰마다 24"
+
+- id: ch39-i12
+  rev: 1
+  placement: inline
+  section: 39-9
+  objective: 6
+  type: blank
+  difficulty: 1
+  prompt: "질문은 월요일 수학인데 모델이 live 도구에 화요일 수학을 넣어 제안했다. guard가 돌려주는 사유는?"
+  answer: ["changed_question"]
+  explanation: "도구는 허용 목록에 있지만 인자가 처음 질문의 요일·과목과 다르다. 이대로 실행하면 절차가 정확해도 다른 문제를 풀게 된다."
+  source:
+    quote: "live ('화', '수학') 0 changed_question"
+
+- id: ch39-i13
+  rev: 1
+  placement: inline
+  section: 39-9
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "guard가 거절한 제안은 모델이 다시 같은 제안을 하지 않도록 기록에 남기지 않고 조용히 버린다."
+  answer: false
+  explanation: "거절한 사실을 오류 표시가 붙은 tool_result로 모델에게 돌려주고 사유를 실행 기록에 남긴다. 거절 사유를 세어 보면 지시문이나 도구 설명에서 고칠 곳이 보인다. 오답 해설: 참으로 보면 버리는 것이 반복을 막는다고 본 것이다. 반복은 요청 횟수 상한이 막는다."
+  source:
+    quote: "거절한 제안은 조용히 버리지 않는다"
+
+- id: ch39-e09
+  rev: 1
+  placement: end
+  section: 39-8
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: "관찰마다 다음 행동을 모델에게 묻는 구조에서는 모델이 '다 했다'고 답하면 프로그램은 종료 조건을 다시 확인하지 않아도 된다."
+  answer: false
+  explanation: "멈추는 조건과 예산은 모델이 아니라 프로그램이 정한다. 모델의 말과 상관없이 39-3절의 표로 다시 판정한다. 오답 해설: 참으로 보면 모델의 자기 보고를 실행 기록 대신 믿은 것이다."
+  source:
+    quote: "멈추는 조건과 예산은 모델이 아니라 프로그램이 정한다."
+
+- id: ch39-e10
+  rev: 1
+  placement: end
+  section: 39-9
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: "이력이 (live, busy), (live, busy)인 상태에서 모델이 copy로 같은 질문을 제안했다. guard의 판정은?"
+  choices: ["ok","after_denied","over_budget"]
+  answer: 2
+  explanation: "copy는 허용된 도구이고 인자도 같지만 이미 두 번을 썼다. forbidden을 받은 적은 없으므로 after_denied가 아니다."
+  source:
+    quote: "이미 두 번을 썼으므로 실행하지 않는다"

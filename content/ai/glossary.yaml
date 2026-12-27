@@ -354,3 +354,6 @@
 - {term: 컨테이너, english: container, defined_in: ch50}
 - {term: 볼륨, english: volume, defined_in: ch50}
 - {term: 코사인 거리, english: cosine distance, defined_in: ch50}
+- {term: 계획 후 실행, english: plan-and-execute, defined_in: ch39}
+- {term: 재계획, english: replanning, defined_in: ch39}
+- {term: 상관된 오류, english: correlated errors, defined_in: ch40}
