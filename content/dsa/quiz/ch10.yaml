@@ -224,3 +224,67 @@
   explanation: "진입 차수는 그 정점으로 들어오는 간선 수다. 2로 들어오는 간선은 0 → 2와 1 → 2 두 개다. 2 → 3은 2에서 나가는 간선이라 세지 않는다."
   source:
     quote: "아래 코드는 먼저 정점마다 진입 차수(in-degree), 즉 그 정점으로 들어오는 간선 수를 센다."
+- id: ch10-i06
+  rev: 1
+  placement: inline
+  section: '10-4'
+  objective: 4
+  type: mcq
+  prompt: "정점 10^5개, 간선 2 × 10^5개인 그래프에 인접 행렬을 쓰지 않는 가장 큰 이유는 무엇인가?"
+  choices: ["간선의 방향을 저장할 수 없어서", "10^10칸이 필요해 메모리와 전체 탐색 시간이 감당할 수 없을 만큼 커서", "두 정점의 연결 여부를 확인하는 데 O(V)가 들어서"]
+  answer: 1
+  explanation: "인접 행렬은 정점 쌍마다 칸을 두므로 10^10칸, 1바이트씩이어도 약 10GB이고, BFS도 10^10칸을 확인해야 한다. 방향 그래프는 `matrix[u][v]`와 `matrix[v][u]`를 따로 두어 표현할 수 있다. 연결 확인은 인접 행렬이 칸 하나만 읽는 O(1)로 오히려 빠르다."
+  source:
+    quote: "인접 행렬은 $10^{10}$칸이라 한 칸을 1바이트로 잡아도 약 10GB여서 만들 수 없고, BFS 한 번도 $10^{10}$칸을 확인해 1-5절의 어림으로 100초가 걸린다."
+- id: ch10-i07
+  rev: 1
+  placement: inline
+  section: '10-6'
+  objective: 6
+  type: predict
+  prompt: "정점 6개와 5개가 각각 고리 하나를 이룬 두 그래프를 두 색 칠하기로 판정한 결과는 무엇인가?"
+  code: |
+    #include <stdio.h>
+    /* 정점 0..n-1이 고리 0-1-...-(n-1)-0을 이룬다 */
+    static int is_bipartite_cycle(int n)
+    {
+        int color[8], queue[8], front = 0, back = 0;
+        for (int v = 0; v < n; ++v) color[v] = -1;
+        color[0] = 0;
+        queue[back++] = 0;
+        while (front < back) {
+            int v = queue[front++];
+            int next[2] = {(v + 1) % n, (v + n - 1) % n};
+            for (int k = 0; k < 2; ++k) {
+                int to = next[k];
+                if (color[to] == -1) {
+                    color[to] = 1 - color[v];
+                    queue[back++] = to;
+                } else if (color[to] == color[v]) {
+                    return 0;
+                }
+            }
+        }
+        return 1;
+    }
+    int main(void)
+    {
+        printf("%d %d\n", is_bipartite_cycle(6), is_bipartite_cycle(5));
+        return 0;
+    }
+  choices: ["1 0", "0 1", "1 1"]
+  answer: 0
+  explanation: "정점 6개의 고리는 길이 6인 짝수 사이클이라 0, 1을 번갈아 칠할 수 있어 1이다. 정점 5개의 고리는 길이 5인 홀수 사이클이라 한 바퀴 돌아오면 이웃한 두 정점이 같은 색이 되어 0이다. `0 1`은 짝수와 홀수를 거꾸로 본 것이고, `1 1`은 홀수 사이클도 두 색으로 칠할 수 있다고 본 것이다."
+  source:
+    quote: "사이클을 따라 한 바퀴 돌면 간선마다 색이 바뀌므로, 출발한 정점의 색으로 돌아오려면 사이클 길이가 짝수여야 한다."
+- id: ch10-e12
+  rev: 1
+  placement: end
+  section: '10-6'
+  objective: 6
+  type: ox
+  prompt: "그래프가 여러 연결 요소로 나뉘어 있으면, 이분 그래프 판정은 아직 칠하지 않은 정점마다 BFS를 새로 시작해야 모든 간선을 확인한다."
+  answer: true
+  explanation: "한 시작점의 BFS는 그 정점의 연결 요소만 칠한다. 다른 요소에 홀수 사이클이 있으면 그 요소를 칠해 보지 않고는 찾을 수 없으므로, 칠하지 않은 정점마다 새로 시작한다."
+  source:
+    quote: "그래프가 여러 연결 요소로 나뉘면 요소마다 색을 따로 정해도 되므로, 10-4절처럼 아직 칠하지 않은 정점마다 탐색을 새로 시작한다."

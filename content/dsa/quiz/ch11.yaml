@@ -209,3 +209,68 @@
   explanation: "배열 자체는 정렬되어 있지 않아도 `pop_min`은 매번 남은 값 중 최솟값을 꺼낸다. 그래서 꺼낸 순서는 오름차순이 된다."
   source:
     quote: "배열에 있는 모든 값이 정렬되어 있지는 않지만, 반복해서 `pop_min`을 하면 작은 값부터 나온다."
+- id: ch11-i05
+  rev: 1
+  placement: inline
+  section: '11-5'
+  objective: 5
+  type: mcq
+  prompt: "값 n개가 든 배열을 아래에서 위로 힙으로 만들 때 인덱스 `n / 2` 이상인 노드는 아래로 내리지 않는다. 이유는 무엇인가?"
+  choices: ["그 노드들은 자식이 없는 리프라 그 자체로 힙이라서", "그 노드들의 값은 이미 정렬되어 있어서", "그 노드들은 나중에 위로 올리기로 따로 처리해서"]
+  answer: 0
+  explanation: "인덱스가 `n / 2` 이상이면 왼쪽 자식 `2 * i + 1`이 `n` 이상이라 자식이 없다. 리프 하나는 힙 조건을 어길 상대가 없으므로 그대로 힙이다. 배열 값은 정렬되어 있다는 보장이 없고, 아래에서 위로 만들기는 아래로 내리기만 쓰며 위로 올리기를 따로 하지 않는다."
+  source:
+    quote: "인덱스 `n / 2` 이상인 노드는 왼쪽 자식 `2 * i + 1`이 `n` 이상이라 자식이 없는 리프다."
+- id: ch11-i06
+  rev: 1
+  placement: inline
+  section: '11-6'
+  objective: 6
+  type: predict
+  prompt: "크기 2인 최소 힙으로 5, 1, 9, 3, 7에서 큰 값 두 개를 남긴 뒤 루트를 출력한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        const int values[] = {5, 1, 9, 3, 7};
+        int heap[2], size = 0;              /* 크기 2인 최소 힙: heap[0] <= heap[1] */
+        for (int i = 0; i < 5; ++i) {
+            int v = values[i];
+            if (size < 2) {
+                heap[size++] = v;
+                if (size == 2 && heap[1] < heap[0]) { int t = heap[0]; heap[0] = heap[1]; heap[1] = t; }
+            } else if (v > heap[0]) {
+                heap[0] = v;                /* 루트를 밀어내고 아래로 내린다 */
+                if (heap[1] < heap[0]) { int t = heap[0]; heap[0] = heap[1]; heap[1] = t; }
+            }
+        }
+        printf("%d\n", heap[0]);
+        return 0;
+    }
+  choices: ["9", "5", "7"]
+  answer: 2
+  explanation: "처음 두 값으로 힙은 1, 5가 된다. 9가 루트 1을 밀어내 5, 9가 되고, 3은 루트 5보다 작아 버린다. 7이 루트 5를 밀어내 7, 9가 되므로 루트는 둘째로 큰 값 7이다. 9는 가장 큰 값으로 루트가 아니라 힙 안에 남고, 5는 7에게 밀려났다."
+  source:
+    quote: "새 값이 루트보다 크면 루트를 밀어내고 그 자리에 넣은 뒤 아래로 내린다."
+- id: ch11-e11
+  rev: 1
+  placement: end
+  section: '11-5'
+  objective: 5
+  type: blank
+  prompt: "배열 안에서 최대 힙을 만들어 정렬하는 힙 정렬의 추가 공간을 빅오 표기로 적는다."
+  answer: ["O(1)"]
+  explanation: "힙 정렬은 입력 배열을 그대로 힙으로 바꾸고, 루트를 힙의 마지막 칸과 바꾸며 정렬된 값을 배열 뒤쪽에 쌓는다. 따로 배열이 필요 없어 추가 공간은 상수다."
+  source:
+    quote: "힙 정렬은 힙 만들기 $O(n)$에 아래로 내리기 $n - 1$번을 더해 최악에도 $O(n \\log n)$이고, 추가 공간은 $O(1)$이다."
+- id: ch11-e12
+  rev: 1
+  placement: end
+  section: '11-6'
+  objective: 6
+  type: ox
+  prompt: "n개 가운데 큰 값 k개를 구할 때는 크기 k인 최대 힙에 값을 모으고, 새 값을 루트와 비교해 밀어낸다."
+  answer: false
+  explanation: "밀어낼 후보는 남긴 값 가운데 가장 작은 값이므로 크기 k인 최소 힙을 써서 루트에서 바로 본다. 최대 힙의 루트는 가장 큰 값이라 그 값을 밀어내면 상위 값을 잃고, 가장 작은 값을 찾으려면 힙 전체를 훑어야 한다."
+  source:
+    quote: "큰 값을 구하는데 최대 힙이 아니라 최소 힙을 쓰는 이유는, 밀어낼 후보인 \"남긴 값 가운데 가장 작은 값\"을 $O(1)$에 봐야 하기 때문이다."

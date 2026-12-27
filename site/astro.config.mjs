@@ -133,6 +133,8 @@ export default defineConfig({
 		AstroPWA({
 			// TypeScript 서비스 워커는 vite-plugin-pwa 2.0부터 buildSW 전략으로 빌드한다
 			strategies: 'buildSW',
+			// 미리 저장할 파일 하나의 한도. 모든 과목의 퀴즈가 한 묶음(quiz.*.js)이라 2026-12-27에 기본 2MiB를 넘어 4MiB로 늘렸다
+			maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
 			filename: 'sw.js',
 			registerType: 'prompt',
 			injectRegister: false,

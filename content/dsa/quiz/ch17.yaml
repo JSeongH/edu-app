@@ -1,0 +1,264 @@
+- id: ch17-i01
+  rev: 1
+  placement: inline
+  section: '17-1'
+  objective: 1
+  type: mcq
+  prompt: "거리를 `int`에 두고 무한대를 `INT_MAX`로 잡았다. 아직 닿지 않은 정점 `u`(`dist[u] == INT_MAX`)에서 비용 3인 간선을 검사 없이 완화하면 어떻게 되는가?"
+  choices: ["`dist[u] + 3`이 `INT_MAX`보다 크므로 아무것도 바뀌지 않는다", "`dist[u] + 3`이 넘쳐 정의되지 않은 동작이 된다", "컴파일러가 오류를 내서 빌드되지 않는다"]
+  answer: 1
+  explanation: "`INT_MAX`에 3을 더하면 `int` 범위를 넘는 부호 있는 정수 오버플로이고, 이는 정의되지 않은 동작이다. 실제로는 음수가 되어 닿지 않은 정점에서 엉뚱한 거리가 퍼질 수 있다. `INT_MAX`보다 큰 `int` 값은 없으므로 '더 크다'는 결과는 나올 수 없고, 값에 따라 일어나는 일이라 컴파일러가 막지 않는다."
+  source:
+    quote: "무한대를 `LLONG_MAX`로 잡으면 `dist[u] + w`가 넘쳐 정의되지 않은 동작이 된다."
+- id: ch17-i02
+  rev: 1
+  placement: inline
+  section: '17-2'
+  objective: 2
+  type: predict
+  prompt: "인접 행렬로 배열 다익스트라 알고리즘을 실행한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    #define INF 1000000
+    int main(void)
+    {
+        const int w[4][4] = {
+            {0, 4, 1, INF},
+            {INF, 0, INF, 1},
+            {INF, 2, 0, 6},
+            {INF, INF, INF, 0},
+        };
+        int dist[4] = {0, INF, INF, INF}, done[4] = {0};
+        for (int step = 0; step < 4; ++step) {
+            int u = -1;
+            for (int v = 0; v < 4; ++v)
+                if (!done[v] && (u == -1 || dist[v] < dist[u])) u = v;
+            done[u] = 1;
+            for (int v = 0; v < 4; ++v)
+                if (w[u][v] != INF && !done[v] && dist[u] + w[u][v] < dist[v]) dist[v] = dist[u] + w[u][v];
+        }
+        printf("%d %d %d\n", dist[1], dist[2], dist[3]);
+        return 0;
+    }
+  choices: ["4 1 5", "4 1 7", "3 1 4"]
+  answer: 2
+  explanation: "0을 확정하면 1이 4, 2가 1이다. 다음에 거리 1인 2를 확정하며 1을 1 + 2 = 3으로 줄이고 3을 1 + 6 = 7로 적는다. 이어 거리 3인 1을 확정하며 3을 3 + 1 = 4로 줄인다. `4 1 5`는 0 → 2 → 1이 더 짧다는 것을 놓치고 직접 간선 0 → 1(4)에 1 → 3을 더한 값이고, `4 1 7`은 1을 줄이지 못해 3까지 2 → 3으로 간 값이다."
+  source:
+    quote: "단계마다 아직 확정하지 않은 정점 가운데 `dist`가 가장 작은 $u$를 확정하고, $u$에서 나가는 간선을 모두 완화한다."
+- id: ch17-i03
+  rev: 1
+  placement: inline
+  section: '17-3'
+  objective: 3
+  type: mcq
+  prompt: "17-3의 출력에서 `pop (5, 3) skip`이 나온 이유는 무엇인가?"
+  choices: ["정점 3의 거리가 이미 4로 기록되어 있어 거리 5인 쌍은 오래된 쌍이기 때문이다", "정점 3에서 나가는 간선이 없기 때문이다", "힙이 가득 차서 쌍을 처리할 수 없기 때문이다"]
+  answer: 0
+  explanation: "(4, 3)이 먼저 나와 실습실을 처리했으므로 `dist[3]`은 4다. 꺼낸 거리 5가 기록보다 크면 지연 삭제로 버린다. 정점 3에는 기숙사로 가는 간선이 있고, 힙이 넘쳤다면 `push`가 실패해 함수가 0을 돌려준다."
+  source:
+    quote: "예전 쌍을 꺼내면 그 거리가 기록된 `dist[v]`보다 크므로 건너뛴다."
+- id: ch17-i04
+  rev: 1
+  placement: inline
+  section: '17-4'
+  objective: 4
+  type: predict
+  prompt: "간선 목록 순서가 나쁜 그래프에서 벨만-포드 알고리즘을 실행한다. 1번째 반복 뒤와 끝난 뒤의 `dist[1] dist[2] dist[3]`을 출력하며, -1은 아직 닿지 않았다는 뜻이다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    #define INF 1000000000
+    int main(void)
+    {
+        const int e[][3] = {{2, 3, -4}, {1, 2, 3}, {0, 1, 5}, {0, 2, 6}};
+        int dist[4] = {0, INF, INF, INF};
+        for (int round = 1; round <= 3; ++round) {
+            for (int i = 0; i < 4; ++i) {
+                int a = e[i][0], b = e[i][1], w = e[i][2];
+                if (dist[a] != INF && dist[a] + w < dist[b]) dist[b] = dist[a] + w;
+            }
+            if (round == 1) printf("%d %d %d / ", dist[1], dist[2], dist[3] == INF ? -1 : dist[3]);
+        }
+        printf("%d %d %d\n", dist[1], dist[2], dist[3]);
+        return 0;
+    }
+  choices: ["5 6 2 / 5 6 2", "5 6 -1 / 5 6 2", "5 6 -1 / 5 6 -1"]
+  answer: 1
+  explanation: "1번째 반복에서 2 → 3을 볼 때 `dist[2]`가 아직 `INF`라 건너뛰고, 뒤의 0 → 2에서야 `dist[2]`가 6이 된다. 2번째 반복에서 2 → 3으로 6 − 4 = 2가 된다. 첫 보기는 한 번에 끝난다고 본 것이고, 마지막 보기는 반복을 1번만 한 결과다."
+  source:
+    quote: "벨만-포드 알고리즘은 간선 순서가 나빠도 반복하며 고친다."
+- id: ch17-i05
+  rev: 1
+  placement: inline
+  section: '17-5'
+  objective: 5
+  type: ox
+  prompt: "플로이드-워셜 알고리즘에서 `k`를 가장 안쪽 반복에 두어도 모든 칸의 결과는 같다."
+  answer: false
+  explanation: "$k$번 표는 $k - 1$번 표를 다 채운 뒤에 계산해야 한다. 17-5의 출력처럼 `k`를 안쪽에 두면 `d[0][1]`을 계산하는 순간 `d[0][2]`와 `d[3][1]`이 아직 `INF`라 중간 정점이 둘인 길을 놓치고 5로 남는다."
+  source:
+    quote: "$k$번 표는 $k - 1$번 표를 다 채운 뒤에 계산하므로 $k$가 가장 바깥 반복이어야 한다."
+- id: ch17-i06
+  rev: 1
+  placement: inline
+  section: '17-6'
+  objective: 6
+  type: mcq
+  prompt: "정점 $10^5$개, 간선 $2 \\times 10^5$개이고 비용이 모두 0 이상이다. 출발점 하나에서 모든 정점까지의 거리를 구할 때 알맞은 방법은 무엇인가?"
+  choices: ["벨만-포드 알고리즘", "플로이드-워셜 알고리즘", "최소 힙 다익스트라 알고리즘"]
+  answer: 2
+  explanation: "힙 다익스트라는 $(V + E) \\log V$가 약 $5 \\times 10^6$이다. 벨만-포드는 $VE = 2 \\times 10^{10}$번이라 시간 안에 끝나지 않고, 플로이드-워셜은 $V^3 = 10^{15}$번이며 $V \\times V$ 표도 메모리에 들어가지 않는다."
+  source:
+    quote: "$V = 10^5$, $E = 2 \\times 10^5$에서 벨만-포드는 $VE = 2 \\times 10^{10}$번이라, 음수 간선이 없는데 쓰면 시간 안에 끝나지 않는다."
+- id: ch17-e01
+  rev: 1
+  placement: end
+  section: '17-1'
+  objective: 1
+  type: blank
+  prompt: "무방향 간선 9개를 17-1의 `add_edge`로 인접 리스트에 넣는다. `edges` 배열에 필요한 칸 수를 정수로 적는다."
+  answer: ["18"]
+  explanation: "무방향 간선 하나를 두 방향의 간선으로 한 번씩 넣으므로 $2 \\times 9 = 18$칸이 필요하다."
+  source:
+    quote: "12-4절의 인접 리스트에서 `Edge`에 `cost`만 더하면 되고, 무방향 간선은 두 방향으로 한 번씩 넣으므로 간선이 $m$개면 `edges`는 $2m$칸이 필요하다."
+- id: ch17-e02
+  rev: 1
+  placement: end
+  section: '17-1'
+  objective: 1
+  type: ox
+  prompt: "완화는 더 짧은 길을 찾으면 `dist[v]`를 줄이고, 더 긴 길을 찾으면 `dist[v]`를 늘린다."
+  answer: false
+  explanation: "완화는 `dist[u] + w < dist[v]`일 때만 `dist[v]`를 줄이고 그 밖에는 아무것도 하지 않는다. 그래서 `dist[v]`는 언제나 실제로 있는 어떤 길의 길이다."
+  source:
+    quote: "완화는 기록을 줄이기만 하므로 `dist[v]`는 언제나 실제로 있는 어떤 길의 길이다."
+- id: ch17-e03
+  rev: 1
+  placement: end
+  section: '17-2'
+  objective: 2
+  type: mcq
+  prompt: "배열로 최솟값을 찾는 다익스트라 알고리즘의 시간 복잡도는 무엇인가?"
+  choices: ["$O(V^2)$", "$O(V + E)$", "$O(VE)$"]
+  answer: 0
+  explanation: "정점을 고르는 데 $O(V)$가 들고 이를 $V$번 하며, 완화는 모두 합해 $O(E)$라 $O(V^2)$다. $O(V + E)$는 BFS의 비용이고, $O(VE)$는 벨만-포드 알고리즘의 비용이다."
+  source:
+    quote: "정점을 고르는 데 $O(V)$, 이를 $V$번 하므로 $O(V^2)$이다."
+- id: ch17-e04
+  rev: 1
+  placement: end
+  section: '17-2'
+  objective: 2
+  type: predict
+  prompt: "출발지 0에서 구한 `previous`로 정점 4까지의 경로를 복원한다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    int main(void)
+    {
+        const int previous[5] = {0, 0, 0, 1, 3};
+        int route[5], count = 0;
+        for (int at = 4; at != 0; at = previous[at]) route[count++] = at;
+        route[count++] = 0;
+        for (int i = count - 1; i >= 0; --i) printf("%d ", route[i]);
+        putchar('\n');
+        return 0;
+    }
+  choices: ["4 3 1 0", "0 2 3 4", "0 1 3 4"]
+  answer: 2
+  explanation: "4에서 `previous`를 따라가면 4 → 3 → 1 → 0이고, 이를 거꾸로 출력해 `0 1 3 4`다. `4 3 1 0`은 뒤집지 않고 출력한 순서이고, 2는 `previous[2] = 0`일 뿐 이 경로에 없다."
+  source:
+    quote: "경로 복원은 12-3절과 같다."
+- id: ch17-e05
+  rev: 1
+  placement: end
+  section: '17-3'
+  objective: 3
+  type: mcq
+  prompt: "지연 삭제를 쓰는 다익스트라 알고리즘에서 힙의 용량은 얼마로 잡아야 넘치지 않는가?"
+  choices: ["정점 수 $V$", "방향 간선 수 + 1", "정점 수의 제곱 $V^2$"]
+  answer: 1
+  explanation: "쌍은 출발점 하나와 완화에 성공할 때마다 들어가고, 간선마다 완화는 한 번이라 많아야 $E + 1$개다. 같은 정점의 쌍이 여러 개 쌓이므로 $V$로는 모자랄 수 있고, $V^2$은 필요보다 크다."
+  source:
+    quote: "쌍은 완화에 성공할 때만 넣으므로 힙에는 많아야 $E + 1$개가 들어간다."
+- id: ch17-e06
+  rev: 1
+  placement: end
+  section: '17-3'
+  objective: 3
+  type: ox
+  prompt: "정점 5,000개의 거의 모든 쌍에 간선이 있는 그래프에서는 배열 다익스트라 알고리즘이 최소 힙 다익스트라 알고리즘보다 연산이 적다."
+  answer: true
+  explanation: "간선이 약 $2.5 \\times 10^7$개라 힙 구현은 $E \\log V$가 약 $3 \\times 10^8$이고, 배열 구현은 $V^2 = 2.5 \\times 10^7$이다. 조밀한 그래프에서는 배열 구현이 유리하다."
+  source:
+    quote: "반대로 정점 5,000개의 거의 모든 쌍에 간선이 있으면 힙 구현은 $E \\log V \\approx 3 \\times 10^8$, 배열 구현은 $2.5 \\times 10^7$이다."
+- id: ch17-e07
+  rev: 1
+  placement: end
+  section: '17-4'
+  objective: 4
+  type: ox
+  prompt: "벨만-포드 알고리즘에서 모든 간선을 $V$번째로 보았을 때도 줄어드는 거리가 있으면, 출발지에서 닿는 음수 사이클이 있다."
+  answer: true
+  explanation: "음수 사이클이 없으면 최단 경로는 간선이 많아야 $V - 1$개라 $V - 1$번 뒤에는 더 완화되는 간선이 없다. $V$번째에도 줄면 사이클을 돌수록 줄어드는 음수 사이클이 있다는 뜻이다."
+  source:
+    quote: "음수 사이클이 없으면 $V - 1$번 뒤에는 어떤 간선도 더 완화되지 않으므로, $V$번째에도 줄어드는 거리가 있으면 출발지에서 닿는 음수 사이클이 있다."
+- id: ch17-e08
+  rev: 1
+  placement: end
+  section: '17-4'
+  objective: 4
+  type: mcq
+  prompt: "벨만-포드 알고리즘에서 `dist[a->from] != INF`인 간선만 완화하는 이유는 무엇인가?"
+  choices: ["`INF`인 정점에서 나가는 간선은 비용이 항상 0이라 볼 필요가 없어서", "간선을 덜 보아 시간 복잡도를 $O(V + E)$로 줄이려고", "음수 비용을 더한 `INF + (-2)`가 `INF`보다 작아 닿지 않은 정점이 닿은 것처럼 보이지 않게 하려고"]
+  answer: 2
+  explanation: "음수 간선이 있으면 `INF`에 음수를 더한 값이 `INF`보다 작아져 완화가 성공하고, 닿지 않은 정점의 거리가 `INF - 2`처럼 바뀐다. 간선 비용은 출발 정점과 관계없이 정해져 있고, 검사를 해도 반복은 그대로라 시간은 $O(VE)$다."
+  source:
+    quote: "`dist[a->from] != INF` 검사를 빼면 1번째 반복의 2 → 1에서 `INF + (-2)`가 `INF`보다 작아, 닿지 않은 정점 1이 `INF - 2`가 된다."
+- id: ch17-e09
+  rev: 1
+  placement: end
+  section: '17-5'
+  objective: 5
+  type: predict
+  prompt: "세 정점에 플로이드-워셜 알고리즘을 실행한다. `INF`는 1000000이다. 출력은 무엇인가?"
+  code: |
+    #include <stdio.h>
+    #define INF 1000000
+    int main(void)
+    {
+        int d[3][3] = {{0, 8, 1}, {4, 0, INF}, {INF, 2, 0}};
+        for (int k = 0; k < 3; ++k)
+            for (int i = 0; i < 3; ++i)
+                for (int j = 0; j < 3; ++j)
+                    if (d[i][k] != INF && d[k][j] != INF && d[i][k] + d[k][j] < d[i][j])
+                        d[i][j] = d[i][k] + d[k][j];
+        printf("%d %d %d\n", d[0][1], d[1][2], d[2][0]);
+        return 0;
+    }
+  choices: ["3 5 6", "8 5 6", "3 1000000 6"]
+  answer: 0
+  explanation: "0 → 2 → 1이 1 + 2 = 3으로 직접 간선 8보다 짧다. 1 → 0 → 2는 4 + 1 = 5이고, 2 → 1 → 0은 2 + 4 = 6이다. `8 5 6`은 0 → 1을 직접 간선으로만 본 값이고, `3 1000000 6`은 1에서 0을 거쳐 2로 가는 길을 놓친 값이다."
+  source:
+    quote: "이 길이 $k$를 지나지 않으면 $d_{k-1}[i][j]$이고, 지나면 $i \\to k$와 $k \\to j$로 나뉘어 $d_k[i][j] = \\min(d_{k-1}[i][j],\\ d_{k-1}[i][k] + d_{k-1}[k][j])$다."
+- id: ch17-e10
+  rev: 1
+  placement: end
+  section: '17-5'
+  objective: 5
+  type: blank
+  prompt: "플로이드-워셜 알고리즘을 마친 뒤 대각선 `d[i][i]`가 음수였다. 정점 $i$를 지나는 무엇이 있다는 뜻인지 적는다."
+  answer: ["음수 사이클", "negative cycle"]
+  explanation: "자기 자신으로 돌아오는 거리가 0보다 작다는 것은 $i$에서 출발해 $i$로 돌아오는 비용 합이 음수인 사이클이 있다는 뜻이다."
+  source:
+    quote: "끝난 뒤 `d[i][i]`가 음수이면 $i$를 지나는 음수 사이클이 있다."
+- id: ch17-e11
+  rev: 1
+  placement: end
+  section: '17-6'
+  objective: 6
+  type: mcq
+  prompt: "간선 비용이 0 또는 1뿐인 그래프에서 출발점 하나의 최단 거리를 $O(V + E)$에 구하는 방법은 무엇인가?"
+  choices: ["플로이드-워셜 알고리즘", "0-1 BFS", "벨만-포드 알고리즘"]
+  answer: 1
+  explanation: "0-1 BFS는 양쪽 끝에 넣는 큐에서 비용 0인 간선으로 닿은 정점은 앞에, 1인 간선으로 닿은 정점은 뒤에 넣어 $O(V + E)$에 푼다. 플로이드-워셜은 $O(V^3)$, 벨만-포드는 $O(VE)$다."
+  source:
+    quote: "비용이 0과 1뿐이면 0-1 BFS를 쓴다."

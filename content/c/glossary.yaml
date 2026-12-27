@@ -75,3 +75,45 @@
 - {term: 입력 검증, english: input validation, defined_in: ch12}
 - {term: 명령행 인수, english: command-line argument, defined_in: ch12}
 - {term: 경계값, english: boundary value, defined_in: ch12}
+- term: 비트
+  english: bit
+  defined_in: ch02
+- term: 비트 연산
+  english: bitwise operation
+  defined_in: ch02
+- term: 시프트
+  english: shift
+  defined_in: ch02
+- term: 부호 없는 정수
+  english: unsigned integer
+  defined_in: ch02
+- term: 16진수
+  english: hexadecimal
+  defined_in: ch02
+- term: 구현 정의 동작
+  english: implementation-defined behavior
+  defined_in: ch02
+- term: 비트마스크
+  english: bitmask
+  defined_in: ch02
+- term: 연산자 우선순위
+  english: operator precedence
+  defined_in: ch02
+- term: 2차원 배열
+  english: two-dimensional array
+  defined_in: ch05
+- term: 행 우선 순서
+  english: row-major order
+  defined_in: ch05
+- term: 격자
+  english: grid
+  defined_in: ch05
+- term: 함수 포인터
+  english: function pointer
+  defined_in: ch07
+- term: 콜백
+  english: callback
+  defined_in: ch07
+- term: 비교 함수
+  english: comparison function
+  defined_in: ch07
