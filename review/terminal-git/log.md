@@ -55,3 +55,10 @@
 - **확인:** 임시 HOME에서 01·05~10장 Bash 블록을 원고 순서대로 실행했다(Linux, Git 2.43.0, Bash 5.2). 실패는 의도한 3건(저장소 밖 `git status` 2건, 8-4 충돌)뿐이다. 새 출력 예시는 그 실행 결과에서 옮겼다. Bash 문법 11장, 용어, 그림, 퀴즈 검사를 통과했다.
 - **근거:** https://git-scm.com/docs/BreakingChanges, https://git-scm.com/docs/git-pull, https://git-scm.com/docs/git-stash, https://git-scm.com/docs/git-reflog, https://git-scm.com/book/en/v2/Git-Branching-Rebasing, https://github.blog/changelog/2021-08-12-git-password-authentication-is-shutting-down/, https://docs.gitlab.com/user/profile/account/two_factor_authentication.html, https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
 - **확인하지 못함:** macOS·Windows 실행, 실제 GitHub·GitLab 인증과 MR 화면, 빌드·E2E. `review/terminal-git/design/프로젝트_설계.md`의 예상 학습량(약 10시간 25분)은 이번에 늘린 60분을 반영하지 않았다. 새 문항은 가린 풀이를 거치지 않았다.
+
+## 2026-12-27 11~13장 신설 (Claude)
+
+- AI 38·47·50장이 전제하는 셸 기초를 더했다. 11장 환경 변수와 PATH(셸 변수와 export, 명령 하나에만 값 주기, PATH 순서와 command not found, 설정 파일, `read -rs`와 `.env`·`.gitignore`·`git check-ignore`). 12장 프로세스와 포트(PID, `&`·jobs·kill·Ctrl+C·Ctrl+Z, `python3 -m http.server`, Address already in use와 `lsof`·`netstat`·`taskkill //PID`, 127.0.0.1과 0.0.0.0, nohup). 13장 ssh(지문과 known_hosts, 키 로그인과 authorized_keys, 에이전트, `~/.ssh/config`와 `ssh -G`, 원격 명령, scp, `-L` 포트 전달, 원격 nohup과 `< /dev/null`).
+- 퀴즈 47문항(장마다 절 중간 7~8, 장 끝 8). 객관식 정답 위치를 고르게 맞췄다. 용어 8개. 00장 과정 순서와 과목 소개 문구에 새 장을 적고, AI 38·47·50장에서 링크했다.
+- **확인:** Linux(Bash 5.2, Git 2.43, OpenSSH 9.6)에서 임시 폴더로 11·12장 명령을 실행해 출력 블록을 옮겼다. 13장은 이 환경에 127.0.0.1:2222로 연습 sshd와 사용자를 만들어 키 로그인, `ssh -G`, 원격 명령, scp 왕복, `-L` 전달로 원격 http.server 열기, `< /dev/null` 없이 원격 nohup을 띄우면 ssh가 돌아오지 않는 것을 재현했다. 퀴즈·용어·Bash 문법 검사 통과.
+- **확인하지 못함:** Windows Git Bash(`taskkill //PID`, `netstat -ano`, 설정 파일 위치)와 macOS(Zsh, `lsof` 출력), 실제 외부 서버의 첫 접속 질문 문구(OpenSSH 판에 따라 조금 다를 수 있다), 새 문항 격리 풀이, 그림.

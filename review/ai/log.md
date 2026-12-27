@@ -762,3 +762,10 @@ Claude 검수. 그동안 "하지 않음"으로 남아 있던 항목이다.
 - 16·17·18장: Hugging Face 모델 서버에 이 환경에서 접속할 수 없어 Qwen·e5를 받지 못했다. 건너뜀으로 남는다.
 - G6·G7·G8 Playwright 화면 검사와 G10 PDF: 이 환경에는 Playwright용 브라우저가 없고 내려받기도 막혀 있어 돌리지 못했다. 대신 배포본(edu-app.pages.dev)의 17·38·47장을 데스크톱(1440px)과 좁은 화면(500px)에서 열어 새 절의 표·수식·퀴즈가 보이는지 눈으로 확인했다. 깨진 곳은 없었다. 다크 모드, 360px, 키보드 조작, axe 검사는 확인하지 못했다.
 - LastHop 예제: 프로젝트 코드에 접근할 수 없어 넣지 않았다.
+
+## 2026-12-27 보강: 50장 신설과 27~31·39·40장 확장 (Claude)
+
+- **50장 신설(RAG를 웹 서비스로):** 10부 마지막에 둔다(course.ts). SQLite 파일 색인(판 번호 upsert·트랜잭션·임베딩 방식 점검), FastAPI(lifespan·미들웨어·요청마다 연결·Pydantic 제약), 근거 없음 문턱, 관리 키(`secrets.compare_digest`), 계약 시험·HTTP 평가·지연 p95, Dockerfile·Compose, pgvector. 임베딩은 글자 두 개 조각의 특성 해싱, 답은 추출형이라 내려받기 없이 돈다. 퀴즈 22문항, 노트북 빈칸 8개, 용어 8개. 예제 프로젝트 `site/public/exercises/ai/ch50/rag_service/`(pytest 5개 통과, uvicorn을 실제로 띄워 curl로 /health·PUT·/ask·/docs 확인). requirements.txt에 fastapi 0.168.5·uvicorn 0.58.0·httpx 0.29.0을 더했다(2026-12-27 PyPI 최신). 17·49장에 (→50장) 연결.
+- **27~31·39·40장:** 장마다 두 절을 더했다. 27 AP와 IoU 기준·COCO AP, 탐지·분할 모델 갈래와 다이스. 28 표현 붕괴(가깝게만 하는 손실 대 대조 손실), 선형 탐침. 29 β와 사후 붕괴, 오토인코더 이상 탐지와 VQ-VAE. 30 분류기 없는 안내, FID와 그 한계. 31 제로샷 분류와 문장 틀 앙상블, 사진 토큰 수. 39 계획 후 실행과 관찰마다 정하기의 모델 호출 수, 모델 제안을 실행 전에 검사하는 guard와 API 루프(norun). 40 상관된 오류, 오케스트레이터와 작업자 사이의 메모, 구조화 출력 검토자(norun). 새 퀴즈 41문항, 용어 13개. 읽기 시간을 늘렸다.
+- **확인:** check_snippets 8개 장 통과(새 output 블록 모두 대조), check_quiz 통과(실패는 기존 torch·sklearn 미설치 44건과 50장 노트북 미생성뿐), check_terms 통과. 50장 노트북은 steps를 셀 순서대로 실행해 해설 오류 0, 문제 점검 실패 8/8을 확인했다(nbformat이 없어 ipynb는 아직 만들지 못함).
+- **확인하지 못함:** Docker 빌드·Compose(이 환경에 Docker 데몬 없음), pgvector SQL(PostgreSQL 없음, 공식 README와 대조만), Claude API norun 블록(키 없음), 새 문항 격리 풀이, 새 절의 그림(G11-1), 화면·PDF.
