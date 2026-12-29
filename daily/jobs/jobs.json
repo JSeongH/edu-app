@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "categories": {
     "ai": "AI 개발자",
     "embedded": "임베디드",
@@ -7,6 +7,47 @@
     "algo": "알고리즘"
   },
   "jobs": [
+    {
+      "id": "n31",
+      "cat": "ai",
+      "title": "RAG LLM 초·중급 개발자 (이천, 계약직)",
+      "company": "오픈테크",
+      "loc": "경기 이천시 · 마감 2027-01-07",
+      "level": "초급·중급 · 신입 가능 여부 표시 없음 · 계약직(2027.01~12 프로젝트)",
+      "deadline": "2027-01-07",
+      "desc": "제조 MES 구축 프로젝트에서 Java와 RAG·LLM 기술로 개발하는 계약직. 근무지는 고객사 사업장.",
+      "tags": [
+        "RAG",
+        "LLM",
+        "Java",
+        "계약직"
+      ],
+      "url": "https://freehire.me/jobs/iceon-rag-llm-co-junggeub-gaebalja-mojib-ju-opeuntekeu-ew4nis54",
+      "source": "freehire",
+      "found": "2026-12-30"
+    },
+    {
+      "id": "n32",
+      "cat": "embedded",
+      "title": "임베디드 시스템 개발자 (신입 가능)",
+      "company": "코드021",
+      "loc": "부산 부산진구 · 마감 2027-01-08 23:59 · 재택근무 가능",
+      "level": "경력 무관(신입 지원 가능) · 학력무관",
+      "deadline": "2027-01-08 23:59",
+      "entry": true,
+      "undergrad": true,
+      "desc": "MCU/MPU 펌웨어 개발과 IMU 등 센서 연동, I2C·SPI·UART 인터페이스 개발, 보드 디버깅과 PCB Bring-up.",
+      "tags": [
+        "임베디드",
+        "펌웨어",
+        "MCU",
+        "센서",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ju-kodeu021eseo-imbedideu-siseutem-gaebalja-mojibhaeyo-ju-kodeu021-kxvgxz2w",
+      "source": "freehire",
+      "found": "2026-12-30"
+    },
     {
       "id": "n27",
       "cat": "ai",
