@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-31",
+  "words": [
+    {
+      "word": "abundant",
+      "meaning": "풍부한",
+      "example": "abundant natural resources 풍부한 천연자원"
+    },
+    {
+      "word": "aptitude",
+      "meaning": "적성, 소질",
+      "example": "an aptitude test 적성 검사"
+    },
+    {
+      "word": "assortment",
+      "meaning": "(여러 가지) 모음, 구색",
+      "example": "a wide assortment of products 다양한 제품 구색"
+    },
+    {
+      "word": "cancellation",
+      "meaning": "취소",
+      "example": "a cancellation fee 취소 수수료"
+    },
+    {
+      "word": "commend",
+      "meaning": "칭찬하다",
+      "example": "commend the staff for their efforts 직원들의 노고를 칭찬하다"
+    },
+    {
+      "word": "deteriorate",
+      "meaning": "악화되다",
+      "example": "deteriorating sales 악화되는 매출"
+    },
+    {
+      "word": "enforce",
+      "meaning": "시행하다, 집행하다",
+      "example": "enforce the new policy 새 정책을 시행하다"
+    },
+    {
+      "word": "hesitant",
+      "meaning": "주저하는, 망설이는",
+      "example": "be hesitant to invest 투자를 망설이다"
+    },
+    {
+      "word": "imperative",
+      "meaning": "반드시 해야 하는, 필수적인",
+      "example": "It is imperative that we act quickly. 우리는 반드시 빨리 움직여야 한다."
+    },
+    {
+      "word": "intensive",
+      "meaning": "집중적인",
+      "example": "an intensive training program 집중 교육 과정"
+    },
+    {
+      "word": "lapse",
+      "meaning": "(계약 등이) 만료되다, 실수",
+      "example": "let the membership lapse 회원 자격이 만료되게 두다"
+    },
+    {
+      "word": "meticulous",
+      "meaning": "꼼꼼한, 세심한",
+      "example": "meticulous record keeping 꼼꼼한 기록 관리"
+    },
+    {
+      "word": "preside",
+      "meaning": "(회의를) 주재하다",
+      "example": "preside over the board meeting 이사회를 주재하다"
+    },
+    {
+      "word": "reputable",
+      "meaning": "평판이 좋은",
+      "example": "a reputable supplier 평판이 좋은 공급업체"
+    },
+    {
+      "word": "tenure",
+      "meaning": "재임 기간, 종신 재직권",
+      "example": "during her tenure as CEO 그녀가 CEO로 재임하는 동안"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "cater",
+        "meaning": "(행사에) 음식을 공급하다"
+      },
+      {
+        "word": "consecutive",
+        "meaning": "연속적인"
+      },
+      {
+        "word": "delinquent",
+        "meaning": "(지불이) 연체된"
+      },
+      {
+        "word": "fluctuation",
+        "meaning": "변동"
+      },
+      {
+        "word": "vacancy",
+        "meaning": "공석, 빈방"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}
