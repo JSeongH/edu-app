@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/netsec_ch17/quiz.yaml", "/home/user/blind2/netsec_ch17/원고.md"]
+answers:
+  - id: ch17-i06
+    answer: 0
+    quote: "시그니처는 아는 모양만 잡는다. 그래서 비교하기 전에 인코딩을 풀어 같은 꼴로 맞추는 처리가 필요하고, 처음 보는 공격은 여전히 놓친다."
+    confidence: 높음
+    flags: []
+    note: "0번은 풀어도 `<img src=x onerror=alert(1)>`이라 `<script`가 없다. 1·3번은 풀면 `<script`/`<SCRIPT`가 되고 2번은 대소문자 무시로 잡힌다."
+  - id: ch17-e04
+    answer: true
+    quote: "JSON 로그에서는 `json.dumps`가 줄바꿈을 `\\n` 두 글자로 바꾸어 한 줄이 그대로 유지된다. 가짜 기록은 `user` 칸 안의 글자일 뿐이다."
+    confidence: 중간
+    flags: []
+    note: "원고의 JSON 줄은 `\"src\": \"10.77.17.5\"`, `\"result\": \"failure\"`라 성공으로도 10.77.17.4로도 세어지지 않는다. 다만 원고 17-4절처럼 `grep '\"result\": \"success\"'`로 줄 전체를 찾는다면, 가짜 텍스트가 `result=success` 같은 꼴이 아니라 'login success'라서 걸리지 않는 것이지 JSON이라서만은 아니다. 공격자가 user 칸에 `\\\"result\\\": \\\"success\\\"` 꼴을 넣으면 json.dumps가 따옴표를 `\\\"`로 바꾸므로 역시 걸리지 않는다. 문제는 '세어도'의 방법(칸으로 읽는지, grep인지)을 정해 주지 않아 약간 모호하다."
+  - id: ch17-i03
+    answer: 0
+    quote: "SYN 스캔은 핸드셰이크를 끝내지 않으므로(10장) 앱은 연결을 받지도 못했다. 앱 로그는 앱까지 온 사건만 기록한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch17-i04
+    answer: 2
+    quote: "`sort -u`로 같은 (출발지, 포트) 짝을 하나로 줄인 뒤 출발지별로 센다."
+    confidence: 중간
+    flags: []
+    note: "curl 한 번이 연결 하나이므로 user는 SYN 2개, guesser는 12개다. `sort -u`를 빼면 `uniq -c`가 이웃한 같은 줄만 묶는다는 점이 함께 걸린다. 캡처 순서상 스캔→user 2번→guesser 12번이 차례로 이어져 2와 12가 되지만, 그 순서 가정은 원고의 실행 순서에서 끌어내야 한다. '바로 출발지별로 세면'을 '출발지별 개수'로 읽으면 순서와 상관없이 2와 12다."

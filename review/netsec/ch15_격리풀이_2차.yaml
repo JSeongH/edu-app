@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/netsec_ch15/quiz.yaml", "/home/user/blind2/netsec_ch15/원고.md"]
+answers:
+  - id: ch15-e09
+    answer: 0
+    quote: "토큰은 정해진 속도로 다시 채워지지만 통의 크기를 넘지 않는다. 통의 크기가 한꺼번에 받을 수 있는 요청 수, 곧 버스트다."
+    confidence: 높음
+    flags: []
+    note: "분당 1개씩 채워지므로 4개를 다시 채우려면 약 4분. 원고 15-8절 모형의 '4.0초에는 2.4초 동안 쉬어 토큰이 3개까지 찼으므로'와 같은 계산이다."
+  - id: ch15-e08
+    answer: 3
+    quote: "회사 하나가 NAT로 주소 하나를 함께 쓰면(2장) 직원 넷만 접속해도 넷째가 거절된다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고가 같은 상황(NAT 회사, ct count over 3)과 결론을 그대로 적었다. 직원 수만 30명으로 바꿨다."
+  - id: ch15-e03
+    answer: 2
+    quote: "그래서 자기가 연 적 없는 연결의 SYN-ACK가 오면 RST로 \"그런 연결은 없다\"고 답한다. 서버는 RST를 받고 반열린 연결을 지운다."
+    confidence: 높음
+    flags: []
+    note: "원고는 공격자 컨테이너의 커널을 예로 들었다. 속인 주소의 '실제로 켜진 컴퓨터'도 같은 이유로 RST를 보낸다는 적용을 묻는다. 반대 경우 근거: \"속인 주소에 컴퓨터가 없으면 RST가 오지 않아 반열린 연결이 남는다.\""
+  - id: ch15-i04
+    answer: true
+    quote: "Linux 커널 문서는 SYN-ACK를 다시 보내는 기본 횟수(`tcp_synack_retries`)가 5이고, 이때 반열린 연결은 63초 뒤에 끝난다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "2분(120초) > 63초."

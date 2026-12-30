@@ -1,0 +1,32 @@
+read_files: ["/home/user/blind2/netsec_ch13/quiz.yaml", "/home/user/blind2/netsec_ch13/원고.md"]
+answers:
+  - id: ch13-e07
+    answer: false
+    quote: "`Lax`는 여기에 더해, 다른 사이트에서 왔더라도 주소창이 바뀌는 최상위 이동이면서 안전한 메서드(POST, PUT, DELETE 제외)인 요청에도 보낸다."
+    confidence: 높음
+    flags: []
+    note: "GET 최상위 이동에는 Lax 쿠키가 붙는다. 그래서 '상태를 바꾸는 동작에 GET 요청을 쓰지 말라'는 치트 시트 권고와 이어진다."
+  - id: ch13-i06
+    answer: false
+    quote: "두 판 모두 `Max-Age=0` 쿠키를 보내 alice의 쿠키 저장소에서 세션 쿠키를 지웠다. 그러나 취약한 판은 서버 표에서 세션을 지우지 않았다. 그래서 로그아웃 뒤에도 훔친 ID가 통한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-i02
+    answer: 0
+    quote: "갈래는 다섯 곳이다. 로그인할 때 세션 ID를 고르는 곳, 쿠키 속성, 로그아웃, 설정 변경의 CSRF 토큰 검사, 메모와 관리 화면의 권한 검사다."
+    confidence: 높음
+    flags: []
+    note: "코드에서도 비밀번호 확인 줄 `if user not in USERS or USERS[user][0] != f.get(\"password\", \"\"):`은 `if SAFE:` 앞에 있어 두 판이 같다."
+  - id: ch13-e09
+    answer: "기본 거부"
+    quote: "명시적으로 허용한 것만 통과하고 나머지는 거부하는 원칙을 **기본 거부**(deny by default)라고 한다."
+    confidence: 높음
+    flags: []
+    note: "'한글 네 글자'라 띄어쓰기 없는 `기본거부`도 인정할지 채점 기준이 필요하다."
+  - id: ch13-i04
+    answer: true
+    quote: "MDN은 `http:` 사이트가 `Secure` 쿠키를 설정할 수 없다고 적는다. 이 원고를 쓴 환경의 curl 8.5.0도 `http://`로 받은 `Secure` 쿠키를 저장하지 않았다."
+    confidence: 높음
+    flags: []
+    note: "쿠키가 저장되지 않으면 다음 요청에 실릴 쿠키도 없다는 한 단계를 학습자가 이어야 한다."

@@ -1,0 +1,50 @@
+read_files: ["/home/user/blind2/netsec_ch01/quiz.yaml", "/home/user/blind2/netsec_ch01/원고.md"]
+answers:
+  - id: ch01-i04
+    answer: 0
+    quote: "`network_mode: \"service:server\"`는 `cap`이 자기 네트워크를 따로 갖지 않고 `server`의 네트워크 장치와 주소를 그대로 쓰게 한다."
+    confidence: 높음
+    flags: []
+    note: "server의 주소는 Compose 파일의 `ipv4_address: 10.77.1.2`다."
+  - id: ch01-e03
+    answer: 1
+    quote: "RFC 826은 요청을 망의 모두에게 브로드캐스트하고, 대상이 된 장치가 요청한 장치의 MAC 주소로 직접 답한다고 정한다."
+    confidence: 높음
+    flags: []
+    note: "출발지 02:00:0a:4d:01:04는 neighbor(10.77.1.4), 목적지 02:00:0a:4d:01:02는 server이며 `Reply`, `ethertype ARP`다. MAC 규칙 근거: \"실험망의 MAC 주소는 컨테이너 번호를 따라 끝자리만 다르게 붙였다.\""
+  - id: ch01-e09
+    answer: "0"
+    quote: "1473바이트는 IP 패킷이 1501바이트가 되어 커널이 보내기 전에 거절했다. 패킷이 선 위로 나가지 않았으니 서버 쪽 캡처에도 남지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-e07
+    answer: 0
+    quote: "RFC 826도 대상이 아닌 장치는 이미 가진 기록만 고친다고 정한다."
+    confidence: 높음
+    flags: []
+    note: "기록을 고칠 뿐 새로 만들지 않으므로 줄 수는 그대로다. 같은 MAC이면 고쳐도 값은 같다."
+  - id: ch01-e02
+    answer: "1028"
+    quote: "그 아래 IP 헤더는 옵션이 없으면 20바이트다."
+    confidence: 높음
+    flags: []
+    note: "ICMP 헤더 8 + 데이터 1000 + IP 헤더 20 = 1028. 원고의 'ping 매뉴얼은 이 56바이트가 ICMP 헤더 8바이트와 합쳐 ICMP 데이터 64바이트가 된다고 적는다.'와 같은 계산이다."
+  - id: ch01-e08
+    answer: 0
+    quote: "이더넷 헤더 14바이트는 MTU에 들어가지 않는다. 그래서 1500바이트 IP 패킷은 1514바이트 프레임이 된다."
+    confidence: 높음
+    flags: []
+    note: "1400 + 14 = 1414."
+  - id: ch01-i10
+    answer: 1
+    quote: "ARP 메시지에는 보낸 쪽이 진짜인지 확인하는 칸이 없다. RFC 826은 새 MAC 주소가 옛 것을 대신한다(supersedes)고 정한다"
+    confidence: 중간
+    flags: []
+    note: "원고는 '묻지 않은 응답'을 받았을 때를 직접 다루지 않는다. RFC 826 규칙을 그대로 적용하면 1번이다. 다만 실제 리눅스 커널은 묻지 않은 응답을 상태에 따라 다르게 다루므로, 문제처럼 'RFC 826의 규칙대로라면'이라는 단서가 꼭 필요하다(지금은 들어 있다)."
+  - id: ch01-e01
+    answer: 2
+    quote: "보안 문서에서 \"L2 공격\", \"L7 방화벽\"이라고 할 때의 숫자는 OSI 층 번호다. L2는 데이터 링크, L3는 네트워크, L4는 전송, L7은 응용이다."
+    confidence: 높음
+    flags: []
+    note: "1-2절 표에서 OSI '전송'은 TCP/IP 전송 계층(transport layer)에 대응한다."

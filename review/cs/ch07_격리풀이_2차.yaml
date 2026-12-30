@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/cs_ch07/quiz.yaml", "/home/user/blind2/cs_ch07/원고.md"]
+answers:
+  - id: ch07-i06
+    answer: 3
+    quote: "`main`은 `subq $16, %rsp`로 16바이트를 마련한다. `add3`를 부르면 `call`이 반환 주소를 스택에 넣으므로 레드 존을 쓸 수 없기 때문이다."
+    confidence: 높음
+    flags: []
+    note: "보기 2는 add3에도 지역 변수 s(-8(%rbp))가 있어 틀린다. 함께 쓰는 근거: 'psABI는 `%rsp` 아래 128바이트를 신호·인터럽트 처리기가 건드리지 않는 **레드 존**(red zone)으로 두고, 다른 함수를 부르지 않는 함수는 이 영역을 프레임 전체로 쓸 수 있다고 적는다.'"
+  - id: ch07-i07
+    answer: false
+    quote: "`-O2`의 `fact`에는 `call`이 없다. 컴파일러가 재귀를 `.L2`로 돌아가는 반복문으로 바꿨고 프레임도 만들지 않는다."
+    confidence: 높음
+    flags: []
+    note: "원고의 작성 환경 GCC 출력에 근거한다. 다른 컴파일러 버전에서는 결과가 다를 수 있다는 점은 원고가 '반대로 최적화가 꺼진 코드나 컴파일러가 반복으로 바꾸지 못하는 재귀는…'으로 열어 둔다. 문항이 '7-6절의 fact'로 범위를 한정해 정답은 하나다."
+  - id: ch07-i08
+    answer: 1
+    quote: "보호 값은 넘침을 막지는 못하고, 넘친 뒤 `ret`을 하기 전에 알아챈다."
+    confidence: 높음
+    flags: []
+    note: "함께 쓰는 근거: '검사에 실패하면 오류 메시지를 찍고 프로그램을 끝낸다.'"
+  - id: ch07-e01
+    answer: 1
+    quote: "반환 주소를 메모리의 정해진 한 칸에 적으면 어떨까? 서브루틴이 또 다른 서브루틴을 부르면 첫 반환 주소가 덮어써진다."
+    confidence: 높음
+    flags: []
+    note: "고정 칸에는 B를 부를 때 적은 'A 안, B 호출 다음 자리'가 남아 A가 자기 안으로 돌아간다."

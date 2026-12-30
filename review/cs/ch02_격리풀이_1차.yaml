@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/cs_ch02/quiz.yaml", "/home/user/blind/cs_ch02/원고.md"]
+answers:
+  - id: ch02-i04
+    answer: 0
+    quote: "2의 보수의 오버플로는 **부호가 같은 두 수를 더했는데 결과의 부호가 다를 때**만 생긴다."
+    confidence: 높음
+    flags: []
+    note: "224 ≤ 255라 자리올림 없음, 양수 둘을 더해 부호 비트가 1이 되어 오버플로. 원고 add8과 같은 식으로 실행해 carry False, overflow True 확인."
+  - id: ch02-e08
+    answer: 0
+    quote: "2.0과 0.5는 1.0과 둘째 칸 11비트만 다르다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 관찰 문장이 2.0과 1.0의 차이를 그대로 적고 있다. struct로 두 값의 64비트를 출력해 지수 칸만 다른 것을 확인."
+  - id: ch02-e01
+    answer: "65535"
+    quote: "n비트 부호 없는 정수는 1장의 자릿값 그대로 0부터 $2^n-1$까지 담는다."
+    confidence: 높음
+    flags: []
+    note: "2^16 − 1 = 65535."
+  - id: ch02-i08
+    answer: false
+    quote: "0.1, 0.2, 0.3이 각각 따로 반올림되므로 0.1 + 0.2의 반올림 결과가 0.3의 반올림 결과와 한 칸 어긋난다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch02-i07
+    answer: 0
+    quote: "지수 칸에는 실제 지수에 1023을 더한 값이 들어간다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 0 1025."
+  - id: ch02-e06
+    answer: 0
+    quote: "그래서 한 번 실행해 본 결과를 근거로 삼으면 안 된다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch02-e09
+    answer: "53"
+    quote: "그래서 52비트 칸으로 53비트의 정밀도를 낸다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "문항이 원고의 이유(맨 앞 1을 저장하지 않음)를 그대로 주고 결론 숫자만 묻는다."
+  - id: ch02-i01
+    answer: 0
+    quote: "Python 정수는 자릿수에 한계가 없으므로 8비트 칸을 흉내 내려면 결과를 256으로 나눈 나머지만 남긴다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 4 254."
+  - id: ch02-e04
+    answer: true
+    quote: "부호가 다른 두 수의 합은 두 수 사이에 있으므로 넘칠 수 없다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 문장을 거의 그대로 옮긴 참 문장이다."
+  - id: ch02-e03
+    answer: 0
+    quote: "Python의 `int.from_bytes`와 `int.to_bytes`는 `signed=True`로 2의 보수 변환을 해 준다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 -128 b'\\xff'."
+  - id: ch02-e11
+    answer: 0
+    quote: "금액처럼 정확해야 하는 값은 원 단위나 센트 단위의 정수로 담는 방법도 있다."
+    confidence: 높음
+    flags: []
+    note: "원고는 decimal, fractions도 정확한 방법으로 들지만 보기에는 없어 정답은 하나다."
+  - id: ch02-e07
+    answer: false
+    quote: "같은 \"넘침\"이라도 부호 없는 정수는 정해진 결과, 부호 있는 정수는 정의되지 않은 동작이다."
+    confidence: 높음
+    flags: []
+    note: "원고 2-2절 C 예제에서 c = c - 1u가 UINT_MAX가 된다."
+  - id: ch02-i03
+    answer: 0
+    quote: "같은 패턴을 부호 없는 정수로 읽은 값에서 맨 위 비트가 1일 때만 $2^n$을 빼면 된다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 -128 127 255. 0xFF는 16비트에서 맨 위 비트가 0이라 255."
+  - id: ch02-i06
+    answer: false
+    quote: "검사기는 실행 중에 계산을 검사하므로, 이번 실행에서 지나가지 않은 코드의 넘침은 보고하지 못한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch02-e05
+    answer: 0
+    quote: "뺄셈은 부호를 바꿔 더하면 된다. a − b = a + (−b)이고, −b는 b를 뒤집고 1을 더한 값이다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 7 249."
+  - id: ch02-e02
+    answer: 0
+    quote: "그런데 -128(`10000000`)의 부호를 바꾸면 다시 `10000000`이다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 문장과 출력 예를 그대로 묻는다."
+  - id: ch02-i05
+    answer: 0
+    quote: "그래서 한쪽으로 옮겨 `a > INT_MAX - b`로 검사한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch02-i02
+    answer: 0
+    quote: "같은 패턴을 부호 없는 정수로 읽은 값에서 맨 위 비트가 1일 때만 $2^n$을 빼면 된다."
+    confidence: 높음
+    flags: []
+    note: "254 − 256 = −2. to_signed로 실행해 확인."
+  - id: ch02-e10
+    answer: 0
+    quote: "2의 53제곱 + 1은 53비트 가수로 담을 수 없어 2의 53제곱으로 반올림된다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 True False. 2^53 + 2는 담을 수 있어 False. 이 장은 보기 번호로 답하는 13문항의 정답이 모두 0번이다. 보기 순서를 섞어야 한다."

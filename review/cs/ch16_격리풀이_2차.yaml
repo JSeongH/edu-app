@@ -1,0 +1,14 @@
+read_files: ["/home/user/blind2/cs_ch16/quiz.yaml", "/home/user/blind2/cs_ch16/원고.md"]
+answers:
+  - id: ch16-e09
+    answer: "C1"
+    quote: "M 상태의 줄을 다른 코어가 요청하면 그 코어는 메모리에 되쓴다."
+    confidence: 높음
+    flags: []
+    note: "C1 read → E, C1 write → E→M(버스 없음), C0 write → BusRdX이며 M이던 C1이 되쓴다. 원고의 MESI 클래스를 python3.12로 실행해 되쓰기 1회, C1=I 확인."
+  - id: ch16-e01
+    answer: false
+    quote: "나중 쓰기에서는 새 값이 C0의 캐시에만 있다."
+    confidence: 높음
+    flags: []
+    note: "C1의 캐시에 x가 없으므로 메모리에서 가져오는데 메모리는 아직 0이다. 원고의 Core 모형을 python3.12로 실행해 0 확인. 원고 예(C1이 먼저 읽어 둔 경우)와 달리 '낡은 사본' 없이도 낡은 값을 본다는 점을 묻는 좋은 변형."

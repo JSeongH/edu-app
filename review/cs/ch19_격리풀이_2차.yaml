@@ -1,0 +1,20 @@
+read_files: ["/home/user/blind2/cs_ch19/quiz.yaml", "/home/user/blind2/cs_ch19/원고.md"]
+answers:
+  - id: ch19-e02
+    answer: 3
+    quote: "Python `re` 공식 문서는 `|`로 나뉜 식을 왼쪽부터 시도하고, 한 갈래가 맞으면 더 긴 일치가 가능하더라도 다음 갈래는 시험하지 않는다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "ERROR의 `.`이 첫 글자 '1'부터 잡아 make_tokenizer가 곧바로 SyntaxError를 낸다. 원고 코드로 python3.12에서 실행해 'SyntaxError: 0번 글자 '1'를 알 수 없다' 확인. 보기 2(ERROR 토큰 목록)는 ERROR에서 예외를 낸다는 코드를 놓친 오답."
+  - id: ch19-e09
+    answer: 1
+    quote: "연산 명령이 하나도 없고, 3.12에서 추가된 `RETURN_CONST` 명령 하나로 상수 9를 바로 돌려준다."
+    confidence: 중간
+    flags: []
+    note: "원고만으로 '3.11도 상수 접기를 했다'는 결론은 LOAD_CONST 0 (9)에 상수 9가 이미 들어 있다는 관찰로 끌어내야 한다. 원고에 3.11 출력은 없다. 원고 근거로 고를 수 있는 답은 보기 1 하나이고, 보기 0은 (9)라는 상수 표시와 맞지 않는다. 3.11의 실제 dis 출력은 이 환경에서 확인하지 않았다(미검증, python3.11 실행 안 함)."
+  - id: ch19-i02
+    answer: 1
+    quote: "곧 `|`는 탐욕적이지 않다. 그래서 긴 토큰을 짧은 토큰보다 앞에 둔다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I로 실행해 ['3', '<', '=', '4'] 확인."

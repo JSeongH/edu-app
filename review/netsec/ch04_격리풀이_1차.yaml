@@ -1,0 +1,134 @@
+read_files: ["/home/user/blind/netsec_ch04/quiz.yaml", "/home/user/blind/netsec_ch04/원고.md"]
+answers:
+  - id: ch04-e08
+    answer: 0
+    quote: "RFC 6265는 `Expires`나 `Max-Age`가 없는 쿠키를 그 세션이 끝날 때 지우는 쿠키로 정한다."
+    confidence: 중간
+    flags: [원고 문장을 베낀 너무 쉬운 문항, 조건 부족]
+    note: "원고 4-6절은 '이 로그인 상태가 **세션**(session)이다'라고 세션을 서버 쪽 로그인 상태로 정의한 뒤, RFC 6265 문장에서는 같은 낱말 '세션'을 브라우저(사용자 에이전트) 세션의 뜻으로 쓴다. 그래서 보기 0 '그 세션이 끝날 때'를 원고 정의대로 '로그인 세션이 끝날 때(로그아웃)'로 읽으면 보기 3 '서버의 세션 표에서 지워지는 순간'과 겹쳐 보인다. 원고 문장을 그대로 옮긴 보기 0이 의도한 정답이지만, 원고와 보기 모두에 '브라우저 세션'처럼 뜻을 구별해 주어야 정답이 하나로 확실해진다."
+  - id: ch04-i03
+    answer: 0
+    quote: "`shop.lab.test`를 물으면 CNAME 한 줄과 그 정식 이름의 A 한 줄이 함께 왔다."
+    confidence: 높음
+    flags: []
+    note: "보기 2(TTL 0=만료)는 'dnsmasq 매뉴얼은 설정 파일로 만든 답의 TTL을 기본으로 0으로 두어 기억하지 말라고 알린다고 적는다'로 오답이 확인된다."
+  - id: ch04-e02
+    answer: 0
+    quote: "dnsmasq[1]: config nope.lab.test is NXDOMAIN"
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 4-3절 실험(nope.lab.test → status: NXDOMAIN)과 같은 이름을 그대로 물어 결과 암기로 풀린다. 다른 없는 이름(예: abc.lab.test)을 주면 local=/lab.test/의 뜻을 묻는 문항이 된다."
+  - id: ch04-i05
+    answer: 0
+    quote: "`\\r\\n\\r\\n`, 곧 CRLF 바로 뒤의 빈 줄이 머리와 본문의 경계다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 '3 /login 13'을 확인했다."
+  - id: ch04-i06
+    answer: 0
+    quote: "본문 `먼저 로그인한다`와 줄바꿈은 UTF-8로 한글 일곱 자 21바이트, 공백 1바이트, 줄바꿈 1바이트라 23바이트다."
+    confidence: 높음
+    flags: []
+    note: "한글 다섯 자 15바이트 + 공백 1 + 줄바꿈 1 = 17. python3.12로 len('로그인 실패\\n'.encode('utf-8'))=17을 확인했다."
+  - id: ch04-e09
+    answer: "경로 위"
+    quote: "정확히는 **경로 위에 있는 누구나** 본다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 문장의 굵은 글씨를 비운 빈칸이다. '경로 위'·'경로상'·'통신 경로 위' 등 표기 변형을 받을지 채점 기준이 필요하다."
+  - id: ch04-i09
+    answer: 0
+    quote: "실험망 안에서 `neighbor`가 캡처의 세션 ID로 메모를 요청해 확인한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-i08
+    answer: 0
+    quote: "세션 ID를 `0001`, `0002`처럼 차례로 나눠 준다면 다음 사용자의 값을 그대로 맞힐 수 있다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 '0001 lee None'을 확인했다."
+  - id: ch04-i10
+    answer: 0
+    quote: "브리지는 프레임의 출발지 MAC을 배워 두고, 목적지 MAC을 아는 유니캐스트는 그 포트로만 보낸다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch04-i04
+    answer: 0
+    quote: "그리고 출발지 포트와 질의 ID를 짐작할 수 없게 고르라고 요구한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-e03
+    answer: false
+    quote: "**DNS 서버의 기록에는 누가(`from 10.77.4.4`) 어떤 이름을 물었는지가 그대로 남는다.**"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-i11
+    answer: 0
+    quote: "평문으로 보낸 비밀번호는 이 방법으로 되돌릴 수 없다."
+    confidence: 높음
+    flags: []
+    note: "보기 1(계속 통하는 세션 ID)은 '서버 쪽 표에서 세션을 지우자 같은 쿠키가 더는 통하지 않았다'로 오답이다."
+  - id: ch04-e01
+    answer: "질의 ID"
+    quote: "머리의 첫 16비트는 질의 ID다. RFC 1035는 이 값을 질의를 만든 프로그램이 정하고 응답에 그대로 복사해, 질의와 응답을 짝짓는 데 쓴다고 적는다."
+    confidence: 중간
+    flags: [원고 문장을 베낀 너무 쉬운 문항, 조건 부족]
+    note: "원고의 용어는 '질의 ID'인데 문항은 '(한글로)'라고 해, 'ID'를 영문으로 쓴 '질의 ID'가 허용되는지, '질의 아이디'나 '질의 식별자'를 써야 하는지 학습자가 헷갈린다. '(원고 용어로)'로 바꾸거나 허용 답을 정해 두는 편이 낫다."
+  - id: ch04-e06
+    answer: true
+    quote: "이 형식은 글자를 옮겨 적는 규칙일 뿐 숨기는 장치가 아니다. 비밀번호가 본문에 그대로 있다."
+    confidence: 높음
+    flags: []
+    note: "4-7절 캡처의 'password=hunter2'도 근거다."
+  - id: ch04-i07
+    answer: 0
+    quote: "**서버는 쿠키 값만 보고 사용자를 정한다.** 그 값을 누가 보냈는지는 모른다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-e05
+    answer: 0
+    quote: "빈 줄 뒤가 **본문**(message body)이고, 본문 길이는 `Content-Length` 머리의 10진수 값이 정한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장 표현('Content-Length 머리의 10진수 값')과 같다."
+  - id: ch04-e10
+    answer: 0
+    quote: "RFC 6265는 이 속성이 붙은 쿠키를 안전한 통로로 가는 요청에만 싣는다고 정한다"
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 표 문장과 거의 같다."
+  - id: ch04-i02
+    answer: 0
+    quote: "첫 줄이 까닭이다. `no-resolv`로 위쪽 서버를 두지 않았으므로, 실험망 바깥 이름은 물어볼 곳이 없어 거절했다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch04-e11
+    answer: 0
+    quote: "kim의 메모를 `10.77.4.4`와 `10.77.4.5` 두 곳에서 읽은 것이 보인다. 다만 이 기록에는 세션 ID가 없어서, 두 줄이 같은 세션이었다는 것까지는 알 수 없다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기와 오답 보기 2가 원고의 두 문장에서 바로 나온다."
+  - id: ch04-i01
+    answer: 0
+    quote: "머리 12바이트, 이름 14바이트(`03 www 03 lab 04 test 00`), 종류와 클래스 4바이트로 모두 30바이트다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 '31 00 1c 00 01'을 확인했다. AAAA=28=0x1c는 'IPv6 주소를 담는 AAAA는 RFC 3596이 값 28로 더했다.'가 근거다."
+  - id: ch04-e04
+    answer: 0
+    quote: "응답 줄은 같은 ID로 시작하고, `*`는 권한 있는 답(AA), `1/0/0`은 답·권한·추가 기록의 개수다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 sample 줄을 그대로 주고 원고 설명을 정답 보기로 썼다."
+  - id: ch04-e07
+    answer: 0
+    quote: "| 6 | 쿠키 머리 읽기 | `; `로 나눈 쌍을 `SimpleCookie`와 같게 풀었는가 |"
+    confidence: 중간
+    flags: [원고 근거 없음]
+    note: "python3.12 -I -c로 실행해 'ab12 2'를 확인했다. 다만 원고 본문은 SimpleCookie가 쿠키 여러 개를 담은 머리를 어떻게 푸는지(len이 쿠키 개수라는 것, .value가 값만 준다는 것)를 설명하지 않는다. 원고에는 `cookie[\"sid\"].value if \"sid\" in cookie` 사용 예와 노트북 과제 표 한 줄만 있다. 코드 실행으로는 답이 하나지만 원고만으로는 len(cookie)가 2라는 근거가 약하다."

@@ -1,0 +1,122 @@
+read_files: ["/home/user/blind/cs_ch14/quiz.yaml", "/home/user/blind/cs_ch14/원고.md"]
+answers:
+  - id: ch14-i06
+    answer: 0
+    quote: "심볼릭 링크를 만들어도 대상의 링크 수는 1 그대로다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-i05
+    answer: 0
+    quote: "`os.remove`는 디렉터리에서 이름 하나를 지우고 링크 수를 하나 줄인다. OSTEP은 링크 수가 0이 되어야 파일 시스템이 아이노드와 데이터 블록을 풀어 준다고 적는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e01
+    answer: "4136"
+    quote: "블록이 4KiB이고 블록 번호 하나가 4바이트면 간접 블록 하나에 포인터가 4096/4=1024개 들어간다."
+    confidence: 높음
+    flags: []
+    note: "(10 + 1024) × 4KiB = 4136KiB. 원고의 직접 12개 예(4144KiB)를 바꾼 응용."
+  - id: ch14-e09
+    answer: 0
+    quote: "다만 파일이 들어 있는 디렉터리의 항목까지 디스크에 닿았다는 보장은 없다. 그래서 새 파일을 만들었다면 그 디렉터리에도 `fsync`를 해야 한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e02
+    answer: 0
+    quote: "블록이 4KiB이고 블록 번호 하나가 4바이트면 간접 블록 하나에 포인터가 4096/4=1024개 들어간다."
+    confidence: 높음
+    flags: []
+    note: "8192 / 4 = 2048."
+  - id: ch14-i02
+    answer: false
+    quote: "파일 이름은 아이노드에 없다. 이름은 14-4절의 디렉터리에 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-i04
+    answer: 0
+    quote: "경로의 이름 하나마다 디렉터리 하나를 더 읽는다."
+    confidence: 높음
+    flags: [조건 부족]
+    note: "reads = [루트 2, usr, bin, python] 4개. 다만 조건이 '경로의 디렉터리가 모두 있다면'이라 마지막 이름 python(파일)이 있다는 조건이 빠졌다. python이 없으면 resolve가 FileNotFoundError를 내고 reads를 돌려주지 않는다. '경로의 모든 이름이 있다면'으로 고치면 된다. 출제 의도는 분명해 답은 갈리지 않는다."
+  - id: ch14-i08
+    answer: 0
+    quote: "아이노드만 닿는 경우가 가장 나쁘다. 파일이 쓰레기를 내용으로 보이고, 비트맵은 블록 9를 비었다고 하므로 다른 파일이 또 받아 갈 수 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-i09
+    answer: false
+    quote: "부팅할 때 저널을 보고 TxE까지 있는 트랜잭션은 다시 적용하고, TxE가 없는 것은 버린다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e05
+    answer: 0
+    quote: "파일의 블록이 디스크 여기저기로 흩어지는 것을 **단편화**(fragmentation)라고 한다."
+    confidence: 높음
+    flags: []
+    note: "오답 보기(첫 참조 부재, 벨레이디 이상, 잃어버린 갱신)가 다른 장 용어라 쉽게 지워진다."
+  - id: ch14-i07
+    answer: 0
+    quote: "D는 B가 쓰던 3, 4번과 그 뒤 처음 빈 8번을 받았다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '[2, 4, 5] 11111110'."
+  - id: ch14-e10
+    answer: false
+    quote: "전원이 `os.replace` 전에 나가면 원래 파일이 그대로이고, 뒤에 나가면 새 파일이다. 반쯤 쓴 `app.conf`가 보이는 순간은 없다."
+    confidence: 높음
+    flags: []
+    note: "원고는 실제 전원 차단은 미검증이라고 밝히지만, 원고 설명 기준 답은 false."
+  - id: ch14-e06
+    answer: 0
+    quote: "D는 B가 쓰던 3, 4번과 그 뒤 처음 빈 8번을 받았다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '[0, 1, 5] 11111100'."
+  - id: ch14-i01
+    answer: "3"
+    quote: "4097바이트는 한 바이트 넘쳐서 블록 둘이 된다."
+    confidence: 높음
+    flags: []
+    note: "ceil(8193/4096) = 3."
+  - id: ch14-i10
+    answer: 0
+    quote: "Python 문서는 버퍼가 있는 파일 객체라면 먼저 `f.flush()`를 하고 그다음 `os.fsync(f.fileno())`를 하라고 적는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e08
+    answer: "5"
+    quote: "5 다시 적용 일관됨 [5, 9]"
+    confidence: 높음
+    flags: []
+    note: "STEPS의 다섯째 단계가 TxE다."
+  - id: ch14-e04
+    answer: true
+    quote: "| 다른 파일 시스템의 파일 | 안 된다. 아이노드 번호는 그 파일 시스템 안에서만 뜻이 있다 | 된다. 경로는 어디든 적을 수 있다 |"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e07
+    answer: 0
+    quote: "OSTEP은 이 방법이 모든 할당된 블록을 찾으려고 디스크 전체를 훑어야 해서 느리다고 지적한다."
+    confidence: 중간
+    flags: []
+    note: "'저널만 보고 복구'는 '부팅할 때 저널을 보고 TxE까지 있는 트랜잭션은 다시 적용하고'에서 나온다. '가장 큰 까닭'이라는 표현은 원고가 직접 쓰지 않았지만 다른 보기는 원고와 어긋나므로(쓰는 양은 오히려 늘어난다: '모든 데이터를 두 번씩 쓰는 비용이 크므로') 답은 하나다."
+  - id: ch14-e03
+    answer: 0
+    quote: "루트 아이노드 2를 읽어 `foo`의 번호 12를 찾고, 12를 읽어 `bar`의 번호 31을 찾는다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '[2, 5, 9] 3'."
+  - id: ch14-i03
+    answer: 0
+    quote: "위치를 블록 크기로 나눈 몫이 파일 안의 블록 번호다. 0~11이면 직접 포인터, 12부터는 간접 블록 안의 칸이다."
+    confidence: 높음
+    flags: []
+    note: "50000//4096 = 12 → 간접 0, 49151//4096 = 11 → 직접 11. 실행 결과 일치."

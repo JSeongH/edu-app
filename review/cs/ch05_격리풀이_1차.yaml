@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/cs_ch05/quiz.yaml", "/home/user/blind/cs_ch05/원고.md"]
+answers:
+  - id: ch05-i07
+    answer: 0
+    quote: "S3에서 S2로 가는 화살표 덕분에 겹친 패턴도 찾았다."
+    confidence: 높음
+    flags: []
+    note: "원고 NEXT 표로 실행하면 상태가 S1, S2, S3, S2, S3이라 출력 1이 두 번. 그림 설명에도 '겹치는 패턴(1, 0, 1, 0, 1)도 놓치지 않는다'는 문장이 있다."
+  - id: ch05-e04
+    answer: 0
+    quote: "한 클록에 여러 신호가 함께 오면 `reset`, `load`, `inc` 순서로 우선한다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 15 0 1 9 0."
+  - id: ch05-i03
+    answer: 0
+    quote: "둘을 동시에 0으로 내리면 결과가 어느 게이트가 먼저 반응하느냐에 따라 1이 되기도, 0이 되기도 한다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "정답 보기가 원고 문장을 거의 그대로 옮겼다. 보기 3(둘 다 1로 굳는다)은 원고에서 S=R=1일 때 둘 다 0이 된다고 한 것과 달라 오답이 분명하다."
+  - id: ch05-e06
+    answer: 0
+    quote: "상태가 넷이면 2비트면 된다."
+    confidence: 높음
+    flags: []
+    note: "플립플롭 하나가 1비트를 기억한다는 근거는 '플립플롭 n개를 나란히 두고 같은 클록에 물리면 n비트 값을 한꺼번에 기억한다.'"
+  - id: ch05-i06
+    answer: "4"
+    quote: "4비트 카운터는 15 다음에 0으로 돌아간다."
+    confidence: 높음
+    flags: []
+    note: "원고 출력에서 18번째 값이 2이므로 20번째는 4. 20 % 16 = 4."
+  - id: ch05-e03
+    answer: 0
+    quote: "클록이 0에서 1로 바뀌는 순간을 **상승 에지**(rising edge)라고 한다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 [1, 4, 7] 3."
+  - id: ch05-e05
+    answer: "S1"
+    quote: "S1 | 1을 봤다 | S2 | S1 | 0"
+    confidence: 높음
+    flags: []
+    note: "근거는 5-7절 상태 전이표(표 셀이라 | 포함). S0 →0→ S0 →1→ S1 →0→ S2 →0→ S0 →1→ S1. 원고 NEXT로 실행해 확인."
+  - id: ch05-e02
+    answer: 0
+    quote: "저장할 값 D와 허용 신호 E(enable)를 받아 S = AND(D, E), R = AND(NOT D, E)로 만든다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "정답 보기가 원고 식을 그대로 옮겼다."
+  - id: ch05-e08
+    answer: 0
+    quote: "입력은 같은데 출력이 다르다. 직전 값을 그대로 지키기 때문이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch05-e10
+    answer: 0
+    quote: "이 카운터에 \"다른 주소로 바꾸기(load)\"와 \"다음으로 가기(inc)\"가 있다는 점을 기억하자. 6장 CPU의 프로그램 카운터(→6장)가 하는 일이 바로 이것이다."
+    confidence: 중간
+    flags: []
+    note: "원고는 '다른 주소로 바꾸기'라고만 하고 '분기 주소'라는 말은 쓰지 않는다. 분기(6장 개념)를 모르는 학습자도 프로그램 카운터로 고를 수 있지만, 보기의 '분기 주소'는 원고에 없는 용어다."
+  - id: ch05-i08
+    answer: 0
+    quote: "01 | 0 | 10"
+    confidence: 높음
+    flags: []
+    note: "근거는 5-8절 비트 진리표의 둘째 행(표 셀). 원고 next_bits(0, 1, 0)은 n1 = OR(AND(1, 1), AND(AND(0, 0), 0)) = 1, n0 = 0."
+  - id: ch05-i02
+    answer: 0
+    quote: "S=1은 Q를 1로 만들고(set), R=1은 0으로 만든다(reset)."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 1 0 0 1 1."
+  - id: ch05-e01
+    answer: true
+    quote: "회로가 기억하는 이런 값을 **상태**(state)라고 하고, 출력이 입력과 상태에 함께 달린 회로를 **순차 회로**(sequential circuit)라고 한다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 정의를 그대로 옮긴 참 문장이다."
+  - id: ch05-e07
+    answer: false
+    quote: "클록이 1인 동안에도 값이 뒤집히지 않고, 상승 에지마다 정확히 한 번 뒤집힌다."
+    confidence: 높음
+    flags: []
+    note: "D 래치(5-4절)와 D 플립플롭(5-5절)을 구별하는지 묻는 좋은 문항이다."
+  - id: ch05-i01
+    answer: 0
+    quote: "입력은 다섯 번 모두 1인데 출력은 1과 0을 오간다. 그래서 입력을 출력에 대응시키는 진리표 하나로는 이 동작을 적을 수 없다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch05-i05
+    answer: 0
+    quote: "플립플롭의 출력은 상승 에지에서만 바뀐다."
+    confidence: 높음
+    flags: []
+    note: "원고의 d_latch와 DFlipFlop을 그대로 옮겨 실행하면 래치 [0, 0, 1, 1, 0], 플립플롭 [0, 1, 1, 1, 1]. 마지막 시각은 래치 0, 플립플롭 1."
+  - id: ch05-e09
+    answer: "x"
+    quote: "n0 열을 보면 x와 같다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 문장과 코드(n0 = x)에 답이 그대로 있다."
+  - id: ch05-i04
+    answer: false
+    quote: "E가 1인 동안 Q는 D를 그대로 따라간다."
+    confidence: 높음
+    flags: []
+    note: "이 장은 보기 번호로 답하는 12문항의 정답이 모두 0번이다. 보기 순서를 섞어야 한다."

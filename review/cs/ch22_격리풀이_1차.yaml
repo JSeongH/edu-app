@@ -1,0 +1,108 @@
+read_files:
+- /home/user/blind/cs_ch22/quiz.yaml
+- /home/user/blind/cs_ch22/원고.md
+answers:
+- id: ch22-e02
+  answer: false
+  quote: 반면 `add` 같은 일반 명령 4개는 트랩 없이 실제 CPU에서 바로 실행됐다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-i06
+  answer: 0
+  quote: Docker 문서에 따르면 기본 seccomp 프로필이 새 네임스페이스를 만드는 `unshare` 시스템 콜을 막고, 이 시스템 콜은 `CAP_SYS_ADMIN` 권한으로도 한 번 더 막힌다(`unshare --user`는 예외).
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 거의 그대로 옮겼다. 오답 보기 '컨테이너에는 커널이 없어'는 원고에서 바로 반박되어 고민할 거리가 적다.
+- id: ch22-i01
+  answer: 1
+  quote: 가상 머신은 하드웨어를 흉내 내어 커널부터 따로 띄운다.
+  confidence: 높음
+  flags: []
+  note: '22-2절 비교표의 ''다른 운영체제'' 행: 프로세스 ''안 된다'', 가상 머신 ''된다'', 컨테이너 ''호스트 커널과 같은 종류만''. 발문의 ''이 표의''는 문제지만 보면 어느 표인지 알 수 없어 ''22-2절 표''로 쓰면 더 분명하다.'
+- id: ch22-e05
+  answer: 0
+  quote: init이 끝나면 커널은 그 네임스페이스의 남은 프로세스를 모두 `SIGKILL`로 끝낸다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-i07
+  answer: 0
+  quote: 세 번째 줄은 작성 환경에서 `unshare --pid --mount-proc ps -o pid,comm`을 실행해 확인했다. 목록이 호스트의 1번 프로세스부터 시작했다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 22-8절 문장과 22-5절의 unshare(2) 설명을 그대로 옮겼다. 정답 보기만 길고 원고 표현을 써서 보기가 정답을 암시하는 면도 있다.
+- id: ch22-e08
+  answer: 0
+  quote: Docker 문서는 `--cpus="1.5"`가 `--cpu-period="100000" --cpu-quota="150000"`과 같다고 설명한다.
+  confidence: 높음
+  flags: []
+  note: 0.25 × 100000 = 25000.
+- id: ch22-e10
+  answer: false
+  quote: '`ps`를 치면 다른 사용자의 프로세스도 보인다.'
+  confidence: 높음
+  flags: []
+  note: 같은 문단의 '프로세스는 주소 공간이 나뉘어도 같은 파일 시스템과 같은 PID 목록을 본다.'도 근거.
+- id: ch22-i04
+  answer: 1
+  quote: '`ps`는 `/proc`를 읽어 목록을 만들므로, 이 옵션이 없으면 호스트의 `/proc`를 읽어 호스트 프로세스가 그대로 보인다.'
+  confidence: 높음
+  flags: []
+  note: WSL 실행은 이 환경에서 확인하지 않았다(미검증). 원고 설명과 22-8절 표 2행으로 판단.
+- id: ch22-i03
+  answer: true
+  quote: 두 프로세스가 같은 네임스페이스에 있으면 이 번호가 같다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-e01
+  answer: 0
+  quote: 호스트 커널 하나를 모두 쓰므로 모든 컨테이너와 호스트가 영향을 받을 수 있다
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-i05
+  answer: '0.5'
+  quote: '`50000 100000`이면 주기 10번 각각에서 절반씩, 합쳐 0.5초만 쓰고 10번 모두 주기 중간에 멈춘다.'
+  confidence: 높음
+  flags: []
+  note: 25000/100000 = 0.25, 2초 × 0.25 = 0.5초. '0.50'처럼 써도 같은 값이므로 채점 시 동치 처리가 필요하다.
+- id: ch22-e07
+  answer: 0
+  quote: 호스트에는 장치가 여러 개 있지만 새 네트워크 네임스페이스에는 루프백 `lo` 하나뿐이다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-e03
+  answer: 0
+  quote: 처음 하나를 포함해 20개가 되면 그다음 11번은 모두 실패한다.
+  confidence: 높음
+  flags: []
+  note: 2개에서 5개까지 3번 성공, 나머지 7번 실패. python3.12 실행 결과 (3, 7).
+- id: ch22-e04
+  answer: '1'
+  quote: '`sh`가 PID 1이고, 그 자식 `sleep`과 `ps`가 2와 3을 받았다.'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-e06
+  answer: false
+  quote: 네임스페이스는 보이는 범위만 나눈다. 컨테이너 하나가 CPU와 메모리를 다 써 버리는 것은 막지 못한다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-i02
+  answer: 0
+  quote: 가로채지 않으면 두 게스트가 실제 장치 하나에 번갈아 써서 `HOIK`가 됐다.
+  confidence: 높음
+  flags: []
+  note: vm1 A → vm2 add → vm1 add → vm2 C → vm1 B 순서라 ACB. python3.12 실행 결과 ACB.
+- id: ch22-e09
+  answer: 0
+  quote: 게스트마다 트랩이 3번(출력 2번과 정지 1번) 일어났다.
+  confidence: 높음
+  flags: []
+  note: 'vm1은 out 2번과 hlt 1번으로 3, vm2는 hlt 1번. python3.12 실행 결과 "{''vm1'': 3, ''vm2'': 1} XY".'

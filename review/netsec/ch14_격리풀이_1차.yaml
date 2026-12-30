@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/netsec_ch14/quiz.yaml", "/home/user/blind/netsec_ch14/원고.md"]
+answers:
+  - id: ch14-i01
+    answer: 1
+    quote: "RFC 826은 받은 ARP 메시지의 보낸 쪽 (IP, MAC) 짝을 표에 넣을 때, 그 주소가 진짜인지 확인하는 단계를 두지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-i02
+    answer: 1
+    quote: '이것을 켜지 않으면 공격자가 받은 프레임이 거기서 멈춰 클라이언트와 서버의 통신이 끊기므로, 공격자가 "경로에 선" 상태가 되지 않는다.'
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기 1이 원고 문장을 거의 그대로 옮겼다."
+  - id: ch14-i03
+    answer: 1
+    quote: "서버 `10.77.14.2`의 MAC이 공격자 MAC `02:00:0a:4d:0e:04`(끝 두 자리 `04`가 공격자다)로 바뀌었다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-i04
+    answer: 1
+    quote: "`hunter2`가 2회 보인 것은 같은 요청 패킷이 공격자의 `eth0`에 두 번 지나가기 때문이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch14-i05
+    answer: 1
+    quote: "공격자의 인증서는 루트가 서명하지 않은 자체 서명이라, 클라이언트는 8장과 같은 종료 코드 60으로 연결을 끊었다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-i06
+    answer: 1
+    quote: "DNS가 거짓 IP를 주어 클라이언트가 공격자에게 접속하더라도, 공격자는 그 이름의 인증서를 내밀 수 없어 14-6절처럼 검증이 실패한다."
+    confidence: 높음
+    flags: []
+    note: "14-7절 표 'TLS 서버 인증 | 거짓 IP로 유인된 뒤의 가짜 서버'와도 일치."
+  - id: ch14-i07
+    answer: 1
+    quote: "소프트웨어 브리지인 실험망에는 없으므로 설명만 한다."
+    confidence: 높음
+    flags: []
+    note: "동적 ARP 검사는 실험망에 없고, 정적 ARP 항목(nud permanent)이 바로 쓸 수 있는 방어다."
+  - id: ch14-i08
+    answer: 1
+    quote: "`-v`가 이름 붙은 볼륨 `pki`까지 지우므로 실험용 개인 키가 함께 사라진다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e01
+    answer: 2
+    quote: "이미 있는 기록이면 **새 하드웨어 주소가 옛 것을 대신한다**(supersedes)고 정한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고의 굵은 글씨 구절 그대로다."
+  - id: ch14-e02
+    answer: false
+    quote: "RFC 826은 받은 ARP 메시지의 보낸 쪽 (IP, MAC) 짝을 표에 넣을 때, 그 주소가 진짜인지 확인하는 단계를 두지 않는다."
+    confidence: 높음
+    flags: []
+    note: "i01과 같은 근거를 묻는다."
+  - id: ch14-e03
+    answer: "60"
+    quote: "공격자의 인증서는 루트가 서명하지 않은 자체 서명이라, 클라이언트는 8장과 같은 종료 코드 60으로 연결을 끊었다."
+    confidence: 높음
+    flags: []
+    note: "암기형에 가깝다. i05와 근거가 같다."
+  - id: ch14-e04
+    answer: 1
+    quote: "확인하는 칸이 없으므로, 뒤에 온 응답이 앞의 것을 덮어쓴다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 'bb'."
+  - id: ch14-e05
+    answer: 1
+    quote: "공격자가 `ip_forward`로 요청을 서버에 넘겼기 때문이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e06
+    answer: 2
+    quote: "단, 클라이언트가 `-k`(8-7절)로 검증을 끄면 이 방어가 사라진다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e07
+    answer: 1
+    quote: 'RFC 4033은 DNSSEC이 "DNS 데이터에 대한 출처 인증과 무결성 보호를 준다"고 적는다.'
+    confidence: 높음
+    flags: []
+    note: '바로 뒤 문장 "다만 같은 문서는 DNSSEC이 "기밀성은 주지 않는다"고 못 박는다."와 함께 근거.'
+  - id: ch14-e08
+    answer: false
+    quote: '다만 같은 문서는 DNSSEC이 "기밀성은 주지 않는다"고 못 박는다.'
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e09
+    answer: 1
+    quote: '`ip neigh replace 10.77.14.2 lladdr 02:00:0a:4d:0e:02 nud permanent`로 넣은 항목은 ip-neighbour 매뉴얼이 "영원히 유효하고 관리자만 지울 수 있다"고 적는 상태라, 받은 ARP 응답으로 바뀌지 않는다.'
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch14-e10
+    answer: 0
+    quote: "ARP 기록을 지켜보다가 같은 IP에 다른 MAC이 나타나면 의심한다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 \"['a']\"."

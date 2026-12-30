@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/cs_ch11/quiz.yaml", "/home/user/blind/cs_ch11/원고.md"]
+answers:
+  - id: ch11-i08
+    answer: 0
+    quote: "B는 락을 확인하지 않으므로 A가 락을 쥔 채 읽고 쓰는 사이에 마음대로 끼어든다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-i06
+    answer: false
+    quote: "그렇다고 이 코드가 안전하다는 뜻은 아니다. 11-5절에서 본 것처럼 정답이 나오는 순서도 있기 때문이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-e09
+    answer: 0
+    quote: "GIL은 명령 하나하나를 지킬 뿐, 우리 counter의 읽기와 쓰기를 한 덩어리로 묶어 주지는 않는다."
+    confidence: 높음
+    flags: [보기가 정답을 암시]
+    note: "정답 보기만 길고 원고 문장을 그대로 담았다. 나머지 세 보기는 짧은 단정이다."
+  - id: ch11-e05
+    answer: "임계 구역"
+    quote: "공유 변수를 읽고 고치는 코드 조각을 **임계 구역**(critical section)이라고 한다."
+    confidence: 높음
+    flags: []
+    note: "영문 critical section도 같은 답으로 받아야 한다."
+  - id: ch11-i05
+    answer: "10"
+    quote: "각 스레드 안의 단계 순서는 바뀌지 않는다. 그래서 여섯 자리 중 A가 차지할 세 자리만 고르면 순서 하나가 정해진다."
+    confidence: 높음
+    flags: []
+    note: "C(5, 2) = 10. python3.12로 math.comb(5, 2) 확인."
+  - id: ch11-e10
+    answer: true
+    quote: "`join()`을 빼면 주 스레드가 결과를 찍는 순간에 다른 스레드가 아직 쓰지 않았을 수 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-e06
+    answer: 0
+    quote: "블록 안에서 예외가 나도 `release()`가 불린다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-e01
+    answer: 0
+    quote: "세 스레드가 쓴 값이 주 스레드의 `results`에 그대로 보인다. 같은 프로세스의 메모리를 나눠 쓰기 때문이다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 [7]."
+  - id: ch11-e03
+    answer: 0
+    quote: "규칙은 이렇다. **두 스레드의 읽기와 쓰기 사이에 다른 스레드의 읽기나 쓰기가 끼어들면 갱신을 잃을 수 있다.**"
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 [1, 10, 11]."
+  - id: ch11-i03
+    answer: 0
+    quote: "B는 A가 저장하기 전의 0을 읽었다. 그래서 B가 저장한 1이 A의 1을 덮었다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 '1 2'."
+  - id: ch11-e04
+    answer: false
+    quote: "실제 스레드가 924개 순서 중 하나를 고르게 무작위로 고르는 것은 아니므로 이 비율이 실제 사고 확률은 아니다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-i02
+    answer: false
+    quote: "Python 3.12 FAQ도 `i = i+1`을 원자적이지 않은 연산의 예로 든다. 읽기와 쓰기 사이에 다른 스레드가 끼어들 틈이 있다는 뜻이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-e07
+    answer: 0
+    quote: "`threading` 문서는 풀린 락에 `release()`를 부르면 `RuntimeError`가 난다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 RuntimeError."
+  - id: ch11-i07
+    answer: 0
+    quote: "락 밖의 `work`는 자유롭게 섞이지만, 락 안의 네 단계는 다른 스레드의 락 안 단계와 섞이지 않는다."
+    confidence: 높음
+    flags: []
+    note: "가능한 순서는 14개라 보기 '하나만 남아서'는 틀리다."
+  - id: ch11-i01
+    answer: 0
+    quote: "| 스택(지역 변수, 반환 주소) | 스레드마다 따로 | 프로세스마다 따로 |"
+    confidence: 높음
+    flags: []
+    note: "원고 표의 한 줄을 그대로 인용했다."
+  - id: ch11-i04
+    answer: 0
+    quote: "20개 순서 중 2가 나오는 것은 `AAABBB`와 `BBBAAA` 두 개뿐이다."
+    confidence: 높음
+    flags: []
+    note: "네 보기를 시뮬레이터 코드로 돌려 BBBAAA만 2, 나머지는 1임을 확인."
+  - id: ch11-e08
+    answer: 0
+    quote: "A가 락 1을 쥐고 락 2를 기다리는 동안 B가 락 2를 쥐고 락 1을 기다리면 둘 다 영원히 멈춘다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "문항과 정답이 원고 문장 그대로다. 원고는 교착 상태를 '(→15장)'으로 미루고 이 한 문장만 둔다."
+  - id: ch11-e02
+    answer: 0
+    quote: "2번째 줄에서 B가 읽은 값은 A가 아직 저장하기 전의 0이다."
+    confidence: 중간
+    flags: []
+    note: "6번째 단계(B의 저장이 A의 1을 덮음)도 '결정적'이라고 볼 수 있지만 보기에 없다. 원고 그림 설명이 2번째 읽기를 원인으로 짚으므로 0번이 유일한 답이다."

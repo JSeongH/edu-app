@@ -1,0 +1,68 @@
+read_files: ["/home/user/blind2/netsec_ch04/quiz.yaml", "/home/user/blind2/netsec_ch04/원고.md"]
+answers:
+  - id: ch04-e11
+    answer: 3
+    quote: "다만 이 기록에는 세션 ID가 없어서, 두 줄이 같은 세션이었다는 것까지는 알 수 없다."
+    confidence: 높음
+    flags: []
+    note: "0~2번은 네 줄(IP, 요청 줄, 상태 코드)에서 바로 읽힌다."
+  - id: ch04-e08
+    answer: 1
+    quote: "쿠키 파일의 `0`은 만료 시각이 없다는 뜻이다. RFC 6265는 `Expires`나 `Max-Age`가 없는 쿠키를 그 세션이 끝날 때 지우는 쿠키로 정한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-e01
+    answer: "41741"
+    quote: "머리의 첫 16비트는 질의 ID다. RFC 1035는 이 값을 질의를 만든 프로그램이 정하고 응답에 그대로 복사해, 질의와 응답을 짝짓는 데 쓴다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "'질의 줄의 `41741`은 질의 ID'라는 tcpdump 형식 설명도 함께 써야 한다."
+  - id: ch04-e05
+    answer: 3
+    quote: "빈 줄 뒤가 **본문**(message body)이고, 본문 길이는 `Content-Length` 머리의 10진수 값이 정한다."
+    confidence: 높음
+    flags: []
+    note: "앞 5바이트 `user=`만 본문이다. 남는 바이트를 서버가 어떻게 다루는지(다음 요청으로 읽음)는 원고에 없으나 답에는 필요 없다."
+  - id: ch04-e02
+    answer: 1
+    quote: "`aa`는 답한 서버가 그 이름의 권한 서버라는 표시로, 직접 가진 기록으로 답한 `www.lab.test`에만 붙었다."
+    confidence: 높음
+    flags: []
+    note: "원고의 nope.lab.test(기록 없음) 결과가 `status: NXDOMAIN`, `flags: qr rd ra`다. db.lab.test도 `local=/lab.test/` 아래의 없는 이름이라 같다고 본다."
+  - id: ch04-i10
+    answer: 1
+    quote: "공격자가 그 믿음을 이용해 스스로 경로 위에 서면, 지금 `cap`이 본 것을 그대로 본다."
+    confidence: 높음
+    flags: []
+    note: "2번은 이미 같은 브리지·서브넷에 있으므로 바뀌는 것이 없다: \"같은 브리지에 있다는 것만으로는 경로 위가 아니다.\""
+  - id: ch04-i02
+    answer: 0
+    quote: "`no-resolv`로 위쪽 서버를 두지 않았으므로, 실험망 바깥 이름은 물어볼 곳이 없어 거절했다."
+    confidence: 높음
+    flags: []
+    note: "없는 lab.test 이름은 nope.lab.test처럼 NXDOMAIN, www는 NOERROR, 바깥 이름은 example.com처럼 REFUSED. RCODE 근거: \"RFC 1035는 0을 오류 없음, 3을 이름 오류(그런 이름이 없다)로 정하고, `dig`는 이것을 `NOERROR`, `NXDOMAIN`으로 적는다.\""
+  - id: ch04-e07
+    answer: 0
+    quote: "**서버는 쿠키 값만 보고 사용자를 정한다.**"
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 `kim None None`을 확인했다."
+  - id: ch04-e04
+    answer: 0
+    quote: "응답 줄은 같은 ID로 시작하고, `*`는 권한 있는 답(AA), `1/0/0`은 답·권한·추가 기록의 개수다."
+    confidence: 높음
+    flags: []
+    note: "`2/0/0`이므로 답 기록 둘. 원고의 `shop.lab.test` 결과(CNAME 한 줄과 A 한 줄)와도 맞다."
+  - id: ch04-e09
+    answer: "0"
+    quote: "그러니 \"평문이면 누구나 본다\"는 말은 정확하지 않다. 정확히는 **경로 위에 있는 누구나** 본다."
+    confidence: 높음
+    flags: []
+    note: "dns도 client↔web 연결의 경로 위가 아니므로 neighbor와 같다: \"캡처 프로그램을 켜도 자기 포트로 오지 않은 프레임은 볼 수 없다.\""
+  - id: ch04-e10
+    answer: 0
+    quote: "쿠키에 `Secure` 속성을 붙인다. RFC 6265는 이 속성이 붙은 쿠키를 안전한 통로로 가는 요청에만 싣는다고 정한다"
+    confidence: 높음
+    flags: []
+    note: "쿠키 없는 /memo 요청에 서버가 '먼저 로그인한다'로 답한다는 근거: \"쿠키 없이 보낸 둘째 요청은 거절되고\"와 web.py의 `return self.send_text(401, \"먼저 로그인한다\\n\")`."

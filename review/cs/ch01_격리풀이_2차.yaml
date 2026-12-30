@@ -1,0 +1,14 @@
+read_files: ["/home/user/blind2/cs_ch01/quiz.yaml", "/home/user/blind2/cs_ch01/원고.md"]
+answers:
+  - id: ch01-e07
+    answer: true
+    quote: "문서는 `~x`를 `-(x+1)`로 정의한다. 앞쪽에 끝없이 붙은 0까지 모두 1로 뒤집는다고 생각하면 된다."
+    confidence: 높음
+    flags: []
+    note: "~0b0101 = -6, -6 & 0b1111 = 0b1010 = 10. python3.12로 실행해 10 확인."
+  - id: ch01-e02
+    answer: "15"
+    quote: "4비트 묶음은 **니블**(nibble)이라고 부른다."
+    confidence: 높음
+    flags: []
+    note: "출력 블록 '4 비트: 16 가지'와 '0부터 세면 0에서 255까지다'(바이트) 규칙을 함께 쓰면 0~15다."

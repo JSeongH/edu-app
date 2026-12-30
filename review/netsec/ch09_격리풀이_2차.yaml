@@ -1,0 +1,14 @@
+read_files: ["/home/user/blind2/netsec_ch09/quiz.yaml", "/home/user/blind2/netsec_ch09/원고.md"]
+answers:
+  - id: ch09-e07
+    answer: 3
+    quote: "nft(8) 매뉴얼은 2장에서 본 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT의 특별한 형태로 설명하고, postrouting에서만 의미가 있다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "prerouting이 경로 결정 앞이라는 근거: \"들어온 패킷은 모두 prerouting 훅을 지난 뒤 경로 결정(routing)을 만난다.\" '그래서 나갈 인터페이스가 아직 없다'는 연결은 원고에 한 문장으로 적혀 있지 않고 학습자가 두 문장을 이어야 한다. 0번은 output 훅의 설명이다."
+  - id: ch09-e11
+    answer: 1
+    quote: "그래서 80번 허용은 두 판에 함께 걸리지만, ping 허용은 IPv4에만 걸린다."
+    confidence: 중간
+    flags: []
+    note: "`tcp dport 22`는 계열 비교가 없어 IPv4·IPv6의 22번 새 연결을 모두 받고, 응답은 established로 받는다. IPv6 ping은 받는 규칙이 없어 정책 drop에 걸린다. 다만 이 표에는 ICMP 규칙이 아예 없으므로 IPv4 ping도 막힌다. 곧 정답은 '번역의 차이'와 상관없이 정해져, 문항이 묻고자 한 차이(ip protocol icmp는 IPv4에만 걸린다)를 실제로는 시험하지 못한다. 정답은 하나로 정해지지만 의도와 어긋난다. 문제 표에 `ip protocol icmp accept`를 넣으면 의도대로 된다."

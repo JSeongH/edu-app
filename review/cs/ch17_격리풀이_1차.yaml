@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/cs_ch17/quiz.yaml", "/home/user/blind/cs_ch17/원고.md"]
+answers:
+  - id: ch17-i03
+    answer: 0
+    quote: "길을 하나씩 따라가며 되돌아가는 대신, 지금 있을 수 있는 상태를 모두 모아 집합 하나로 함께 옮긴다."
+    confidence: 높음
+    flags: []
+    note: "1 → {a, b}, 0 → {a, c}, 1 → {a, b, d}. 원고 run_nfa(show=True)로도 같다."
+  - id: ch17-e03
+    answer: 0
+    quote: "한 번 b를 읽으면 q에 머물러야 하므로 b 뒤의 a는 거부된다."
+    confidence: 높음
+    flags: []
+    note: "{p, q} → a → {p, q} → b → {q}. 실행 결과 \"['q']\"."
+  - id: ch17-i08
+    answer: "0 1 0 1 1"
+    quote: "시작 기호 S에서 규칙을 한 번씩 적용해 단말 기호만 남기는 과정을 **유도**(derivation)라고 한다."
+    confidence: 높음
+    flags: []
+    note: "S → (S)S → ()S → ()(S)S → ()()S → ()(). 문제의 형식 예 '0 1 1'은 정답과 달라 문제없다."
+  - id: ch17-e05
+    answer: 0
+    quote: "**정규 표현식**(regular expression)은 세 연산으로 언어를 만든다. 두 식을 이어 붙이는 연결, 둘 중 하나를 고르는 선택(`|`), 0번 이상 되풀이하는 반복(`*`)이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "오답 보기 셋이 원고 문장의 세 연산을 그대로 옮겼다."
+  - id: ch17-e01
+    answer: true
+    quote: "전이 함수는 (상태, 기호) 쌍마다 다음 상태를 정확히 하나 정한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch17-e10
+    answer: "2"
+    quote: "나머지가 r인 수 뒤에 비트 b를 붙이면 값이 2r + b가 되므로, 다음 상태는 (2r + b) mod 3이다."
+    confidence: 높음
+    flags: []
+    note: "(2·2 + 1) mod 3 = 2."
+  - id: ch17-i07
+    answer: 0
+    quote: "cap을 키우면 틀리는 가장 짧은 문자열이 길어질 뿐 사라지지 않는다."
+    confidence: 높음
+    flags: []
+    note: "cap 5면 여는 괄호 5개와 6개를 같은 상태로 본다. 원고의 capped_depth_dfa(5)로 길이 12 이하를 대조하니 가장 짧은 틀린 문자열은 '(((((()))))' 하나(길이 11)다(예측 문항 외 원고 코드 실행)."
+  - id: ch17-e08
+    answer: 0
+    quote: "층을 나눈 문법은 `+`를 E 층에, `*`를 T 층에 두어 `*`가 먼저 묶이게 하고"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch17-i02
+    answer: 0
+    quote: "나머지가 r인 수 뒤에 비트 b를 붙이면 값이 2r + b가 되므로, 다음 상태는 (2r + b) mod 3이다."
+    confidence: 높음
+    flags: []
+    note: "1011 = 11. 실행 결과 '[0, 1, 2, 2, 2] False'."
+  - id: ch17-i04
+    answer: false
+    quote: "두 기계가 인식하는 언어는 같다. 비결정성은 표현력을 늘리지 않고, 상태 수를 줄여 줄 수 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch17-e09
+    answer: 0
+    quote: "괄호 짝을 판정하는 `balanced`는 깊이를 정수 하나로 세는데, 그 정수는 상한이 없다."
+    confidence: 높음
+    flags: []
+    note: "'())(()'는 셋째 기호에서 깊이가 -1이 된다. 실행 결과 '[True, False, False]'."
+  - id: ch17-i09
+    answer: 1
+    quote: "첫 문법에서는 `n+n*n`의 트리가 둘이다. 하나는 `n+(n*n)`, 다른 하나는 `(n+n)*n`으로 묶는다."
+    confidence: 높음
+    flags: []
+    note: "n*n*n도 (n*n)*n과 n*(n*n) 두 가지. 원고 count_trees(AMBIG)로 2 확인."
+  - id: ch17-e02
+    answer: 0
+    quote: "나머지가 r인 수 뒤에 비트 b를 붙이면 값이 2r + b가 되므로, 다음 상태는 (2r + b) mod 3이다."
+    confidence: 높음
+    flags: []
+    note: "(2·0 + 0) mod 3 = 0이라 앞의 0은 상태를 바꾸지 않는다. 경로 [0, 0, 1, 0, 0], 수락."
+  - id: ch17-e06
+    answer: false
+    quote: "그래서 어떤 DFA도 이 언어를 인식하지 못한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch17-e04
+    answer: "64"
+    quote: "NFA는 k + 1개로 충분하지만 부분집합 구성으로 만든 DFA는 2ᵏ개다."
+    confidence: 높음
+    flags: []
+    note: "2⁶ = 64. 원고 subset_construction으로도 64."
+  - id: ch17-i05
+    answer: 0
+    quote: "`re.match`는 문자열 **앞부분**만 맞으면 결과를 돌려주므로 `100`도 `1[01]`에 맞는다고 답한다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '[True, True, False] [True, False, False]'."
+  - id: ch17-e07
+    answer: 0
+    quote: "여는 괄호만 0개, 1개, …, k개 읽은 k + 1개의 문자열을 넣으면, 상태는 k개뿐이므로 두 문자열 `(`ⁱ와 `(`ʲ(i < j)가 같은 상태에서 끝난다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch17-i06
+    answer: 0
+    quote: "이 역참조로는 \"같은 문자열이 두 번 반복된 문자열\"처럼 정규 언어가 아닌 언어도 쓸 수 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch17-i01
+    answer: "7"
+    quote: "길이가 n인 문자열은 2ⁿ개이므로 길이 3 이하는 1 + 2 + 4 + 8 = 15개이고"
+    confidence: 높음
+    flags: []
+    note: "1 + 2 + 4 = 7."

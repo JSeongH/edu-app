@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/netsec_ch10/quiz.yaml", "/home/user/blind2/netsec_ch10/원고.md"]
+answers:
+  - id: ch10-i01
+    answer: 2
+    quote: "아주 작은 범위 `10.77.10.0/30`만 적어도 네트워크 주소 `.0`과 게이트웨이 `.1`이 대상에 들어온다. 0장에서 본 것처럼 게이트웨이는 내 PC 자신이다. 그래서 이 장은 대상을 `server` 하나로 적는다."
+    confidence: 높음
+    flags: []
+    note: "0번은 '`-sL`은 … 대상에 패킷을 보내지 않는다'와 어긋난다."
+  - id: ch10-e01
+    answer: "-sL"
+    quote: "`-sL`은 nmap 문서에 따르면 지정한 망의 호스트를 나열만 하고 대상에 패킷을 보내지 않는다."
+    confidence: 높음
+    flags: []
+    note: "`-n`을 함께 써도 답 칸은 하나다. `-sL -n`을 적은 답을 인정할지 채점 기준이 필요하다."
+  - id: ch10-i09
+    answer: 2
+    quote: "방화벽이 없어도 열린 포트는 80번 하나다. 서비스를 닫았기 때문이다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 10-9절이 정확히 같은 조작(`nft delete table inet filter` 뒤 같은 다섯 포트 SYN 스캔)과 결과를 보였다. 원고 실험을 다시 떠올리는 문항이다."
+  - id: ch10-e03
+    answer: true
+    quote: "예측대로 `0.0.0.0`에서 듣는 80, 5432, 8080번이 열려(open) 보이고, `127.0.0.1`에서만 듣는 6379번과 아무도 듣지 않는 22번은 닫혀(closed) 보인다."
+    confidence: 높음
+    flags: []
+    note: "원고의 10-6절 `--reason` 출력 `6379/tcp closed redis      reset ttl 64`와 같다."

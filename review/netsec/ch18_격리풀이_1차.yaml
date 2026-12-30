@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/netsec_ch18/quiz.yaml", "/home/user/blind/netsec_ch18/원고.md"]
+answers:
+  - id: ch18-i01
+    answer: 1
+    quote: "바깥에서 접속해야 하는 웹 서버는 DMZ에 두고, 데이터베이스는 그보다 안쪽 구역에 둔다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장을 거의 그대로 옮겼다."
+  - id: ch18-i02
+    answer: 1
+    quote: "세 번째까지는 시간 초과가 아니라 `Network is unreachable`이다. 패킷을 보낼 경로가 처음부터 없다는 뜻이다."
+    confidence: 높음
+    flags: []
+    note: "18-3절 '어느 쪽에도 기본 경로(`default`)가 없다.'와 '`client`는 자기 구역 `10.77.18.0/28`밖에 모른다.'도 근거."
+  - id: ch18-i03
+    answer: 0
+    quote: "반대 방향은 길이 없다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 \"['office', 'app', 'data'] None\"."
+  - id: ch18-i04
+    answer: 1
+    quote: "이제 앞단의 웹 서버 하나만 털려도 데이터 서버에 바로 닿는다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch18-i05
+    answer: false
+    quote: "닿는다. 같은 구역 안에서는 Compose의 이름 풀이도 되고 경로도 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i06
+    answer: 1
+    quote: "`batch`는 실험용 CA가 서명한 진짜 인증서가 있어 TLS를 통과했지만 권한이 없어 403을 받았다."
+    confidence: 높음
+    flags: []
+    note: "'인증과 권한은 별개다.'도 근거."
+  - id: ch18-i07
+    answer: 1
+    quote: "`rogue`의 시도는 TLS에서 끊겨 앱 로그에 남지 않았다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i08
+    answer: 0
+    quote: "같은 문서는 제로 트러스트가 물리적 위치나 망의 위치(내부망인지 인터넷인지)만으로 장치나 계정에 암묵적 신뢰를 주지 않는다고 적는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i09
+    answer: true
+    quote: "실험이 끝나면 컨테이너와 망을 지우고, 개인 키가 든 `pki` 폴더도 지운다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 문장을 OX로 옮긴 암기형이다."
+  - id: ch18-e01
+    answer: "동서"
+    quote: "바깥과 안을 오가는 흐름을 **남북 트래픽**(north-south traffic), 같은 데이터센터 안의 서버끼리 오가는 흐름을 **동서 트래픽**(east-west traffic)이라고 한다."
+    confidence: 높음
+    flags: []
+    note: "용어 암기형이다."
+  - id: ch18-e02
+    answer: 2
+    quote: "`db`에 닿는 것은 `data`에 붙은 `api`뿐이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-e03
+    answer: 1
+    quote: "인증서 하나가 털리면 그 서비스의 권한만큼만 피해가 생긴다. 그래서 각 서비스가 자기 키만 마운트하게 했다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-e04
+    answer: 1
+    quote: '"""protected 구역으로 직접 연결을 여는 구역 가운데 허용 목록에 없는 것"""'
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 \"['office']\". 근거는 violations 함수의 독스트링."
+  - id: ch18-e05
+    answer: 1
+    quote: "그러나 구역을 아무리 잘게 나눠도, 한 구역 안에 둘 이상의 서비스가 있으면 같은 문제가 남는다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch18-e06
+    answer: 1
+    quote: "`rogue`는 18-5절에서 TCP로는 닿았지만 TLS 단계에서 서버가 \"인증서가 필요하다\"는 경고를 보내 끊었다."
+    confidence: 높음
+    flags: []
+    note: "18-9절 표 '`tlsv13 alert certificate required` | 클라이언트 인증서를 내지 않았다 | `--cert`와 `--key`를 준다'. CA가 서명한 클라이언트 인증서와 키가 있어야 한다(web, batch의 예)."
+  - id: ch18-e07
+    answer: "mTLS"
+    quote: "**상호 TLS**(mutual TLS, mTLS)는 서버도 클라이언트에게 인증서를 요구해 서로를 확인한다."
+    confidence: 높음
+    flags: []
+    note: "용어 암기형이다. 대소문자(MTLS) 처리 기준을 채점 기준에 적어 두면 좋다."
+  - id: ch18-e08
+    answer: false
+    quote: "둘 중 하나만으로는 18-4절의 실수나 18-5절의 침입자를 막지 못한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-e09
+    answer: 1
+    quote: "| 자원 접근은 세션 단위로 허락한다 | 연결마다 TLS 핸드셰이크에서 인증서를 확인한다 |"
+    confidence: 높음
+    flags: []
+    note: "원고 표의 짝을 기억하는지 묻는 암기형에 가깝다. 보기 0('모든 통신은 망의 위치와 상관없이 보호한다')도 TLS와 이어져 있어 학습자가 망설일 수 있으나, 원고 표는 이 짝을 하나로 정해 둔다."
+  - id: ch18-e10
+    answer: 0
+    quote: "제로 트러스트 문서는 접근 결정을 내리는 곳을 정책 결정 지점(PDP), 결정을 집행하는 곳을 정책 시행 지점(PEP)으로 나눈다."
+    confidence: 높음
+    flags: []
+    note: ""

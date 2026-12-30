@@ -1,0 +1,146 @@
+read_files: ["/home/user/blind/netsec_ch19/quiz.yaml", "/home/user/blind/netsec_ch19/원고.md"]
+answers:
+  - id: ch19-i01
+    answer: 1
+    quote: "이 장의 스캔과 점검 스크립트는 시험이고, `sshd -T`로 설정을 읽는 것은 검토다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-i02
+    answer: 0
+    quote: "STRIDE 여섯 범주를 모두 생각했고, 점검 항목은 10개다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 '4 SR'. 줄인 모델에서 점검 항목은 A1, A2, A3, B1의 4개, 빠진 범주는 S와 R."
+  - id: ch19-i03
+    answer: 1
+    quote: "인터페이스 이름 대신 주소로 적은 이유는, 컨테이너가 두 망에 붙을 때 어느 쪽이 `eth0`이 될지 기대지 않으려는 것이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch19-i04
+    answer: 1
+    quote: "고친 뒤 판은 9장의 기본 거부 정책 때문에 나머지가 모두 응답 없음, 곧 필터됨이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-i05
+    answer: false
+    quote: '점검에서 TLS를 확인할 때는 "암호화되는가"와 함께 "검증이 되는가"를 본다.'
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-i06
+    answer: 1
+    quote: '점검 스크립트의 "통과"는 **이 스크립트가 시도한 입력에 대해** 통과했다는 뜻이다.'
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-i07
+    answer: 1
+    quote: "같은 이유로 `audit.py`를 10분 안에 다시 돌리면 A5의 로그인마저 429를 받아 실패한다(19-11절)."
+    confidence: 높음
+    flags: []
+    note: "19-11절 표 '고친 뒤 판의 토큰 버킷이 비어 성공 로그인도 429를 받는다. 버킷은 10분에 1개씩만 찬다'도 근거."
+  - id: ch19-i08
+    answer: 1
+    quote: "셋째 줄은 같은 구역의 `admin`도 클라이언트 인증서 없이는 TLS 단계에서 끊긴다는 뜻이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-i09
+    answer: 0
+    quote: "한쪽만 있으면, 예를 들어 설정 파일은 고쳤지만 sshd를 다시 시작하지 않은 경우를 놓칠 수 있다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고의 예를 그대로 옮겼다."
+  - id: ch19-i10
+    answer: "A5"
+    quote: "고치기 전 판의 로그에는 성공한 로그인 두 번(19-5절과 A5)의 비밀번호가 그대로 남았다."
+    confidence: 높음
+    flags: []
+    note: "문항은 고친 뒤 판을 묻지만, 같은 점검 순서라 고친 뒤 판의 성공 2번도 19-5절과 A5다('토큰 3개 가운데 19-5절과 A5가 2개를 써서')."
+  - id: ch19-i11
+    answer: 0
+    quote: "정렬은 심각도가 먼저, 같은 심각도 안에서는 항목 이름 순이다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 \"['A3', 'B3', 'A5']\"."
+  - id: ch19-i12
+    answer: 1
+    quote: "| 서비스 거부 | 점검 규칙에서 부하 시험을 뺐다(19-2절) | 15장의 SYN 쿠키와 연결 제한을 따로 점검한다 |"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-i13
+    answer: false
+    quote: "실험이 끝나면 컨테이너와 망을 지우고, 개인 키가 든 `pki` 폴더도 지운다."
+    confidence: 높음
+    flags: []
+    note: "pki는 작업 폴더에 있는 바인드 마운트이고, 원고 명령에서 down -v 뒤에 rm -r pki를 따로 실행한다. 원고가 'down -v가 pki를 지우지 않는다'고 직접 적지는 않아 추론이 한 단계 필요하다."
+  - id: ch19-e01
+    answer: 1
+    quote: "| 금지 | 게이트웨이 주소와 실험망 밖, 요청을 쏟아붓는 부하 시험 |"
+    confidence: 높음
+    flags: []
+    note: "19-2절 '이 줄은 빠뜨린 것이 아니라 **이번 점검이 확인하지 않은 것**이므로, 19-9절의 보고서에 잔여 위험으로 적는다.'도 근거."
+  - id: ch19-e02
+    answer: "외부"
+    quote: "**외부 보안 시험**(external security testing)은 조직의 보안 경계 밖에서 하고, **내부 보안 시험**(internal security testing)은 내부망에서 한다."
+    confidence: 높음
+    flags: []
+    note: "원고는 auditor를 '바깥 시점'이라 하지 '외부 보안 시험'이라고 직접 부르지는 않는다. 그래도 '이 장의 `auditor`는 바깥 손님과 같은 구역에 있으므로 바깥 시점이고'와 이어져 답은 하나로 정해진다."
+  - id: ch19-e03
+    answer: 1
+    quote: "괄호 안이 서버가 돌려준 목록이다. 고치기 전 판은 앞단에서 누구에게나 비밀번호 인증을 받는다."
+    confidence: 높음
+    flags: []
+    note: "'비밀번호를 하나도 넣지 않고 알 수 있다.'도 근거."
+  - id: ch19-e04
+    answer: false
+    quote: "SERVICE 칸의 이름은 믿지 않는다."
+    confidence: 높음
+    flags: []
+    note: "'9000번의 `cslistener`가 그 예다. 실제로는 디버그 페이지다(19-7절).'"
+  - id: ch19-e05
+    answer: 1
+    quote: "SQLite 문서에 따르면 `--`부터 줄 끝까지는 주석이므로, 원래 쿼리의 나머지 `%'`는 무시된다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch19-e06
+    answer: 2
+    quote: 'r["A5 세션 쿠키에 HttpOnly·Secure·SameSite"] = all(a in cookie for a in ("HttpOnly", "Secure", "SameSite"))'
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 'False False'. audit.py의 in 비교는 대소문자를 가린다. 참고: 19-10절 노트북 과제 2는 '대소문자가 달라도 속성을 찾는가'를 요구해, 노트북 판정 방식을 떠올린 학습자는 보기 0이나 3으로 흔들릴 수 있다. 발문이 'audit.py의 A5'로 못 박아 정답은 하나다."
+  - id: ch19-e07
+    answer: "3"
+    quote: "토큰 3개 가운데 19-5절과 A5가 2개를 써서, 틀린 비밀번호 5번 가운데 첫 번째만 401이고 나머지 4번은 429다."
+    confidence: 높음
+    flags: []
+    note: "19-5절 로그인이 없으면 A5가 토큰 1개를 쓰고 2개가 남아, 틀린 비밀번호 5번 가운데 2번은 401, 3번은 429. 10분에 1개 채움은 무시할 만하다(A1~A4는 GET이거나 연결만 열어 토큰을 쓰지 않는다)."
+  - id: ch19-e08
+    answer: 1
+    quote: "디버그 페이지에 인증이 없고(B1), 비밀번호를 평문으로 저장해서(B3), 앞단의 누구나 고객 비밀번호를 읽었다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch19-e09
+    answer: 1
+    quote: "그래서 점검 규칙에 시점과 출발지 주소를 적어 두고 운영자와 나눈다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch19-e10
+    answer: false
+    quote: "[중간] B3 비밀번호를 평문으로 저장한다 (영향 높음, 가능성 낮음) → 재점검 통과"
+    confidence: 높음
+    flags: []
+    note: "A6은 '[높음] A6 로그인 실패를 제한하지 않는다 (영향 중간, 가능성 높음)'. B3(중간)가 A6(높음)보다 낮다."
+  - id: ch19-e11
+    answer: 1
+    quote: '그래서 보고서는 두 건을 따로 고치라고 쓰기보다, "관리 기능은 관리 구역에만 두고 상호 TLS로 지킨다"는 한 가지 원인을 고치도록 적는다.'
+    confidence: 높음
+    flags: []
+    note: ""

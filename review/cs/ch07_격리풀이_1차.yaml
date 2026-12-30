@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/cs_ch07/quiz.yaml", "/home/user/blind/cs_ch07/원고.md"]
+answers:
+  - id: ch07-i06
+    answer: 0
+    quote: "`main`은 `subq $16, %rsp`로 16바이트를 마련한다. `add3`를 부르면 `call`이 반환 주소를 스택에 넣으므로 레드 존을 쓸 수 없기 때문이다."
+    confidence: 높음
+    flags: [보기가 정답을 암시]
+    note: "정답 보기만 길고 원고의 두 이유(레드 존, call)를 다 담고 있어 길이로도 고를 수 있다."
+  - id: ch07-i02
+    answer: 0
+    quote: "부르는 순간의 PC는 페치 덕분에 이미 바로 다음 명령을 가리키므로, 그 PC 값이 곧 반환 주소다."
+    confidence: 높음
+    flags: []
+    note: "6번지 CALL 40을 페치하면 PC=8. 원고 출력 '6 CALL → pc=40 스택=[8]'과도 같다."
+  - id: ch07-i04
+    answer: false
+    quote: "`PUSH`가 없으면 안쪽 호출이 누산기를 0까지 줄여 버려 돌아온 뒤 n을 알 수 없다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch07-e04
+    answer: "12"
+    quote: "n이 27이면 2 × 27 + 1 = 55칸으로 끝난다. n이 28이면 f(0)의 반환 주소를 넣을 57번째 칸이 없다."
+    confidence: 높음
+    flags: []
+    note: "최대 칸 2n+1 ≤ 26 → n=12. 원고 코드로 stack_limit=230 실행: 12는 최대 25칸으로 끝나고 13은 '스택 넘침 (SP=230)'."
+  - id: ch07-i01
+    answer: 0
+    quote: "두 번째 호출도 4번지로 돌아가 `LOADI 2`와 `JMP 40`을 끝없이 되풀이한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch07-e01
+    answer: 0
+    quote: "반환 주소를 메모리의 정해진 한 칸에 적으면 어떨까? 서브루틴이 또 다른 서브루틴을 부르면 첫 반환 주소가 덮어써진다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장 그대로다. 다른 보기는 무관한 조건이라 쉽게 지워진다."
+  - id: ch07-i05
+    answer: 0
+    quote: "System V x86-64 psABI는 정수 인수를 왼쪽부터 `%rdi`, `%rsi`, `%rdx`, `%rcx`, `%r8`, `%r9` 순서로 넣고, 정수 반환값은 `%rax`에 둔다고 정한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch07-e03
+    answer: 0
+    quote: "0~7번 바이트가 `char buf[8]`, 8~15번이 저장한 `%rbp`, 16~23번이 반환 주소다. 주소는 [3장](/cs/ch03/)의 리틀 엔디언으로 담는다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 0x402000. 아래 두 바이트 36 11이 00 20으로 바뀌고 40은 남는다."
+  - id: ch07-e08
+    answer: 0
+    quote: "`-O2`의 `fact`에는 `call`이 없다. 컴파일러가 재귀를 `.L2`로 돌아가는 반복문으로 바꿨고 프레임도 만들지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch07-e10
+    answer: 0
+    quote: "19바이트 입력은 `buf` 8바이트와 저장한 `%rbp` 8바이트를 지나 반환 주소의 아래 바이트 셋을 덮었다."
+    confidence: 높음
+    flags: []
+    note: "반환 주소는 16번 바이트부터. 입력 n바이트+널 1바이트가 0~n번에 쓰이므로 n ≤ 15. (unsafe_copy의 data + b\"\\0\")"
+  - id: ch07-e09
+    answer: true
+    quote: "돌려준 길이가 버퍼 크기 이상이면 잘린 것이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch07-e02
+    answer: 0
+    quote: "나중에 적은 것을 먼저 꺼내야 하므로 **스택**(stack)이 알맞다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 '2 []'."
+  - id: ch07-i08
+    answer: 0
+    quote: "보호 값은 넘침을 막지는 못하고, 넘친 뒤 `ret`을 하기 전에 알아챈다."
+    confidence: 높음
+    flags: [보기가 정답을 암시]
+    note: "정답 보기만 길고 원고 문장을 거의 그대로 옮겼다."
+  - id: ch07-i03
+    answer: "11"
+    quote: "f(3), f(2), f(1)이 두 칸씩 6칸을 쌓고, f(0)은 반환 주소 한 칸만 쌓은 채 바로 돌아간다. 그래서 가장 깊을 때 7칸이다."
+    confidence: 높음
+    flags: []
+    note: "2×5+1=11. 원고 코드로 n=5 실행해 max_depth 11 확인."
+  - id: ch07-e05
+    answer: true
+    quote: "psABI는 `%rsp` 아래 128바이트를 신호·인터럽트 처리기가 건드리지 않는 **레드 존**(red zone)으로 두고, 다른 함수를 부르지 않는 함수는 이 영역을 프레임 전체로 쓸 수 있다고 적는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch07-e07
+    answer: "%rax"
+    quote: "정수 반환값은 `%rax`에 둔다고 정한다."
+    confidence: 높음
+    flags: [복수 정답 가능]
+    note: "답은 하나지만 표기가 %rax, rax 둘 다 나올 수 있다. 채점에서 둘을 같은 답으로 받아야 한다."
+  - id: ch07-i07
+    answer: false
+    quote: "C 소스가 재귀라고 해서 기계어도 늘 재귀인 것은 아니다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 문장을 부정형으로 바꾼 것뿐이다."
+  - id: ch07-e06
+    answer: 0
+    quote: "프롤로그를 마치면 `0(%rbp)`에는 호출자의 `%rbp`가, `8(%rbp)`에는 `call`이 넣은 반환 주소가 있다."
+    confidence: 높음
+    flags: []
+    note: ""

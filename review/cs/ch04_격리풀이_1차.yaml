@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/cs_ch04/quiz.yaml", "/home/user/blind/cs_ch04/원고.md"]
+answers:
+  - id: ch04-e08
+    answer: 0
+    quote: "b의 비트마다 XOR를 하나씩 붙이고, 첫 칸의 자리올림 입력에 1을 넣는다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "정답 보기가 원고 문장을 거의 그대로 옮겼다."
+  - id: ch04-i03
+    answer: 0
+    quote: "- ¬a·b·c + a·b·c = (¬a + a)·b·c = b·c"
+    confidence: 높음
+    flags: []
+    note: "곱의 합은 ¬a·b + a·b = (¬a + a)·b = b. 원고의 묶기 방식과 같은 계산이다."
+  - id: ch04-i06
+    answer: 0
+    quote: "3 − 5의 결과 14는 4비트 2의 보수로 -2다."
+    confidence: 높음
+    flags: []
+    note: "원고 add_sub를 그대로 옮겨 add_sub(2, 3, 1)을 실행한 결과 (15, 0, 0). 15는 4비트 2의 보수로 -1."
+  - id: ch04-i05
+    answer: 0
+    quote: "여덟 줄 모두 a + b + cin이 2×cout + s와 같다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 (1, 1) (0, 1)."
+  - id: ch04-e09
+    answer: true
+    quote: "이 회로는 오버플로를 **맨 위 칸으로 들어간 자리올림과 맨 위 칸에서 나온 자리올림의 XOR**로 판정한다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고의 굵은 글씨 문장을 XOR 대신 '서로 다르면'으로만 바꿨다."
+  - id: ch04-e02
+    answer: false
+    quote: "게이트를 이어 만든 회로 중, 출력이 지금 들어온 입력만으로 정해지는 회로를 **조합 회로**(combinational circuit)라고 한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-e05
+    answer: 0
+    quote: "NAND의 두 입력에 같은 값을 넣으면 NOT이 된다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch04-e06
+    answer: false
+    quote: "NOR도 같은 성질을 가진다."
+    confidence: 높음
+    flags: []
+    note: "근거 문장이 짧고 NOR로 NOT을 만드는 방법은 원고 본문에 없다(노트북 문제 3에 있다고만 적힘). 원고 근거는 충분하지만 '왜'를 원고에서 확인하기는 어렵다."
+  - id: ch04-i04
+    answer: true
+    quote: "드모르간 법칙을 거꾸로 쓴 것이다. a+b는 ¬(¬a·¬b)와 같다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 두 문장을 이어 붙인 참 문장이다."
+  - id: ch04-e03
+    answer: 0
+    quote: "보통의 수에서 a + b×c는 (a+b)×(a+c)와 다르지만 불 대수에서는 같다."
+    confidence: 높음
+    flags: []
+    note: "네 보기를 모든 입력으로 대입해 0번만 같음을 확인."
+  - id: ch04-e04
+    answer: 0
+    quote: "출력이 1인 행마다 \"그 행에서만 1이 되는 AND 항\"을 하나씩 만든다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 [(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)]. 1의 개수가 홀수인 행."
+  - id: ch04-i07
+    answer: 0
+    quote: "이 모형에서는 맨 위 합 비트가 2×n단계, 마지막 자리올림이 2×n + 1단계에 나온다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 출력 [(2, 3), (8, 9), (16, 17), (64, 65), (128, 129)]에 64비트 값 129가 그대로 있다. 원고에 없는 폭(예: 16비트, 33)으로 바꾸면 규칙 이해를 묻게 된다."
+  - id: ch04-e11
+    answer: "s·b"
+    quote: "식은 ¬s·a + s·b다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 식의 뒤 항을 그대로 묻는다. 'b·s'도 같은 식이라 정답으로 받아야 한다(채점 기준에 적어 둘 것)."
+  - id: ch04-e01
+    answer: "8"
+    quote: "입력이 둘이면 조합은 1장의 규칙대로 $2^2=4$가지다."
+    confidence: 높음
+    flags: []
+    note: "2^3 = 8."
+  - id: ch04-i08
+    answer: 0
+    quote: "선택 비트 두 개 `s1 s0`를 2진수로 읽은 번호의 데이터가 나온다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 [0, 0, 0, 1] 1."
+  - id: ch04-i02
+    answer: 0
+    quote: "셋째 줄은 흔한 실수다. NOT을 괄호 안에 넣으면서 AND를 OR로 바꾸지 않으면 a와 b가 다른 두 입력에서 결과가 틀린다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 [(0, 1), (1, 0)]. 원고 예(NAND와 ¬a·¬b)의 쌍을 NOR와 ¬a+¬b로 바꾼 것이라 이해를 묻는 좋은 변형이다."
+  - id: ch04-i01
+    answer: 0
+    quote: "XOR | 두 입력이 다를 때"
+    confidence: 높음
+    flags: []
+    note: "근거는 4-2절 표의 XOR 행(표 셀이라 | 포함)."
+  - id: ch04-e07
+    answer: 0
+    quote: "둘째 줄은 4비트의 모든 조합 256가지에서 결과가 `(a + b) % 16`과 같다는 확인이다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 (2, 1) (15, 0)."
+  - id: ch04-e10
+    answer: 0
+    quote: "2비트 번호를 받아 출력 넷 중 그 번호의 출력 하나만 1로 만드는 회로를 **디코더**(decoder)라고 한다."
+    confidence: 높음
+    flags: []
+    note: "원고 출력 '1 1 [0, 0, 0, 1]'과 같다. 이 장은 보기 번호로 답하는 13문항의 정답이 모두 0번이다. 보기 순서를 섞어야 한다."

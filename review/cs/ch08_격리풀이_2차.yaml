@@ -1,0 +1,20 @@
+read_files: ["/home/user/blind2/cs_ch08/quiz.yaml", "/home/user/blind2/cs_ch08/원고.md"]
+answers:
+  - id: ch08-e05
+    answer: "4096"
+    quote: "줄 64바이트 × 집합 64개 = 4096바이트이므로, 4096바이트 떨어진 주소는 늘 같은 집합에 들어간다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "문항 조건(줄 64바이트, 집합 64개)이 원고 예와 똑같아 4096을 그대로 떠올리면 된다. 줄·집합 수를 바꾸면 계산을 묻는 문항이 된다. '가장 작은 수'라는 말은 정확하다(64를 더하면 다음 집합으로 감)."
+  - id: ch08-i05
+    answer: 0
+    quote: "2-길에서는 a, b, c가 차례로 오며 늘 가장 오래된 줄을 밀어낸다. 다음에 필요한 줄이 바로 방금 밀려난 줄이라 모두 실패한다."
+    confidence: 높음
+    flags: []
+    note: "원고의 SetAssocCache와 triple을 python3.12로 실행: (0, 5120). 16집합×64바이트=1024라 4096 배수 주소는 모두 같은 집합이다."
+  - id: ch08-e10
+    answer: 0
+    quote: "크기는 줄 크기 × 집합 수 × 길 수다."
+    confidence: 높음
+    flags: []
+    note: "1,048,576 / (64 × 16) = 1024."

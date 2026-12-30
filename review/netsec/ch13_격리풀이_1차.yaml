@@ -1,0 +1,151 @@
+read_files:
+- /home/user/blind/netsec_ch13/quiz.yaml
+- /home/user/blind/netsec_ch13/원고.md
+answers:
+- id: ch13-e08
+  answer: 2
+  quote: 취약한 판은 서버가 준 값이니 믿었지만, 돌아온 값은 사용자가 고친 값이었다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-i07
+  answer: 2
+  quote: 토큰은 설정 화면의 응답 안에 있는데, 동일 출처 정책 때문에 공격자 사이트는 그 응답을 읽지 못한다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-i02
+  answer: 3
+  quote: 갈래는 다섯 곳이다. 로그인할 때 세션 ID를 고르는 곳, 쿠키 속성, 로그아웃, 설정 변경의 CSRF 토큰 검사, 메모와 관리 화면의 권한 검사다.
+  confidence: 높음
+  flags: []
+  note: 목록 회상 문항에 가깝다. 코드로도 비밀번호 확인은 두 판이 같다.
+- id: ch13-i01
+  answer: 2
+  quote: 쿠키에 든 ID를 표에서 찾아 alice로 대할 뿐이다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e11
+  answer: true
+  quote: '| 세션 고정, 로그아웃 뒤에도 남는 세션 | A07 Authentication Failures | CWE-384, CWE-613 |'
+  confidence: 높음
+  flags: []
+  note: 표의 항목 번호를 외워야 하는 암기 문항이다.
+- id: ch13-i11
+  answer: 0
+  quote: 그래서 경로마다 어떤 검사를 하는지 표로 적어 두고, 빈칸을 찾는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e04
+  answer: 1
+  quote: 그 가운데 인증(로그인) 때의 재발급은 반드시 해야 한다고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e07
+  answer: true
+  quote: 같은 치트 시트는 상태를 바꾸는 동작에 GET 요청을 쓰지 말라고 하고, XSS는 모든 CSRF 대책을 무너뜨릴 수 있다고 경고한다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 원고 문장을 그대로 옮긴 OX다.
+- id: ch13-e09
+  answer: 기본 거부
+  quote: 명시적으로 허용한 것만 통과하고 나머지는 거부하는 원칙을 **기본 거부**(deny by default)라고 한다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 문제의 정의가 원고 정의 문장을 거의 그대로 옮겼다. 띄어쓰기 없는 '기본거부'도 정답으로 칠지 정해 둔다.
+- id: ch13-e10
+  answer: 1
+  quote: 세션 고정과 로그아웃 뒤의 재사용은 `deny`가 아니라 401 "먼저 로그인한다"로 끝나서 이 목록에 없다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e03
+  answer: false
+  quote: 줄의 칸 7개에는 `SameSite`를 적는 자리가 없다. curl은 브라우저가 아니라서 어느 사이트에서 시작된 요청인지 따지지 않는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-i12
+  answer: 2
+  quote: 취약한 판은 bob에게 메모를 그냥 보여 줬으므로 거부 로그가 남지 않는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e05
+  answer: 2
+  quote: 고친 판은 로그인할 때마다 이전 세션을 지우고 새 무작위 ID를 만든다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 alice None.
+- id: ch13-e02
+  answer: 1
+  quote: '`Lax`는 여기에 더해, 다른 사이트에서 왔더라도 주소창이 바뀌는 최상위 이동이면서 안전한 메서드(POST, PUT, DELETE 제외)인 요청에도 보낸다.'
+  confidence: 높음
+  flags: []
+  note: 원고는 브라우저 동작을 확인하지 않았다고 적는다(미검증). MDN 설명 기준으로 답한다.
+- id: ch13-i04
+  answer: true
+  quote: 고친 판에 `Secure`가 없는 이유는 이 실험망이 평문 HTTP이기 때문이다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 원고 두 문장을 그대로 이어 붙인 OX다.
+- id: ch13-i06
+  answer: false
+  quote: 그러나 취약한 판은 서버 표에서 세션을 지우지 않았다. 그래서 로그아웃 뒤에도 훔친 ID가 통한다.
+  confidence: 높음
+  flags: []
+  note: '덧붙인 근거: "클라이언트의 쿠키를 지우는 것만으로는 부족하다." 고친 판처럼 서버도 지우면 결과가 맞게 되므로, ''쿠키를 지운 것만으로''라는 뜻을 분명히 하면 더 좋다.'
+- id: ch13-i08
+  answer: 1
+  quote: 토큰이 없거나 짐작한 값이면 거짓이다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 False False True.
+- id: ch13-i09
+  answer: 3
+  quote: OWASP 인가 치트 시트는 번호를 무작위로 바꾸거나 가리는 것만으로는 부족하고, 요청마다 그 객체에 대한 권한을 확인해야 한다고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-i10
+  answer: 0
+  quote: 규칙을 정하지 않은 `delete_memo`와 등록되지 않은 사용자 `mallory`는 모두 거부됐다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 True False False.
+- id: ch13-i13
+  answer: 0
+  quote: '| 요청 위조(CSRF) | A01 Broken Access Control | CWE-352 |'
+  confidence: 높음
+  flags: []
+  note: 표의 항목을 외워야 하는 암기 문항이다. 원고의 "이름에 "접근 제어"가 없어도 같은 항목에 드는 문제도 있다"를 읽었으면 고를 수 있다.
+- id: ch13-i03
+  answer: 0
+  quote: '| `HttpOnly` | JavaScript가 `document.cookie` 등으로 쿠키를 읽지 못하게 한다 | XSS 스크립트가 쿠키 값을 읽어 보내는 것 | XSS 스크립트가 그 브라우저에서 요청을 보내는 것 |'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-i05
+  answer: 1
+  quote: 취약한 판은 요청에 든 ID를 그대로 alice의 세션으로 삼았다(`sid = self.cookie("sid") or ...`).
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e06
+  answer: 3
+  quote: 쿠키는 브라우저가 알아서 붙이므로 쿠키에 든 토큰은 공격자의 위조 요청에도 함께 실리기 때문이다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch13-e01
+  answer: '128'
+  quote: 16바이트는 128비트이고, Base64로 적으면 22글자다.
+  confidence: 높음
+  flags: []
+  note: ''

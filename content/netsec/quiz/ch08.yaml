@@ -323,10 +323,9 @@
   placement: end
   section: 8-6
   objective: 3
-  type: blank
-  prompt: 8-6절과 같은 서버에 `curl -sS --cacert /pki/root.crt --resolve lab.test:443:10.77.8.2 https://lab.test/`로 접속했다. curl의 종료 코드는? (숫자)
-  answer:
-  - '0'
-  explanation: --cacert로 실험용 루트를 믿게 했고, 7장 명령으로 만든 서버 인증서의 SAN에는 DNS:www.lab.test와 함께 DNS:lab.test가 들어 있다. 체인과 이름 검사가 모두 통과하므로 본문 hello over https를 받고 종료 코드 0으로 끝난다. 60으로 답했다면 SAN에 www.lab.test만 있다고 보고 8-6절의 이름 불일치 경우와 같게 본 것이다.
+  type: ox
+  prompt: 8-6절과 같은 서버에 `curl -sS --cacert /pki/root.crt --resolve lab.test:443:10.77.8.2 https://lab.test/`로 접속하면 8-6절의 세 경우처럼 종료 코드 60으로 실패한다. (7장의 서버 인증서 SAN에는 `DNS:www.lab.test`와 `DNS:lab.test`가 모두 있다)
+  answer: false
+  explanation: --cacert로 실험용 루트를 믿게 했고 SAN에 lab.test가 있으므로 체인 검사와 이름 검사가 모두 통과한다. 8-6절에서 60이 나온 것은 실험용 루트를 주지 않았거나 접속한 이름이 SAN에 없어 검증이 실패한 경우였다. 그래서 거짓이다. 참으로 답했다면 SAN에 www.lab.test만 있다고 보고 이름 불일치 경우와 같게 본 것이다.
   source:
     quote: 세 경우 모두 curl 종료 코드 60(인증서 검증 실패)이고, 본문(`hello over https`)은 오지 않았다.

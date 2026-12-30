@@ -1,0 +1,14 @@
+read_files: ["/home/user/blind2/cs_ch23/quiz.yaml", "/home/user/blind2/cs_ch23/원고.md"]
+answers:
+  - id: ch23-i02
+    answer: 0
+    quote: "보낸 순서는 받는 쪽에서 보장되지 않는다."
+    confidence: 높음
+    flags: []
+    note: "도착 시각 x=0+10=10, y=1+5=6, z=2+6=8이라 y, z, x. python3.12 -I로 실행해 'yzx' 확인."
+  - id: ch23-e06
+    answer: true
+    quote: "이 일관성은 21장 ACID의 일관성(제약을 지킨다)과 뜻이 다르다."
+    confidence: 높음
+    flags: []
+    note: "함께 쓰는 근거: 'Brewer의 글은 C를 최신 사본 하나만 있는 것과 같은 일관성 … 으로 설명한다', '위 실험의 다수결 정책은 분할 중 C를, \"어디서나\" 정책은 A를 고른 것이다.' 같은 버전에 두 값이 있으면 최신 사본 하나처럼 보이지 않는다. ACID의 C와 CAP의 C를 구별하는지 묻는 좋은 문항."

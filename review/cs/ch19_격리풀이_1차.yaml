@@ -1,0 +1,114 @@
+read_files:
+- /home/user/blind/cs_ch19/quiz.yaml
+- /home/user/blind/cs_ch19/원고.md
+answers:
+- id: ch19-e03
+  answer: 0
+  quote: '`power`가 `**` 뒤에서 자기보다 위 층인 `factor`를 다시 부르기 때문이다.'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch19-e06
+  answer: Div()
+  quote: 'AST_OPS = {"+": ast.Add, "-": ast.Sub, "*": ast.Mult, "/": ast.Div, "**": ast.Pow}'
+  confidence: 높음
+  flags: []
+  note: '원고에 7 / 2의 dump 출력이 직접 나오지는 않고, AST_OPS 매핑과 ''7 / 2 같은 트리: True'' 대조로 추론한다. python3.12 -I 실행 결과 op=Div()로 확인.'
+- id: ch19-e02
+  answer: 0
+  quote: 어느 토큰에도 맞지 않는 글자는 맨 끝의 `ERROR` 갈래가 잡아 위치와 함께 알린다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 거의 그대로 옮겼고 나머지 보기는 다른 갈래의 역할이라 쉽게 고를 수 있다.
+- id: ch19-i08
+  answer: 0
+  quote: 먼저 꺼낸 값이 오른쪽(rhs)이다
+  confidence: 높음
+  flags: []
+  note: 7, 2를 넣으면 2가 먼저 나와 lhs=2, rhs=7이 되어 2-7=-5. 19-8절 표의 '`7 - 2`가 스택 기계에서 −5가 나온다' 행과도 일치.
+- id: ch19-i06
+  answer: 0
+  quote: 이항 연산은 두 자식을 계산한 뒤 연산자를 적용한다.
+  confidence: 높음
+  flags: []
+  note: 10-(4-3)=9. python3.12 실행 결과 9.
+- id: ch19-i03
+  answer: 0
+  quote: '`1 - 2 - 3`은 `((1 - 2) - 3)`으로 묶였다. `expr`가 반복문으로 왼쪽 트리를 계속 키우기 때문이다.'
+  confidence: 높음
+  flags: []
+  note: /도 term의 반복문에서 왼쪽 트리를 키우므로 같은 원리로 ((8 / 4) / 2).
+- id: ch19-i07
+  answer: '5'
+  quote: 트리를 왼쪽 자식, 오른쪽 자식, 연산자 순으로 읽으면 명령 열이 나온다.
+  confidence: 높음
+  flags: []
+  note: PUSH 1, PUSH 2, BINARY +, PUSH 3, BINARY * 의 5개. 괄호는 트리에 남지 않으므로 명령이 생기지 않는다.
+- id: ch19-i01
+  answer: 0
+  quote: 같은 용어집에 따르면 Python 소스 코드는 CPython 인터프리터 안의 내부 표현인 바이트코드로 컴파일되고, 그 바이트코드는 가상 머신에서 실행된다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch19-e07
+  answer: 0
+  quote: PUSH는 값을 스택에 넣고, 연산 명령은 맨 위 두 값을 꺼내 계산한 결과를 다시 넣는다.
+  confidence: 높음
+  flags: []
+  note: 6-2=4, 4*3=12, print(stack)이므로 리스트 [12]. python3.12 실행으로 확인.
+- id: ch19-i04
+  answer: true
+  quote: 함수가 토큰을 하나도 가져오기 전에 자기 자신을 다시 부르므로 끝없이 내려간다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch19-e10
+  answer: '2'
+  quote: '`**`가 `*` 두 개로 잘렸다.'
+  confidence: 높음
+  flags: []
+  note: re.finditer(r"\*|\*\*", "3**2") 실행 결과 ['*', '*']로 확인.
+- id: ch19-e05
+  answer: 0
+  quote: 연산과 피연산자만 남긴 트리를 **추상 구문 트리**(abstract syntax tree, AST)라고 한다.
+  confidence: 높음
+  flags: []
+  note: 같은 절의 '괄호도 남지 않는다.'도 근거.
+- id: ch19-i02
+  answer: 0
+  quote: Python `re` 공식 문서는 `|`로 나뉜 식을 왼쪽부터 시도하고, 한 갈래가 맞으면 더 긴 일치가 가능하더라도 다음 갈래는 시험하지 않는다고 적는다.
+  confidence: 높음
+  flags: []
+  note: '''<''가 [<>]에 먼저 맞고, 남은 ''=''는 어느 갈래에도 맞지 않아 finditer가 건너뛴다. ''=''가 조용히 사라지는 동작(ERROR 갈래가 없는 경우)은 원고에 직접 설명되지 않아 보기 2와 헷갈릴 수 있다. 실행 결과 [''3'', ''<'', ''4''].'
+- id: ch19-e04
+  answer: 0
+  quote: '`1 - 2 - 3`은 −4, `2 ** 3 ** 2`는 512다.'
+  confidence: 높음
+  flags: []
+  note: (2**3)**2=64, //는 왼쪽 결합이라 (100//10)//5=2. // 결합 방향은 원고에 직접 없지만 같은 층 반복문 규칙으로 추론. 실행 결과 '512 64 2'.
+- id: ch19-e09
+  answer: 0
+  quote: 같은 문서는 바이트코드가 CPython의 구현 세부 사항이고 버전 사이에 바뀔 수 있다고 적으므로
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 그대로 옮겼고, 오답 보기(무작위 출력, OS마다 문법 다름, CPU가 바이트코드 직접 실행)가 너무 명백히 틀려 고민할 거리가 적다.
+- id: ch19-e01
+  answer: false
+  quote: 곧 CPython은 컴파일러와 인터프리터를 모두 품고 있다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch19-i05
+  answer: 0
+  quote: '`-2 ** 2`가 `(-(2 ** 2))`인 것도 `factor`의 단항 빼기가 `power`보다 바깥 층이라서다.'
+  confidence: 높음
+  flags: []
+  note: 같은 절의 '`-3`이 상수 −3이 아니라 `UnaryOp(USub, 3)`으로 나오는 점도 같다.'도 근거. python3.12 실행으로 확인.
+- id: ch19-e08
+  answer: false
+  quote: 연산 명령이 하나도 없고, 3.12에서 추가된 `RETURN_CONST` 명령 하나로 상수 9를 바로 돌려준다.
+  confidence: 높음
+  flags: []
+  note: 상수 접기로 BINARY_OP가 0개다. 세 개가 나오는 것은 변수가 든 'a * (b + c) - d'의 경우.

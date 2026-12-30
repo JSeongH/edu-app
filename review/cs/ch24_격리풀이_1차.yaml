@@ -1,0 +1,113 @@
+read_files:
+- /home/user/blind/cs_ch24/quiz.yaml
+- /home/user/blind/cs_ch24/원고.md
+answers:
+- id: ch24-i01
+  answer: 0309
+  quote: 그래서 워드 = 연산 코드 × 256 + 피연산자이고, 16진수 네 자리로 쓰면 앞 두 자리가 명령, 뒤 두 자리가 주소다.
+  confidence: 높음
+  flags: []
+  note: STORE는 연산 코드 3, 3 × 256 + 9 = 777 = 0x0309.
+- id: ch24-e08
+  answer: 0
+  quote: 시각 6에 A가 PC 3(`STORE n`)으로 돌아왔지만 ACC에는 B가 쓰던 10이 남아 있었다. A는 그 값을 자기 `n`에 저장했다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 그대로 옮겼다.
+- id: ch24-e03
+  answer: 0
+  quote: '`OPCODES[op] << 8 | operand`는 연산 코드를 8비트 왼쪽으로 민 뒤 주소를 아래 8비트에 넣는다(1장의 비트 연산).'
+  confidence: 높음
+  flags: []
+  note: 10은 16진수 0A이므로 040A. python3.12 실행 결과 '0209 040A 0800 0000'.
+- id: ch24-i04
+  answer: 0
+  quote: PC는 페치한 뒤 바로 1 늘리고, 점프는 그 값을 덮어쓴다.
+  confidence: 높음
+  flags: []
+  note: LOAD 5로 2, ADD 6으로 5, OUT, HALT가 4번째 명령. python3.12 실행 결과 ([5], 4).
+- id: ch24-e02
+  answer: false
+  quote: 위에서부터 한 번만 읽으면 `LOAD n`을 만날 때 아직 `n`의 주소를 모른다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch24-i07
+  answer: 0
+  quote: 할당량 1이면 명령마다 교환해 38번, 100이면 A가 끝날 때 한 번만 바꾼다. 실행한 명령 수는 39개로 같다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch24-e06
+  answer: false
+  quote: 같은 가상 주소 7이 A에서는 물리 주소 23(프레임 1의 7번째), B에서는 55(프레임 3의 7번째)다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch24-i06
+  answer: 0
+  quote: 그래서 프로세스를 바꿀 때마다 지금 레지스터 값을 나가는 프로세스의 PCB에 저장하고, 들어오는 프로세스의 PCB에서 값을 복원해야 한다.
+  confidence: 높음
+  flags: []
+  note: 같은 절의 '할당량을 다 쓴 프로세스는 큐 맨 뒤로 보낸다.'와 kernel의 switch 함수 순서(저장 → ready.append → popleft → 복원)도 근거.
+- id: ch24-i03
+  answer: 0
+  quote: CPU는 데이터 워드도 명령으로 읽는다(`0003`은 `HALT`, `0207`은 `LOAD 7`)
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch24-e10
+  answer: '2'
+  quote: 1 pc=0 LOAD 7   acc=3 다음 pc=1
+  confidence: 높음
+  flags: []
+  note: A의 처음 4명령은 LOAD 7(3), OUT(3), SUB 8(2), STORE 7(2)이므로 4번째 뒤 타이머가 울릴 때 ACC는 2. 24-5절 추적 1~4행으로 판단. 원고 커널을 quantum 4로 직접 실행하지는 않았다.
+- id: ch24-i05
+  answer: '58'
+  quote: return pcb.page_table[page] * PAGE + offset
+  confidence: 높음
+  flags: []
+  note: divmod(10, 16) = (0, 10), 3 × 16 + 10 = 58.
+- id: ch24-e01
+  answer: 0
+  quote: 명령 워드의 위 8비트는 연산 코드(6장), 아래 8비트는 피연산자다.
+  confidence: 높음
+  flags: []
+  note: 0x04 = ADD, 0x10 = 16.
+- id: ch24-e07
+  answer: 0
+  quote: 가상 주소는 (페이지 번호, 페이지 안의 위치) = divmod(가상 주소, 16)으로 나누고, 프로세스마다 가진 페이지 표가 페이지 번호를 프레임 번호로 바꾼다.
+  confidence: 높음
+  flags: []
+  note: 5 → 2 × 16 + 5 = 37, 17 → 0 × 16 + 1 = 1. python3.12 실행 결과 [37, 1].
+- id: ch24-i02
+  answer: 0
+  quote: 빈 줄과 주석 줄은 건너뛰었으므로 첫 명령은 소스의 3행이지만 주소는 0이다.
+  confidence: 높음
+  flags: []
+  note: 'python3.12 실행 결과 {''start'': 0, ''end'': 2, ''v'': 3}.'
+- id: ch24-e09
+  answer: 0
+  quote: C는 첫 명령에서 주소 40을 읽으려다 페이지 부재로 강제 종료됐다. A와 B는 영향 없이 끝까지 돌았다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch24-e04
+  answer: '9'
+  quote: '{''loop'': 0, ''done'': 6, ''n'': 7, ''one'': 8}'
+  confidence: 높음
+  flags: []
+  note: one 다음 칸이므로 9.
+- id: ch24-i08
+  answer: false
+  quote: 실제 운영체제는 이런 프로그램도 CPU를 독차지하지 못하게 9장의 타이머 인터럽트로 제어를 되찾는다.
+  confidence: 높음
+  flags: []
+  note: 24-9절 표의 '타이머 없이 프로그램이 스스로 CPU를 내놓기를 기다렸다' 행도 근거.
+- id: ch24-e05
+  answer: 0
+  quote: 3 pc=2 SUB 8    acc=2 다음 pc=3
+  confidence: 높음
+  flags: []
+  note: 8번째 줄 뒤 PC는 2이고 ACC 2에서 one(1)을 빼 1이 된다. 원고의 3번째 줄(첫 반복)과 같은 명령이 두 번째 반복에서 실행된다.
