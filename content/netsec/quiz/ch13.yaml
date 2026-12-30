@@ -188,7 +188,7 @@
   section: 13-10
   objective: 5
   type: mcq
-  prompt: OWASP Top 10:2025에서 요청 위조(CSRF, CWE-352)가 속한 항목은?
+  prompt: OWASP `Top 10:2025`에서 요청 위조(CSRF, CWE-352)가 속한 항목은?
   choices:
   - A01 Broken Access Control
   - A05 Injection
@@ -349,7 +349,7 @@
   section: 13-10
   objective: 5
   type: ox
-  prompt: OWASP Top 10:2025에서 세션 고정(CWE-384)은 A07 Authentication Failures 항목에 든다.
+  prompt: OWASP `Top 10:2025`에서 세션 고정(CWE-384)은 A07 Authentication Failures 항목에 든다.
   answer: true
   explanation: 'A07 문서는 CWE-384 Session Fixation과 CWE-613 Insufficient Session Expiration을 목록에 둔다. 13-10절의 표도 세션 고정과 로그아웃 뒤에도 남는 세션을 A07에 짝지었다. 오답 해설: 거짓으로 보면 세션 문제를 접근 제어(A01)에 넣은 것인데, 요청 위조와 IDOR이 A01이다.'
   source:
