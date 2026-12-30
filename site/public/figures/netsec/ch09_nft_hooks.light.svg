@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">9장 핵심 그림: 패킷이 nftables 훅을 지나는 경로</title>
+  <desc id="desc">왼쪽에서 들어온 패킷은 prerouting 훅을 지나 경로 결정을 만난다. 목적지가 이 컴퓨터이면 위쪽 input 훅을 지나 이 컴퓨터의 프로세스(nginx, sshd 등)에 닿는다. 목적지가 다른 컴퓨터이면 아래쪽 forward 훅을 지난다. 프로세스가 보내는 패킷은 output 훅을 지난다. 나가는 패킷은 모두 postrouting 훅을 지나 오른쪽으로 나간다. 노란 상자 셋은 이 장의 규칙이 걸리는 곳이다. input에는 서버의 입력 필터(9-3~9-6절), forward에는 게이트웨이의 forward 필터(9-8절), postrouting에는 게이트웨이의 마스커레이드(9-7절)를 건다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="420" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="18" font-weight="700">패킷은 다섯 훅 가운데 어디를 지날까</text>
+
+    <!-- 들어오는 패킷 -->
+    <text x="24" y="206" font-size="12">들어온</text>
+    <text x="24" y="222" font-size="12">패킷</text>
+    <path d="M62 214 H86" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- prerouting -->
+    <rect x="88" y="192" width="104" height="44" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="140" y="219" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">prerouting</text>
+    <path d="M192 214 H214" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 경로 결정 -->
+    <rect x="216" y="192" width="96" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="264" y="219" text-anchor="middle" font-size="13" font-weight="700">경로 결정</text>
+
+    <!-- 위: input -->
+    <path d="M264 192 V86 H326" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="272" y="150" font-size="12">목적지가</text>
+    <text x="272" y="166" font-size="12">이 컴퓨터</text>
+    <rect x="328" y="64" width="112" height="44" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="384" y="91" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">input</text>
+    <text x="384" y="128" text-anchor="middle" font-size="11">서버 입력 필터</text>
+    <text x="384" y="143" text-anchor="middle" font-size="11">(9-3~9-6절)</text>
+    <path d="M440 86 H486" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 프로세스 -->
+    <rect x="488" y="56" width="168" height="60" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="572" y="81" text-anchor="middle" font-size="13" font-weight="700">이 컴퓨터의 프로세스</text>
+    <text x="572" y="101" text-anchor="middle" font-size="12">nginx, sshd 등</text>
+
+    <!-- output -->
+    <path d="M572 116 V178" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="520" y="180" width="104" height="44" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="572" y="207" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">output</text>
+    <text x="512" y="200" text-anchor="end" font-size="11">프로세스가</text>
+    <text x="512" y="215" text-anchor="end" font-size="11">보내는 패킷</text>
+    <path d="M572 224 V292" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- 아래: forward -->
+    <path d="M264 236 V316 H326" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="272" y="270" font-size="12">목적지가</text>
+    <text x="272" y="286" font-size="12">다른 컴퓨터</text>
+    <rect x="328" y="294" width="112" height="44" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="384" y="321" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">forward</text>
+    <text x="384" y="358" text-anchor="middle" font-size="11">게이트웨이 forward 필터</text>
+    <text x="384" y="373" text-anchor="middle" font-size="11">(9-8절)</text>
+    <path d="M440 316 H514" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <!-- postrouting -->
+    <rect x="516" y="294" width="112" height="44" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="572" y="321" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">postrouting</text>
+    <text x="572" y="358" text-anchor="middle" font-size="11">게이트웨이 마스커레이드</text>
+    <text x="572" y="373" text-anchor="middle" font-size="11">(9-7절)</text>
+    <path d="M628 316 H664" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="646" y="300" text-anchor="middle" font-size="12">나감</text>
+
+    <text x="24" y="404" font-size="11" fill="#718096">노란 상자: 이 장의 규칙이 걸리는 훅. 훅 이름은 nft(8) 매뉴얼(nftables 1.0.9)을 따랐다.</text>
+  </g>
+</svg>

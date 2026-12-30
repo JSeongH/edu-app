@@ -1,0 +1,6 @@
+table inet ir {
+	chain input {
+		type filter hook input priority filter; policy accept;
+		ip saddr 10.77.17.5 drop
+	}
+}

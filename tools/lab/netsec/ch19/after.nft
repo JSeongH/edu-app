@@ -1,0 +1,9 @@
+table inet shop {
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		iif "lo" accept
+		ip daddr 10.77.19.3 tcp dport 8443 accept
+		ip saddr 10.77.19.19 ip daddr 10.77.19.18 tcp dport { 22, 9443 } accept
+	}
+}

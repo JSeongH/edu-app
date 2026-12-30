@@ -1,0 +1,59 @@
+name: ns15
+x-listener: &listener
+  image: netsec-lab:1
+  volumes:
+    - ./:/lab:ro
+  command: ["python3", "/lab/listen.py"]
+services:
+  srv-off:
+    <<: *listener
+    sysctls:
+      net.ipv4.tcp_syncookies: "0"
+    networks:
+      lab:
+        ipv4_address: 10.77.15.2
+    mac_address: "02:42:0a:4d:0f:02"
+  cap-off:
+    image: netsec-lab:1
+    network_mode: "service:srv-off"
+    cap_add: [NET_ADMIN, NET_RAW]
+  srv-on:
+    <<: *listener
+    sysctls:
+      net.ipv4.tcp_syncookies: "1"
+    networks:
+      lab:
+        ipv4_address: 10.77.15.3
+    mac_address: "02:42:0a:4d:0f:03"
+  guard:
+    <<: *listener
+    cap_add: [NET_ADMIN]
+    command: ["sh", "-c", "nft -f /lab/guard.nft && exec python3 /lab/listen.py"]
+    networks:
+      lab:
+        ipv4_address: 10.77.15.6
+    mac_address: "02:42:0a:4d:0f:06"
+  attacker:
+    image: netsec-lab:1
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./:/lab:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.15.4
+    mac_address: "02:42:0a:4d:0f:04"
+  client:
+    image: netsec-lab:1
+    volumes:
+      - ./:/lab:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.15.5
+    mac_address: "02:42:0a:4d:0f:05"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.15.0/28
+          gateway: 10.77.15.1

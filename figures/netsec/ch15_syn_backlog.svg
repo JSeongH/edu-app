@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">SYN 범람 때 반열린 연결 대기열과 SYN 쿠키</title>
+  <desc id="desc">위쪽: 공격자 10.77.15.4가 SYN만 20개 보내고 ACK를 보내지 않는다. 서버는 SYN마다 SYN-ACK로 답하고 반열린 연결 대기열에 기록한다. listen 대기열 길이를 8로 정한 서버에 9칸이 차고, 나머지 11개는 버려진다. 아래쪽: SYN 쿠키를 끈 서버는 정상 손님의 SYN도 버려 손님은 3초 뒤 시간 초과를 본다. SYN 쿠키를 켠 서버는 대기열에 적지 않고 상태를 순서 번호에 담은 SYN-ACK를 보내며, 손님이 ACK를 돌려보내 연결이 맺어진다. 쿠키로 답한 수는 12, 쿠키 ACK를 받은 수는 1이다.</desc>
+  <rect width="680" height="420" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="19" font-weight="700">SYN 20개가 반열린 연결 대기열을 채운다</text>
+
+    <rect x="24" y="56" width="140" height="120" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="94" y="84" text-anchor="middle" font-size="14" font-weight="700">공격자</text>
+    <text x="94" y="104" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.15.4</text>
+    <text x="94" y="128" text-anchor="middle" font-size="12">SYN만 20개</text>
+    <text x="94" y="146" text-anchor="middle" font-size="12">ACK는 보내지 않는다</text>
+    <text x="94" y="164" text-anchor="middle" font-size="12">RST는 nft로 막음</text>
+
+    <path d="M164 92 H246" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M254 92 l-10 -6 v12 z" fill="#c53030"/>
+    <text x="206" y="84" text-anchor="middle" font-size="12">SYN ×20</text>
+    <path d="M254 140 H172" fill="none" stroke="#2b6cb0" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M164 140 l10 -6 v12 z" fill="#2b6cb0"/>
+    <text x="210" y="160" text-anchor="middle" font-size="12">SYN-ACK</text>
+
+    <rect x="256" y="56" width="240" height="120" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="376" y="78" text-anchor="middle" font-size="13" font-weight="700">서버의 반열린 연결 대기열</text>
+    <g stroke="#c53030" stroke-width="1.5" fill="#fed7d7">
+      <rect x="268" y="90" width="22" height="34" rx="3"/>
+      <rect x="294" y="90" width="22" height="34" rx="3"/>
+      <rect x="320" y="90" width="22" height="34" rx="3"/>
+      <rect x="346" y="90" width="22" height="34" rx="3"/>
+      <rect x="372" y="90" width="22" height="34" rx="3"/>
+      <rect x="398" y="90" width="22" height="34" rx="3"/>
+      <rect x="424" y="90" width="22" height="34" rx="3"/>
+      <rect x="450" y="90" width="22" height="34" rx="3"/>
+      <rect x="476" y="90" width="12" height="34" rx="3"/>
+    </g>
+    <text x="376" y="146" text-anchor="middle" font-size="12">SYN-RECEIVED 9개(listen 대기열 8)</text>
+    <text x="376" y="166" text-anchor="middle" font-size="12">63초 동안 기억한다</text>
+
+    <rect x="516" y="56" width="140" height="120" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="586" y="84" text-anchor="middle" font-size="14" font-weight="700">넘친 SYN</text>
+    <text x="586" y="112" text-anchor="middle" font-size="28" font-weight="700">11</text>
+    <text x="586" y="138" text-anchor="middle" font-size="12">대기열이 차서 버림</text>
+    <text x="586" y="158" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace">TCPReqQFullDrop</text>
+    <path d="M496 116 H508" fill="none" stroke="#718096" stroke-width="2"/>
+    <path d="M516 116 l-8 -5 v10 z" fill="#718096"/>
+
+    <text x="24" y="216" font-size="15" font-weight="700">대기열이 찬 서버에 정상 손님이 접속하면</text>
+
+    <rect x="24" y="232" width="632" height="76" rx="10" fill="#ffffff" stroke="#c53030" stroke-width="1.5"/>
+    <text x="40" y="256" font-size="13" font-weight="700">SYN 쿠키 끔 (srv-off)</text>
+    <rect x="40" y="266" width="96" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="88" y="286" text-anchor="middle" font-size="12">손님</text>
+    <path d="M136 281 H300" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+    <path d="M308 281 l-10 -6 v12 z" fill="#2b6cb0"/>
+    <text x="222" y="274" text-anchor="middle" font-size="12">SYN</text>
+    <rect x="312" y="266" width="110" height="30" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="367" y="286" text-anchor="middle" font-size="12">조용히 버림</text>
+    <text x="440" y="286" font-size="12">→ 손님은 3초 뒤 시간 초과</text>
+
+    <rect x="24" y="320" width="632" height="84" rx="10" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="40" y="344" font-size="13" font-weight="700">SYN 쿠키 켬 (srv-on)</text>
+    <rect x="40" y="356" width="96" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="88" y="376" text-anchor="middle" font-size="12">손님</text>
+    <path d="M136 364 H300" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+    <path d="M308 364 l-10 -6 v12 z" fill="#2b6cb0"/>
+    <text x="222" y="358" text-anchor="middle" font-size="11">SYN → 쿠키 담은 SYN-ACK</text>
+    <path d="M136 380 H300" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M308 380 l-10 -6 v12 z" fill="#2f855a"/>
+    <text x="222" y="396" text-anchor="middle" font-size="11">ACK(확인 번호로 상태 복원)</text>
+    <rect x="312" y="356" width="110" height="30" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="367" y="376" text-anchor="middle" font-size="12">연결 성공</text>
+    <text x="440" y="368" font-size="12">대기열에 적지 않는다</text>
+    <text x="440" y="388" font-size="11" font-family="ui-monospace, Menlo, Consolas, monospace">SyncookiesSent 12, Recv 1</text>
+  </g>
+</svg>

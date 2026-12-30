@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">디렉터리 항목, 아이노드, 데이터 블록의 관계</title>
+  <desc id="desc">왼쪽 디렉터리 블록에는 notes.txt는 12, notes-hard.txt도 12, app.conf는 31이라는 이름과 아이노드 번호의 짝이 있다. 두 이름이 같은 아이노드 12를 가리킨다. 가운데 아이노드 12에는 종류, 크기, 권한, 링크 수 2, 시각이 있고 이름은 없다. 그 아래 직접 포인터 12개와 간접 포인터 1개가 있다. 직접 포인터는 데이터 블록을 바로 가리킨다. 간접 포인터는 포인터 1024개가 든 간접 블록을 가리키고, 간접 블록의 포인터가 데이터 블록을 가리킨다. 블록이 4KiB이면 최대 크기는 (12 + 1024) × 4KiB = 4144KiB다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">이름은 디렉터리에, 정보와 블록 위치는 아이노드에</text>
+
+    <text x="24" y="70" font-size="14" font-weight="700">디렉터리 블록</text>
+    <rect x="24" y="80" width="170" height="108" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="36" y="108">notes.txt</text><text x="182" y="108" text-anchor="end">→ 12</text>
+      <text x="36" y="140">notes-hard.txt</text><text x="182" y="140" text-anchor="end">→ 12</text>
+      <text x="36" y="172" fill="#718096">app.conf</text><text x="182" y="172" text-anchor="end" fill="#718096">→ 31</text>
+    </g>
+    <path d="M194 104 C 214 104, 214 118, 232 118" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M194 136 C 214 136, 214 124, 232 124" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <text x="240" y="70" font-size="14" font-weight="700">아이노드 12</text>
+    <rect x="240" y="80" width="180" height="290" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <g font-size="13">
+      <text x="254" y="104">종류: 일반 파일</text>
+      <text x="254" y="124">크기(바이트)</text>
+      <text x="254" y="144">권한, 소유자</text>
+      <text x="254" y="164" font-weight="700">링크 수: 2</text>
+      <text x="254" y="184">시각</text>
+      <text x="254" y="204" fill="#c53030" font-weight="700">이름: 없음</text>
+    </g>
+    <path d="M250 216 H410" fill="none" stroke="#2b6cb0" stroke-width="1"/>
+    <g font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <rect x="254" y="226" width="152" height="24" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="262" y="243">직접 0</text>
+      <rect x="254" y="250" width="152" height="24" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="262" y="267">직접 1</text>
+      <text x="330" y="291" text-anchor="middle" fill="#718096">⋮</text>
+      <rect x="254" y="298" width="152" height="24" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="262" y="315">직접 11</text>
+      <rect x="254" y="330" width="152" height="24" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="262" y="347">간접</text>
+    </g>
+
+    <text x="460" y="70" font-size="14" font-weight="700">데이터 블록(4KiB)</text>
+    <g font-size="12">
+      <rect x="470" y="226" width="70" height="24" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="505" y="243" text-anchor="middle">블록</text>
+      <rect x="560" y="226" width="70" height="24" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="595" y="243" text-anchor="middle">블록</text>
+      <rect x="470" y="290" width="70" height="24" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="505" y="307" text-anchor="middle">블록</text>
+    </g>
+    <path d="M406 238 H464" fill="none" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M406 262 C 440 262, 520 262, 560 246" fill="none" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M406 310 C 430 310, 440 302, 464 302" fill="none" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <rect x="470" y="334" width="110" height="36" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="525" y="350" text-anchor="middle" font-size="12" font-weight="700">간접 블록</text>
+    <text x="525" y="364" text-anchor="middle" font-size="11">포인터 1024개</text>
+    <path d="M406 342 H464" fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M580 340 C 620 330, 626 300, 600 286" fill="none" stroke="#1f2d3a" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+    <text x="604" y="282" text-anchor="middle" font-size="12" fill="#718096">블록 1024개</text>
+
+    <g font-size="13">
+      <text x="460" y="104">직접 12개 + 간접 1024개</text>
+      <text x="460" y="124" font-family="ui-monospace, Menlo, Consolas, monospace">(12 + 1024) × 4KiB</text>
+      <text x="460" y="144" font-weight="700">= 4144KiB까지</text>
+    </g>
+    <text x="24" y="224" font-size="12" fill="#718096">두 이름이 같은 번호를 적었다:</text>
+    <text x="24" y="242" font-size="12" fill="#718096">하드 링크, 링크 수 2</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+name: ns19
+services:
+  shop-before:
+    image: netsec-lab:1
+    environment:
+      MODE: before
+    volumes:
+      - ./shop.py:/lab/shop.py:ro
+    command: ["sh", "-c", "ssh-keygen -A >/dev/null && mkdir -p /run/sshd && /usr/sbin/sshd && exec python3 -u /lab/shop.py"]
+    networks:
+      front:
+        ipv4_address: 10.77.19.2
+        mac_address: "02:42:0a:4d:13:02"
+  cap-before:
+    image: netsec-lab:1
+    network_mode: "service:shop-before"
+    cap_add: [NET_ADMIN, NET_RAW]
+  shop-after:
+    image: netsec-lab:1
+    environment:
+      MODE: after
+    cap_add: [NET_ADMIN]
+    volumes:
+      - ./shop.py:/lab/shop.py:ro
+      - ./after.nft:/lab/after.nft:ro
+      - ./after-sshd.conf:/etc/ssh/sshd_config.d/19-after.conf:ro
+      - ./pki/ca.pem:/pki/ca.pem:ro
+      - ./pki/shop-after.pem:/pki/shop-after.pem:ro
+      - ./pki/shop-after.key:/pki/shop-after.key:ro
+      - ./pki/admin_ssh.pub:/lab/admin_ssh.pub:ro
+    command: ["sh", "-c", "nft -f /lab/after.nft && install -D -m 600 /lab/admin_ssh.pub /root/.ssh/authorized_keys && ssh-keygen -A >/dev/null && mkdir -p /run/sshd && /usr/sbin/sshd && exec python3 -u /lab/shop.py"]
+    networks:
+      front:
+        ipv4_address: 10.77.19.3
+        mac_address: "02:42:0a:4d:13:03"
+      back:
+        ipv4_address: 10.77.19.18
+        mac_address: "02:42:0a:4d:13:12"
+  cap-after:
+    image: netsec-lab:1
+    network_mode: "service:shop-after"
+    cap_add: [NET_ADMIN, NET_RAW]
+  auditor:
+    image: netsec-lab:1
+    volumes:
+      - ./audit.py:/lab/audit.py:ro
+      - ./pki/ca.pem:/pki/ca.pem:ro
+    networks:
+      front:
+        ipv4_address: 10.77.19.4
+        mac_address: "02:42:0a:4d:13:04"
+  admin:
+    image: netsec-lab:1
+    volumes:
+      - ./pki/ca.pem:/pki/ca.pem:ro
+      - ./pki/admin.pem:/pki/admin.pem:ro
+      - ./pki/admin.key:/pki/admin.key:ro
+      - ./pki/admin_ssh:/pki/admin_ssh:ro
+    networks:
+      back:
+        ipv4_address: 10.77.19.19
+        mac_address: "02:42:0a:4d:13:13"
+networks:
+  front:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.19.0/28
+          gateway: 10.77.19.1
+  back:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.19.16/28
+          gateway: 10.77.19.17

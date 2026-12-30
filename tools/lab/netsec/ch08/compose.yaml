@@ -1,0 +1,38 @@
+services:
+  web:
+    image: nginx:1.27@sha256:6784fb0834aa7dbbe12e3d7471e69c290df3e6ba810dc38b34ae33d3c1c05f7d
+    hostname: web
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - pki:/pki:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.8.2
+        mac_address: "02:00:0a:4d:08:02"
+  cap:
+    image: netsec-lab:1
+    network_mode: "service:web"
+    volumes:
+      - cap:/cap
+  client:
+    image: netsec-lab:1
+    hostname: client
+    volumes:
+      - pki:/pki
+      - ./mkcert.sh:/lab/mkcert.sh:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.8.3
+        mac_address: "02:00:0a:4d:08:03"
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.8.0/28
+          gateway: 10.77.8.1
+
+volumes:
+  pki:
+  cap:

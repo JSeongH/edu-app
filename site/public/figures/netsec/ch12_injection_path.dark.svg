@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" role="img" aria-labelledby="title desc">
+  <title id="title">입력이 코드가 되는 경로와 매개변수화</title>
+  <desc id="desc">위쪽 줄: 입력 alice' OR '1'='1을 SQL 문자열에 이어 붙이면, 입력 안의 작은따옴표가 문자열 리터럴을 닫고 OR '1'='1'이 조건(코드)이 된다. SQLite는 조건이 모든 행에서 참이라 3행을 돌려주고 bob의 메모까지 나온다. 가운데 줄: 매개변수화 질의는 WHERE owner = ? 구조를 먼저 정하고 값을 따로 넘긴다. 값은 데이터로만 비교되어 0행이 나온다. 아래 표: 이 장의 세 해석기와 고치는 방법. SQL은 SQLite가 해석하고 매개변수화 질의로 고친다. 셸 명령은 sh가 해석하고 셸을 거치지 않는 인자 목록, 내장 함수, 허용 목록으로 고친다. HTML은 브라우저가 해석하고 html.escape 출력 인코딩으로 고친다.</desc>
+  <rect width="680" height="460" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">입력이 코드가 되는 경로</text>
+
+    <text x="24" y="66" font-size="14" font-weight="700" fill="#fc8181">이어 붙이기(12-4절, 12-6절)</text>
+    <rect x="24" y="76" width="150" height="70" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="99" y="100" text-anchor="middle" font-size="13" font-weight="700">입력</text>
+    <text x="99" y="124" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">alice' OR '1'='1</text>
+    <path d="M174 111 H196" fill="none" stroke="#fc8181" stroke-width="2.5"/>
+    <path d="M204 111 l-10 -6 v12 z" fill="#fc8181"/>
+    <rect x="204" y="76" width="300" height="70" rx="10" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="354" y="98" text-anchor="middle" font-size="13" font-weight="700">SQLite가 받은 문장</text>
+    <text x="216" y="122" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace">WHERE owner = 'alice<tspan fill="#fc8181" font-weight="700">' OR '1'='1</tspan>'</text>
+    <text x="354" y="139" text-anchor="middle" font-size="11.5">작은따옴표가 문자열을 닫아 뒤가 조건이 된다</text>
+    <path d="M504 111 H526" fill="none" stroke="#fc8181" stroke-width="2.5"/>
+    <path d="M534 111 l-10 -6 v12 z" fill="#fc8181"/>
+    <rect x="534" y="76" width="122" height="70" rx="10" fill="#17181c" stroke="#fc8181" stroke-width="2"/>
+    <text x="595" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#fc8181">3행</text>
+    <text x="595" y="124" text-anchor="middle" font-size="12">bob의 메모까지</text>
+
+    <text x="24" y="182" font-size="14" font-weight="700" fill="#68d391">매개변수화 질의(12-4절, 12-6절)</text>
+    <rect x="24" y="192" width="150" height="34" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="99" y="214" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">WHERE owner = ?</text>
+    <rect x="24" y="232" width="150" height="34" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="99" y="254" text-anchor="middle" font-size="12">값은 따로 넘긴다</text>
+    <path d="M174 229 H196" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M204 229 l-10 -6 v12 z" fill="#68d391"/>
+    <rect x="204" y="192" width="300" height="74" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="354" y="214" text-anchor="middle" font-size="13" font-weight="700">구조는 먼저 정해져 있다</text>
+    <text x="354" y="236" text-anchor="middle" font-size="12">owner 값이 글자 그대로</text>
+    <text x="354" y="254" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, Consolas, monospace">alice' OR '1'='1</text>
+    <path d="M504 229 H526" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M534 229 l-10 -6 v12 z" fill="#68d391"/>
+    <rect x="534" y="192" width="122" height="74" rx="10" fill="#17181c" stroke="#68d391" stroke-width="2"/>
+    <text x="595" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#68d391">0행</text>
+    <text x="595" y="244" text-anchor="middle" font-size="12">그런 주인은 없다</text>
+
+    <text x="24" y="304" font-size="14" font-weight="700">이 장의 세 해석기</text>
+    <rect x="24" y="314" width="632" height="32" fill="#2d3748"/>
+    <text x="40" y="335" font-size="12.5" font-weight="700">입력이 들어가는 곳</text>
+    <text x="210" y="335" font-size="12.5" font-weight="700">해석하는 쪽</text>
+    <text x="350" y="335" font-size="12.5" font-weight="700">고치는 방법</text>
+    <rect x="24" y="346" width="632" height="96" fill="#17181c" stroke="#2d3748"/>
+    <text x="40" y="370" font-size="12.5">SQL 질의(12-6절)</text>
+    <text x="210" y="370" font-size="12.5">SQLite</text>
+    <text x="350" y="370" font-size="12.5">매개변수화 질의, 이름은 허용 목록</text>
+    <text x="40" y="400" font-size="12.5">셸 명령(12-7절)</text>
+    <text x="210" y="400" font-size="12.5">sh</text>
+    <text x="350" y="400" font-size="12.5">내장 함수, 셸 없는 인자 목록, 허용 목록</text>
+    <text x="40" y="430" font-size="12.5">HTML 응답(12-8절)</text>
+    <text x="210" y="430" font-size="12.5">브라우저</text>
+    <text x="350" y="430" font-size="12.5">html.escape 출력 인코딩</text>
+  </g>
+</svg>

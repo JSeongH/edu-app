@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 450" role="img" aria-labelledby="title desc">
+  <title id="title">MESI 프로토콜의 상태 전이</title>
+  <desc id="desc">캐시 줄 하나의 네 상태 I, E, S, M을 왼쪽에서 오른쪽으로 놓았다. 자기 코어의 동작은 파란 실선이다. I에서 읽을 때 다른 사본이 없으면 E, 있으면 S가 된다. I에서 쓰면 BusRdX를 보내고 M이 된다. E에서 쓰면 버스 없이 M이 되고, S에서 쓰면 BusUpgr로 다른 사본을 무효화한 뒤 M이 된다. 다른 코어의 요청을 엿들었을 때는 빨간 점선이다. 다른 코어가 읽으면 E는 S가 되고, M은 메모리에 되쓴 뒤 S가 된다. 아래 상자는 다른 코어가 쓰면 M, E, S가 모두 I가 되고 M은 되쓴 뒤 I가 된다고 적는다.</desc>
+  <defs>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#63b3ed"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fc8181"/>
+    </marker>
+  </defs>
+  <rect width="680" height="450" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">한 캐시 줄의 MESI 상태(한 코어의 캐시 기준)</text>
+    <path d="M24 56 H58" stroke="#63b3ed" stroke-width="2.5" marker-end="url(#m-blue)"/>
+    <text x="66" y="61" font-size="13">자기 코어의 읽기·쓰기</text>
+    <path d="M230 56 H264" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#m-red)"/>
+    <text x="272" y="61" font-size="13">다른 코어의 요청을 엿들음</text>
+
+    <path d="M127 196 L305 129" fill="none" stroke="#63b3ed" stroke-width="2.5" marker-end="url(#m-blue)"/>
+    <text x="112" y="146" font-size="13" fill="#63b3ed">읽기(사본 없음)</text>
+    <path d="M127 236 L305 303" fill="none" stroke="#63b3ed" stroke-width="2.5" marker-end="url(#m-blue)"/>
+    <text x="112" y="300" font-size="13" fill="#63b3ed">읽기(사본 있음)</text>
+    <path d="M138 216 H540" fill="none" stroke="#63b3ed" stroke-width="2.5" marker-end="url(#m-blue)"/>
+    <text x="150" y="208" font-size="13" fill="#63b3ed">쓰기(BusRdX)</text>
+    <path d="M375 129 L553 196" fill="none" stroke="#63b3ed" stroke-width="2.5" marker-end="url(#m-blue)"/>
+    <text x="452" y="140" font-size="13" fill="#63b3ed">쓰기(버스 없음)</text>
+    <path d="M375 303 L553 236" fill="none" stroke="#63b3ed" stroke-width="2.5" marker-end="url(#m-blue)"/>
+    <text x="400" y="248" font-size="13" fill="#63b3ed">쓰기(BusUpgr)</text>
+
+    <path d="M340 150 V280" fill="none" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#m-red)"/>
+    <text x="350" y="184" font-size="13" fill="#fc8181">남이 읽음</text>
+    <path d="M570 252 Q540 350 380 332" fill="none" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#m-red)"/>
+    <text x="482" y="362" font-size="13" fill="#fc8181">남이 읽음(되쓰기)</text>
+
+    <circle cx="100" cy="216" r="38" fill="#2d3748" stroke="#a0aec0" stroke-width="2"/>
+    <text x="100" y="214" text-anchor="middle" font-size="22" font-weight="700">I</text>
+    <text x="100" y="234" text-anchor="middle" font-size="11">무효</text>
+    <circle cx="340" cy="112" r="38" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="340" y="110" text-anchor="middle" font-size="22" font-weight="700">E</text>
+    <text x="340" y="130" text-anchor="middle" font-size="11">독점·깨끗</text>
+    <circle cx="340" cy="320" r="38" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="340" y="318" text-anchor="middle" font-size="22" font-weight="700">S</text>
+    <text x="340" y="338" text-anchor="middle" font-size="11">공유·깨끗</text>
+    <circle cx="580" cy="216" r="38" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="580" y="214" text-anchor="middle" font-size="22" font-weight="700">M</text>
+    <text x="580" y="234" text-anchor="middle" font-size="11">독점·더러움</text>
+
+    <rect x="24" y="384" width="632" height="48" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="40" y="405" font-size="13" fill="#fc8181" font-weight="700">다른 코어가 쓰면(BusRdX·BusUpgr를 엿들음)</text>
+    <text x="40" y="424" font-size="13">M·E·S 어느 상태든 I가 된다. M이었으면 먼저 메모리에 되쓴다. 적중한 읽기와 M에서의 쓰기는 상태가 그대로다.</text>
+  </g>
+</svg>

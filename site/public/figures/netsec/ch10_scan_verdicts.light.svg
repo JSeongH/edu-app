@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 454" role="img" aria-labelledby="title desc">
+  <title id="title">포트 스캔 응답 판정표</title>
+  <desc id="desc">nmap이 보낸 탐침과 돌아온 응답으로 포트 상태를 정하는 표다. TCP SYN에 SYN-ACK가 오면 open, RST가 오면 closed, 재전송 뒤에도 응답이 없거나 ICMP 도달 불가(유형 3, 코드 0·1·2·3·9·10·13)가 오면 filtered다. UDP에 UDP 응답이 오면 open, ICMP 포트 도달 불가(유형 3, 코드 3)가 오면 closed, 응답이 없으면 open|filtered다. 오른쪽 열은 이 장의 실험에서 --reason이 보인 예로, 80/tcp syn-ack, 22/tcp reset, 방화벽 뒤 5432/tcp no-response, 9999/udp udp-response, 9998/udp port-unreach, 방화벽 뒤 9999/udp no-response다.</desc>
+  <rect width="680" height="454" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">보낸 탐침과 돌아온 응답으로 포트 상태를 정한다</text>
+    <rect x="16" y="56" width="648" height="32" rx="6" fill="#2b6cb0"/>
+    <text x="28" y="77" font-size="13" font-weight="700" fill="#ffffff">보낸 것</text>
+    <text x="116" y="77" font-size="13" font-weight="700" fill="#ffffff">돌아온 것</text>
+    <text x="334" y="77" font-size="13" font-weight="700" fill="#ffffff">판정</text>
+    <text x="460" y="77" font-size="13" font-weight="700" fill="#ffffff">이 장의 예(--reason)</text>
+    <rect x="16" y="96" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="120" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">TCP SYN</text>
+    <text x="116" y="120" font-size="13">SYN-ACK</text>
+    <rect x="330" y="102" width="118" height="26" rx="5" fill="#c6f6d5" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="120" font-size="12" text-anchor="middle" font-weight="700">open(열림)</text>
+    <text x="460" y="120" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">80/tcp · syn-ack</text>
+    <rect x="16" y="138" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="162" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">TCP SYN</text>
+    <text x="116" y="162" font-size="13">RST</text>
+    <rect x="330" y="144" width="118" height="26" rx="5" fill="#e2e8f0" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="162" font-size="12" text-anchor="middle" font-weight="700">closed(닫힘)</text>
+    <text x="460" y="162" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">22/tcp · reset</text>
+    <rect x="16" y="180" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="204" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">TCP SYN</text>
+    <text x="116" y="204" font-size="13">재전송 뒤에도 응답 없음</text>
+    <rect x="330" y="186" width="118" height="26" rx="5" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="204" font-size="12" text-anchor="middle" font-weight="700">filtered(필터됨)</text>
+    <text x="460" y="196" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">5432/tcp · no-response</text>
+    <text x="460" y="211" font-size="11" fill="#718096">9장 방화벽을 넣은 뒤</text>
+    <rect x="16" y="222" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="246" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">TCP SYN</text>
+    <text x="116" y="238" font-size="12">ICMP 도달 불가</text>
+    <text x="116" y="253" font-size="11" fill="#718096">(유형 3, 코드 0·1·2·3·9·10·13)</text>
+    <rect x="330" y="228" width="118" height="26" rx="5" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="246" font-size="12" text-anchor="middle" font-weight="700">filtered(필터됨)</text>
+    <text x="460" y="246" font-size="12" fill="#718096">이 장에서는 나오지 않음</text>
+    <path d="M16 262 H664" stroke="#1f2d3a" stroke-width="2"/>
+    <rect x="16" y="264" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="288" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">UDP</text>
+    <text x="116" y="288" font-size="13">UDP 응답</text>
+    <rect x="330" y="270" width="118" height="26" rx="5" fill="#c6f6d5" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="288" font-size="12" text-anchor="middle" font-weight="700">open(열림)</text>
+    <text x="460" y="288" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">9999/udp · udp-response</text>
+    <rect x="16" y="306" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="330" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">UDP</text>
+    <text x="116" y="322" font-size="12">ICMP 포트 도달 불가</text>
+    <text x="116" y="337" font-size="11" fill="#718096">(유형 3, 코드 3)</text>
+    <rect x="330" y="312" width="118" height="26" rx="5" fill="#e2e8f0" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="330" font-size="12" text-anchor="middle" font-weight="700">closed(닫힘)</text>
+    <text x="460" y="330" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">9998/udp · port-unreach</text>
+    <rect x="16" y="348" width="648" height="38" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="28" y="372" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">UDP</text>
+    <text x="116" y="372" font-size="13">재전송 뒤에도 응답 없음</text>
+    <rect x="330" y="354" width="118" height="26" rx="5" fill="#fed7d7" stroke="#1f2d3a" stroke-width="1"/>
+    <text x="389" y="372" font-size="12" text-anchor="middle" font-weight="700">open|filtered</text>
+    <text x="460" y="364" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">9999/udp · no-response</text>
+    <text x="460" y="379" font-size="11" fill="#718096">9장 방화벽을 넣은 뒤</text>
+    <text x="24" y="408" font-size="12" fill="#718096">위 넷은 SYN 스캔(-sS), 아래 셋은 UDP 스캔(-sU). 판정은 nmap 공식 문서(Port Scanning Techniques)의 규칙이다.</text>
+    <text x="24" y="428" font-size="12" fill="#718096">open은 SYN-ACK를 받은 뒤 스캐너가 RST를 보내 연결을 끝까지 맺지 않는다(10-5절).</text>
+  </g>
+</svg>

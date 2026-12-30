@@ -1,0 +1,22 @@
+services:
+  alpha:
+    image: netsec-lab:1
+    hostname: alpha
+    networks:
+      lab:
+        ipv4_address: 10.77.0.2
+        mac_address: "02:00:0a:4d:00:02"
+  beta:
+    image: netsec-lab:1
+    hostname: beta
+    networks:
+      lab:
+        ipv4_address: 10.77.0.3
+        mac_address: "02:00:0a:4d:00:03"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.0.0/28
+          gateway: 10.77.0.1

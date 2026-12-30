@@ -1,0 +1,263 @@
+- id: ch05-i01
+  rev: 1
+  placement: inline
+  section: '5-2'
+  objective: 1
+  type: mcq
+  prompt: "다음 중 조합 회로만으로는 만들 수 없는 것은?"
+  choices: ["누를 때마다 켜짐과 꺼짐이 바뀌는 단추 전등", "두 비트를 더하는 반가산기", "세 입력 중 둘 이상이 1이면 1을 내는 다수결 회로", "선택 신호로 두 입력 중 하나를 고르는 멀티플렉서"]
+  answer: 0
+  explanation: |
+    단추 전등은 같은 입력(누름)에 켜짐과 꺼짐을 번갈아 내므로 지금까지의 결과(상태)를 기억해야 한다. 그래서 진리표 하나로 적을 수 없다.
+    오답 해설: 반가산기, 다수결 회로, 멀티플렉서는 모두 지금 입력만으로 출력이 정해져 진리표로 적을 수 있는 조합 회로다.
+  source:
+    quote: "그래서 입력을 출력에 대응시키는 진리표 하나로는 이 동작을 적을 수 없다."
+- id: ch05-i02
+  rev: 1
+  placement: inline
+  section: '5-3'
+  objective: 2
+  type: predict
+  prompt: "5-3절처럼 NOR 두 개로 만든 SR 래치에 입력을 차례로 넣는다. 출력은?"
+  code: |
+    def NOR(a, b):
+        return 1 - (a | b)
+    q, qbar = 1, 0
+    for s, r in [(0, 0), (0, 1), (0, 0), (1, 0), (0, 0)]:
+        for _ in range(3):
+            q = NOR(r, qbar)
+            qbar = NOR(s, q)
+        print(q, end=" ")
+  choices: ["1 0 0 1 1", "1 0 1 1 0", "0 0 0 1 1", "1 0 0 1 0"]
+  answer: 0
+  explanation: |
+    처음 Q=1에서 S=R=0이면 1을 지킨다. R=1이면 0이 되고, 다시 S=R=0이면 0을 지킨다. S=1이면 1이 되고 S=R=0이면 1을 지킨다.
+    오답 해설: 1 0 1 1 0은 S=R=0에서 값이 뒤집힌다고 본 것이다. 첫 값을 0으로 보면 처음부터 지키는 값을 놓친 것이다. 마지막을 0으로 보면 S=R=0이 값을 지운다고 본 것이다.
+  source:
+    quote: "S=1은 Q를 1로 만들고(set), R=1은 0으로 만든다(reset)."
+- id: ch05-i03
+  rev: 1
+  placement: inline
+  section: '5-3'
+  objective: 2
+  type: mcq
+  prompt: "SR 래치에 S=R=1을 넣었다가 두 입력을 동시에 0으로 내렸다. 그 뒤 Q를 예측할 수 없는 이유는?"
+  choices: ["어느 게이트가 먼저 반응하느냐에 따라 Q가 1이 되기도 0이 되기도 하기 때문이다", "NOR 게이트가 입력 1, 1을 계산할 수 없기 때문이다", "S=R=0이 되면 래치가 저장한 값을 지우기 때문이다", "Q와 Q̄가 둘 다 1로 굳어 버리기 때문이다"]
+  answer: 0
+  explanation: |
+    S=R=1에서 Q와 Q̄는 둘 다 0이다. 여기서 둘을 동시에 0으로 내리면 Q 게이트가 먼저면 (1, 0), Q̄ 게이트가 먼저면 (0, 1)로 끝났고, 동시에 반응하는 모형은 안정되지 않았다.
+    오답 해설: NOR는 1, 1을 0으로 계산한다. S=R=0은 값을 지키는 입력이다. 동시 반응 모형은 (0, 0)과 (1, 1)을 오갈 뿐 1, 1로 굳지 않는다.
+  source:
+    quote: "둘을 동시에 0으로 내리면 결과가 어느 게이트가 먼저 반응하느냐에 따라 1이 되기도, 0이 되기도 한다."
+- id: ch05-i04
+  rev: 1
+  placement: inline
+  section: '5-4'
+  objective: 2
+  type: ox
+  prompt: "D 래치는 E가 1인 동안 D가 여러 번 바뀌어도, E가 1로 바뀐 순간의 D 하나만 기억한다."
+  answer: false
+  explanation: |
+    D 래치는 E가 1인 동안 투명해서 Q가 D를 그대로 따라간다. E가 0으로 내려가는 순간의 값이 남는다.
+    오답 해설: 참으로 보면 래치를 에지에서만 값을 받는 플립플롭과 섞은 것이다.
+  source:
+    quote: "E가 1인 동안 Q는 D를 그대로 따라간다."
+- id: ch05-i05
+  rev: 1
+  placement: inline
+  section: '5-5'
+  objective: 3
+  type: mcq
+  prompt: "clk가 0, 1, 1, 0, 1이고 D가 1, 0, 1, 1, 0이다. 5-5절의 D 래치(E = clk)와 D 플립플롭에 같은 파형을 넣으면 마지막 시각의 출력은 각각 얼마인가? 둘 다 처음 출력은 0이다."
+  choices: ["래치 0, 플립플롭 1", "래치 1, 플립플롭 0", "둘 다 0", "둘 다 1"]
+  answer: 0
+  explanation: |
+    마지막 시각에 clk가 1이라 래치는 투명하고 D=0을 따라 0이다. 플립플롭은 마지막 상승 에지(시각 3에서 4로) 직전의 D=1을 받아 1이다.
+    오답 해설: 래치 1은 래치가 값을 지킨다고 본 것이다. 플립플롭 0은 에지 순간이 아니라 지금 D를 따라간다고 본 것이다.
+  source:
+    quote: "플립플롭의 출력은 상승 에지에서만 바뀐다."
+- id: ch05-i06
+  rev: 1
+  placement: inline
+  section: '5-6'
+  objective: 3
+  type: blank
+  prompt: "5-6절의 4비트 `Counter`를 새로 만들고 `tick()`을 20번 하면 마지막에 돌려주는 값은? 정수로 쓴다."
+  answer: ["4"]
+  explanation: "클록마다 1씩 늘고 15 다음에 0으로 돌아가므로 20을 16으로 나눈 나머지 4다."
+  source:
+    quote: "4비트 카운터는 15 다음에 0으로 돌아간다."
+- id: ch05-i07
+  rev: 1
+  placement: inline
+  section: '5-7'
+  objective: 4
+  type: mcq
+  prompt: "1, 0, 1 감지기에 1, 0, 1, 0, 1을 넣으면 출력 1이 몇 번 나오나?"
+  choices: ["2번", "1번", "3번", "0번"]
+  answer: 0
+  explanation: |
+    상태는 S1, S2, S3, S2, S3으로 가서 셋째와 다섯째 클록에 출력 1이 나온다. S3에서 0이 오면 S2로 가서 겹치는 패턴을 찾는다.
+    오답 해설: 1번은 S3에서 0이 오면 S0으로 돌아간다고 본 것이다. 3번이나 0번은 상태를 따라가지 않고 센 것이다.
+  source:
+    quote: "S3에서 0이 오면 S0이 아니라 S2로 간다."
+- id: ch05-i08
+  rev: 1
+  placement: inline
+  section: '5-8'
+  objective: 4
+  type: mcq
+  prompt: "5-8절 인코딩(S0=00, S1=01, S2=10, S3=11)에서 지금 상태가 S1이고 입력이 0이다. `next_bits(0, 1, 0)`이 돌려주는 (n1, n0)은?"
+  choices: ["(1, 0)", "(0, 1)", "(0, 0)", "(1, 1)"]
+  answer: 0
+  explanation: |
+    x가 0이므로 n1 = s0 = 1, n0 = x = 0이다. 전이표에서도 S1에 0이 오면 S2(10)로 간다.
+    오답 해설: (0, 1)은 지금 상태를 그대로 쓴 것이다. (0, 0)은 S0으로 돌아간다고 본 것이고, (1, 1)은 출력 상태 S3이다.
+  source:
+    quote: "n1은 x가 0일 때 s0과 같고"
+- id: ch05-e01
+  rev: 1
+  placement: end
+  section: '5-2'
+  objective: 1
+  type: ox
+  prompt: "순차 회로의 출력은 지금 입력과 회로가 기억한 상태에 함께 달려 있다."
+  answer: true
+  explanation: |
+    단추 전등은 같은 입력에 다른 출력을 냈다. 출력을 정하려면 지금까지의 결과, 곧 상태가 필요하다.
+    오답 해설: 거짓으로 보면 출력이 지금 입력만으로 정해지는 조합 회로와 섞은 것이다.
+  source:
+    quote: "출력이 입력과 상태에 함께 달린 회로를 **순차 회로**(sequential circuit)라고 한다."
+- id: ch05-e02
+  rev: 1
+  placement: end
+  section: '5-4'
+  objective: 2
+  type: mcq
+  prompt: "D 래치가 SR 래치의 금지 입력(S=R=1)을 피하는 방법은?"
+  choices: ["S = AND(D, E), R = AND(NOT D, E)로 만들어 S와 R이 동시에 1이 될 수 없게 한다", "E가 1이면 S와 R을 모두 1로 만든다", "Q̄ 출력을 버리고 Q만 쓴다", "NOR 대신 AND 게이트로 되먹인다"]
+  answer: 0
+  explanation: |
+    D가 1이면 R이 0이고 D가 0이면 S가 0이므로, 어떤 입력에서도 S와 R이 함께 1이 되지 않는다. E가 0이면 둘 다 0이라 값을 지킨다.
+    오답 해설: S와 R을 모두 1로 만들면 금지 입력 그 자체다. Q̄를 버려도 내부의 두 게이트는 그대로다. AND로 되먹이는 회로는 이 장에서 만든 래치가 아니다.
+  source:
+    quote: "D가 1이면 S만, 0이면 R만 1이 될 수 있다."
+- id: ch05-e03
+  rev: 1
+  placement: end
+  section: '5-5'
+  objective: 3
+  type: predict
+  prompt: "클록 파형에서 상승 에지가 있는 시각을 찾는다. 출력은?"
+  code: |
+    clk = [0, 1, 1, 0, 1, 0, 0, 1]
+    edges = [i for i in range(1, len(clk)) if clk[i - 1] == 0 and clk[i] == 1]
+    print(edges, len(edges))
+  choices: ["[1, 4, 7] 3", "[1, 2, 4, 7] 4", "[0, 3, 5, 6] 4", "[2, 5] 2"]
+  answer: 0
+  explanation: |
+    0 바로 다음에 1이 오는 시각만 상승 에지다. 1, 4, 7이다.
+    오답 해설: [1, 2, 4, 7]은 클록이 1인 시각을 센 것이다. [0, 3, 5, 6]은 클록이 0인 시각이고, [2, 5]는 1에서 0으로 내려가기 직전과 직후를 섞은 것이다.
+  source:
+    quote: "클록이 0에서 1로 바뀌는 순간을 **상승 에지**(rising edge)라고 한다."
+- id: ch05-e04
+  rev: 1
+  placement: end
+  section: '5-6'
+  objective: 3
+  type: predict
+  prompt: "5-6절 카운터와 같은 우선순위 규칙을 4비트 정수로 흉내 낸다. 출력은?"
+  code: |
+    v = 14
+    for reset, load, inp in [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 1, 9), (1, 1, 5)]:
+        if reset:
+            v = 0
+        elif load:
+            v = inp
+        else:
+            v = (v + 1) % 16
+        print(v, end=" ")
+  choices: ["15 0 1 9 0", "15 16 17 9 5", "15 0 1 9 5", "15 0 1 10 0"]
+  answer: 0
+  explanation: |
+    14에서 15, 넘쳐서 0, 1로 늘고, load로 9가 된다. 마지막 클록에는 reset과 load가 함께 오지만 reset이 먼저라 0이다.
+    오답 해설: 16, 17은 4비트 넘침을 무시한 값이다. 마지막을 5로 보면 load를 reset보다 앞세운 것이다. 10은 load한 클록에 1을 더 더한 것이다.
+  source:
+    quote: "한 클록에 여러 신호가 함께 오면 `reset`, `load`, `inc` 순서로 우선한다."
+- id: ch05-e05
+  rev: 1
+  placement: end
+  section: '5-7'
+  objective: 4
+  type: blank
+  prompt: "1, 0, 1 감지기를 S0에서 시작해 입력 0, 1, 0, 0, 1을 넣었다. 마지막 상태의 이름은?"
+  answer: ["S1", "s1"]
+  explanation: "S0 →(0) S0 →(1) S1 →(0) S2 →(0) S0 →(1) S1이다. S2에서 0이 오면 맞는 꼬리가 없어 S0으로 돌아간다."
+  source:
+    quote: "S2 | 1, 0을 봤다 | S0 | S3 | 0"
+- id: ch05-e06
+  rev: 1
+  placement: end
+  section: '5-8'
+  objective: 4
+  type: mcq
+  prompt: "상태가 4개인 상태 기계를 회로로 만들 때, 상태를 담는 데 필요한 플립플롭은 최소 몇 개인가?"
+  choices: ["2개", "4개", "1개", "3개"]
+  answer: 0
+  explanation: |
+    플립플롭 하나가 1비트를 담고, 2비트로 00, 01, 10, 11 네 가지를 구별할 수 있다.
+    오답 해설: 4개는 상태마다 플립플롭을 하나씩 둔 경우로 가능하지만 최소가 아니다. 1개로는 두 가지만, 3개는 필요보다 많다.
+  source:
+    quote: "상태가 넷이면 2비트면 된다."
+- id: ch05-e07
+  rev: 1
+  placement: end
+  section: '5-5'
+  objective: 3
+  type: ox
+  prompt: "D 플립플롭의 Q를 NOT으로 뒤집어 D에 되먹이면, 클록이 1인 동안 값이 계속 뒤집힌다."
+  answer: false
+  explanation: |
+    계속 뒤집히는 것은 5-4절의 D 래치다. 플립플롭은 상승 에지에서만 값을 받으므로 클록 한 주기에 정확히 한 번 뒤집힌다.
+    오답 해설: 참으로 보면 수준에 반응하는 래치와 에지에 반응하는 플립플롭을 섞은 것이다.
+  source:
+    quote: "클록이 1인 동안에도 값이 뒤집히지 않고, 상승 에지마다 정확히 한 번 뒤집힌다."
+- id: ch05-e08
+  rev: 1
+  placement: end
+  section: '5-3'
+  objective: 2
+  type: mcq
+  prompt: "SR 래치에 S=0, R=0을 넣으면 Q는 어떻게 되나?"
+  choices: ["직전 Q 값을 그대로 지킨다", "늘 0이 된다", "늘 1이 된다", "Q̄와 같은 값이 된다"]
+  answer: 0
+  explanation: |
+    5-3절 표에서 S=R=0인 줄은 한 번은 Q=1, 한 번은 Q=0이었다. 두 줄 모두 직전 값이었다.
+    오답 해설: 0이나 1로 고정되는 것은 R=1이나 S=1일 때다. Q와 Q̄가 같아지는 것은 금지 입력 S=R=1일 때다.
+  source:
+    quote: "직전 값을 그대로 지키기 때문이다."
+- id: ch05-e09
+  rev: 1
+  placement: end
+  section: '5-8'
+  objective: 4
+  type: blank
+  prompt: "5-8절의 감지기에서 다음 상태의 아래 비트 n0을 구하는 식은? 변수 하나로 쓴다."
+  answer: ["x", "n0 = x", "n0=x"]
+  explanation: "비트로 바꾼 전이표의 n0 열은 모든 줄에서 입력 x와 같다. 그래서 n0 = x다."
+  source:
+    quote: "n0 열을 보면 x와 같다."
+- id: ch05-e10
+  rev: 1
+  placement: end
+  section: '5-6'
+  objective: 3
+  type: mcq
+  prompt: "5-6절 카운터의 load(다른 값으로 바꾸기)와 inc(1 늘리기)는 6장 CPU에서 어떤 일에 쓰이나?"
+  choices: ["프로그램 카운터를 분기 주소로 바꾸기와 다음 명령으로 가기", "누산기의 덧셈과 뺄셈", "메모리 읽기와 메모리 쓰기", "클록의 상승과 하강"]
+  answer: 0
+  explanation: |
+    프로그램 카운터는 평소에는 다음 명령으로 가고(inc), 분기 명령이 오면 새 주소를 받는다(load).
+    오답 해설: 누산기의 덧셈·뺄셈은 덧셈기 회로의 일이다. 메모리 읽기·쓰기는 레지스터의 load와 비슷하지만 카운터의 inc가 없다. 클록은 카운터를 움직이는 신호일 뿐이다.
+  source:
+    quote: '이 카운터에 "다른 주소로 바꾸기(load)"와 "다음으로 가기(inc)"가 있다는 점을 기억하자.'

@@ -18,7 +18,8 @@ if (!/^\d{2,5}$/.test(port)) {
 process.env.EDU_PORT = port;
 process.env.SITE_URL ||= `http://localhost:${port}`;
 process.env.BASE_URL ||= `http://localhost:${port}`;
-const py = process.platform === 'win32' ? 'python' : 'python3';
+// EDU_PYTHON: 검사에 쓸 Python(예: python3.12). 원고·노트북의 고정 출력은 Python 3.12 기준이다(docs/07 2절).
+const py = process.env.EDU_PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
 const subject = subjectFromEnv();
 const chapters = fs
 	.readdirSync(`../content/${subject}`)

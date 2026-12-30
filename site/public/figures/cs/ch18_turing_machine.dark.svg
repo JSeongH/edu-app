@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">이진수에 1을 더하는 튜링 기계의 한 순간</title>
+  <desc id="desc">왼쪽 위에 현재 상태 carry가 적혀 있다. 그 아래 테이프는 빈칸, 1, 0, 1, 1, 빈칸 여섯 칸이고 입력 칸에는 0부터 3까지 번호가 있다. 머리를 뜻하는 삼각형은 3번 칸의 1 아래에 있다. 오른쪽 전이 표는 여섯 줄이다. right 상태에서 0이나 1을 읽으면 그대로 쓰고 오른쪽으로, 빈칸을 읽으면 왼쪽으로 가며 carry가 된다. carry에서 1을 읽으면 0을 쓰고 왼쪽으로 가며 carry에 머물고, 0이나 빈칸을 읽으면 1을 쓰고 done이 된다. 지금 쓰이는 carry와 1의 줄이 강조되어 있다. 아래 줄은 테이프가 1011, 1010, 1000, 1100 순서로 바뀌는 과정이다.</desc>
+  <defs>
+    <marker id="t-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#63b3ed"/>
+    </marker>
+  </defs>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">튜링 기계 = 테이프 + 머리 + 유한한 상태 + 전이 표</text>
+
+    <rect x="24" y="54" width="150" height="36" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="36" y="78" font-size="14">현재 상태:</text>
+    <text x="112" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700">carry</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" text-anchor="middle">
+      <rect x="24" y="110" width="48" height="48" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="48" y="142" fill="#a0aec0">_</text>
+      <rect x="72" y="110" width="48" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="96" y="142">1</text>
+      <rect x="120" y="110" width="48" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="144" y="142">0</text>
+      <rect x="168" y="110" width="48" height="48" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="192" y="142">1</text>
+      <rect x="216" y="110" width="48" height="48" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2.5"/>
+      <text x="240" y="142">1</text>
+      <rect x="264" y="110" width="48" height="48" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="288" y="142" fill="#a0aec0">_</text>
+      <text x="96" y="104" font-size="11" fill="#a0aec0">0</text>
+      <text x="144" y="104" font-size="11" fill="#a0aec0">1</text>
+      <text x="192" y="104" font-size="11" fill="#a0aec0">2</text>
+      <text x="240" y="104" font-size="11" fill="#a0aec0">3</text>
+    </g>
+    <path d="M240 166 L228 188 H252 Z" fill="#63b3ed"/>
+    <text x="240" y="206" text-anchor="middle" font-size="13" fill="#63b3ed">머리</text>
+    <text x="24" y="228" font-size="13">carry에서 1을 읽음</text>
+    <text x="24" y="248" font-size="13">→ 0을 쓰고 왼쪽(L)으로, 상태는 carry</text>
+
+    <rect x="336" y="54" width="320" height="196" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="350" y="78" font-family="system-ui, Malgun Gothic, sans-serif" font-weight="700">상태</text>
+      <text x="420" y="78" font-family="system-ui, Malgun Gothic, sans-serif" font-weight="700">읽음</text>
+      <text x="472" y="78" font-family="system-ui, Malgun Gothic, sans-serif" font-weight="700">쓰기</text>
+      <text x="524" y="78" font-family="system-ui, Malgun Gothic, sans-serif" font-weight="700">이동</text>
+      <text x="576" y="78" font-family="system-ui, Malgun Gothic, sans-serif" font-weight="700">다음</text>
+      <path d="M344 86 H648" stroke="#2d3748" stroke-width="1.5"/>
+      <text x="350" y="106">right</text><text x="428" y="106">0</text><text x="480" y="106">0</text><text x="532" y="106">R</text><text x="576" y="106">right</text>
+      <text x="350" y="132">right</text><text x="428" y="132">1</text><text x="480" y="132">1</text><text x="532" y="132">R</text><text x="576" y="132">right</text>
+      <text x="350" y="158">right</text><text x="428" y="158">_</text><text x="480" y="158">_</text><text x="532" y="158">L</text><text x="576" y="158">carry</text>
+      <rect x="342" y="166" width="308" height="24" rx="4" fill="#1e3a5f"/>
+      <text x="350" y="184">carry</text><text x="428" y="184">1</text><text x="480" y="184">0</text><text x="532" y="184">L</text><text x="576" y="184">carry</text>
+      <text x="350" y="210">carry</text><text x="428" y="210">0</text><text x="480" y="210">1</text><text x="532" y="210">L</text><text x="576" y="210">done</text>
+      <text x="350" y="236">carry</text><text x="428" y="236">_</text><text x="480" y="236">1</text><text x="532" y="236">L</text><text x="576" y="236">done</text>
+    </g>
+
+    <rect x="24" y="270" width="632" height="110" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="1.2"/>
+    <text x="40" y="294" font-size="14" font-weight="700" fill="#68d391">1011(11)에 1을 더하는 동안의 테이프(18-3절 실행 결과)</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18">
+      <text x="40" y="336">1011</text>
+      <path d="M96 330 H150" stroke="#63b3ed" stroke-width="2" marker-end="url(#t-blue)"/>
+      <text x="160" y="336">1010</text>
+      <path d="M216 330 H270" stroke="#63b3ed" stroke-width="2" marker-end="url(#t-blue)"/>
+      <text x="280" y="336">1000</text>
+      <path d="M336 330 H390" stroke="#63b3ed" stroke-width="2" marker-end="url(#t-blue)"/>
+      <text x="400" y="336">1100</text>
+    </g>
+    <text x="40" y="364" font-size="13">오른쪽 끝까지 5걸음, 받아올림 2걸음, 0을 1로 바꾸는 1걸음: 모두 8걸음 뒤 done에서 멈춘다</text>
+  </g>
+</svg>

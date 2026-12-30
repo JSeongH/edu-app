@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">터널 안팎의 패킷: VXLAN과 SSH 포트 전달</title>
+  <desc id="desc">위쪽은 VXLAN 패킷의 구조다. 바깥 IPv4 머리 20바이트, UDP 머리 8바이트(목적지 4789), VXLAN 머리 8바이트, 안쪽 이더넷 머리 14바이트가 붙어 모두 50바이트가 덧붙고, 그 뒤에 안쪽 IP 패킷이 실린다. 안쪽 UDP 내용 password=hunter2는 캡처에서 그대로 보인다. 링크 MTU 1500에서 50을 빼 안쪽 MTU는 1450이다. 아래쪽은 SSH 로컬 포트 전달이다. 클라이언트의 127.0.0.1:9000으로 들어간 요청이 22번 SSH 연결 안에서 암호화되어 서버의 sshd에 닿고, sshd가 127.0.0.1:8080 웹 서버에 평문으로 다시 연결한다. 서버 eth0 캡처에는 보고서 글자가 0번, lo 캡처에는 1번 보인다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="19" font-weight="700">터널은 패킷을 싣는다, 암호화는 따로다</text>
+
+    <text x="24" y="66" font-size="14" font-weight="700">VXLAN 패킷 하나(16-2·16-3절)</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="24" y="78" width="96" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+      <text x="72" y="98">바깥 IPv4</text>
+      <text x="72" y="114">20</text>
+      <rect x="120" y="78" width="70" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+      <text x="155" y="98">UDP 4789</text>
+      <text x="155" y="114">8</text>
+      <rect x="190" y="78" width="70" height="44" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+      <text x="225" y="98">VXLAN</text>
+      <text x="225" y="114">8</text>
+      <rect x="260" y="78" width="96" height="44" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+      <text x="308" y="98">안쪽 이더넷</text>
+      <text x="308" y="114">14</text>
+      <rect x="356" y="78" width="300" height="44" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+      <text x="506" y="98">안쪽 IP 패킷(최대 1450)</text>
+      <text x="506" y="114" font-family="ui-monospace, Menlo, Consolas, monospace">… password=hunter2</text>
+    </g>
+    <path d="M24 132 V140 H356 V132" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="190" y="158" text-anchor="middle" font-size="12">덧붙는 50바이트 → 안쪽 MTU 1500 − 50 = 1450</text>
+    <text x="506" y="158" text-anchor="middle" font-size="12" fill="#c53030">캡처에서 1번 보인다(평문)</text>
+
+    <text x="24" y="206" font-size="14" font-weight="700">SSH 로컬 포트 전달(16-4절)</text>
+    <rect x="24" y="222" width="150" height="76" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="99" y="246" text-anchor="middle" font-size="13" font-weight="700">client</text>
+    <text x="99" y="266" text-anchor="middle" font-size="12">curl →</text>
+    <text x="99" y="284" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">127.0.0.1:9000</text>
+
+    <rect x="174" y="244" width="238" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="293" y="265" text-anchor="middle" font-size="12">SSH 22번 연결(암호화)</text>
+    <text x="293" y="300" text-anchor="middle" font-size="12" fill="#2f855a">서버 eth0 캡처: 보고서 0번</text>
+
+    <rect x="412" y="222" width="244" height="150" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="534" y="244" text-anchor="middle" font-size="13" font-weight="700">server</text>
+    <rect x="428" y="254" width="90" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="473" y="276" text-anchor="middle" font-size="12">sshd</text>
+    <path d="M473 288 V318" fill="none" stroke="#c53030" stroke-width="2"/>
+    <path d="M473 326 l-6 -10 h12 z" fill="#c53030"/>
+    <text x="482" y="310" font-size="11">lo(평문)</text>
+    <rect x="428" y="326" width="212" height="34" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="534" y="348" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">웹 서버 127.0.0.1:8080</text>
+    <text x="586" y="276" text-anchor="middle" font-size="11" fill="#c53030">lo 캡처:</text>
+    <text x="586" y="292" text-anchor="middle" font-size="11" fill="#c53030">보고서 1번</text>
+
+    <text x="24" y="352" font-size="12">바로 접속(10.77.16.2:8080)은 실패:</text>
+    <text x="24" y="370" font-size="12">웹 서버가 127.0.0.1에서만 듣는다</text>
+  </g>
+</svg>

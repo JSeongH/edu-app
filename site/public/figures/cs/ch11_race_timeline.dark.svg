@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">경쟁 상태 시간표: 순서 ABAABB</title>
+  <desc id="desc">스레드 A와 B가 공유 변수 counter를 1씩 올리는 여섯 단계를 위에서 아래로 시간 순서대로 놓은 표다. 1번째 줄에서 A가 0을 읽고, 2번째 줄에서 B도 0을 읽는다. 3번째 줄에서 A가 1을 만들고 4번째 줄에서 counter에 1을 저장한다. 5번째 줄에서 B가 자기 레지스터의 0에 1을 더하고 6번째 줄에서 counter에 1을 저장해 A의 갱신을 덮는다. 증가는 두 번이지만 counter는 1로 끝난다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">증가 두 번, 결과는 1: 순서 ABAABB</text>
+    <rect x="24" y="56" width="60" height="36" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="80" text-anchor="middle" font-size="14" font-weight="700">순서</text>
+    <rect x="84" y="56" width="230" height="36" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="199" y="80" text-anchor="middle" font-size="14" font-weight="700">스레드 A</text>
+    <rect x="314" y="56" width="230" height="36" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="429" y="80" text-anchor="middle" font-size="14" font-weight="700">스레드 B</text>
+    <rect x="544" y="56" width="112" height="36" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="600" y="80" text-anchor="middle" font-size="14" font-weight="700">counter</text>
+    <rect x="24" y="92" width="60" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="84" y="92" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="314" y="92" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="544" y="92" width="112" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="118" text-anchor="middle" font-size="14">1</text>
+    <text x="199" y="118" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">load: 레지스터 ← 0</text>
+    <text x="600" y="118" text-anchor="middle" font-size="15" font-weight="700">0</text>
+    <rect x="24" y="132" width="60" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="84" y="132" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="314" y="132" width="230" height="40" fill="#5a2626" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="544" y="132" width="112" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="158" text-anchor="middle" font-size="14">2</text>
+    <text x="429" y="158" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">load: 레지스터 ← 0</text>
+    <text x="600" y="158" text-anchor="middle" font-size="15" font-weight="700">0</text>
+    <rect x="24" y="172" width="60" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="84" y="172" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="314" y="172" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="544" y="172" width="112" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="198" text-anchor="middle" font-size="14">3</text>
+    <text x="199" y="198" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">add: 레지스터 = 1</text>
+    <text x="600" y="198" text-anchor="middle" font-size="15" font-weight="700">0</text>
+    <rect x="24" y="212" width="60" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="84" y="212" width="230" height="40" fill="#1c4532" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="314" y="212" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="544" y="212" width="112" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="238" text-anchor="middle" font-size="14">4</text>
+    <text x="199" y="238" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">store: counter ← 1</text>
+    <text x="600" y="238" text-anchor="middle" font-size="15" font-weight="700">1</text>
+    <rect x="24" y="252" width="60" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="84" y="252" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="314" y="252" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="544" y="252" width="112" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="278" text-anchor="middle" font-size="14">5</text>
+    <text x="429" y="278" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">add: 레지스터 = 1</text>
+    <text x="600" y="278" text-anchor="middle" font-size="15" font-weight="700">1</text>
+    <rect x="24" y="292" width="60" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="84" y="292" width="230" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="314" y="292" width="230" height="40" fill="#5a2626" stroke="#a0aec0" stroke-width="1"/>
+    <rect x="544" y="292" width="112" height="40" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="54" y="318" text-anchor="middle" font-size="14">6</text>
+    <text x="429" y="318" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">store: counter ← 1</text>
+    <text x="600" y="318" text-anchor="middle" font-size="15" font-weight="700">1</text>
+    <text x="24" y="360" font-size="13" fill="#fc8181" font-weight="700">2번: B가 A의 저장 전에 0을 읽는다. 6번: B의 1이 A의 갱신을 덮는다</text>
+    <text x="24" y="382" font-size="13" fill="#a0aec0">2는 두 스레드가 섞이지 않는 AAABBB와 BBBAAA에서만 나온다(11-5절)</text>
+  </g>
+</svg>

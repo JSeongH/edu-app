@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+  <title id="title">주소를 태그, 인덱스, 오프셋으로 나눠 집합 연관 캐시에서 찾기</title>
+  <desc id="desc">줄 64바이트, 집합 64개인 캐시의 예다. 주소 0x12345를 2진수로 쓰면 아래 6비트가 오프셋 5, 그 위 6비트가 인덱스 13, 나머지 위쪽 비트가 태그 18이다. 인덱스 13이 64개 집합 가운데 13번 집합을 고른다. 13번 집합에는 칸이 여러 개(길) 있고 칸마다 태그와 64바이트 데이터가 있다. 주소의 태그 18과 같은 태그를 가진 칸이 있으면 적중이고, 그 칸의 데이터에서 오프셋 5번 바이트를 읽는다. 같은 태그가 없으면 실패다.</desc>
+  <rect width="680" height="430" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">주소 0x12345를 줄 64바이트 · 집합 64개 캐시에서 찾기</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">
+      <rect x="60" y="60" width="250" height="44" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="185" y="88" text-anchor="middle">0 0 0 1 0 0 1 0</text>
+      <rect x="310" y="60" width="180" height="44" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+      <text x="400" y="88" text-anchor="middle">0 0 1 1 0 1</text>
+      <rect x="490" y="60" width="180" height="44" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+      <text x="580" y="88" text-anchor="middle">0 0 0 1 0 1</text>
+    </g>
+    <text x="185" y="124" text-anchor="middle" font-size="13" font-weight="700">태그 = 18</text>
+    <text x="185" y="142" text-anchor="middle" font-size="12" fill="#a0aec0">나머지 위쪽 비트</text>
+    <text x="400" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#63b3ed">인덱스 = 13</text>
+    <text x="400" y="142" text-anchor="middle" font-size="12" fill="#a0aec0">6비트: 집합 64개 중 하나</text>
+    <text x="580" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#68d391">오프셋 = 5</text>
+    <text x="580" y="142" text-anchor="middle" font-size="12" fill="#a0aec0">6비트: 줄 안의 바이트</text>
+
+    <text x="428" y="194" font-size="13" font-weight="700">캐시: 집합 64개 × 칸 여러 개</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+      <text x="40" y="216" fill="#a0aec0">집합 12</text>
+      <rect x="110" y="202" width="520" height="22" fill="#17181c" stroke="#2d3748" stroke-width="1"/>
+      <text x="40" y="246" fill="#63b3ed" font-weight="700">집합 13</text>
+      <rect x="110" y="230" width="520" height="26" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+      <text x="40" y="276" fill="#a0aec0">집합 14</text>
+      <rect x="110" y="262" width="520" height="22" fill="#17181c" stroke="#2d3748" stroke-width="1"/>
+      <text x="40" y="300" fill="#a0aec0">…</text>
+
+      <rect x="118" y="234" width="120" height="18" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+      <text x="124" y="247">태그 7 | 데이터</text>
+      <rect x="246" y="234" width="120" height="18" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+      <text x="252" y="247">태그 18 | 데이터</text>
+      <rect x="374" y="234" width="120" height="18" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+      <text x="380" y="247">태그 3 | 데이터</text>
+      <text x="508" y="247" fill="#a0aec0">… 길 수만큼</text>
+    </g>
+    <path d="M400 150 V222" fill="none" stroke="#63b3ed" stroke-width="2"/>
+    <path d="M400 230 l-6 -12 h12 z" fill="#63b3ed"/>
+    <path d="M150 150 V192 H300 V224" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M300 232 l-6 -10 h12 z" fill="#fc8181"/>
+    <text x="160" y="186" font-size="12" fill="#fc8181">칸마다 태그 비교</text>
+
+    <rect x="40" y="320" width="300" height="84" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="56" y="344" font-size="13" font-weight="700" fill="#68d391">같은 태그가 있으면 적중</text>
+    <text x="56" y="366" font-size="12">그 칸의 64바이트 중</text>
+    <text x="56" y="386" font-size="12">오프셋 5번 바이트를 읽는다</text>
+    <rect x="360" y="320" width="300" height="84" rx="10" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="376" y="344" font-size="13" font-weight="700" fill="#fc8181">없으면 실패</text>
+    <text x="376" y="366" font-size="12">메모리에서 줄을 가져와 넣는다.</text>
+    <text x="376" y="386" font-size="12">칸이 다 찼으면 LRU 줄을 내보낸다</text>
+  </g>
+</svg>

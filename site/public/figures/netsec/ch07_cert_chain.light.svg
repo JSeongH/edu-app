@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-labelledby="title desc">
+  <title id="title">루트 CA, 중간 CA, 서버 인증서의 체인</title>
+  <desc id="desc">세 상자가 왼쪽부터 루트 CA, 중간 CA, 서버 인증서 순서로 놓여 있다. 루트 CA는 주체와 발급자가 모두 NetSec Lab Root CA이고 CA:TRUE이며 신뢰 저장소 안에 있다. 중간 CA는 주체 NetSec Lab Intermediate CA, 발급자 NetSec Lab Root CA, CA:TRUE와 pathlen:0이다. 서버 인증서는 주체 www.lab.test, 발급자 NetSec Lab Intermediate CA, CA:FALSE이고 SAN에 www.lab.test와 lab.test가 있다. 위쪽 화살표는 서명 방향으로 루트에서 중간, 중간에서 서버로 간다. 아래쪽 화살표는 검증 방향으로 서버에서 중간, 중간에서 루트로 거슬러 올라가며 깊이 0, 1, 2가 표시되어 있다.</desc>
+  <rect width="680" height="340" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">서명은 아래로, 검증은 위로 거슬러 올라간다</text>
+
+    <rect x="16" y="92" width="210" height="168" rx="12" fill="#c6f6d5" stroke="#2f855a" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="30" y="112" font-size="12" fill="#2f855a" font-weight="700">신뢰 저장소(-CAfile)</text>
+
+    <rect x="28" y="122" width="186" height="126" rx="10" fill="#ffffff" stroke="#2f855a" stroke-width="2"/>
+    <text x="40" y="146" font-size="14" font-weight="700">루트 CA (depth 2)</text>
+    <text x="40" y="170" font-size="12">주체: NetSec Lab Root CA</text>
+    <text x="40" y="190" font-size="12">발급자: 자기 자신</text>
+    <text x="40" y="210" font-size="12">CA:TRUE</text>
+    <text x="40" y="230" font-size="12" fill="#718096">자체 서명</text>
+
+    <rect x="246" y="122" width="190" height="126" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="258" y="146" font-size="14" font-weight="700">중간 CA (depth 1)</text>
+    <text x="258" y="170" font-size="12">주체: …Intermediate CA</text>
+    <text x="258" y="190" font-size="12">발급자: …Root CA</text>
+    <text x="258" y="210" font-size="12">CA:TRUE, pathlen:0</text>
+    <text x="258" y="230" font-size="12" fill="#718096">-untrusted로 전달</text>
+
+    <rect x="456" y="122" width="200" height="126" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="468" y="146" font-size="14" font-weight="700">서버 (depth 0)</text>
+    <text x="468" y="170" font-size="12">주체: www.lab.test</text>
+    <text x="468" y="190" font-size="12">발급자: …Intermediate CA</text>
+    <text x="468" y="210" font-size="12">CA:FALSE</text>
+    <text x="468" y="230" font-size="12">SAN: www.lab.test, lab.test</text>
+
+    <path d="M120 116 C 120 72, 340 72, 340 112" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M340 120 l-6 -11 h12 z" fill="#2b6cb0"/>
+    <path d="M342 116 C 342 72, 556 72, 556 112" fill="none" stroke="#2b6cb0" stroke-width="2.5"/>
+    <path d="M556 120 l-6 -11 h12 z" fill="#2b6cb0"/>
+    <text x="210" y="66" font-size="13" fill="#2b6cb0" font-weight="700">서명</text>
+    <text x="430" y="66" font-size="13" fill="#2b6cb0" font-weight="700">서명</text>
+
+    <path d="M556 254 C 556 300, 342 300, 342 262" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M342 254 l-6 11 h12 z" fill="#c53030"/>
+    <path d="M340 254 C 340 300, 120 300, 120 268" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M120 260 l-6 11 h12 z" fill="#c53030"/>
+    <text x="400" y="318" font-size="13" fill="#c53030" font-weight="700">검증: 발급자를 찾아 올라간다</text>
+    <text x="150" y="318" font-size="13" fill="#c53030" font-weight="700">루트에서 끝나야 OK</text>
+  </g>
+</svg>

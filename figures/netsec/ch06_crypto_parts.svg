@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="title desc">
+  <title id="title">해시, HMAC, 대칭 암호, 암호화 후 MAC 비교</title>
+  <desc id="desc">네 부품을 입력과 지키는 성질로 비교한 표다. 해시는 메시지만 받고, 공격자의 변조를 찾지 못하며 내용을 숨기지 않는다. HMAC은 메시지와 비밀 키를 받고, 변조를 찾지만 내용을 숨기지 않는다. 대칭 암호(AES-CBC)는 메시지와 비밀 키를 받고, 내용을 숨기지만 변조를 찾지 못한다. 암호화 후 MAC과 인증 암호는 메시지와 키 둘을 받고, 변조를 찾고 내용도 숨긴다.</desc>
+  <rect width="680" height="360" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">부품마다 지켜 주는 성질이 다르다</text>
+
+    <rect x="24" y="56" width="632" height="40" rx="8" fill="#1f2d3a"/>
+    <g font-size="14" font-weight="700" fill="#ffffff">
+      <text x="40" y="81">부품</text>
+      <text x="236" y="81">입력</text>
+      <text x="420" y="81">무결성(변조 찾기)</text>
+      <text x="560" y="81">기밀성(숨김)</text>
+    </g>
+
+    <g font-size="14">
+      <rect x="24" y="100" width="632" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="40" y="131" font-weight="700">해시(SHA-256)</text>
+      <text x="236" y="131">메시지</text>
+      <rect x="420" y="112" width="118" height="28" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+      <text x="479" y="131" text-anchor="middle" font-size="13">못 한다</text>
+      <rect x="560" y="112" width="84" height="28" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+      <text x="602" y="131" text-anchor="middle" font-size="13">못 한다</text>
+
+      <rect x="24" y="158" width="632" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="40" y="189" font-weight="700">HMAC</text>
+      <text x="236" y="189">메시지 + 비밀 키</text>
+      <rect x="420" y="170" width="118" height="28" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="479" y="189" text-anchor="middle" font-size="13">한다</text>
+      <rect x="560" y="170" width="84" height="28" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+      <text x="602" y="189" text-anchor="middle" font-size="13">못 한다</text>
+
+      <rect x="24" y="216" width="632" height="52" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="40" y="247" font-weight="700">대칭 암호(AES-CBC)</text>
+      <text x="236" y="247">메시지 + 비밀 키</text>
+      <rect x="420" y="228" width="118" height="28" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+      <text x="479" y="247" text-anchor="middle" font-size="13">못 한다</text>
+      <rect x="560" y="228" width="84" height="28" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="602" y="247" text-anchor="middle" font-size="13">한다</text>
+
+      <rect x="24" y="274" width="632" height="52" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+      <text x="40" y="297" font-weight="700">암호화 후 MAC</text>
+      <text x="40" y="316" font-size="12">인증 암호(AES-GCM)</text>
+      <text x="236" y="305">메시지 + 키(암호용, MAC용)</text>
+      <rect x="420" y="286" width="118" height="28" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="479" y="305" text-anchor="middle" font-size="13">한다</text>
+      <rect x="560" y="286" width="84" height="28" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+      <text x="602" y="305" text-anchor="middle" font-size="13">한다</text>
+    </g>
+    <text x="24" y="348" font-size="12" fill="#718096">해시는 우연한 손상만 찾는다. 6-2절 해시, 6-3절 HMAC, 6-4·6-5절 대칭 암호, 6-6절 결합</text>
+  </g>
+</svg>

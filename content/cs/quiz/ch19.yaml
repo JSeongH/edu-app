@@ -1,0 +1,339 @@
+- id: ch19-i01
+  rev: 1
+  placement: inline
+  section: '19-2'
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "Python 공식 용어집에 따른 CPython의 동작으로 맞는 것은?"
+  choices:
+    - "소스 코드를 바이트코드로 컴파일하고, 가상 머신이 그 바이트코드를 실행한다"
+    - "소스 코드를 기계어 실행 파일로 만든 뒤 운영체제가 그 파일을 실행한다"
+    - "컴파일 단계 없이 소스 글자를 한 글자씩 바로 실행한다"
+    - "C처럼 목적 파일을 링크해 실행 파일을 만든다"
+  answer: 0
+  explanation: |
+    용어집은 소스가 CPython 내부 표현인 바이트코드로 컴파일되고, 그 바이트코드가 가상 머신에서 실행된다고 적는다. 그래서 CPython은 컴파일러와 인터프리터를 모두 품는다.
+    오답 해설: 실행 파일을 만들지 않고 소스를 바로 실행할 수 있다는 것이 용어집의 "interpreted" 설명이다. 바이트코드 컴파일러가 있으므로 컴파일 단계가 없다는 보기도 틀렸다. 목적 파일과 링크는 C 11-4절의 GCC 이야기다.
+  source:
+    quote: "같은 용어집에 따르면 Python 소스 코드는 CPython 인터프리터 안의 내부 표현인 바이트코드로 컴파일되고, 그 바이트코드는 가상 머신에서 실행된다."
+
+- id: ch19-i02
+  rev: 1
+  placement: inline
+  section: '19-3'
+  objective: 1
+  type: predict
+  difficulty: 3
+  prompt: "비교 연산자 토큰을 나누려 한다. 출력은?"
+  code: |
+    import re
+    spec = r"(?P<OP>[<>]|<=|>=|==)|(?P<NUM>\d+)|(?P<SKIP>\s+)"
+    print([m.group() for m in re.finditer(spec, "3<=4") if m.lastgroup != "SKIP"])
+  choices: ["['3', '<', '4']", "['3', '<=', '4']", "['3', '<', '=', '4']", "오류가 난다"]
+  answer: 0
+  explanation: |
+    OP의 첫 갈래 `[<>]`가 `<`에 맞으므로 `<=` 갈래는 시험하지 않는다. 남은 `=`는 어느 갈래에도 맞지 않는데, finditer는 맞지 않는 글자를 조용히 건너뛴다. 그래서 `=`가 사라진다.
+    오답 해설: ['3', '<=', '4']가 되려면 `<=`를 `[<>]`보다 앞에 둬야 한다. `=`만 따로 맞추는 갈래가 없으므로 ['3', '<', '=', '4']는 나오지 않는다. finditer는 맞지 않는 글자에서 예외를 내지 않는다. 19-3절의 ERROR 갈래가 이 문제를 잡으려고 있다.
+  source:
+    quote: "Python `re` 공식 문서는 `|`로 나뉜 식을 왼쪽부터 시도하고, 한 갈래가 맞으면 더 긴 일치가 가능하더라도 다음 갈래는 시험하지 않는다고 적는다."
+
+- id: ch19-i03
+  rev: 1
+  placement: inline
+  section: '19-4'
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "19-4절의 구문 분석기로 `show(parse(\"8 / 4 / 2\"))`를 실행하면?"
+  choices: ["((8 / 4) / 2)", "(8 / (4 / 2))", "(8 / 4 / 2)", "SyntaxError가 난다"]
+  answer: 0
+  explanation: |
+    term은 반복문으로 `/`를 만날 때마다 지금까지의 트리를 왼쪽 자식으로 삼는다. 그래서 왼쪽 결합으로 묶이고 값은 1.0이다.
+    오답 해설: (8 / (4 / 2))는 오른쪽 결합으로, power의 `**`에서만 생긴다. show는 이항 연산마다 괄호를 치므로 괄호 없는 꼴은 나오지 않는다. 문법에 `/`가 있으므로 오류도 없다.
+  source:
+    quote: "이렇게 왼쪽부터 묶는 것을 왼쪽 **결합**(associativity)이라 한다."
+
+- id: ch19-i04
+  rev: 1
+  placement: inline
+  section: '19-4'
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "규칙 `E → E + T`를 그대로 재귀 함수로 옮기면, 함수가 토큰을 읽기 전에 자기 자신을 다시 불러 RecursionError가 난다."
+  answer: true
+  explanation: |
+    맨 왼쪽이 자기 자신인 왼쪽 재귀다. 입력 위치가 그대로인 채 같은 함수를 다시 부르므로 끝없이 내려가 재귀 깊이 한도에 걸린다.
+    오답 해설: 거짓으로 보면 "입력을 하나씩 읽으며 내려간다"고 본 것이다. left_recursive_expr는 take를 부르기 전에 자기 자신을 부른다.
+  source:
+    quote: "함수가 토큰을 하나도 가져오기 전에 자기 자신을 다시 부르므로 끝없이 내려간다."
+
+- id: ch19-i05
+  rev: 1
+  placement: inline
+  section: '19-5'
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: "Python 3.12에서 아래 코드의 출력은?"
+  code: |
+    import ast
+    print(ast.dump(ast.parse("-2 ** 2", mode="eval").body))
+  choices:
+    - "UnaryOp(op=USub(), operand=BinOp(left=Constant(value=2), op=Pow(), right=Constant(value=2)))"
+    - "BinOp(left=Constant(value=-2), op=Pow(), right=Constant(value=2))"
+    - "BinOp(left=UnaryOp(op=USub(), operand=Constant(value=2)), op=Pow(), right=Constant(value=2))"
+    - "Constant(value=-4)"
+  answer: 0
+  explanation: |
+    문법에서 단항 빼기(factor)가 거듭제곱(power)보다 바깥 층이라 -(2 ** 2)로 묶인다. 숫자 앞의 빼기는 상수가 아니라 UnaryOp 노드다.
+    오답 해설: Constant(value=-2)는 빼기를 숫자에 붙인다고 본 것이다. 셋째 보기는 (-2) ** 2로 묶은 것이다. ast.parse는 계산하지 않으므로 Constant(value=-4)는 나오지 않는다.
+  source:
+    quote: "`-3`이 상수 −3이 아니라 `UnaryOp(USub, 3)`으로 나오는 점도 같다."
+
+- id: ch19-i06
+  rev: 1
+  placement: inline
+  section: '19-6'
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: "트리 순회 인터프리터에 직접 만든 트리를 넣었다. 출력은?"
+  code: |
+    import operator
+    OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul}
+
+    def evaluate(node):
+        if node[0] == "num":
+            return node[1]
+        _, op, left, right = node
+        return OPS[op](evaluate(left), evaluate(right))
+
+    tree = ("bin", "-", ("num", 10), ("bin", "-", ("num", 4), ("num", 3)))
+    print(evaluate(tree))
+  choices: ["9", "3", "-3", "17"]
+  answer: 0
+  explanation: |
+    트리는 10 - (4 - 3)이다. 오른쪽 자식 4 - 3 = 1을 먼저 계산하고 10 - 1 = 9다.
+    오답 해설: 3은 (10 - 4) - 3으로 왼쪽 결합처럼 계산한 것인데, 이 트리는 그렇게 생기지 않았다. −3과 17은 연산자나 피연산자 순서를 바꾼 계산이다.
+  source:
+    quote: "자식을 먼저 계산하므로 더 깊은 곳의 연산이 먼저 끝난다."
+
+- id: ch19-i07
+  rev: 1
+  placement: inline
+  section: '19-7'
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: "식 `(1 + 2) * 3`을 19-7절의 `compile_tree`로 바꾸면 명령은 몇 개인가? 숫자로 쓴다."
+  answer: ["5", "5개"]
+  explanation: |
+    PUSH 1, PUSH 2, BINARY +, PUSH 3, BINARY *로 다섯 개다. 괄호는 트리 모양으로 바뀌었으므로 명령이 되지 않는다.
+    오답 해설: 7이라고 답하면 괄호 두 개도 명령으로 센 것이다. 3이라고 답하면 숫자만 센 것이다.
+  source:
+    quote: "트리를 왼쪽 자식, 오른쪽 자식, 연산자 순으로 읽으면 명령 열이 나온다."
+
+- id: ch19-i08
+  rev: 1
+  placement: inline
+  section: '19-7'
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "run_stack에서 연산 명령이 먼저 꺼낸 값을 lhs로, 다음에 꺼낸 값을 rhs로 쓰도록 잘못 바꿨다. `7 - 2`의 결과는?"
+  choices: ["-5", "5", "9", "오류가 난다"]
+  answer: 0
+  explanation: |
+    7, 2 순서로 넣었으므로 먼저 꺼내는 값은 2다. 이것을 lhs로 쓰면 2 - 7 = −5다.
+    오답 해설: 5는 원래 순서대로 맞게 계산한 결과다. 9는 더하기로 계산한 것이다. 스택에 값이 두 개 있으므로 꺼내기에서 오류는 나지 않는다.
+  source:
+    quote: "이 순서를 바꾸면 빼기와 나누기의 결과가 뒤집힌다."
+
+- id: ch19-e01
+  rev: 1
+  placement: end
+  section: '19-2'
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: "CPython에는 컴파일 단계가 없으므로 컴파일러는 없고 인터프리터만 있다."
+  answer: false
+  explanation: |
+    CPython은 소스를 바이트코드로 컴파일한 뒤 가상 머신이 실행한다. 컴파일러와 인터프리터를 모두 품고 있다.
+    오답 해설: 참으로 보면 "인터프리터 언어"라는 말을 컴파일 단계가 없다는 뜻으로 읽은 것이다. 용어집도 바이트코드 컴파일러 때문에 구별이 흐릿하다고 적는다.
+  source:
+    quote: "곧 CPython은 컴파일러와 인터프리터를 모두 품고 있다."
+
+- id: ch19-e02
+  rev: 1
+  placement: end
+  section: '19-3'
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "19-3절 TOKEN_SPEC의 맨 끝에 `(\"ERROR\", r\".\")` 갈래를 둔 이유는?"
+  choices:
+    - "어느 토큰에도 맞지 않는 글자를 조용히 건너뛰지 않고 위치와 함께 알리려고"
+    - "숫자 토큰을 정수로 바꾸려고"
+    - "공백을 버리려고"
+    - "`**`를 `*`보다 먼저 시도하게 하려고"
+  answer: 0
+  explanation: |
+    finditer는 어느 갈래에도 맞지 않는 글자를 건너뛴다. 맨 끝에 아무 글자에나 맞는 갈래를 두면 그런 글자가 ERROR로 잡혀 SyntaxError를 낼 수 있다. 맨 끝에 있어야 다른 갈래를 먼저 시도한다.
+    오답 해설: 정수 변환은 NUM 갈래에서 int로 한다. 공백은 SKIP 갈래가 버린다. `**`와 `*`의 순서는 OP 패턴 안의 갈래 순서로 정한다.
+  source:
+    quote: "공백은 버리고, 어느 토큰에도 맞지 않는 글자는 맨 끝의 `ERROR` 갈래가 잡아 위치와 함께 알린다."
+
+- id: ch19-e03
+  rev: 1
+  placement: end
+  section: '19-4'
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "19-4절 구문 분석기에서 `2 ** 3 ** 2`가 `(2 ** (3 ** 2))`로 묶이는 이유는?"
+  choices:
+    - "power가 `**` 뒤에서 한 층 위인 factor를 다시 부르기 때문이다"
+    - "expr의 반복문이 오른쪽 트리를 키우기 때문이다"
+    - "토큰화가 문자열을 오른쪽부터 읽기 때문이다"
+    - "`**`가 `+`보다 우선순위가 낮기 때문이다"
+  answer: 0
+  explanation: |
+    `**` 뒤에서 factor를 부르면 그 안에서 다시 power가 `3 ** 2` 전체를 오른쪽 피연산자로 읽는다. 그래서 오른쪽부터 묶인다.
+    오답 해설: expr의 반복문은 왼쪽 트리를 키우며 `+`·`-`만 다룬다. 토큰화는 왼쪽부터 읽는다. `**`는 power 층에 있어 `+`보다 먼저 묶이므로 우선순위가 더 높다.
+  source:
+    quote: "`power`가 `**` 뒤에서 자기보다 위 층인 `factor`를 다시 부르기 때문이다."
+
+- id: ch19-e04
+  rev: 1
+  placement: end
+  section: '19-6'
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "Python 자신의 결합 방향을 확인한다. 출력은?"
+  code: |
+    print(2 ** 3 ** 2, (2 ** 3) ** 2, 100 // 10 // 5)
+  choices: ["512 64 2", "64 64 2", "512 512 50", "64 512 2"]
+  answer: 0
+  explanation: |
+    `**`는 오른쪽 결합이라 2 ** 9 = 512다. 괄호를 치면 8 ** 2 = 64다. `//`는 왼쪽 결합이라 (100 // 10) // 5 = 2다.
+    오답 해설: 64 64 2는 `**`도 왼쪽 결합으로 본 것이다. 50은 `//`를 오른쪽 결합(100 // 2)으로 본 것이다. 64 512 2는 첫 두 값을 바꿔 계산한 것이다.
+  source:
+    quote: "`1 - 2 - 3`은 −4, `2 ** 3 ** 2`는 512다."
+
+- id: ch19-e05
+  rev: 1
+  placement: end
+  section: '19-5'
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "추상 구문 트리가 17장의 구문 트리와 다른 점은?"
+  choices:
+    - "문법 규칙의 층과 괄호를 버리고 연산과 피연산자만 남긴다"
+    - "토큰을 하나도 빠짐없이 그대로 남긴다"
+    - "계산 결과 값 하나만 남긴다"
+    - "괄호를 별도의 노드로 남긴다"
+  answer: 0
+  explanation: |
+    숫자 하나가 expr → term → factor → power → atom을 거치는 층은 계산에 필요 없다. 묶음은 트리 모양이 말해 주므로 괄호도 버린다.
+    오답 해설: 토큰을 모두 남기는 것은 토큰 열이나 구문 트리에 가깝다. 값 하나만 남기는 것은 계산을 끝낸 뒤다. 괄호 노드는 추상 구문 트리에 없다.
+  source:
+    quote: "연산과 피연산자만 남긴 트리를 **추상 구문 트리**(abstract syntax tree, AST)라고 한다."
+
+- id: ch19-e06
+  rev: 1
+  placement: end
+  section: '19-5'
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: "Python 3.12에서 `ast.dump(ast.parse(\"7 / 2\", mode=\"eval\").body)`의 결과는 `BinOp(left=Constant(value=7), op=____, right=Constant(value=2))`이다. 빈칸을 쓴다."
+  answer: ["Div()", "Div", "ast.Div()"]
+  explanation: |
+    나누기 연산자 노드는 Div다. 19-5절의 AST_OPS도 "/"를 ast.Div에 대응시켰다.
+    오답 해설: FloorDiv는 `//`, Mult는 `*`의 노드다.
+  source:
+    quote: "Python의 `ast` 모듈은 Python 자신의 추상 구문 트리를 보여 준다."
+
+- id: ch19-e07
+  rev: 1
+  placement: end
+  section: '19-7'
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: "스택 기계 코드를 실행한다. 출력은?"
+  code: |
+    import operator
+    OPS = {"+": operator.add, "-": operator.sub, "*": operator.mul}
+    code = [("PUSH", 6), ("PUSH", 2), ("BINARY", "-"), ("PUSH", 3), ("BINARY", "*")]
+    stack = []
+    for op, arg in code:
+        if op == "PUSH":
+            stack.append(arg)
+        else:
+            rhs = stack.pop()
+            lhs = stack.pop()
+            stack.append(OPS[arg](lhs, rhs))
+    print(stack)
+  choices: ["[12]", "[-12]", "12", "[0]"]
+  answer: 0
+  explanation: |
+    6 - 2 = 4를 넣고, 3을 넣은 뒤 4 * 3 = 12를 넣는다. 스택에는 12 하나가 남고 print는 리스트를 출력한다.
+    오답 해설: −12는 빼기의 피연산자 순서를 바꾼 것이다. 12는 리스트가 아니라 값을 꺼내 출력한다고 본 것이다. 0은 6 - 2 * 3처럼 곱하기를 먼저 계산한 것인데, 명령 순서는 (6 - 2) * 3이다.
+  source:
+    quote: "연산 명령에서 먼저 꺼낸 값이 오른쪽 피연산자다."
+
+- id: ch19-e08
+  rev: 1
+  placement: end
+  section: '19-7'
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "이 장을 쓴 PC의 Python 3.12.3에서 `2 * (3 + 4) - 5`를 compile한 바이트코드에는 BINARY_OP가 세 개 들어 있다."
+  answer: false
+  explanation: |
+    상수만 있는 식이라 컴파일러가 미리 9로 계산했고, dis 출력에는 RESUME과 RETURN_CONST만 있었다. 이것이 상수 접기다.
+    오답 해설: 참으로 보면 변수가 든 `a * (b + c) - d`의 출력과 헷갈린 것이다. 그 식에는 BINARY_OP가 세 개 있었다.
+  source:
+    quote: "이렇게 컴파일할 때 값을 알 수 있는 식을 미리 계산하는 최적화를 **상수 접기**(constant folding)라고 한다."
+
+- id: ch19-e09
+  rev: 1
+  placement: end
+  section: '19-7'
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: "다른 PC에서 `dis.dis`를 실행했더니 명령 번호나 명령 이름이 이 장과 조금 달랐다. 가장 알맞은 설명은?"
+  choices:
+    - "바이트코드는 CPython의 구현 세부 사항이라 버전 사이에 바뀔 수 있다"
+    - "dis는 실행할 때마다 무작위로 출력한다"
+    - "운영체제마다 Python 문법이 다르다"
+    - "그 PC의 CPU가 바이트코드를 직접 실행하기 때문이다"
+  answer: 0
+  explanation: |
+    dis 공식 문서는 바이트코드가 버전 사이에 추가·삭제·변경될 수 있다고 적는다. 그래서 이 장의 dis 출력은 작성 PC 결과(pc)로 표시했다.
+    오답 해설: 같은 버전에서 같은 코드의 dis 출력은 실행마다 바뀌지 않는다. 문법은 운영체제가 아니라 Python 버전이 정한다. 바이트코드는 CPU가 아니라 Python의 가상 머신이 실행한다.
+  source:
+    quote: "같은 문서는 바이트코드가 CPython의 구현 세부 사항이고 버전 사이에 바뀔 수 있다고 적으므로, 아래 두 출력은 이 장을 쓴 PC의 Python 3.12.3 결과다."
+
+- id: ch19-e10
+  rev: 1
+  placement: end
+  section: '19-3'
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: "OP 패턴을 `\\*|\\*\\*`처럼 짧은 것을 먼저 쓴 토큰화기로 `3**2`를 나누면 OP 토큰은 몇 개인가? 숫자로 쓴다."
+  answer: ["2", "2개"]
+  explanation: |
+    첫 갈래 `\*`가 `*` 하나에 맞으면 `\*\*` 갈래는 시험하지 않는다. 그래서 `*`가 두 번 따로 잡혀 OP 토큰이 두 개다.
+    오답 해설: 1이라고 답하면 `|`가 더 긴 일치를 고른다고 본 것이다. Python re의 `|`는 탐욕적이지 않다.
+  source:
+    quote: "`**`가 `*` 두 개로 잘렸다."

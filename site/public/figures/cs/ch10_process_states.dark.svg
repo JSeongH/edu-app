@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">프로세스 상태도</title>
+  <desc id="desc">생성, 준비, 실행, 대기, 좀비, 사라짐을 상자로 두고 사건을 화살표로 이은 그림이다. 생성에서 준비는 허락, 준비에서 실행은 배정, 실행에서 준비는 타이머, 실행에서 대기는 입출력 요청, 대기에서 준비는 입출력 완료, 실행에서 좀비는 종료, 좀비에서 사라짐은 부모의 wait다. 대기에서 실행으로 바로 가는 화살표는 없다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
+    </marker>
+    <marker id="arrowg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#68d391"/>
+    </marker>
+    <marker id="arrowr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fc8181"/>
+    </marker>
+  </defs>
+  <rect width="680" height="380" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">프로세스는 사건에 따라 상태를 옮긴다</text>
+
+    <rect x="24" y="150" width="90" height="48" rx="10" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="69" y="179" text-anchor="middle" font-size="15">생성</text>
+    <rect x="170" y="150" width="110" height="48" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="225" y="179" text-anchor="middle" font-size="15" font-weight="700">준비</text>
+    <rect x="390" y="150" width="110" height="48" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="445" y="179" text-anchor="middle" font-size="15" font-weight="700">실행</text>
+    <rect x="280" y="290" width="110" height="48" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="335" y="319" text-anchor="middle" font-size="15" font-weight="700">대기</text>
+    <rect x="566" y="150" width="96" height="48" rx="10" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="614" y="179" text-anchor="middle" font-size="15">좀비</text>
+    <rect x="566" y="290" width="96" height="48" rx="10" fill="#17181c" stroke="#a0aec0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="614" y="319" text-anchor="middle" font-size="15" fill="#a0aec0">사라짐</text>
+
+    <path d="M114 174 H164" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="139" y="166" text-anchor="middle" font-size="12">허락</text>
+
+    <path d="M250 150 C 290 92, 370 92, 418 146" fill="none" stroke="#68d391" stroke-width="2.5" marker-end="url(#arrowg)"/>
+    <text x="335" y="78" text-anchor="middle" font-size="13" fill="#68d391" font-weight="700">배정</text>
+    <text x="335" y="95" text-anchor="middle" font-size="11" fill="#a0aec0">스케줄러가 CPU를 준다</text>
+
+    <path d="M390 180 H286" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="338" y="172" text-anchor="middle" font-size="12">타이머</text>
+    <text x="338" y="214" text-anchor="middle" font-size="11" fill="#a0aec0">선점(9장)</text>
+
+    <path d="M450 198 C 450 260, 430 300, 396 310" fill="none" stroke="#63b3ed" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="474" y="262" font-size="12" fill="#63b3ed">입출력 요청</text>
+
+    <path d="M280 312 C 240 300, 222 260, 222 204" fill="none" stroke="#63b3ed" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="150" y="262" font-size="12" fill="#63b3ed">입출력 완료</text>
+
+    <path d="M500 174 H560" fill="none" stroke="#fc8181" stroke-width="2" marker-end="url(#arrowr)"/>
+    <text x="530" y="166" text-anchor="middle" font-size="12" fill="#fc8181">종료</text>
+
+    <path d="M614 198 V284" fill="none" stroke="#a0aec0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="606" y="246" text-anchor="end" font-size="12">부모의 wait</text>
+
+    <text x="24" y="364" font-size="12" fill="#fc8181" font-weight="700">대기 → 실행 화살표는 없다: 입출력이 끝나면 준비로 돌아가 다시 배정을 기다린다</text>
+  </g>
+</svg>

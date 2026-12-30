@@ -1,0 +1,345 @@
+- id: ch14-i01
+  rev: 1
+  placement: inline
+  section: 14-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "블록 크기가 4096바이트인 14-2절의 모형에서 8193바이트짜리 파일은 블록 몇 개를 받는가? 정수로 쓰자."
+  answer: ["3"]
+  explanation: |
+    8192바이트까지는 블록 둘이면 되지만 1바이트가 넘치므로 블록이 하나 더 필요하다. 8193을 4096으로 나눈 값을 올림하면 3이다.
+  source:
+    quote: "4097바이트는 한 바이트 넘쳐서 블록 둘이 된다."
+
+- id: ch14-i02
+  rev: 1
+  placement: inline
+  section: 14-3
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: "파일의 이름은 그 파일의 아이노드에 적혀 있다."
+  answer: false
+  explanation: |
+    아이노드에는 종류, 크기, 권한, 시각, 블록 포인터가 있고 이름은 없다. 이름은 디렉터리의 "이름 → 아이노드 번호" 항목에 있다. 그래서 한 아이노드에 이름이 여러 개 붙을 수 있다.
+    오답 해설: "참"을 고르면 하드 링크로 이름이 둘인 파일을 설명할 수 없다.
+  source:
+    quote: "파일 이름은 아이노드에 없다."
+
+- id: ch14-i03
+  rev: 1
+  placement: inline
+  section: 14-3
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: "블록 4096바이트, 직접 포인터 12개인 아이노드에서 파일 안의 위치를 찾는 코드다. 출력은?"
+  code: |
+    BLOCK, DIRECT = 4096, 12
+    def locate(pos):
+        k = pos // BLOCK
+        if k < DIRECT:
+            return ("직접", k)
+        return ("간접", k - DIRECT)
+    print(locate(50000), locate(49151))
+  choices: ["('간접', 0) ('직접', 11)", "('직접', 12) ('직접', 11)", "('간접', 1) ('직접', 12)", "('간접', 0) ('간접', 0)"]
+  answer: 0
+  explanation: |
+    50000을 4096으로 나눈 몫은 12라 직접 포인터 0~11을 넘어 간접 블록의 0번 칸이다. 49151의 몫은 11이라 마지막 직접 포인터다.
+    오답 해설: 직접 포인터는 0~11까지 12개라 12번 직접 포인터는 없다. 간접 칸 번호는 몫에서 12를 뺀 값이라 1이 아니다. 49151은 4096×12=49152보다 1 작으므로 아직 직접 포인터다.
+  source:
+    quote: "0~11이면 직접 포인터, 12부터는 간접 블록 안의 칸이다."
+
+- id: ch14-i04
+  rev: 1
+  placement: inline
+  section: 14-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "14-4절의 resolve 모형으로 `/usr/bin/python`을 찾는다. 경로의 디렉터리가 모두 있다면 reads 목록에는 아이노드 번호가 몇 개 들어가나?"
+  choices: ["4개", "3개", "2개", "1개"]
+  answer: 0
+  explanation: |
+    루트 아이노드 2에서 시작해 usr, bin, python의 아이노드를 하나씩 더하므로 1+3=4개다.
+    오답 해설: 3개는 루트를 빼고 센 것이다. 2개나 1개는 이름 하나마다 디렉터리를 하나씩 더 읽는다는 점을 놓쳤다.
+  source:
+    quote: "경로의 이름 하나마다 디렉터리 하나를 더 읽는다."
+
+- id: ch14-i05
+  rev: 1
+  placement: inline
+  section: 14-5
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "하드 링크로 이름이 둘인 파일에서 한 이름을 os.remove로 지웠다. 맞는 설명은?"
+  choices: ["링크 수가 1로 줄고 남은 이름으로 내용을 그대로 읽는다", "링크 수가 0이 되고 내용이 사라진다", "남은 이름은 끊긴 링크가 된다", "두 이름이 함께 지워진다"]
+  answer: 0
+  explanation: |
+    os.remove는 디렉터리 항목 하나를 지우고 링크 수를 하나 줄인다. 링크 수가 0이 되어야 아이노드와 데이터 블록이 풀리므로 내용은 남는다.
+    오답 해설: 이름이 하나 남았으므로 링크 수는 0이 아니다. 끊긴 링크는 심볼릭 링크의 대상이 사라질 때의 일이다. os.remove는 이름 하나만 지운다.
+  source:
+    quote: "`os.remove`는 디렉터리에서 이름 하나를 지우고 링크 수를 하나 줄인다."
+
+- id: ch14-i06
+  rev: 1
+  placement: inline
+  section: 14-5
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "링크 수가 1인 파일 report.txt를 가리키는 심볼릭 링크를 만들었다. report.txt의 링크 수는?"
+  choices: ["1 그대로다", "2로 늘어난다", "0이 된다", "심볼릭 링크 수만큼 2배가 된다"]
+  answer: 0
+  explanation: |
+    심볼릭 링크는 대상의 아이노드 번호가 아니라 경로 글자를 담는 별도의 파일이므로 대상의 링크 수를 바꾸지 않는다.
+    오답 해설: 2로 늘어나는 것은 하드 링크다. 링크 수가 0이면 파일이 사라져야 한다. 링크 수는 2배로 늘지 않는다.
+  source:
+    quote: "심볼릭 링크를 만들어도 대상의 링크 수는 1 그대로다."
+
+- id: ch14-i07
+  rev: 1
+  placement: inline
+  section: 14-6
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: "앞에서부터 빈 블록을 찾는 할당이다. 출력은?"
+  code: |
+    bits = [1, 1, 0, 1, 0, 0, 1, 0]
+    got = [i for i, b in enumerate(bits) if b == 0][:3]
+    for i in got:
+        bits[i] = 1
+    print(got, "".join(map(str, bits)))
+  choices: ["[2, 4, 5] 11111110", "[2, 3, 4] 11111110", "[4, 5, 7] 11011111", "[2, 4, 5] 11010010"]
+  answer: 0
+  explanation: |
+    0인 칸은 2, 4, 5, 7이고 앞의 셋을 받는다. 받은 칸을 1로 바꾸면 7번만 0으로 남는다.
+    오답 해설: 3번은 이미 쓰이는 블록이라 받을 수 없다. 4, 5, 7은 앞에서부터 찾는 규칙과 다르다. 11010010은 받은 칸을 1로 바꾸지 않은 비트맵이다.
+  source:
+    quote: "블록 16개짜리 모형에서 앞쪽부터 빈 블록을 찾아 주는 할당기를 만든다."
+
+- id: ch14-i08
+  rev: 1
+  placement: inline
+  section: 14-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "블록 하나를 덧붙이는 세 쓰기 중 아이노드만 디스크에 닿고 전원이 나갔다. 결과는?"
+  choices: ["파일에 쓰레기가 보이고, 비트맵이 그 블록을 비었다고 해 다른 파일이 또 받을 수 있다", "아무 문제 없다", "새 데이터만 잃고 파일 시스템은 멀쩡하다", "블록 하나가 영영 쓰이지 않는 채로 자리만 차지한다"]
+  answer: 0
+  explanation: |
+    아이노드는 블록 9를 가리키지만 블록 9에는 새 데이터가 없고 비트맵도 비었다고 한다. 모형의 검사도 두 문제를 함께 찾았다.
+    오답 해설: 새 데이터만 잃는 것은 데이터만 썼을 때다. 자리만 차지하는 것은 비트맵만 썼을 때다. 세 쓰기 중 일부만 닿았으므로 아무 문제 없을 수 없다.
+  source:
+    quote: "아이노드만 닿는 경우가 가장 나쁘다."
+
+- id: ch14-i09
+  rev: 1
+  placement: inline
+  section: 14-7
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "저널에 TxB와 바꿀 블록 셋까지 썼고 TxE를 쓰기 전에 전원이 나갔다. 복구할 때 이 트랜잭션은 다시 적용된다."
+  answer: false
+  explanation: |
+    TxE가 없으면 트랜잭션이 완성되지 않은 것이므로 버린다. 모형에서도 k=4까지는 버림, 결과 [5]였다. 원래 자리는 아직 건드리지 않았으므로 옛 상태 그대로 일관된다.
+    오답 해설: "참"을 고르면 저널에 내용이 있기만 하면 적용한다고 본 것이다. 커밋 표시가 기준이다.
+  source:
+    quote: "부팅할 때 저널을 보고 TxE까지 있는 트랜잭션은 다시 적용하고, TxE가 없는 것은 버린다."
+
+- id: ch14-i10
+  rev: 1
+  placement: inline
+  section: 14-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "Python에서 `f.write(text)` 뒤에 `f.flush()` 없이 바로 `os.fsync(f.fileno())`를 불렀다. 무엇이 문제인가?"
+  choices: ["Python 파일 객체 버퍼의 글이 아직 운영체제에 넘어가지 않아 fsync로 내려가지 않을 수 있다", "fsync가 파일 내용을 지운다", "아무 문제 없다. fsync가 Python 버퍼도 비운다", "파일 이름이 디렉터리에서 사라진다"]
+  answer: 0
+  explanation: |
+    fsync는 운영체제가 가진 데이터를 장치로 내보낸다. Python 버퍼에 남은 글은 운영체제가 아직 모르므로 먼저 flush해야 한다. Python 문서도 이 순서를 적는다.
+    오답 해설: fsync는 내용을 지우지 않는다. fsync는 Python 버퍼를 모른다. 디렉터리 항목과는 관계가 없다.
+  source:
+    quote: "Python 문서는 버퍼가 있는 파일 객체라면 먼저 `f.flush()`를 하고 그다음 `os.fsync(f.fileno())`를 하라고 적는다."
+
+- id: ch14-e01
+  rev: 1
+  placement: end
+  section: 14-3
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: "블록 4KiB, 블록 번호 4바이트, 직접 포인터 10개와 간접 포인터 1개인 아이노드로 만들 수 있는 가장 큰 파일은 몇 KiB인가? 정수로 쓰자."
+  answer: ["4136"]
+  explanation: |
+    간접 블록 하나에 포인터 4096/4=1024개가 들어간다. 데이터 블록은 10+1024=1034개이고, 1034×4KiB=4136KiB다.
+  source:
+    quote: "직접 12개와 간접 1024개를 합친 1036블록, 곧 4144KiB다."
+
+- id: ch14-e02
+  rev: 1
+  placement: end
+  section: 14-3
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "블록 크기가 8KiB이고 블록 번호 하나가 4바이트다. 간접 블록 하나에 포인터는 몇 개 들어가나?"
+  choices: ["2048개", "1024개", "4096개", "8192개"]
+  answer: 0
+  explanation: |
+    8192바이트를 4바이트로 나누면 2048이다.
+    오답 해설: 1024는 4KiB 블록일 때다. 4096은 블록 바이트 수를 2로 나눈 값이고, 8192는 블록 바이트 수 자체다.
+  source:
+    quote: "블록이 4KiB이고 블록 번호 하나가 4바이트면 간접 블록 하나에 포인터가 4096/4=1024개 들어간다."
+
+- id: ch14-e03
+  rev: 1
+  placement: end
+  section: 14-4
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: "14-4절의 경로 찾기를 줄인 코드다. 출력은?"
+  code: |
+    INODES = {2: {"a": 5}, 5: {"b": 9}, 9: None}
+    def resolve(path):
+        num, reads = 2, [2]
+        for name in path.strip("/").split("/"):
+            num = INODES[num][name]
+            reads.append(num)
+        return reads
+    print(resolve("/a/b"), len(resolve("/a/b")))
+  choices: ["[2, 5, 9] 3", "[5, 9] 2", "[9] 1", "[2, 9] 2"]
+  answer: 0
+  explanation: |
+    루트 2를 읽어 a의 번호 5를, 5를 읽어 b의 번호 9를 찾는다. 읽은 아이노드는 2, 5, 9 셋이다.
+    오답 해설: [5, 9]는 루트를 읽는 단계를 빠뜨렸다. [9]와 [2, 9]는 중간 디렉터리 a를 건너뛰었다. 경로 찾기는 이름마다 디렉터리를 하나씩 읽는다.
+  source:
+    quote: "루트 아이노드 2를 읽어 `foo`의 번호 12를 찾고, 12를 읽어 `bar`의 번호 31을 찾는다."
+
+- id: ch14-e04
+  rev: 1
+  placement: end
+  section: 14-5
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: "다른 파일 시스템에 있는 파일에는 하드 링크를 만들 수 없지만 심볼릭 링크는 만들 수 있다."
+  answer: true
+  explanation: |
+    하드 링크는 아이노드 번호를 적는데, 아이노드 번호는 그 파일 시스템 안에서만 뜻이 있다. 심볼릭 링크는 경로 글자를 적으므로 어디든 가리킬 수 있다.
+    오답 해설: "거짓"을 고르면 두 링크가 같은 것을 적는다고 본 것이다.
+  source:
+    quote: "| 다른 파일 시스템의 파일 | 안 된다. 아이노드 번호는 그 파일 시스템 안에서만 뜻이 있다 | 된다. 경로는 어디든 적을 수 있다 |"
+
+- id: ch14-e05
+  rev: 1
+  placement: end
+  section: 14-6
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "파일 B를 지운 자리에 새 파일 D를 넣었더니 D의 블록이 3, 4, 8번으로 나뉘었다. 이 현상을 무엇이라 하나?"
+  choices: ["단편화", "첫 참조 부재", "벨레이디 이상", "잃어버린 갱신"]
+  answer: 0
+  explanation: |
+    한 파일의 블록이 한곳에 모이지 않고 흩어지는 것이 단편화다.
+    오답 해설: 첫 참조 부재는 13장에서 페이지를 처음 쓸 때 나는 부재다. 벨레이디 이상은 FIFO에서 프레임을 늘렸는데 부재가 느는 현상이다. 잃어버린 갱신은 11장의 경쟁 상태에서 생긴다.
+  source:
+    quote: "파일의 블록이 디스크 여기저기로 흩어지는 것을 **단편화**(fragmentation)라고 한다."
+
+- id: ch14-e06
+  rev: 1
+  placement: end
+  section: 14-6
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: "블록 8개짜리 비트맵에서 할당과 해제를 섞는다. 출력은?"
+  code: |
+    bits = [0] * 8
+    def alloc(n):
+        got = [i for i, b in enumerate(bits) if b == 0][:n]
+        for i in got:
+            bits[i] = 1
+        return got
+    a = alloc(2)
+    b = alloc(3)
+    for i in a:
+        bits[i] = 0
+    c = alloc(3)
+    print(c, "".join(map(str, bits)))
+  choices: ["[0, 1, 5] 11111100", "[5, 6, 7] 00111111", "[0, 1, 2] 11111000", "[2, 3, 4] 11111100"]
+  answer: 0
+  explanation: |
+    A가 0, 1을, B가 2, 3, 4를 받는다. A를 풀면 0, 1이 비고, C는 앞에서부터 0, 1과 그다음 빈 5를 받는다. 남은 빈 블록은 6, 7이다.
+    오답 해설: 5, 6, 7은 풀린 앞쪽 블록을 무시하고 뒤에 이어 붙인 답이다. 2번은 B가 쓰고 있다. 2, 3, 4는 B의 블록이다.
+  source:
+    quote: "D는 B가 쓰던 3, 4번과 그 뒤 처음 빈 8번을 받았다."
+
+- id: ch14-e07
+  rev: 1
+  placement: end
+  section: 14-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "충돌 뒤의 복구에서 fsck 대신 저널링을 쓰는 가장 큰 까닭은?"
+  choices: ["디스크 전체를 훑지 않고 저널만 보고 복구할 수 있어서", "저널링은 디스크에 쓰는 양이 더 적어서", "저널링이 전원이 나가는 것 자체를 막아 줘서", "fsck는 데이터 블록을 모두 지워서"]
+  answer: 0
+  explanation: |
+    fsck는 모든 할당된 블록을 찾으려고 디스크 전체를 훑어 느리다. 저널링은 커밋된 트랜잭션만 다시 적용하면 된다.
+    오답 해설: 저널링은 저널과 제자리에 두 번 쓰므로 쓰는 양이 오히려 많다. 전원이 나가는 것은 막지 못하고, 나가도 일관되게 할 뿐이다. fsck는 어긋남을 고칠 뿐 블록을 모두 지우지 않는다.
+  source:
+    quote: "OSTEP은 이 방법이 모든 할당된 블록을 찾으려고 디스크 전체를 훑어야 해서 느리다고 지적한다."
+
+- id: ch14-e08
+  rev: 1
+  placement: end
+  section: 14-7
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: "14-7절 crash_and_recover(k)의 결과에서 아이노드가 처음으로 [5, 9]가 되는 k는? 정수로 쓰자."
+  answer: ["5"]
+  explanation: |
+    STEPS의 다섯째 단계가 TxE다. k=5이면 TxE까지 저널에 쓰였으므로 복구가 트랜잭션을 다시 적용한다. k=4까지는 TxE가 없어 버린다.
+  source:
+    quote: "TxE 전이면 덧붙이기가 아예 없었던 것(`[5]`)이 되고, TxE 뒤면 덧붙이기가 끝난 것(`[5, 9]`)이 된다."
+
+- id: ch14-e09
+  rev: 1
+  placement: end
+  section: 14-8
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: "새 파일을 만들어 쓰고 그 파일에 fsync까지 했다. 그런데 전원이 나간 뒤 그 파일 이름이 보이지 않을 수 있다. 까닭은?"
+  choices: ["파일의 fsync는 그 파일이 든 디렉터리의 항목까지 디스크에 닿았다고 보장하지 않아서", "fsync가 파일 내용을 지워서", "os.replace가 원자적이지 않아서", "파일 객체 버퍼를 flush했기 때문에"]
+  answer: 0
+  explanation: |
+    이름은 디렉터리의 항목에 있고, 파일에 대한 fsync는 그 항목을 보장하지 않는다. 그래서 디렉터리에도 fsync를 한다.
+    오답 해설: fsync는 내용을 지우지 않는다. 이 상황에는 os.replace가 나오지 않고, 문서는 os.replace가 원자적이라고 적는다. flush는 데이터를 운영체제에 넘기는 일이라 이름이 사라지는 원인이 아니다.
+  source:
+    quote: "다만 파일이 들어 있는 디렉터리의 항목까지 디스크에 닿았다는 보장은 없다."
+
+- id: ch14-e10
+  rev: 1
+  placement: end
+  section: 14-8
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "safe_write로 app.conf를 바꾸는 도중 전원이 나가면, 반쯤 쓴 app.conf가 남을 수 있다."
+  answer: false
+  explanation: |
+    새 내용은 임시 파일에 다 쓰고 fsync한 뒤 os.replace로 이름을 바꾼다. 이름 바꾸기는 원자적이므로 app.conf는 옛 내용이거나 새 내용이다. 반쯤 쓴 것은 임시 파일일 수 있지만 app.conf는 아니다.
+    오답 해설: "참"을 고르면 원래 파일을 직접 고치는 방식과 혼동한 것이다.
+  source:
+    quote: "반쯤 쓴 `app.conf`가 보이는 순간은 없다."

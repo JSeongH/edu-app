@@ -1,0 +1,46 @@
+services:
+  dns:
+    image: netsec-lab:1
+    hostname: dns
+    command: ["dnsmasq", "--keep-in-foreground", "--conf-file=/lab/dnsmasq.conf"]
+    volumes:
+      - ./dnsmasq.conf:/lab/dnsmasq.conf:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.4.2
+        mac_address: "02:00:0a:4d:04:02"
+  web:
+    image: netsec-lab:1
+    hostname: web
+    command: ["python3", "-u", "/lab/web.py"]
+    volumes:
+      - ./web.py:/lab/web.py:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.4.3
+        mac_address: "02:00:0a:4d:04:03"
+  client:
+    image: netsec-lab:1
+    hostname: client
+    dns: [10.77.4.2]
+    networks:
+      lab:
+        ipv4_address: 10.77.4.4
+        mac_address: "02:00:0a:4d:04:04"
+  neighbor:
+    image: netsec-lab:1
+    hostname: neighbor
+    networks:
+      lab:
+        ipv4_address: 10.77.4.5
+        mac_address: "02:00:0a:4d:04:05"
+  cap:
+    image: netsec-lab:1
+    network_mode: "service:web"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.4.0/28
+          gateway: 10.77.4.1

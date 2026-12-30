@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+  <title id="title">ARP 위장 전과 후의 트래픽 경로</title>
+  <desc id="desc">왼쪽은 정상 상태로, 클라이언트 10.77.14.3과 서버 10.77.14.2가 스위치를 거쳐 바로 프레임을 주고받는다. 오른쪽은 ARP 위장 뒤로, 클라이언트의 ARP 표에서 서버 주소가 공격자 10.77.14.4의 MAC을 가리키고 서버의 표에서도 클라이언트 주소가 공격자 MAC을 가리킨다. 그래서 클라이언트와 서버 사이의 트래픽이 모두 공격자를 거친다. 공격자 상자 아래에는 평문 HTTP의 비밀번호는 읽히고, HTTPS 본문은 암호문으로만 보이며 공격자가 서버인 척하면 인증서 검증이 실패한다고 적혀 있다.</desc>
+  <rect width="680" height="430" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">ARP 위장은 트래픽을 공격자에게 돌린다</text>
+
+    <!-- 왼쪽: 정상 -->
+    <text x="30" y="66" font-size="14" font-weight="700">정상</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="30" y="86" width="110" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed"/>
+      <text x="85" y="104" font-weight="700">클라이언트</text>
+      <text x="85" y="120" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.14.3</text>
+
+      <rect x="30" y="196" width="110" height="34" rx="8" fill="#2d3748" stroke="#a0aec0"/>
+      <text x="85" y="218">스위치</text>
+
+      <rect x="30" y="300" width="110" height="40" rx="8" fill="#1c4532" stroke="#68d391"/>
+      <text x="85" y="318" font-weight="700">서버</text>
+      <text x="85" y="334" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.14.2</text>
+
+      <path d="M85 126 V196" stroke="#68d391" stroke-width="2"/>
+      <path d="M85 230 V300" stroke="#68d391" stroke-width="2"/>
+    </g>
+    <text x="150" y="217" font-size="11" fill="#a0aec0">바로 전달</text>
+
+    <!-- 가운데 구분선 -->
+    <path d="M330 56 V360" stroke="#2d3748" stroke-width="2"/>
+
+    <!-- 오른쪽: ARP 위장 뒤 -->
+    <text x="360" y="66" font-size="14" font-weight="700">ARP 위장 뒤</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="360" y="86" width="110" height="40" rx="8" fill="#1e3a5f" stroke="#63b3ed"/>
+      <text x="415" y="104" font-weight="700">클라이언트</text>
+      <text x="415" y="120" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.14.3</text>
+
+      <rect x="540" y="196" width="118" height="54" rx="8" fill="#5a2626" stroke="#fc8181"/>
+      <text x="599" y="216" font-weight="700" fill="#fc8181">공격자</text>
+      <text x="599" y="232" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.14.4</text>
+      <text x="599" y="246" font-size="10">ip_forward=1</text>
+
+      <rect x="360" y="300" width="110" height="40" rx="8" fill="#1c4532" stroke="#68d391"/>
+      <text x="415" y="318" font-weight="700">서버</text>
+      <text x="415" y="334" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.14.2</text>
+    </g>
+
+    <!-- 클라이언트 -> 공격자 -> 서버 경로 -->
+    <g stroke="#fc8181" stroke-width="2" fill="none">
+      <path d="M415 126 C480 150 540 170 560 196"/>
+      <path d="M560 250 C540 276 480 296 415 300"/>
+    </g>
+    <path d="M559 196 l6 -9 l4 10 z" fill="#fc8181"/>
+    <path d="M416 300 l10 -3 l-2 10 z" fill="#fc8181"/>
+    <text x="470" y="150" font-size="11" fill="#fc8181">서버는 공격자 MAC</text>
+    <text x="470" y="292" font-size="11" fill="#fc8181">클라이언트도 공격자 MAC</text>
+
+    <!-- 공격자가 보는 것 -->
+    <rect x="360" y="366" width="298" height="52" rx="8" fill="#17181c" stroke="#a0aec0"/>
+    <text x="372" y="386" font-size="12" fill="#fc8181">평문 HTTP 비밀번호: 읽힌다(14-5)</text>
+    <text x="372" y="406" font-size="12" fill="#68d391">HTTPS 본문: 암호문, 사칭하면 검증 실패(14-6)</text>
+  </g>
+</svg>

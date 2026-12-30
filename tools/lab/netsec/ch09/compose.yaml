@@ -1,0 +1,48 @@
+services:
+  server:
+    image: netsec-lab:1
+    hostname: server
+    cap_add:
+      - NET_ADMIN
+    command: ["bash", "/lab/server.sh"]
+    volumes:
+      - ./server.sh:/lab/server.sh:ro
+      - ./ruleset.nft:/lab/ruleset.nft:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.9.2
+        mac_address: "02:00:0a:4d:09:02"
+  cap:
+    image: netsec-lab:1
+    network_mode: "service:server"
+  client:
+    image: netsec-lab:1
+    hostname: client
+    networks:
+      lab:
+        ipv4_address: 10.77.9.3
+        mac_address: "02:00:0a:4d:09:03"
+  gw:
+    image: netsec-lab:1
+    hostname: gw
+    cap_add:
+      - NET_ADMIN
+      - SYS_ADMIN
+    security_opt:
+      - apparmor=unconfined
+    volumes:
+      - ./gw.sh:/lab/gw.sh:ro
+      - ./nat.nft:/lab/nat.nft:ro
+      - ./forward.nft:/lab/forward.nft:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.9.4
+        mac_address: "02:00:0a:4d:09:04"
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.9.0/28
+          gateway: 10.77.9.1

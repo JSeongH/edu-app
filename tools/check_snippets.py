@@ -14,6 +14,13 @@
 - ```pc          이 PC 환경 값(버전·GPU 등). 이 PC에서는 정확히 같아야 한다.
 - ```bash        터미널 명령. 실행하지 않고 보여 주기만 한다. 앞 블록의 출력과 이어지지 않게 끊는다.
 - ```sample      시간처럼 실행마다 달라지는 출력. 대조하지 않고 실제 출력만 보여 준다.
+                  bash 블록 뒤에도 쓸 수 있다(실행하지 않으므로 보여 주기만 한다).
+- ```c           C17 프로그램 한 개. gcc -std=c17 -Wall -Wextra -pedantic -Werror로 빌드해 실행하고,
+                  뒤 output·pc·sample 블록과 python 블록처럼 대조한다(netsec·cs). 블록끼리 상태를 나누지 않는다.
+- ```c norun     실행하지 않는 C 코드(정의되지 않은 동작 예처럼).
+- ```dockerfile·compose·nft·conf  파일 내용을 보여 주기만 한다(netsec·cs).
+- ```lab         bash 블록 바로 뒤에만 온다. 실험실·작성 환경에서 실행한 결과로, 여기서는 대조하지 않는다.
+                  tools/check_lab.py가 tools/lab/<과목>/chNN/run.sh를 다시 돌려 대조한다(작성 환경 전용).
 그 밖의 태그, 짝 없는 출력 블록, 실행 블록 0개는 실패로 센다. 블록 안의 sys.exit()·KeyboardInterrupt도 그 블록의 실패다.
 작업 폴더는 임시 폴더라서 A-3 cached 같은 파일이 원고 폴더에 남지 않는다. 끝나면 지운다.
 노트북 커널처럼 작업 폴더를 import 경로에 넣는다(09장 car_features.py).
@@ -234,9 +241,28 @@ if missing or res_errors:
     sys.exit(1 if res_errors else code)
 
 blocks = re.findall(r"^```([^\n]*)\n(.*?)^```\s*$", text, re.M | re.S)
-ns, fails, n_run, last_out = {"__name__": "__snippet__"}, 0, 0, None
+ns, fails, n_run, last_out, after_bash = {"__name__": "__snippet__"}, 0, 0, None, False
 SKIP_PC = os.environ.get("EDU_SKIP_PC") == "1"
-count = {"output 대조": 0, "pc 대조": 0, "pc 생략": 0, "sample(대조 안 함)": 0, "미실행(bash·norun)": 0}
+count = {"output 대조": 0, "pc 대조": 0, "pc 생략": 0, "sample(대조 안 함)": 0, "미실행(bash·norun)": 0, "C 실행": 0, "lab(check_lab.py 대조)": 0}
+
+
+def run_c(body, i):
+    """C 블록 하나를 빌드·실행해 표준 출력을 돌려준다. 실패하면 None."""
+    import subprocess
+    d = tempfile.mkdtemp(prefix="csnip_", dir=work)
+    src_c, exe = os.path.join(d, "main.c"), os.path.join(d, "main")
+    with open(src_c, "w", encoding="utf-8") as f:
+        f.write(body)
+    b = subprocess.run(["gcc", "-std=c17", "-Wall", "-Wextra", "-pedantic", "-Werror", src_c, "-o", exe, "-lm"],
+                       capture_output=True, text=True)
+    if b.returncode != 0:
+        fail(f"[C 빌드 실패] 블록 {i}\n{b.stderr[:2000]}")
+        return None
+    r = subprocess.run([exe], capture_output=True, text=True, timeout=30, cwd=d)
+    if r.returncode != 0:
+        fail(f"[C 실행 실패] 블록 {i}: 종료 코드 {r.returncode}\n{r.stderr[:1000]}")
+        return None
+    return r.stdout
 
 
 def fail(msg):
@@ -260,10 +286,29 @@ try:
             except BaseException:            # sys.exit()·KeyboardInterrupt도 그 블록의 실패로 세고 계속한다
                 fail(f"[실패] 블록 {i}\n{body[:200]}\n{traceback.format_exc()}")
             last_out = buf.getvalue()
+            after_bash = False
             print(f"[실행] 블록 {i} ({time.perf_counter() - t0:.1f}s)")
-        elif info in ("python norun", "bash"):
+        elif info == "c":
+            count["C 실행"] += 1
+            last_out = run_c(body, i)
+            after_bash = False
+            print(f"[C 실행] 블록 {i}")
+            continue
+        elif info in ("python norun", "bash", "c norun", "dockerfile", "compose", "nft", "conf"):
             count["미실행(bash·norun)"] += 1
             last_out = None
+            after_bash = info == "bash"
+            continue
+        elif info == "lab":
+            if not after_bash:
+                fail(f"[짝 없음] 블록 {i}: lab 블록은 bash 블록 바로 뒤에만 쓴다")
+            count["lab(check_lab.py 대조)"] += 1
+            after_bash = False
+            continue
+        elif info == "sample" and after_bash:
+            count["sample(대조 안 함)"] += 1
+            after_bash = False
+            continue
         elif info in ("output", "text", "pc", "sample"):
             if last_out is None:
                 fail(f"[짝 없음] 블록 {i}: 바로 앞에 실행한 python 블록이 없는 {info} 블록")
@@ -279,6 +324,7 @@ try:
                 count["sample(대조 안 함)"] += 1
                 print(f"[시간] 블록 {i}\n--- 원고\n{body.rstrip()}\n--- 실제\n{last_out.rstrip()}")
             last_out = None
+            after_bash = False
         else:
             fail(f"[알 수 없는 태그] 블록 {i}: {info!r}")
     if n_run == 0:

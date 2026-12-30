@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330" role="img" aria-labelledby="title desc">
+  <title id="title">회원, 대출, 책 세 테이블과 외래 키</title>
+  <desc id="desc">왼쪽 members 테이블에는 1 민지 물리, 2 도윤 화학, 3 서아 물리, 4 하준 수학 네 행이 있다. 오른쪽 books 테이블에는 10 파이썬 입문, 11 자료 구조, 12 운영체제, 13 컴퓨터 구조 네 행이 있다. 가운데 loans 테이블의 네 행은 회원 번호와 책 번호의 짝 1과 10, 1과 11, 2와 10, 3과 12를 가진다. loans의 member_id 열은 members의 id 열을, book_id 열은 books의 id 열을 가리키는 외래 키다. 하준과 컴퓨터 구조는 어떤 대출에서도 가리키지 않는다.</desc>
+  <rect width="680" height="330" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="18" font-weight="700">사실의 종류마다 테이블 하나, 연결은 번호로</text>
+
+    <!-- members -->
+    <rect x="24" y="56" width="176" height="200" rx="10" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <rect x="24" y="56" width="176" height="32" rx="10" fill="#1e3a5f"/>
+    <text x="112" y="78" text-anchor="middle" font-size="15" font-weight="700">members</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="36" y="110" fill="#a0aec0">id  name  dept</text>
+      <text x="36" y="140">1   민지  물리</text>
+      <text x="36" y="170">2   도윤  화학</text>
+      <text x="36" y="200">3   서아  물리</text>
+      <text x="36" y="230" fill="#fc8181">4   하준  수학</text>
+    </g>
+
+    <!-- loans -->
+    <rect x="248" y="56" width="184" height="200" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="2"/>
+    <rect x="248" y="56" width="184" height="32" rx="10" fill="#4a4220"/>
+    <text x="340" y="78" text-anchor="middle" font-size="15" font-weight="700">loans</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="258" y="110" fill="#a0aec0">id member_id book_id</text>
+      <text x="258" y="140">1  1         10</text>
+      <text x="258" y="170">2  1         11</text>
+      <text x="258" y="200">3  2         10</text>
+      <text x="258" y="230">4  3         12</text>
+    </g>
+
+    <!-- books -->
+    <rect x="480" y="56" width="176" height="200" rx="10" fill="#17181c" stroke="#68d391" stroke-width="2"/>
+    <rect x="480" y="56" width="176" height="32" rx="10" fill="#1c4532"/>
+    <text x="568" y="78" text-anchor="middle" font-size="15" font-weight="700">books</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="492" y="110" fill="#a0aec0">id  title</text>
+      <text x="492" y="140">10  파이썬 입문</text>
+      <text x="492" y="170">11  자료 구조</text>
+      <text x="492" y="200">12  운영체제</text>
+      <text x="492" y="230" fill="#fc8181">13  컴퓨터 구조</text>
+    </g>
+
+    <!-- foreign key arrows -->
+    <path d="M300 262 C300 300 120 300 120 266" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M120 258 l-6 10 h12 z" fill="#63b3ed"/>
+    <path d="M384 262 C384 300 560 300 560 266" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M560 258 l-6 10 h12 z" fill="#68d391"/>
+    <text x="210" y="318" text-anchor="middle" font-size="13" fill="#63b3ed">member_id → members.id</text>
+    <text x="472" y="318" text-anchor="middle" font-size="13" fill="#68d391">book_id → books.id</text>
+    <text x="656" y="34" text-anchor="end" font-size="12" fill="#fc8181">빨간 행은 가리키는 대출이 없다</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+services:
+  server:
+    image: netsec-lab:1
+    hostname: server
+    networks:
+      lab:
+        ipv4_address: 10.77.3.2
+        mac_address: "02:00:0a:4d:03:02"
+  client:
+    image: netsec-lab:1
+    hostname: client
+    networks:
+      lab:
+        ipv4_address: 10.77.3.3
+        mac_address: "02:00:0a:4d:03:03"
+  cap:
+    image: netsec-lab:1
+    network_mode: "service:server"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.3.0/28
+          gateway: 10.77.3.1

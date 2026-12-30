@@ -1,0 +1,40 @@
+name: ns12
+x-app: &app
+  image: netsec-lab:1
+  volumes:
+    - ./app.py:/lab/app.py:ro
+    - ./data:/lab/data:ro
+  command: ["python3", "-u", "/lab/app.py"]
+services:
+  vuln:
+    <<: *app
+    environment:
+      SAFE: "0"
+    networks:
+      lab:
+        ipv4_address: 10.77.12.2
+    mac_address: "02:42:0a:4d:0c:02"
+  safe:
+    <<: *app
+    environment:
+      SAFE: "1"
+    networks:
+      lab:
+        ipv4_address: 10.77.12.3
+    mac_address: "02:42:0a:4d:0c:03"
+  client:
+    image: netsec-lab:1
+    volumes:
+      - ./data:/lab/data:ro
+    working_dir: /lab/data
+    networks:
+      lab:
+        ipv4_address: 10.77.12.4
+    mac_address: "02:42:0a:4d:0c:04"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.12.0/28
+          gateway: 10.77.12.1

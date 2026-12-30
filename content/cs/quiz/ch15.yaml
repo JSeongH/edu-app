@@ -1,0 +1,353 @@
+- id: ch15-i01
+  rev: 1
+  placement: inline
+  section: '15-2'
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: |
+    import threading
+    s = threading.Semaphore(1)
+    r = [s.acquire(blocking=False), s.acquire(blocking=False)]
+    s.release()
+    s.release()
+    r.append(s.acquire(blocking=False))
+    r.append(s.acquire(blocking=False))
+    print(r)
+  choices: ["[True, False, True, True]", "[True, False, True, False]", "[True, True, True, True]", "오류가 난다"]
+  answer: 0
+  explanation: |
+    처음 카운터 1로 한 번 얻고 두 번째는 실패한다. 반납을 두 번 하면 카운터는 0에서 2가 된다. 보통 Semaphore는 처음 값을 넘어도 막지 않으므로 이어서 두 번 모두 얻는다.
+    오답 해설: [True, False, True, False]는 카운터가 처음 값 1을 넘지 못한다고 본 것이다. [True, True, True, True]는 처음부터 두 번 얻을 수 있다고 본 것이다. 오류는 BoundedSemaphore일 때 나는 ValueError다.
+  source:
+    quote: "그래서 얻지 않은 스레드도 반납할 수 있고, 실수로 반납을 한 번 더 하면 카운터가 처음 값보다 커진다."
+
+- id: ch15-i02
+  rev: 1
+  placement: inline
+  section: '15-2'
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "스레드 B는 스레드 A의 초기화가 끝난 뒤에만 다음 줄로 가야 한다. 두 스레드를 어느 쪽이 먼저 시작할지 모른다. 세마포어 하나로 맞는 구성은?"
+  choices:
+    - "카운터 0으로 시작한다. A는 초기화가 끝나면 release, B는 진행 전에 acquire"
+    - "카운터 1로 시작한다. A는 초기화가 끝나면 release, B는 진행 전에 acquire"
+    - "카운터 0으로 시작한다. B는 진행 전에 release, A는 초기화 전에 acquire"
+    - "카운터 1로 시작한다. A와 B 모두 시작할 때 acquire"
+  answer: 0
+  explanation: |
+    카운터가 0이면 B의 acquire는 A가 release할 때까지 기다린다. 그래서 B가 먼저 시작해도 A의 초기화 뒤에만 지나간다.
+    오답 해설: 카운터 1로 시작하면 B가 먼저 시작했을 때 바로 지나간다. 0에서 B가 release하고 A가 acquire하면 기다리는 쪽이 A가 되어 순서가 거꾸로다. 둘 다 acquire하는 구성은 한 스레드만 들어가는 락일 뿐 순서를 정하지 않는다.
+  source:
+    quote: "카운터를 0으로 시작하면 세마포어는 순서를 맞추는 신호가 된다."
+
+- id: ch15-i03
+  rev: 1
+  placement: inline
+  section: '15-3'
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: "`notify()`를 부르는 순간 알린 스레드는 락을 잃고, 깨어난 스레드가 곧바로 `wait()`에서 돌아와 실행된다."
+  answer: false
+  explanation: |
+    `notify()`는 락을 풀지 않는다. 깨어난 스레드는 알린 스레드가 `with` 블록을 나가 락을 놓은 뒤, 락을 다시 얻어야 `wait()`에서 돌아온다.
+    오답 해설: 참으로 보면 깨어나는 것과 락을 다시 얻는 것을 같은 순간으로 본 것이다. 이 틈 때문에 다른 스레드가 먼저 들어올 수 있다.
+  source:
+    quote: "Python 공식 문서는 `notify()`가 락을 풀지 않으므로 깨어난 스레드는 알린 스레드가 락을 놓은 뒤에야 `wait()`에서 돌아온다고 적는다."
+
+- id: ch15-i04
+  rev: 1
+  placement: inline
+  section: '15-3'
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "소비자 C1이 `if not items: cv.wait()`로 한 번만 검사한 뒤 `items.popleft()`를 불렀다가 `IndexError`가 났다. 가장 그럴듯한 원인은?"
+  choices:
+    - "C1이 깨어난 뒤 락을 다시 얻기 전에 다른 소비자가 먼저 값을 꺼냈다"
+    - "생산자가 값을 넣은 뒤 notify()를 부르지 않았다"
+    - "wait()가 락을 풀지 않아서 생산자가 값을 넣지 못했다"
+    - "deque가 값을 넣는 도중에 사라지게 했다"
+  answer: 0
+  explanation: |
+    깨어남과 락 재획득 사이에 다른 소비자가 들어오면 C1이 돌아왔을 때 버퍼는 다시 비어 있다. `if`는 이것을 다시 보지 않으므로 빈 deque에서 꺼낸다.
+    오답 해설: notify()를 부르지 않았다면 C1은 깨어나지 않아 popleft()까지 가지 않는다. wait()는 락을 풀므로 생산자는 넣을 수 있고, 못 넣었다면 역시 C1은 깨어나지 않는다. 이 코드는 모든 접근을 같은 락 안에서 하므로 값이 저절로 사라질 일은 없다.
+  source:
+    quote: "C1은 깨어났지만 락을 다시 얻기 전에 C2가 먼저 들어와 빵을 가져갔다."
+
+- id: ch15-i05
+  rev: 1
+  placement: inline
+  section: '15-4'
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "T1은 A, B 순서로, T2는 B, A 순서로 락을 잡는다. 15-4절 시뮬레이터에 아래 스케줄의 앞부분을 주었다. 이 지점에서 교착 상태가 되는 것은?"
+  choices: ["T1, T2", "T1, T1", "T2, T2, T2", "T1, T1, T1"]
+  answer: 0
+  explanation: |
+    T1이 A를, T2가 B를 잡으면 두 스레드의 다음 명령이 모두 상대가 쥔 락의 acquire라 실행할 수 있는 스레드가 없다.
+    오답 해설: T1, T1은 T1이 A와 B를 모두 쥔 상태라 T1이 계속 진행해 반납할 수 있다. T2, T2, T2는 T2가 B와 A를 잡고 A를 반납한 상태이고, T1, T1, T1은 T1이 B를 반납한 상태다. 둘 다 한 스레드가 계속 진행할 수 있다.
+  source:
+    quote: "T1과 T2가 첫 락을 하나씩 잡자마자 실행할 수 있는 스레드가 사라졌다."
+
+- id: ch15-i06
+  rev: 1
+  placement: inline
+  section: '15-5'
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "모든 코드가 락 번호가 작은 것부터 잡도록 규칙을 정했다. 이 규칙이 깨는 교착 상태의 조건은?"
+  choices: ["상호 배제", "점유 대기", "비선점 조건", "순환 대기"]
+  answer: 3
+  explanation: |
+    모두가 같은 순서로 잡으면 큰 번호 락을 기다리는 스레드가 작은 번호 락을 쥔 스레드를 다시 기다리는 고리가 생기지 않는다. 그래서 순환 대기가 깨진다.
+    오답 해설: 락은 여전히 한 스레드만 쥐므로 상호 배제는 남는다. 첫 락을 쥔 채 두 번째를 기다리는 일도 그대로라 점유 대기도 남는다. 남의 락을 빼앗는 것도 아니므로 비선점 조건도 남는다.
+  source:
+    quote: "OSTEP은 그중 순환 대기를 깨는 방법을 가장 실용적이라고 보고, 락을 얻는 순서를 전체에 하나로 정하는 방법을 든다."
+
+- id: ch15-i07
+  rev: 1
+  placement: inline
+  section: '15-6'
+  objective: 4
+  type: blank
+  difficulty: 3
+  prompt: "자원이 한 종류이고 남은 양(available)은 2다. P0은 max 5·allocation 3, P1은 max 4·allocation 1, P2는 max 3·allocation 2다. 15-6절 `is_safe`처럼 매번 번호가 작은 스레드부터 찾을 때 안전 순서를 `P0 P1 P2` 꼴로 쓴다."
+  answer: ["P0 P1 P2", "P0, P1, P2", "P0,P1,P2", "P0 → P1 → P2", "P0→P1→P2"]
+  explanation: |
+    need는 P0 2, P1 3, P2 1이다. work 2로 P0(need 2)를 끝내면 work 5, 이어서 P1(need 3)을 끝내면 6, 마지막으로 P2를 끝낸다. 번호가 작은 것부터 찾으므로 P2보다 P0이 먼저 뽑힌다.
+    오답 해설: P2 P0 P1도 안전 순서이지만 문제의 규칙(작은 번호부터)으로는 P0이 먼저다. need 대신 max를 work와 비교하면 처음에 아무도 고르지 못해 안전하지 않다고 잘못 판정한다.
+  source:
+    quote: "판정은 다음과 같다. need ≤ work인 스레드를 하나 찾아 끝냈다고 보고 그 allocation을 work에 돌려받는다."
+
+- id: ch15-i08
+  rev: 1
+  placement: inline
+  section: '15-6'
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: "은행원 알고리즘은 요청량이 최대 요구량을 넘지 않고 지금 남은 자원으로 채울 수 있으면 항상 허락한다."
+  answer: false
+  explanation: |
+    남은 자원으로 채울 수 있어도, 주고 난 상태가 안전하지 않으면 허락하지 않는다. 15-6절에서 P0의 (1, 1) 요청이 그 예다.
+    오답 해설: 참으로 보면 회피를 "당장 줄 수 있나"만 보는 검사로 오해한 것이다. 은행원은 앞으로 모든 스레드가 끝날 수 있는 순서가 남는지를 본다.
+  source:
+    quote: "그래서 은행원은 자원이 남아 있어도 P0을 기다리게 한다."
+
+- id: ch15-i09
+  rev: 1
+  placement: inline
+  section: '15-7'
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: "대기 그래프가 T1 → T2, T2 → T1, T3 → T2이고 T4는 아무것도 기다리지 않는다. 사이클에 든 스레드와, 사이클에는 없지만 멈춘 스레드를 바르게 짝지은 것은?"
+  choices:
+    - "사이클: T1·T2, 사이클 밖에서 멈춤: T3"
+    - "사이클: T1·T2·T3, 사이클 밖에서 멈춤: 없음"
+    - "사이클: T1·T2, 사이클 밖에서 멈춤: T3·T4"
+    - "사이클: 없음, 사이클 밖에서 멈춤: T3"
+  answer: 0
+  explanation: |
+    T1과 T2가 서로를 기다리는 사이클이다. T3은 사이클 속 T2를 기다리므로 멈춰 있지만, 화살표가 T3으로 돌아오지 않아 사이클에 들지 않는다. T4는 기다리지 않으므로 진행한다.
+    오답 해설: T3을 사이클에 넣으면 T3으로 들어오는 화살표가 있어야 한다. T4는 기다리는 대상이 없으므로 멈춘 스레드가 아니다. T1 ⇄ T2가 있으므로 사이클이 없다는 보기는 틀렸다.
+  source:
+    quote: "T4도 멈춰 있지만 사이클에 들지 않았다."
+
+- id: ch15-e01
+  rev: 1
+  placement: end
+  section: '15-2'
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: "아래 코드의 출력은?"
+  code: |
+    import threading
+    b = threading.BoundedSemaphore(2)
+    b.acquire()
+    b.acquire()
+    b.release()
+    b.release()
+    b.release()
+    print("끝")
+  choices: ["끝", "오류가 난다", "3", "아무것도 출력하지 않고 기다린다"]
+  answer: 1
+  explanation: |
+    세 번째 release에서 카운터가 처음 값 2를 넘으므로 BoundedSemaphore가 ValueError를 낸다.
+    오답 해설: "끝"은 보통 Semaphore일 때의 결과다. 3은 카운터 값을 출력한다고 본 것인데 코드는 카운터를 출력하지 않는다. release는 기다리지 않으므로 멈추지 않는다.
+  source:
+    quote: "`BoundedSemaphore`는 카운터가 처음 값을 넘으면 `ValueError`를 낸다."
+
+- id: ch15-e02
+  rev: 1
+  placement: end
+  section: '15-4'
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: "15-4절의 실제 스레드 실험에서 두 스레드가 모두 False를 얻은 것은 그날 실행 순서가 우연히 나빴기 때문이라, 다시 실행하면 대부분 True가 나온다."
+  answer: false
+  explanation: |
+    Barrier가 두 스레드를 첫 락을 잡은 뒤 만나게 하고, 두 번째 시도가 끝날 때까지 첫 락을 놓지 못하게 붙잡는다. 그래서 교착 순서가 매번 만들어지고 매번 둘 다 False다.
+    오답 해설: 참으로 보면 실험이 실행 순서를 강제한다는 점을 놓친 것이다. 실제 프로그램에서 가끔만 멈추는 것은 Barrier가 없기 때문이다.
+  source:
+    quote: "다만 이 순서는 `Barrier`로 일부러 만든 것이다."
+
+- id: ch15-e03
+  rev: 1
+  placement: end
+  section: '15-5'
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: "실행 기록의 한 줄 \"T1은 A를 쥔 채 B를 기다린다\"가 직접 보여 주는 교착 조건은?"
+  choices: ["상호 배제", "점유 대기", "비선점 조건", "순환 대기"]
+  answer: 1
+  explanation: |
+    이미 가진 자원(A)을 놓지 않고 다른 자원(B)을 기다리는 것이 점유 대기다.
+    오답 해설: 상호 배제는 A를 한 스레드만 쓴다는 사실이고, 이 한 줄은 기다림을 말한다. 비선점 조건은 남이 A를 빼앗을 수 없다는 뜻이다. 순환 대기는 T2가 다시 T1을 기다린다는 사실까지 있어야 드러난다.
+  source:
+    quote: "T1은 A를 쥔 채 B를 기다린다"
+
+- id: ch15-e04
+  rev: 1
+  placement: end
+  section: '15-5'
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: "두 번째 락을 시간 안에 얻지 못하면 첫 락까지 놓고 처음부터 다시 시도하게 바꿨다. 그 뒤 두 스레드가 놓기와 다시 잡기를 계속 되풀이하며 둘 다 일을 끝내지 못했다. 이 현상의 이름과 OSTEP이 제안한 대책은?"
+  choices:
+    - "라이브락: 다시 시도하기 전에 무작위로 잠깐 기다린다"
+    - "교착 상태: timeout을 없애고 끝까지 기다린다"
+    - "경쟁 상태: 공유 카운터를 원자적으로 바꾼다"
+    - "잃어버린 갱신: 락을 하나 더 둔다"
+  answer: 0
+  explanation: |
+    스레드가 멈추지는 않고 계속 움직이지만 진행이 없으므로 라이브락이다. 무작위로 기다리면 두 스레드의 박자가 어긋나 한쪽이 두 락을 모두 얻는다.
+    오답 해설: timeout을 없애면 15-4절의 교착 상태로 돌아간다. 경쟁 상태와 잃어버린 갱신은 공유 값을 동시에 고칠 때의 문제로, 락을 얻지 못해 진행하지 못하는 이 현상과 다르다.
+  source:
+    quote: "이를 **라이브락**(livelock)이라고 한다."
+
+- id: ch15-e05
+  rev: 1
+  placement: end
+  section: '15-6'
+  objective: 4
+  type: predict
+  difficulty: 3
+  prompt: "자원이 한 종류인 은행원 판정 코드다. 출력은?"
+  code: |
+    def safe(avail, need, alloc):
+        order, done = [], set()
+        while len(done) < len(need):
+            for i in range(len(need)):
+                if i not in done and need[i] <= avail:
+                    avail += alloc[i]
+                    done.add(i)
+                    order.append(i)
+                    break
+            else:
+                return None
+        return order
+
+    print(safe(1, need=[2, 1, 3], alloc=[1, 2, 2]))
+  choices: ["[1, 0, 2]", "[0, 1, 2]", "None", "[1, 2, 0]"]
+  answer: 0
+  explanation: |
+    남은 1로는 need 1인 1번만 끝낼 수 있다. 1번이 2를 돌려주면 3이 되어 0번(need 2)을 끝내고 4가 된다. 다시 처음부터 찾으므로 그다음 2번(need 3)이다.
+    오답 해설: [0, 1, 2]는 0번의 need 2를 남은 1로 채울 수 있다고 본 것이다. None은 처음 한 스레드도 고르지 못한다고 본 것이다. [1, 2, 0]은 1번 뒤에 2번(need 3)을 work 3으로 끝낼 수는 있지만, 코드가 매번 0번부터 다시 찾는다는 점을 놓친 것이다.
+  source:
+    quote: "need ≤ work인 스레드를 하나 찾아 끝냈다고 보고 그 allocation을 work에 돌려받는다."
+
+- id: ch15-e06
+  rev: 1
+  placement: end
+  section: '15-6'
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: "은행원 알고리즘을 범용 운영체제의 모든 락에 그대로 쓰기 어려운 가장 직접적인 이유는?"
+  choices:
+    - "스레드마다 앞으로 필요할 최대 요구량을 미리 알아야 한다"
+    - "대기 그래프에서 사이클을 찾지 못한다"
+    - "자원이 한 종류일 때만 판정할 수 있다"
+    - "교착 상태가 생긴 뒤에야 판정을 시작한다"
+  answer: 0
+  explanation: |
+    안전 상태 판정은 need = max − allocation을 쓰므로 최대 요구량이 미리 있어야 한다. 일반 프로그램은 앞으로 어떤 락을 몇 개 잡을지 미리 알리지 않는다.
+    오답 해설: 은행원은 사이클을 찾는 방법이 아니라 요청마다 미래를 따지는 회피 방법이다. 15-6절 예는 자원 두 종류를 다뤘다. 교착이 생긴 뒤 찾는 것은 탐지다.
+  source:
+    quote: "회피는 최대 요구량을 미리 알아야 쓸 수 있다."
+
+- id: ch15-e07
+  rev: 1
+  placement: end
+  section: '15-7'
+  objective: 5
+  type: blank
+  difficulty: 2
+  prompt: "대기 그래프가 T1 → T2, T2 → T3, T3 → T1, T4 → T1이다. T2를 희생자로 취소했고, T2가 쥐었던 락을 기다리던 T1이 그 락을 얻었다. 이제 사이클에 든 스레드는 몇 개인가? 숫자로 쓴다."
+  answer: ["0", "0개"]
+  explanation: |
+    T1은 기다리던 락을 얻어 더 기다리지 않는다. 남은 화살표는 T3 → T1, T4 → T1뿐이라 어느 스레드로도 돌아오지 않는다. 사이클에 든 스레드는 없다.
+    오답 해설: 3이라고 답하면 취소 전의 그래프를 센 것이다. 2라고 답하면 T3과 T1이 서로 기다린다고 본 것인데, T1에서 나가는 화살표가 사라졌다.
+  source:
+    quote: "복구는 사이클을 끊는 일이다."
+
+- id: ch15-e08
+  rev: 1
+  placement: end
+  section: '15-3'
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: "15-3절의 BoundedBuffer가 put과 get 모두에서 notify() 대신 notify_all()을 부르는 이유로 맞는 것은?"
+  choices:
+    - "가득 참과 비어 있음을 한 조건 변수로 기다리므로, 모두 깨워 각자 while로 자기 조건을 다시 보게 하려고"
+    - "notify()는 락을 풀지 않지만 notify_all()은 락을 풀어 주기 때문에"
+    - "notify_all()을 쓰면 깨어난 스레드가 조건을 다시 검사하지 않아도 되기 때문에"
+    - "notify()는 생산자만 깨울 수 있기 때문에"
+  answer: 0
+  explanation: |
+    한 조건 변수에 생산자와 소비자가 함께 기다린다. 모두 깨우면 자기 조건이 참이 된 쪽이 진행하고, 아니면 while에서 다시 기다린다.
+    오답 해설: 공식 문서에 따르면 notify()와 notify_all() 모두 락을 풀지 않는다. notify_all()을 써도 깨어난 뒤 조건이 바뀌었을 수 있으므로 while 검사는 그대로 필요하다. notify()는 생산자·소비자를 가리지 않고 기다리는 스레드 하나를 깨운다.
+  source:
+    quote: "그래서 상태를 바꿀 때마다 `notify_all()`로 모두 깨우고, 깨어난 스레드가 각자 `while`로 자기 조건을 다시 본다."
+
+- id: ch15-e09
+  rev: 1
+  placement: end
+  section: '15-7'
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: "락마다 주인이 하나뿐인 프로그램에서 대기 그래프에 사이클이 하나도 없다면, 지금 교착 상태에 빠진 스레드도 없다."
+  answer: true
+  explanation: |
+    락마다 주인이 하나뿐이면 사이클이 있는 것과 교착 상태는 같은 뜻이다. 사이클이 없으면 기다림의 사슬은 언젠가 기다리지 않는 스레드에 닿고, 그 스레드가 끝나면 사슬이 차례로 풀린다.
+    오답 해설: 거짓으로 보면 사이클 밖에서 멈춘 스레드(15-7절의 T4)를 교착으로 센 것이다. 그런 스레드는 사이클이 있어서 멈춘 것이므로, 사이클이 없으면 생기지 않는다.
+  source:
+    quote: "락마다 주인이 하나뿐이면 대기 그래프에 **사이클**(cycle)이 있는 것과 교착 상태는 같은 뜻이다."
+
+- id: ch15-e10
+  rev: 1
+  placement: end
+  section: '15-2'
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: "15-2절의 SemaphoreModel을 카운터 3으로 만들었다. A, B, C, D, E가 차례로 acquire한 뒤 A가 release했다. 이때 카운터 값은? 숫자로 쓴다."
+  answer: ["0"]
+  explanation: |
+    A, B, C가 들어가며 카운터가 0이 되고 D, E는 대기열에 선다. A가 나가면 기다리던 D에게 바로 넘기므로 카운터는 0 그대로다.
+    오답 해설: 1이라고 답하면 기다리는 스레드가 있어도 카운터를 늘린다고 본 것이다. −2처럼 음수로 답하면 대기한 스레드만큼 카운터가 내려간다고 본 것인데, 카운터는 0 아래로 내려가지 않는다.
+  source:
+    quote: "A가 나가면 카운터는 그대로 0이고 C가 들어간다."

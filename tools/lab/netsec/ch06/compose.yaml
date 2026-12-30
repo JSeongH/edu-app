@@ -1,0 +1,19 @@
+services:
+  crypto:
+    image: netsec-lab:1
+    hostname: crypto
+    working_dir: /work
+    tmpfs:
+      - /work
+    networks:
+      lab:
+        ipv4_address: 10.77.6.2
+        mac_address: "02:00:0a:4d:06:02"
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.6.0/28
+          gateway: 10.77.6.1

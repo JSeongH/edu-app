@@ -1,0 +1,348 @@
+- id: ch12-i01
+  rev: 1
+  placement: inline
+  section: 12-2
+  objective: 1
+  type: mcq
+  prompt: SQL 삽입, 명령 삽입, XSS를 OWASP Top 10:2025가 한 항목(A05 Injection)으로 묶는 이유로 가장 알맞은 것은?
+  choices:
+  - 셋 다 데이터베이스 서버를 노리는 공격이기 때문이다
+  - 셋 다 사용자의 값이 해석기에게 보내는 문장의 구조를 바꾸는 것이 원인이기 때문이다
+  - 셋 다 입력 검사만 하면 완전히 막을 수 있기 때문이다
+  - 셋 다 암호화하지 않은 HTTP 통신에서만 일어나기 때문이다
+  answer: 1
+  explanation: '세 공격 모두 사용자의 값을 해석기에게 보내는 문장에 이어 붙여, 값 안의 특별한 글자가 문장의 구조를 바꾸는 것이 원인이다. 그래서 대책도 구조와 값을 나누는 쪽으로 모인다. 오답 해설: 세 공격은 데이터베이스, 셸, 브라우저라는 서로 다른 해석기를 노리므로 같은 프로그램을 노린다는 설명은 틀렸다. 입력 검사는 도움이 되지만 완전한 방어가 아니라고 했으므로 ''입력 검사만 하면 모두 막힌다''는 근거가 아니다. 암호화하지 않은 통신은 4장의 평문 문제이고 삽입의 원인이 아니다.'
+  source:
+    quote: 값 안에 해석기에게 특별한 글자(작은따옴표, `;`, `<`)가 있으면 값이 문장의 구조를 바꾼다.
+- id: ch12-i02
+  rev: 1
+  placement: inline
+  section: 12-3
+  objective: 1
+  type: mcq
+  prompt: 12-3절의 memos 표(alice 2행, bob 1행)에 `SELECT title FROM memos WHERE owner = 'carol' OR '1' = '1'`을 실행하면 몇 행이 나오나?
+  choices:
+  - 0행
+  - 1행
+  - 2행
+  - 3행
+  answer: 3
+  explanation: 'OR는 두 조건 중 하나만 참이어도 참이다. ''1'' = ''1''은 두 문자열이 같아 모든 행에서 참이므로, owner가 carol이 아니어도 3행이 모두 남는다. 오답 해설: 0행은 앞 조건만 보고 carol의 메모가 없다고 판단한 것이다. 1행이나 2행은 bob이나 alice의 행만 남는다고 본 것인데, 조건에 그런 이름은 없다.'
+  source:
+    quote: 셋째 질의에서 `'1' = '1'`은 두 문자열이 같으므로 모든 행에서 참이다.
+- id: ch12-i03
+  rev: 1
+  placement: inline
+  section: 12-4
+  objective: 2
+  type: mcq
+  prompt: 사용자가 정렬할 열 이름을 고르는 기능을 만든다. `con.execute("SELECT ? FROM memos", (col,))`처럼 열 이름 자리에 `?`를 쓰면 어떻게 되나?
+  choices:
+  - 열 이름이 안전하게 바뀌어 그 열의 값이 나온다
+  - SQLite가 문법 오류를 낸다
+  - 열 이름이 아니라 그 글자 자체가 값으로 행마다 나온다
+  - 작은따옴표가 자동으로 두 개로 바뀌어 이름이 이스케이프된다
+  answer: 2
+  explanation: '자리표시자는 값만 대신하므로 `?`에 넣은 열 이름은 열이 아니라 문자열 값이 되어 행마다 그 글자가 나온다. 열 이름은 프로그램이 정한 허용 목록 안에서만 골라 질의에 넣는다. 오답 해설: 열 이름이 안전하게 바뀐다는 보기는 자리표시자가 이름을 대신한다고 오해한 것이다. 12-4절 실행에서 오류는 나지 않았다. 손으로 작은따옴표를 두 개로 바꾸는 이스케이프는 OWASP가 권하지 않는 방법이고 이름 문제와도 상관없다.'
+  source:
+    quote: 첫 줄은 제목이 아니라 문자열 `'title'`을 행마다 돌려줬다.
+- id: ch12-i04
+  rev: 1
+  placement: inline
+  section: 12-5
+  objective: 2
+  type: ox
+  prompt: 12-5절의 메모 앱에서 SQL 오류가 나면 취약한 판은 오류 문구를 응답 본문에 그대로 보여 준다.
+  answer: false
+  explanation: '두 판 모두 사용자에게는 ''서버 오류''만 보이고 자세한 내용은 log_message로 서버 로그에 남긴다. 오류 문구를 응답에 보이면 공격자가 질의의 모양을 알아내는 데 쓸 수 있기 때문이다. 오답 해설: 참으로 보면 취약한 판이 모든 면에서 취약하다고 본 것이다. 이 앱의 취약한 판과 고친 판은 각 기능 안의 갈래에서만 다르다.'
+  source:
+    quote: SQL 오류가 나면 두 판 모두 사용자에게는 "서버 오류"만 보이고, 자세한 내용은 `log_message`로 서버 로그에 남긴다.
+- id: ch12-i05
+  rev: 1
+  placement: inline
+  section: 12-6
+  objective: 2
+  type: mcq
+  prompt: 작은따옴표 하나(`alice'`)를 보냈더니 서버가 500을 돌려줬다. 이 결과에서 가장 합리적으로 추론할 수 있는 것은?
+  choices:
+  - 서버가 입력을 SQL 문장에 이어 붙이고 있을 가능성이 높다
+  - 서버가 매개변수화 질의를 쓰고 있다는 증거다
+  - 실험망의 네트워크가 끊겼다
+  - 데이터베이스의 비밀번호가 응답에 드러났다
+  answer: 0
+  explanation: '작은따옴표 하나로 문법 오류가 나는 것은 입력이 SQL 문장에 이어 붙어 리터럴을 깨뜨렸다는 뜻이다. 고친 판은 같은 입력에 200과 ''메모 없음''을 냈다. 오답 해설: 매개변수화 질의는 같은 입력을 값으로만 비교해 오류가 나지 않는다. 500은 서버 안의 오류이므로 네트워크가 끊긴 것과 다르다. 앱은 오류를 잡아 ''서버 오류''만 보이므로 비밀번호가 응답에 드러나지 않았다.'
+  source:
+    quote: 작은따옴표 하나에 500이 나는 서버는 입력을 질의에 이어 붙이고 있다는 강한 신호다.
+- id: ch12-i06
+  rev: 1
+  placement: inline
+  section: 12-7
+  objective: 3
+  type: predict
+  prompt: 12-7절처럼 셸 구두점을 떼어 나누는 코드다. 출력은?
+  code: 'import shlex
+
+    cmd = "wc -l " + "todo.txt; cat x"
+
+    print(list(shlex.shlex(cmd, posix=True, punctuation_chars=True)))
+
+    '
+  choices:
+  - '[''wc'', ''-l'', ''todo.txt;'', ''cat'', ''x'']'
+  - '[''wc'', ''-l'', ''todo.txt'', '';'', ''cat'', ''x'']'
+  - '[''wc'', ''-l'', ''todo.txt'', ''cat'', ''x'']'
+  - '[''wc -l todo.txt; cat x'']'
+  answer: 1
+  explanation: 'punctuation_chars=True인 shlex는 셸처럼 `;`를 따로 떼어 낸다. 그래서 이어 붙인 문자열은 wc 명령과 cat 명령 두 개로 나뉜다. 오답 해설: 첫 보기는 `;`를 파일 이름의 일부로 본 것으로, 인자 목록으로 실행할 때의 모양이다. 셋째 보기는 공백마다 나누면서 `;`를 버린 것이고, 넷째 보기는 문자열 전체를 인자 하나로 본 것이다.'
+  source:
+    quote: 이어 붙인 문자열은 `;`를 경계로 명령 두 개(`wc -l report.txt`와 `id`)가 된다.
+- id: ch12-i07
+  rev: 1
+  placement: inline
+  section: 12-7
+  objective: 3
+  type: mcq
+  prompt: 파일 줄 수를 세는 기능을 OWASP 명령 삽입 방어 치트 시트의 첫째 방어에 맞게 고친다면 가장 알맞은 것은?
+  choices:
+  - '`shell=True`는 두고 입력에서 `;`만 지운다'
+  - 명령은 그대로 두고 `wc`의 오류 메시지를 응답에서 숨긴다
+  - '`wc`를 부르지 않고 Python으로 파일을 읽어 줄을 세며, 파일 이름은 허용 목록으로 제한한다'
+  - '`subprocess.run`에 인자 목록을 넘기면 다른 검사는 필요 없다'
+  answer: 2
+  explanation: '치트 시트는 첫째 방어로 운영체제 명령을 직접 부르지 않는 것을 들고 내장 함수가 좋은 대안이라고 한다. 줄 수는 Python으로 파일을 읽어 셀 수 있다. 고친 판은 여기에 파일 이름 허용 목록을 더했다. 오답 해설: shell=True를 유지하고 `;`만 지우면 다른 메타문자(`|`, `&` 등)가 남고 감싸기 책임도 여전히 앱에 있다. 오류 메시지를 숨기는 것은 실행된 명령을 막지 못한다. 인자 목록은 도움이 되지만 치트 시트는 그것도 인자 검사를 대신하지 않는다고 하며, 첫째 방어는 명령을 부르지 않는 것이다.'
+  source:
+    quote: 줄 수 세기는 Python으로 파일을 읽으면 되므로 `wc`도 셸도 필요 없다.
+- id: ch12-i08
+  rev: 1
+  placement: inline
+  section: 12-8
+  objective: 4
+  type: mcq
+  prompt: 12-8절의 저장형 XSS 실험에서 고친 판이 `<script>`를 무력화한 시점은 언제인가?
+  choices:
+  - 댓글을 데이터에 저장하기 전에 바꿨다
+  - '`<script>`가 든 댓글은 저장을 거절했다'
+  - 게시판 HTML에 댓글을 넣어 내보내는 순간에 바꿨다
+  - curl이 응답을 받으면서 바꿨다
+  answer: 2
+  explanation: '두 판 모두 댓글을 받은 그대로 저장했고, 고친 판은 게시판 HTML에 넣는 순간 html.escape로 바꿨다. 이것이 출력 인코딩이다. 오답 해설: 저장할 때 바꾼 것이 아니므로 첫 보기는 틀렸다. 고친 판은 댓글을 거절하지 않고 ''댓글을 저장했다''로 답했다. curl은 받은 응답을 보여 줄 뿐 바꾸지 않는다.'
+  source:
+    quote: 고친 판은 저장할 때가 아니라 HTML에 넣는 순간에 바꿨다.
+- id: ch12-i09
+  rev: 1
+  placement: inline
+  section: 12-8
+  objective: 4
+  type: blank
+  prompt: '`html.escape(''a<b'')`의 결과 문자열을 적는다(따옴표는 빼고).'
+  answer:
+  - a&lt;b
+  explanation: 'html.escape는 `<`를 `&lt;`로 바꾼다. 그래서 결과는 a&lt;b다. 브라우저는 이것을 태그가 아니라 글자 `<`로 보인다. 흔한 실수: `&gt;`는 `>`를 바꾼 것이고, `&amp;`는 `&`를 바꾼 것이다.'
+  source:
+    quote: Python 문서는 `html.escape(s, quote=True)`가 `&`, `<`, `>`를 바꾸고, `quote`가 참이면 큰따옴표와 작은따옴표도 바꾼다고 적는다.
+- id: ch12-i10
+  rev: 1
+  placement: inline
+  section: 12-9
+  objective: 5
+  type: mcq
+  prompt: 12-9절의 접근 로그만으로 찾을 수 없었던 시도는?
+  choices:
+  - '`/memos`의 SQL 삽입 시도'
+  - 작은따옴표 하나로 일으킨 SQL 오류
+  - '`/lines`의 명령 삽입 시도'
+  - '`/comment`로 저장한 댓글 속 `<script>`'
+  answer: 3
+  explanation: '접근 로그는 요청 줄만 기록하므로 POST 본문으로 들어온 댓글의 `<script>`는 보이지 않았다. 로그에는 ''POST /comment''만 남았다. 오답 해설: SQL 삽입 요청은 `%27`이 든 요청 줄로 남았다. 작은따옴표 하나는 ''SQL 오류'' 줄과 500으로 남았다. 명령 삽입은 `%3b`가 든 요청 줄로 남았다.'
+  source:
+    quote: 접근 로그는 요청 줄만 기록하므로 POST 본문으로 들어온 저장형 XSS는 이 로그로 찾을 수 없다.
+- id: ch12-i11
+  rev: 1
+  placement: inline
+  section: 12-10
+  objective: 4
+  type: ox
+  prompt: 12-8절에서 저장한 댓글은 `docker compose -p ns12 down -v` 뒤에 실험망을 다시 띄워도 게시판에 남아 있다.
+  answer: false
+  explanation: '메모와 댓글은 앱의 메모리에만 있으므로 컨테이너를 지우면 함께 사라진다. 다시 띄우면 게시판은 비어 있다. 오답 해설: 참으로 보면 댓글이 파일이나 볼륨에 저장된다고 본 것인데, 이 앱은 comments 목록과 :memory: 데이터베이스만 쓴다.'
+  source:
+    quote: 메모와 댓글은 앱의 메모리에만 있으므로 컨테이너와 함께 사라진다.
+- id: ch12-e01
+  rev: 1
+  placement: end
+  section: 12-3
+  objective: 1
+  type: blank
+  prompt: SQLite에서 글자 `It's`를 문자열 리터럴로 적으려면 작은따옴표 안에 어떻게 써야 하나? 작은따옴표까지 포함해 적는다.
+  answer:
+  - '''It''''s'''
+  explanation: 'SQLite는 문자열 안의 작은따옴표를 작은따옴표 두 개로 나타낸다. 그래서 ''It''''s''가 4글자 문자열 It''s다. 흔한 실수: ''It\''s''처럼 백슬래시를 쓰면 SQLite는 표준 SQL이 아니라서 지원하지 않는다.'
+  source:
+    quote: SQLite 문서는 문자열 상수를 작은따옴표로 감싸 만들고, 문자열 안의 작은따옴표는 작은따옴표 두 개를 잇달아 써서 나타낸다고 적는다.
+- id: ch12-e02
+  rev: 1
+  placement: end
+  section: 12-4
+  objective: 2
+  type: predict
+  prompt: 출력은?
+  code: 'import sqlite3
+
+    con = sqlite3.connect('':memory:'')
+
+    con.executescript("CREATE TABLE t (name TEXT); INSERT INTO t VALUES (''a''), (''b'');")
+
+    typed = "x'' OR ''1''=''1"
+
+    n1 = len(con.execute(f"SELECT name FROM t WHERE name = ''{typed}''").fetchall())
+
+    n2 = len(con.execute("SELECT name FROM t WHERE name = ?", (typed,)).fetchall())
+
+    print(n1, n2)
+
+    '
+  choices:
+  - 0 0
+  - 2 0
+  - 2 2
+  - 오류가 난다
+  answer: 1
+  explanation: 'f-문자열이 입력을 리터럴 안에 끼워 `WHERE name = ''x'' OR ''1''=''1''`이 되므로 조건이 모든 행에서 참이고 2행이 나온다. 이어서 매개변수화 질의는 같은 글자를 이름 값으로만 비교해 0행이다. 오답 해설: ''0 0''은 첫 질의도 값으로 비교된다고 본 것이다. ''2 2''는 매개변수화 질의도 구조가 바뀐다고 본 것이다. 이 입력은 따옴표 짝이 맞아 문법 오류가 나지 않는다.'
+  source:
+    quote: 입력의 첫 작은따옴표가 개발자가 연 리터럴 `'alice`를 닫았다.
+- id: ch12-e03
+  rev: 1
+  placement: end
+  section: 12-4
+  objective: 2
+  type: ox
+  prompt: OWASP SQL 삽입 예방 치트 시트는 신뢰할 수 없는 값의 작은따옴표를 손으로 두 개로 바꿔 질의를 만드는 방법을 매개변수화 질의와 같은 수준의 방어로 권한다.
+  answer: false
+  explanation: '같은 문서는 신뢰할 수 없는 값을 손으로 이스케이프해 질의를 만들지 말고 매개변수화 질의를 쓰라고 한다. 손으로 하는 처리는 빠뜨리기 쉽기 때문이다. 오답 해설: 참으로 보면 리터럴 규칙(작은따옴표 두 개)을 알면 안전하다고 본 것이다.'
+  source:
+    quote: 같은 문서는 신뢰할 수 없는 값을 손으로 이스케이프해 질의를 만들지 말라고 적는다.
+- id: ch12-e04
+  rev: 1
+  placement: end
+  section: 12-6
+  objective: 2
+  type: mcq
+  prompt: 같은 요청 `owner=alice' OR '1'='1`에 취약한 판은 3행, 고친 판은 '메모 없음'을 돌려줬다. 두 판의 차이는 어디에 있나?
+  choices:
+  - 질의를 문자열로 이어 붙였는지, 자리표시자와 값으로 나눠 넘겼는지
+  - 고친 판의 memos 표에 bob의 메모가 없다
+  - 고친 판에 보낸 요청은 curl이 다르게 인코딩했다
+  - 고친 판은 데이터베이스 계정 권한이 더 적다
+  answer: 0
+  explanation: '두 판의 차이는 /memos 갈래의 한 줄뿐이다. 질의를 f-문자열로 만들었는지, `?`와 튜플로 나눠 넘겼는지가 결과를 갈랐다. 오답 해설: 두 판은 같은 표와 같은 데이터로 시작한다. 입력은 둘 다 curl의 --data-urlencode로 같은 모양으로 보냈다. 데이터베이스 계정 권한은 피해를 줄이는 보조 장치일 뿐, 이 결과를 가른 원인이 아니다.'
+  source:
+    quote: 두 판의 차이는 `/memos` 갈래의 한 줄뿐이다.
+- id: ch12-e05
+  rev: 1
+  placement: end
+  section: 12-7
+  objective: 3
+  type: mcq
+  prompt: '`subprocess.run(["wc", "-l", name])`(셸 없음)과 `subprocess.run(f"wc -l {name}", shell=True)`에 `name = "report.txt; id"`를 넘겼다. 결과를 바르게 짝지은 것은?'
+  choices:
+  - '목록: wc와 id 모두 실행 / 셸: 파일이 없다는 오류'
+  - '목록: 파일이 없다는 오류 / 셸: wc와 id 모두 실행'
+  - 둘 다 wc와 id 모두 실행
+  - 둘 다 파일이 없다는 오류
+  answer: 1
+  explanation: '인자 목록이면 셸이 없으므로 `report.txt; id` 전체가 파일 이름 하나가 되어 wc가 그런 파일이 없다고 한다. shell=True면 셸이 `;`를 명령 경계로 읽어 wc와 id가 모두 실행된다. 12-7절 lab에서 같은 차이를 확인했다. 오답 해설: 첫 보기는 둘을 거꾸로 짝지었다. 셋째 보기는 subprocess가 스스로 셸을 부른다고 오해한 것이고, 넷째 보기는 셸이 `;`를 글자로 본다고 오해한 것이다.'
+  source:
+    quote: 인자 목록으로 실행한 둘째 명령은 `report.txt; id`라는 이름의 파일을 찾다가 없다고 했다.
+- id: ch12-e06
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 4
+  type: predict
+  prompt: 속성 값 안에 입력을 넣는 코드다. 출력은?
+  code: 'import html
+
+    v = ''x" id="y''
+
+    print(f''<a title="{html.escape(v)}">'')
+
+    '
+  choices:
+  - <a title="x" id="y">
+  - <a title="x\" id=\"y">
+  - <a title="x&#x27; id=&#x27;y">
+  - <a title="x&quot; id=&quot;y">
+  answer: 3
+  explanation: 'html.escape의 quote 기본값은 참이므로 큰따옴표가 `&quot;`로 바뀌어 입력 전체가 title 속성의 값으로 남는다. 오답 해설: 첫 보기는 아무것도 바꾸지 않은 결과로, 큰따옴표가 속성을 닫는다. 둘째 보기는 Python 문자열처럼 백슬래시로 이스케이프한다고 본 것인데, HTML은 백슬래시를 이스케이프로 쓰지 않는다. 셋째 보기는 큰따옴표를 작은따옴표 엔티티로 잘못 바꿨다.'
+  source:
+    quote: 다섯째 줄처럼 따옴표까지 바꾸면 입력 전체가 `value`의 값으로 남는다.
+- id: ch12-e07
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 4
+  type: ox
+  prompt: OWASP XSS 예방 치트 시트에 따르면 HTML 엔티티 인코딩만 해 두면 JavaScript 코드 안이나 URL 안에 넣는 값도 안전하다.
+  answer: false
+  explanation: '치트 시트는 알맞은 보호가 값이 쓰이는 자리에 따라 다르고, HTML 인코딩만으로는 JavaScript, CSS, URL 안의 값을 지키지 못한다고 한다. 오답 해설: 참으로 보면 html.escape 하나로 모든 자리를 지킨다고 본 것이다.'
+  source:
+    quote: 같은 치트 시트는 알맞은 보호가 값이 쓰이는 자리에 따라 다르고, HTML 인코딩만으로는 JavaScript, CSS, URL 안의 값을 지키지 못한다고 적는다.
+- id: ch12-e08
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 4
+  type: mcq
+  prompt: 검색어를 받아 같은 응답에 '○○ 검색 결과 0건'으로 되돌려 보이는 /search 기능의 문제는 어느 종류인가?
+  choices:
+  - 반사형 XSS
+  - 저장형 XSS
+  - 명령 삽입
+  - SQL 삽입
+  answer: 0
+  explanation: '요청에 담긴 입력이 같은 요청의 응답에 바로 되돌아오므로 반사형 XSS다. 오답 해설: 저장형은 서버에 저장되었다가 다른 사용자에게 보이는 경우로 /comment와 /board의 문제다. 명령 삽입은 셸, SQL 삽입은 데이터베이스가 해석기인데 /search의 입력은 HTML로만 들어간다.'
+  source:
+    quote: 요청에 담긴 입력이 같은 요청의 응답에 바로 되돌아오면 **반사형 XSS**(reflected XSS)다.
+- id: ch12-e09
+  rev: 1
+  placement: end
+  section: 12-9
+  objective: 5
+  type: mcq
+  prompt: 접근 로그에서 작은따옴표를 찾는 검사기를 만든다. 요청 줄의 `%27`을 놓치지 않으려면 어떻게 해야 하나?
+  choices:
+  - 상태 코드가 500인 줄만 검사한다
+  - '`POST` 요청만 검사한다'
+  - 질의 문자열의 퍼센트 인코딩을 먼저 풀고 찾는다
+  - 대소문자를 무시하고 찾는다
+  answer: 2
+  explanation: '로그에는 요청 줄이 퍼센트 인코딩된 모양으로 남으므로, parse_qsl 같은 함수로 인코딩을 먼저 풀어 원래 값으로 바꾼 뒤 찾는다. 오답 해설: 상태 코드 500만 보면 삽입이 성공한 200 요청을 놓친다. ''POST''만 보면 GET 요청의 삽입을 놓친다. 대소문자 무시는 `%27`과 `''`의 차이를 없애지 못한다.'
+  source:
+    quote: 풀지 않고 `'`를 찾으면 `%27`로 적힌 시도를 모두 놓친다.
+- id: ch12-e10
+  rev: 1
+  placement: end
+  section: 12-9
+  objective: 5
+  type: ox
+  prompt: 12-9절의 의심 문자 검사기는 정상 사용자 `O'Brien`의 요청을 의심 요청으로 잘못 골랐다.
+  answer: true
+  explanation: '검사기는 작은따옴표가 든 값을 모두 골랐으므로 정상 이름 O''Brien도 의심 요청으로 나왔다. 알려진 모양과 맞춰 보는 방식은 정상 요청을 공격으로 잘못 잡기도 한다. 그래서 탐지는 방어를 대신하지 못한다. 오답 해설: 거짓으로 보면 검사기가 이름과 공격을 구별할 수 있다고 본 것이다.'
+  source:
+    quote: 그러나 마지막 줄의 정상 이름 `O'Brien`도 골랐다.
+- id: ch12-e11
+  rev: 1
+  placement: end
+  section: 12-2
+  objective: 1
+  type: mcq
+  prompt: OWASP는 입력 검사가 삽입에 대한 완전한 방어가 아니라고 한다. 이 장에서 든 이유는?
+  choices:
+  - 입력 검사는 서버를 느리게 만들기 때문이다
+  - 정상 입력에도 작은따옴표 같은 특수 문자가 들어가야 하는 경우가 많기 때문이다
+  - 입력 검사는 브라우저에서만 할 수 있기 때문이다
+  - 매개변수화 질의와 함께 쓰면 오류가 나기 때문이다
+  answer: 1
+  explanation: '많은 애플리케이션이 작은따옴표 같은 특수 문자를 정상 입력으로 받아야 하므로, 특수 문자를 모두 거절할 수 없다. O''Brien이 그 예다. 오답 해설: 입력 검사가 느리다거나 브라우저에서만 된다는 설명은 이 장에 없다. 매개변수화 질의가 입력 검사와 충돌한다는 근거도 없다. 실제로 고친 판은 둘을 함께 쓴다(허용 목록과 매개변수화).'
+  source:
+    quote: 많은 애플리케이션이 작은따옴표 같은 특수 문자를 정상 입력으로 받아야 하기 때문이다.

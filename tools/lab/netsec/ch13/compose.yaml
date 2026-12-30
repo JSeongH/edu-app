@@ -1,0 +1,45 @@
+name: ns13
+x-app: &app
+  image: netsec-lab:1
+  volumes:
+    - ./app.py:/lab/app.py:ro
+  command: ["python3", "-u", "/lab/app.py"]
+services:
+  vuln:
+    <<: *app
+    environment:
+      SAFE: "0"
+    networks:
+      lab:
+        ipv4_address: 10.77.13.2
+    mac_address: "02:42:0a:4d:0d:02"
+  safe:
+    <<: *app
+    environment:
+      SAFE: "1"
+    networks:
+      lab:
+        ipv4_address: 10.77.13.3
+    mac_address: "02:42:0a:4d:0d:03"
+  alice:
+    image: netsec-lab:1
+    networks:
+      lab:
+        ipv4_address: 10.77.13.4
+    mac_address: "02:42:0a:4d:0d:04"
+  mallory:
+    image: netsec-lab:1
+    volumes:
+      - ./evil:/lab/evil:ro
+    command: ["python3", "-m", "http.server", "8000", "--directory", "/lab/evil"]
+    networks:
+      lab:
+        ipv4_address: 10.77.13.5
+    mac_address: "02:42:0a:4d:0d:05"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.13.0/28
+          gateway: 10.77.13.1

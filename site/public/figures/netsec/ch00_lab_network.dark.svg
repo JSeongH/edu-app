@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">0장 실험망 구성: 바깥은 끊기고 게이트웨이에는 닿는다</title>
+  <desc id="desc">내 PC 안에 internal 실험망 ns00_lab(10.77.0.0/28)이 있다. 실험망에는 alpha(10.77.0.2, MAC 02:00:0a:4d:00:02)와 beta(10.77.0.3, MAC 02:00:0a:4d:00:03)가 붙어 있고 둘은 서로 닿는다. 실험망과 내 PC 사이의 게이트웨이 10.77.0.1은 내 PC의 주소다. 게이트웨이 주소에서 듣는 18000번 서버에는 닿고, 127.0.0.1에서만 듣는 18001번 서버에는 닿지 않는다. 실험망에서 인터넷(8.8.8.8)으로 가는 길은 기본 경로가 없어 끊겨 있다.</desc>
+  <rect width="680" height="420" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="18" font-weight="700">실험망 ns00_lab: 바깥은 끊기고, 게이트웨이에는 닿는다</text>
+
+    <rect x="24" y="52" width="472" height="348" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="76" font-size="14" font-weight="700">내 PC (WSL Ubuntu, Docker Engine)</text>
+
+    <rect x="40" y="90" width="440" height="150" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="56" y="112" font-size="13" font-weight="700">실험망 ns00_lab · internal: true</text>
+    <text x="56" y="130" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.0.0/28 (10.77.0.0 ~ 10.77.0.15)</text>
+    <rect x="60" y="146" width="160" height="72" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="140" y="170" text-anchor="middle" font-size="14" font-weight="700">alpha</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+      <text x="140" y="188" text-anchor="middle">10.77.0.2</text>
+      <text x="140" y="205" text-anchor="middle">02:00:0a:4d:00:02</text>
+    </g>
+    <rect x="300" y="146" width="160" height="72" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="380" y="170" text-anchor="middle" font-size="14" font-weight="700">beta</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+      <text x="380" y="188" text-anchor="middle">10.77.0.3</text>
+      <text x="380" y="205" text-anchor="middle">02:00:0a:4d:00:03</text>
+    </g>
+    <path d="M222 182 H296" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M298 182 l-10 -6 v12 z" fill="#68d391"/>
+    <path d="M220 182 l10 -6 v12 z" fill="#68d391"/>
+    <text x="260" y="174" text-anchor="middle" font-size="12" fill="#68d391" font-weight="700">닿음</text>
+
+    <rect x="160" y="262" width="200" height="40" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="260" y="280" text-anchor="middle" font-size="12" font-weight="700">게이트웨이 = 내 PC의 주소</text>
+    <text x="260" y="295" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.0.1</text>
+    <path d="M260 240 V258" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+    <rect x="40" y="326" width="200" height="56" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="140" y="348" text-anchor="middle" font-size="12" font-weight="700">서버 :18000</text>
+    <text x="140" y="366" text-anchor="middle" font-size="12">10.77.0.1에서 들음 → 닿음</text>
+    <rect x="280" y="326" width="200" height="56" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="380" y="348" text-anchor="middle" font-size="12" font-weight="700">서버 :18001</text>
+    <text x="380" y="366" text-anchor="middle" font-size="12">127.0.0.1에서만 들음 → 안 닿음</text>
+    <path d="M220 302 L160 322" fill="none" stroke="#68d391" stroke-width="2"/>
+    <path d="M300 302 L360 322" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <rect x="524" y="140" width="132" height="84" rx="10" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="590" y="172" text-anchor="middle" font-size="14" font-weight="700">인터넷</text>
+    <text x="590" y="192" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">8.8.8.8</text>
+    <text x="590" y="210" text-anchor="middle" font-size="11" fill="#a0aec0">example.com</text>
+    <path d="M482 182 H520" fill="none" stroke="#fc8181" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <path d="M492 172 l18 20 M510 172 l-18 20" fill="none" stroke="#fc8181" stroke-width="3"/>
+    <text x="590" y="252" text-anchor="middle" font-size="12" fill="#fc8181" font-weight="700">기본 경로 없음</text>
+    <text x="590" y="270" text-anchor="middle" font-size="11" fill="#fc8181">Network is unreachable</text>
+
+    <text x="524" y="320" font-size="12" font-weight="700">스캔 대상 규칙</text>
+    <text x="524" y="340" font-size="11">컨테이너 이름·IP를</text>
+    <text x="524" y="356" font-size="11">하나씩 적는다.</text>
+    <text x="524" y="372" font-size="11" fill="#fc8181">게이트웨이는 넣지 않는다.</text>
+  </g>
+</svg>
