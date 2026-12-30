@@ -52,23 +52,62 @@ export const findQuestion = index.find;
 // 기록 키 → 현재 판(rev)
 export const currentRevs = () => new Map(allQuestions.map((q) => [q.key, q.rev]));
 
-// 빈칸: 앞뒤 공백, 대소문자, 따옴표 종류만 같게 본다
-export function normalizeBlank(s: string): string {
-	return s.trim().toLowerCase().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"');
+// 빈칸 채점: 뜻이 같은 표기만 같게 본다. 코드 이름·리터럴·명령은 대소문자와 안쪽 공백을 그대로 비교한다.
+const plainQuotes = (s: string) => s.trim().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"');
+const HANGUL = /[가-힣]/;
+
+// AI·JS: 용어(허용 답에 한글이 있다: 에피소드/episode)와 수(1e-2, 2GB)만 대소문자를 접는다. None, JSON.parse 같은 코드는 접지 않는다.
+const foldsCase = (answers: string[]) => answers.some((a) => HANGUL.test(a) || /^[-−.]?\d/.test(a));
+
+// 자료구조: 제곱 표기(²)를 같게 본다. 빅오 식과 한글 용어는 띄어쓰기를 무시하고,
+// 코드는 연산자 둘레의 공백만 지운다(low==high는 맞고 N U L L은 틀리다).
+function normalizeDsa(s: string, loose: boolean): string {
+	const text = s.trim().replace(/²/g, '^2');
+	if (loose) return text.replace(/\s+/g, '');
+	return text.replace(/\s+/g, ' ').replace(/ (?=[^\p{L}\p{N}_])|(?<=[^\p{L}\p{N}_]) /gu, '');
 }
 
-// 자료구조 빈칸: 식의 띄어쓰기와 제곱 표기(²)만 같게 본다. C 이름이 있어 대소문자는 구분한다.
-const normalizeDsa = (s: string) => s.replace(/\s+/g, '').replace(/²/g, '^2');
+// 터미널·Linux·Docker: 따옴표 밖의 이어진 공백과 파이프 둘레의 공백은 셸에서 뜻이 같다. 따옴표 안은 그대로 둔다.
+const normalizeCommand = (s: string) =>
+	plainQuotes(s).replace(/"[^"]*"|'[^']*'|\s*\|+\s*|\s+/g, (m) => (/^["']/.test(m) ? m : m.includes('|') ? ` ${m.trim()} ` : ' '));
 
-// 터미널 빈칸: 이어진 공백은 셸에서 하나와 같으므로 하나로 본다. 명령은 대소문자를 구분한다.
-const normalizeCommand = (s: string) => s.trim().replace(/\s+/g, ' ').replace(/[‘’`]/g, "'").replace(/[“”]/g, '"');
+// Dockerfile의 exec 형식(CMD ["a", "b"])은 JSON 배열이라 원소와 순서로 비교한다.
+function normalizeDocker(s: string): string {
+	const exec = /^(\S+)\s+(\[[^]*\])$/.exec(plainQuotes(s));
+	if (exec) {
+		try {
+			return `${exec[1]} ${JSON.stringify(JSON.parse(exec[2]))}`;
+		} catch {
+			// JSON이 아니면 셸 명령처럼 비교한다
+		}
+	}
+	return normalizeCommand(s);
+}
+
+function blankNormalizer(subject: string, answers: string[]): (s: string) => string {
+	switch (subject) {
+		case 'dsa': {
+			const loose = answers.some((a) => HANGUL.test(a) || /^O\(/.test(a));
+			return (s) => normalizeDsa(s, loose);
+		}
+		case 'docker':
+			return normalizeDocker;
+		case 'terminal-git':
+		case 'linux':
+			return normalizeCommand;
+		case 'c':
+		case 'claude':
+			return plainQuotes;
+		default:
+			return foldsCase(answers) ? (s) => plainQuotes(s).toLowerCase() : plainQuotes;
+	}
+}
 
 export function isCorrect(q: Question, given: number | boolean | string): boolean {
 	if (q.type === 'blank') {
-		const normalize = (text: string) => q.subject === 'dsa' ? normalizeDsa(text) : ['terminal-git', 'linux', 'docker'].includes(q.subject) ? normalizeCommand(text) : q.subject === 'c' || q.subject === 'claude'
-			? text.trim().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
-			: normalizeBlank(text);
-		return (q.answer as string[]).some((answer) => normalize(answer) === normalize(String(given)));
+		const answers = q.answer as string[];
+		const normalize = blankNormalizer(q.subject, answers);
+		return answers.some((answer) => normalize(answer) === normalize(String(given)));
 	}
 	return q.answer === given;
 }

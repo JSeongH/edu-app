@@ -35,12 +35,12 @@
   source:
     quote: "`git add -p README.md`로 변경 조각(hunk)을 하나씩 살펴 스테이징할 수 있다."
 - id: ch06-i04
-  rev: 2
+  rev: 3
   placement: inline
   section: '6-4'
   objective: 3
   type: blank
-  prompt: "스테이징된 변경을 `Add project overview`라는 메시지로 기록하는 명령을 적는다."
+  prompt: "스테이징된 변경을 `Add project overview`라는 메시지로 기록하는 명령을 적는다. 메시지는 띄어쓰기와 대소문자까지 똑같이 쓴다."
   answer: ["git commit -m \"Add project overview\"", "git commit -m 'Add project overview'", "git commit --message \"Add project overview\"", "git commit --message 'Add project overview'", "git commit --message=\"Add project overview\"", "git commit --message='Add project overview'"]
   explanation: "-m 또는 --message 뒤에 따옴표로 묶은 커밋 메시지를 적는다."
   source:

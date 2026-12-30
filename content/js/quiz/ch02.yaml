@@ -282,16 +282,16 @@
   source:
     quote: '`while`은 본문에 들어가기 전에 조건을 확인한다.'
 - id: ch02-e08
-  rev: 1
+  rev: 2
   placement: end
   section: 2-9
   objective: 5
   type: blank
   difficulty: 1
-  prompt: for...of에서 이름 다음에 써서 읽을 문자열과 연결하는 키워드는?
+  prompt: "문자열의 각 값을 순서대로 읽도록 `for (const mark ____ 'ABA')`의 빈칸에 들어갈 키워드를 적는다."
   answer:
   - of
-  explanation: for (const mark of 'ABA')처럼 쓴다.
+  explanation: "`for (const mark of 'ABA')`는 `'A'`, `'B'`, `'A'`를 차례로 `mark`에 담는다. `in`을 쓰면 값이 아니라 위치 번호 `'0'`, `'1'`, `'2'`가 나온다."
   source:
     quote: 문자열에 `for...of`를 쓰면 위치 번호 대신 각 값을 순서대로 읽는다.
 - id: ch02-e09

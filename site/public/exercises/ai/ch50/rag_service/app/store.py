@@ -59,10 +59,11 @@ def open_store(path):
 
 
 def upsert(con, doc_id, version, title, text):
-    row = con.execute("SELECT version FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
-    if row and row[0] >= version:
-        return "그대로"
     with con:                       # 한 트랜잭션: 중간에 실패하면 모두 되돌린다
+        con.execute("BEGIN IMMEDIATE")   # 판을 읽기 전에 쓰기 잠금을 잡아 다른 갱신을 기다리게 한다
+        row = con.execute("SELECT version FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
+        if row and row[0] >= version:
+            return "그대로"
         con.execute("DELETE FROM docs WHERE doc_id = ?", (doc_id,))   # 옛 청크도 함께 지워진다
         con.execute("INSERT INTO docs VALUES (?, ?, ?)", (doc_id, version, title))
         for i, chunk in enumerate(split_chunks(text)):

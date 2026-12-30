@@ -1,6 +1,6 @@
 """50-4~50-6절: 강의 노트 RAG API.
 
-    export RAG_ADMIN_KEY="원하는-긴-임의-문자열"
+    export RAG_ADMIN_KEY="change-this-long-random-key"   # 영문·숫자·-·_로 정한다
     uvicorn app.main:app --port 8000
 """
 import os
@@ -105,7 +105,7 @@ def ask(body: AskIn, con: Con) -> AskOut:
 
 def authorized(given):
     expected = os.environ.get("RAG_ADMIN_KEY", "")
-    return bool(expected) and given is not None and secrets.compare_digest(given, expected)
+    return bool(expected) and given is not None and secrets.compare_digest(given.encode(), expected.encode())
 
 
 @app.put("/documents/{doc_id}")

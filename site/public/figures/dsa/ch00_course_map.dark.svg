@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 460" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 542" role="img" aria-labelledby="title desc">
   <title id="title">자료구조·알고리즘 과정 지도</title>
-  <desc id="desc">00장 과정 안내에서 시작해 01장 실행 비용, 02장 배열 탐색, 03장 동적 배열, 04장 스택, 05장 큐, 06장 연결 리스트, 07장 정렬, 08장 이진 탐색 트리, 09장 해시 테이블, 10장 그래프, 11장 우선순위 큐와 힙, 12장 종합 실습 캠퍼스 최단 경로, 13장 백트래킹, 14장 동적 계획법, 15장 유니온 파인드와 최소 신장 트리 순서로 나아간다. 장마다 작은 입력을 손으로 추적하고, C 프로그램으로 확인한 뒤, 입력이 커질 때의 비용을 살핀다.</desc>
-  <rect width="680" height="460" rx="16" fill="#232a35"/>
+  <desc id="desc">00장 과정 안내에서 시작해 01장 실행 비용, 02장 배열 탐색, 03장 동적 배열, 04장 스택, 05장 큐, 06장 연결 리스트, 07장 정렬, 08장 이진 탐색 트리, 09장 해시 테이블, 10장 그래프, 11장 우선순위 큐와 힙, 12장 종합 실습 캠퍼스 최단 경로, 13장 백트래킹, 14장 동적 계획법, 15장 유니온 파인드와 최소 신장 트리, 16장 탐욕법, 17장 가중치 최단 경로, 18장 매개 변수 탐색, 19장 구현과 시뮬레이션 순서로 나아간다. 장마다 작은 입력을 손으로 추적하고, C 프로그램으로 확인한 뒤, 입력이 커질 때의 비용을 살핀다.</desc>
+  <rect width="680" height="542" rx="16" fill="#232a35"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
-    <text x="18" y="36" font-size="19" font-weight="700">과정 지도: 00장에서 15장까지 차례로</text>
+    <text x="18" y="36" font-size="19" font-weight="700">과정 지도: 00장에서 19장까지 차례로</text>
 
     <!-- 1행 -->
     <rect x="16" y="56" width="150" height="62" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
@@ -61,6 +61,20 @@
     <text x="589" y="324" text-anchor="middle" font-size="15" fill="#a0aec0">15장 · MST</text>
     <text x="589" y="348" text-anchor="middle" font-size="16">유니온 파인드</text>
 
+    <!-- 5행 -->
+    <rect x="16" y="384" width="150" height="62" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="91" y="406" text-anchor="middle" font-size="15" fill="#a0aec0">16장</text>
+    <text x="91" y="430" text-anchor="middle" font-size="16">탐욕법</text>
+    <rect x="182" y="384" width="150" height="62" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="257" y="406" text-anchor="middle" font-size="15" fill="#a0aec0">17장</text>
+    <text x="257" y="430" text-anchor="middle" font-size="16">가중치 최단 경로</text>
+    <rect x="348" y="384" width="150" height="62" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="423" y="406" text-anchor="middle" font-size="15" fill="#a0aec0">18장</text>
+    <text x="423" y="430" text-anchor="middle" font-size="16">매개 변수 탐색</text>
+    <rect x="514" y="384" width="150" height="62" rx="10" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="589" y="406" text-anchor="middle" font-size="15" fill="#a0aec0">19장</text>
+    <text x="589" y="430" text-anchor="middle" font-size="16">구현·시뮬레이션</text>
+
     <!-- 행 안 화살표 -->
     <g fill="#a0aec0" stroke="#a0aec0" stroke-width="2">
       <path d="M167 87 H174" fill="none"/><path d="M182 87 l-8 -5 v10 z" stroke="none"/>
@@ -75,21 +89,25 @@
       <path d="M167 333 H174" fill="none"/><path d="M182 333 l-8 -5 v10 z" stroke="none"/>
       <path d="M333 333 H340" fill="none"/><path d="M348 333 l-8 -5 v10 z" stroke="none"/>
       <path d="M499 333 H506" fill="none"/><path d="M514 333 l-8 -5 v10 z" stroke="none"/>
+      <path d="M167 415 H174" fill="none"/><path d="M182 415 l-8 -5 v10 z" stroke="none"/>
+      <path d="M333 415 H340" fill="none"/><path d="M348 415 l-8 -5 v10 z" stroke="none"/>
+      <path d="M499 415 H506" fill="none"/><path d="M514 415 l-8 -5 v10 z" stroke="none"/>
       <!-- 다음 행으로 -->
+      <path d="M589 365 V374 H91 V376" fill="none"/><path d="M91 383 l-5 -8 h10 z" stroke="none"/>
       <path d="M589 119 V128 H91 V130" fill="none"/><path d="M91 137 l-5 -8 h10 z" stroke="none"/>
       <path d="M589 201 V210 H91 V212" fill="none"/><path d="M91 219 l-5 -8 h10 z" stroke="none"/>
       <path d="M589 283 V292 H91 V294" fill="none"/><path d="M91 301 l-5 -8 h10 z" stroke="none"/>
     </g>
 
     <!-- 장마다 같은 흐름 -->
-    <text x="18" y="398" font-size="16" font-weight="700">장마다 같은 순서로 익힌다</text>
-    <rect x="16" y="410" width="214" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
-    <text x="123" y="433" text-anchor="middle" font-size="15">① 작은 입력을 손으로 추적</text>
-    <rect x="246" y="410" width="180" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
-    <text x="336" y="433" text-anchor="middle" font-size="15">② C 프로그램으로 확인</text>
-    <rect x="442" y="410" width="222" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
-    <text x="553" y="433" text-anchor="middle" font-size="15">③ 입력이 커질 때 비용 보기</text>
-    <path d="M231 428 H236" fill="none" stroke="#68d391" stroke-width="2"/><path d="M245 428 l-9 -5 v10 z" fill="#68d391"/>
-    <path d="M427 428 H432" fill="none" stroke="#68d391" stroke-width="2"/><path d="M441 428 l-9 -5 v10 z" fill="#68d391"/>
+    <text x="18" y="480" font-size="16" font-weight="700">장마다 같은 순서로 익힌다</text>
+    <rect x="16" y="492" width="214" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="123" y="515" text-anchor="middle" font-size="15">① 작은 입력을 손으로 추적</text>
+    <rect x="246" y="492" width="180" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="336" y="515" text-anchor="middle" font-size="15">② C 프로그램으로 확인</text>
+    <rect x="442" y="492" width="222" height="36" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="553" y="515" text-anchor="middle" font-size="15">③ 입력이 커질 때 비용 보기</text>
+    <path d="M231 510 H236" fill="none" stroke="#68d391" stroke-width="2"/><path d="M245 510 l-9 -5 v10 z" fill="#68d391"/>
+    <path d="M427 510 H432" fill="none" stroke="#68d391" stroke-width="2"/><path d="M441 510 l-9 -5 v10 z" fill="#68d391"/>
   </g>
 </svg>

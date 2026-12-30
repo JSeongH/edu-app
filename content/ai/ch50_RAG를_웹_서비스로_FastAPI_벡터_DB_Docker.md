@@ -32,7 +32,7 @@ prerequisites: [17, 37, 38, 47, 49]
 
 ![질문 요청은 입력 검사, 검색, 점수 문턱을 지나 답이나 모른다는 응답이 되고, 문서 갱신 요청은 관리 키를 거쳐 SQLite 색인을 고친다. 전체는 Docker 컨테이너 안에서 돌고 색인과 키는 밖에서 넘긴다](/figures/ai/ch50_rag_service.svg)
 
-**그림 설명.** 이 장에서 만들 서비스의 핵심 그림이다. 위 줄은 질문 요청 `POST /ask`가 입력 검사(빈 질문은 422)와 검색을 거쳐, 가장 높은 점수가 0.15 이상이면 근거 번호가 붙은 답(answered)이 되고 아니면 모른다는 응답(no_evidence)이 되는 흐름이다. 아래 줄은 문서 갱신 요청 `PUT /documents`가 관리 키(없으면 401)를 거쳐 판 번호로 SQLite 색인을 고치는 흐름이다. 점선 테두리는 50-8절의 Docker 컨테이너이고, 색인 파일은 볼륨에, 관리 키는 환경 변수로 컨테이너 밖에서 넘긴다. 50-3~50-8절이 이 그림의 상자를 하나씩 만든다.
+**그림 설명.** 이 장에서 만들 서비스의 핵심 그림이다. 위 줄은 질문 요청 `POST /ask`가 입력 검사(빈 질문은 422)와 검색을 거쳐, 가장 높은 점수가 0.15 이상이면 근거 번호가 붙은 답(answered)이 되고 아니면 모른다는 응답(no_evidence)이 되는 흐름이다. 아래 줄은 문서 갱신 요청 `PUT /documents/{doc_id}`가 관리 키(없으면 401)를 거쳐 판 번호로 SQLite 색인을 고치는 흐름이다. 점선 테두리는 50-8절의 Docker 컨테이너이고, 색인 파일은 볼륨에, 관리 키는 환경 변수로 컨테이너 밖에서 넘긴다. 50-3~50-8절이 이 그림의 상자를 하나씩 만든다.
 
 ## 50-1. 이 장의 목표와 완료 기준
 
@@ -169,10 +169,11 @@ def open_store(path):
     return con
 
 def upsert(con, doc_id, version, title, text):
-    row = con.execute("SELECT version FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
-    if row and row[0] >= version:
-        return "그대로"
     with con:                       # 한 트랜잭션: 중간에 실패하면 모두 되돌린다
+        con.execute("BEGIN IMMEDIATE")   # 판을 읽기 전에 쓰기 잠금을 잡아 다른 갱신을 기다리게 한다
+        row = con.execute("SELECT version FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
+        if row and row[0] >= version:
+            return "그대로"
         con.execute("DELETE FROM docs WHERE doc_id = ?", (doc_id,))   # 옛 청크도 함께 지워진다
         con.execute("INSERT INTO docs VALUES (?, ?, ?)", (doc_id, version, title))
         for i, chunk in enumerate(split_chunks(text)):
@@ -195,6 +196,8 @@ print(con.execute("SELECT COUNT(*) FROM chunks").fetchone()[0])
 **upsert**는 있으면 고치고(update) 없으면 넣는다(insert)는 뜻이다. 같은 판을 다시 넣으면 “그대로”를 돌려주고 아무것도 하지 않는다. 문서를 관리하는 쪽이 같은 요청을 두 번 보내도 결과가 같다. 이렇게 몇 번을 보내도 한 번 보낸 것과 결과가 같은 성질을 **멱등성**(idempotency)이라고 한다. 네트워크가 끊겨 응답을 못 받은 쪽은 같은 요청을 다시 보내기 마련이므로, 바꾸는 API는 멱등이면 안전하다.
 
 새 판이 들어오면 옛 청크를 모두 지우고 새로 나눈다. 17-15절에서 말한 대로 청크 수가 바뀔 수 있으므로 청크를 하나씩 맞춰 고치지 않는다. 지우기와 넣기를 `with con:` 한 블록에 묶은 것도 중요하다. 이 블록을 **트랜잭션**(transaction)이라고 한다. 중간에 예외가 나면 블록 안의 변경을 모두 되돌린다. 묶지 않으면 옛 청크는 지웠는데 새 청크는 반만 들어간 상태를 다른 요청이 읽을 수 있다.
+
+저장된 판을 읽고 비교하는 일도 같은 블록에 넣었다. 블록 밖에서 읽으면 두 갱신이 겹칠 때 틈이 생긴다. 판 1이 저장된 상태에서 판 2 요청이 “저장된 판은 1”이라고 읽은 직후에 판 3 요청이 먼저 저장을 마쳤다고 하자. 판 2 요청은 이미 비교를 끝냈으므로 판 3을 지우고 판 2를 넣는다. `BEGIN IMMEDIATE`는 판을 읽기 전에 쓰기 잠금부터 잡는다. 다른 갱신은 앞의 갱신이 끝날 때까지 기다렸다가 바뀐 판을 읽는다. 파이썬의 `sqlite3`는 기본으로 5초까지 기다리고, 그래도 잠겨 있으면 오류를 낸다.
 
 meta 표는 17-15절의 경고를 코드로 지킨다. 임베딩 방식을 바꾼 프로그램이 옛 색인 파일을 열면 질문 벡터와 청크 벡터가 서로 다른 공간에 놓인다. 오류 없이 엉뚱한 결과만 나오므로 알아차리기 어렵다. open_store는 이때 아예 시작하지 않는다.
 
@@ -420,7 +423,7 @@ API 키는 코드에 쓰지 않는다. 서버를 띄우는 셸에서 **환경 �
 ```python
 def authorized(given):
     expected = os.environ.get("RAG_ADMIN_KEY", "")
-    return bool(expected) and given is not None and secrets.compare_digest(given, expected)
+    return bool(expected) and given is not None and secrets.compare_digest(given.encode(), expected.encode())
 
 @app.put("/documents/{doc_id}")
 def put_document(doc_id: str, body: DocIn, con: Con,
@@ -455,11 +458,11 @@ print([r[0] for r in con.execute("SELECT chunk_id FROM chunks WHERE doc_id = 'ov
 
 세 가지를 짚어 두자.
 
-- **키를 비교할 때는 `secrets.compare_digest`를 쓴다.** `==`는 앞 글자부터 비교하다 다른 글자를 만나면 바로 멈추므로, 응답 시간을 아주 정밀하게 재면 몇 번째 글자까지 맞혔는지 짐작할 여지가 생긴다. compare_digest는 이 차이를 줄이도록 만든 비교 함수다.
+- **키를 비교할 때는 `secrets.compare_digest`를 쓴다.** `==`는 앞 글자부터 비교하다 다른 글자를 만나면 바로 멈추므로, 응답 시간을 아주 정밀하게 재면 몇 번째 글자까지 맞혔는지 짐작할 여지가 생긴다. compare_digest는 이 차이를 줄이도록 만든 비교 함수다. 문자열을 그대로 넘기면 영문·숫자 같은 ASCII 글자만 받고 다른 글자가 있으면 오류를 내므로, `encode()`로 바이트로 바꿔 넘긴다. 이상한 글자가 든 키를 받아도 500 오류가 아니라 401로 끝난다.
 - **키가 설정되지 않았으면 아무도 통과하지 못한다.** `expected`가 빈 문자열이면 False를 돌려준다. 키를 정하지 않고 서버를 띄운 실수가 “누구나 고칠 수 있는 서버”로 이어지지 않는다.
 - **읽기와 쓰기를 나눈다.** /ask와 /search는 키 없이 열어 두고 /documents만 막았다. 실제 서비스라면 읽기에도 사용자 인증과 요청 한도를 둔다. 공개 서비스는 누군가 질문을 쏟아부어 비용을 쓰게 만들 수 있기 때문이다(47-13절).
 
-판 번호를 낮춰 보내면 어떻게 될까? upsert는 저장된 판보다 크지 않으면 “그대로”를 돌려준다. 늦게 도착한 옛 판이 새 판을 덮어쓰지 못한다. 46장의 데이터 버전처럼, 어떤 판이 들어 있는지는 docs 표 한 곳에서 확인한다.
+판 번호를 낮춰 보내면 어떻게 될까? upsert는 저장된 판보다 크지 않으면 “그대로”를 돌려준다. 늦게 도착한 옛 판이 새 판을 덮어쓰지 못한다. 두 요청이 거의 동시에 와도 50-3절의 쓰기 잠금이 한 번에 하나씩 비교하게 한다. 46장의 데이터 버전처럼, 어떤 판이 들어 있는지는 docs 표 한 곳에서 확인한다.
 
 ::quiz{id="ch50-i07"}
 
@@ -573,7 +576,7 @@ Docker 없이 먼저 실행해 보자. 프로젝트 폴더에서 아래처럼 �
 
 ```bash
 pip install -r requirements.txt
-export RAG_ADMIN_KEY="원하는-긴-임의-문자열"    # Windows Git Bash에서도 같다
+export RAG_ADMIN_KEY="change-this-long-random-key"    # Windows Git Bash에서도 같다
 uvicorn app.main:app --port 8000
 
 # 다른 터미널 창에서
@@ -582,7 +585,7 @@ curl -s -X POST http://127.0.0.1:8000/ask -H "Content-Type: application/json" \
   -d '{"question": "검증 손실이 올라가면?"}'
 ```
 
-서버가 이 터미널을 차지하므로 요청은 새 창에서 보낸다. 서버를 뒤에서 띄우거나 포트를 차지한 프로세스를 찾는 방법은 [터미널과 Git 12장](/terminal-git/ch12/)에 있다. 처음 켠 서버는 색인이 비어 있다. 프로젝트의 tests/test_api.py에 있는 문서 네 편을 PUT으로 넣거나, `pytest`로 시험을 돌린다. 시험은 임시 폴더에 따로 색인을 만들어 쓰므로 실행 중인 서버의 색인을 건드리지 않는다.
+서버가 이 터미널을 차지하므로 요청은 새 창에서 보낸다. 서버를 뒤에서 띄우거나 포트를 차지한 프로세스를 찾는 방법은 [터미널과 Git 12장](/terminal-git/ch12/)에 있다. 관리 키는 HTTP 머리글로 보내므로 영문, 숫자, `-`, `_`로만 정한다. `python -c "import secrets; print(secrets.token_urlsafe(32))"`를 실행하면 이런 글자로 된 임의의 키를 얻는다. 처음 켠 서버는 색인이 비어 있다. 프로젝트의 tests/test_api.py에 있는 문서 네 편을 PUT으로 넣거나, 프로젝트 폴더에서 `python -m pytest`로 시험을 돌린다. `pytest`만 입력하면 현재 폴더가 파이썬의 모듈 검색 경로에 들어가지 않아 `No module named 'app'` 오류가 난다. 시험은 임시 폴더에 따로 색인을 만들어 쓰므로 실행 중인 서버의 색인을 건드리지 않는다.
 
 Dockerfile은 이미지를 만드는 순서를 위에서부터 적는다.
 
@@ -633,7 +636,7 @@ volumes:
 - `restart: unless-stopped`는 서버가 죽으면 다시 켠다. 직접 멈춘 경우는 제외한다.
 
 ```bash
-export RAG_ADMIN_KEY="원하는-긴-임의-문자열"
+export RAG_ADMIN_KEY="change-this-long-random-key"
 docker compose up --build -d        # 이미지를 만들고 뒤에서 실행한다
 docker compose ps                   # 상태 확인
 docker compose logs -f api          # 요청 기록 보기(Ctrl+C로 보기만 멈춘다)

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 502" role="img" aria-labelledby="title desc">
   <title id="title">터미널과 Git 과정 지도</title>
-  <desc id="desc">0장 환경 확인에서 시작해 1장 경로, 2장 파일과 폴더, 3장 읽기와 찾기, 4장 파이프까지 셸 명령을 익힌다. 이어서 5장 변경 상태, 6장 비교와 커밋, 7장 되돌리기, 8장 브랜치와 병합, 9장 원격과 협업으로 Git을 익힌다. 10장 종합 실습에서 위치 확인, 상태 확인, 수정, 비교, 선택, 커밋, 병합, 공유 전 점검을 한 번에 이어 한다.</desc>
-  <rect width="680" height="392" rx="16" fill="#f7fafc"/>
+  <desc id="desc">0장 환경 확인에서 시작해 1장 경로, 2장 파일과 폴더, 3장 읽기와 찾기, 4장 파이프까지 셸 명령을 익힌다. 이어서 5장 변경 상태, 6장 비교와 커밋, 7장 되돌리기, 8장 브랜치와 병합, 9장 원격과 협업으로 Git을 익힌다. 10장 종합 실습에서 위치 확인, 상태 확인, 수정, 비교, 선택, 커밋, 병합, 공유 전 점검을 한 번에 이어 한다. 이어서 11장 환경 변수와 PATH, 12장 프로세스와 포트, 13장 ssh로 원격 서버 쓰기를 익힌다.</desc>
+  <rect width="680" height="502" rx="16" fill="#f7fafc"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
-    <text x="22" y="38" font-size="19" font-weight="700">과정 지도: 0장부터 10장까지</text>
+    <text x="22" y="38" font-size="19" font-weight="700">과정 지도: 0장부터 13장까지</text>
 
     <text x="22" y="72" font-size="15" fill="#718096">셸 명령: 현재 위치를 확인하고 파일과 명령 결과를 다룬다</text>
     <rect x="22" y="84" width="112" height="64" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
@@ -55,5 +55,20 @@
     <rect x="22" y="304" width="636" height="70" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
     <text x="340" y="331" text-anchor="middle" font-size="17" font-weight="700">10장 종합 실습</text>
     <text x="340" y="358" text-anchor="middle" font-size="15">위치 확인 → 상태 확인 → 수정 → 비교 → 선택 → 커밋 → 병합 → 공유 전 점검</text>
+
+    <text x="22" y="402" font-size="15" fill="#718096">서버와 원격: 설정을 넘기고, 서버를 띄우고, 다른 컴퓨터에 접속한다</text>
+    <rect x="22" y="414" width="198" height="64" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="121" y="439" text-anchor="middle" font-size="16" font-weight="700">11장</text>
+    <text x="121" y="464" text-anchor="middle" font-size="16">환경 변수와 PATH</text>
+    <rect x="241" y="414" width="198" height="64" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="340" y="439" text-anchor="middle" font-size="16" font-weight="700">12장</text>
+    <text x="340" y="464" text-anchor="middle" font-size="16">프로세스와 포트</text>
+    <rect x="460" y="414" width="198" height="64" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="559" y="439" text-anchor="middle" font-size="16" font-weight="700">13장</text>
+    <text x="559" y="464" text-anchor="middle" font-size="16">ssh 원격 서버</text>
+    <g fill="#718096" stroke="#718096" stroke-width="2">
+      <path d="M222 446 H231" fill="none"/><path d="M239 446 l-8 -5 v10 z" stroke="none"/>
+      <path d="M441 446 H450" fill="none"/><path d="M458 446 l-8 -5 v10 z" stroke="none"/>
+    </g>
   </g>
 </svg>

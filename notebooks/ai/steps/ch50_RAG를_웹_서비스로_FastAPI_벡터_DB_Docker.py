@@ -83,12 +83,13 @@ v = np.frombuffer(rows[0][3], dtype=np.float32)
 assert v.shape == (512,) and abs(float(np.linalg.norm(v)) - 1) < 1e-5
 assert np.allclose(v, embed("교차 검증 " + rows[0][2]))""")
 
-task("2. 판 번호로 upsert", "저장된 판이 보낸 판보다 작지 않으면 아무것도 하지 않고 \"그대로\"를 돌려준다. 그 밖에는 한 트랜잭션(`with con:`) 안에서 docs의 옛 행을 지우고(청크는 ON DELETE CASCADE로 함께 지워진다) 새 행과 chunk_rows의 행을 넣는다. 처음 넣었으면 \"추가\", 바꿨으면 \"갱신\"을 돌려준다.",
+task("2. 판 번호로 upsert", "한 트랜잭션(`with con:`) 안에서 먼저 `BEGIN IMMEDIATE`로 쓰기 잠금을 잡고 저장된 판을 읽는다. 저장된 판이 보낸 판보다 작지 않으면 아무것도 하지 않고 \"그대로\"를 돌려준다. 그 밖에는 docs의 옛 행을 지우고(청크는 ON DELETE CASCADE로 함께 지워진다) 새 행과 chunk_rows의 행을 넣는다. 처음 넣었으면 \"추가\", 바꿨으면 \"갱신\"을 돌려준다.",
      "def upsert(con, doc_id, version, title, text):",
-     """    row = con.execute("SELECT version FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
-    if row and row[0] >= version:
-        return "그대로"
-    with con:
+     """    with con:
+        con.execute("BEGIN IMMEDIATE")
+        row = con.execute("SELECT version FROM docs WHERE doc_id = ?", (doc_id,)).fetchone()
+        if row and row[0] >= version:
+            return "그대로"
         con.execute("DELETE FROM docs WHERE doc_id = ?", (doc_id,))
         con.execute("INSERT INTO docs VALUES (?, ?, ?)", (doc_id, version, title))
         con.executemany("INSERT INTO chunks VALUES (?, ?, ?, ?)", chunk_rows(doc_id, title, text))
@@ -194,10 +195,10 @@ assert ok["status"] == "answered" and ok["answer"].endswith("[overfit#0]") and "
 assert no == {"status": "no_evidence", "answer": "강의 노트에서 근거를 찾지 못했다.", "sources": []}
 assert empty.status_code == 422""")
 
-task("7. 관리 키", "환경 변수 RAG_ADMIN_KEY가 비어 있거나 없으면 늘 False다. 머리글 값 given이 None이어도 False다. 그 밖에는 secrets.compare_digest로 비교한다.",
+task("7. 관리 키", "환경 변수 RAG_ADMIN_KEY가 비어 있거나 없으면 늘 False다. 머리글 값 given이 None이어도 False다. 그 밖에는 두 값을 `.encode()`로 바이트로 바꿔 secrets.compare_digest로 비교한다.",
      "def authorized(given):",
      """    expected = os.environ.get("RAG_ADMIN_KEY", "")
-    return bool(expected) and given is not None and secrets.compare_digest(given, expected)""",
+    return bool(expected) and given is not None and secrets.compare_digest(given.encode(), expected.encode())""",
      """@app.put("/documents/{doc_id}")
 def put_document(doc_id: str, body: DocIn, con: Con,
                  x_api_key: Annotated[str | None, Header()] = None):
@@ -212,6 +213,7 @@ with TestClient(app) as client:
     assert client.put("/documents/rag", json=doc, headers={"X-API-Key": ""}).status_code == 401
     os.environ["RAG_ADMIN_KEY"] = "class-demo-key"
     assert client.put("/documents/rag", json=doc, headers={"X-API-Key": "guess"}).status_code == 401
+    assert client.put("/documents/rag", json=doc, headers={"X-API-Key": "é".encode("latin-1")}).status_code == 401
     assert client.put("/documents/rag", json=doc, headers={"X-API-Key": "class-demo-key"}).json() == {"result": "갱신"}
     assert client.put("/documents/rag", json=doc, headers={"X-API-Key": "class-demo-key"}).json() == {"result": "그대로"}""")
 

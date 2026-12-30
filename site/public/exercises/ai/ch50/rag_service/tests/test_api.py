@@ -1,9 +1,11 @@
-"""50-7절의 계약 시험과 평가. 프로젝트 폴더에서 `pytest`로 실행한다.
+"""50-7절의 계약 시험과 평가. 프로젝트 폴더에서 `python -m pytest`로 실행한다.
 
 시험마다 임시 폴더에 새 색인을 만들므로 실행 중인 서버의 rag.db를 건드리지 않는다.
 """
 import importlib
 import re
+import threading
+import time
 
 import pytest
 from fastapi.testclient import TestClient
@@ -57,9 +59,33 @@ def test_admin_key(client):
     doc = {"version": 2, "title": "과적합", "text": "과적합은 처음 보는 데이터에서 성능이 떨어지는 상태다."}
     assert client.put("/documents/overfit", json=doc).status_code == 401
     assert client.put("/documents/overfit", json=doc, headers={"X-API-Key": "guess"}).status_code == 401
+    assert client.put("/documents/overfit", json=doc, headers={"X-API-Key": "é".encode("latin-1")}).status_code == 401
     assert client.put("/documents/overfit", json=doc, headers={"X-API-Key": KEY}).json()["result"] == "갱신"
     assert client.put("/documents/overfit", json=doc, headers={"X-API-Key": KEY}).json()["result"] == "그대로"
     assert client.get("/health").json()["chunks"] == 6
+
+
+@pytest.mark.parametrize("first, second", [(2, 3), (3, 2)])
+def test_overlapping_updates_keep_newest(tmp_path, first, second):
+    """먼저 온 갱신이 옛 행을 지우기 직전에 다른 갱신이 끼어들어도 판 3만 남는다."""
+    from app.store import open_store, upsert
+    path = str(tmp_path / "race.db")
+    a, b = open_store(path), open_store(path)
+    upsert(a, "doc", 1, "제목", "판 1의 글이다.")
+    other = threading.Thread(target=upsert, args=(b, "doc", second, "제목", f"판 {second}의 글이다."))
+
+    def interrupt(sql):
+        if sql.startswith("DELETE FROM docs") and other.ident is None:
+            other.start()
+            time.sleep(0.3)             # 잠금이 없으면 이 사이에 다른 갱신이 끝난다
+
+    a.set_trace_callback(interrupt)
+    upsert(a, "doc", first, "제목", f"판 {first}의 글이다.")
+    other.join()
+    assert a.execute("SELECT version FROM docs").fetchall() == [(3,)]
+    assert a.execute("SELECT text FROM chunks").fetchall() == [("판 3의 글이다.",)]
+    a.close()
+    b.close()
 
 
 def test_contract(client):

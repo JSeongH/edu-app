@@ -287,13 +287,13 @@
   source:
     quote: "$\\alpha(n)$은 아커만 함수의 역함수로, 매우 느리게 자란다."
 - id: ch15-e11
-  rev: 1
+  rev: 2
   placement: end
   section: '15-4'
   objective: 4
   type: blank
-  prompt: "간선이 $E$개인 그래프에서 크루스칼 알고리즘의 전체 시간 복잡도를 빅오 표기법으로 적는다."
+  prompt: "정점이 $V$개, 간선이 $E$개인 연결된 단순 무방향 그래프에서 크루스칼 알고리즘의 전체 시간 복잡도를 빅오 표기법으로 적는다."
   answer: ["O(E log E)", "O(E log V)"]
-  explanation: "간선 정렬에 $O(E \\log E)$가 들고 유니온 파인드는 거의 상수 시간이라 정렬이 전체 비용을 정한다. 단순 그래프에서는 $\\log E < 2 \\log V$이므로 $O(E \\log V)$로 적어도 같다."
+  explanation: "간선 정렬에 $O(E \\log E)$가 들고 유니온 파인드는 거의 상수 시간이다. 연결 그래프에서는 $E \\ge V - 1$이라 배열 초기화 $O(V)$도 정렬 비용을 넘지 않아 정렬이 전체 비용을 정한다. 단순 그래프에서는 $\\log E < 2 \\log V$이므로 $O(E \\log V)$로 적어도 같다."
   source:
     quote: "정렬에 $O(E \\log E)$, 유니온 파인드에 $O(E \\, \\alpha(V))$가 들어 전체 시간은 $O(E \\log E)$다."
