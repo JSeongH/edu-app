@@ -21,7 +21,7 @@ bits_text = "".join(map(str, BITS))
 terms_text = " + ".join(map(str, TERMS))
 out = [f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
   <title id="title">8비트 {bits_text}의 자릿값과 16진수 묶음</title>
-  <desc id="desc">8비트 {bits_text}의 각 칸 위에 자리 번호 7부터 0, 아래에 자릿값 128, 64, 32, 16, 8, 4, 2, 1이 적혀 있다. 비트가 1인 칸은 파란색이다. 1인 칸의 자릿값 {terms_text}를 더하면 {VALUE}다. 아래에서 앞 4비트 {bits_text[:4]}는 {NIBBLES[0]}이라 16진수 {HEX[0]}, 뒤 4비트 {bits_text[4:]}는 {NIBBLES[1]}이라 16진수 {HEX[1]}로 묶여 {VALUE}는 0x{HEX}가 된다.</desc>
+  <desc id="desc">8비트 {bits_text}의 각 칸 위에 자리 번호 7부터 0, 아래에 자릿값 128, 64, 32, 16, 8, 4, 2, 1이 적혀 있다. 비트가 1인 칸은 파란색이다. 1인 칸의 자릿값 {terms_text}를 더하면 {VALUE}다. 아래 묶음은 두 개다. 앞 4비트 {bits_text[:4]} = {NIBBLES[0]} → 16진수 {HEX[0]}. 뒤 4비트 {bits_text[4:]} = {NIBBLES[1]} → 16진수 {HEX[1]}. 두 자리를 이어 쓴 것이 {VALUE}의 16진수 표기(0x{HEX})다.</desc>
   <rect width="680" height="400" rx="16" fill="#f7fafc"/>
   <g font-family="{FONT}" fill="#1f2d3a">
     <text x="24" y="34" font-size="19" font-weight="700">자릿값을 더하면 {VALUE}, 4비트씩 묶으면 0x{HEX}</text>

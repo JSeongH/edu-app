@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/cs_ch07/quiz.yaml
+- /home/user/blind4/cs_ch07/원고.md
+answers:
+- id: ch07-e03
+  answer: 3
+  quote: 19바이트 입력은 `buf` 8바이트와 저장한 `%rbp` 8바이트를 지나 반환 주소의 아래 바이트 셋을 바꿨다.
+  confidence: 높음
+  flags: []
+  note: 16~17번 바이트가 0x00, 0x20으로 바뀌어 리틀 엔디언 아래 두 바이트 0x36·0x11이 0x00·0x20이 된다. 실행 결과 0x402000.

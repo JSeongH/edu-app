@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/cs_ch23/quiz.yaml
+- /home/user/blind4/cs_ch23/원고.md
+answers:
+- id: ch23-e03
+  answer: 0
+  quote: 여기서는 그 값을 `max(지금, 붙은 값) + 1`로 정한다.
+  confidence: 높음
+  flags: []
+  note: p2=2로 보냄. q3까지 3, q4=max(3,2)+1=4, q5=5. 실행 결과 '4 5'.

@@ -35,10 +35,10 @@ class TLSServer(ThreadingHTTPServer):
     # TLS 핸드셰이크를 연결마다의 스레드에서 한다. 듣는 소켓을 통째로 감싸면 핸드셰이크가
     # accept() 안에서 일어나, 말 없는 연결 하나가 다른 모든 연결을 막는다.
     def finish_request(self, request, client_address):
-        request.settimeout(5)  # 5초 안에 핸드셰이크와 요청을 마치지 않으면 끊는다
+        request.settimeout(5)  # 읽기·쓰기 한 번마다 5초까지 기다린다. 5초 동안 아무것도 오지 않으면 끊는다
         try:
             tls = ctx.wrap_socket(request, server_side=True)
-        except OSError:  # 인증서가 없거나, 시간 안에 핸드셰이크를 끝내지 않은 연결
+        except OSError:  # 인증서가 없거나, 핸드셰이크 중 5초 동안 아무것도 오지 않은 연결
             return
         try:
             super().finish_request(tls, client_address)

@@ -1,0 +1,11 @@
+read_files:
+- /home/user/blind3/netsec_ch16/quiz.yaml
+- /home/user/blind3/netsec_ch16/원고.md
+answers:
+- id: ch16-e04
+  answer: true
+  quote: ICMP 헤더 8바이트와 IP 헤더 20바이트를 더하면 1422는 정확히 1450바이트, 1423은 1451바이트다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: '문항이 원고의 설명을 그대로 옮겨 참으로 만든 형태다. 장 끝 문항이라면 수를 바꿔(예: MTU 1420에서 통과하는 최대 -s 값) 계산을 묻는 편이 이해를 더 잘 본다.'

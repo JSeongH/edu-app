@@ -1,0 +1,16 @@
+read_files:
+- /home/user/blind4/cs_ch19/quiz.yaml
+- /home/user/blind4/cs_ch19/원고.md
+answers:
+- id: ch19-i06
+  answer: 0
+  quote: 결과는 튜플로 만든 트리다.
+  confidence: 높음
+  flags: []
+  note: 10 - (4 - 3) = 9. 실행 결과 9.
+- id: ch19-e04
+  answer: 2
+  quote: '`2 ** 3 ** 2`는 `(2 ** (3 ** 2))`로 오른쪽부터 묶였다.'
+  confidence: 높음
+  flags: []
+  note: '`//`의 왼쪽 결합은 원고가 `-`로 설명한 왼쪽 결합에서 미루어 알 수 있다(원고에 `//` 예는 없음). 실행 결과 ''512 64 2''.'

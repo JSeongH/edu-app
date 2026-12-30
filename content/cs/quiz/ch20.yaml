@@ -36,7 +36,7 @@
   source:
     quote: 학과를 바꿀 때 고칠 곳이 하나뿐이다.
 - id: ch20-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 20-4
   objective: 2
@@ -52,7 +52,7 @@
   answer: 1
   explanation: 'p는 비어 있으므로 7과 8은 모두 없는 행을 가리킨다. 첫 INSERT는 외래 키 검사가 꺼진 상태라 들어간다. 검사를 켠 뒤의 두 번째 INSERT는 IntegrityError로 거부되고, 남은 행은 1개다. autocommit=True라 트랜잭션이 열려 있지 않으므로 PRAGMA가 효과를 낸다.
 
-    오답 해설: 0은 두 INSERT가 모두 거부됐다고 본 경우다. 검사는 PRAGMA를 실행한 뒤부터 켜지므로 첫 INSERT는 막히지 않는다. 2와 "둘 다 들어감"은 PRAGMA를 켠 뒤에도 검사가 없다고 본 경우다.
+    오답 해설: 0은 두 INSERT가 모두 거부됐다고 본 경우다. 검사는 PRAGMA를 실행한 뒤부터 켜지므로 첫 INSERT는 막히지 않는다. 2는 IntegrityError가 났는데도 거부된 행이 테이블에 남는다고 본 경우다. "둘 다 들어감"은 PRAGMA를 켠 뒤에도 검사가 없다고 본 경우다.
 
     '
   source:

@@ -1,0 +1,18 @@
+read_files:
+- /home/user/blind4/cs_ch00/quiz.yaml
+- /home/user/blind4/cs_ch00/원고.md
+answers:
+- id: ch00-i02
+  answer: 2
+  quote: 4장의 가산기 모형은 전압과 전선 길이를 다루지 않는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch00-e01
+  answer: 2
+  quote: 1장에서 비트를 세는 법을 익혀야 4장에서 비트를 더하는 회로를 만들 수 있다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  - 보기가 정답을 암시
+  note: 정답 보기 '4장의 비트를 더하는 회로'가 원고 문구 그대로이고, 덧셈 부품과 관련된 보기가 이것 하나뿐이라 원고를 몰라도 고를 수 있다.

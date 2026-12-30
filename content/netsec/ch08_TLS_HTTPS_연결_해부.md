@@ -235,7 +235,7 @@ docker compose -p ns08 exec client bash -c "openssl s_client -connect 10.77.8.2:
 >>> TLS 1.3, Alert, warning close_notify
 ```
 
-`>>>`는 클라이언트가 보낸 것, `<<<`는 받은 것이다. 그림과 같은 순서다. 클라이언트가 ClientHello를 보내고, 서버의 응답 한 묶음(ServerHello부터 Finished까지)을 받은 뒤 자기 Finished를 보낸다. 서버의 Certificate에는 서버와 중간 인증서가 들어 있다. RFC 9846에 따르면 CertificateVerify에는 그때까지 주고받은 핸드셰이크 메시지의 해시(transcript hash)에 대한 서명이 들어 있다. 서명은 서버 인증서의 개인 키로만 만들 수 있으므로, 인증서만 훔쳐 온 공격자는 이 메시지를 만들 수 없다. 클라이언트의 ChangeCipherSpec은 RFC 9846이 중간 장비와의 호환을 위해서만 남겨 둔 메시지다. 작성 환경의 OpenSSL 3.0.13에서 `openssl s_client -trace`로 레코드를 보니, 이 레코드는 다른 핸드셰이크 메시지와 달리 암호화 레코드(`ApplicationData`)에 싸이지 않은 평문이었고 내용은 1바이트(`change_cipher_spec (1)`)였다. 평문이지만 핸드셰이크 메시지가 아니고 담긴 정보도 없으므로, 8-2절의 모형은 이 레코드를 세지 않았다. 마지막 `close_notify`는 입력이 닫힌 클라이언트가 연결을 끝낸다고 알리는 경고(Alert) 메시지다.
+`>>>`는 클라이언트가 보낸 것, `<<<`는 받은 것이다. 그림과 같은 순서다. 클라이언트가 ClientHello를 보내고, 서버의 응답 한 묶음(ServerHello부터 Finished까지)을 받은 뒤 자기 Finished를 보낸다. 서버의 Certificate에는 서버와 중간 인증서가 들어 있다. RFC 9846에 따르면 CertificateVerify에는 그때까지 주고받은 핸드셰이크 메시지의 해시(transcript hash)에 대한 서명이 들어 있다. 서명은 서버 인증서의 개인 키로만 만들 수 있으므로, 인증서만 훔쳐 온 공격자는 이 메시지를 만들 수 없다. 클라이언트의 ChangeCipherSpec은 RFC 9846이 중간 장비와의 호환을 위해서만 남겨 둔 메시지다. 작성 환경의 OpenSSL 3.0.13에서 `openssl s_client -trace`로 레코드를 보니, 이 레코드는 ServerHello 뒤에 오는데도, 그 뒤의 핸드셰이크 메시지와 달리 암호화 레코드(`ApplicationData`)에 싸이지 않은 평문이었고 내용은 1바이트(`change_cipher_spec (1)`)였다. 평문이지만 핸드셰이크 메시지가 아니고 담긴 정보도 없으므로, 8-2절의 모형은 이 레코드를 세지 않았다. 마지막 `close_notify`는 입력이 닫힌 클라이언트가 연결을 끝낸다고 알리는 경고(Alert) 메시지다.
 
 ::quiz{id="ch08-i03"}
 

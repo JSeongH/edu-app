@@ -111,7 +111,7 @@
   source:
     quote: '`-3`이 상수 −3이 아니라 `UnaryOp(USub, 3)`으로 나오는 점도 같다.'
 - id: ch19-i06
-  rev: 1
+  rev: 2
   placement: inline
   section: 19-6
   objective: 4
@@ -121,13 +121,13 @@
   code: "import operator\nOPS = {\"+\": operator.add, \"-\": operator.sub, \"*\": operator.mul}\n\ndef evaluate(node):\n    if node[0] == \"num\":\n        return node[1]\n    _, op, left, right = node\n    return OPS[op](evaluate(left), evaluate(right))\n\ntree = (\"bin\", \"-\", (\"num\", 10), (\"bin\", \"-\", (\"num\", 4), (\"num\", 3)))\nprint(evaluate(tree))\n"
   choices:
   - '9'
-  - '-3'
+  - '-9'
   - '3'
   - '17'
   answer: 0
   explanation: '트리는 10 - (4 - 3)이다. 오른쪽 자식 4 - 3 = 1을 먼저 계산하고 10 - 1 = 9다.
 
-    오답 해설: 3은 (10 - 4) - 3으로 왼쪽 결합처럼 계산한 것인데, 이 트리는 그렇게 생기지 않았다. −3과 17은 연산자나 피연산자 순서를 바꾼 계산이다.
+    오답 해설: 3은 (10 - 4) - 3으로 왼쪽 결합처럼 계산한 것인데, 이 트리는 그렇게 생기지 않았다. −9는 뿌리 빼기의 두 피연산자를 바꿔 (4 - 3) - 10으로 계산한 것이다. 17은 두 빼기를 더하기로 읽어 10 + (4 + 3)으로 계산한 것이다.
 
     '
   source:
@@ -230,7 +230,7 @@
   source:
     quote: '`power`가 `**` 뒤에서 자기보다 위 층인 `factor`를 다시 부르기 때문이다.'
 - id: ch19-e04
-  rev: 1
+  rev: 2
   placement: end
   section: 19-6
   objective: 2
@@ -248,7 +248,7 @@
   answer: 2
   explanation: '`**`는 오른쪽 결합이라 2 ** 9 = 512다. 괄호를 치면 8 ** 2 = 64다. `//`는 왼쪽 결합이라 (100 // 10) // 5 = 2다.
 
-    오답 해설: 64 64 2는 `**`도 왼쪽 결합으로 본 것이다. 50은 `//`를 오른쪽 결합(100 // 2)으로 본 것이다. 64 512 2는 첫 두 값을 바꿔 계산한 것이다.
+    오답 해설: 64 64 2는 `**`도 왼쪽 결합으로 본 것이다. 512 512 50은 괄호를 무시해 (2 ** 3) ** 2도 512로 보고, `//`를 오른쪽 결합(100 // 2)으로 본 것이다. 64 512 2는 첫 두 값을 바꿔 계산한 것이다.
 
     '
   source:

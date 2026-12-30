@@ -31,7 +31,7 @@
   source:
     quote: '**공간 지역성**(spatial locality)은 이웃한 메모리를 함께 쓸 가능성이 높다는 것이다.'
 - id: ch08-i03
-  rev: 1
+  rev: 2
   placement: inline
   section: 8-4
   objective: 2
@@ -39,14 +39,14 @@
   prompt: 줄 32바이트, 집합 128개인 캐시에서 주소 0x1234를 (태그, 인덱스, 오프셋)으로 나눈다. 출력은?
   code: "def split(addr, line=32, sets=128):\n    ob = line.bit_length() - 1\n    ib = sets.bit_length() - 1\n    return addr >> (ob + ib), (addr >> ob) & (sets - 1), addr & (line - 1)\nprint(split(0x1234))\n"
   choices:
-  - (4, 1, 20)
+  - (4, 17, 20)
   - (18, 13, 5)
   - (1, 17, 20)
   - (1, 145, 20)
   answer: 2
   explanation: '오프셋은 아래 5비트(0x1234 & 31 = 20), 인덱스는 그다음 7비트(145 & 127 = 17), 태그는 나머지(0x1234 >> 12 = 1)다.
 
-    오답 해설: (18, 13, 5)는 줄 64·집합 64의 0x12345 결과다. 145는 인덱스를 집합 수로 자르지 않은 값이다. (4, 1, 20)은 인덱스 비트 수를 잘못 센 것이다.
+    오답 해설: (18, 13, 5)는 줄 64·집합 64의 0x12345 결과다. 145는 인덱스를 집합 수로 자르지 않은 값이다. (4, 17, 20)은 인덱스 비트 수를 집합 수(128 = 2의 7제곱)가 아니라 줄 크기(32 = 2의 5제곱)로 세어 5비트로 본 것이다. 그러면 태그가 0x1234 >> 10 = 4가 된다.
 
     '
   source:
@@ -192,7 +192,7 @@
   source:
     quote: 실패하면 메모리에서 줄을 가져와 그 자리를 덮어쓴다.
 - id: ch08-e04
-  rev: 1
+  rev: 2
   placement: end
   section: 8-6
   objective: 3
@@ -200,14 +200,14 @@
   prompt: 칸이 둘인 집합 하나에 LRU로 태그를 넣는다. 출력은?
   code: "ways, order, misses = 2, [], 0\nfor tag in [\"A\", \"B\", \"A\", \"C\", \"B\", \"A\"]:\n    if tag in order:\n        order.remove(tag)\n    else:\n        misses += 1\n        if len(order) == ways:\n            order.pop(0)\n    order.append(tag)\nprint(misses, order)\n"
   choices:
-  - 4 ['B', 'A']
+  - 4 ['C', 'A']
   - 3 ['C', 'A']
   - 5 ['B', 'A']
   - 5 ['A', 'B']
   answer: 2
   explanation: 'A·B 실패, A 적중(순서 B, A), C 실패하며 B를 밀어냄(A, C), B 실패하며 A를 밀어냄(C, B), A 실패하며 C를 밀어냄(B, A). 실패 5번이다.
 
-    오답 해설: 4는 C가 A를 밀어냈다고 본 것이다(먼저 들어온 것을 내보내는 방식). [''A'', ''B'']는 마지막 순서를 거꾸로 적었다. 3은 B와 A의 재실패를 적중으로 센 것이다.
+    오답 해설: 4 [''C'', ''A'']는 적중해도 순서가 바뀌지 않는다고 보아 C가 A를 밀어낸 것이다(먼저 들어온 것을 내보내는 방식). [''A'', ''B'']는 마지막 순서를 거꾸로 적었다. 3은 B와 A의 재실패를 적중으로 센 것이다.
 
     '
   source:

@@ -282,7 +282,7 @@
   source:
     quote: 그래서 운영하는 서버에서는 명령으로 하나씩 고치기보다 규칙 파일 전체를 고쳐 `nft -f`로 한 번에 불러오는 편이 순서를 한눈에 확인하기 쉽다.
 - id: ch09-e07
-  rev: 1
+  rev: 2
   placement: end
   section: 9-7
   objective: 4
@@ -294,7 +294,7 @@
   - prerouting에서는 패킷의 목적지만 읽을 수 있고 출발지는 읽을 수 없다
   - prerouting은 경로 결정 전이라 나갈 인터페이스가 정해지지 않았다
   answer: 3
-  explanation: nft(8) 매뉴얼은 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT로 설명하고 postrouting에서만 의미가 있다고 적는다. 9장의 훅 그림에서 들어온 패킷은 prerouting을 지난 뒤에야 경로 결정을 만나므로, prerouting에서는 어느 인터페이스로 나갈지, 곧 어떤 주소로 바꿀지 아직 모른다. 9-7절의 nat.nft도 그래서 hook postrouting에 걸었다. 오답 해설 - 이 컴퓨터의 프로세스가 보내는 패킷이 지나는 곳은 output 훅이고, prerouting은 들어온 패킷이 지난다. IPv4와 IPv6를 어떻게 다룰지는 훅이 아니라 표의 계열(9-2절 표의 family)과 규칙이 정한다. 출발지 주소는 어느 훅에서나 패킷 머리에 있다.
+  explanation: nft(8) 매뉴얼은 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT로 설명하고 postrouting에서만 의미가 있다고 적는다. 9장의 훅 그림에서 들어온 패킷은 prerouting을 지난 뒤에야 경로 결정을 만나므로, prerouting에서는 어느 인터페이스로 나갈지, 곧 어떤 주소로 바꿀지 아직 모른다. 9-7절의 nat.nft도 그래서 hook postrouting에 걸었다. 오답 해설 - 이 컴퓨터의 프로세스가 보내는 패킷이 지나는 곳은 output 훅이고, prerouting은 들어온 패킷이 지난다. IPv4와 IPv6를 어떻게 다룰지는 훅이 아니라 표의 계열(9-2절 표의 family)과 규칙이 정한다. 출발지 주소는 어느 훅에서나 패킷 헤더에 있다.
   source:
     quote: nft(8) 매뉴얼은 2장에서 본 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT의 특별한 형태로 설명하고, postrouting에서만 의미가 있다고 적는다.
 - id: ch09-e08
@@ -351,18 +351,18 @@
   source:
     quote: 출발지가 `192.168.50.2`인 패킷은 첫 규칙에 걸렸다.
 - id: ch09-e11
-  rev: 1
+  rev: 2
   placement: end
   section: 9-3
   objective: 1
   type: mcq
-  prompt: '`table inet filter`의 input 체인이 정책 drop이고, 규칙은 `ct state established,related accept`와 `tcp dport 22 accept` 둘뿐이다. 9-3절에서 본 규칙 번역의 차이를 적용하면 이 표에서 막히는 것은?'
+  prompt: '`table inet filter`의 input 체인이 정책 drop이고, 규칙은 `ct state established,related accept`와 `tcp dport 22 accept` 둘뿐이다. 9-3절에서 본 규칙 번역의 차이를 적용하면 아래 패킷 가운데 이 체인에서 버려지는 것은?'
   choices:
-  - IPv4로 22번에 여는 새 연결
-  - IPv6로 보낸 ping
-  - IPv6로 22번에 여는 새 연결
+  - IPv4로 22번에 보낸 TCP SYN 패킷
+  - IPv6로 보낸 ping(echo request) 패킷
+  - IPv6로 22번에 보낸 TCP SYN 패킷
   - IPv4로 22번에 맺은 연결의 응답 패킷
   answer: 1
-  explanation: '`tcp dport 22`는 계열을 비교하지 않고 4계층 프로토콜만 보므로 IPv4와 IPv6의 22번 연결에 모두 맞는다. 이 표에는 ping(ICMP·ICMPv6)을 허용하는 규칙이 아예 없으므로 IPv6로 보낸 ping은 어느 규칙에도 맞지 않아 정책 drop에 버려진다. 오답 해설 - IPv4로 여는 22번 새 연결과 IPv6로 여는 22번 새 연결은 모두 tcp dport 22 규칙에서 허용된다. IPv6 쪽을 막힌다고 본 것은 tcp dport에도 ip protocol처럼 IPv4 계열 비교가 붙는다고 착각한 것이다. 맺은 연결의 응답 패킷은 상태 규칙에서 허용된다.'
+  explanation: '`tcp dport 22`는 계열을 비교하지 않고 4계층 프로토콜만 보므로 IPv4와 IPv6의 22번 TCP 패킷에 모두 맞는다. 이 표에는 ping(ICMP·ICMPv6)을 허용하는 규칙이 아예 없으므로 IPv6로 보낸 ping은 어느 규칙에도 맞지 않아 정책 drop에 버려진다. 오답 해설 - IPv4와 IPv6로 22번에 보낸 TCP SYN 패킷은 모두 tcp dport 22 규칙에서 허용된다. IPv6 쪽을 막힌다고 본 것은 tcp dport에도 ip protocol처럼 IPv4 계열 비교가 붙는다고 착각한 것이다. 맺은 연결의 응답 패킷은 상태 규칙에서 허용된다. 이 문항은 규칙이 각 패킷에 맞는지만 본다. 실제 IPv6 연결은 이웃 탐색용 ICMPv6도 이 표에 막혀 맺어지지 않을 수 있다(RFC 4890은 이웃 요청·광고를 버리면 안 되는 메시지로 꼽는다. 작성 환경에 IPv6가 없어 실행으로는 미검증).'
   source:
     quote: 그래서 80번 허용은 두 판에 함께 걸리지만, ping 허용은 IPv4에만 걸린다.

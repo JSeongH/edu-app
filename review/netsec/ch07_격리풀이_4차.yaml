@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/netsec_ch07/quiz.yaml
+- /home/user/blind4/netsec_ch07/원고.md
+answers:
+- id: ch07-i07
+  answer: 3
+  quote: 중간이 없으면 깊이 0(서버)의 발급자를 못 찾고, 루트가 없으면 깊이 1(중간)의 발급자를 못 찾는다.
+  confidence: 높음
+  flags: []
+  note: 7-10절 표의 해결 칸도 '`-untrusted inter.crt`로 중간 인증서를 준다'고 적는다.

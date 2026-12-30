@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind3/netsec_ch08/quiz.yaml
+- /home/user/blind3/netsec_ch08/원고.md
+answers:
+- id: ch08-e10
+  answer: false
+  quote: 접속한 이름(또는 IP)이 SAN에 없다
+  confidence: 중간
+  flags: []
+  note: 표에서 코드 60(오류 62)의 원인은 접속한 이름이 SAN에 없는 경우이고, 8장 mkcert.sh가 subjectAltName=DNS:www.lab.test,DNS:lab.test를 넣으며 --cacert도 주었으므로 검증은 통과한다고 판단했다. 원고는 lab.test로 접속한 결과를 직접 보여 주지 않는다. nginx 설정의 server_name이 www.lab.test뿐인데 lab.test 요청을 어떻게 받는지는 원고에 설명이 없다(서버 블록이 하나라 같은 인증서를 낼 것으로 보지만 원고 근거는 없다). 해설에 이 점을 짚으면 좋겠다.

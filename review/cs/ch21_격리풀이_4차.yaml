@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/cs_ch21/quiz.yaml
+- /home/user/blind4/cs_ch21/원고.md
+answers:
+- id: ch21-i05
+  answer: 1
+  quote: SQLite의 기본 충돌 처리(ABORT)는 실패한 그 문장의 변경만 취소하고, 같은 트랜잭션의 앞 문장 변경은 남긴 채 트랜잭션을 열어 둔다.
+  confidence: 높음
+  flags: []
+  note: A의 UPDATE만 취소되고 B의 +30은 남은 채 COMMIT. 실행 결과 [('A', 20), ('B', 80)].

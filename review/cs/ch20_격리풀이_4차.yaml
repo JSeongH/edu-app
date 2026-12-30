@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/cs_ch20/quiz.yaml
+- /home/user/blind4/cs_ch20/원고.md
+answers:
+- id: ch20-i03
+  answer: 1
+  quote: SQLite는 하위 호환 때문에 외래 키 검사를 기본으로 끄고 있고, 연결마다 `PRAGMA foreign_keys = ON`으로 켜야 한다.
+  confidence: 높음
+  flags: []
+  note: 검사를 켜기 전 넣은 7은 남고 8만 거부되어 COUNT는 1. 이미 들어간 행이 PRAGMA를 켠 뒤에도 남는다는 점은 원고가 직접 말하지 않고 '잘못 들어간 5번 대출을 지우고'로만 암시한다. 실행 결과 1.

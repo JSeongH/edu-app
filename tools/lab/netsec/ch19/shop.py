@@ -102,14 +102,14 @@ class Admin(Handler):  # 고치기 전: 인증 없는 디버그 페이지 / 고�
         self.send(200, f"user={name} stored={pw[:8].hex() if AFTER else pw.decode()}\n")
 
 
-class TLSServer(ThreadingHTTPServer):  # 18장: 핸드셰이크는 연결마다의 스레드에서, 5초 안에
+class TLSServer(ThreadingHTTPServer):  # 18장: 핸드셰이크는 연결마다의 스레드에서, 5초 동안 말이 없으면 끊는다
     tls = None
 
     def finish_request(self, request, client_address):
         request.settimeout(5)
         try:
             conn = self.tls.wrap_socket(request, server_side=True)
-        except OSError:  # 인증서가 없거나 시간 안에 핸드셰이크를 끝내지 않은 연결
+        except OSError:  # 인증서가 없거나 핸드셰이크 중 5초 동안 말이 없는 연결
             return
         try:
             super().finish_request(conn, client_address)

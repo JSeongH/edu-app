@@ -1,0 +1,17 @@
+read_files:
+- /home/user/blind3/cs_ch24/quiz.yaml
+- /home/user/blind3/cs_ch24/원고.md
+answers:
+- id: ch24-e08
+  answer: 1
+  quote: 시각 6에 A가 PC 3(`STORE n`)으로 돌아왔지만 ACC에는 B가 쓰던 10이 남아 있었다.
+  confidence: 높음
+  flags: []
+  note: '페이지 표가 메모리 접근만 다룬다는 근거: "24-5절의 `run`과 같지만 모든 메모리 접근이 `translate`를 거친다." 보기 1의 "검사한다"까지 글자 그대로 적은 문장은 없지만 translate 코드(페이지 표에 없으면 InvalidAccess)로 뒷받침된다. 보기 2는 "PC는 그대로 저장한다"와 어긋난다.'
+- id: ch24-e09
+  answer: 3
+  quote: C는 첫 명령에서 주소 40을 읽으려다 잘못된 접근으로 강제 종료됐다. A와 B는 영향 없이 끝까지 돌았다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 거의 그대로 옮겼다. 페이지 2(=40//16)가 C의 페이지 표에 없다는 계산을 거치지 않아도 원고 문장만 기억하면 풀린다.

@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind3/cs_ch17/quiz.yaml
+- /home/user/blind3/cs_ch17/원고.md
+answers:
+- id: ch17-e05
+  answer: 1
+  quote: 이 역참조(backreference)로는 "같은 문자열이 두 번 반복된 문자열"처럼 정규 언어가 아닌 언어도 쓸 수 있다.
+  confidence: 높음
+  flags: []
+  note: python3.12로 길이 4 이하를 돌려 원고 출력과 같은 ['', 'aa', 'bb', 'aaaa', 'abab', 'baba', 'bbbb']를 확인했다. 보기 0의 문자 클래스 [ab]가 (a|b)와 같다는 설명은 원고에 따로 없다(원고는 [01]을 정규 표현식 예로 쓰기만 한다). 정답 판정에는 영향이 작다.

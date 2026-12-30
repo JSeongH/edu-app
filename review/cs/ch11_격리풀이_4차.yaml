@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/cs_ch11/quiz.yaml
+- /home/user/blind4/cs_ch11/원고.md
+answers:
+- id: ch11-e03
+  answer: 0
+  quote: 한 스레드의 읽기와 쓰기 사이에 다른 스레드의 읽기나 쓰기가 끼어들면 갱신을 잃을 수 있다.
+  confidence: 높음
+  flags: []
+  note: BAAA→11, ABAA→1, AABA→1, AAAB→10. 실행 결과 [1, 10, 11].

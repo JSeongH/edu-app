@@ -128,7 +128,7 @@
   source:
     quote: 오탐이 너무 많으면 담당자가 경보를 무시하게 되고, 그러면 진짜 공격도 묻힌다.
 - id: ch17-i09
-  rev: 1
+  rev: 2
   placement: inline
   section: 17-8
   objective: 4
@@ -140,7 +140,7 @@
   - 아무것도 잃지 않았다. 로그는 내 PC에 자동으로 저장된다
   - 컨테이너와 함께 그 안의 앱 로그와 패킷 기록을 잃었다
   answer: 3
-  explanation: 컨테이너를 지우면 docker compose logs로 보던 로그와 /tmp/web.pcap도 사라진다. 그래서 지우기 전에 evidence 폴더로 옮기고 해시를 남긴다. 봉쇄 규칙도 컨테이너의 네임스페이스와 함께 사라진다.
+  explanation: 컨테이너를 지우면 docker compose logs로 보던 로그와 /tmp/web.pcap도 사라진다. 그래서 지우기 전에 evidence 폴더로 옮기고 해시를 남긴다. 봉쇄 규칙도 컨테이너의 네임스페이스와 함께 사라진다. nmap 결과는 `scanner`에서 실행해 터미널에 찍힌 출력일 뿐이고, 잃은 것은 `web`의 앱 로그와 패킷 기록이다.
   source:
     quote: 컨테이너를 지우면 그 안의 로그도 사라지므로, 지우기 전에 파일로 옮긴다.
 - id: ch17-i10

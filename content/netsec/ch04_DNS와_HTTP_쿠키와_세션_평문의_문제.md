@@ -406,7 +406,7 @@ docker compose -p ns04 exec client sh -c 'curl -sS -v -b /tmp/jar http://www.lab
 www.lab.test	FALSE	/	FALSE	0	sid	a78df7848f457c903c2d8f5b09a8ef75
 ```
 
-세션 ID는 로그인할 때마다 새로 만들어지므로 `sample`이다. 쿠키 파일의 `0`은 만료 시각이 없다는 뜻이다. RFC 6265는 `Expires`나 `Max-Age`가 없는 쿠키를 그 세션이 끝날 때 지우는 쿠키로 정한다. 서버 쪽 규칙을 작은 모형으로 따라가 본다. 복사한 쿠키를 보내면 서버는 누구라고 판단할까?
+세션 ID는 로그인할 때마다 새로 만들어지므로 `sample`이다. 쿠키 파일의 `0`은 만료 시각이 없다는 뜻이다. RFC 6265는 `Expires`나 `Max-Age`가 없는 쿠키를 클라이언트(브라우저나 curl)가 정한 세션이 끝날 때 지우는 쿠키로 정한다. 이 세션은 클라이언트가 정하는 기간이라 서버 쪽 로그인 세션과는 다른 뜻이다. 서버 쪽 규칙을 작은 모형으로 따라가 본다. 복사한 쿠키를 보내면 서버는 누구라고 판단할까?
 
 ```python
 import secrets

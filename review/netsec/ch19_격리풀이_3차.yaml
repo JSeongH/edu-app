@@ -1,0 +1,11 @@
+read_files:
+- /home/user/blind3/netsec_ch19/quiz.yaml
+- /home/user/blind3/netsec_ch19/원고.md
+answers:
+- id: ch19-i01
+  answer: 3
+  quote: 이 장의 스캔과 점검 스크립트는 시험이고, `sshd -T`로 설정을 읽는 것은 검토다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 원고가 sshd -T를 검토의 예로 직접 든다. 정답 보기만 "설정 파일이 정하는 유효 SSH 설정을 읽는다"로 길고, 정의("문서와 설정을 확인하고 살펴보는 것")의 낱말 "설정"이 들어 있어 단서가 된다. 절 중간 문항이라 큰 문제는 아니다.

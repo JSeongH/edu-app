@@ -58,7 +58,7 @@
   source:
     quote: 두 프로세스가 같은 네임스페이스에 있으면 이 번호가 같다.
 - id: ch22-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: 22-5
   objective: 3
@@ -71,7 +71,7 @@
   - 아무것도 출력되지 않는다
   - ps 한 줄만 PID 1로 보인다
   answer: 0
-  explanation: 'ps는 /proc를 읽어 목록을 만든다. 새 /proc를 마운트하지 않았으므로 호스트의 /proc를 읽어 호스트 프로세스가 보인다. 작성 환경에서도 122줄이 나왔다.
+  explanation: 'ps는 /proc를 읽어 목록을 만든다. 새 /proc를 마운트하지 않았으므로 호스트의 /proc를 읽어 호스트 프로세스가 보인다. 작성 환경에서도 호스트의 목록이 그대로 나왔다.
 
     오답 해설: 한 줄만 보이려면 --mount-proc가 있어야 한다. sudo로 호스트에서 실행했으므로 권한 오류는 나지 않는다. /proc는 있으므로 빈 출력도 아니다.
 
@@ -117,7 +117,7 @@
   source:
     quote: 같은 문서에 따르면 이 기본 프로필이 새 네임스페이스를 만드는 `unshare` 시스템 콜을 막고
 - id: ch22-i07
-  rev: 1
+  rev: 2
   placement: inline
   section: 22-8
   objective: 3
@@ -136,7 +136,7 @@
 
     '
   source:
-    quote: 목록이 호스트의 1번 프로세스부터 시작했다.
+    quote: 22-5절에서 본 규칙(새 PID 네임스페이스는 그 뒤에 생기는 자식부터 적용된다)과 맞는 결과다.
 - id: ch22-e01
   rev: 1
   placement: end

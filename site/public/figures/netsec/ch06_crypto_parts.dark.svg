@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 418" role="img" aria-labelledby="title desc">
   <title id="title">해시, HMAC, 대칭 암호, 암호화 후 MAC, 인증 암호 비교</title>
-  <desc id="desc">다섯 부품을 입력과 지키는 성질로 비교한 표다. 해시는 메시지만 받고, 공격자의 변조를 찾지 못하며 내용을 숨기지 않는다. HMAC은 메시지와 비밀 키를 받고, 변조를 찾지만 내용을 숨기지 않는다. 대칭 암호(AES-CBC)는 메시지와 비밀 키와 IV를 받고, 내용을 숨기지만 변조를 찾지 못한다. 암호화 후 MAC은 메시지와 암호 키, MAC 키를 받고, 인증 암호(AES-GCM)는 메시지와 키 하나, 논스를 받는다. 두 방식 모두 변조를 찾고 내용도 숨긴다.</desc>
+  <desc id="desc">다섯 부품을 입력과 지키는 성질로 비교한 표다. 해시는 메시지만 받고, 공격자의 변조를 찾지 못하며 내용을 숨기지 않는다. HMAC은 메시지와 비밀 키를 받고, 변조를 찾지만 내용을 숨기지 않는다. 대칭 암호(AES-CBC)는 메시지와 비밀 키와 IV를 받고, 내용을 숨기지만 변조를 찾지 못한다. 암호화 후 MAC은 메시지와 암호 키, MAC 키, IV(또는 논스)를 받고, 인증 암호(AES-GCM)는 메시지와 키 하나, 논스를 받는다. 두 방식 모두 변조를 찾고 내용도 숨긴다.</desc>
   <rect width="680" height="418" rx="16" fill="#232a35"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
     <text x="24" y="36" font-size="19" font-weight="700">부품마다 지켜 주는 성질이 다르다</text>
@@ -40,7 +40,8 @@
 
       <rect x="24" y="274" width="632" height="52" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
       <text x="40" y="305" font-weight="700">암호화 후 MAC</text>
-      <text x="236" y="305">메시지 + 암호 키 + MAC 키</text>
+      <text x="236" y="297">메시지 + 암호 키 + MAC 키</text>
+      <text x="236" y="316">+ IV(또는 논스)</text>
       <rect x="420" y="286" width="118" height="28" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
       <text x="479" y="305" text-anchor="middle" font-size="13">한다</text>
       <rect x="560" y="286" width="84" height="28" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>

@@ -15,7 +15,7 @@
   source:
     quote: 65를 비트로 담는 회로를 만드는 사람은 그 비트가 글자인지 몰라도 된다.
 - id: ch00-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: 0-3
   objective: 1
@@ -34,7 +34,7 @@
 
     '
   source:
-    quote: 0과 1이 게이트를 지나 어떤 값이 되는지만 계산한다.
+    quote: 4장의 가산기 모형은 전압과 전선 길이를 다루지 않는다.
 - id: ch00-i03
   rev: 1
   placement: inline
@@ -137,26 +137,26 @@
   source:
     quote: 다 풀면 커널을 다시 시작하고 모두 실행한다.
 - id: ch00-e01
-  rev: 1
+  rev: 2
   placement: end
   section: 0-2
   objective: 1
   type: mcq
   difficulty: 2
-  prompt: 6장에서 명령을 실행하는 CPU 모형을 만들려면 먼저 어느 장의 모형이 있어야 하는가?
+  prompt: 6장의 CPU 모형은 덧셈 부품의 동작을 Python의 `% 256` 연산으로 줄여 쓴다. 그 부품이 하는 일을 먼저 배우는 장은?
   choices:
   - 20장의 SQL 질의
   - 17장의 오토마타
   - 4장의 비트를 더하는 회로
   - 9장의 인터럽트
   answer: 2
-  explanation: '위층은 아래층에서 만든 모형을 부품으로 쓴다. CPU는 논리 회로 층 바로 위에 있고, 비트를 더하는 회로가 그 부품이다.
+  explanation: '6장 CPU 모형의 덧셈은 4장에서 만든 비트를 더하는 회로가 하는 일이다. CPU는 논리 회로 층 바로 위에 있으므로, 6장 모형을 이해하려면 그 아래층인 4장의 회로를 먼저 알아야 한다.
 
     오답 해설: 20장, 9장, 17장은 모두 CPU보다 위층이라 CPU 모형의 재료가 아니다.
 
     '
   source:
-    quote: 그 회로가 있어야 6장에서 명령을 실행하는 CPU 모형을 만들 수 있다.
+    quote: 그 회로가 하는 일을 알아야 6장에서 명령을 실행하는 CPU 모형을 이해할 수 있다.
 - id: ch00-e02
   rev: 1
   placement: end

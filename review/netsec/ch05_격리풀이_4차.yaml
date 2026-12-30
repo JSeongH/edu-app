@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/netsec_ch05/quiz.yaml
+- /home/user/blind4/netsec_ch05/원고.md
+answers:
+- id: ch05-i06
+  answer: 2
+  quote: return [name for bit, name in sorted(CAP_BITS.items()) if value >> bit & 1]
+  confidence: 높음
+  flags: []
+  note: 0x3400 = 비트 10, 12, 13이 켜짐. python3.12로 실행해 ['NET_BIND_SERVICE', 'NET_ADMIN', 'NET_RAW'] 확인.

@@ -17,7 +17,7 @@
   source:
     quote: 길이가 n인 문자열은 2ⁿ개이므로 길이 3 이하는 1 + 2 + 4 + 8 = 15개이고, 그중 8개가 언어에 든다.
 - id: ch17-i02
-  rev: 1
+  rev: 2
   placement: inline
   section: 17-3
   objective: 1
@@ -26,14 +26,14 @@
   prompt: 17-3절의 3의 배수 DFA로 `1011`을 읽는다. 출력은?
   code: "delta = {(r, b): (2 * r + int(b)) % 3 for r in range(3) for b in \"01\"}\nq, path = 0, [0]\nfor ch in \"1011\":\n    q = delta[(q, ch)]\n    path.append(q)\nprint(path, q == 0)\n"
   choices:
-  - '[0, 1, 0, 1, 2] False'
+  - '[0, 1, 1, 2, 0] True'
   - '[0, 1, 2, 2, 2] True'
   - '[0, 1, 2, 2, 2] False'
   - '[1, 2, 2, 2] False'
   answer: 2
   explanation: '상태는 지금까지 읽은 수의 나머지다. 1, 10(2), 101(5), 1011(11)의 나머지는 1, 2, 2, 2다. 11은 3의 배수가 아니므로 False다.
 
-    오답 해설: True는 마지막 상태를 보지 않은 것이다. [0, 1, 0, 1, 2]는 다음 상태를 r + b로 계산한 것이다. [1, 2, 2, 2]는 시작 상태 0을 경로에서 뺀 것이다.
+    오답 해설: [0, 1, 2, 2, 2] True는 마지막 상태를 보지 않은 것이다. [0, 1, 1, 2, 0] True는 다음 상태를 2r + b가 아니라 r + b로 계산한 것으로, 마지막 상태가 0이 되어 True가 나온다. [1, 2, 2, 2]는 시작 상태 0을 경로에서 뺀 것이다.
 
     '
   source:
@@ -218,7 +218,7 @@
   source:
     quote: 문자열이 아무리 길어도 기계가 기억하는 것은 나머지 하나뿐이다.
 - id: ch17-e03
-  rev: 1
+  rev: 2
   placement: end
   section: 17-4
   objective: 2
@@ -234,7 +234,7 @@
   answer: 0
   explanation: '시작은 p의 ε-폐포 {p, q}다. a를 읽으면 p만 p로 가고 폐포는 {p, q}다. b를 읽으면 p에서는 갈 곳이 없고 q는 q로 가서 {q}다.
 
-    오답 해설: [''p'', ''q'']는 b를 읽은 뒤에도 p에 머문다고 본 것이다. []는 시작할 때 ε-폐포를 구하지 않아 q를 놓친 경우에 가깝다. [''p'']는 b를 읽을 수 있는 상태를 p로 착각한 것이다.
+    오답 해설: [''p'', ''q'']는 b를 읽은 뒤에도 p에 머문다고 본 것이다. []는 기호를 읽은 뒤 ε-폐포를 구하지 않아, a를 읽은 뒤 q를 놓쳐 b를 읽을 상태가 없어진 것이다. [''p'']는 b를 읽을 수 있는 상태를 p로 착각한 것이다.
 
     '
   source:
@@ -258,7 +258,7 @@
   source:
     quote: NFA는 k + 1개로 충분하지만 부분집합 구성으로 만든 DFA는 2ᵏ개다.
 - id: ch17-e05
-  rev: 1
+  rev: 2
   placement: end
   section: 17-6
   objective: 3
@@ -277,7 +277,7 @@
 
     '
   source:
-    quote: 두 식을 이어 붙이는 연결(concatenation), 둘 중 하나를 고르는 선택(alternation, `|`), 0번 이상 되풀이하는 반복(Kleene star, `*`)이다.
+    quote: '이 역참조(backreference)로는 "같은 문자열이 두 번 반복된 문자열"처럼 정규 언어가 아닌 언어도 쓸 수 있다.'
 - id: ch17-e06
   rev: 1
   placement: end

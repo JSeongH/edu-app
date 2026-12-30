@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind3/cs_ch03/quiz.yaml
+- /home/user/blind3/cs_ch03/원고.md
+answers:
+- id: ch03-e05
+  answer: false
+  quote: Python의 디코더는 이런 바이트열을 거부한다.
+  confidence: 높음
+  flags: []
+  note: 원고 출력 "b'\xc0\x80' -> invalid start byte"와 python3.12 실행 결과(UnicodeDecodeError, invalid start byte)가 같다. U+0000을 돌려주는 것은 원고가 직접 만든 허술한 디코더(utf8_decode)다.
