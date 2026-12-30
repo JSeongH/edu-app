@@ -1,270 +1,343 @@
 - id: ch06-i01
   rev: 1
   placement: inline
-  section: '6-2'
+  section: 6-2
   objective: 1
   type: predict
-  prompt: "아래 코드의 출력은?"
-  code: |
-    import hashlib
+  prompt: 아래 코드의 출력은?
+  code: 'import hashlib
+
     a = hashlib.sha256(b"a").digest()
+
     b = hashlib.sha256(b"a" * 10000).digest()
+
     print(len(a), len(b), a == b)
-  choices: ["32 32 False", "1 10000 False", "32 32 True", "64 64 False"]
-  answer: 0
-  explanation: |
-    SHA-256 다이제스트는 입력 길이와 관계없이 늘 32바이트다. 입력이 다르므로 다이제스트도 다르다.
-    오답 해설: 둘째 보기는 다이제스트가 입력 길이를 따른다고 본 것이다. 셋째 보기는 같은 글자로만 이루어지면 같은 값이 나온다고 착각한 것이다. 64는 16진수 문자열(hexdigest)의 길이이고, digest()는 바이트 수를 센다.
+
+    '
+  choices:
+  - 1 10000 False
+  - 32 32 False
+  - 32 32 True
+  - 64 64 False
+  answer: 1
+  explanation: SHA-256 다이제스트는 입력 길이와 관계없이 늘 32바이트다. 입력이 다르므로 다이제스트도 다르다. 오답 해설 - '1 10000 False'는 다이제스트가 입력 길이를 따른다고 본 것이다. '32 32 True'는 같은 글자로만 이루어지면 같은 값이 나온다고 착각한 것이다. 64는 16진수 문자열(hexdigest)의 길이이고, digest()는 바이트 수를 센다.
   source:
-    quote: "입력이 1바이트든 100만 바이트든 다이제스트는 늘 32바이트다."
+    quote: 입력이 1바이트든 100만 바이트든 다이제스트는 늘 32바이트다.
 - id: ch06-i02
   rev: 1
   placement: inline
-  section: '6-2'
+  section: 6-2
   objective: 1
   type: mcq
-  prompt: "메시지와 그 SHA-256 다이제스트를 같은 HTTP 응답에 담아 보낸다. 경로 위의 공격자가 메시지를 바꾸고 다이제스트도 새로 계산해 넣었다. 받는 쪽의 다이제스트 검사는?"
-  choices: ["실패한다. SHA-256은 충돌 저항성이 있어서다", "실패한다. 공격자는 역상을 찾을 수 없어서다", "통과한다. 해시에는 비밀이 없어 누구나 올바른 다이제스트를 만들 수 있어서다", "통과하지만 다이제스트 길이가 달라져 들킨다"]
-  answer: 2
-  explanation: |
-    공격자는 해시 함수를 알고 있어 바꾼 메시지의 올바른 다이제스트를 바로 계산한다. 그래서 검사가 통과한다.
-    오답 해설: 충돌 저항성과 역상 저항성은 "같은 다이제스트를 내는 다른 입력"을 찾기 어렵다는 성질이다. 이 공격은 다이제스트를 새로 계산할 뿐 그런 입력을 찾지 않는다. 다이제스트 길이는 늘 32바이트라 길이로 들키지 않는다.
+  prompt: 한 다운로드 페이지가 설치 파일과 그 SHA-256 값을 같은 평문 HTTP 응답들로 내준다. 경로 위의 공격자가 설치 파일을 악성 파일로 바꾸고, 페이지에 적힌 SHA-256 값도 악성 파일의 값으로 바꿨다. 사용자가 받은 파일의 SHA-256을 계산해 페이지 값과 비교하면?
+  choices:
+  - 일치한다. 공격자도 악성 파일의 다이제스트를 그대로 계산해 적을 수 있어서다
+  - 어긋난다. 공격자는 원래 파일의 역상을 찾을 수 없어서다
+  - 어긋난다. SHA-256은 충돌 저항성이 있어서다
+  - 일치하지만 다이제스트 길이가 달라져 들킨다
+  answer: 0
+  explanation: 해시에는 비밀이 없으니 누구나 올바른 다이제스트를 만들 수 있다. 공격자는 악성 파일의 SHA-256을 계산해 페이지에 적으면 되므로, 사용자의 비교는 일치한다. 그래서 다이제스트를 메시지와 같은 길로 보내면 변조를 막지 못한다. 오답 해설 - 역상·충돌 저항성은 같은 다이제스트를 내는 다른 입력을 찾기 어렵다는 성질인데, 이 공격은 그런 입력을 찾지 않고 다이제스트를 새로 계산할 뿐이다. 다이제스트 길이는 입력과 관계없이 늘 32바이트라 길이로 들키지 않는다.
   source:
-    quote: "해시에는 비밀이 없으니 누구나 올바른 다이제스트를 만들 수 있기 때문이다."
+    quote: 해시에는 비밀이 없으니 누구나 올바른 다이제스트를 만들 수 있기 때문이다.
 - id: ch06-i03
   rev: 1
   placement: inline
-  section: '6-3'
+  section: 6-3
   objective: 2
   type: mcq
-  prompt: "서버가 쿠키 값에 HMAC 태그를 붙여 두고, 요청이 오면 태그를 검증한다. 검증 코드로 가장 알맞은 것은?"
-  choices: ["`tag == hmac.new(key, value, \"sha256\").hexdigest()`", "`hmac.compare_digest(hmac.new(key, value, \"sha256\").hexdigest(), tag)`", "`hashlib.sha256(value).hexdigest() == tag`", "`hmac.compare_digest(hashlib.sha256(value).hexdigest(), tag)`"]
-  answer: 1
-  explanation: |
-    키로 다시 계산한 태그와 받은 태그를 compare_digest로 비교한다. Python 문서는 바깥에서 받은 태그를 검증할 때 == 대신 이 함수를 쓰라고 권한다.
-    오답 해설: ==는 처음 다른 글자에서 멈출 수 있어 시간 분석의 여지가 있다. 셋째와 넷째 보기는 키 없는 해시라 공격자도 같은 값을 만들 수 있다. 비교 함수를 바꿔도 키가 없다는 문제는 그대로다.
+  prompt: 서버가 쿠키 값에 HMAC 태그를 붙여 두고, 요청이 오면 태그를 검증한다. 검증 코드로 가장 알맞은 것은?
+  choices:
+  - '`hmac.compare_digest(hmac.new(key, value, "sha256").hexdigest(), tag)`'
+  - '`tag == hmac.new(key, value, "sha256").hexdigest()`'
+  - '`hashlib.sha256(value).hexdigest() == tag`'
+  - '`hmac.compare_digest(hashlib.sha256(value).hexdigest(), tag)`'
+  answer: 0
+  explanation: 키로 다시 계산한 태그와 받은 태그를 compare_digest로 비교한다. Python 문서는 바깥에서 받은 태그를 검증할 때 == 대신 이 함수를 쓰라고 권한다. 오답 해설 - `tag == hmac.new(…)`은 키는 맞지만 ==가 처음 다른 글자에서 멈출 수 있어 시간 분석의 여지가 있다. hashlib.sha256(value)로 비교하는 두 보기는 키 없는 해시라 공격자도 같은 값을 만들 수 있다. 비교 함수를 compare_digest로 바꿔도 키가 없다는 문제는 그대로다.
   source:
-    quote: "바깥에서 받은 태그를 검증할 때는 `==` 대신 이 함수를 쓰라고 권한다."
+    quote: 바깥에서 받은 태그를 검증할 때는 `==` 대신 이 함수를 쓰라고 권한다.
 - id: ch06-i04
   rev: 1
   placement: inline
-  section: '6-4'
+  section: 6-4
   objective: 3
   type: mcq
-  prompt: "같은 키로 16바이트 평문 블록 `AAAA…`(16바이트)를 두 번 이어 붙인 32바이트를 ECB로 암호화했다(`-nopad`). 암호문은?"
-  choices: ["두 블록이 서로 다르다", "두 블록이 같다", "16바이트 한 블록만 나온다", "48바이트가 된다"]
-  answer: 1
-  explanation: |
-    ECB는 블록마다 따로 암호화하므로 같은 평문 블록은 같은 암호문 블록이 된다. 6-4절의 YELLOW SUBMARINE 셋도 같은 줄 셋이었다.
+  prompt: 같은 키로 16바이트 평문 블록 `AAAA…`(16바이트)를 두 번 이어 붙인 32바이트를 ECB로 암호화했다(`-nopad`). 암호문은?
+  choices:
+  - 16바이트 한 블록만 나온다
+  - 두 블록이 서로 다르다
+  - 48바이트가 된다
+  - 두 블록이 같다
+  answer: 3
+  explanation: 'ECB는 블록마다 따로 암호화하므로 같은 평문 블록은 같은 암호문 블록이 된다. 6-4절의 YELLOW SUBMARINE 셋도 같은 줄 셋이었다.
+
     오답 해설: 서로 달라지는 것은 앞 블록과 XOR하는 CBC다. 블록 수는 평문과 같다. 패딩을 껐으므로 48바이트가 되지 않는다.
+
+    '
   source:
-    quote: "가장 단순한 ECB는 블록마다 따로 암호화한다."
+    quote: 가장 단순한 ECB는 블록마다 따로 암호화한다.
 - id: ch06-i05
   rev: 1
   placement: inline
-  section: '6-4'
+  section: 6-4
   objective: 3
   type: blank
-  prompt: "패딩을 켠 AES-CBC로 정확히 64바이트 평문을 암호화하면 암호문은 몇 바이트인가? 숫자만 적는다."
-  answer: ["80"]
-  explanation: |
-    길이가 블록(16바이트)의 배수여도 패딩 블록 하나를 더 붙인다. 64 + 16 = 80이다. 6-4절의 32바이트가 48바이트가 된 것과 같은 규칙이다.
+  prompt: 패딩을 켠 AES-CBC로 정확히 64바이트 평문을 암호화하면 암호문은 몇 바이트인가? 숫자만 적는다.
+  answer:
+  - '80'
+  explanation: '길이가 블록(16바이트)의 배수여도 패딩 블록 하나를 더 붙인다. 64 + 16 = 80이다. 6-4절의 32바이트가 48바이트가 된 것과 같은 규칙이다.
+
+    '
   source:
-    quote: "길이가 블록의 배수여도 블록 하나를 패딩으로 더 붙이기 때문에, 복호화하는 쪽은 마지막 블록을 보고 패딩이 어디서 시작하는지 안다."
+    quote: 길이가 블록의 배수여도 블록 하나를 패딩으로 더 붙이기 때문에, 복호화하는 쪽은 마지막 블록을 보고 패딩이 어디서 시작하는지 안다.
 - id: ch06-i06
   rev: 1
   placement: inline
-  section: '6-5'
+  section: 6-5
   objective: 4
   type: predict
-  prompt: "6-5절의 학습용 스트림 모형과 같은 원리다. 출력은?"
-  code: |
-    ks = bytes([7, 200, 31, 64, 9])
+  prompt: 6-5절의 학습용 스트림 모형과 같은 원리다. 출력은?
+  code: 'ks = bytes([7, 200, 31, 64, 9])
+
     plain = b"pay=1"
+
     cipher = bytes(p ^ k for p, k in zip(plain, ks))
+
     t = bytearray(cipher)
+
     t[4] ^= ord("1") ^ ord("8")
+
     print(bytes(c ^ k for c, k in zip(t, ks)))
-  choices: ["b'pay=8'", "b'pay=1'", "b'pay=9'", "ValueError"]
-  answer: 0
-  explanation: |
-    암호문 한 바이트에 '1' XOR '8'을 XOR하면 복호화 때 키스트림이 지워지고 평문의 그 자리가 '1'에서 '8'로 바뀐다. 키스트림을 몰라도 된다.
-    오답 해설: 바꾼 바이트가 평문에 그대로 반영되므로 '1'로 남지 않는다. XOR한 값은 '1'과 '8'의 차이이지 '9'를 만드는 값이 아니다. bytes와 bytearray에 정수 XOR은 정상 연산이라 예외가 나지 않는다.
+
+    '
+  choices:
+  - b'pay=1'
+  - ValueError
+  - b'pay=9'
+  - b'pay=8'
+  answer: 3
+  explanation: '암호문 한 바이트에 ''1'' XOR ''8''을 XOR하면 복호화 때 키스트림이 지워지고 평문의 그 자리가 ''1''에서 ''8''로 바뀐다. 키스트림을 몰라도 된다.
+
+    오답 해설: 바꾼 바이트가 평문에 그대로 반영되므로 ''1''로 남지 않는다. XOR한 값은 ''1''과 ''8''의 차이이지 ''9''를 만드는 값이 아니다. bytes와 bytearray에 정수 XOR은 정상 연산이라 예외가 나지 않는다.
+
+    '
   source:
-    quote: "평문 한 바이트와 암호문 한 바이트가 1대1로 대응하므로, 암호문을 바꾸면 그 자리의 평문이 그대로 바뀐다."
+    quote: 평문 한 바이트와 암호문 한 바이트가 1대1로 대응하므로, 암호문을 바꾸면 그 자리의 평문이 그대로 바뀐다.
 - id: ch06-i07
   rev: 1
   placement: inline
-  section: '6-6'
+  section: 6-6
   objective: 4
   type: mcq
-  prompt: "암호화 후 MAC을 쓰는 받는 쪽의 처리 순서로 6-6절과 맞는 것은?"
-  choices: ["먼저 복호화하고, 평문에 MAC을 계산해 비교한다", "복호화만 하고, 패딩 오류가 없으면 받아들인다", "암호문의 태그를 먼저 검사하고, 맞을 때만 복호화한다", "평문의 SHA-256을 계산해 태그와 비교한다"]
-  answer: 2
-  explanation: |
-    암호문에 MAC을 붙였으므로 받는 쪽은 태그를 먼저 검사하고 맞지 않으면 복호화하지 않는다.
-    오답 해설: 첫 보기는 MAC 먼저, 암호화 나중 방식의 검증 순서로, RFC 7366이 여러 취약점의 원인이었다고 적은 방식이다. 패딩 오류가 없다고 변조가 없는 것은 아니다(6-5절의 비트 뒤집기는 종료 코드 0). 키 없는 SHA-256은 공격자도 계산한다.
+  prompt: 암호화 후 MAC을 쓰는 받는 쪽의 처리 순서로 6-6절과 맞는 것은?
+  choices:
+  - 먼저 복호화하고, 평문에 MAC을 계산해 비교한다
+  - 복호화만 하고, 패딩 오류가 없으면 받아들인다
+  - 평문의 SHA-256을 계산해 태그와 비교한다
+  - 암호문의 태그를 먼저 검사하고, 맞을 때만 복호화한다
+  answer: 3
+  explanation: 암호문에 MAC을 붙였으므로 받는 쪽은 태그를 먼저 검사하고 맞지 않으면 복호화하지 않는다. 오답 해설 - '먼저 복호화하고 평문에 MAC을 계산해 비교'는 MAC 먼저, 암호화 나중 방식의 검증 순서로, RFC 7366이 여러 취약점의 원인이었다고 적은 방식이다. 패딩 오류가 없다고 변조가 없는 것은 아니다(6-5절의 비트 뒤집기는 종료 코드 0). 키 없는 SHA-256은 공격자도 계산한다.
   source:
-    quote: "받는 쪽은 태그를 먼저 검사하고, 맞지 않으면 복호화하지 않는다."
+    quote: 받는 쪽은 태그를 먼저 검사하고, 맞지 않으면 복호화하지 않는다.
 - id: ch06-i08
   rev: 1
   placement: inline
-  section: '6-7'
+  section: 6-7
   objective: 5
   type: mcq
-  prompt: "같은 키와 같은 논스로 평문 p1, p2를 6-5절의 스트림 모형으로 암호화해 c1, c2를 얻었다. 공격자가 p2를 안다면 키 없이 p1을 얻는 방법은?"
-  choices: ["c1을 SHA-256으로 역산한다", "c1 XOR c2 XOR p2를 계산한다", "c1과 c2를 이어 붙여 복호화한다", "논스를 바꿔 다시 보내게 한다"]
-  answer: 1
-  explanation: |
-    c1 XOR c2에서 키스트림이 지워져 p1 XOR p2가 남는다. 여기에 아는 p2를 XOR하면 p1이 나온다.
+  prompt: 같은 키와 같은 논스로 평문 p1, p2를 6-5절의 스트림 모형으로 암호화해 c1, c2를 얻었다. 공격자가 p2를 안다면 키 없이 p1을 얻는 방법은?
+  choices:
+  - 논스를 바꿔 다시 보내게 한다
+  - c1을 SHA-256으로 역산한다
+  - c1 XOR c2 XOR p2를 계산한다
+  - c1과 c2를 이어 붙여 복호화한다
+  answer: 2
+  explanation: 'c1 XOR c2에서 키스트림이 지워져 p1 XOR p2가 남는다. 여기에 아는 p2를 XOR하면 p1이 나온다.
+
     오답 해설: 해시는 역산할 수 없고 이 공격에 필요하지도 않다. 이어 붙여도 키가 없으면 복호화할 수 없다. 논스를 바꾸게 하는 것은 오히려 이 공격을 막는 쪽이다.
+
+    '
   source:
-    quote: "두 암호문을 XOR하면 키스트림이 지워지고 두 평문의 XOR만 남는다."
+    quote: 두 암호문을 XOR하면 키스트림이 지워지고 두 평문의 XOR만 남는다.
 - id: ch06-i09
   rev: 1
   placement: inline
-  section: '6-8'
+  section: 6-8
   objective: 5
   type: ox
-  prompt: "이 장의 compose.yaml은 `/work`를 tmpfs로 두었으므로, `docker compose -p ns06 down -v` 뒤에는 실험에서 만든 키 파일과 암호문이 남지 않는다."
-  answer: true
-  explanation: |
-    tmpfs는 메모리 위의 임시 파일 시스템이라 컨테이너를 내리면 그 안의 파일이 함께 사라진다.
-    오답 해설: 거짓으로 보면 /work가 내 PC의 폴더에 연결된 바인드 마운트라고 본 것이다. 이 장의 compose.yaml에는 바인드 마운트가 없다.
+  prompt: 6-8절처럼 `docker compose -p ns06 down -v`로 실험을 지운 뒤, 같은 compose.yaml로 다시 띄워 셸에 들어갔다. 앞 실험에서 만든 `t.enc`가 `/work`에 그대로 남아 있다.
+  answer: false
+  explanation: /work는 메모리 위의 임시 폴더(tmpfs)라서 컨테이너를 내리면 그 안의 키와 파일이 함께 사라진다. 다시 띄운 컨테이너의 /work는 빈 tmpfs로 새로 생기므로 t.enc는 없다. 참으로 보면 /work가 컨테이너를 내려도 남는 저장소라고 본 것이다. 이 장의 compose.yaml은 /work를 tmpfs로만 둔다.
   source:
-    quote: "`/work`는 tmpfs라서 키와 파일도 함께 사라진다."
+    quote: '`/work`는 tmpfs라서 키와 파일도 함께 사라진다.'
 - id: ch06-e01
   rev: 1
   placement: end
-  section: '6-2'
+  section: 6-2
   objective: 1
   type: mcq
-  prompt: "공격자가 이미 공개된 계약서 A와 다이제스트가 같은 다른 계약서 B를 만들려 한다. 해시의 어떤 성질이 이것을 어렵게 하나?"
-  choices: ["역상 저항성", "제2 역상 저항성", "고정 길이 출력", "눈에 띄는 비트 차이"]
+  prompt: 공격자가 이미 공개된 계약서 A와 다이제스트가 같은 다른 계약서 B를 만들려 한다. 해시의 어떤 성질이 이것을 어렵게 하나?
+  choices:
+  - 고정 길이 출력
+  - 제2 역상 저항성
+  - 역상 저항성
+  - 충돌 저항성
   answer: 1
-  explanation: |
-    주어진 메시지 A와 다이제스트가 같은 다른 메시지를 찾기 어렵다는 것이 제2 역상 저항성이다.
-    오답 해설: 역상 저항성은 다이제스트만 보고 입력을 찾는 문제다. 여기서는 메시지 A가 주어졌다. 고정 길이와 비트 차이는 관찰한 특징이지 이 공격을 막는 성질의 이름이 아니다.
+  explanation: 주어진 메시지 A와 다이제스트가 같은 다른 메시지를 찾기 어렵다는 것이 제2 역상 저항성이다. 오답 해설 - 역상 저항성은 다이제스트만 보고 입력을 찾는 문제인데, 여기서는 메시지 A 자체가 주어졌다. 충돌 저항성은 다이제스트가 같은 아무 메시지 두 개를 찾는 문제라 두 메시지를 모두 공격자가 고를 수 있을 때다. 이 공격은 A가 이미 정해져 있다. 고정 길이는 관찰한 특징이지 이 공격을 막는 성질의 이름이 아니다.
   source:
-    quote: "주어진 메시지와 같은 다이제스트를 내는 **다른** 메시지"
+    quote: 주어진 메시지와 같은 다이제스트를 내는 **다른** 메시지
 - id: ch06-e02
   rev: 1
   placement: end
-  section: '6-3'
+  section: 6-3
   objective: 2
   type: predict
-  prompt: "아래 코드의 출력은?"
-  code: |
-    import hmac
+  prompt: 아래 코드의 출력은?
+  code: 'import hmac
+
     key = b"lab-secret"
+
     t1 = hmac.new(key, b"amount=100", "sha256").hexdigest()
+
     t2 = hmac.new(b"other", b"amount=100", "sha256").hexdigest()
+
     t3 = hmac.new(key, b"amount=100", "sha256").hexdigest()
+
     print(hmac.compare_digest(t1, t2), hmac.compare_digest(t1, t3), len(t1))
-  choices: ["False True 64", "True True 64", "False True 32", "False False 64"]
-  answer: 0
-  explanation: |
-    키가 다르면 태그가 달라 False, 같은 키와 메시지면 같은 태그라 True다. hexdigest는 32바이트를 16진수 64글자로 쓴다.
+
+    '
+  choices:
+  - True True 64
+  - False True 64
+  - False True 32
+  - False False 64
+  answer: 1
+  explanation: '키가 다르면 태그가 달라 False, 같은 키와 메시지면 같은 태그라 True다. hexdigest는 32바이트를 16진수 64글자로 쓴다.
+
     오답 해설: 메시지가 같아도 키가 다르면 태그는 다르다. 32는 digest()의 바이트 수다. HMAC은 결정적이므로 같은 입력의 두 계산은 같다.
+
+    '
   source:
-    quote: "메시지가 바뀌어도, 키가 바뀌어도 태그가 완전히 달라진다."
+    quote: 메시지가 바뀌어도, 키가 바뀌어도 태그가 완전히 달라진다.
 - id: ch06-e03
   rev: 1
   placement: end
-  section: '6-3'
+  section: 6-3
   objective: 2
   type: ox
-  prompt: "HMAC 태그를 붙여 보내면 경로 위의 관찰자는 메시지 내용을 읽을 수 없다."
+  prompt: HMAC 태그를 붙여 보내면 경로 위의 관찰자는 메시지 내용을 읽을 수 없다.
   answer: false
-  explanation: |
-    HMAC은 무결성을 지킬 뿐 기밀성은 주지 않는다. 메시지는 평문 그대로 간다.
+  explanation: 'HMAC은 무결성을 지킬 뿐 기밀성은 주지 않는다. 메시지는 평문 그대로 간다.
+
     오답 해설: 참으로 보면 MAC과 암호화를 같은 것으로 본 것이다. 내용을 숨기려면 6-4절의 암호화가 필요하다.
+
+    '
   source:
-    quote: "HMAC은 무결성을 지키지만 기밀성은 주지 않는다."
+    quote: HMAC은 무결성을 지키지만 기밀성은 주지 않는다.
 - id: ch06-e04
   rev: 1
   placement: end
-  section: '6-4'
+  section: 6-4
   objective: 3
   type: blank
-  prompt: "CBC에서 첫 평문 블록은 앞 암호문 블록이 없으므로 대신 무엇과 XOR하나? 영문 약자로 적는다."
-  answer: ["IV", "iv", "초기화 벡터"]
-  explanation: |
-    CBC는 각 평문 블록을 앞 암호문 블록과 XOR한 뒤 암호화하고, 첫 블록에는 초기화 벡터(IV)를 쓴다.
+  prompt: 16바이트 평문 블록 넷이 A, B, A, A 순서로 이어진 64바이트를 같은 키로 ECB(`-nopad`)로 암호화했다. A와 B는 서로 다른 블록이다. 암호문 블록 넷 가운데 서로 다른 것은 몇 종류인가? (숫자)
+  answer:
+  - '2'
+  - 2종류
+  - 2개
+  explanation: ECB는 블록마다 따로 암호화하므로 같은 평문 블록은 같은 암호문 블록이 된다. A 셋은 같은 암호문 블록 하나, B는 다른 블록 하나라 2종류다. 같은 키로 이 64바이트를 openssl로 ECB 암호화해 실제로 2종류임을 확인했다. 4로 답했다면 CBC처럼 앞 블록과 XOR한다고 본 것이고, 1로 답했다면 B도 같은 블록이 된다고 본 것이다.
   source:
-    quote: "첫 블록에는 앞 블록이 없으므로 **초기화 벡터**(initialization vector, IV)를 대신 쓴다."
+    quote: 가장 단순한 ECB는 블록마다 따로 암호화한다.
 - id: ch06-e05
   rev: 1
   placement: end
-  section: '6-5'
+  section: 6-5
   objective: 4
   type: mcq
-  prompt: "6-5절에서 CBC 암호문의 첫 블록 9번 바이트를 바꿨더니 복호화 결과는 어떻게 되었나?"
-  choices: ["복호화가 bad decrypt로 실패했다", "둘째 블록의 금액이 바뀌고 첫 블록이 깨졌으며 종료 코드는 0이었다", "첫 블록의 9번 바이트만 바뀌고 나머지는 그대로였다", "모든 블록이 깨졌다"]
-  answer: 1
-  explanation: |
-    CBC 복호화에서 첫째 암호문 블록은 둘째 평문 블록과 XOR되므로 둘째 블록의 같은 자리가 바뀐다. 첫째 블록은 복호화 결과가 통째로 깨진다. 패딩이 있는 마지막 블록은 건드리지 않아 오류 없이 끝났다.
-    오답 해설: 패딩 블록을 건드리지 않았으므로 bad decrypt가 나지 않는다. 첫 블록 자신은 한 바이트가 아니라 통째로 깨진다. 셋째 블록 이후는 영향을 받지 않는다.
+  prompt: 6-5절의 `t.enc`(평문 `from=alice;to=bob;amount=0000100`)에서 이번에는 첫째 암호문 블록의 13번 바이트에 `'1' XOR '5'`를 XOR했다. 둘째 평문 블록은 `b;amount=0000100`이다. 복호화 결과는?
+  choices:
+  - 금액이 0000500이 되고 첫째 평문 블록은 깨지며, 종료 코드는 0이다
+  - 금액이 0000500이 되고 다른 바이트는 모두 그대로다
+  - 금액은 그대로이고 첫째 평문 블록의 13번 바이트만 바뀐다
+  - 패딩 블록이 깨져 복호화가 실패한다
+  answer: 0
+  explanation: CBC 복호화에서 둘째 평문 블록은 둘째 암호문 블록을 복호화한 값과 첫째 암호문 블록의 XOR이다. 그래서 첫째 암호문 블록의 13번 바이트를 바꾸면 둘째 평문 블록의 13번 바이트('1')가 '5'로 바뀌어 금액이 0000500이 된다. 첫째 암호문 블록 자신은 복호화 결과가 통째로 깨진다. 마지막 패딩 블록은 건드리지 않았으므로 오류 없이 끝난다. 원고와 같은 키·IV로 openssl을 실행해 `b;amount=0000500`, 종료 코드 0을 확인했다. 오답 해설 - 다른 바이트가 모두 그대로인 것은 6-5절의 스트림 모형일 때다. 첫째 평문 블록의 같은 자리만 바뀐다고 본 것은 CBC에서 암호문 블록이 다음 평문 블록과 XOR된다는 점을 놓쳤다. 셋째 블록(패딩)의 재료인 둘째 암호문 블록은 바꾸지 않았다.
   source:
-    quote: "복호화는 오류 없이 끝났고(종료 코드 0) 금액은 `9000100`이 되었다."
+    quote: 그러니 첫째 암호문 블록의 한 바이트를 바꾸면 둘째 평문 블록의 **같은 자리** 바이트가 같은 비트만큼 바뀐다.
 - id: ch06-e06
   rev: 1
   placement: end
-  section: '6-6'
+  section: 6-6
   objective: 4
   type: mcq
-  prompt: "셸에서 `openssl enc -aes-256-gcm`이 `AEAD ciphers not supported`로 거절되는 이유로 openssl enc 매뉴얼이 든 것은?"
-  choices: ["OpenSSL 3.0에 AES-GCM 구현이 없어서", "GCM은 대칭 암호가 아니어서", "키 길이 32바이트가 GCM에 맞지 않아서", "출력을 흘려보내기 시작한 뒤에야 인증 태그를 검사할 수 있어서"]
-  answer: 3
-  explanation: |
-    enc는 평문을 흘려보내야 하는데, 그러면 태그 검증 전에 평문이 나간다. 매뉴얼은 이 때문에 CCM과 GCM을 지원하지 않는다고 적는다.
-    오답 해설: OpenSSL 라이브러리에는 GCM이 있고 TLS 1.3도 이를 쓴다. GCM은 AES로 만든 대칭 인증 암호다. AES-256 키는 32바이트가 맞다.
+  prompt: openssl enc 매뉴얼이 GCM을 지원하지 않는 이유로 든 점에 비추어, 인증 암호로 받은 데이터를 복호화하는 프로그램은 복호화한 평문을 언제 내보내야 하나?
+  choices:
+  - 복호화하는 대로 바로 흘려보낸다
+  - 패딩 검사를 통과하면 바로 내보낸다
+  - 인증 태그를 검사해 맞은 뒤에 내보낸다
+  - 태그 검사와 상관없이 마지막 블록을 읽은 뒤에 내보낸다
+  answer: 2
+  explanation: 매뉴얼은 openssl enc가 출력을 흘려보내기 시작한 뒤에야 인증 태그를 검사할 수 있어서 GCM 같은 인증 암호 방식을 지원하지 않는다고 적는다. 거꾸로 말하면 인증 암호의 평문은 태그 검사가 끝나 맞은 뒤에 내보내야 한다. 6-6절의 open_sealed가 태그를 먼저 검사하는 것과 같은 원칙이다. 오답 해설 - 바로 흘려보내면 변조된 평문이 태그 검사 전에 나간다. 패딩 오류가 없다고 변조가 없는 것은 아니다(6-5절은 종료 코드 0이었다). 마지막 블록까지 읽어도 태그를 검사하지 않으면 변조를 모른다.
   source:
-    quote: "openssl enc 매뉴얼은 이 명령이 출력을 흘려보내기 시작한 뒤에야 인증 태그를 검사할 수 있어서 CCM과 GCM 같은 인증 암호 방식을 지원하지 않으며 앞으로도 지원하지 않겠다고 적는다."
+    quote: openssl enc 매뉴얼은 이 명령이 출력을 흘려보내기 시작한 뒤에야 인증 태그를 검사할 수 있어서 CCM과 GCM 같은 인증 암호 방식을 지원하지 않으며 앞으로도 지원하지 않겠다고 적는다.
 - id: ch06-e07
   rev: 1
   placement: end
-  section: '6-6'
+  section: 6-6
   objective: 4
   type: ox
-  prompt: "6-6절의 `open_sealed`는 태그가 맞지 않으면 복호화하지 않고 None을 돌려준다."
+  prompt: 6-6절의 `open_sealed`는 태그가 맞지 않으면 복호화하지 않고 None을 돌려준다.
   answer: true
-  explanation: |
-    open_sealed는 compare_digest로 태그를 먼저 비교하고, 다르면 바로 None을 돌려준다. 비트를 뒤집은 암호문에서 None이 나왔다.
+  explanation: 'open_sealed는 compare_digest로 태그를 먼저 비교하고, 다르면 바로 None을 돌려준다. 비트를 뒤집은 암호문에서 None이 나왔다.
+
     오답 해설: 거짓으로 보면 복호화 뒤에 검사한다고 본 것이다. 함수는 검사가 통과한 뒤에만 xor로 복호화한다.
+
+    '
   source:
-    quote: "받는 쪽은 태그를 먼저 검사하고, 맞지 않으면 복호화하지 않는다."
+    quote: 받는 쪽은 태그를 먼저 검사하고, 맞지 않으면 복호화하지 않는다.
 - id: ch06-e08
   rev: 1
   placement: end
-  section: '6-7'
+  section: 6-7
   objective: 5
   type: mcq
-  prompt: "세션 토큰을 만드는 코드로 6-7절의 권고에 맞는 것은?"
-  choices: ["`random.Random(2026).getrandbits(256)`", "`hashlib.sha256(user_name.encode()).hexdigest()`", "`secrets.token_hex(32)`", "`str(time.time())`"]
+  prompt: 세션 토큰을 만드는 코드로 6-7절의 권고에 맞는 것은?
+  choices:
+  - '`hashlib.sha256(user_name.encode()).hexdigest()`'
+  - '`random.Random(2026).getrandbits(256)`'
+  - '`secrets.token_hex(32)`'
+  - '`str(time.time())`'
   answer: 2
-  explanation: |
-    secrets 문서는 보안 토큰 같은 비밀에 secrets를 쓰라고 하고, 32바이트면 보통의 쓰임에 충분하다고 본다.
+  explanation: 'secrets 문서는 보안 토큰 같은 비밀에 secrets를 쓰라고 하고, 32바이트면 보통의 쓰임에 충분하다고 본다.
+
     오답 해설: 시드가 정해진 random은 같은 수열을 낸다. 사용자 이름의 해시는 이름을 아는 누구나 계산한다. 시각은 짐작할 수 있다.
+
+    '
   source:
-    quote: "비밀번호, 인증, 보안 토큰 같은 비밀에는 `secrets`를 쓰라고 한다."
+    quote: 비밀번호, 인증, 보안 토큰 같은 비밀에는 `secrets`를 쓰라고 한다.
 - id: ch06-e09
   rev: 1
   placement: end
-  section: '6-7'
+  section: 6-7
   objective: 5
   type: predict
-  prompt: "아래 코드의 출력은?"
-  code: |
-    import random
+  prompt: 아래 코드의 출력은?
+  code: 'import random
+
     a = random.Random(7).getrandbits(32)
+
     b = random.Random(7).getrandbits(32)
+
     c = random.Random(8).getrandbits(32)
+
     print(a == b, a == c)
-  choices: ["True False", "False False", "True True", "False True"]
-  answer: 0
-  explanation: |
-    같은 시드 7로 만든 두 생성기는 같은 수를 낸다. 시드 8은 다른 수열이라 같은 값이 나올 가능성은 사실상 없다(이 코드에서는 실제로 다르다).
-    오답 해설: random은 시드가 같으면 같은 수열을 내므로 a와 b는 같다. 시드가 다른 c까지 같다고 보면 셋째 보기, 거꾸로 읽으면 넷째 보기가 된다.
+
+    '
+  choices:
+  - False False
+  - True True
+  - True False
+  - False True
+  answer: 2
+  explanation: 같은 시드 7로 만든 두 생성기는 같은 수열을 내므로 a == b는 True다. 시드 8은 다른 수열이라 이 코드에서는 a와 c가 다르다(Python 3.12로 실행해 확인했다). 오답 해설 - 'False False'와 'False True'는 시드가 같아도 다른 수가 나온다고 본 것인데, random은 시드가 같으면 같은 수열을 낸다. 'True True'는 시드가 달라도 같은 수가 나온다고 본 것이다.
   source:
-    quote: "Python의 `random` 모듈은 시드가 같으면 같은 수열을 낸다."
+    quote: Python의 `random` 모듈은 시드가 같으면 같은 수열을 낸다.

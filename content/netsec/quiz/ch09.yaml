@@ -1,309 +1,368 @@
 - id: ch09-i01
   rev: 1
   placement: inline
-  section: '9-2'
+  section: 9-2
   objective: 1
   type: mcq
-  prompt: "서버의 기본 체인이 `type filter hook input priority filter; policy drop;`이다. 이 체인의 어느 규칙에도 맞지 않는 패킷이 input 훅에 왔다. 이 패킷은 어떻게 되는가?"
-  choices: ["소리 없이 버려진다", "정책의 기본값이 accept이므로 통과한다", "TCP RST를 돌려받고 버려진다", "같은 훅의 다음 규칙 파일로 넘어가 다시 평가된다"]
-  answer: 0
-  explanation: |
-    정책은 체인 안의 규칙이 명시적으로 허용하거나 거부하지 않은 패킷에 적용된다. 이 체인은 정책을 drop으로 적었으므로 패킷은 답 없이 버려진다.
-    오답 해설: accept가 기본값인 것은 정책을 적지 않았을 때의 이야기이고, 이 체인은 drop을 적었다. RST를 돌려주는 것은 reject with tcp reset 규칙이고 정책이 아니다. 규칙 파일은 불러올 때 커널에 들어가는 것이지 패킷이 차례로 지나가는 단계가 아니다.
+  prompt: 서버의 기본 체인이 `type filter hook input priority filter; policy drop;`이다. 이 체인의 어느 규칙에도 맞지 않는 패킷이 input 훅에 왔다. 이 패킷은 어떻게 되는가?
+  choices:
+  - 정책의 기본값이 accept이므로 통과한다
+  - 같은 훅의 다음 규칙 파일로 넘어가 다시 평가된다
+  - 소리 없이 버려진다
+  - TCP RST를 돌려받고 버려진다
+  answer: 2
+  explanation: '정책은 체인 안의 규칙이 명시적으로 허용하거나 거부하지 않은 패킷에 적용된다. 이 체인은 정책을 drop으로 적었으므로 패킷은 답 없이 버려진다.
+
+    오답 해설: accept가 기본값인 것은 정책을 적지 않았을 때의 이야기이고, 이 체인은 drop을 적었다. RST를 돌려주는 것은 reject with tcp reset 규칙이고 정책이 아니다. 규칙 파일은 불러올 때 커널에 들어가는 것이지 패킷이 차례로 지나가는 단계가 아니다.'
   source:
-    quote: "매뉴얼은 정책을 체인 안의 규칙이 명시적으로 허용하거나 거부하지 않은 패킷을 어떻게 할지 정하는 값이라고 설명하고, `accept`(기본값)와 `drop` 두 가지가 있다고 적는다."
+    quote: 매뉴얼은 정책을 체인 안의 규칙이 명시적으로 허용하거나 거부하지 않은 패킷을 어떻게 할지 정하는 값이라고 설명하고, `accept`(기본값)와 `drop` 두 가지가 있다고 적는다.
 - id: ch09-i02
   rev: 1
   placement: inline
-  section: '9-3'
+  section: 9-3
   objective: 1
   type: ox
-  prompt: "9-3절의 `table inet filter`는 IPv4와 IPv6를 함께 다루는 표이므로, 그 안의 `ip protocol icmp accept` 규칙은 IPv6의 ICMPv6 패킷도 허용한다."
+  prompt: 9-3절의 `table inet filter`는 IPv4와 IPv6를 함께 다루는 표이므로, 그 안의 `ip protocol icmp accept` 규칙은 IPv6의 ICMPv6 패킷도 허용한다.
   answer: false
-  explanation: |
-    inet 표는 두 판의 패킷을 모두 받지만, 규칙마다 맞는 판이 다르다. `nft -c --debug=netlink`로 번역해 보니 `ip protocol icmp`는 먼저 계열이 IPv4인지 비교했다. 그래서 IPv4 패킷에만 맞고, ICMPv6를 받으려면 규칙을 따로 둔다. 반면 `tcp dport 80`에는 계열 비교가 없어 두 판에 함께 걸린다.
+  explanation: 'inet 표는 두 판의 패킷을 모두 받지만, 규칙마다 맞는 판이 다르다. `nft -c --debug=netlink`로 번역해 보니 `ip protocol icmp`는 먼저 계열이 IPv4인지 비교했다. 그래서 IPv4 패킷에만 맞고, ICMPv6를 받으려면 규칙을 따로 둔다. 반면 `tcp dport 80`에는 계열 비교가 없어 두 판에 함께 걸린다.
+
+    '
   source:
-    quote: "곧 이 규칙은 IPv4 패킷에만 맞는다."
+    quote: 곧 이 규칙은 IPv4 패킷에만 맞는다.
 - id: ch09-i03
   rev: 1
   placement: inline
-  section: '9-4'
+  section: 9-4
   objective: 2
   type: mcq
-  prompt: "9-4절에서 클라이언트의 `nc -zv -w 2`가 8080번은 곧바로 `Connection refused`, 5432번은 2초 뒤 `timed out`으로 끝났다. 5432번이 이렇게 끝난 이유로 맞는 것은?"
-  choices: ["어느 규칙에도 맞지 않아 정책 drop이 아무 답 없이 버렸다", "reject 규칙이 RST를 돌려주었다", "서버에서 5432번 서비스가 떠 있지 않았다", "`ct state invalid drop` 규칙에 맞았다"]
-  answer: 0
-  explanation: |
-    5432번을 허용하거나 거절하는 규칙이 없으므로 새 연결의 SYN은 정책 drop으로 간다. 답이 없으니 클라이언트는 -w 2의 2초를 기다린 뒤 시간 초과를 낸다.
+  prompt: 9-4절에서 클라이언트의 `nc -zv -w 2`가 8080번은 곧바로 `Connection refused`, 5432번은 2초 뒤 `timed out`으로 끝났다. 5432번이 이렇게 끝난 이유로 맞는 것은?
+  choices:
+  - reject 규칙이 RST를 돌려주었다
+  - '`ct state invalid drop` 규칙에 맞았다'
+  - 서버에서 5432번 서비스가 떠 있지 않았다
+  - 어느 규칙에도 맞지 않아 정책 drop이 아무 답 없이 버렸다
+  answer: 3
+  explanation: '5432번을 허용하거나 거절하는 규칙이 없으므로 새 연결의 SYN은 정책 drop으로 간다. 답이 없으니 클라이언트는 -w 2의 2초를 기다린 뒤 시간 초과를 낸다.
+
     오답 해설: reject는 8080번 규칙이고, RST가 오면 timed out이 아니라 Connection refused가 난다. 5432번 서비스는 규칙을 넣기 전 접속에 성공했으므로 떠 있었다. 처음 보내는 SYN은 invalid가 아니라 new 상태다.
+
+    '
   source:
-    quote: "80번은 허용, 8080번은 거절(`reject`), 5432번은 어느 규칙에도 맞지 않아 정책(`drop`)으로 간다."
+    quote: 80번은 허용, 8080번은 거절(`reject`), 5432번은 어느 규칙에도 맞지 않아 정책(`drop`)으로 간다.
 - id: ch09-i04
   rev: 1
   placement: inline
-  section: '9-4'
+  section: 9-4
   objective: 2
   type: predict
-  prompt: "9-4절의 첫 일치 모형을 줄인 코드다. 정책은 drop이다. 출력은?"
-  code: |
-    RULES = [
-        (lambda p: p["state"] in ("established", "related"), "accept"),
-        (lambda p: p["iif"] == "lo", "accept"),
-        (lambda p: p["dport"] == 80, "accept"),
-    ]
-    def evaluate(p):
-        for match, verdict in RULES:
-            if match(p):
-                return verdict
-        return "drop"
-    print([evaluate(p) for p in [
-        {"state": "established", "iif": "eth0", "dport": 5432},
-        {"state": "new", "iif": "eth0", "dport": 5432},
-        {"state": "new", "iif": "lo", "dport": 5432},
-    ]])
-  choices: ["['accept', 'drop', 'accept']", "['drop', 'drop', 'accept']", "['accept', 'drop', 'drop']", "['drop', 'drop', 'drop']"]
-  answer: 0
-  explanation: |
-    첫 패킷은 이미 맺어진 연결이라 첫 규칙에서 accept다. 둘째는 바깥에서 새로 오는 5432번이라 세 규칙 모두 맞지 않아 drop이다. 셋째는 lo로 들어왔으므로 둘째 규칙에서 accept다.
-    오답 해설: 둘째 보기는 상태 규칙이 포트와 상관없이 맺어진 연결을 통과시킨다는 점을 놓쳤다. 셋째 보기는 lo 규칙을 놓쳤다. 넷째 보기는 80번이 아니면 모두 막힌다고 본 것이다.
+  prompt: 9-4절의 첫 일치 모형을 줄인 코드다. 정책은 drop이다. 출력은?
+  code: "RULES = [\n    (lambda p: p[\"state\"] in (\"established\", \"related\"), \"accept\"),\n    (lambda p: p[\"iif\"] == \"lo\", \"accept\"),\n    (lambda p: p[\"dport\"] == 80, \"accept\"),\n]\ndef evaluate(p):\n    for match, verdict in RULES:\n        if match(p):\n            return verdict\n    return \"drop\"\nprint([evaluate(p) for p in [\n    {\"state\": \"established\", \"iif\": \"eth0\", \"dport\": 5432},\n    {\"state\": \"new\", \"iif\": \"eth0\", \"dport\": 5432},\n    {\"state\": \"new\", \"iif\": \"lo\", \"dport\": 5432},\n]])\n"
+  choices:
+  - '[''drop'', ''drop'', ''accept'']'
+  - '[''accept'', ''drop'', ''drop'']'
+  - '[''accept'', ''drop'', ''accept'']'
+  - '[''drop'', ''drop'', ''drop'']'
+  answer: 2
+  explanation: 패킷 1은 이미 맺어진 연결이라 첫 규칙에서 accept다. 패킷 2는 바깥에서 새로 오는 5432번이라 세 규칙 모두 맞지 않아 정책 drop이다. 패킷 3은 lo로 들어왔으므로 lo 규칙에서 accept다. 오답 해설 - ['drop', 'drop', 'accept']는 상태 규칙이 포트와 상관없이 맺어진 연결을 통과시킨다는 점을 놓쳤다. ['accept', 'drop', 'drop']은 lo 규칙을 놓쳤다. ['drop', 'drop', 'drop']은 80번이 아니면 모두 막힌다고 본 것이다.
   source:
-    quote: "넷째 줄을 보자. 목적지가 5432번이어도 이미 맺어진 연결의 패킷이면 통과한다."
+    quote: 넷째 줄을 보자. 목적지가 5432번이어도 이미 맺어진 연결의 패킷이면 통과한다.
 - id: ch09-i05
   rev: 1
   placement: inline
-  section: '9-5'
+  section: 9-5
   objective: 2
   type: mcq
-  prompt: "9-5절에서 서버가 정책 drop으로 버린 5432번 SYN이 서버 쪽 `cap`의 tcpdump 캡처에는 두 줄 보였다. 버린 패킷이 캡처에 보인 이유는?"
-  choices: ["tcpdump는 패킷이 input 훅에 닿기 전에 장치에서 잡기 때문이다", "drop 판정은 패킷을 버리기 전에 복사본을 캡처 장치로 보내기 때문이다", "`cap`은 서버와 다른 네트워크 네임스페이스에서 선 위의 패킷을 보기 때문이다", "정책 drop은 처음 패킷 하나는 통과시키고 다음 패킷부터 버리기 때문이다"]
-  answer: 0
-  explanation: |
-    캡처는 장치에서 일어나고 필터 판정은 그 뒤 input 훅에서 일어난다. 그래서 버려진 패킷도 캡처에는 남는다. 두 줄인 것은 답을 못 받은 클라이언트가 SYN을 재전송했기 때문이다.
+  prompt: 9-5절에서 서버가 정책 drop으로 버린 5432번 SYN이 서버 쪽 `cap`의 tcpdump 캡처에는 두 줄 보였다. 버린 패킷이 캡처에 보인 이유는?
+  choices:
+  - '`cap`은 서버와 다른 네트워크 네임스페이스에서 선 위의 패킷을 보기 때문이다'
+  - tcpdump는 패킷이 input 훅에 닿기 전에 장치에서 잡기 때문이다
+  - 정책 drop은 처음 패킷 하나는 통과시키고 다음 패킷부터 버리기 때문이다
+  - drop 판정은 패킷을 버리기 전에 복사본을 캡처 장치로 보내기 때문이다
+  answer: 1
+  explanation: '캡처는 장치에서 일어나고 필터 판정은 그 뒤 input 훅에서 일어난다. 그래서 버려진 패킷도 캡처에는 남는다. 두 줄인 것은 답을 못 받은 클라이언트가 SYN을 재전송했기 때문이다.
+
     오답 해설: drop은 패킷을 소리 없이 버릴 뿐 복사본을 보내지 않는다. `cap`은 network_mode로 서버의 네임스페이스를 공유한다. 정책은 맞은 모든 패킷에 같은 판정을 내리며, 응답이 없었으므로 첫 패킷도 통과하지 않았다.
+
+    '
   source:
-    quote: "tcpdump는 패킷이 input 훅에 닿기 전에 장치에서 잡으므로, 버려진 패킷도 캡처에는 보인다."
+    quote: tcpdump는 패킷이 input 훅에 닿기 전에 장치에서 잡으므로, 버려진 패킷도 캡처에는 보인다.
 - id: ch09-i06
   rev: 1
   placement: inline
-  section: '9-6'
+  section: 9-6
   objective: 3
   type: mcq
-  prompt: "9-3절 규칙이 걸린 서버에서 클라이언트가 80번에 연결해 내려받는 중이다. 이때 운영자가 `nft insert rule inet filter input tcp dport 80 drop`을 실행했다. 진행 중이던 80번 연결은 어떻게 되는가?"
-  choices: ["그 연결의 패킷도 끼워 넣은 규칙에 먼저 맞아 버려진다", "상태 규칙 덕분에 진행 중인 연결은 계속 통과한다", "새 연결만 막히고 진행 중인 연결은 영향이 없다", "규칙 파일을 다시 불러오기 전에는 새 규칙이 적용되지 않는다"]
-  answer: 0
-  explanation: |
-    insert는 체인 맨 앞에 넣으므로 새 drop 규칙이 상태 규칙보다 먼저 평가된다. 진행 중인 연결의 패킷도 목적지가 80번이라 여기서 끝난다.
+  prompt: 9-3절 규칙이 걸린 서버에서 클라이언트가 80번에 연결해 내려받는 중이다. 이때 운영자가 `nft insert rule inet filter input tcp dport 80 drop`을 실행했다. 진행 중이던 80번 연결은 어떻게 되는가?
+  choices:
+  - 상태 규칙 덕분에 진행 중인 연결은 계속 통과한다
+  - 그 연결의 패킷도 끼워 넣은 규칙에 먼저 맞아 버려진다
+  - 새 연결만 막히고 진행 중인 연결은 영향이 없다
+  - 규칙 파일을 다시 불러오기 전에는 새 규칙이 적용되지 않는다
+  answer: 1
+  explanation: 'insert는 체인 맨 앞에 넣으므로 새 drop 규칙이 상태 규칙보다 먼저 평가된다. 진행 중인 연결의 패킷도 목적지가 80번이라 여기서 끝난다.
+
     오답 해설: 상태 규칙은 새 규칙보다 뒤에 있어 평가될 기회가 없다. 새 연결만 막히는 것은 drop 규칙을 상태 규칙 뒤에 두었을 때다. nft insert는 명령을 실행하는 즉시 적용되었고, 9-6절의 접속이 바로 시간 초과로 끝났다.
+
+    '
   source:
-    quote: "끼워 넣은 규칙이 연결 상태 규칙보다 앞에 있으므로, 이미 맺어진 80번 연결의 패킷까지 버린다."
+    quote: 끼워 넣은 규칙이 연결 상태 규칙보다 앞에 있으므로, 이미 맺어진 80번 연결의 패킷까지 버린다.
 - id: ch09-i07
   rev: 1
   placement: inline
-  section: '9-7'
+  section: 9-7
   objective: 4
   type: mcq
-  prompt: "9-7절에서 `gw`에 마스커레이드를 넣은 뒤 `inside`(`192.168.50.2`)가 서버의 80번에 접속했다. 서버 쪽 캡처에서 SYN의 출발지 주소는?"
-  choices: ["10.77.9.4", "192.168.50.2", "192.168.50.1", "10.77.9.1"]
+  prompt: 9-7절에서 `gw`에 마스커레이드를 넣은 뒤 `inside`(`192.168.50.2`)가 서버의 80번에 접속했다. 서버 쪽 캡처에서 SYN의 출발지 주소는?
+  choices:
+  - 10.77.9.4
+  - 10.77.9.1
+  - 192.168.50.1
+  - 192.168.50.2
   answer: 0
-  explanation: |
-    마스커레이드는 출발지를 나가는 인터페이스(gw의 eth0)의 주소로 바꾼다. 그래서 서버는 gw의 주소 10.77.9.4를 본다.
+  explanation: '마스커레이드는 출발지를 나가는 인터페이스(gw의 eth0)의 주소로 바꾼다. 그래서 서버는 gw의 주소 10.77.9.4를 본다.
+
     오답 해설: 192.168.50.2는 바꾸기 전의 출발지다. 192.168.50.1은 gw의 안쪽 장치(veth-gw) 주소이고 패킷은 eth0으로 나갔다. 10.77.9.1은 Docker 브리지의 게이트웨이 주소로 이 경로에 없다.
+
+    '
   source:
-    quote: "서버가 본 출발지는 `192.168.50.2`가 아니라 `gw`의 주소 `10.77.9.4`다."
+    quote: 서버가 본 출발지는 `192.168.50.2`가 아니라 `gw`의 주소 `10.77.9.4`다.
 - id: ch09-i08
   rev: 1
   placement: inline
-  section: '9-8'
+  section: 9-8
   objective: 4
   type: mcq
-  prompt: "`gw` 너머의 `outside`가 사설망 `inside`에 먼저 여는 연결을 막고 싶다. `gw`의 어느 훅에 필터를 걸어야 하는가?"
-  choices: ["forward", "input", "postrouting(마스커레이드를 하나 더 넣는다)", "output"]
+  prompt: '`gw` 너머의 `outside`가 사설망 `inside`에 먼저 여는 연결을 막고 싶다. `gw`의 어느 훅에 필터를 걸어야 하는가?'
+  choices:
+  - forward
+  - input
+  - output
+  - postrouting(마스커레이드를 하나 더 넣는다)
   answer: 0
-  explanation: |
-    outside의 패킷은 gw를 지나 다른 컴퓨터(inside)로 넘겨지므로 forward 훅을 지난다. 9-8절은 여기에 안쪽에서 시작한 연결만 받는 규칙을 걸었다.
+  explanation: 'outside의 패킷은 gw를 지나 다른 컴퓨터(inside)로 넘겨지므로 forward 훅을 지난다. 9-8절은 여기에 안쪽에서 시작한 연결만 받는 규칙을 걸었다.
+
     오답 해설: input은 gw 자신에게 오는 패킷만 지난다. 마스커레이드는 주소를 바꿀 뿐 연결을 막지 않으며, 실제로 마스커레이드를 켠 뒤에도 outside의 연결이 성공했다. output은 gw의 프로세스가 보내는 패킷이 지난다.
+
+    '
   source:
-    quote: "서버를 지키는 규칙은 input에, 두 망 사이를 지키는 규칙은 forward에 건다."
+    quote: 서버를 지키는 규칙은 input에, 두 망 사이를 지키는 규칙은 forward에 건다.
 - id: ch09-i09
   rev: 1
   placement: inline
-  section: '9-9'
+  section: 9-9
   objective: 4
   type: mcq
-  prompt: "이 장의 규칙 파일은 `flush ruleset` 대신 자기 표만 지우고 다시 만든다. 그 이유로 맞는 것은?"
-  choices: ["`flush ruleset`은 Docker가 컨테이너에 넣은 `ip nat` 표까지 지워 이름 풀이가 실패하기 때문이다", "nftables 1.0.9에는 `flush ruleset` 명령이 없기 때문이다", "`flush ruleset`은 호스트의 Docker 규칙까지 지우기 때문이다", "`flush ruleset`을 쓰려면 `SYS_ADMIN` 능력이 더 필요하기 때문이다"]
-  answer: 0
-  explanation: |
-    Docker는 컨테이너의 네임스페이스에 내장 DNS 서버(127.0.0.11)로 가는 질의를 돌려보내는 ip nat 표를 넣는다. flush ruleset은 이 표까지 지워, 실험에서 이름 server가 풀리지 않았다.
-    오답 해설: 9-9절의 실험에서 flush ruleset은 오류 없이 실행되었다. 컨테이너의 nft는 그 컨테이너의 네트워크 네임스페이스만 바꾸므로 호스트 규칙은 그대로다. 이 명령은 gw에서 실행되었고, 규칙을 바꾸는 데 필요한 능력은 NET_ADMIN이다.
+  prompt: 이 장의 규칙 파일은 `flush ruleset` 대신 자기 표만 지우고 다시 만든다. 그 이유로 맞는 것은?
+  choices:
+  - '`flush ruleset`은 호스트의 Docker 규칙까지 지우기 때문이다'
+  - nftables 1.0.9에는 `flush ruleset` 명령이 없기 때문이다
+  - '`flush ruleset`은 Docker가 컨테이너에 넣은 `ip nat` 표까지 지워 이름 풀이가 실패하기 때문이다'
+  - '`flush ruleset`을 쓰려면 `SYS_ADMIN` 능력이 더 필요하기 때문이다'
+  answer: 2
+  explanation: 'Docker는 컨테이너의 네임스페이스에 내장 DNS 서버(127.0.0.11)로 가는 질의를 돌려보내는 ip nat 표를 넣는다. flush ruleset은 이 표까지 지워, 실험에서 이름 server가 풀리지 않았다.
+
+    오답 해설: 9-9절의 실험에서 flush ruleset은 오류 없이 실행되었다. 컨테이너의 nft는 그 컨테이너의 네트워크 네임스페이스만 바꾸므로 호스트 규칙은 그대로다. 이 명령은 gw에서 실행되었고, 규칙을 바꾸는 데 필요한 능력은 NET_ADMIN이다.'
   source:
-    quote: "`flush ruleset` 전에는 이름 `server`가 `10.77.9.2`로 풀렸고, 뒤에는 표가 하나도 없고 이름 풀이도 실패한다."
+    quote: '`flush ruleset` 전에는 이름 `server`가 `10.77.9.2`로 풀렸고, 뒤에는 표가 하나도 없고 이름 풀이도 실패한다.'
 - id: ch09-i10
   rev: 1
   placement: inline
-  section: '9-10'
+  section: 9-10
   objective: 4
   type: ox
-  prompt: "`docker compose -p ns09 down -v`로 컨테이너를 지워도 `gw` 안에 만든 `inside`·`outside` 네임스페이스와 nftables 규칙은 남으므로 따로 지워야 한다."
+  prompt: '`docker compose -p ns09 down -v`로 컨테이너를 지워도 `gw` 안에 만든 `inside`·`outside` 네임스페이스와 nftables 규칙은 남으므로 따로 지워야 한다.'
   answer: false
-  explanation: |
-    네임스페이스와 규칙은 모두 컨테이너의 네트워크 네임스페이스 안에 있었다. 컨테이너를 지우면 함께 사라지므로 따로 지울 것이 없다.
+  explanation: '네임스페이스와 규칙은 모두 컨테이너의 네트워크 네임스페이스 안에 있었다. 컨테이너를 지우면 함께 사라지므로 따로 지울 것이 없다.
+
+    '
   source:
-    quote: "컨테이너를 지우면 그 네트워크 네임스페이스와 그 안의 nftables 규칙, `inside`·`outside` 네임스페이스도 함께 사라진다."
+    quote: 컨테이너를 지우면 그 네트워크 네임스페이스와 그 안의 nftables 규칙, `inside`·`outside` 네임스페이스도 함께 사라진다.
 - id: ch09-e01
   rev: 1
   placement: end
-  section: '9-2'
+  section: 9-2
   objective: 1
   type: mcq
-  prompt: "같은 input 훅에 기본 체인이 둘 있다. 체인 A는 `priority -10`, 체인 B는 `priority 0`(`filter`)이다. input 훅에 온 패킷은 어느 체인을 먼저 지나는가?"
-  choices: ["A(-10)를 먼저 지난다", "B(0)를 먼저 지난다", "나중에 만든 체인을 먼저 지난다", "둘 중 하나만 지나고 다른 체인은 건너뛴다"]
+  prompt: 같은 input 훅에 기본 체인이 둘 있다. 체인 A는 `priority -10`, 체인 B는 `priority 0`(`filter`)이다. input 훅에 온 패킷은 어느 체인을 먼저 지나는가?
+  choices:
+  - A(-10)를 먼저 지난다
+  - 둘 중 하나만 지나고 다른 체인은 건너뛴다
+  - 나중에 만든 체인을 먼저 지난다
+  - B(0)를 먼저 지난다
   answer: 0
-  explanation: |
-    우선순위 값이 작은 체인이 먼저다. -10이 0보다 작으므로 A를 먼저 지난다.
+  explanation: '우선순위 값이 작은 체인이 먼저다. -10이 0보다 작으므로 A를 먼저 지난다.
+
     오답 해설: 값이 큰 B가 먼저라는 것은 순서를 거꾸로 본 것이다. 순서는 만든 때가 아니라 우선순위 값이 정한다. 같은 훅의 기본 체인은 차례로 모두 지난다.
+
+    '
   source:
-    quote: "같은 훅에 기본 체인이 여럿이면 우선순위 값이 작은 체인을 먼저 지난다."
+    quote: 같은 훅에 기본 체인이 여럿이면 우선순위 값이 작은 체인을 먼저 지난다.
 - id: ch09-e02
   rev: 1
   placement: end
-  section: '9-8'
+  section: 9-8
   objective: 1
   type: blank
-  prompt: "게이트웨이에 들어온 패킷 가운데 목적지가 게이트웨이 자신이 아니라 다른 컴퓨터인 패킷만 지나는 훅의 이름은? 영문 소문자로 적는다."
-  answer: ["forward"]
-  explanation: |
-    목적지가 이 컴퓨터이면 input, 다른 컴퓨터로 넘겨지면 forward 훅을 지난다. 9-8절의 outside → inside 연결이 forward 훅에서 걸러졌다.
+  prompt: 게이트웨이에 들어온 패킷 가운데 목적지가 게이트웨이 자신이 아니라 다른 컴퓨터인 패킷만 지나는 훅의 이름은? 영문 소문자로 적는다.
+  answer:
+  - forward
+  explanation: '목적지가 이 컴퓨터이면 input, 다른 컴퓨터로 넘겨지면 forward 훅을 지난다. 9-8절의 outside → inside 연결이 forward 훅에서 걸러졌다.
+
+    '
   source:
-    quote: "그런 패킷은 그림의 input 훅을 지나고, 다른 컴퓨터로 넘겨지는 패킷만 forward 훅을 지난다."
+    quote: 그런 패킷은 그림의 input 훅을 지나고, 다른 컴퓨터로 넘겨지는 패킷만 forward 훅을 지난다.
 - id: ch09-e03
   rev: 1
   placement: end
-  section: '9-4'
+  section: 9-4
   objective: 2
   type: ox
-  prompt: "정책이 drop인 서버의 input 체인에서 `ct state established,related accept`를 빼도, 서버가 바깥으로 연 연결의 응답 패킷은 들어온다."
+  prompt: 정책이 drop인 서버의 input 체인에서 `ct state established,related accept`를 빼도, 서버가 바깥으로 연 연결의 응답 패킷은 들어온다.
   answer: false
-  explanation: |
-    서버가 연 연결의 응답은 출발지 포트가 상대 서비스의 포트이고 목적지 포트는 서버가 고른 임의의 포트다. 이 패킷에 맞는 포트 허용 규칙이 없으므로 상태 규칙이 없으면 정책 drop에 버려진다.
+  explanation: '서버가 연 연결의 응답은 출발지 포트가 상대 서비스의 포트이고 목적지 포트는 서버가 고른 임의의 포트다. 이 패킷에 맞는 포트 허용 규칙이 없으므로 상태 규칙이 없으면 정책 drop에 버려진다.
+
+    '
   source:
-    quote: "이 규칙이 없으면 서버가 바깥으로 연결을 열었을 때 돌아오는 응답(출발지 포트가 80이 아닌 패킷)까지 정책에 걸려 버려진다."
+    quote: 이 규칙이 없으면 서버가 바깥으로 연결을 열었을 때 돌아오는 응답(출발지 포트가 80이 아닌 패킷)까지 정책에 걸려 버려진다.
 - id: ch09-e04
   rev: 1
   placement: end
-  section: '9-2'
+  section: 9-2
   objective: 2
   type: mcq
-  prompt: "사내 개발 서버의 9000번 포트를 막되, 접속하던 동료의 프로그램이 오래 기다리지 않고 바로 실패를 알게 하고 싶다. 9000번 규칙의 판정으로 알맞은 것은?"
-  choices: ["`reject with tcp reset`", "`drop`", "규칙을 두지 않고 정책 drop에 맡긴다", "`accept`"]
-  answer: 0
-  explanation: |
-    reject with tcp reset은 패킷을 버리면서 RST를 돌려주므로 보내는 쪽에 바로 Connection refused가 난다.
+  prompt: 사내 개발 서버의 9000번 포트를 막되, 접속하던 동료의 프로그램이 오래 기다리지 않고 바로 실패를 알게 하고 싶다. 9000번 규칙의 판정으로 알맞은 것은?
+  choices:
+  - '`drop`'
+  - 규칙을 두지 않고 정책 drop에 맡긴다
+  - '`accept`'
+  - '`reject with tcp reset`'
+  answer: 3
+  explanation: 'reject with tcp reset은 패킷을 버리면서 RST를 돌려주므로 보내는 쪽에 바로 Connection refused가 난다.
+
     오답 해설: drop은 답이 없어 보내는 쪽이 시간 초과까지 기다린다. 정책 drop도 같은 drop이다. accept는 막지 않는다.
+
+    '
   source:
-    quote: "| `reject with tcp reset` | 버리고 TCP RST를 돌려준다 | 바로 `Connection refused` |"
+    quote: '| `reject with tcp reset` | 버리고 TCP RST를 돌려준다 | 바로 `Connection refused` |'
 - id: ch09-e05
   rev: 1
   placement: end
-  section: '9-6'
+  section: 9-6
   objective: 3
   type: predict
-  prompt: "규칙을 (조건, 판정) 목록으로 두고 첫 일치로 판정한다. 맨 앞에 규칙 하나를 끼워 넣은 뒤의 출력은?"
-  code: |
-    rules = [("established", "accept"), ("dport 80", "accept")]
-    def first(rules, facts):
-        for cond, verdict in rules:
-            if cond in facts:
-                return verdict
-        return "drop"
-    rules.insert(0, ("dport 80", "drop"))
-    print(first(rules, ["established", "dport 80"]), first(rules, ["established", "dport 22"]))
-  choices: ["drop accept", "accept accept", "drop drop", "accept drop"]
-  answer: 0
-  explanation: |
-    맨 앞에 들어간 ("dport 80", "drop")이 첫 패킷에 먼저 맞아 drop이다. 둘째 패킷은 80번이 아니므로 끼워 넣은 규칙을 지나쳐 established 규칙에서 accept다.
-    오답 해설: 첫 보기 accept는 끼워 넣은 규칙이 맨 앞이라는 점을 놓쳤다. 둘째 패킷을 drop으로 본 것은 끼워 넣은 규칙이 모든 패킷을 막는다고 본 것이다. 넷째 보기는 두 판정을 뒤바꿨다.
+  prompt: 규칙을 (조건, 판정) 목록으로 두고 첫 일치로 판정한다. 맨 앞에 규칙 하나를 끼워 넣은 뒤의 출력은?
+  code: "rules = [(\"established\", \"accept\"), (\"dport 80\", \"accept\")]\ndef first(rules, facts):\n    for cond, verdict in rules:\n        if cond in facts:\n            return verdict\n    return \"drop\"\nrules.insert(0, (\"dport 80\", \"drop\"))\nprint(first(rules, [\"established\", \"dport 80\"]), first(rules, [\"established\", \"dport 22\"]))\n"
+  choices:
+  - accept accept
+  - drop drop
+  - drop accept
+  - accept drop
+  answer: 2
+  explanation: insert로 맨 앞에 들어간 ("dport 80", "drop")이 첫 패킷에 먼저 맞아 drop이다. 둘째 패킷은 80번이 아니므로 끼워 넣은 규칙을 지나쳐 established 규칙에서 accept다. 오답 해설 - 'accept accept'는 끼워 넣은 규칙이 맨 앞이라 established보다 먼저 본다는 점을 놓쳤다. 'drop drop'은 끼워 넣은 규칙이 모든 패킷을 막는다고 본 것이다. 'accept drop'은 두 판정을 뒤바꿨다.
   source:
-    quote: "`nft insert`는 체인의 맨 앞에 규칙을 넣는다."
+    quote: '`nft insert`는 체인의 맨 앞에 규칙을 넣는다.'
 - id: ch09-e06
   rev: 1
   placement: end
-  section: '9-6'
+  section: 9-6
   objective: 3
   type: mcq
-  prompt: "운영하는 서버의 규칙을 고칠 때 `nft insert`·`nft add` 명령을 하나씩 치기보다 규칙 파일을 고쳐 `nft -f`로 불러오는 편을 권하는 이유로 이 장이 든 것은?"
-  choices: ["규칙의 순서를 한눈에 확인하기 쉽다", "명령으로 넣은 규칙에는 카운터를 달 수 없다", "`nft -f`로 불러온 규칙만 IPv6에도 걸린다", "명령으로 넣은 규칙은 다음 패킷부터가 아니라 다음 연결부터 적용된다"]
-  answer: 0
-  explanation: |
-    첫 일치 판정에서는 규칙의 자리가 결과를 바꾼다. 파일 전체를 보고 고치면 어느 규칙이 앞에 오는지 한 번에 보인다.
+  prompt: 운영하는 서버의 규칙을 고칠 때 `nft insert`·`nft add` 명령을 하나씩 치기보다 규칙 파일을 고쳐 `nft -f`로 불러오는 편을 권하는 이유로 이 장이 든 것은?
+  choices:
+  - '`nft -f`로 불러온 규칙만 IPv6에도 걸린다'
+  - 규칙의 순서를 한눈에 확인하기 쉽다
+  - 명령으로 넣은 규칙은 다음 패킷부터가 아니라 다음 연결부터 적용된다
+  - 명령으로 넣은 규칙에는 카운터를 달 수 없다
+  answer: 1
+  explanation: '첫 일치 판정에서는 규칙의 자리가 결과를 바꾼다. 파일 전체를 보고 고치면 어느 규칙이 앞에 오는지 한 번에 보인다.
+
     오답 해설: counter는 명령으로 넣는 규칙에도 달 수 있다. IPv6에 걸리는지는 표의 계열과 규칙의 조건이 정하며 넣는 방법과 상관없다. 9-6절에서 insert로 넣은 drop은 이미 맺어진 연결의 패킷까지 바로 막았다.
+
+    '
   source:
-    quote: "그래서 운영하는 서버에서는 명령으로 하나씩 고치기보다 규칙 파일 전체를 고쳐 `nft -f`로 한 번에 불러오는 편이 순서를 한눈에 확인하기 쉽다."
+    quote: 그래서 운영하는 서버에서는 명령으로 하나씩 고치기보다 규칙 파일 전체를 고쳐 `nft -f`로 한 번에 불러오는 편이 순서를 한눈에 확인하기 쉽다.
 - id: ch09-e07
   rev: 1
   placement: end
-  section: '9-7'
+  section: 9-7
   objective: 4
   type: mcq
-  prompt: "nft(8) 매뉴얼에 따르면 마스커레이드 규칙이 의미를 갖는 훅은?"
-  choices: ["postrouting", "prerouting", "input", "forward"]
-  answer: 0
-  explanation: |
-    마스커레이드는 나가는 인터페이스의 주소로 출발지를 바꾸므로, 나가는 인터페이스가 정해진 뒤인 postrouting에서만 의미가 있다. 9-7절의 nat.nft도 hook postrouting에 걸었다.
-    오답 해설: prerouting은 경로 결정 전이라 나갈 인터페이스가 정해지지 않았다. input은 이 컴퓨터로 들어오는 패킷의 훅이다. forward는 필터를 거는 훅이고 마스커레이드를 거는 곳이 아니다.
+  prompt: 누군가 마스커레이드 규칙을 `type nat hook prerouting` 체인에 넣으려 했다. 9장의 훅 그림과 nft(8) 매뉴얼의 설명에 비추어 맞지 않는 까닭은?
+  choices:
+  - prerouting은 이 컴퓨터의 프로세스가 보내는 패킷만 지나는 훅이다
+  - prerouting은 IPv6 패킷만 지나는 훅이다
+  - prerouting에서는 패킷의 목적지만 읽을 수 있고 출발지는 읽을 수 없다
+  - prerouting은 경로 결정 전이라 나갈 인터페이스가 정해지지 않았다
+  answer: 3
+  explanation: nft(8) 매뉴얼은 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT로 설명하고 postrouting에서만 의미가 있다고 적는다. 9장의 훅 그림에서 들어온 패킷은 prerouting을 지난 뒤에야 경로 결정을 만나므로, prerouting에서는 어느 인터페이스로 나갈지, 곧 어떤 주소로 바꿀지 아직 모른다. 9-7절의 nat.nft도 그래서 hook postrouting에 걸었다. 오답 해설 - 이 컴퓨터의 프로세스가 보내는 패킷이 지나는 곳은 output 훅이고, prerouting은 들어온 패킷이 지난다. IPv4와 IPv6를 어떻게 다룰지는 훅이 아니라 표의 계열(9-2절 표의 family)과 규칙이 정한다. 출발지 주소는 어느 훅에서나 패킷 머리에 있다.
   source:
-    quote: "nft(8) 매뉴얼은 2장에서 본 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT의 특별한 형태로 설명하고, postrouting에서만 의미가 있다고 적는다."
+    quote: nft(8) 매뉴얼은 2장에서 본 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT의 특별한 형태로 설명하고, postrouting에서만 의미가 있다고 적는다.
 - id: ch09-e08
   rev: 1
   placement: end
-  section: '9-8'
+  section: 9-8
   objective: 4
   type: ox
-  prompt: "9-8절에서 `forward.nft`를 넣기 전, `gw`에 마스커레이드가 켜져 있었으므로 `outside`가 `inside`의 8000번에 먼저 건 연결은 실패했다."
+  prompt: 9-8절에서 `forward.nft`를 넣기 전, `gw`에 마스커레이드가 켜져 있었으므로 `outside`가 `inside`의 8000번에 먼저 건 연결은 실패했다.
   answer: false
-  explanation: |
-    마스커레이드는 eth0으로 나가는 패킷의 출발지만 바꾸고 들어오는 연결을 막지 않는다. forward 필터를 넣기 전에는 outside의 연결이 성공했고, 넣은 뒤에야 시간 초과로 끝났다.
+  explanation: '마스커레이드는 eth0으로 나가는 패킷의 출발지만 바꾸고 들어오는 연결을 막지 않는다. forward 필터를 넣기 전에는 outside의 연결이 성공했고, 넣은 뒤에야 시간 초과로 끝났다.
+
+    '
   source:
-    quote: "규칙을 넣기 전에는 마스커레이드가 켜져 있는데도 `outside`가 먼저 건 연결이 성공했다."
+    quote: 규칙을 넣기 전에는 마스커레이드가 켜져 있는데도 `outside`가 먼저 건 연결이 성공했다.
 - id: ch09-e09
   rev: 1
   placement: end
-  section: '9-9'
+  section: 9-9
   objective: 4
   type: mcq
-  prompt: "Docker를 실험 기능인 nftables 방식으로 쓰는 호스트에 내 필터 규칙을 더하려 한다. Docker 문서가 안내하는 방법은?"
-  choices: ["별도의 표와 기본 체인을 만들어 넣는다", "`DOCKER-USER` 체인에 넣는다", "Docker가 만든 표의 체인에 직접 규칙을 끼워 넣는다", "ufw로 규칙을 넣는다"]
+  prompt: Docker를 실험 기능인 nftables 방식으로 쓰는 호스트에 내 필터 규칙을 더하려 한다. Docker 문서가 안내하는 방법은?
+  choices:
+  - 별도의 표와 기본 체인을 만들어 넣는다
+  - Docker가 만든 표의 체인에 직접 규칙을 끼워 넣는다
+  - ufw로 규칙을 넣는다
+  - '`DOCKER-USER` 체인에 넣는다'
   answer: 0
-  explanation: |
-    nftables 방식에는 DOCKER-USER 체인이 없어, 같은 종류와 훅을 쓰는 기본 체인을 자기 표에 따로 만든다.
+  explanation: 'nftables 방식에는 DOCKER-USER 체인이 없어, 같은 종류와 훅을 쓰는 기본 체인을 자기 표에 따로 만든다.
+
     오답 해설: DOCKER-USER는 iptables 방식의 체인이다. Docker 문서는 Docker가 만든 규칙을 고치지 말라고 한다. Docker로 공개한 포트는 ufw 규칙보다 먼저 라우팅되어 ufw 설정이 무시된다.
+
+    '
   source:
-    quote: "Docker 29.0.0부터는 nftables 방식도 쓸 수 있지만 실험 기능이고, 그 방식에는 `DOCKER-USER` 체인이 없어 별도의 표와 기본 체인을 만들어야 한다고 적는다."
+    quote: Docker 29.0.0부터는 nftables 방식도 쓸 수 있지만 실험 기능이고, 그 방식에는 `DOCKER-USER` 체인이 없어 별도의 표와 기본 체인을 만들어야 한다고 적는다.
 - id: ch09-e10
   rev: 1
   placement: end
-  section: '9-9'
+  section: 9-9
   objective: 4
   type: mcq
-  prompt: "9-7절에서 NAT 없이 `inside`(`192.168.50.2`)가 서버의 80번에 접속하자 시간 초과가 났고, 서버 쪽 캡처에는 한 줄도 없었다. 패킷을 버린 것은?"
-  choices: ["호스트의 Docker가 internal 망에 건 `DOCKER-INTERNAL` 규칙", "서버 input 체인의 정책 drop", "서버 input 체인의 `ct state invalid drop`", "꺼져 있던 `gw`의 포워딩"]
-  answer: 0
-  explanation: |
-    DOCKER-INTERNAL의 첫 규칙은 출발지가 실험망 서브넷이 아닌 패킷이 브리지로 나가는 것을 버린다. 출발지가 192.168.50.2인 SYN이 여기에 걸려 카운터가 0에서 2로 늘었다.
+  prompt: 9-7절에서 NAT 없이 `inside`(`192.168.50.2`)가 서버의 80번에 접속하자 시간 초과가 났고, 서버 쪽 캡처에는 한 줄도 없었다. 패킷을 버린 것은?
+  choices:
+  - 서버 input 체인의 정책 drop
+  - 꺼져 있던 `gw`의 포워딩
+  - 서버 input 체인의 `ct state invalid drop`
+  - 호스트의 Docker가 internal 망에 건 `DOCKER-INTERNAL` 규칙
+  answer: 3
+  explanation: 'DOCKER-INTERNAL의 첫 규칙은 출발지가 실험망 서브넷이 아닌 패킷이 브리지로 나가는 것을 버린다. 출발지가 192.168.50.2인 SYN이 여기에 걸려 카운터가 0에서 2로 늘었다.
+
     오답 해설: 서버의 필터는 80번 새 연결을 허용하고, 캡처는 input 훅보다 앞에서 잡으므로 서버에 닿았다면 캡처에 보였을 것이다. 같은 이유로 서버의 invalid 규칙도 원인이 아니다. gw의 ip_forward는 1로 켜져 있었다.
+
+    '
   source:
-    quote: "출발지가 `192.168.50.2`인 패킷은 첫 규칙에 걸렸다."
+    quote: 출발지가 `192.168.50.2`인 패킷은 첫 규칙에 걸렸다.
 - id: ch09-e11
   rev: 1
   placement: end
-  section: '9-3'
+  section: 9-3
   objective: 1
   type: mcq
-  prompt: "`table inet filter`의 input 체인이 정책 drop이고, 규칙은 `ct state established,related accept`와 `tcp dport 22 accept` 둘뿐이다. 9-3절의 번역 결과에 따르면 이 표에서 막히는 것은?"
-  choices: ["IPv6로 보낸 ping", "IPv4로 22번에 여는 새 연결", "IPv6로 22번에 여는 새 연결", "IPv4로 22번에 맺은 연결의 응답 패킷"]
-  answer: 0
-  explanation: |
-    `tcp dport 22`는 계열을 비교하지 않고 4계층 프로토콜만 보므로 IPv4와 IPv6의 22번 연결에 모두 맞는다. ping은 어느 규칙에도 맞지 않아 정책 drop에 버려진다.
-    오답 해설: IPv4와 IPv6의 22번 새 연결은 모두 둘째 규칙에서 허용된다. 맺은 연결의 응답은 첫 규칙에서 허용된다.
+  prompt: '`table inet filter`의 input 체인이 정책 drop이고, 규칙은 `ct state established,related accept`와 `tcp dport 22 accept` 둘뿐이다. 9-3절에서 본 규칙 번역의 차이를 적용하면 이 표에서 막히는 것은?'
+  choices:
+  - IPv4로 22번에 여는 새 연결
+  - IPv6로 보낸 ping
+  - IPv6로 22번에 여는 새 연결
+  - IPv4로 22번에 맺은 연결의 응답 패킷
+  answer: 1
+  explanation: '`tcp dport 22`는 계열을 비교하지 않고 4계층 프로토콜만 보므로 IPv4와 IPv6의 22번 연결에 모두 맞는다. 이 표에는 ping(ICMP·ICMPv6)을 허용하는 규칙이 아예 없으므로 IPv6로 보낸 ping은 어느 규칙에도 맞지 않아 정책 drop에 버려진다. 오답 해설 - IPv4로 여는 22번 새 연결과 IPv6로 여는 22번 새 연결은 모두 tcp dport 22 규칙에서 허용된다. IPv6 쪽을 막힌다고 본 것은 tcp dport에도 ip protocol처럼 IPv4 계열 비교가 붙는다고 착각한 것이다. 맺은 연결의 응답 패킷은 상태 규칙에서 허용된다.'
   source:
-    quote: "그래서 80번 허용은 두 판에 함께 걸리지만, ping 허용은 IPv4에만 걸린다."
+    quote: 그래서 80번 허용은 두 판에 함께 걸리지만, ping 허용은 IPv4에만 걸린다.

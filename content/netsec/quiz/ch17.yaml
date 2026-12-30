@@ -1,244 +1,309 @@
 - id: ch17-i01
   rev: 1
   placement: inline
-  section: '17-2'
+  section: 17-2
   objective: 1
   type: mcq
-  prompt: "로그인 실패 사건을 기록하려 한다. OWASP Logging Cheat Sheet에 비추어 로그에 그대로 남기면 안 되는 칸은?"
-  choices: ["연결한 주소", "입력한 사용자 이름", "입력한 비밀번호", "사건이 일어난 시각"]
-  answer: 2
-  explanation: "OWASP는 인증 비밀번호, 세션 식별 값, 접근 토큰을 로그에 그대로 남기지 말고 빼거나 가리라고 한다. 로그에 남은 비밀번호는 유출된 비밀번호와 같다. 주소, 사용자 이름, 시각은 언제·어디서·누가에 해당하는 칸이다."
+  prompt: 로그인 실패 사건을 기록하려 한다. OWASP Logging Cheat Sheet에 비추어 로그에 그대로 남기면 안 되는 칸은?
+  choices:
+  - 연결한 주소
+  - 입력한 비밀번호
+  - 사건이 일어난 시각
+  - 입력한 사용자 이름
+  answer: 1
+  explanation: OWASP는 인증 비밀번호, 세션 식별 값, 접근 토큰을 로그에 그대로 남기지 말고 빼거나 가리라고 한다. 로그에 남은 비밀번호는 유출된 비밀번호와 같다. 주소, 사용자 이름, 시각은 언제·어디서·누가에 해당하는 칸이다.
   source:
-    quote: "반대로 인증 비밀번호, 세션 식별 값, 접근 토큰은 로그에 그대로 남기지 말고 빼거나 가리라고 한다."
+    quote: 반대로 인증 비밀번호, 세션 식별 값, 접근 토큰은 로그에 그대로 남기지 말고 빼거나 가리라고 한다.
 - id: ch17-i02
   rev: 1
   placement: inline
-  section: '17-3'
+  section: 17-3
   objective: 2
   type: ox
-  prompt: "17-3절의 실험에서 `scanner`의 SYN 스캔은 로그인보다 먼저 일어났으므로, 앱 로그의 첫 줄은 스캔 기록이다."
+  prompt: 17-3절의 실험에서 `scanner`의 SYN 스캔은 로그인보다 먼저 일어났으므로, 앱 로그의 첫 줄은 스캔 기록이다.
   answer: false
-  explanation: "앱 로그의 첫 줄은 직원의 로그인 실패였다. SYN 스캔은 핸드셰이크를 끝내지 않아 앱이 연결을 받지 못하므로 앱 로그에 남지 않는다(17-4절). 스캔의 흔적은 패킷 기록에 있다."
+  explanation: 앱 로그의 첫 줄은 직원의 로그인 실패였다. SYN 스캔은 핸드셰이크를 끝내지 않아 앱이 연결을 받지 못하므로 앱 로그에 남지 않는다(17-4절). 스캔의 흔적은 패킷 기록에 있다.
   source:
-    quote: "그런데 첫 줄은 직원의 로그인이다."
+    quote: 그런데 첫 줄은 직원의 로그인이다.
 - id: ch17-i03
   rev: 1
   placement: inline
-  section: '17-4'
+  section: 17-4
   objective: 2
   type: mcq
-  prompt: "앱 로그에서 출발지별 실패를 셌을 때 스캔한 `10.77.17.3`이 보이지 않았다. 이유는?"
-  choices: ["nmap이 출발지 주소를 숨겼다", "SYN 스캔은 핸드셰이크를 끝내지 않아 앱이 연결을 받지도 못했다", "앱이 스캔을 성공으로 기록했다", "`uniq -c`가 한 번만 나온 주소를 지웠다"]
-  answer: 1
-  explanation: "SYN 스캔은 SYN-ACK에 RST로 답해 연결을 맺지 않으므로 앱까지 요청이 오지 않는다. 앱 로그는 앱까지 온 사건만 기록한다. nmap은 주소를 숨기지 않았고(패킷 기록에 보였다), 앱은 스캔을 기록하지 않았으며, uniq -c는 한 번 나온 줄도 1로 센다."
+  prompt: 앱 로그에서 출발지별 실패를 셌더니 스캔을 한 `10.77.17.3`은 한 줄도 없었다. 이 결과로 내릴 수 있는 결론으로 알맞은 것은?
+  choices:
+  - '`10.77.17.3`이 보낸 것이 앱까지 오지 않았을 수 있으므로, 패킷 기록을 따로 봐야 한다'
+  - '`10.77.17.3`은 이 서버에 아무 패킷도 보내지 않았다'
+  - '`10.77.17.3`의 로그인은 모두 성공했다'
+  - '`uniq -c`가 한 번만 나온 주소를 지웠다'
+  answer: 0
+  explanation: '앱 로그는 앱까지 온 사건만 기록한다. SYN 스캔은 핸드셰이크를 끝내지 않으므로 앱은 연결을 받지도 못했고, 그래서 앱 로그에 없다. 실제로 패킷 기록에서는 `10.77.17.3`이 서로 다른 포트 101개에 SYN을 보낸 것이 보였다. 오답 해설: 패킷 기록이 보여 주듯 이 주소는 패킷을 많이 보냈다. 실패를 센 결과에 없다는 것만으로 성공했다고 할 수 없고, 이 주소는 로그인을 하지 않았다. `uniq -c`는 한 번 나온 줄도 1로 센다.'
   source:
-    quote: "SYN 스캔은 핸드셰이크를 끝내지 않으므로(10장) 앱은 연결을 받지도 못했다."
+    quote: SYN 스캔은 핸드셰이크를 끝내지 않으므로(10장) 앱은 연결을 받지도 못했다.
 - id: ch17-i04
   rev: 1
   placement: inline
-  section: '17-4'
+  section: 17-4
   objective: 2
   type: mcq
-  prompt: "패킷 기록에서 SYN을 셀 때 `sort -u`로 (출발지, 포트) 짝을 줄이지 않고 바로 출발지별로 세면 무엇이 달라지나?"
-  choices: ["같은 포트로 여러 번 연결한 정상 사용자의 수가 커져 스캐너와 구별하기 어려워진다", "스캐너의 수가 0이 된다", "결과가 달라지지 않는다", "tcpdump가 파일을 읽지 못한다"]
-  answer: 0
-  explanation: "규칙은 서로 다른 포트의 수를 본다. 짝을 줄이지 않으면 8080번에 로그인을 여러 번 한 사용자도 SYN 수만큼 커진다. 이 실험의 user는 8080번에 두 번 연결했지만 서로 다른 포트는 1개였다. 스캐너의 수는 0이 되지 않고, 이 차이는 tcpdump 읽기와 무관하다."
+  prompt: 17-3절의 실험에서 `user`(`10.77.17.4`)는 로그인을 2번, `guesser`(`10.77.17.5`)는 12번 시도했고, 연결마다 연결을 여는 SYN은 하나였다(재전송 없음). 17-4절의 명령에서 `sort -u`를 빼고 SYN을 바로 출발지별로 세면 두 주소의 수는?
+  choices:
+  - 1과 1
+  - 1과 12
+  - 2와 12
+  - 0과 0
+  answer: 2
+  explanation: '`sort -u`가 없으면 같은 (출발지, 8080) 짝도 SYN마다 하나씩 센다. 그래서 `user`는 2, `guesser`는 12가 된다. 규칙이 보려던 ''서로 다른 포트의 수''가 아니라 연결 수를 세게 되어, 같은 포트에 자주 접속하는 정상 사용자의 수도 커진다. 이 값은 17-3절의 명령과 위 조건으로 센 것이고, 실험에서 이 명령을 따로 돌린 결과는 아니다. 오답 해설: 1과 1은 `sort -u`로 줄인 17-4절의 결과다. 1과 12는 앱 로그의 실패 수(오타 1번, 대입 12번)를 옮긴 것이다. 0과 0은 SYN 필터가 로그인 연결을 뺀다고 본 것인데, 필터는 연결을 여는 SYN(ACK 없음)을 고르므로 로그인 연결의 첫 SYN도 들어간다.'
   source:
-    quote: "`sort -u`로 같은 (출발지, 포트) 짝을 하나로 줄인 뒤 출발지별로 센다."
+    quote: '`sort -u`로 같은 (출발지, 포트) 짝을 하나로 줄인 뒤 출발지별로 센다.'
 - id: ch17-i05
   rev: 1
   placement: inline
-  section: '17-5'
+  section: 17-5
   objective: 1
   type: predict
-  prompt: "사용자 이름에 줄바꿈이 들었다. 출력은?"
-  code: |
-    import json
+  prompt: 사용자 이름에 줄바꿈이 들었다. 출력은?
+  code: 'import json
+
     user = "eve\nok"
+
     a = f"fail user={user}"
+
     b = json.dumps({"event": "fail", "user": user})
+
     print(len(a.splitlines()), len(b.splitlines()))
-  choices: ["1 1", "2 1", "1 2", "2 2"]
+
+    '
+  choices:
+  - 2 2
+  - 2 1
+  - 1 2
+  - 1 1
   answer: 1
-  explanation: "문자열 로그는 줄바꿈이 그대로 들어가 2줄이 되고, json.dumps는 줄바꿈을 \\n 두 글자로 바꾸어 1줄을 유지한다. 그래서 줄 단위로 세는 도구가 가짜 줄을 사건으로 세지 않는다."
+  explanation: 문자열 로그는 줄바꿈이 그대로 들어가 2줄이 되고, json.dumps는 줄바꿈을 \n 두 글자로 바꾸어 1줄을 유지한다. 그래서 줄 단위로 세는 도구가 가짜 줄을 사건으로 세지 않는다.
   source:
-    quote: "JSON 로그에서는 `json.dumps`가 줄바꿈을 `\\n` 두 글자로 바꾸어 한 줄이 그대로 유지된다."
+    quote: JSON 로그에서는 `json.dumps`가 줄바꿈을 `\n` 두 글자로 바꾸어 한 줄이 그대로 유지된다.
 - id: ch17-i06
   rev: 1
   placement: inline
-  section: '17-6'
+  section: 17-6
   objective: 3
   type: mcq
-  prompt: "시그니처 `<script`(대소문자 무시)가 `/items?q=%3Cscript%3E`를 놓쳤다. 이 경우에 대한 설명으로 알맞은 것은?"
-  choices: ["`re.I`를 빼면 잡힌다", "같은 뜻을 퍼센트 인코딩해 모양이 달라졌으므로, 비교 전에 인코딩을 풀어 같은 꼴로 맞춰야 한다", "이상 탐지는 이 요청을 반드시 잡는다", "이 요청은 공격이 아니므로 놓쳐도 된다"]
-  answer: 1
-  explanation: "시그니처는 아는 모양만 잡으므로 %3C처럼 인코딩한 변형을 놓친다. 비교 전에 인코딩을 풀어야 한다. re.I를 빼면 오히려 <ScRiPt>까지 놓친다. 이상 탐지는 양이나 모양이 평소와 다를 때 잡을 뿐 이 요청 하나를 반드시 잡지는 않으며, 이 요청은 <script>와 같은 뜻이다."
+  prompt: 17-6절의 시그니처 검사기를 고쳐, 퍼센트 인코딩을 풀어 같은 꼴로 맞춘 뒤 `<script`(대소문자 무시)를 찾게 했다. 다음은 모두 XSS 시도다. 고친 검사기가 여전히 놓치는 요청은?
+  choices:
+  - '`/items?q=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E`'
+  - '`/items?q=%3Cscript%3E`'
+  - '`/items?q=<ScRiPt>alert(1)</script>`'
+  - '`/items?q=%3CSCRIPT%3Ealert(1)`'
+  answer: 0
+  explanation: '인코딩을 풀면 첫 요청은 `<img src=x onerror=alert(1)>`가 된다. 이 요청에는 `<script`가 없으므로 시그니처에 걸리지 않는다. 시그니처는 아는 모양만 잡으므로, 인코딩을 풀어도 처음 보는 모양의 공격은 놓친다. 오답 해설: `%3Cscript%3E`는 풀면 `<script>`라 이제 잡힌다. `<ScRiPt>`는 대소문자를 무시하므로 17-6절에서도 잡혔다. `%3CSCRIPT%3E`는 풀면 `<SCRIPT>`이고 대소문자를 무시하므로 잡힌다. (`urllib.parse.unquote`와 `re.I`로 실행해 확인했다.)'
   source:
-    quote: "그래서 비교하기 전에 인코딩을 풀어 같은 꼴로 맞추는 처리가 필요하고, 처음 보는 공격은 여전히 놓친다."
+    quote: 그래서 비교하기 전에 인코딩을 풀어 같은 꼴로 맞추는 처리가 필요하고, 처음 보는 공격은 여전히 놓친다.
 - id: ch17-i07
   rev: 1
   placement: inline
-  section: '17-7'
+  section: 17-7
   objective: 3
   type: mcq
-  prompt: "17-7절의 다섯 출발지에 기준 k=4(실패 4번 이상이면 경보)를 적용하면 탐지·오탐·미탐은?"
-  choices: ["탐지 2, 오탐 1, 미탐 0", "탐지 2, 오탐 2, 미탐 0", "탐지 1, 오탐 1, 미탐 1", "탐지 1, 오탐 0, 미탐 1"]
-  answer: 0
-  explanation: "실패 수는 12(공격), 4(공격), 3(정상), 6(정상), 1(정상)이다. 4 이상이면 12와 4가 탐지, 6이 오탐이고, 3과 1은 정상 통과다. 오탐 2는 k=3, 탐지 1·오탐 1·미탐 1은 k=5, 탐지 1·오탐 0은 k=10의 결과다."
+  prompt: 17-7절의 다섯 출발지에 기준 k=4(실패 4번 이상이면 경보)를 적용하면 탐지·오탐·미탐은?
+  choices:
+  - 탐지 1, 오탐 1, 미탐 1
+  - 탐지 1, 오탐 0, 미탐 1
+  - 탐지 2, 오탐 2, 미탐 0
+  - 탐지 2, 오탐 1, 미탐 0
+  answer: 3
+  explanation: 실패 수는 12(공격), 4(공격), 3(정상), 6(정상), 1(정상)이다. 4 이상이면 12와 4가 탐지, 6이 오탐이고, 3과 1은 정상 통과다. 오탐 2는 k=3, 탐지 1·오탐 1·미탐 1은 k=5, 탐지 1·오탐 0은 k=10의 결과다.
   source:
-    quote: "기준을 3에서 10으로 올리면 오탐은 2에서 0으로 줄지만 느린 대입(`10.0.0.6`)을 놓친다."
+    quote: 기준을 3에서 10으로 올리면 오탐은 2에서 0으로 줄지만 느린 대입(`10.0.0.6`)을 놓친다.
 - id: ch17-i08
   rev: 1
   placement: inline
-  section: '17-7'
+  section: 17-7
   objective: 3
   type: ox
-  prompt: "오탐이 많은 규칙은 공격을 놓치지 않으므로 운영에 문제가 없다."
+  prompt: 오탐이 많은 규칙은 공격을 놓치지 않으므로 운영에 문제가 없다.
   answer: false
-  explanation: "오탐이 너무 많으면 담당자가 경보를 무시하게 되고, 그러면 진짜 공격도 묻힌다. 그래서 정답이 있는 기록으로 오탐과 미탐을 미리 센다."
+  explanation: 오탐이 너무 많으면 담당자가 경보를 무시하게 되고, 그러면 진짜 공격도 묻힌다. 그래서 정답이 있는 기록으로 오탐과 미탐을 미리 센다.
   source:
-    quote: "오탐이 너무 많으면 담당자가 경보를 무시하게 되고, 그러면 진짜 공격도 묻힌다."
+    quote: 오탐이 너무 많으면 담당자가 경보를 무시하게 되고, 그러면 진짜 공격도 묻힌다.
 - id: ch17-i09
   rev: 1
   placement: inline
-  section: '17-8'
+  section: 17-8
   objective: 4
   type: mcq
-  prompt: "대입 공격을 봉쇄한 뒤 `docker compose -p ns17 down -v`를 먼저 실행했다. 무엇을 잃었나?"
-  choices: ["아무것도 잃지 않았다. 로그는 내 PC에 자동으로 저장된다", "컨테이너와 함께 그 안의 앱 로그와 패킷 기록을 잃었다", "nmap 결과만 잃었다", "봉쇄 규칙만 남고 로그는 남는다"]
-  answer: 1
-  explanation: "컨테이너를 지우면 docker compose logs로 보던 로그와 /tmp/web.pcap도 사라진다. 그래서 지우기 전에 evidence 폴더로 옮기고 해시를 남긴다. 봉쇄 규칙도 컨테이너의 네임스페이스와 함께 사라진다."
+  prompt: 대입 공격을 봉쇄한 뒤 `docker compose -p ns17 down -v`를 먼저 실행했다. 무엇을 잃었나?
+  choices:
+  - 봉쇄 규칙만 남고 로그는 남는다
+  - nmap 결과만 잃었다
+  - 아무것도 잃지 않았다. 로그는 내 PC에 자동으로 저장된다
+  - 컨테이너와 함께 그 안의 앱 로그와 패킷 기록을 잃었다
+  answer: 3
+  explanation: 컨테이너를 지우면 docker compose logs로 보던 로그와 /tmp/web.pcap도 사라진다. 그래서 지우기 전에 evidence 폴더로 옮기고 해시를 남긴다. 봉쇄 규칙도 컨테이너의 네임스페이스와 함께 사라진다.
   source:
-    quote: "컨테이너를 지우면 그 안의 로그도 사라지므로, 지우기 전에 파일로 옮긴다."
+    quote: 컨테이너를 지우면 그 안의 로그도 사라지므로, 지우기 전에 파일로 옮긴다.
 - id: ch17-i10
   rev: 1
   placement: inline
-  section: '17-9'
+  section: 17-9
   objective: 4
   type: ox
-  prompt: "`docker compose -p ns17 down -v`는 작업 폴더의 `evidence` 폴더도 지운다."
+  prompt: '`docker compose -p ns17 down -v`는 작업 폴더의 `evidence` 폴더도 지운다.'
   answer: false
-  explanation: "evidence는 내 PC의 작업 폴더에 만든 것이라 컨테이너를 지워도 남는다. 확인한 뒤 rm -r evidence로 직접 지운다."
+  explanation: evidence는 내 PC의 작업 폴더에 만든 것이라 컨테이너를 지워도 남는다. 확인한 뒤 rm -r evidence로 직접 지운다.
   source:
-    quote: "`evidence` 폴더는 내 PC에 남는다."
+    quote: '`evidence` 폴더는 내 PC에 남는다.'
 - id: ch17-e01
   rev: 1
   placement: end
-  section: '17-2'
+  section: 17-2
   objective: 1
   type: blank
-  prompt: "OWASP는 사건마다 네 가지를 남기라고 한다. 언제, 어디서, 누가, 그리고 ____. 빈칸을 한 단어로 채운다."
-  answer: ["무엇을", "무엇", "what"]
-  explanation: "when, where, who and what이다. 이 장의 앱에서는 event와 result 칸이 '무엇을, 결과는'에 해당한다."
+  prompt: OWASP는 사건마다 네 가지를 남기라고 한다. 언제, 어디서, 누가, 그리고 ____. 빈칸을 한 단어로 채운다.
+  answer:
+  - 무엇을
+  - 무엇
+  - what
+  explanation: when, where, who and what이다. 이 장의 앱에서는 event와 result 칸이 '무엇을, 결과는'에 해당한다.
   source:
-    quote: "OWASP의 Logging Cheat Sheet는 사건마다 **언제, 어디서, 누가, 무엇을**(when, where, who and what) 남기라고 한다."
+    quote: OWASP의 Logging Cheat Sheet는 사건마다 **언제, 어디서, 누가, 무엇을**(when, where, who and what) 남기라고 한다.
 - id: ch17-e02
   rev: 1
   placement: end
-  section: '17-2'
+  section: 17-2
   objective: 1
   type: mcq
-  prompt: "서버 두 대의 로그를 합쳐 사건 순서를 맞추려는데 한 서버의 시각이 다른 서버보다 9시간 늦게 찍혀 있다. 17-2절에 비추어 가장 먼저 확인할 것은?"
-  choices: ["로그에 시간대가 함께 적혀 있는지", "로그가 JSON인지", "비밀번호가 가려져 있는지", "출발지 주소가 NAT 주소인지"]
-  answer: 0
-  explanation: "시계가 다르면 로그를 비교할 수 없으므로 시간대를 함께 적는다. 9시간 차이는 시간대 차이일 가능성이 크다. JSON 여부, 비밀값 가리기, NAT는 시각 비교와 관계없다."
+  prompt: 서버 두 대의 로그를 합쳐 사건 순서를 맞추려는데 한 서버의 시각이 다른 서버보다 9시간 늦게 찍혀 있다. 17-2절에 비추어 가장 먼저 확인할 것은?
+  choices:
+  - 로그가 JSON인지
+  - 비밀번호가 가려져 있는지
+  - 로그에 시간대가 함께 적혀 있는지
+  - 출발지 주소가 NAT 주소인지
+  answer: 2
+  explanation: 시계가 다르면 로그를 비교할 수 없으므로 시간대를 함께 적는다. 9시간 차이는 시간대 차이일 가능성이 크다. JSON 여부, 비밀값 가리기, NAT는 시각 비교와 관계없다.
   source:
-    quote: "로그의 시각은 컨테이너와 서버마다 시계가 다르면 비교할 수 없다."
+    quote: 로그의 시각은 컨테이너와 서버마다 시계가 다르면 비교할 수 없다.
 - id: ch17-e03
   rev: 1
   placement: end
-  section: '17-4'
+  section: 17-4
   objective: 2
   type: mcq
-  prompt: "공격자가 웹 앱의 로그인 페이지로 비밀번호를 대입하고, 다른 포트 300개를 SYN 스캔했다. 앱 로그만 모으는 조직이 알아챌 수 있는 것은?"
-  choices: ["둘 다", "비밀번호 대입만", "포트 스캔만", "둘 다 알 수 없다"]
-  answer: 1
-  explanation: "로그인 시도는 앱까지 와서 실패 기록을 남기지만, SYN 스캔은 앱까지 오지 않는다. 앱 로그는 앱까지 온 사건만 기록하므로 스캔을 보려면 패킷 기록이 필요하다."
+  prompt: 공격자가 웹 앱의 로그인 페이지로 비밀번호를 대입하고, 다른 포트 300개를 SYN 스캔했다. 앱 로그만 모으는 조직이 알아챌 수 있는 것은?
+  choices:
+  - 둘 다
+  - 둘 다 알 수 없다
+  - 포트 스캔만
+  - 비밀번호 대입만
+  answer: 3
+  explanation: 로그인 시도는 앱까지 와서 실패 기록을 남기지만, SYN 스캔은 앱까지 오지 않는다. 앱 로그는 앱까지 온 사건만 기록하므로 스캔을 보려면 패킷 기록이 필요하다.
   source:
-    quote: "앱 로그는 앱까지 온 사건만 기록한다."
+    quote: 앱 로그는 앱까지 온 사건만 기록한다.
 - id: ch17-e04
   rev: 1
   placement: end
-  section: '17-5'
+  section: 17-5
   objective: 1
   type: ox
-  prompt: "OWASP는 로그 삽입을 줄이려고 구조화된 형식을 쓰는 것 말고도, 로그에 넣는 사용자 입력의 길이를 제한하라고 권한다."
+  prompt: '17-5절처럼 공격자가 사용자 이름에 줄바꿈과 가짜 ''`10.77.17.4` admin 로그인 성공'' 기록을 넣었다. 로그가 JSON이라면, `"result": "success"`인 줄을 출발지별로 세어도 이 가짜 기록은 `10.77.17.4`의 성공으로 세어지지 않는다.'
   answer: true
-  explanation: "17-5절 끝에 적었듯 OWASP는 구조화된 형식(JSON)과 함께 사용자 입력 길이 제한을 권한다."
+  explanation: '`json.dumps`가 줄바꿈을 `\n` 두 글자로 바꾸어 한 줄이 그대로 유지되므로, 가짜 기록은 `10.77.17.5`의 실패 줄 안 `user` 칸의 글자일 뿐이다. 그 줄의 `src`는 `10.77.17.5`, `result`는 `failure`라 성공을 세는 명령에 걸리지 않는다. 문자열 로그였다면 가짜 줄이 따로 생겨 `10.77.17.4`의 성공으로 세어졌을 것이다. 거짓으로 고르면 칸 안의 글자도 사건으로 센다고 본 것이다.'
   source:
-    quote: "OWASP는 여기에 더해 로그에 넣는 사용자 입력의 길이를 제한하라고 권한다."
+    quote: 가짜 기록은 `user` 칸 안의 글자일 뿐이다.
 - id: ch17-e05
   rev: 1
   placement: end
-  section: '17-6'
+  section: 17-6
   objective: 3
   type: predict
-  prompt: "17-6절과 같은 기준(평균 + 표본 표준편차의 3배)이다. 출력은?"
-  code: |
-    from statistics import mean, stdev
+  prompt: 17-6절과 같은 기준(평균 + 표본 표준편차의 3배)이다. 출력은?
+  code: 'from statistics import mean, stdev
+
     base = [10, 12, 11, 9, 8]
+
     limit = mean(base) + 3 * stdev(base)
+
     print([n for n in [12, 15, 16, 30] if n > limit])
-  choices: ["[30]", "[16, 30]", "[15, 16, 30]", "[12, 15, 16, 30]"]
-  answer: 2
-  explanation: "평균은 10이고 표본 표준편차는 (0+4+1+1+4)/4 = 2.5의 제곱근, 약 1.58이다. 기준은 10 + 3 × 1.58 ≈ 14.74이므로 15, 16, 30이 넘는다. [30]이나 [16, 30]은 기준을 너무 크게 잡은 계산이고, 12는 기준보다 작아 넘지 않는다."
+
+    '
+  choices:
+  - '[30]'
+  - '[15, 16, 30]'
+  - '[12, 15, 16, 30]'
+  - '[16, 30]'
+  answer: 1
+  explanation: 평균은 10이고 표본 표준편차는 (0+4+1+1+4)/4 = 2.5의 제곱근, 약 1.58이다. 기준은 10 + 3 × 1.58 ≈ 14.74이므로 15, 16, 30이 넘는다. [30]이나 [16, 30]은 기준을 너무 크게 잡은 계산이고, 12는 기준보다 작아 넘지 않는다.
   source:
-    quote: "기준은 평균에 표준편차의 3배를 더한 값으로 잡았다."
+    quote: 기준은 평균에 표준편차의 3배를 더한 값으로 잡았다.
 - id: ch17-e06
   rev: 1
   placement: end
-  section: '17-6'
+  section: 17-6
   objective: 3
   type: mcq
-  prompt: "평소 값을 잰 일주일 동안 이미 느린 대입 공격이 계속되고 있었다. 이 기간으로 이상 탐지 기준을 정하면?"
-  choices: ["공격이 평소 모습에 섞여 기준이 틀어지고, 같은 공격을 놓치기 쉽다", "공격이 섞이면 기준이 자동으로 낮아져 더 잘 잡는다", "이상 탐지는 평소 값과 무관하다", "시그니처 탐지로 바뀐다"]
+  prompt: 평소 값을 잰 일주일 동안 이미 느린 대입 공격이 계속되고 있었다. 이 기간으로 이상 탐지 기준을 정하면?
+  choices:
+  - 공격이 평소 모습에 섞여 기준이 틀어지고, 같은 공격을 놓치기 쉽다
+  - 이상 탐지는 평소 값과 무관하다
+  - 공격이 섞이면 기준이 자동으로 낮아져 더 잘 잡는다
+  - 시그니처 탐지로 바뀐다
   answer: 0
-  explanation: "이상 탐지는 평소 모습과 비교하므로, 기준 기간에 공격이 섞이면 그 공격이 평소처럼 보인다. 기준이 낮아지지 않고 오히려 공격량만큼 올라간다. 시그니처 탐지는 다른 방식이다."
+  explanation: 이상 탐지는 평소 모습과 비교하므로, 기준 기간에 공격이 섞이면 그 공격이 평소처럼 보인다. 기준이 낮아지지 않고 오히려 공격량만큼 올라간다. 시그니처 탐지는 다른 방식이다.
   source:
-    quote: "평소 값을 잰 기간이 짧거나, 그 기간에 이미 공격이 섞여 있으면 기준이 틀어진다."
+    quote: 평소 값을 잰 기간이 짧거나, 그 기간에 이미 공격이 섞여 있으면 기준이 틀어진다.
 - id: ch17-e07
   rev: 1
   placement: end
-  section: '17-7'
+  section: 17-7
   objective: 3
   type: blank
-  prompt: "공격이 아닌 정상 활동을 공격으로 잘못 판정한 경보를 한국어 두 글자로 무엇이라 하나?"
-  answer: ["오탐"]
-  explanation: "정상을 공격으로 잘못 판정하면 오탐(false positive), 공격을 놓치면 미탐(false negative)이다."
+  prompt: 공격이 아닌 정상 활동을 공격으로 잘못 판정한 경보를 한국어 두 글자로 무엇이라 하나?
+  answer:
+  - 오탐
+  explanation: 정상을 공격으로 잘못 판정하면 오탐(false positive), 공격을 놓치면 미탐(false negative)이다.
   source:
-    quote: "정상을 공격으로 잘못 판정한 것을 **오탐**(false positive), 공격을 놓친 것을 **미탐**(false negative)이라고 한다."
+    quote: 정상을 공격으로 잘못 판정한 것을 **오탐**(false positive), 공격을 놓친 것을 **미탐**(false negative)이라고 한다.
 - id: ch17-e08
   rev: 1
   placement: end
-  section: '17-8'
+  section: 17-8
   objective: 4
   type: mcq
-  prompt: "NIST SP 800-61 Rev. 3의 구성에서 사고 대응 자체에 해당하는 기능 묶음은?"
-  choices: ["Govern, Identify, Protect", "Detect, Respond, Recover", "준비, 탐지와 분석, 사후 활동", "Identify, Detect, Recover"]
-  answer: 1
-  explanation: "Rev. 3은 Govern·Identify·Protect가 사고를 막고 대비하게 돕지만 사고 대응 자체는 아니며, Detect·Respond·Recover가 사고를 찾고 다루고 복구하는 일이라고 설명한다. '준비, 탐지와 분석…'은 Rev. 2의 단계 이름이고, 마지막 보기는 두 묶음을 섞었다."
+  prompt: NIST SP 800-61 Rev. 3의 구성에서 사고 대응 자체에 해당하는 기능 묶음은?
+  choices:
+  - Detect, Respond, Recover
+  - Govern, Identify, Protect
+  - 준비, 탐지와 분석, 사후 활동
+  - Identify, Detect, Recover
+  answer: 0
+  explanation: 'Rev. 3은 Govern·Identify·Protect가 사고를 막고 대비하게 돕지만 사고 대응 자체는 아니며, Detect·Respond·Recover가 사고를 찾고 다루고 복구하는 일이라고 설명한다. 오답 해설: ''Govern, Identify, Protect''는 대비하는 묶음이다. ''준비, 탐지와 분석, 사후 활동''은 Rev. 2의 단계 이름이다. ''Identify, Detect, Recover''는 두 묶음을 섞었다.'
   source:
-    quote: "문서는 Govern·Identify·Protect가 사고를 막고 대비하게 돕지만 사고 대응 자체는 아니며, Detect·Respond·Recover가 사고를 찾고 다루고 봉쇄하고 복구하는 일이라고 설명한다."
+    quote: 문서는 Govern·Identify·Protect가 사고를 막고 대비하게 돕지만 사고 대응 자체는 아니며, Detect·Respond·Recover가 사고를 찾고 다루고 봉쇄하고 복구하는 일이라고 설명한다.
 - id: ch17-e09
   rev: 1
   placement: end
-  section: '17-8'
+  section: 17-8
   objective: 4
   type: mcq
-  prompt: "봉쇄 규칙 `ip saddr 10.77.17.5 drop`을 넣었다. 그런데 공격자가 회사 NAT의 공유 주소 뒤에 있었다면 어떤 부작용이 생기나?"
-  choices: ["부작용이 없다", "같은 주소 뒤의 정상 사용자도 함께 막힌다", "공격자만 정확히 막힌다", "규칙이 자동으로 풀린다"]
-  answer: 1
-  explanation: "서버에는 NAT 뒤의 사람들이 한 주소로 보이므로 주소 차단은 그 뒤의 정상 사용자까지 막는다. 15장의 연결 제한에서 본 것과 같은 문제다. nftables 규칙은 스스로 풀리지 않는다."
+  prompt: 봉쇄 규칙 `ip saddr 10.77.17.5 drop`을 넣었다. 그런데 공격자가 회사 NAT의 공유 주소 뒤에 있었다면 어떤 부작용이 생기나?
+  choices:
+  - 부작용이 없다
+  - 규칙이 자동으로 풀린다
+  - 같은 주소 뒤의 정상 사용자도 함께 막힌다
+  - 공격자만 정확히 막힌다
+  answer: 2
+  explanation: 서버에는 NAT 뒤의 사람들이 한 주소로 보이므로 주소 차단은 그 뒤의 정상 사용자까지 막는다. 15장의 연결 제한에서 본 것과 같은 문제다. nftables 규칙은 스스로 풀리지 않는다.
   source:
-    quote: "출발지 주소가 NAT 공유 주소라면 같은 주소 뒤의 정상 사용자도 함께 막힌다는 점을 기억한다(15장)."
+    quote: 출발지 주소가 NAT 공유 주소라면 같은 주소 뒤의 정상 사용자도 함께 막힌다는 점을 기억한다(15장).
 - id: ch17-e10
   rev: 1
   placement: end
-  section: '17-8'
+  section: 17-8
   objective: 4
   type: ox
-  prompt: "증거로 보존한 로그 파일의 SHA-256 값을 함께 남기면, 나중에 파일 내용이 바뀌지 않았음을 보이는 데 쓸 수 있다."
+  prompt: 증거로 보존한 로그 파일의 SHA-256 값을 함께 남기면, 나중에 파일 내용이 바뀌지 않았음을 보이는 데 쓸 수 있다.
   answer: true
-  explanation: "6장의 해시는 내용이 한 글자만 바뀌어도 값이 달라지므로, 보존 시점의 지문과 비교해 변조 여부를 확인할 수 있다. 다만 지문 파일도 함께 지켜야 한다."
+  explanation: 6장의 해시는 내용이 한 글자만 바뀌어도 값이 달라지므로, 보존 시점의 지문과 비교해 변조 여부를 확인할 수 있다. 다만 지문 파일도 함께 지켜야 한다.
   source:
-    quote: "6장의 해시로 파일의 지문을 함께 남기면 나중에 내용이 바뀌지 않았음을 보일 수 있다."
+    quote: 6장의 해시로 파일의 지문을 함께 남기면 나중에 내용이 바뀌지 않았음을 보일 수 있다.

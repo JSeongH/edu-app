@@ -5,14 +5,15 @@
   objective: 1
   type: ox
   difficulty: 1
-  prompt: "두 프로세스가 같은 가상 주소에 값을 쓰면 그 값은 늘 물리 메모리의 같은 칸에 쓰인다."
+  prompt: 두 프로세스가 같은 가상 주소에 값을 쓰면 그 값은 늘 물리 메모리의 같은 칸에 쓰인다.
   answer: false
-  explanation: |
-    주소 변환 표는 프로세스마다 따로 있다. 같은 가상 주소라도 표가 다르면 다른 물리 칸으로 바뀐다. 10장에서 부모와 자식의 x가 서로 영향을 주지 않은 이유다.
-    오답 해설: "참"을 고르면 가상 주소를 물리 주소로 착각한 것이다.
-  source:
-    quote: "두 프로세스가 같은 가상 주소를 써도 표가 다르면 다른 물리 칸에 닿는다."
+  explanation: '주소 변환 표는 프로세스마다 따로 있다. 같은 가상 주소라도 표가 다르면 다른 물리 칸으로 바뀐다. 10장에서 부모와 자식의 x가 서로 영향을 주지 않은 이유다.
 
+    오답 해설: "참"을 고르면 가상 주소를 물리 주소로 착각한 것이다.
+
+    '
+  source:
+    quote: 두 프로세스가 같은 가상 주소를 써도 표가 다르면 다른 물리 칸에 닿는다.
 - id: ch13-i02
   rev: 1
   placement: inline
@@ -20,21 +21,31 @@
   objective: 1
   type: predict
   difficulty: 2
-  prompt: "13-3절과 같은 페이지 표로 가상 주소 45를 변환한다. 출력은?"
-  code: |
-    PAGE, BITS = 16, 4
-    table = {0: 3, 1: 7, 2: 5, 3: 2}
-    va = 45
-    vpn, off = va >> BITS, va & (PAGE - 1)
-    print(vpn, off, (table[vpn] << BITS) | off)
-  choices: ["2 13 93", "2 13 18", "2 13 45", "3 13 45"]
-  answer: 0
-  explanation: |
-    45는 2진수 101101이다. 위 2비트 10이 VPN 2, 아래 4비트 1101이 오프셋 13이다. VPN 2는 프레임 5이므로 5×16+13=93이다.
-    오답 해설: 18은 프레임 번호와 오프셋을 그냥 더한 값이다. 45는 변환하지 않은 가상 주소 그대로다. VPN을 3으로 본 답은 45를 16으로 나눈 몫을 잘못 셌다.
-  source:
-    quote: "프레임 번호 7을 4비트 왼쪽으로 밀어 112를 만들고, 오프셋 5를 붙여 117이 됐다."
+  prompt: 13-3절과 같은 페이지 표로 가상 주소 45를 변환한다. 출력은?
+  code: 'PAGE, BITS = 16, 4
 
+    table = {0: 3, 1: 7, 2: 5, 3: 2}
+
+    va = 45
+
+    vpn, off = va >> BITS, va & (PAGE - 1)
+
+    print(vpn, off, (table[vpn] << BITS) | off)
+
+    '
+  choices:
+  - 2 13 18
+  - 3 13 45
+  - 2 13 93
+  - 2 13 45
+  answer: 2
+  explanation: '45는 2진수 101101이다. 위 2비트 10이 VPN 2, 아래 4비트 1101이 오프셋 13이다. VPN 2는 프레임 5이므로 5×16+13=93이다.
+
+    오답 해설: 18은 프레임 번호와 오프셋을 그냥 더한 값이다. 45는 변환하지 않은 가상 주소 그대로다. VPN을 3으로 본 답은 45를 16으로 나눈 몫을 잘못 셌다.
+
+    '
+  source:
+    quote: 프레임 번호 7을 4비트 왼쪽으로 밀어 112를 만들고, 오프셋 5를 붙여 117이 됐다.
 - id: ch13-i03
   rev: 1
   placement: inline
@@ -42,13 +53,14 @@
   objective: 1
   type: blank
   difficulty: 2
-  prompt: "페이지 크기가 4096바이트라면 가상 주소의 아래 몇 비트가 오프셋인가? 정수로 쓰자."
-  answer: ["12"]
-  explanation: |
-    페이지 안의 위치 0~4095를 나타내려면 2의 12제곱이 4096이므로 12비트가 필요하다. 16바이트 페이지에서 4비트였던 것과 같은 규칙이다.
-  source:
-    quote: "그래서 주소의 아래 4비트가 페이지 안의 위치, 곧 [8장](/cs/ch08/)의 캐시 주소에서 본 것과 같은 **오프셋**이다."
+  prompt: 페이지 크기가 4096바이트라면 가상 주소의 아래 몇 비트가 오프셋인가? 정수로 쓰자.
+  answer:
+  - '12'
+  explanation: '페이지 안의 위치 0~4095를 나타내려면 2의 12제곱이 4096이므로 12비트가 필요하다. 16바이트 페이지에서 4비트였던 것과 같은 규칙이다.
 
+    '
+  source:
+    quote: 그래서 주소의 아래 4비트가 페이지 안의 위치, 곧 [8장](/cs/ch08/)의 캐시 주소에서 본 것과 같은 **오프셋**이다.
 - id: ch13-i04
   rev: 1
   placement: inline
@@ -56,15 +68,20 @@
   objective: 2
   type: mcq
   difficulty: 2
-  prompt: "유효 비트는 켜져 있고 존재 비트만 꺼진 페이지에 읽기 접근을 했다. 운영체제가 하는 일은?"
-  choices: ["디스크에서 페이지를 읽어 온 뒤 그 접근을 다시 실행한다", "잘못된 접근으로 보고 프로세스를 끝낸다", "쓰기만 막고 읽기는 그대로 허락한다", "더티 비트를 켜고 넘어간다"]
-  answer: 0
-  explanation: |
-    존재 비트가 꺼졌다는 것은 페이지가 디스크로 나가 있다는 뜻일 뿐 프로그램의 잘못이 아니다. 페이지 부재로 처리해 가져온 뒤 다시 실행한다.
-    오답 해설: 프로세스를 끝내는 것은 유효하지 않은 페이지에 접근했을 때다. 쓰기를 막는 것은 보호 비트의 일이다. 더티 비트는 쓰기 접근이 성공했을 때 켜진다.
-  source:
-    quote: "존재 비트만 꺼진 페이지는 프로그램 잘못이 아니므로 디스크에서 가져온 뒤 다시 실행한다."
+  prompt: 유효 비트는 켜져 있고 존재 비트만 꺼진 페이지에 읽기 접근을 했다. 운영체제가 하는 일은?
+  choices:
+  - 쓰기만 막고 읽기는 그대로 허락한다
+  - 잘못된 접근으로 보고 프로세스를 끝낸다
+  - 디스크에서 페이지를 읽어 온 뒤 그 접근을 다시 실행한다
+  - 더티 비트를 켜고 넘어간다
+  answer: 2
+  explanation: '존재 비트가 꺼졌다는 것은 페이지가 디스크로 나가 있다는 뜻일 뿐 프로그램의 잘못이 아니다. 페이지 부재로 처리해 가져온 뒤 다시 실행한다.
 
+    오답 해설: 프로세스를 끝내는 것은 유효하지 않은 페이지에 접근했을 때다. 쓰기를 막는 것은 보호 비트의 일이다. 더티 비트는 쓰기 접근이 성공했을 때 켜진다.
+
+    '
+  source:
+    quote: 존재 비트만 꺼진 페이지는 프로그램 잘못이 아니므로 디스크에서 가져온 뒤 다시 실행한다.
 - id: ch13-i05
   rev: 1
   placement: inline
@@ -72,27 +89,21 @@
   objective: 2
   type: predict
   difficulty: 2
-  prompt: "칸 수 제한이 없는 TLB를 흉내 낸 코드다. 출력은?"
-  code: |
-    PAGE = 16
-    addrs = [0, 4, 8, 12, 16, 20, 0, 4]
-    tlb, out = [], []
-    for va in addrs:
-        vpn = va // PAGE
-        if vpn in tlb:
-            out.append("h")
-        else:
-            out.append("m")
-            tlb.append(vpn)
-    print("".join(out))
-  choices: ["mhhhmhhh", "mmmmmmmm", "mhhhmhmh", "mhhhmhhm"]
+  prompt: 칸 수 제한이 없는 TLB를 흉내 낸 코드다. 출력은?
+  code: "PAGE = 16\naddrs = [0, 4, 8, 12, 16, 20, 0, 4]\ntlb, out = [], []\nfor va in addrs:\n    vpn = va // PAGE\n    if vpn in tlb:\n        out.append(\"h\")\n    else:\n        out.append(\"m\")\n        tlb.append(vpn)\nprint(\"\".join(out))\n"
+  choices:
+  - mhhhmhhh
+  - mmmmmmmm
+  - mhhhmhhm
+  - mhhhmhmh
   answer: 0
-  explanation: |
-    0~12는 페이지 0, 16과 20은 페이지 1이다. 각 페이지의 첫 접근만 실패(m)이고, 마지막 0과 4는 페이지 0의 변환이 남아 있어 적중(h)이다.
-    오답 해설: 모두 실패로 본 답은 TLB가 변환을 기억한다는 점을 놓쳤다. 끝에서 실패를 넣은 두 답은 TLB가 페이지 0을 버렸다고 본 것인데, 이 TLB는 칸 수 제한이 없다.
-  source:
-    quote: "페이지마다 첫 원소에서만 실패하고, 같은 페이지의 나머지 원소는 적중한다."
+  explanation: '0~12는 페이지 0, 16과 20은 페이지 1이다. 각 페이지의 첫 접근만 실패(m)이고, 마지막 0과 4는 페이지 0의 변환이 남아 있어 적중(h)이다.
 
+    오답 해설: 모두 실패로 본 답은 TLB가 변환을 기억한다는 점을 놓쳤다. 끝에서 실패를 넣은 두 답은 TLB가 페이지 0을 버렸다고 본 것인데, 이 TLB는 칸 수 제한이 없다.
+
+    '
+  source:
+    quote: 페이지마다 첫 원소에서만 실패하고, 같은 페이지의 나머지 원소는 적중한다.
 - id: ch13-i06
   rev: 1
   placement: inline
@@ -100,15 +111,20 @@
   objective: 2
   type: mcq
   difficulty: 3
-  prompt: "13-5절의 64×64 행렬에서 열 순서가 행 순서보다 TLB 실패가 훨씬 많았던 까닭은?"
-  choices: ["한 열을 내려가며 페이지 넷을 모두 지나고, 칸 2개짜리 TLB가 다음 열에 필요한 변환을 이미 버렸기 때문", "열 순서가 원소를 더 많이 읽기 때문", "열 순서로 읽으면 페이지 크기가 작아지기 때문", "행 순서는 TLB를 거치지 않기 때문"]
-  answer: 0
-  explanation: |
-    행 우선 저장에서 한 페이지에는 16행이 들어간다. 열 하나를 따라 내려가면 64행, 곧 페이지 넷을 지나간다. TLB가 2칸이면 열이 바뀔 때마다 필요한 변환이 이미 밀려나 있다.
-    오답 해설: 두 순서 모두 원소 4096개를 한 번씩 읽는다. 페이지 크기는 순회 순서와 상관없다. 행 순서도 TLB를 거치며, 다만 페이지가 바뀌는 4번만 실패한다.
-  source:
-    quote: "열 순서는 한 열을 내려가는 동안 페이지 넷을 모두 지나가고, 칸이 2개뿐인 TLB는 다음 열에서 다시 필요한 변환을 이미 버렸다."
+  prompt: 13-5절의 64×64 행렬 실험에서 다른 조건은 그대로 두고 TLB만 칸 4개로 늘려 열 순서로 다시 훑는다. TLB 실패는 모두 몇 번인가?
+  choices:
+  - 256번
+  - 128번
+  - 64번
+  - 4번
+  answer: 3
+  explanation: '행렬 전체가 페이지 넷에 들어 있다. 칸이 4개면 네 페이지의 변환이 모두 TLB에 남으므로, 각 페이지를 처음 쓸 때만 실패하고 그 뒤로는 열이 바뀌어도 적중한다. 그래서 실패는 4번이다.
 
+    오답 해설: 256번은 TLB 칸 수와 상관없이 열마다 4번씩 실패한다고 본 답이다. 실패는 다음 열에서 다시 필요한 변환을 TLB가 이미 버렸기 때문에 났다. 128번은 칸을 두 배로 늘리면 실패가 절반이 된다고 비례로 짐작한 답이다. 64번은 열마다 한 번씩 실패한다고 본 답인데, 이미 담긴 변환은 열이 바뀌어도 다시 실패하지 않는다.
+
+    '
+  source:
+    quote: 열 순서는 한 열을 내려가는 동안 페이지 넷을 모두 지나가고, 칸이 2개뿐인 TLB는 다음 열에서 다시 필요한 변환을 이미 버렸다.
 - id: ch13-i07
   rev: 1
   placement: inline
@@ -116,15 +132,20 @@
   objective: 3
   type: mcq
   difficulty: 2
-  prompt: "프레임 2개로 참조열 1, 2, 1, 3, 1을 처리한다. FIFO와 LRU의 페이지 부재 수는?"
-  choices: ["FIFO 4, LRU 3", "FIFO 3, LRU 3", "FIFO 3, LRU 4", "FIFO 4, LRU 4"]
+  prompt: 프레임 2개로 참조열 1, 2, 1, 3, 1을 처리한다. FIFO와 LRU의 페이지 부재 수는?
+  choices:
+  - FIFO 4, LRU 3
+  - FIFO 3, LRU 4
+  - FIFO 4, LRU 4
+  - FIFO 3, LRU 3
   answer: 0
-  explanation: |
-    FIFO는 3을 들일 때 가장 먼저 들어온 1을 내보내므로 마지막 1에서 다시 부재가 난다(부재 4). LRU는 1을 방금 썼으므로 2를 내보내고 마지막 1은 적중이다(부재 3).
-    오답 해설: FIFO를 3으로 센 답은 FIFO도 최근 사용을 본다고 착각했다. LRU를 4로 센 답은 적중한 1을 가장 최근 자리로 옮기지 않았다.
-  source:
-    quote: "3을 들일 때 FIFO는 가장 먼저 들어온 0을 내보낸다."
+  explanation: 'FIFO는 3을 들일 때 가장 먼저 들어온 1을 내보내므로 마지막 1에서 다시 부재가 난다(부재 4). LRU는 1을 방금 썼으므로 2를 내보내고 마지막 1은 적중이다(부재 3).
 
+    오답 해설: FIFO를 3으로 센 답은 FIFO도 최근 사용을 본다고 착각했다. LRU를 4로 센 답은 적중한 1을 가장 최근 자리로 옮기지 않았다.
+
+    '
+  source:
+    quote: 3을 들일 때 FIFO는 가장 먼저 들어온 0을 내보낸다.
 - id: ch13-i08
   rev: 1
   placement: inline
@@ -132,14 +153,15 @@
   objective: 3
   type: ox
   difficulty: 1
-  prompt: "OPT는 앞으로의 참조를 알아야 하므로 실제 운영체제가 그대로 쓰지 못하고, 다른 정책을 평가하는 기준으로 쓴다."
-  answer: true
-  explanation: |
-    OPT는 앞으로 가장 늦게 쓸 페이지를 내보내는데, 이를 정하려면 미래의 참조를 알아야 한다. 그래서 다른 정책이 최선에 얼마나 가까운지 재는 기준으로 쓴다.
-    오답 해설: "거짓"을 고르면 OPT가 과거 기록만으로 계산된다고 본 것이다.
-  source:
-    quote: "| OPT | 앞으로 가장 늦게 쓸 페이지. 미래를 알아야 하므로 비교 기준으로만 쓴다 |"
+  prompt: 프레임 3개에 페이지 1, 2, 3이 1, 2, 3 순서로 들어와 차 있다. 이제 페이지 4를 들여야 하고, 4 다음의 참조는 2, 1, 2, 3이다. 이때 OPT는 페이지 1을 내보낸다.
+  answer: false
+  explanation: 'OPT는 앞으로 가장 늦게 쓸 페이지를 내보낸다. 4 다음에 2가 가장 먼저, 1이 그다음, 3이 가장 늦게 쓰이므로 OPT는 3을 내보낸다. 이렇게 앞으로의 참조를 알아야 고를 수 있어서 OPT는 비교 기준으로만 쓴다.
 
+    오답 해설: "참"을 고르면 가장 먼저 들어온 페이지를 내보내는 FIFO의 규칙을 OPT에 적용한 것이다. FIFO라면 1을 내보낸다.
+
+    '
+  source:
+    quote: '| OPT | 앞으로 가장 늦게 쓸 페이지. 미래를 알아야 하므로 비교 기준으로만 쓴다 |'
 - id: ch13-i09
   rev: 1
   placement: inline
@@ -147,15 +169,20 @@
   objective: 3
   type: mcq
   difficulty: 3
-  prompt: "LRU에서 벨레이디 이상이 생기지 않는 까닭으로 맞는 것은?"
-  choices: ["프레임 N+1개일 때의 내용이 늘 N개일 때의 내용을 포함해서", "LRU에는 첫 참조 부재가 없어서", "LRU가 앞으로의 참조를 알고 있어서", "LRU는 프레임 수와 상관없이 내용이 같아서"]
-  answer: 0
-  explanation: |
-    LRU의 내용은 가장 최근에 쓴 N개이므로 N+1개짜리 메모리가 N개짜리의 내용을 늘 포함한다. 작은 쪽의 적중은 큰 쪽에서도 적중이므로 부재가 늘 수 없다.
-    오답 해설: 첫 참조 부재는 모든 정책에 있다. 미래를 아는 것은 OPT다. 프레임 수가 다르면 담는 페이지 수가 다르므로 내용이 같을 수 없다.
-  source:
-    quote: "프레임 N+1개의 메모리 내용이 늘 프레임 N개일 때의 내용을 포함한다는 성질이다."
+  prompt: 13-7절 참조열의 처음 일곱 참조 1, 2, 3, 4, 1, 2, 5를 LRU로 처리했다. 이 시점에 프레임 3개짜리 메모리의 내용은 {1, 2, 5}다. 같은 시점에 프레임 4개짜리 LRU 메모리의 내용은?
+  choices:
+  - '{2, 3, 4, 5}'
+  - '{1, 2, 4, 5}'
+  - '{1, 2, 3, 5}'
+  - '{1, 2, 5}'
+  answer: 1
+  explanation: 'LRU에서 프레임 4개의 내용은 가장 최근에 쓴 서로 다른 페이지 4개다. 뒤에서부터 5, 2, 1, 4이므로 {1, 2, 4, 5}다. 이 내용은 프레임 3개일 때의 {1, 2, 5}를 포함한다. 스택 성질이 말하는 포함 관계다.
 
+    오답 해설: {2, 3, 4, 5}는 들어온 순서대로 1을 내보낸 FIFO의 결과이고, 1이 빠져 포함 관계가 깨졌다. {1, 2, 3, 5}는 {1, 2, 5}를 포함하지만 4보다 먼저 쓴 3을 남겼다. 가장 최근에 쓴 4개가 아니다. {1, 2, 5}는 프레임 하나가 비어 있다고 본 답인데, 서로 다른 페이지를 이미 5개 썼으므로 4칸이 모두 찬다.
+
+    '
+  source:
+    quote: 프레임 N+1개의 메모리 내용이 늘 프레임 N개일 때의 내용을 포함한다는 성질이다.
 - id: ch13-i10
   rev: 1
   placement: inline
@@ -163,15 +190,20 @@
   objective: 4
   type: mcq
   difficulty: 2
-  prompt: "13-8절 LRUCache의 touch가 프레임 수와 상관없이 일정한 시간에 끝나는 까닭은?"
-  choices: ["dict로 노드를 바로 찾고 앞뒤 포인터 몇 개만 바꿔서", "리스트를 이진 탐색해서", "노드를 늘 정렬된 상태로 두어서", "캐시 크기를 3으로 작게 잡아서"]
-  answer: 0
-  explanation: |
-    찾기는 해시 테이블(dict)이 하고, 옮기기와 버리기는 이중 연결 리스트의 prev와 next를 바꾸는 일이라 원소 수만큼 훑는 반복이 없다.
-    오답 해설: touch에는 탐색 반복문이 없다. 정렬은 하지 않는다. 크기가 커져도 하는 일은 같다.
-  source:
-    quote: "`dict`에서 노드를 찾고, 노드의 `prev`와 `next` 포인터 몇 개만 바꾼다."
+  prompt: 13-8절 LRUCache의 capacity를 3에서 3000으로 늘렸다. touch 한 번에 드는 일은 어떻게 되나?
+  choices:
+  - 적중일 때만 늘어난다. 노드를 꼬리 앞으로 옮기려면 꼬리까지 걸어가야 한다
+  - 부재일 때만 늘어난다. 버릴 노드를 찾으려고 리스트를 끝까지 훑어야 한다
+  - 적중과 부재 모두 늘어난다. 노드를 찾으려고 리스트를 앞에서부터 훑어야 한다
+  - 늘지 않는다. 찾기는 dict가, 옮기기와 버리기는 포인터 몇 개가 맡는다
+  answer: 3
+  explanation: 'touch는 dict에서 노드를 바로 찾고, _unlink와 _push_back으로 prev와 next 몇 개만 바꾼다. 버릴 노드는 늘 head.next이고 넣을 자리는 tail 바로 앞이다. 어디에도 원소 수만큼 도는 반복문이 없으므로 capacity가 커져도 하는 일은 같다.
 
+    오답 해설: "꼬리까지 걸어가야 한다"는 보기는 더미 꼬리 노드 tail을 바로 가리키고 있다는 점을 놓쳤다. "버릴 노드를 찾으려고 훑는다"는 보기는 가장 오래 안 쓴 노드가 늘 head.next에 있다는 점을 놓쳤다. "앞에서부터 훑어 찾는다"는 보기는 13-6절의 리스트 lru처럼 동작한다고 본 것이다. LRUCache는 찾기를 dict에 맡긴다.
+
+    '
+  source:
+    quote: '`dict`에서 노드를 찾고, 노드의 `prev`와 `next` 포인터 몇 개만 바꾼다.'
 - id: ch13-e01
   rev: 1
   placement: end
@@ -179,15 +211,20 @@
   objective: 1
   type: mcq
   difficulty: 2
-  prompt: "페이지는 16바이트이고 페이지 표에서 VPN 3은 프레임 2를 가리킨다. 가상 주소 60의 물리 주소는?"
-  choices: ["44", "60", "14", "32"]
-  answer: 0
-  explanation: |
-    60은 2진수 111100이라 VPN 3, 오프셋 12다. 프레임 2의 시작 주소 32에 오프셋 12를 더하면 44다.
-    오답 해설: 60은 변환하지 않은 값이다. 14는 프레임 번호와 오프셋을 그냥 더했다. 32는 오프셋을 빠뜨렸다.
-  source:
-    quote: "**오프셋은 그대로 두고 페이지 번호만 바꾼다.**"
+  prompt: 페이지는 16바이트이고 페이지 표에서 VPN 3은 프레임 2를 가리킨다. 가상 주소 60의 물리 주소는?
+  choices:
+  - '14'
+  - '60'
+  - '44'
+  - '32'
+  answer: 2
+  explanation: '60은 2진수 111100이라 VPN 3, 오프셋 12다. 프레임 2의 시작 주소 32에 오프셋 12를 더하면 44다.
 
+    오답 해설: 60은 변환하지 않은 값이다. 14는 프레임 번호와 오프셋을 그냥 더했다. 32는 오프셋을 빠뜨렸다.
+
+    '
+  source:
+    quote: '**오프셋은 그대로 두고 페이지 번호만 바꾼다.**'
 - id: ch13-e02
   rev: 1
   placement: end
@@ -195,13 +232,16 @@
   objective: 2
   type: blank
   difficulty: 2
-  prompt: "32비트 가상 주소와 4KiB 페이지에서 한 단계 페이지 표의 항목은 몇 개인가? 10진 정수로 쓰자."
-  answer: ["1048576", "2**20", "2^20"]
-  explanation: |
-    4KiB 페이지는 오프셋 12비트를 쓰므로 VPN은 32−12=20비트다. VPN 하나마다 항목 하나이므로 2의 20제곱, 1048576개다. 항목이 4바이트면 표 하나가 4MiB다.
-  source:
-    quote: "32비트 주소에 4KiB 페이지라면 오프셋이 12비트, VPN이 20비트다."
+  prompt: 32비트 가상 주소와 4KiB 페이지에서 한 단계 페이지 표의 항목은 몇 개인가? 10진 정수로 쓰자.
+  answer:
+  - '1048576'
+  - 2**20
+  - 2^20
+  explanation: '4KiB 페이지는 오프셋 12비트를 쓰므로 VPN은 32−12=20비트다. VPN 하나마다 항목 하나이므로 2의 20제곱, 1048576개다. 항목이 4바이트면 표 하나가 4MiB다.
 
+    '
+  source:
+    quote: 32비트 주소에 4KiB 페이지라면 오프셋이 12비트, VPN이 20비트다.
 - id: ch13-e03
   rev: 1
   placement: end
@@ -209,15 +249,20 @@
   objective: 2
   type: mcq
   difficulty: 2
-  prompt: "물리 메모리의 페이지 하나를 디스크로 내보내려 한다. 그 전에 디스크에 내용을 다시 써야 하는지 알려 주는 PTE 비트는?"
-  choices: ["더티 비트(dirty)", "참조 비트(accessed)", "유효 비트(valid)", "존재 비트(present)"]
-  answer: 0
-  explanation: |
-    더티 비트가 켜져 있으면 메모리에 올라온 뒤 내용이 바뀌었으므로 디스크의 사본이 낡았다. 내보내기 전에 다시 써야 한다.
-    오답 해설: 참조 비트는 최근에 썼는지를 알려 교체 대상 고르기에 쓴다. 유효 비트는 쓰이는 페이지인지, 존재 비트는 메모리에 있는지를 나타낸다.
-  source:
-    quote: "| 더티 비트(dirty) | 메모리에 올라온 뒤 내용이 바뀌었는가 | 내보낼 때 디스크에 다시 써야 하는지 정한다 |"
+  prompt: 물리 메모리의 페이지 하나를 디스크로 내보내려 한다. 그 전에 디스크에 내용을 다시 써야 하는지 알려 주는 PTE 비트는?
+  choices:
+  - 존재 비트(present)
+  - 더티 비트(dirty)
+  - 참조 비트(accessed)
+  - 유효 비트(valid)
+  answer: 1
+  explanation: '더티 비트가 켜져 있으면 메모리에 올라온 뒤 내용이 바뀌었으므로 디스크의 사본이 낡았다. 내보내기 전에 다시 써야 한다.
 
+    오답 해설: 참조 비트는 최근에 썼는지를 알려 교체 대상 고르기에 쓴다. 유효 비트는 쓰이는 페이지인지, 존재 비트는 메모리에 있는지를 나타낸다.
+
+    '
+  source:
+    quote: '| 더티 비트(dirty) | 메모리에 올라온 뒤 내용이 바뀌었는가 | 내보낼 때 디스크에 다시 써야 하는지 정한다 |'
 - id: ch13-e04
   rev: 1
   placement: end
@@ -225,14 +270,15 @@
   objective: 2
   type: ox
   difficulty: 2
-  prompt: "TLB에 ASID가 없는데 프로세스를 바꿀 때 TLB를 비우지 않으면, 새 프로세스가 이전 프로세스의 변환으로 엉뚱한 물리 칸에 접근할 수 있다."
+  prompt: TLB에 ASID가 없는데 프로세스를 바꿀 때 TLB를 비우지 않으면, 새 프로세스가 이전 프로세스의 변환으로 엉뚱한 물리 칸에 접근할 수 있다.
   answer: true
-  explanation: |
-    TLB의 변환은 실행 중이던 프로세스의 것이고, 같은 VPN도 프로세스마다 다른 프레임을 가리킨다. 그래서 TLB를 비우거나 ASID로 어느 프로세스의 변환인지 구별해야 한다.
-    오답 해설: "거짓"을 고르면 VPN이 모든 프로세스에서 같은 프레임을 뜻한다고 본 것이다.
-  source:
-    quote: "다른 프로세스로 바꾸면 같은 VPN이 다른 프레임을 뜻한다."
+  explanation: 'TLB의 변환은 실행 중이던 프로세스의 것이고, 같은 VPN도 프로세스마다 다른 프레임을 가리킨다. 그래서 TLB를 비우거나 ASID로 어느 프로세스의 변환인지 구별해야 한다.
 
+    오답 해설: "거짓"을 고르면 VPN이 모든 프로세스에서 같은 프레임을 뜻한다고 본 것이다.
+
+    '
+  source:
+    quote: 다른 프로세스로 바꾸면 같은 VPN이 다른 프레임을 뜻한다.
 - id: ch13-e05
   rev: 1
   placement: end
@@ -240,32 +286,21 @@
   objective: 3
   type: predict
   difficulty: 2
-  prompt: "13-6절의 fifo로 프레임 3개, 참조열 1, 2, 3, 1, 4, 1을 처리한다. 출력은?"
-  code: |
-    from collections import deque
+  prompt: 13-6절의 fifo로 프레임 3개, 참조열 1, 2, 3, 1, 4, 1을 처리한다. 출력은?
+  code: "from collections import deque\n\ndef fifo(refs, frames):\n    mem, order, trace = set(), deque(), []\n    for p in refs:\n        if p in mem:\n            trace.append(\"h\")\n            continue\n        trace.append(\"m\")\n        if len(mem) == frames:\n            mem.discard(order.popleft())\n        mem.add(p)\n        order.append(p)\n    return \"\".join(trace)\n\nprint(fifo([1, 2, 3, 1, 4, 1], 3))\n"
+  choices:
+  - mmmhmh
+  - mmmmmm
+  - mmmhmm
+  - mmmhhm
+  answer: 2
+  explanation: '1을 다시 쓴 것은 적중이지만 FIFO는 들어온 순서만 본다. 4를 들일 때 가장 먼저 들어온 1을 내보내므로 마지막 1은 다시 부재다.
 
-    def fifo(refs, frames):
-        mem, order, trace = set(), deque(), []
-        for p in refs:
-            if p in mem:
-                trace.append("h")
-                continue
-            trace.append("m")
-            if len(mem) == frames:
-                mem.discard(order.popleft())
-            mem.add(p)
-            order.append(p)
-        return "".join(trace)
+    오답 해설: mmmhmh는 마지막 1을 적중으로 본 답으로, LRU의 결과다. mmmhhm은 4를 적중으로 본 답인데, 4는 처음 보는 페이지다. mmmmmm은 참조열에서 두 번째로 나온 1까지 부재로 본 답인데, 그때 1은 아직 메모리에 있다.
 
-    print(fifo([1, 2, 3, 1, 4, 1], 3))
-  choices: ["mmmhmm", "mmmhmh", "mmmhhm", "mmmmmm"]
-  answer: 0
-  explanation: |
-    1을 다시 쓴 것은 적중이지만 FIFO는 들어온 순서만 본다. 4를 들일 때 가장 먼저 들어온 1을 내보내므로 마지막 1은 다시 부재다.
-    오답 해설: mmmhmh는 LRU의 결과다. 4를 적중으로 본 답은 처음 보는 페이지도 적중이라고 했다. 모두 부재로 본 답은 넷째 참조 1의 적중을 놓쳤다.
+    '
   source:
-    quote: "그런데 0은 바로 다음에 쓰이므로 곧 부재가 다시 난다."
-
+    quote: 그런데 0은 바로 다음에 쓰이므로 곧 부재가 다시 난다.
 - id: ch13-e06
   rev: 1
   placement: end
@@ -273,13 +308,16 @@
   objective: 3
   type: blank
   difficulty: 1
-  prompt: "참조열에 서로 다른 페이지가 5개 있다. 프레임을 아무리 늘려도 어떤 정책이든 최소 5번은 부재가 난다. 빈 메모리에서 페이지를 처음 쓸 때 나는 이 부재를 이 장에서는 무엇이라 부르나?"
-  answer: ["첫 참조 부재", "compulsory miss", "cold-start miss"]
-  explanation: |
-    처음 쓰는 페이지는 메모리에 있을 수 없으므로 정책과 상관없이 부재가 난다. 13-7절 표에서 프레임 5개부터 세 정책 모두 5번으로 같아진 이유다.
-  source:
-    quote: "OSTEP은 이것을 **첫 참조 부재**(compulsory miss)라고 부른다."
+  prompt: 참조열에 서로 다른 페이지가 5개 있다. 프레임을 아무리 늘려도 어떤 정책이든 최소 5번은 부재가 난다. 빈 메모리에서 페이지를 처음 쓸 때 나는 이 부재를 이 장에서는 무엇이라 부르나?
+  answer:
+  - 첫 참조 부재
+  - compulsory miss
+  - cold-start miss
+  explanation: '처음 쓰는 페이지는 메모리에 있을 수 없으므로 정책과 상관없이 부재가 난다. 13-7절 표에서 프레임 5개부터 세 정책 모두 5번으로 같아진 이유다.
 
+    '
+  source:
+    quote: OSTEP은 이것을 **첫 참조 부재**(compulsory miss)라고 부른다.
 - id: ch13-e07
   rev: 1
   placement: end
@@ -287,15 +325,20 @@
   objective: 3
   type: mcq
   difficulty: 2
-  prompt: "참조열 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5의 실험이 보여 준 것은?"
-  choices: ["FIFO에서는 프레임을 늘렸는데 부재가 늘 수 있다", "LRU에서는 프레임을 늘렸는데 부재가 늘 수 있다", "프레임이 많을수록 OPT의 부재가 늘어난다", "부재 수는 프레임 수와 상관없다"]
+  prompt: 참조열 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5의 실험이 보여 준 것은?
+  choices:
+  - FIFO에서는 프레임을 늘렸는데 부재가 늘 수 있다
+  - 부재 수는 프레임 수와 상관없다
+  - 프레임이 많을수록 OPT의 부재가 늘어난다
+  - LRU에서는 프레임을 늘렸는데 부재가 늘 수 있다
   answer: 0
-  explanation: |
-    FIFO는 프레임 3개에서 9번, 4개에서 10번 부재가 났다. 벨레이디 이상이다.
-    오답 해설: LRU는 12, 12, 10, 8, 5, 5로 한 번도 늘지 않았다. OPT는 12, 9, 7, 6, 5, 5로 줄었다. 부재 수는 프레임 수에 따라 12에서 5까지 바뀌었다.
-  source:
-    quote: "메모리를 늘렸는데 더 나빠졌다."
+  explanation: 'FIFO는 프레임 3개에서 9번, 4개에서 10번 부재가 났다. 벨레이디 이상이다.
 
+    오답 해설: LRU는 12, 12, 10, 8, 5, 5로 한 번도 늘지 않았다. OPT는 12, 9, 7, 6, 5, 5로 줄었다. 부재 수는 프레임 수에 따라 12에서 5까지 바뀌었다.
+
+    '
+  source:
+    quote: 메모리를 늘렸는데 더 나빠졌다.
 - id: ch13-e08
   rev: 1
   placement: end
@@ -303,22 +346,33 @@
   objective: 4
   type: predict
   difficulty: 2
-  prompt: "아래 코드의 출력은?"
-  code: |
-    from collections import OrderedDict
-    od = OrderedDict.fromkeys([1, 2, 3])
-    od.move_to_end(1)
-    od.popitem(last=False)
-    od[4] = None
-    print(list(od))
-  choices: ["[3, 1, 4]", "[1, 3, 4]", "[2, 3, 4]", "[3, 4, 1]"]
-  answer: 0
-  explanation: |
-    move_to_end(1)로 순서가 2, 3, 1이 되고, popitem(last=False)가 맨 앞의 2를 꺼낸다. 새 키 4는 맨 끝에 붙어 3, 1, 4가 된다. LRU에서 1을 방금 써서 살아남고 가장 오래 안 쓴 2가 버려진 것과 같다.
-    오답 해설: [1, 3, 4]는 move_to_end가 키를 맨 앞으로 옮긴다고 본 답이다. [2, 3, 4]는 1을 꺼냈다고 본 답이다. [3, 4, 1]은 새 키가 1 앞에 들어간다고 본 답이다.
-  source:
-    quote: "공식 문서에 따르면 `move_to_end`는 키를 맨 끝으로 옮기고, `popitem(last=False)`는 맨 앞 항목을 꺼낸다."
+  prompt: 아래 코드의 출력은?
+  code: 'from collections import OrderedDict
 
+    od = OrderedDict.fromkeys([1, 2, 3])
+
+    od.move_to_end(1)
+
+    od.popitem(last=False)
+
+    od[4] = None
+
+    print(list(od))
+
+    '
+  choices:
+  - '[1, 3, 4]'
+  - '[3, 1, 4]'
+  - '[3, 4, 1]'
+  - '[2, 3, 4]'
+  answer: 1
+  explanation: 'move_to_end(1)로 순서가 2, 3, 1이 되고, popitem(last=False)가 맨 앞의 2를 꺼낸다. 새 키 4는 맨 끝에 붙어 3, 1, 4가 된다. LRU에서 1을 방금 써서 살아남고 가장 오래 안 쓴 2가 버려진 것과 같다.
+
+    오답 해설: [1, 3, 4]는 move_to_end가 키를 맨 앞으로 옮긴다고 본 답이다. [2, 3, 4]는 1을 꺼냈다고 본 답이다. [3, 4, 1]은 새 키가 1 앞에 들어간다고 본 답이다.
+
+    '
+  source:
+    quote: 공식 문서에 따르면 `move_to_end`는 키를 맨 끝으로 옮기고, `popitem(last=False)`는 맨 앞 항목을 꺼낸다.
 - id: ch13-e09
   rev: 1
   placement: end
@@ -326,14 +380,15 @@
   objective: 4
   type: ox
   difficulty: 2
-  prompt: "LRUCache에 더미 머리 노드와 더미 꼬리 노드를 두면, 리스트가 비었거나 지울 노드가 맨 끝일 때를 따로 처리하지 않아도 된다."
+  prompt: 13-8절 LRUCache에 노드가 하나뿐일 때 _unlink로 그 노드를 떼면, 따로 검사하는 코드 없이 head.next는 tail을, tail.prev는 head를 가리키게 된다.
   answer: true
-  explanation: |
-    실제 노드는 늘 두 더미 사이에 있으므로 어떤 노드든 prev와 next가 있다. 그래서 _unlink와 _push_back이 한 가지 코드로 모든 경우를 처리한다.
-    오답 해설: "거짓"을 고르면 맨 앞과 맨 뒤 노드에 None 검사가 필요하다고 본 것이다. 더미 노드가 바로 그 검사를 없앤다.
-  source:
-    quote: "[dsa 6-5절](/dsa/ch06/)의 더미 노드를 머리와 꼬리에 하나씩 두면 빈 리스트나 끝 노드를 따로 처리하지 않아도 된다."
+  explanation: '노드가 하나뿐이어도 그 노드의 prev는 더미 head, next는 더미 tail이다. _unlink는 node.prev.next = node.next, node.next.prev = node.prev를 하므로 head.next가 tail, tail.prev가 head가 된다. 처음 만든 빈 리스트와 같은 모양이다. 더미 노드 덕분에 이 경우도 같은 코드로 처리된다.
 
+    오답 해설: "거짓"을 고르면 노드가 하나뿐일 때 prev나 next가 None이라 따로 처리해야 한다고 본 것이다. 더미 노드를 머리와 꼬리에 두면 실제 노드의 prev와 next는 늘 있다.
+
+    '
+  source:
+    quote: '[dsa 6-5절](/dsa/ch06/)의 더미 노드를 머리와 꼬리에 하나씩 두면 빈 리스트나 끝 노드를 따로 처리하지 않아도 된다.'
 - id: ch13-e10
   rev: 1
   placement: end
@@ -341,11 +396,17 @@
   objective: 2
   type: mcq
   difficulty: 1
-  prompt: "페이지 부재가 나서 운영체제가 스왑 공간에서 페이지를 읽어 오는 동안, 부재를 일으킨 프로세스는 어느 상태인가?"
-  choices: ["대기", "실행", "준비", "좀비"]
+  prompt: 페이지 부재가 나서 운영체제가 스왑 공간에서 페이지를 읽어 오는 동안, 부재를 일으킨 프로세스는 어느 상태인가?
+  choices:
+  - 대기
+  - 준비
+  - 좀비
+  - 실행
   answer: 0
-  explanation: |
-    디스크 읽기는 입출력이라 끝날 때까지 기다려야 하므로 대기 상태다. 읽기가 끝나면 준비 상태로 돌아가 다시 배정을 기다린다.
+  explanation: '디스크 읽기는 입출력이라 끝날 때까지 기다려야 하므로 대기 상태다. 읽기가 끝나면 준비 상태로 돌아가 다시 배정을 기다린다.
+
     오답 해설: 실행 중이면 CPU를 쓰고 있어야 하는데 할 일이 없다. 준비는 읽기가 끝난 뒤의 상태다. 좀비는 끝난 프로세스다.
+
+    '
   source:
-    quote: "디스크 읽기는 입출력이므로 그동안 프로세스는 [10장](/cs/ch10/)의 대기 상태에 있다."
+    quote: 디스크 읽기는 입출력이므로 그동안 프로세스는 [10장](/cs/ch10/)의 대기 상태에 있다.

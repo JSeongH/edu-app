@@ -1,257 +1,315 @@
 - id: ch01-i01
   rev: 1
   placement: inline
-  section: '1-2'
+  section: 1-2
   objective: 1
   type: mcq
-  prompt: "보안 문서에서 \"L3 장비\"라고 하면 OSI 7계층의 어느 층을 가리키고, TCP/IP 4계층으로는 어느 층에 해당하나?"
-  choices: ["데이터 링크 층 / 링크 계층", "네트워크 층 / 인터넷 계층", "전송 층 / 전송 계층", "응용 층 / 응용 계층"]
+  prompt: 보안 문서에서 "L3 장비"라고 하면 OSI 7계층의 어느 층을 가리키고, TCP/IP 4계층으로는 어느 층에 해당하나?
+  choices:
+  - 응용 층 / 응용 계층
+  - 네트워크 층 / 인터넷 계층
+  - 데이터 링크 층 / 링크 계층
+  - 전송 층 / 전송 계층
   answer: 1
-  explanation: "L 뒤의 숫자는 OSI 층 번호이고 L3는 네트워크 층이다. 1-2절 표에서 OSI의 네트워크 층은 TCP/IP의 인터넷 계층(IP)에 대응한다. 데이터 링크는 L2, 전송은 L4, 응용은 L7이다."
+  explanation: L 뒤의 숫자는 OSI 층 번호이고 L3는 네트워크 층이다. 1-2절 표에서 OSI의 네트워크 층은 TCP/IP의 인터넷 계층(IP)에 대응한다. 데이터 링크는 L2, 전송은 L4, 응용은 L7이다.
   source:
-    quote: "L2는 데이터 링크, L3는 네트워크, L4는 전송, L7은 응용이다."
+    quote: L2는 데이터 링크, L3는 네트워크, L4는 전송, L7은 응용이다.
 - id: ch01-i02
   rev: 1
   placement: inline
-  section: '1-3'
+  section: 1-3
   objective: 1
   type: mcq
-  prompt: "`ping -s 100 server`로 데이터 100바이트를 보낸다. IP 옵션이 없을 때 선 위의 이더넷 프레임(캡처의 -e length)은 몇 바이트인가?"
-  choices: ["100", "128", "142", "156"]
-  answer: 2
-  explanation: "ICMP 헤더 8을 더해 108, IP 헤더 20을 더해 128, 이더넷 헤더 14를 더해 142다. 128은 IP 패킷 크기에서 멈춘 것이고, 100은 데이터만 센 것이다. 156은 헤더 하나를 두 번 센 값이다."
+  prompt: '`ping -s 100 server`로 데이터 100바이트를 보낸다. IP 옵션이 없을 때 선 위의 이더넷 프레임(캡처의 -e length)은 몇 바이트인가?'
+  choices:
+  - '142'
+  - '128'
+  - '100'
+  - '156'
+  answer: 0
+  explanation: ICMP 헤더 8을 더해 108, IP 헤더 20을 더해 128, 이더넷 헤더 14를 더해 142다. 128은 IP 패킷 크기에서 멈춘 것이고, 100은 데이터만 센 것이다. 156은 헤더 하나를 두 번 센 값이다.
   source:
-    quote: "헤더는 층마다 붙으므로, 같은 데이터라도 아래층으로 갈수록 크기가 커진다."
+    quote: 헤더는 층마다 붙으므로, 같은 데이터라도 아래층으로 갈수록 크기가 커진다.
 - id: ch01-i03
   rev: 1
   placement: inline
-  section: '1-4'
+  section: 1-4
   objective: 2
   type: mcq
-  prompt: "받은 이더넷 프레임의 이더넷 타입 칸이 `0x0806`이다. 받는 쪽은 다음 헤더를 무엇으로 읽어야 하나?"
-  choices: ["IPv4 헤더", "ARP 메시지", "TCP 헤더", "MAC 주소 하나 더"]
-  answer: 1
-  explanation: "1-4절 표에서 이더넷 타입 0x0806은 ARP, 0x0800은 IPv4다. 받는 쪽은 이 2바이트를 보고 다음에 벗길 헤더를 고른다. TCP는 이더넷 바로 위가 아니라 IP 위에 온다. 이더넷 헤더의 MAC 주소는 두 개뿐이다."
+  prompt: 받은 이더넷 프레임의 이더넷 타입 칸이 `0x0806`이다. 받는 쪽은 다음 헤더를 무엇으로 읽어야 하나?
+  choices:
+  - IPv4 헤더
+  - TCP 헤더
+  - MAC 주소 하나 더
+  - ARP 메시지
+  answer: 3
+  explanation: 1-4절 표에서 이더넷 타입 0x0806은 ARP, 0x0800은 IPv4다. 받는 쪽은 이 2바이트를 보고 다음에 벗길 헤더를 고른다. TCP는 이더넷 바로 위가 아니라 IP 위에 온다. 이더넷 헤더의 MAC 주소는 두 개뿐이다.
   source:
-    quote: "받는 쪽은 이 2바이트를 보고 다음에 벗길 헤더가 IP인지 ARP인지 안다."
+    quote: 받는 쪽은 이 2바이트를 보고 다음에 벗길 헤더가 IP인지 ARP인지 안다.
 - id: ch01-i04
   rev: 1
   placement: inline
-  section: '1-5'
+  section: 1-5
   objective: 3
   type: mcq
-  prompt: "1장 Compose 파일에서 `cap` 컨테이너에 `network_mode: \"service:server\"`를 준 까닭은?"
-  choices: ["cap이 server보다 먼저 뜨게 하려고", "cap이 server의 네트워크 장치와 주소를 그대로 써서 server에 오가는 프레임을 모두 보게 하려고", "cap에 새 IP 주소 10.77.1.5를 주려고", "cap을 실험망 밖에 두려고"]
-  answer: 1
-  explanation: "service:server는 cap이 자기 네트워크를 따로 갖지 않고 server의 네트워크를 함께 쓰게 한다. 그래서 cap의 캡처는 server의 eth0에서 하는 것과 같다. 뜨는 순서를 정하는 설정이 아니고, 따로 주소를 받지 않으며, 실험망 밖으로 나가는 것도 아니다."
+  prompt: 1장 Compose 파일대로 실험망을 띄운 뒤 `cap` 컨테이너 안에서 `hostname -I`로 IPv4 주소를 보면 무엇이 나오겠는가?
+  choices:
+  - 10.77.1.2
+  - 10.77.1.5
+  - 10.77.1.3
+  - 주소가 없다(cap은 실험망에 붙지 않았다)
+  answer: 0
+  explanation: '`network_mode: "service:server"`는 cap이 자기 네트워크를 따로 갖지 않고 server의 네트워크 장치와 주소를 그대로 쓰게 한다. 그래서 cap 안에서 보이는 주소는 server의 10.77.1.2다. 같은 까닭으로 cap에서 캡처하면 server의 eth0에 오가는 프레임이 보인다. 오답 해설 - 10.77.1.5는 cap이 새 주소를 따로 받는다고 본 것인데, Compose 파일은 cap에 주소를 주지 않았다. 10.77.1.3은 client의 주소다. cap은 실험망에 따로 붙지 않았지만 server의 네트워크 장치를 함께 쓰므로 주소가 없는 것이 아니다.'
   source:
-    quote: "그래서 `cap`에서 캡처하면 `server`의 `eth0`에 들어오고 나가는 프레임이 모두 보인다."
+    quote: '`network_mode: "service:server"`는 `cap`이 자기 네트워크를 따로 갖지 않고 `server`의 네트워크 장치와 주소를 그대로 쓰게 한다.'
 - id: ch01-i05
   rev: 1
   placement: inline
-  section: '1-6'
+  section: 1-6
   objective: 2
   type: mcq
-  prompt: "client의 이웃 표가 비어 있을 때 `ping -c 1 server`를 보냈다. 서버 쪽 캡처의 첫 프레임은 무엇인가?"
-  choices: ["client가 server의 MAC으로 보내는 ICMP echo request", "client가 ff:ff:ff:ff:ff:ff로 보내는 ARP 요청", "server가 client에게 보내는 ARP 응답", "server가 모두에게 보내는 ICMP echo reply"]
-  answer: 1
-  explanation: "목적지 MAC을 모르면 프레임을 보낼 수 없으므로 client는 먼저 브로드캐스트로 ARP 요청을 보낸다. ICMP 요청은 ARP 응답으로 MAC을 배운 뒤에 간다. ARP 응답은 요청에 대한 답이라 요청보다 먼저 올 수 없고, echo reply는 유니캐스트다."
+  prompt: client의 이웃 표가 비어 있을 때 `ping -c 1 server`를 보냈다. 서버 쪽 캡처의 첫 프레임은 무엇인가?
+  choices:
+  - server가 client에게 보내는 ARP 응답
+  - server가 모두에게 보내는 ICMP echo reply
+  - client가 ff:ff:ff:ff:ff:ff로 보내는 ARP 요청
+  - client가 server의 MAC으로 보내는 ICMP echo request
+  answer: 2
+  explanation: 목적지 MAC을 모르면 프레임을 보낼 수 없으므로 client는 먼저 브로드캐스트로 ARP 요청을 보낸다. ICMP 요청은 ARP 응답으로 MAC을 배운 뒤에 간다. ARP 응답은 요청에 대한 답이라 요청보다 먼저 올 수 없고, echo reply는 유니캐스트다.
   source:
-    quote: "누가 그 주소를 가졌는지 모르니 모두에게 묻는다."
+    quote: 누가 그 주소를 가졌는지 모르니 모두에게 묻는다.
 - id: ch01-i06
   rev: 1
   placement: inline
-  section: '1-6'
+  section: 1-6
   objective: 2
   type: ox
-  prompt: "1-6절 실험에서 server는 client의 MAC 주소를 알아내려고 따로 ARP 요청을 보내야 했다."
+  prompt: 1-6절 실험에서 server는 client의 MAC 주소를 알아내려고 따로 ARP 요청을 보내야 했다.
   answer: false
-  explanation: "server의 이웃 표에는 이미 client의 MAC이 있었다. ARP 요청 안에 보낸 쪽의 IP와 MAC이 들어 있고, 요청의 대상이 된 장치는 보낸 쪽의 주소를 표에 넣는다. 캡처에도 server가 보낸 ARP 요청은 없다."
+  explanation: server의 이웃 표에는 이미 client의 MAC이 있었다. ARP 요청 안에 보낸 쪽의 IP와 MAC이 들어 있고, 요청의 대상이 된 장치는 보낸 쪽의 주소를 표에 넣는다. 캡처에도 server가 보낸 ARP 요청은 없다.
   source:
-    quote: "눈여겨볼 점은 `server`가 아무것도 묻지 않았는데 `client`의 MAC을 안다는 것이다."
+    quote: 눈여겨볼 점은 `server`가 아무것도 묻지 않았는데 `client`의 MAC을 안다는 것이다.
 - id: ch01-i07
   rev: 1
   placement: inline
-  section: '1-7'
+  section: 1-7
   objective: 3
   type: mcq
-  prompt: "1-6절의 ping 한 번 동안 같은 망의 neighbor가 받은 프레임은 몇 개인가?"
-  choices: ["0개", "1개(ARP 요청)", "2개(ARP 요청과 응답)", "4개 모두"]
+  prompt: 1-6절의 ping 한 번 동안 같은 망의 neighbor가 받은 프레임은 몇 개인가?
+  choices:
+  - 0개
+  - 1개(ARP 요청)
+  - 2개(ARP 요청과 응답)
+  - 4개 모두
   answer: 1
-  explanation: "브로드캐스트인 ARP 요청만 모든 포트로 가고, 나머지 유니캐스트 세 개는 브리지가 전달 표에서 찾은 포트로만 보낸다. 그래서 neighbor 캡처에는 한 줄만 있었다. ARP 응답은 client의 MAC으로 가는 유니캐스트다."
+  explanation: 브로드캐스트인 ARP 요청만 모든 포트로 가고, 나머지 유니캐스트 세 개는 브리지가 전달 표에서 찾은 포트로만 보낸다. 그래서 neighbor 캡처에는 한 줄만 있었다. ARP 응답은 client의 MAC으로 가는 유니캐스트다.
   source:
-    quote: "`neighbor`에는 브로드캐스트인 ARP 요청 하나만 왔다."
+    quote: '`neighbor`에는 브로드캐스트인 ARP 요청 하나만 왔다.'
 - id: ch01-i08
   rev: 1
   placement: inline
-  section: '1-7'
+  section: 1-7
   objective: 3
   type: predict
-  prompt: "1-7절의 `bridge`와 같은 규칙으로, 출력 줄을 리스트로 모으게 바꿨다. 프레임 둘을 넣고 두 번째 줄을 찍는다. 출력은?"
-  code: |
-    SERVER, CLIENT, NEIGHBOR = "02:00:0a:4d:01:02", "02:00:0a:4d:01:03", "02:00:0a:4d:01:04"
-    PORT = {SERVER: "server", CLIENT: "client", NEIGHBOR: "neighbor"}
-
-    def bridge(frames):
-        fdb, lines = {}, []
-        for src, dst, label in frames:
-            fdb[src] = PORT[src]
-            if dst in fdb:
-                out = [fdb[dst]]
-            else:
-                out = [p for p in PORT.values() if p != PORT[src]]
-            lines.append(f"{label} -> {', '.join(out)}")
-        return lines
-
-    print(bridge([(CLIENT, SERVER, "1"), (SERVER, CLIENT, "2")])[1])
-  choices: ["2 -> client", "2 -> client, neighbor", "2 -> server, neighbor", "2 -> neighbor"]
-  answer: 0
-  explanation: "첫 프레임에서 브리지는 client의 MAC을 배웠다(목적지 server는 아직 몰라 넘치게 보냈다). 둘째 프레임의 목적지 client는 이미 표에 있으므로 client 포트로만 간다. 넘치게 보내는 것은 목적지를 모를 때이고, 출발지 server 포트로는 되돌려 보내지 않는다."
+  prompt: 1-7절의 `bridge`와 같은 규칙으로, 출력 줄을 리스트로 모으게 바꿨다. 프레임 둘을 넣고 두 번째 줄을 찍는다. 출력은?
+  code: "SERVER, CLIENT, NEIGHBOR = \"02:00:0a:4d:01:02\", \"02:00:0a:4d:01:03\", \"02:00:0a:4d:01:04\"\nPORT = {SERVER: \"server\", CLIENT: \"client\", NEIGHBOR: \"neighbor\"}\n\ndef bridge(frames):\n    fdb, lines = {}, []\n    for src, dst, label in frames:\n        fdb[src] = PORT[src]\n        if dst in fdb:\n            out = [fdb[dst]]\n        else:\n            out = [p for p in PORT.values() if p != PORT[src]]\n        lines.append(f\"{label} -> {', '.join(out)}\")\n    return lines\n\nprint(bridge([(CLIENT, SERVER, \"1\"), (SERVER, CLIENT, \"2\")])[1])\n"
+  choices:
+  - 2 -> client, neighbor
+  - 2 -> neighbor
+  - 2 -> client
+  - 2 -> server, neighbor
+  answer: 2
+  explanation: 프레임 1(client → server)에서 브리지는 client의 MAC을 배웠다. 목적지 server는 아직 몰라 넘치게 보냈다. 프레임 2의 목적지 client는 이미 표에 있으므로 client 포트로만 간다. 오답 해설 - '2 -> client, neighbor'와 '2 -> server, neighbor'는 넘치게 보낸 결과인데, 넘치게 보내는 것은 목적지를 모를 때뿐이다. 게다가 출발지 server 포트로는 되돌려 보내지 않는다. '2 -> neighbor'는 목적지가 아닌 포트로 보낸 것이라 어느 규칙에도 맞지 않는다.
   source:
-    quote: "**보내기**: 목적지 MAC 주소로 전달 표를 찾아 그 포트로만 보낸다."
+    quote: '**보내기**: 목적지 MAC 주소로 전달 표를 찾아 그 포트로만 보낸다.'
 - id: ch01-i09
   rev: 1
   placement: inline
-  section: '1-8'
+  section: 1-8
   objective: 4
   type: mcq
-  prompt: "MTU가 1500인 이더넷에서 `ping -M do -s N`이 통과하는 가장 큰 N은? (IP 옵션 없음)"
-  choices: ["1500", "1486", "1480", "1472"]
-  answer: 3
-  explanation: "IP 패킷이 1500을 넘지 않아야 하므로 IP 헤더 20과 ICMP 헤더 8을 빼면 1472다. 1500은 헤더를 빼지 않은 값이고, 1486은 이더넷 헤더 14만 뺀 값인데 이더넷 헤더는 MTU에 들어가지 않는다. 1480은 IP 헤더만 뺀 값이다."
+  prompt: MTU가 1500인 이더넷에서 `ping -M do -s N`이 통과하는 가장 큰 N은? (IP 옵션 없음)
+  choices:
+  - '1486'
+  - '1480'
+  - '1472'
+  - '1500'
+  answer: 2
+  explanation: IP 패킷이 1500을 넘지 않아야 하므로 IP 헤더 20과 ICMP 헤더 8을 빼면 1472다. 1500은 헤더를 빼지 않은 값이고, 1486은 이더넷 헤더 14만 뺀 값인데 이더넷 헤더는 MTU에 들어가지 않는다. 1480은 IP 헤더만 뺀 값이다.
   source:
-    quote: "이더넷 헤더 14바이트는 MTU에 들어가지 않는다."
+    quote: 이더넷 헤더 14바이트는 MTU에 들어가지 않는다.
 - id: ch01-i10
   rev: 1
   placement: inline
-  section: '1-9'
+  section: 1-9
   objective: 3
   type: mcq
-  prompt: "1장 관찰 중 14장의 ARP 위장 공격으로 바로 이어지는 성질은?"
-  choices: ["ARP 요청이 브로드캐스트라는 것", "ARP 메시지에 보낸 쪽이 진짜인지 확인하는 칸이 없어 받은 주소를 그대로 믿는다는 것", "MTU가 1500이라는 것", "ping의 식별 번호를 -e로 고정할 수 있다는 것"]
+  prompt: client의 이웃 표에 `10.77.1.2 → 02:00:0a:4d:01:02`가 있다. 이때 neighbor가 client에게 `Reply 10.77.1.2 is-at 02:00:0a:4d:01:04`라는 ARP 응답을 보냈다. client는 이 주소를 물은 적이 없다. RFC 826의 규칙대로라면 client의 이웃 표에서 10.77.1.2는 어떻게 되나?
+  choices:
+  - 02:00:0a:4d:01:02 그대로다. 묻지 않은 응답은 버린다
+  - 02:00:0a:4d:01:04로 바뀐다. 보낸 쪽을 확인하지 않고 새 MAC이 옛 것을 대신한다
+  - 두 MAC이 모두 남아 번갈아 쓴다
+  - 02:00:0a:4d:01:02 그대로다. 이미 있는 기록은 고치지 않는다
   answer: 1
-  explanation: "거짓 ARP 응답을 보내 잘못된 MAC을 믿게 하는 것이 ARP 위장이다. 이것은 ARP가 보낸 쪽을 확인하지 않고, 새 MAC이 옛 것을 대신하기 때문에 가능하다. 브로드캐스트는 정보가 새는 문제이고, MTU와 식별 번호는 위장과 관계없다."
+  explanation: 1-9절대로 ARP 메시지에는 보낸 쪽이 진짜인지 확인하는 칸이 없고, RFC 826은 새 MAC 주소가 옛 것을 대신한다고 정한다. RFC 826의 받기 절차는 보낸 쪽 주소 쌍이 표에 이미 있으면 그 MAC을 새 값으로 고치고, 응답을 요청했는지는 따지지 않는다. 그래서 10.77.1.2가 neighbor의 MAC을 가리키게 된다. 이것이 14장 ARP 위장의 출발점이다. 오답 해설 - '묻지 않은 응답은 버린다'는 RFC 826에 없는 단계다. 표는 IP 주소 하나에 MAC 하나를 적으므로 두 MAC이 함께 남지 않는다. '이미 있는 기록은 고치지 않는다'는 거꾸로다. 이미 있는 기록이야말로 고친다.
   source:
-    quote: "ARP 메시지에는 보낸 쪽이 진짜인지 확인하는 칸이 없다."
+    quote: RFC 826은 새 MAC 주소가 옛 것을 대신한다(supersedes)고 정한다
 - id: ch01-e01
   rev: 1
   placement: end
-  section: '1-2'
+  section: 1-2
   objective: 1
   type: mcq
-  prompt: "TCP와 UDP가 속하는 TCP/IP 계층은?"
-  choices: ["응용 계층", "전송 계층", "인터넷 계층", "링크 계층"]
-  answer: 1
-  explanation: "1-2절 표에서 TCP와 UDP는 응용끼리 끝과 끝을 잇는 전송 계층이다. DNS·HTTP는 응용 계층, IP·ICMP는 인터넷 계층, 이더넷·ARP는 링크 계층이다."
+  prompt: 보안 문서에서 "L4 방화벽"이라는 말을 봤다. 1-2절 표로 옮기면 이 숫자 4가 가리키는 층은 TCP/IP 4계층의 어느 층인가?
+  choices:
+  - 링크 계층
+  - 인터넷 계층
+  - 전송 계층
+  - 응용 계층
+  answer: 2
+  explanation: L 뒤의 숫자는 OSI 층 번호이고 L4는 OSI의 전송 층이다. 1-2절 표에서 OSI의 전송 층은 TCP/IP의 전송 계층(TCP, UDP)에 대응한다. 오답 해설 - TCP/IP 계층을 아래에서부터 세어 4로 읽으면 응용 계층을 고르게 되는데, 숫자는 TCP/IP가 아니라 OSI 층 번호다. 링크 계층은 OSI의 데이터 링크·물리(L2, L1), 인터넷 계층은 OSI의 네트워크(L3)에 대응한다.
   source:
-    quote: "| 전송 계층(transport layer) | 응용끼리 끝과 끝을 잇는다 | TCP, UDP(→3장) | 전송 |"
+    quote: 보안 문서에서 "L2 공격", "L7 방화벽"이라고 할 때의 숫자는 OSI 층 번호다.
 - id: ch01-e02
   rev: 1
   placement: end
-  section: '1-3'
+  section: 1-3
   objective: 1
   type: blank
-  prompt: "위층이 만든 데이터를 아래층에 넘길 때 아래층이 자기 헤더를 앞에 붙여 다시 아래로 넘기는 것을 무엇이라 하나? (한글 낱말)"
-  answer: ["캡슐화", "encapsulation"]
-  explanation: "층마다 헤더를 덧입히는 과정이 캡슐화다. 받는 쪽은 아래층부터 헤더를 하나씩 벗긴다."
+  prompt: 1-3절처럼 계산한다. ping이 보내는 데이터를 1000바이트로 늘리면, IP 옵션이 없을 때 IP 패킷은 몇 바이트인가? (숫자만)
+  answer:
+  - '1028'
+  - 1,028
+  - 1028바이트
+  explanation: 캡슐화로 층마다 헤더가 붙는다. 데이터 1000에 ICMP 헤더 8을 더하면 ICMP 메시지 1008, 여기에 옵션 없는 IP 헤더 20을 더하면 IP 패킷 1028이다. 1042는 이더넷 헤더 14까지 더한 프레임 크기이고, 1008은 IP 헤더를 빠뜨린 ICMP 메시지 크기다.
   source:
-    quote: "이것을 **캡슐화**(encapsulation)라고 한다."
+    quote: 그 아래 IP 헤더는 옵션이 없으면 20바이트다.
 - id: ch01-e03
   rev: 1
   placement: end
-  section: '1-6'
+  section: 1-6
   objective: 2
   type: mcq
-  prompt: "캡처 한 줄 `02:00:0a:4d:01:02 > 02:00:0a:4d:01:03, ethertype ARP (0x0806), length 42: Reply 10.77.1.2 is-at 02:00:0a:4d:01:02`에 대한 설명으로 맞는 것은?"
-  choices: ["client가 모두에게 보낸 ARP 요청이다", "server가 client의 MAC으로만 보낸 ARP 응답이다", "server가 모두에게 보낸 ARP 응답이다", "client가 server에게 보낸 ICMP 메시지다"]
+  prompt: '캡처 한 줄 `02:00:0a:4d:01:04 > 02:00:0a:4d:01:02, ethertype ARP (0x0806), length 42: Reply 10.77.1.4 is-at 02:00:0a:4d:01:04`에 대한 설명으로 맞는 것은? (MAC 주소는 1장 실험망의 것이다)'
+  choices:
+  - server가 neighbor에게 보낸 ARP 요청이다
+  - neighbor가 server의 MAC으로만 보낸 ARP 응답이다
+  - neighbor가 모두에게 보낸 ARP 응답이다
+  - neighbor가 server에게 보낸 IPv4 패킷이다
   answer: 1
-  explanation: "출발지는 server의 MAC, 목적지는 client의 MAC이고 Reply이므로 유니캐스트 ARP 응답이다. 목적지가 ff:ff:ff:ff:ff:ff가 아니므로 모두에게 보낸 것이 아니다. 이더넷 타입이 0x0806이므로 ICMP(IPv4)가 아니다."
+  explanation: 줄 앞의 `A > B`가 출발지와 목적지 MAC이다. 출발지 02:00:0a:4d:01:04는 neighbor, 목적지 02:00:0a:4d:01:02는 server이고 Reply이므로 neighbor가 server에게만 보낸 유니캐스트 ARP 응답이다. 1-6절의 ARP 응답처럼, 묻는 쪽의 MAC으로 직접 답한 모양이다. 오답 해설 - server가 보낸 요청으로 읽으면 출발지와 목적지를 거꾸로 읽은 것이고, 줄에는 Request가 아니라 Reply가 적혀 있다. 목적지가 ff:ff:ff:ff:ff:ff가 아니므로 모두에게 보낸 것이 아니다. 이더넷 타입이 0x0806(ARP)이므로 IPv4(0x0800) 패킷이 아니다.
   source:
-    quote: "**ARP 응답**: `server`가 `client`의 MAC 주소로만 \"`10.77.1.2`는 `02:00:0a:4d:01:02`에 있다\"고 답한다."
+    quote: '**ARP 응답**: `server`가 `client`의 MAC 주소로만 "`10.77.1.2`는 `02:00:0a:4d:01:02`에 있다"고 답한다.'
 - id: ch01-e04
   rev: 1
   placement: end
-  section: '1-6'
+  section: 1-6
   objective: 2
   type: predict
-  prompt: "1-6절처럼 ARP 메시지를 `struct`로 읽는다. 출력은?"
-  code: |
-    import struct
+  prompt: 1-6절처럼 ARP 메시지를 `struct`로 읽는다. 출력은?
+  code: 'import struct
+
     arp = bytes.fromhex("0001" "0800" "06" "04" "0002" "02000a4d0102" "0a4d0102" "02000a4d0103" "0a4d0103")
+
     hrd, pro, hln, pln, op = struct.unpack("!HHBBH", arp[:8])
+
     print(op, len(arp), ".".join(str(x) for x in arp[14:18]))
-  choices: ["2 28 10.77.1.2", "1 28 10.77.1.2", "2 28 10.77.1.3", "2 42 10.77.1.2"]
-  answer: 0
-  explanation: "연산 칸 0002는 2, 곧 응답이다. 길이는 8 + 6 + 4 + 6 + 4 = 28바이트다. arp[14:18]은 보낸 쪽 MAC 6바이트 뒤의 보낸 쪽 IP 0a4d0102, 곧 10.77.1.2다. 1은 요청이고, 10.77.1.3은 대상 IP다. 42는 이더넷 헤더까지 더한 프레임 길이다."
+
+    '
+  choices:
+  - 2 28 10.77.1.3
+  - 2 42 10.77.1.2
+  - 1 28 10.77.1.2
+  - 2 28 10.77.1.2
+  answer: 3
+  explanation: 연산 칸 0002는 2, 곧 응답이다. 길이는 8 + 6 + 4 + 6 + 4 = 28바이트다. arp[14:18]은 보낸 쪽 MAC 6바이트 뒤의 보낸 쪽 IP 0a4d0102, 곧 10.77.1.2다. 1은 요청이고, 10.77.1.3은 대상 IP다. 42는 이더넷 헤더까지 더한 프레임 길이다.
   source:
-    quote: "연산 1은 요청(REQUEST)이고 응답(REPLY)은 2다."
+    quote: 연산 1은 요청(REQUEST)이고 응답(REPLY)은 2다.
 - id: ch01-e05
   rev: 1
   placement: end
-  section: '1-7'
+  section: 1-7
   objective: 3
   type: ox
-  prompt: "같은 스위치(브리지)에 붙은 컨테이너라면 다른 두 컨테이너가 주고받는 유니캐스트 프레임도 캡처에 보인다."
+  prompt: 같은 스위치(브리지)에 붙은 컨테이너라면 다른 두 컨테이너가 주고받는 유니캐스트 프레임도 캡처에 보인다.
   answer: false
-  explanation: "브리지는 출발지 MAC을 배워 두고 목적지 MAC의 포트로만 보낸다. 그래서 neighbor 캡처에는 브로드캐스트인 ARP 요청 하나만 보였다. 이 과목이 관찰자를 서버의 네트워크를 함께 쓰는 cap으로 만드는 이유다."
+  explanation: 브리지는 출발지 MAC을 배워 두고 목적지 MAC의 포트로만 보낸다. 그래서 neighbor 캡처에는 브로드캐스트인 ARP 요청 하나만 보였다. 이 과목이 관찰자를 서버의 네트워크를 함께 쓰는 cap으로 만드는 이유다.
   source:
-    quote: "**같은 스위치에 붙어 있다고 남의 유니캐스트가 보이지는 않는다.**"
+    quote: '**같은 스위치에 붙어 있다고 남의 유니캐스트가 보이지는 않는다.**'
 - id: ch01-e06
   rev: 1
   placement: end
-  section: '1-7'
+  section: 1-7
   objective: 3
   type: mcq
-  prompt: "브리지가 전달 표(FDB)에 없는 MAC 주소로 가는 유니캐스트 프레임을 받았다. 어떻게 하나?"
-  choices: ["버린다", "들어온 포트로 되돌려 보낸다", "들어온 포트를 뺀 모든 포트로 보낸다", "ARP 요청을 대신 보낸다"]
-  answer: 2
-  explanation: "전달 표에 없는 목적지로 가는 프레임은 브로드캐스트처럼 들어온 포트를 뺀 모든 포트로 넘치게 보낸다. 버리거나 되돌리지 않는다. ARP는 IP 계층의 기계가 하는 일이고 브리지는 MAC 주소만 본다."
+  prompt: 브리지가 전달 표(FDB)에 없는 MAC 주소로 가는 유니캐스트 프레임을 받았다. 어떻게 하나?
+  choices:
+  - ARP 요청을 대신 보낸다
+  - 버린다
+  - 들어온 포트로 되돌려 보낸다
+  - 들어온 포트를 뺀 모든 포트로 보낸다
+  answer: 3
+  explanation: 전달 표에 없는 목적지로 가는 프레임은 브로드캐스트처럼 들어온 포트를 뺀 모든 포트로 넘치게 보낸다. 버리거나 되돌리지 않는다. ARP는 IP 계층의 기계가 하는 일이고 브리지는 MAC 주소만 본다.
   source:
-    quote: "**넘치게 보내기**: 브로드캐스트와, 전달 표에 없는 목적지로 가는 프레임은 들어온 포트를 뺀 모든 포트로 보낸다."
+    quote: '**넘치게 보내기**: 브로드캐스트와, 전달 표에 없는 목적지로 가는 프레임은 들어온 포트를 뺀 모든 포트로 보낸다.'
 - id: ch01-e07
   rev: 1
   placement: end
-  section: '1-7'
+  section: 1-7
   objective: 3
   type: mcq
-  prompt: "ARP 요청을 받았지만 대상이 자기가 아니었던 neighbor의 이웃 표는 실험 뒤 몇 줄이었고, 그 이유는?"
-  choices: ["1줄. 브로드캐스트로 받은 보낸 쪽 주소를 기록했다", "0줄. 대상이 아닌 장치는 이미 가진 기록만 고친다", "2줄. client와 server를 모두 기록했다", "0줄. 브로드캐스트는 받지 못했다"]
-  answer: 1
-  explanation: "neighbor는 ARP 요청을 받았지만 대상이 아니어서 새 기록을 만들지 않았고, ip neigh는 0줄이었다. RFC 826도 대상이 아닌 장치는 이미 가진 기록만 고친다고 정한다. 요청은 캡처에 보였으므로 받지 못한 것이 아니다."
+  prompt: neighbor의 이웃 표에 client(10.77.1.3)의 기록이 이미 있었다고 하자. 이때 client가 보낸 브로드캐스트 `Request who-has 10.77.1.2 tell 10.77.1.3`을 neighbor가 받았다. RFC 826의 규칙대로라면 neighbor의 이웃 표는 어떻게 되나?
+  choices:
+  - 10.77.1.3 기록을 요청 안의 MAC으로 고치고, 줄 수는 그대로다
+  - 대상이 자기가 아니므로 표에 아무 일도 하지 않는다
+  - 10.77.1.2의 기록을 새로 만든다
+  - 대상이 아닌 요청을 받았으므로 10.77.1.3 기록을 지운다
+  answer: 0
+  explanation: 1-7절은 RFC 826이 대상이 아닌 장치는 이미 가진 기록만 고친다고 정한다고 적는다. neighbor는 대상(10.77.1.2)이 아니지만 보낸 쪽 10.77.1.3의 기록을 이미 가지고 있으므로 그 기록을 요청 안의 MAC으로 고친다. 새 줄은 만들지 않으니 줄 수는 그대로다. 오답 해설 - '아무 일도 하지 않는다'는 기록이 없던 1-7절 실험에서만 맞는 결과다. 기록이 있으면 고친다. 요청에 든 10.77.1.2의 MAC은 아직 모르는 값(0)이고, 표에 적는 것은 보낸 쪽의 주소다. 기록을 지우는 단계는 규칙에 없다.
   source:
-    quote: "RFC 826도 대상이 아닌 장치는 이미 가진 기록만 고친다고 정한다."
+    quote: RFC 826도 대상이 아닌 장치는 이미 가진 기록만 고친다고 정한다.
 - id: ch01-e08
   rev: 1
   placement: end
-  section: '1-8'
+  section: 1-8
   objective: 4
   type: mcq
-  prompt: "MTU가 1500인 링크에서 IP 패킷 1500바이트를 보낸다. 선 위의 이더넷 프레임(헤더 포함, 캡처의 -e length 기준)은 몇 바이트인가?"
-  choices: ["1500", "1486", "1514", "1528"]
-  answer: 2
-  explanation: "MTU는 위층 데이터(IP 패킷)의 최대 크기이고 이더넷 헤더 14바이트는 들어가지 않는다. 그래서 1500 + 14 = 1514다. 1500은 IP 패킷 크기, 1486은 헤더를 빼 버린 값, 1528은 ICMP 헤더까지 잘못 더한 값이다."
+  prompt: MTU가 1400인 링크가 있다. 이 링크로 보낼 수 있는 가장 큰 IP 패킷을 실은 이더넷 프레임은 캡처의 `-e length` 기준으로 몇 바이트인가?
+  choices:
+  - '1414'
+  - '1400'
+  - '1386'
+  - '1442'
+  answer: 0
+  explanation: MTU는 위층 데이터(IP 패킷)의 최대 크기이고 이더넷 헤더 14바이트는 MTU에 들어가지 않는다. 그래서 가장 큰 IP 패킷 1400바이트에 이더넷 헤더 14를 더한 1414바이트가 프레임 크기다. 1-8절에서 MTU 1500일 때 1514였던 것과 같은 계산이다. 오답 해설 - 1400은 IP 패킷 크기에서 멈춘 값이다. 1386은 이더넷 헤더를 MTU 안에 넣어 빼 버린 값이다. 1442는 IP 헤더 20과 ICMP 헤더 8을 한 번 더 더한 값인데, 그 두 헤더는 이미 1400 안에 들어 있다.
   source:
-    quote: "그래서 1500바이트 IP 패킷은 1514바이트 프레임이 된다."
+    quote: 그래서 1500바이트 IP 패킷은 1514바이트 프레임이 된다.
 - id: ch01-e09
   rev: 1
   placement: end
-  section: '1-8'
+  section: 1-8
   objective: 4
   type: blank
-  prompt: "한 프레임에 실을 수 있는 위층 데이터의 최대 크기를 영문 약자 세 글자로 무엇이라 하나?"
-  answer: ["MTU"]
-  explanation: "maximum transmission unit의 약자 MTU다. 실험망 eth0의 MTU는 1500이었다."
+  prompt: '1-8절에서 `ping -M do -s 1473`은 `ping: local error: message too long, mtu=1500`으로 끝났다. 이때 서버 쪽(cap)에서 캡처를 걸어 두었다면 이 ping 때문에 잡힌 ICMP 프레임은 몇 개인가? (숫자만)'
+  answer:
+  - '0'
+  - 0개
+  explanation: 1473바이트 데이터는 IP 패킷이 1501바이트가 되어 MTU 1500을 넘는다. -M do로 쪼개지 말라는 표시(DF)를 켰으므로 커널이 보내기 전에 거절했다. 패킷이 선 위로 나가지 않았으니 서버 쪽 캡처에는 아무것도 남지 않는다. 1로 답했다면 패킷이 나간 뒤 서버나 스위치가 버렸다고 본 것인데, 오류 문구가 local error인 데서 보듯 보내는 쪽에서 막혔다.
   source:
-    quote: "**MTU**(maximum transmission unit)는 한 프레임에 실을 수 있는 위층 데이터의 최대 크기다."
+    quote: 패킷이 선 위로 나가지 않았으니 서버 쪽 캡처에도 남지 않는다.
 - id: ch01-e10
   rev: 1
   placement: end
-  section: '1-9'
+  section: 1-9
   objective: 2
   type: mcq
-  prompt: "같은 망에 몰래 들어온 장치가 아무 패킷도 보내지 않고 망 안의 장치 목록을 짐작하려 한다. 1장 관찰로 볼 때 가장 쓸모 있는 단서는?"
-  choices: ["다른 장치끼리 주고받는 ICMP echo 유니캐스트", "모두에게 오는 ARP 요청 브로드캐스트", "MTU 값", "server의 이웃 표"]
-  answer: 1
-  explanation: "ARP 요청은 브로드캐스트라 같은 망의 누구나 받고, \"누가 누구를 찾는지\"가 드러난다. 다른 장치끼리의 유니캐스트는 스위치가 그 장치에 보내지 않는다. MTU는 장치 목록과 상관없고, 남의 이웃 표는 밖에서 읽을 수 없다."
+  prompt: 같은 망에 몰래 들어온 장치가 아무 패킷도 보내지 않고 망 안의 장치 목록을 짐작하려 한다. 1장 관찰로 볼 때 가장 쓸모 있는 단서는?
+  choices:
+  - 다른 장치끼리 주고받는 ICMP echo 유니캐스트
+  - server의 이웃 표
+  - MTU 값
+  - 모두에게 오는 ARP 요청 브로드캐스트
+  answer: 3
+  explanation: ARP 요청은 브로드캐스트라 같은 망의 누구나 받고, "누가 누구를 찾는지"가 드러난다. 다른 장치끼리의 유니캐스트는 스위치가 그 장치에 보내지 않는다. MTU는 장치 목록과 상관없고, 남의 이웃 표는 밖에서 읽을 수 없다.
   source:
-    quote: "같은 망의 누구나 \"누가 누구를 찾는지\"를 안다."
+    quote: 같은 망의 누구나 "누가 누구를 찾는지"를 안다.

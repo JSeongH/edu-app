@@ -1,251 +1,291 @@
 - id: ch16-i01
   rev: 1
   placement: inline
-  section: '16-2'
+  section: 16-2
   objective: 1
   type: mcq
-  prompt: "VXLAN 캡처에서 `IP 10.77.16.3.4789 > 10.77.16.2.4789: VXLAN ... vni 42` 바로 아래에 `IP 192.168.42.2.5000 > 192.168.42.1.6000: UDP, length 16`이 찍혔다. 두 줄의 관계는?"
-  choices: ["서로 다른 두 패킷이 차례로 지나갔다", "윗줄은 바깥 패킷, 아랫줄은 그 안에 실린 안쪽 패킷으로 한 패킷이다", "윗줄은 안쪽 패킷, 아랫줄은 바깥 패킷이다", "아랫줄은 서버가 보낸 응답이다"]
-  answer: 1
-  explanation: "tcpdump는 터널 패킷 하나를 두 줄로 찍는다. 윗줄은 실험망 주소 사이의 UDP 4789번 바깥 패킷이고, 아랫줄은 그 데이터 칸에 실린 안쪽 UDP다. 패킷이 둘이었다면 각 줄마다 바깥 머리가 따로 있었을 것이고, 응답이라면 주소 방향이 반대여야 한다."
+  prompt: 'VXLAN 캡처에서 `IP 10.77.16.3.4789 > 10.77.16.2.4789: VXLAN ... vni 42` 바로 아래에 `IP 192.168.42.2.5000 > 192.168.42.1.6000: UDP, length 16`이 찍혔다. 두 줄의 관계는?'
+  choices:
+  - 윗줄은 바깥 패킷, 아랫줄은 그 안에 실린 안쪽 패킷으로 한 패킷이다
+  - 아랫줄은 서버가 보낸 응답이다
+  - 윗줄은 안쪽 패킷, 아랫줄은 바깥 패킷이다
+  - 서로 다른 두 패킷이 차례로 지나갔다
+  answer: 0
+  explanation: tcpdump는 터널 패킷 하나를 두 줄로 찍는다. 윗줄은 실험망 주소 사이의 UDP 4789번 바깥 패킷이고, 아랫줄은 그 데이터 칸에 실린 안쪽 UDP다. 패킷이 둘이었다면 각 줄마다 바깥 머리가 따로 있었을 것이고, 응답이라면 주소 방향이 반대여야 한다.
   source:
-    quote: "윗줄은 바깥 패킷으로, 실험망 주소 사이의 UDP 4789번이다."
+    quote: 윗줄은 바깥 패킷으로, 실험망 주소 사이의 UDP 4789번이다.
 - id: ch16-i02
   rev: 1
   placement: inline
-  section: '16-2'
+  section: 16-2
   objective: 1
   type: ox
-  prompt: "VXLAN 터널 안으로 보낸 데이터는 터널 두 끝 사이의 선 위에서 읽을 수 없다."
+  prompt: VXLAN 터널 안으로 보낸 데이터는 터널 두 끝 사이의 선 위에서 읽을 수 없다.
   answer: false
-  explanation: "캡처에서 password=hunter2가 1번 보였다. VXLAN은 패킷을 옮길 뿐 감추지 않는다. 내용을 지키려면 터널 안의 TLS나 IPsec·WireGuard처럼 암호화하는 터널을 쓴다."
+  explanation: 캡처에서 password=hunter2가 1번 보였다. VXLAN은 패킷을 옮길 뿐 감추지 않는다. 내용을 지키려면 터널 안의 TLS나 IPsec·WireGuard처럼 암호화하는 터널을 쓴다.
   source:
-    quote: "VXLAN은 패킷을 다른 곳으로 옮길 뿐 내용을 감추지 않는다."
+    quote: VXLAN은 패킷을 다른 곳으로 옮길 뿐 내용을 감추지 않는다.
 - id: ch16-i03
   rev: 1
   placement: inline
-  section: '16-3'
+  section: 16-3
   objective: 2
   type: predict
-  prompt: "링크 MTU가 1400인 회선 위에 VXLAN 터널을 만든다. 16-3절과 같은 계산의 출력은?"
-  code: |
-    IPV4, UDP = 20, 8
+  prompt: 링크 MTU가 1400인 회선 위에 VXLAN 터널을 만든다. 16-3절과 같은 계산의 출력은?
+  code: 'IPV4, UDP = 20, 8
+
     vxlan = IPV4 + UDP + 8 + 14
+
     print(1400 - vxlan)
-  choices: ["1350", "1364", "1372", "1450"]
-  answer: 0
-  explanation: "VXLAN이 덧붙이는 바이트는 20 + 8 + 8 + 14 = 50이므로 1400 - 50 = 1350이다. 1364는 안쪽 이더넷 머리 14를 빼먹은 값, 1372는 UDP 머리만 뺀 값, 1450은 링크 MTU 1500일 때의 값이다."
+
+    '
+  choices:
+  - '1364'
+  - '1450'
+  - '1350'
+  - '1372'
+  answer: 2
+  explanation: VXLAN이 덧붙이는 바이트는 20 + 8 + 8 + 14 = 50이므로 1400 - 50 = 1350이다. 1364는 안쪽 이더넷 머리 14를 빼먹은 값, 1372는 UDP 머리만 뺀 값, 1450은 링크 MTU 1500일 때의 값이다.
   source:
-    quote: "VXLAN의 계산값 1450은 커널이 정한 값과 같다."
+    quote: VXLAN의 계산값 1450은 커널이 정한 값과 같다.
 - id: ch16-i04
   rev: 1
   placement: inline
-  section: '16-4'
+  section: 16-4
   objective: 3
   type: mcq
-  prompt: "`127.0.0.1:8080`에서만 듣는 서버에 바로 접속하면 실패했지만, `ssh -L 9000:127.0.0.1:8080`으로는 보고서가 돌아왔다. 서버의 웹 서버가 받은 연결의 출발지는 어디로 보이나?"
-  choices: ["클라이언트의 실험망 주소 10.77.16.3", "서버 자기 자신(127.0.0.1)", "실험망 게이트웨이 10.77.16.1", "VXLAN 안쪽 주소 192.168.42.2"]
-  answer: 1
-  explanation: "포트 전달은 SSH 연결로 옮긴 요청을 서버 안의 sshd가 대상 주소로 다시 연결하는 방식이다. 그래서 웹 서버에는 자기 자신에게서 온 연결로 보이고 127.0.0.1에서만 들어도 받아들인다. 클라이언트 주소로 왔다면 바로 접속할 때처럼 실패했을 것이고, 게이트웨이나 VXLAN 주소는 이 연결과 관계없다."
+  prompt: '`127.0.0.1:8080`에서만 듣는 서버에 바로 접속하면 실패했지만, `ssh -L 9000:127.0.0.1:8080`으로는 보고서가 돌아왔다. 서버의 웹 서버가 받은 연결의 출발지는 어디로 보이나?'
+  choices:
+  - 클라이언트의 실험망 주소 10.77.16.3
+  - VXLAN 안쪽 주소 192.168.42.2
+  - 서버 자기 자신(127.0.0.1)
+  - 실험망 게이트웨이 10.77.16.1
+  answer: 2
+  explanation: 포트 전달은 SSH 연결로 옮긴 요청을 서버 안의 sshd가 대상 주소로 다시 연결하는 방식이다. 그래서 웹 서버에는 자기 자신에게서 온 연결로 보이고 127.0.0.1에서만 들어도 받아들인다. 클라이언트 주소로 왔다면 바로 접속할 때처럼 실패했을 것이고, 게이트웨이나 VXLAN 주소는 이 연결과 관계없다.
   source:
-    quote: "서버 입장에서 이 연결은 자기 자신(`127.0.0.1`)에서 온 것이다."
+    quote: 서버 입장에서 이 연결은 자기 자신(`127.0.0.1`)에서 온 것이다.
 - id: ch16-i05
   rev: 1
   placement: inline
-  section: '16-4'
+  section: 16-4
   objective: 3
   type: mcq
-  prompt: "SSH 포트 전달 중 서버의 `eth0` 캡처에는 보고서 글자가 0번, `lo` 캡처에는 1번 보였다. 이 결과에서 끌어낼 수 있는 결론은?"
-  choices: ["SSH 터널은 서버 안에서도 내용을 계속 암호화한다", "암호화는 터널의 두 끝 사이에서만 유지되고, 터널 끝을 지난 구간은 다시 평문이다", "lo 캡처는 tcpdump의 오류다", "SSH 터널은 내용을 암호화하지 않는다"]
-  answer: 1
-  explanation: "선 위의 22번 연결은 암호화되어 0번, sshd가 웹 서버로 다시 연결한 lo 구간은 평문이라 1번 보였다. 그래서 터널 끝의 컴퓨터를 믿을 수 없다면 안쪽 구간도 TLS로 지킨다. 서버 안에서도 암호화된다면 lo에서도 0이어야 하고, 암호화하지 않는다면 eth0에서도 보여야 한다."
+  prompt: 16-4절과 달리 서버 대신 같은 망의 다른 컴퓨터 `web2`가 보고서를 평문 HTTP 8080번으로 내준다. 클라이언트가 `ssh -L 9000:web2:8080 lab@10.77.16.2`로 터널을 열고 `curl http://127.0.0.1:9000/`을 보냈다. 선 위의 캡처에서 보고서 글자가 보이는 구간은?
+  choices:
+  - 클라이언트와 서버 사이의 22번 SSH 연결
+  - 어디에도 보이지 않는다
+  - 서버와 `web2` 사이의 연결
+  - 두 구간 모두
+  answer: 2
+  explanation: '`-L`은 로컬 포트로 들어온 연결을 보안 채널로 보내고, 원격 컴퓨터(서버)에서 대상 주소로 다시 연결한다. 암호화는 터널의 두 끝(클라이언트와 서버) 사이에서만 유지되므로, 서버가 `web2`로 다시 연 평문 HTTP 구간에서는 보고서가 보인다. 16-4절에서는 이 구간이 서버 안의 `lo`였을 뿐이다. 오답 해설: 22번 SSH 연결은 암호화되어 16-4절의 `eth0`처럼 0번 보인다. 터널 끝을 지난 구간은 다시 평문이므로 ''어디에도 보이지 않는다''는 틀렸다. 두 구간 모두라면 SSH 구간도 평문이어야 한다.'
   source:
-    quote: "암호화는 터널의 두 끝 사이에서만 유지된다."
+    quote: 터널 끝을 지난 구간은 다시 평문이다.
 - id: ch16-i06
   rev: 1
   placement: inline
-  section: '16-5'
+  section: 16-5
   objective: 3
   type: mcq
-  prompt: "개발자 모두에게 셸 로그인을 허용하는 서버에서 `AllowTcpForwarding no`만 설정했다. `sshd_config(5)` 문서에 비추어 이 설정의 효과로 알맞은 것은?"
-  choices: ["터널로 내부 서비스에 닿는 길이 완전히 막힌다", "셸이 있는 사용자는 자기 전달 프로그램을 설치할 수 있어 보안이 크게 나아지지 않는다", "SSH 로그인 자체가 막힌다", "방화벽이 22번 포트를 자동으로 닫는다"]
-  answer: 1
-  explanation: "문서는 셸까지 막지 않으면 전달을 꺼도 보안이 나아지지 않는다고 적는다. 실험에서도 로그인은 성공했고 실제 전달만 거절됐다. 방화벽 설정은 바뀌지 않는다. 그래서 전달 금지는 셸이 없는 계정에서 의미가 크다."
+  prompt: 개발자 모두에게 셸 로그인을 허용하는 서버에서 `AllowTcpForwarding no`만 설정했다. `sshd_config(5)` 문서에 비추어 이 설정의 효과로 알맞은 것은?
+  choices:
+  - 터널로 내부 서비스에 닿는 길이 완전히 막힌다
+  - SSH 로그인 자체가 막힌다
+  - 방화벽이 22번 포트를 자동으로 닫는다
+  - 셸이 있는 사용자는 자기 전달 프로그램을 설치할 수 있어 보안이 크게 나아지지 않는다
+  answer: 3
+  explanation: 문서는 셸까지 막지 않으면 전달을 꺼도 보안이 나아지지 않는다고 적는다. 실험에서도 로그인은 성공했고 실제 전달만 거절됐다. 방화벽 설정은 바뀌지 않는다. 그래서 전달 금지는 셸이 없는 계정에서 의미가 크다.
   source:
-    quote: "같은 문서는 사용자에게 셸까지 막지 않으면 전달을 꺼도 보안이 나아지지 않는다고 적는다."
+    quote: 같은 문서는 사용자에게 셸까지 막지 않으면 전달을 꺼도 보안이 나아지지 않는다고 적는다.
 - id: ch16-i07
   rev: 1
   placement: inline
-  section: '16-6'
+  section: 16-6
   objective: 4
   type: mcq
-  prompt: "WireGuard 상대 설정에 `AllowedIPs = 10.20.0.0/16`을 적었다. 이 값의 뜻으로 알맞은 것은?"
-  choices: ["이 상대에게서 받아들일 출발지이자, 이 상대에게 보낼 목적지 주소의 목록", "이 상대가 접속할 수 있는 서버의 포트 목록", "이 컴퓨터의 터널 주소", "VPN 서버의 공인 주소"]
-  answer: 0
-  explanation: "wg(8) 문서에 따르면 AllowedIPs는 그 상대에게서 들어오는 트래픽을 허용할 주소이자 그 상대에게 보낼 트래픽의 주소다. 이 컴퓨터의 터널 주소는 Address, 서버의 공인 주소는 Endpoint에 적고, AllowedIPs에는 포트가 없다."
+  prompt: 노트북의 WireGuard 설정에서 사무실 VPN 서버 상대의 `AllowedIPs`가 `10.20.0.0/16`이다. 그 상대에게서 터널로 들어온 안쪽 패킷의 출발지가 `10.30.0.5`였다. `wg(8)` 문서의 뜻대로라면 이 패킷은?
+  choices:
+  - 터널로 왔으므로 출발지와 상관없이 받아들인다
+  - 출발지가 그 상대의 `AllowedIPs` 밖이라 받아들이지 않는다
+  - 받아들이되, 답장은 터널 밖 기본 경로로 보낸다
+  - '`AllowedIPs`는 보낼 패킷에만 쓰므로 받아들인다'
+  answer: 1
+  explanation: '`AllowedIPs`는 그 상대에게서 받아들일 출발지 주소이자 그 상대에게 보낼 목적지 주소의 목록이다. `10.30.0.5`는 `10.20.0.0/16` 밖이므로 이 상대에게서 온 패킷으로 받아들이지 않는다. 이 장의 환경에서는 WireGuard를 올려 보지 못했으므로 실제 동작은 미검증이고, 문서의 정의로 판단한다. 오답 해설: 터널로 왔다는 것만으로 받아들이지 않는다. 받아들이지 않은 패킷에는 답장할 일이 없다. `AllowedIPs`는 보낼 때와 받을 때 모두 쓰인다.'
   source:
-    quote: "`AllowedIPs`는 그 상대에게서 받아들일 출발지 주소이자, 그 상대에게 보낼 목적지 주소의 목록이다."
+    quote: '`AllowedIPs`는 그 상대에게서 받아들일 출발지 주소이자, 그 상대에게 보낼 목적지 주소의 목록이다.'
 - id: ch16-i08
   rev: 1
   placement: inline
-  section: '16-7'
+  section: 16-7
   objective: 4
   type: predict
-  prompt: "16-7절의 `route` 함수로 분할 터널 표를 판정한다. 출력은?"
-  code: |
-    import ipaddress
-
-    def route(dst, table):
-        addr = ipaddress.ip_address(dst)
-        hits = [(net, dev) for net, dev in table if addr in net]
-        net, dev = max(hits, key=lambda h: h[0].prefixlen)
-        return dev
-
-    t = [(ipaddress.ip_network("0.0.0.0/0"), "eth0"),
-         (ipaddress.ip_network("10.0.0.0/8"), "wg0"),
-         (ipaddress.ip_network("10.20.5.0/24"), "eth1")]
-    print(route("10.20.5.9", t), route("10.30.0.1", t))
-  choices: ["wg0 wg0", "eth1 wg0", "eth0 eth0", "eth1 eth0"]
-  answer: 1
-  explanation: "10.20.5.9는 세 경로에 모두 들지만 가장 긴 /24가 이겨 eth1이다. 10.30.0.1은 /0과 /8에 들고 /8이 길어 wg0이다. wg0 wg0은 /24를 놓친 답, eth0 eth0은 기본 경로만 본 답, eth1 eth0은 둘째 주소가 10.0.0.0/8에 든다는 것을 놓친 답이다."
+  prompt: 16-7절의 `route` 함수로 분할 터널 표를 판정한다. 출력은?
+  code: "import ipaddress\n\ndef route(dst, table):\n    addr = ipaddress.ip_address(dst)\n    hits = [(net, dev) for net, dev in table if addr in net]\n    net, dev = max(hits, key=lambda h: h[0].prefixlen)\n    return dev\n\nt = [(ipaddress.ip_network(\"0.0.0.0/0\"), \"eth0\"),\n     (ipaddress.ip_network(\"10.0.0.0/8\"), \"wg0\"),\n     (ipaddress.ip_network(\"10.20.5.0/24\"), \"eth1\")]\nprint(route(\"10.20.5.9\", t), route(\"10.30.0.1\", t))\n"
+  choices:
+  - wg0 wg0
+  - eth0 eth0
+  - eth1 eth0
+  - eth1 wg0
+  answer: 3
+  explanation: 10.20.5.9는 세 경로에 모두 들지만 가장 긴 /24가 이겨 eth1이다. 10.30.0.1은 /0과 /8에 들고 /8이 길어 wg0이다. wg0 wg0은 /24를 놓친 답, eth0 eth0은 기본 경로만 본 답, eth1 eth0은 둘째 주소가 10.0.0.0/8에 든다는 것을 놓친 답이다.
   source:
-    quote: "경로 선택은 2장의 최장 접두사 일치다."
+    quote: 경로 선택은 2장의 최장 접두사 일치다.
 - id: ch16-i09
   rev: 1
   placement: inline
-  section: '16-8'
+  section: 16-8
   objective: 3
   type: ox
-  prompt: "`docker compose -p ns16 down -v`를 실행하면 내 PC의 `~/netsec-lab/ch16/www` 폴더도 함께 지워진다."
+  prompt: '`docker compose -p ns16 down -v`를 실행하면 내 PC의 `~/netsec-lab/ch16/www` 폴더도 함께 지워진다.'
   answer: false
-  explanation: "down -v는 컨테이너, 실험망, 이름 있는 볼륨을 지운다. www는 바인드 마운트한 내 PC의 폴더라 그대로 남으므로 필요 없으면 직접 지운다. VXLAN 장치, 키, 캡처 파일은 컨테이너 안에 있어 함께 사라진다."
+  explanation: down -v는 컨테이너, 실험망, 이름 있는 볼륨을 지운다. www는 바인드 마운트한 내 PC의 폴더라 그대로 남으므로 필요 없으면 직접 지운다. VXLAN 장치, 키, 캡처 파일은 컨테이너 안에 있어 함께 사라진다.
   source:
-    quote: "`www` 폴더는 내 PC에 남으므로 필요 없으면 지운다."
+    quote: '`www` 폴더는 내 PC에 남으므로 필요 없으면 지운다.'
 - id: ch16-e01
   rev: 1
   placement: end
-  section: '16-2'
+  section: 16-2
   objective: 1
   type: mcq
-  prompt: "VXLAN 터널을 만든 직후 첫 안쪽 패킷을 보냈더니 캡처 맨 앞에 터널 안의 ARP 요청과 응답이 보였다. 이유는?"
-  choices: ["VXLAN이 터널을 열 때 ARP로 암호 키를 교환한다", "안쪽에서 보면 두 vx0이 같은 스위치에 붙은 것과 같아, 안쪽 주소의 MAC을 ARP로 먼저 찾는다", "바깥 실험망의 ARP가 잘못 찍혔다", "tcpdump가 -A 옵션 때문에 ARP를 만들었다"]
-  answer: 1
-  explanation: "VXLAN은 이더넷 프레임을 싣기 때문에 안쪽 망도 1장의 이더넷처럼 동작한다. 192.168.42.1의 MAC을 모르면 먼저 ARP 브로드캐스트를 보내고, 그것도 터널을 지난다. ARP는 키 교환과 무관하며, 찍힌 ARP는 안쪽 주소의 것이었다. tcpdump는 패킷을 만들지 않는다."
+  prompt: VXLAN 터널을 만든 직후 첫 안쪽 패킷을 보냈더니 캡처 맨 앞에 터널 안의 ARP 요청과 응답이 보였다. 이유는?
+  choices:
+  - 안쪽에서 보면 두 vx0이 같은 스위치에 붙은 것과 같아, 안쪽 주소의 MAC을 ARP로 먼저 찾는다
+  - 바깥 실험망의 ARP가 잘못 찍혔다
+  - tcpdump가 -A 옵션 때문에 ARP를 만들었다
+  - VXLAN이 터널을 열 때 ARP로 암호 키를 교환한다
+  answer: 0
+  explanation: VXLAN은 이더넷 프레임을 싣기 때문에 안쪽 망도 1장의 이더넷처럼 동작한다. 192.168.42.1의 MAC을 모르면 먼저 ARP 브로드캐스트를 보내고, 그것도 터널을 지난다. ARP는 키 교환과 무관하며, 찍힌 ARP는 안쪽 주소의 것이었다. tcpdump는 패킷을 만들지 않는다.
   source:
-    quote: "안쪽에서 보면 `vx0` 두 개가 같은 스위치에 붙은 것과 같아서, ARP 브로드캐스트도 터널을 지난다."
+    quote: 안쪽에서 보면 `vx0` 두 개가 같은 스위치에 붙은 것과 같아서, ARP 브로드캐스트도 터널을 지난다.
 - id: ch16-e02
   rev: 1
   placement: end
-  section: '16-2'
+  section: 16-2
   objective: 1
   type: blank
-  prompt: "IANA가 VXLAN에 배정한 UDP 목적지 포트 번호를 적는다."
-  answer: ["4789"]
-  explanation: "RFC 7348은 VXLAN이 UDP 목적지 포트 4789를 쓴다고 정한다. 캡처의 바깥 패킷에도 4789가 보였다."
+  prompt: RFC 7348에 따르면 VXLAN이 쓰는 UDP 목적지 포트 번호는 무엇인가? 숫자만 적는다.
+  answer:
+  - '4789'
+  explanation: RFC 7348은 VXLAN이 UDP 목적지 포트 4789를 쓴다고 정한다. 캡처의 바깥 패킷에도 4789가 보였다.
   source:
-    quote: "RFC 7348에 따르면 VXLAN은 이더넷 프레임을 UDP에 싣고, 8바이트 VXLAN 머리에 24비트 망 번호(VNI)를 담으며, UDP 목적지 포트로 4789를 쓴다."
+    quote: RFC 7348에 따르면 VXLAN은 이더넷 프레임을 UDP에 싣고, 8바이트 VXLAN 머리에 24비트 망 번호(VNI)를 담으며, UDP 목적지 포트로 4789를 쓴다.
 - id: ch16-e03
   rev: 1
   placement: end
-  section: '16-3'
+  section: 16-3
   objective: 2
   type: mcq
-  prompt: "VXLAN 터널에서 작은 웹 요청은 잘 되는데 큰 파일 내려받기만 중간에 멈춘다. 터널의 안쪽 MTU를 1500으로 둔 채였다. 가장 그럴듯한 원인은?"
-  choices: ["안쪽 1500바이트 패킷이 바깥 1550바이트가 되어 링크 MTU를 넘고, 조각나거나 DF 때문에 버려진다", "VXLAN은 큰 패킷을 자동으로 압축한다", "큰 파일은 TCP가 아니라 UDP로만 보낼 수 있다", "터널의 VNI가 24비트라 큰 파일을 담지 못한다"]
-  answer: 0
-  explanation: "VXLAN은 50바이트를 덧붙이므로 안쪽 1500은 바깥 1550이 되어 링크 MTU 1500을 넘는다. 작은 패킷은 이 한계에 닿지 않아 통한다. 압축이나 프로토콜 제한은 없고, VNI는 망 번호일 뿐 크기와 관계없다."
+  prompt: VXLAN 터널에서 작은 웹 요청은 잘 되는데 큰 파일 내려받기만 중간에 멈춘다. 터널의 안쪽 MTU를 1500으로 둔 채였다. 가장 그럴듯한 원인은?
+  choices:
+  - VXLAN은 큰 패킷을 자동으로 압축한다
+  - 큰 파일은 TCP가 아니라 UDP로만 보낼 수 있다
+  - 터널의 VNI가 24비트라 큰 파일을 담지 못한다
+  - 안쪽 1500바이트 패킷이 바깥 1550바이트가 되어 링크 MTU를 넘고, 조각나거나 DF 때문에 버려진다
+  answer: 3
+  explanation: VXLAN은 50바이트를 덧붙이므로 안쪽 1500은 바깥 1550이 되어 링크 MTU 1500을 넘는다. 작은 패킷은 이 한계에 닿지 않아 통한다. 압축이나 프로토콜 제한은 없고, VNI는 망 번호일 뿐 크기와 관계없다.
   source:
-    quote: "작은 패킷은 통하는데 큰 파일 전송만 멈추는 증상은 대개 이 문제다."
+    quote: 작은 패킷은 통하는데 큰 파일 전송만 멈추는 증상은 대개 이 문제다.
 - id: ch16-e04
   rev: 1
   placement: end
-  section: '16-3'
+  section: 16-3
   objective: 2
   type: ox
-  prompt: "`vx0`의 MTU가 1450일 때 `ping -M do -s 1422`는 통과하고 `-s 1423`은 실패한 것은, ping의 `-s` 값에 ICMP 머리 8바이트와 IP 머리 20바이트가 더해지기 때문이다."
+  prompt: '`vx0`의 MTU가 1450일 때 `ping -M do -s 1422`는 통과하고 `-s 1423`은 실패한 것은, ping의 `-s` 값에 ICMP 머리 8바이트와 IP 머리 20바이트가 더해지기 때문이다.'
   answer: true
-  explanation: "1422 + 8 + 20 = 1450이라 정확히 맞고, 1423이면 1451바이트라 DF 때문에 보내기 전에 실패한다. -s는 ICMP 데이터 크기만 뜻한다."
+  explanation: 1422 + 8 + 20 = 1450이라 정확히 맞고, 1423이면 1451바이트라 DF 때문에 보내기 전에 실패한다. -s는 ICMP 데이터 크기만 뜻한다.
   source:
-    quote: "ICMP 머리 8바이트와 IP 머리 20바이트를 더하면 1422는 정확히 1450바이트, 1423은 1451바이트다."
+    quote: ICMP 머리 8바이트와 IP 머리 20바이트를 더하면 1422는 정확히 1450바이트, 1423은 1451바이트다.
 - id: ch16-e05
   rev: 1
   placement: end
-  section: '16-4'
+  section: 16-4
   objective: 3
   type: mcq
-  prompt: "SSH 로컬 포트 전달과 VPN의 차이로 알맞은 것은?"
-  choices: ["포트 전달은 TCP 연결 하나의 바이트 흐름만 옮기고, VPN은 IP 패킷 전체를 옮긴다", "포트 전달은 암호화하지 않고, VPN만 암호화한다", "포트 전달은 UDP 4789를 쓰고, VPN은 22번을 쓴다", "둘은 같은 기능의 다른 이름이다"]
+  prompt: SSH 로컬 포트 전달과 VPN의 차이로 알맞은 것은?
+  choices:
+  - 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮기고, VPN은 IP 패킷 전체를 옮긴다
+  - 포트 전달은 UDP 4789를 쓰고, VPN은 22번을 쓴다
+  - 포트 전달은 암호화하지 않고, VPN만 암호화한다
+  - 둘은 같은 기능의 다른 이름이다
   answer: 0
-  explanation: "16-4절은 포트 전달이 TCP 연결의 바이트 흐름만 옮긴다고 했고, 16-6절의 VPN은 IP 패킷 전체를 옮겨 프로그램마다 포트를 따로 전달할 필요가 없다. 포트 전달도 SSH로 암호화되어 eth0에서 보고서가 보이지 않았다. 4789는 VXLAN의 포트다."
+  explanation: 16-4절은 포트 전달이 TCP 연결의 바이트 흐름만 옮긴다고 했고, 16-6절의 VPN은 IP 패킷 전체를 옮겨 프로그램마다 포트를 따로 전달할 필요가 없다. 포트 전달도 SSH로 암호화되어 eth0에서 보고서가 보이지 않았다. 4789는 VXLAN의 포트다.
   source:
-    quote: "VXLAN이 IP 패킷을 싣는 것과 달리, 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮긴다."
+    quote: VXLAN이 IP 패킷을 싣는 것과 달리, 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮긴다.
 - id: ch16-e06
   rev: 1
   placement: end
-  section: '16-5'
+  section: 16-5
   objective: 3
   type: mcq
-  prompt: "서버 방화벽이 22번만 허용한다. SSH 계정을 빼앗은 공격자가 `-L`로 내부 데이터베이스 포트에 닿았다. 방화벽이 이 흐름을 막지 못한 이유는?"
-  choices: ["방화벽에는 22번 연결 하나만 보이기 때문이다", "nftables는 SSH를 해석해 허용 목록을 만들기 때문이다", "포트 전달은 방화벽을 끄는 기능이기 때문이다", "데이터베이스가 0.0.0.0에서 들었기 때문이다"]
+  prompt: 서버 방화벽이 22번만 허용하고, 내부 데이터베이스는 서버의 `127.0.0.1:5432`에서만 듣는다. SSH 계정을 빼앗은 공격자가 `ssh -L 6000:127.0.0.1:5432`로 터널을 열고 자기 컴퓨터의 6000번에 접속했다. 결과와 이유로 알맞은 것은?
+  choices:
+  - 닿는다. 방화벽에는 22번 연결만 보이고, 5432번 연결은 서버 안에서 sshd가 연다
+  - 막힌다. 방화벽이 5432번을 허용하지 않았다
+  - 막힌다. 데이터베이스가 `127.0.0.1`에서만 듣는다
+  - 닿는다. 포트 전달이 방화벽 규칙을 잠시 끈다
   answer: 0
-  explanation: "전달된 연결은 22번 SSH 연결 안에 실려 오므로 방화벽은 허용한 22번만 본다. nftables는 SSH 내용을 해석하지 않고, 포트 전달은 방화벽을 바꾸지 않는다. 데이터베이스가 127.0.0.1에서만 들어도 sshd가 서버 안에서 연결하므로 닿는다."
+  explanation: '전달된 연결은 22번 SSH 연결 안에 실려 오므로 방화벽은 허용한 22번만 본다. 서버 안에서는 sshd가 `127.0.0.1:5432`로 다시 연결하므로, 데이터베이스 입장에서 이 연결은 자기 자신에서 온 것이다. 16-4절에서 `127.0.0.1`에서만 듣는 웹 서버에 닿은 것과 같다. 오답 해설: 5432번 연결은 바깥에서 방화벽을 지나 들어오지 않으므로 5432번 허용 여부와 상관없다. `127.0.0.1`에서만 듣는 것은 바깥 접속을 막을 뿐, 서버 안의 sshd가 여는 연결은 막지 못한다. 포트 전달은 방화벽 규칙을 바꾸지 않는다.'
   source:
-    quote: "방화벽에는 22번 연결 하나만 보이기 때문이다."
+    quote: 방화벽에는 22번 연결 하나만 보이기 때문이다.
 - id: ch16-e07
   rev: 1
   placement: end
-  section: '16-5'
+  section: 16-5
   objective: 3
   type: blank
-  prompt: "모든 TCP 전달을 막는 sshd 설정 한 줄을 적는다(지시어와 값)."
-  answer: ["AllowTcpForwarding no"]
-  explanation: "sshd_config(5)에 따르면 AllowTcpForwarding의 기본값은 yes이고 no는 모든 TCP 전달을 막는다. 실험에서는 /etc/ssh/sshd_config.d/10-lab.conf에 넣고 sshd -t로 검사한 뒤 HUP으로 다시 읽혔다."
+  prompt: 모든 TCP 전달을 막는 sshd 설정 한 줄을 적는다(지시어와 값).
+  answer:
+  - AllowTcpForwarding no
+  - DisableForwarding yes
+  explanation: sshd_config(5)에 따르면 AllowTcpForwarding의 기본값은 yes이고 no는 모든 TCP 전달을 막는다. 실험에서는 /etc/ssh/sshd_config.d/10-lab.conf에 넣고 sshd -t로 검사한 뒤 HUP으로 다시 읽혔다. 원고는 `DisableForwarding`이 X11, 에이전트, TCP 전달을 모두 끈다고 적으므로 `DisableForwarding yes`도 TCP 전달을 모두 막는 한 줄이라 정답으로 본다.
   source:
-    quote: "`sshd_config(5)` 문서에 따르면 `AllowTcpForwarding`의 기본값은 `yes`이고, `no`는 모든 TCP 전달을 막는다."
+    quote: '`sshd_config(5)` 문서에 따르면 `AllowTcpForwarding`의 기본값은 `yes`이고, `no`는 모든 TCP 전달을 막는다.'
 - id: ch16-e08
   rev: 1
   placement: end
-  section: '16-6'
+  section: 16-6
   objective: 4
   type: mcq
-  prompt: "IPsec의 두 프로토콜 가운데 기밀성(암호화)까지 제공하는 것과, IP 패킷 전체를 보호하는 모드를 바르게 짝지은 것은?"
-  choices: ["AH, 전송 모드", "AH, 터널 모드", "ESP, 전송 모드", "ESP, 터널 모드"]
-  answer: 3
-  explanation: "RFC 4301에 따르면 AH는 무결성과 출처 인증을, ESP는 여기에 기밀성까지 준다. 전송 모드는 위 계층 데이터를, 터널 모드는 IP 패킷 전체를 보호한다. AH는 암호화하지 않으므로 앞의 두 보기가 틀리고, 전송 모드는 패킷 전체를 보호하지 않는다."
+  prompt: IPsec의 두 프로토콜 가운데 기밀성(암호화)까지 제공하는 것과, IP 패킷 전체를 보호하는 모드를 바르게 짝지은 것은?
+  choices:
+  - AH, 전송 모드
+  - AH, 터널 모드
+  - ESP, 터널 모드
+  - ESP, 전송 모드
+  answer: 2
+  explanation: 'RFC 4301에 따르면 AH는 무결성과 출처 인증을, ESP는 여기에 기밀성까지 준다. 전송 모드는 위 계층 데이터를, 터널 모드는 IP 패킷 전체를 보호한다. 오답 해설: AH는 암호화하지 않으므로 AH가 든 두 보기는 틀렸다. ''ESP, 전송 모드''는 프로토콜은 맞지만, 전송 모드는 패킷 전체가 아니라 위 계층 데이터만 보호한다.'
   source:
-    quote: "| 모드 | 전송 모드(위 계층 데이터 보호), 터널 모드(IP 패킷 전체 보호) | 터널 하나(IP 패킷 전체) |"
+    quote: '| 모드 | 전송 모드(위 계층 데이터 보호), 터널 모드(IP 패킷 전체 보호) | 터널 하나(IP 패킷 전체) |'
 - id: ch16-e09
   rev: 1
   placement: end
-  section: '16-7'
+  section: 16-7
   objective: 4
   type: mcq
-  prompt: "카페 와이파이에서 회사 VPN을 분할 터널링으로 쓴다(`AllowedIPs = 10.20.0.0/16`). 노트북이 공개 웹사이트에 평문 HTTP로 접속하면 그 내용은?"
-  choices: ["회사 VPN 서버를 지나므로 카페 망에서 보이지 않는다", "터널 밖으로 나가므로 카페 망에서 그대로 노출될 수 있다", "WireGuard가 모든 트래픽을 자동으로 암호화한다", "분할 터널링에서는 공개 웹사이트에 접속할 수 없다"]
+  prompt: 카페 와이파이에서 회사 VPN을 분할 터널링으로 쓴다(`AllowedIPs = 10.20.0.0/16`). 노트북이 공개 웹사이트에 평문 HTTP로 접속하면 그 내용은?
+  choices:
+  - WireGuard가 모든 트래픽을 자동으로 암호화한다
+  - 터널 밖으로 나가므로 카페 망에서 그대로 노출될 수 있다
+  - 회사 VPN 서버를 지나므로 카페 망에서 보이지 않는다
+  - 분할 터널링에서는 공개 웹사이트에 접속할 수 없다
   answer: 1
-  explanation: "공개 웹사이트 주소는 10.20.0.0/16에 들지 않아 eth0으로 나가므로 터널을 지나지 않는다. 그래서 카페 망에서 평문이 보일 수 있다. WireGuard는 AllowedIPs에 맞는 트래픽만 터널로 보내며, 분할 터널링이어도 다른 사이트 접속은 막히지 않는다."
+  explanation: 공개 웹사이트 주소는 10.20.0.0/16에 들지 않아 eth0으로 나가므로 터널을 지나지 않는다. 그래서 카페 망에서 평문이 보일 수 있다. WireGuard는 AllowedIPs에 맞는 트래픽만 터널로 보내며, 분할 터널링이어도 다른 사이트 접속은 막히지 않는다.
   source:
-    quote: "| 분할 터널링 | 업무와 상관없는 트래픽이 회사 회선을 쓰지 않는다 | 카페 와이파이의 다른 트래픽은 그대로 노출되고, 노트북이 두 망에 동시에 걸쳐 있다 |"
+    quote: '| 분할 터널링 | 업무와 상관없는 트래픽이 회사 회선을 쓰지 않는다 | 카페 와이파이의 다른 트래픽은 그대로 노출되고, 노트북이 두 망에 동시에 걸쳐 있다 |'
 - id: ch16-e10
   rev: 1
   placement: end
-  section: '16-7'
+  section: 16-7
   objective: 4
   type: predict
-  prompt: "전체 터널 표에서 VPN 서버 주소를 `/32`로 남겨 두지 않으면 어떻게 판정되는지 본다. 출력은?"
-  code: |
-    import ipaddress
-
-    def route(dst, table):
-        addr = ipaddress.ip_address(dst)
-        hits = [(net, dev) for net, dev in table if addr in net]
-        net, dev = max(hits, key=lambda h: h[0].prefixlen)
-        return dev
-
-    full = [(ipaddress.ip_network("0.0.0.0/0"), "wg0")]
-    print(route("198.51.100.7", full))
-  choices: ["eth0", "wg0", "KeyError", "ValueError"]
+  prompt: 전체 터널 표에서 VPN 서버 주소를 `/32`로 남겨 두지 않으면 어떻게 판정되는지 본다. 출력은?
+  code: "import ipaddress\n\ndef route(dst, table):\n    addr = ipaddress.ip_address(dst)\n    hits = [(net, dev) for net, dev in table if addr in net]\n    net, dev = max(hits, key=lambda h: h[0].prefixlen)\n    return dev\n\nfull = [(ipaddress.ip_network(\"0.0.0.0/0\"), \"wg0\")]\nprint(route(\"198.51.100.7\", full))\n"
+  choices:
+  - ValueError
+  - wg0
+  - eth0
+  - KeyError
   answer: 1
-  explanation: "경로가 0.0.0.0/0 하나뿐이라 VPN 서버로 가는 바깥 패킷마저 wg0이 된다. 터널을 실어 나를 패킷이 다시 터널로 들어가므로, 실제 도구는 ip-rule 등으로 따로 처리한다. eth0 경로가 없으니 eth0이 나올 수 없고, 일치하는 경로가 하나 있어 max가 오류를 내지 않는다."
+  explanation: 경로가 0.0.0.0/0 하나뿐이라 VPN 서버로 가는 바깥 패킷마저 wg0이 된다. 터널을 실어 나를 패킷이 다시 터널로 들어가므로, 실제 도구는 ip-rule 등으로 따로 처리한다. eth0 경로가 없으니 eth0이 나올 수 없고, 일치하는 경로가 하나 있어 max가 오류를 내지 않는다.
   source:
-    quote: "VPN 서버 자체로 가는 바깥 패킷까지 터널로 들어가면 안 되기 때문이다."
+    quote: VPN 서버 자체로 가는 바깥 패킷까지 터널로 들어가면 안 되기 때문이다.

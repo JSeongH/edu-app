@@ -1,348 +1,372 @@
 - id: ch04-i01
   rev: 1
   placement: inline
-  section: '4-2'
+  section: 4-2
   objective: 1
   type: mcq
   difficulty: 2
-  prompt: "두 입력이 같을 때만 1을 내는 회로를 만들고 싶다. 어느 게이트의 출력을 NOT으로 뒤집으면 되는가?"
-  choices: ["XOR", "AND", "OR", "NAND"]
-  answer: 0
-  explanation: |
-    XOR는 두 입력이 다를 때 1이다. 뒤집으면 두 입력이 같을 때, 곧 (0, 0)과 (1, 1)에서 1이 된다.
-    오답 해설: AND를 뒤집으면 NAND가 되어 (1, 1)에서만 0이다. OR를 뒤집으면 NOR가 되어 (0, 0)에서만 1이다. NAND를 뒤집으면 AND가 되어 (1, 1)에서만 1이다.
-  source:
-    quote: "| XOR | 두 입력이 다를 때 |"
+  prompt: 두 입력이 같을 때만 1을 내는 회로를 만들고 싶다. 어느 게이트의 출력을 NOT으로 뒤집으면 되는가?
+  choices:
+  - OR
+  - NAND
+  - AND
+  - XOR
+  answer: 3
+  explanation: 'XOR는 두 입력이 다를 때 1이다. 뒤집으면 두 입력이 같을 때, 곧 (0, 0)과 (1, 1)에서 1이 된다.
 
+    오답 해설: AND를 뒤집으면 NAND가 되어 (1, 1)에서만 0이다. OR를 뒤집으면 NOR가 되어 (0, 0)에서만 1이다. NAND를 뒤집으면 AND가 되어 (1, 1)에서만 1이다.
+
+    '
+  source:
+    quote: '| XOR | 두 입력이 다를 때 |'
 - id: ch04-i02
   rev: 1
   placement: inline
-  section: '4-3'
+  section: 4-3
   objective: 1
   type: predict
   difficulty: 2
-  prompt: "아래 Python 코드의 출력은?"
-  code: |
-    from itertools import product
+  prompt: 아래 Python 코드의 출력은?
+  code: "from itertools import product\n\ndef NOT(a): return 1 - a\ndef OR(a, b): return a | b\n\ndef counterexamples(f, g, n):\n    return [xs for xs in product((0, 1), repeat=n) if f(*xs) != g(*xs)]\n\nprint(counterexamples(lambda a, b: NOT(OR(a, b)), lambda a, b: OR(NOT(a), NOT(b)), 2))\n"
+  choices:
+  - '[]'
+  - '[(1, 1)]'
+  - '[(0, 1), (1, 0)]'
+  - '[(0, 0), (1, 1)]'
+  answer: 2
+  explanation: '¬(a+b)와 ¬a+¬b를 비교한다. 드모르간 법칙대로라면 ¬(a+b)는 ¬a·¬b이므로, OR를 AND로 바꾸지 않은 오른쪽 식은 a와 b가 다른 두 입력에서 틀린다.
 
-    def NOT(a): return 1 - a
-    def OR(a, b): return a | b
-
-    def counterexamples(f, g, n):
-        return [xs for xs in product((0, 1), repeat=n) if f(*xs) != g(*xs)]
-
-    print(counterexamples(lambda a, b: NOT(OR(a, b)), lambda a, b: OR(NOT(a), NOT(b)), 2))
-  choices: ["[(0, 1), (1, 0)]", "[]", "[(0, 0), (1, 1)]", "[(1, 1)]"]
-  answer: 0
-  explanation: |
-    ¬(a+b)와 ¬a+¬b를 비교한다. 드모르간 법칙대로라면 ¬(a+b)는 ¬a·¬b이므로, OR를 AND로 바꾸지 않은 오른쪽 식은 a와 b가 다른 두 입력에서 틀린다.
     오답 해설: "[]"는 두 식이 같다고 본 것이다. (0, 0)에서는 둘 다 1, (1, 1)에서는 둘 다 0이라 같다.
-  source:
-    quote: "NOT을 괄호 안에 넣으면서 AND를 OR로 바꾸지 않으면 a와 b가 다른 두 입력에서 결과가 틀린다."
 
+    '
+  source:
+    quote: NOT을 괄호 안에 넣으면서 AND를 OR로 바꾸지 않으면 a와 b가 다른 두 입력에서 결과가 틀린다.
 - id: ch04-i03
   rev: 1
   placement: inline
-  section: '4-3'
+  section: 4-3
   objective: 2
   type: mcq
   difficulty: 2
-  prompt: "입력이 a, b인 함수의 진리표에서 출력이 1인 행이 (a, b) = (0, 1)과 (1, 1)뿐이다. 이 함수를 간소화한 식은?"
-  choices: ["b", "a·b", "a + b", "¬a·b"]
-  answer: 0
-  explanation: |
-    곱의 합은 ¬a·b + a·b이고, b로 묶으면 (¬a + a)·b = b다. 실제로 진리표의 출력 열이 b 열과 같다.
-    오답 해설: a·b는 (1, 1)에서만, ¬a·b는 (0, 1)에서만 1이다. a + b는 (1, 0)에서도 1이다.
-  source:
-    quote: "¬a·b·c + a·b·c = (¬a + a)·b·c = b·c"
+  prompt: 입력이 a, b인 함수의 진리표에서 출력이 1인 행이 (a, b) = (0, 1)과 (1, 1)뿐이다. 이 함수를 간소화한 식은?
+  choices:
+  - a·b
+  - a + b
+  - ¬a·b
+  - b
+  answer: 3
+  explanation: '곱의 합은 ¬a·b + a·b이고, b로 묶으면 (¬a + a)·b = b다. 실제로 진리표의 출력 열이 b 열과 같다.
 
+    오답 해설: a·b는 (1, 1)에서만, ¬a·b는 (0, 1)에서만 1이다. a + b는 (1, 0)에서도 1이다.
+
+    '
+  source:
+    quote: ¬a·b·c + a·b·c = (¬a + a)·b·c = b·c
 - id: ch04-i04
   rev: 1
   placement: inline
-  section: '4-4'
+  section: 4-4
   objective: 3
   type: ox
   difficulty: 2
-  prompt: "NAND만으로 OR를 만들 수 있는 근거는 드모르간 법칙에 따라 a+b가 ¬(¬a·¬b)와 같다는 것이다."
+  prompt: NAND의 두 입력에 a와 1을 넣은 `NAND(a, 1)`도 `NAND(a, a)`처럼 NOT과 같은 결과를 낸다.
   answer: true
-  explanation: |
-    참이다. ¬a와 ¬b는 NAND의 두 입력을 묶어 만들고, ¬(¬a·¬b)는 그 둘을 NAND에 넣은 것이다. 그래서 NAND 세 개로 OR가 된다.
-    오답 해설: 거짓을 고르면 NOT을 안으로 넣을 때 AND와 OR가 바뀐다는 드모르간 법칙을 놓친 것이다.
-  source:
-    quote: "a+b는 ¬(¬a·¬b)와 같다."
+  explanation: '참이다. NAND(a, 1) = ¬(a·1) = ¬a다. a가 0이면 1, a가 1이면 0이 나와 NOT의 진리표와 같다. 원고의 `NAND(a, a)` = ¬(a·a) = ¬a와 같은 이유다.
 
+    오답 해설: 거짓을 고르면 NAND로 NOT을 만드는 방법이 두 입력을 같은 값으로 묶는 것 하나뿐이라고 본 것이다. 입력 하나를 1로 고정해도 a·1 = a이므로 결과는 ¬a다.
+
+    '
+  source:
+    quote: NAND의 두 입력에 같은 값을 넣으면 NOT이 된다.
 - id: ch04-i05
   rev: 1
   placement: inline
-  section: '4-5'
+  section: 4-5
   objective: 4
   type: predict
   difficulty: 2
-  prompt: "아래 Python 코드의 출력은?"
-  code: |
-    def full_adder(a, b, cin):
-        s1, c1 = a ^ b, a & b
-        s, c2 = s1 ^ cin, s1 & cin
-        return s, c1 | c2
+  prompt: 아래 Python 코드의 출력은?
+  code: "def full_adder(a, b, cin):\n    s1, c1 = a ^ b, a & b\n    s, c2 = s1 ^ cin, s1 & cin\n    return s, c1 | c2\n\nprint(full_adder(1, 1, 1), full_adder(1, 0, 1))\n"
+  choices:
+  - (1, 1) (1, 0)
+  - (1, 1) (0, 1)
+  - (1, 0) (0, 1)
+  - (0, 1) (0, 1)
+  answer: 1
+  explanation: '1 + 1 + 1 = 3은 2진수 11이라 합 1, 자리올림 1이다. 1 + 0 + 1 = 2는 10이라 합 0, 자리올림 1이다. 결과는 늘 a + b + cin = 2×cout + s를 만족한다.
 
-    print(full_adder(1, 1, 1), full_adder(1, 0, 1))
-  choices: ["(1, 1) (0, 1)", "(1, 0) (0, 1)", "(1, 1) (1, 0)", "(0, 1) (0, 1)"]
-  answer: 0
-  explanation: |
-    1 + 1 + 1 = 3은 2진수 11이라 합 1, 자리올림 1이다. 1 + 0 + 1 = 2는 10이라 합 0, 자리올림 1이다. 결과는 늘 a + b + cin = 2×cout + s를 만족한다.
     오답 해설: "(1, 0) (0, 1)"은 3의 자리올림을 놓쳤다. "(1, 1) (1, 0)"은 2를 합 1, 자리올림 0으로 보았다. "(0, 1) (0, 1)"은 3을 2로 계산했다.
-  source:
-    quote: "여덟 줄 모두 a + b + cin이 2×cout + s와 같다."
 
+    '
+  source:
+    quote: 여덟 줄 모두 a + b + cin이 2×cout + s와 같다.
 - id: ch04-i06
   rev: 1
   placement: inline
-  section: '4-6'
+  section: 4-6
   objective: 4
   type: mcq
   difficulty: 2
-  prompt: "4-6절의 4비트 `add_sub`로 2 − 3을 계산했다(`sub=1`). 결과 값과 그 값을 2의 보수로 읽은 수는?"
-  choices: ["15, 2의 보수로 -1", "1, 2의 보수로 1", "14, 2의 보수로 -2", "15, 2의 보수로 15"]
-  answer: 0
-  explanation: |
-    3(0011)을 뒤집으면 1100(12)이고, 2 + 12 + 1 = 15다. 4비트 패턴 1111은 2의 보수로 -1이다.
-    오답 해설: "1"은 3 − 2를 계산했다. "14"는 3 − 5의 결과다. 4비트 2의 보수에는 15가 없다.
-  source:
-    quote: "3 − 5의 결과 14는 4비트 2의 보수로 -2다."
+  prompt: 4-6절의 4비트 `add_sub`로 2 − 3을 계산했다(`sub=1`). 결과 값과 그 값을 2의 보수로 읽은 수는?
+  choices:
+  - 14, 2의 보수로 -2
+  - 15, 2의 보수로 15
+  - 15, 2의 보수로 -1
+  - 1, 2의 보수로 1
+  answer: 2
+  explanation: '3(0011)을 뒤집으면 1100(12)이고, 2 + 12 + 1 = 15다. 4비트 패턴 1111은 2의 보수로 -1이다.
 
+    오답 해설: "1"은 3 − 2를 계산했다. "14"는 3 − 5의 결과다. 4비트 2의 보수에는 15가 없다.
+
+    '
+  source:
+    quote: 3 − 5의 결과 14는 4비트 2의 보수로 -2다.
 - id: ch04-i07
   rev: 1
   placement: inline
-  section: '4-6'
+  section: 4-6
   objective: 4
   type: mcq
   difficulty: 2
-  prompt: "4-6절의 단계 세기 모형에서 32비트 리플 캐리 가산기의 마지막 자리올림은 65단계에 나온다. 64비트라면 몇 단계에 나오는가?"
-  choices: ["129", "65", "130", "4096"]
+  prompt: 4-6절의 단계 세기 모형에서 8비트 리플 캐리 가산기의 마지막 자리올림은 17단계에 나온다. 16비트라면 몇 단계에 나오는가?
+  choices:
+  - '33'
+  - '17'
+  - '34'
+  - '32'
   answer: 0
-  explanation: |
-    이 모형에서 마지막 자리올림은 2×n + 1단계다. 자리올림이 칸 하나를 지날 때마다 두 단계씩 늘어나므로 64비트는 2×64 + 1 = 129다.
-    오답 해설: "65"는 비트 수가 늘어도 시간이 같다고 본 것이다. "130"은 두 배에 맞추려다 1을 더 셌다. "4096"은 비트 수의 제곱으로 늘어난다고 본 것이다.
-  source:
-    quote: "이 모형에서는 맨 위 합 비트가 2×n단계, 마지막 자리올림이 2×n + 1단계에 나온다."
+  explanation: '이 모형에서 마지막 자리올림은 2×n + 1단계다. 자리올림이 칸 하나를 지날 때마다 두 단계씩 늘어나므로 16비트는 2×16 + 1 = 33이다. 원고의 `ripple_time(16)`을 실행하면 (32, 33)이다.
 
+    오답 해설: "17"은 비트 수가 늘어도 시간이 같다고 본 것이다. "34"는 8비트의 17을 통째로 두 배 했다. 늘어나는 것은 칸마다 두 단계이고 끝의 1단계는 그대로다. "32"는 맨 위 합 비트가 나오는 2×n단계와 혼동했다.
+
+    '
+  source:
+    quote: 이 모형에서는 맨 위 합 비트가 2×n단계, 마지막 자리올림이 2×n + 1단계에 나온다.
 - id: ch04-i08
   rev: 1
   placement: inline
-  section: '4-7'
+  section: 4-7
   objective: 5
   type: predict
   difficulty: 2
-  prompt: "아래 Python 코드의 출력은?"
-  code: |
-    def mux2(s, a, b):
-        return ((1 - s) & a) | (s & b)
+  prompt: 아래 Python 코드의 출력은?
+  code: "def mux2(s, a, b):\n    return ((1 - s) & a) | (s & b)\n\ndef mux4(s1, s0, d):\n    return mux2(s1, mux2(s0, d[0], d[1]), mux2(s0, d[2], d[3]))\n\nprint([mux4(s1, s0, [0, 0, 0, 1]) for s1 in (0, 1) for s0 in (0, 1)], mux4(1, 0, [0, 0, 1, 0]))\n"
+  choices:
+  - '[0, 0, 0, 1] 0'
+  - '[0, 1, 1, 1] 1'
+  - '[0, 0, 0, 1] 1'
+  - '[1, 0, 0, 0] 1'
+  answer: 2
+  explanation: '선택 비트 s1 s0을 2진수로 읽은 번호의 데이터가 나온다. 첫 리스트는 번호 0, 1, 2, 3의 데이터 그대로 [0, 0, 0, 1]이고, 데이터가 AND의 진리표라서 AND와 같다. 선택 10은 번호 2라 d[2] = 1이다.
 
-    def mux4(s1, s0, d):
-        return mux2(s1, mux2(s0, d[0], d[1]), mux2(s0, d[2], d[3]))
-
-    print([mux4(s1, s0, [0, 0, 0, 1]) for s1 in (0, 1) for s0 in (0, 1)], mux4(1, 0, [0, 0, 1, 0]))
-  choices: ["[0, 0, 0, 1] 1", "[0, 0, 0, 1] 0", "[1, 0, 0, 0] 1", "[0, 1, 1, 1] 1"]
-  answer: 0
-  explanation: |
-    선택 비트 s1 s0을 2진수로 읽은 번호의 데이터가 나온다. 첫 리스트는 번호 0, 1, 2, 3의 데이터 그대로 [0, 0, 0, 1]이고, 데이터가 AND의 진리표라서 AND와 같다. 선택 10은 번호 2라 d[2] = 1이다.
     오답 해설: "0"은 선택 10을 번호 1로 읽었다. "[1, 0, 0, 0]"은 데이터 순서를 뒤집었다. "[0, 1, 1, 1]"은 OR의 진리표다.
-  source:
-    quote: "선택 비트 두 개 `s1 s0`를 2진수로 읽은 번호의 데이터가 나온다."
 
+    '
+  source:
+    quote: 선택 비트 두 개 `s1 s0`를 2진수로 읽은 번호의 데이터가 나온다.
 - id: ch04-e01
   rev: 1
   placement: end
-  section: '4-2'
+  section: 4-2
   objective: 1
   type: blank
   difficulty: 1
-  prompt: "입력이 3개인 게이트의 진리표는 입력 조합마다 한 행이다. 모두 몇 행인가? 정수로 쓴다."
-  answer: ["8"]
-  explanation: |
-    입력 하나가 늘 때마다 조합이 두 배가 되므로 3입력은 2의 3제곱인 8가지다.
-  source:
-    quote: "게이트마다 입력의 모든 조합과 그때의 출력을 적은 표를 **진리표**(truth table)라고 한다."
+  prompt: 입력이 3개인 게이트의 진리표는 입력 조합마다 한 행이다. 모두 몇 행인가? 정수로 쓴다.
+  answer:
+  - '8'
+  explanation: '입력 하나가 늘 때마다 조합이 두 배가 되므로 3입력은 2의 3제곱인 8가지다.
 
+    '
+  source:
+    quote: 게이트마다 입력의 모든 조합과 그때의 출력을 적은 표를 **진리표**(truth table)라고 한다.
 - id: ch04-e02
   rev: 1
   placement: end
-  section: '4-2'
+  section: 4-2
   objective: 1
   type: ox
   difficulty: 1
-  prompt: "조합 회로는 같은 입력이 들어와도 그 전에 들어온 입력에 따라 출력이 달라질 수 있다."
+  prompt: 조합 회로는 같은 입력이 들어와도 그 전에 들어온 입력에 따라 출력이 달라질 수 있다.
   answer: false
-  explanation: |
-    거짓이다. 조합 회로의 출력은 지금 들어온 입력만으로 정해진다. 이전 값을 기억해 출력이 달라지는 회로는 순차 회로다.
-    오답 해설: 참을 고르면 조합 회로와 순차 회로를 섞은 것이다.
-  source:
-    quote: "같은 입력이면 언제나 같은 출력을 낸다."
+  explanation: '거짓이다. 조합 회로의 출력은 지금 들어온 입력만으로 정해진다. 이전 값을 기억해 출력이 달라지는 회로는 순차 회로다.
 
+    오답 해설: 참을 고르면 조합 회로와 순차 회로를 섞은 것이다.
+
+    '
+  source:
+    quote: 같은 입력이면 언제나 같은 출력을 낸다.
 - id: ch04-e03
   rev: 1
   placement: end
-  section: '4-3'
+  section: 4-3
   objective: 2
   type: mcq
   difficulty: 2
-  prompt: "불 대수에서 a + b·c와 모든 입력에서 같은 식은? (·는 AND, +는 OR)"
-  choices: ["(a+b)·(a+c)", "a·b + a·c", "(a·b) + c", "a + b + c"]
-  answer: 0
-  explanation: |
-    불 대수의 둘째 분배 법칙이다. 보통의 수와 달리 OR가 AND에 대해서도 분배된다.
-    오답 해설: a·b + a·c는 a·(b+c)와 같다. (a·b) + c는 a=1, b=0, c=0에서 0이지만 a + b·c는 1이다. a + b + c는 b=1, c=0에서 a + b·c와 다르다.
-  source:
-    quote: "보통의 수에서 a + b×c는 (a+b)×(a+c)와 다르지만 불 대수에서는 같다."
+  prompt: 불 대수에서 a + b·c와 모든 입력에서 같은 식은? (·는 AND, +는 OR)
+  choices:
+  - a·b + a·c
+  - (a+b)·(a+c)
+  - (a·b) + c
+  - a + b + c
+  answer: 1
+  explanation: '불 대수의 둘째 분배 법칙이다. 보통의 수와 달리 OR가 AND에 대해서도 분배되므로 a + b·c = (a+b)·(a+c)다.
 
+    오답 해설: a·b + a·c는 첫째 분배 법칙으로 a·(b+c)와 같은 식이라 a=0, b=1, c=1에서 0이지만 a + b·c는 1이다. (a·b) + c는 a=1, b=0, c=0에서 0이지만 a + b·c는 1이다. a + b + c는 a=0, b=1, c=0에서 1이지만 a + b·c는 0이다.
+
+    '
+  source:
+    quote: 보통의 수에서 a + b×c는 (a+b)×(a+c)와 다르지만 불 대수에서는 같다.
 - id: ch04-e04
   rev: 1
   placement: end
-  section: '4-3'
+  section: 4-3
   objective: 2
   type: predict
   difficulty: 2
-  prompt: "아래 Python 코드의 출력은?"
-  code: |
-    from itertools import product
-
-    def minterms(f, n):
-        return [xs for xs in product((0, 1), repeat=n) if f(*xs)]
-
-    print(minterms(lambda a, b, c: a ^ b ^ c, 3))
+  prompt: 아래 Python 코드의 출력은?
+  code: "from itertools import product\n\ndef minterms(f, n):\n    return [xs for xs in product((0, 1), repeat=n) if f(*xs)]\n\nprint(minterms(lambda a, b, c: a ^ b ^ c, 3))\n"
   choices:
-    - "[(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)]"
-    - "[(1, 1, 1)]"
-    - "[(0, 1, 1), (1, 0, 1), (1, 1, 0)]"
-    - "[(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]"
-  answer: 0
-  explanation: |
-    a ^ b ^ c는 1의 개수가 홀수일 때 1이다. 1이 하나인 세 행과 셋인 (1, 1, 1)이 최소항이 된다. product는 오른쪽 원소부터 바꾸며 차례대로 낸다.
-    오답 해설: "[(1, 1, 1)]"은 AND의 최소항이다. 1이 둘인 행만 고른 보기와 짝수인 행을 고른 보기는 XOR를 잘못 계산했다.
-  source:
-    quote: '출력이 1인 행마다 "그 행에서만 1이 되는 AND 항"을 하나씩 만든다.'
+  - '[(1, 1, 1)]'
+  - '[(0, 0, 0), (0, 1, 1), (1, 0, 1), (1, 1, 0)]'
+  - '[(0, 1, 1), (1, 0, 1), (1, 1, 0)]'
+  - '[(0, 0, 1), (0, 1, 0), (1, 0, 0), (1, 1, 1)]'
+  answer: 3
+  explanation: 'a ^ b ^ c는 1의 개수가 홀수일 때 1이다. 1이 하나인 세 행과 셋인 (1, 1, 1)이 최소항이 된다. product는 오른쪽 원소부터 바꾸며 차례대로 낸다.
 
+    오답 해설: "[(1, 1, 1)]"은 AND의 최소항이다. 1이 둘인 행만 고른 보기와 짝수인 행을 고른 보기는 XOR를 잘못 계산했다.
+
+    '
+  source:
+    quote: 출력이 1인 행마다 "그 행에서만 1이 되는 AND 항"을 하나씩 만든다.
 - id: ch04-e05
   rev: 1
   placement: end
-  section: '4-4'
+  section: 4-4
   objective: 3
   type: mcq
   difficulty: 1
-  prompt: "NAND 게이트의 두 입력을 하나로 묶어 같은 신호 a를 넣었다. 출력은?"
-  choices: ["¬a", "a", "항상 1", "항상 0"]
+  prompt: NAND 게이트의 두 입력을 하나로 묶어 같은 신호 a를 넣었다. 출력은?
+  choices:
+  - ¬a
+  - 항상 1
+  - a
+  - 항상 0
   answer: 0
-  explanation: |
-    NAND(a, a)는 ¬(a·a)이고, 멱등 법칙으로 a·a = a이므로 ¬a다. 이것이 NAND로 만든 NOT이다.
-    오답 해설: "a"는 AND(a, a)의 결과다. a가 0과 1일 때 출력이 각각 1과 0으로 달라지므로 항상 같은 값이 아니다.
-  source:
-    quote: "NAND의 두 입력에 같은 값을 넣으면 NOT이 된다."
+  explanation: 'NAND(a, a)는 ¬(a·a)이고, 멱등 법칙으로 a·a = a이므로 ¬a다. 이것이 NAND로 만든 NOT이다.
 
+    오답 해설: "a"는 AND(a, a)의 결과다. a가 0과 1일 때 출력이 각각 1과 0으로 달라지므로 항상 같은 값이 아니다.
+
+    '
+  source:
+    quote: NAND의 두 입력에 같은 값을 넣으면 NOT이 된다.
 - id: ch04-e06
   rev: 1
   placement: end
-  section: '4-4'
+  section: 4-4
   objective: 3
   type: ox
   difficulty: 2
-  prompt: "NOR 게이트만으로는 NOT을 만들 수 없으므로 NOR는 범용 게이트가 아니다."
+  prompt: NOR 게이트만으로는 NOT을 만들 수 없으므로 NOR는 범용 게이트가 아니다.
   answer: false
-  explanation: |
-    거짓이다. NOR(a, a) = ¬(a+a) = ¬a라서 NOT을 만들 수 있다. NOT과 드모르간 법칙으로 AND와 OR도 만들 수 있으므로 NOR도 NAND처럼 범용 게이트다.
-    오답 해설: 참을 고르면 NAND에만 두 입력을 묶는 방법이 통한다고 본 것이다.
-  source:
-    quote: "NOR도 같은 성질을 가진다."
+  explanation: '거짓이다. 원고는 NAND가 범용 게이트라고 설명한 뒤 "NOR도 같은 성질을 가진다"고 적는다. NAND처럼 두 입력을 묶으면 NOR(a, a) = ¬(a+a) = ¬a라서 NOT도 만들 수 있다.
 
+    오답 해설: 참을 고르면 두 입력을 묶어 NOT을 만드는 방법이 NAND에만 통한다고 본 것이다.
+
+    '
+  source:
+    quote: NOR도 같은 성질을 가진다.
 - id: ch04-e07
   rev: 1
   placement: end
-  section: '4-6'
+  section: 4-6
   objective: 4
   type: predict
   difficulty: 3
-  prompt: "아래 Python 코드의 출력은?"
-  code: |
-    def full_adder(a, b, c):
-        s1 = a ^ b
-        return s1 ^ c, (a & b) | (s1 & c)
+  prompt: 아래 Python 코드의 출력은?
+  code: "def full_adder(a, b, c):\n    s1 = a ^ b\n    return s1 ^ c, (a & b) | (s1 & c)\n\ndef add(x, y, width=4):\n    out, c = 0, 0\n    for i in range(width):\n        s, c = full_adder((x >> i) & 1, (y >> i) & 1, c)\n        out |= s << i\n    return out, c\n\nprint(add(9, 9), add(7, 8))\n"
+  choices:
+  - (18, 0) (15, 0)
+  - (2, 1) (15, 0)
+  - (2, 1) (15, 1)
+  - (2, 0) (15, 0)
+  answer: 1
+  explanation: '9 + 9 = 18은 4비트에 담기지 않아 합 비트는 18 % 16 = 2, 마지막 자리올림은 1이다. 7 + 8 = 15는 4비트에 담겨 자리올림이 0이다.
 
-    def add(x, y, width=4):
-        out, c = 0, 0
-        for i in range(width):
-            s, c = full_adder((x >> i) & 1, (y >> i) & 1, c)
-            out |= s << i
-        return out, c
-
-    print(add(9, 9), add(7, 8))
-  choices: ["(2, 1) (15, 0)", "(18, 0) (15, 0)", "(2, 0) (15, 0)", "(2, 1) (15, 1)"]
-  answer: 0
-  explanation: |
-    9 + 9 = 18은 4비트에 담기지 않아 합 비트는 18 % 16 = 2, 마지막 자리올림은 1이다. 7 + 8 = 15는 4비트에 담겨 자리올림이 0이다.
     오답 해설: "18"은 4비트 칸을 넘는 값이다. "(2, 0)"은 넘친 1을 놓쳤다. "(15, 1)"은 넘치지 않은 덧셈에 자리올림을 붙였다.
-  source:
-    quote: "둘째 줄은 4비트의 모든 조합 256가지에서 결과가 `(a + b) % 16`과 같다는 확인이다."
 
+    '
+  source:
+    quote: 둘째 줄은 4비트의 모든 조합 256가지에서 결과가 `(a + b) % 16`과 같다는 확인이다.
 - id: ch04-e08
   rev: 1
   placement: end
-  section: '4-6'
+  section: 4-6
   objective: 4
   type: mcq
   difficulty: 2
-  prompt: "4-6절의 `add_sub`에 `sub=1`을 주어 뺄셈을 할 때 회로에서 달라지는 두 가지는?"
+  prompt: 4-6절의 4비트 `add_sub(6, 2, 1)`로 6 − 2를 계산한다. 가산기에 들어가는 두 번째 입력 `b_in`(높은 자리부터)과 첫 칸의 자리올림 입력은?
   choices:
-    - "b의 비트를 XOR로 뒤집고, 첫 칸의 자리올림 입력에 1을 넣는다"
-    - "a와 b의 자리를 바꾸고, 마지막 자리올림을 버린다"
-    - "모든 합 비트를 NOT으로 뒤집는다"
-    - "자리올림이 왼쪽에서 오른쪽으로 흐르게 바꾼다"
+  - b_in은 1101(13), 첫 칸 자리올림 입력은 1
+  - b_in은 1110(14), 첫 칸 자리올림 입력은 0
+  - b_in은 0010(2), 첫 칸 자리올림 입력은 1
+  - b_in은 1101(13), 첫 칸 자리올림 입력은 0
   answer: 0
-  explanation: |
-    a − b = a + ¬b + 1이다. XOR에 1을 주면 b의 비트가 뒤집히고, 첫 칸의 자리올림 입력 1이 +1을 맡는다. 가산기 자체는 그대로다.
-    오답 해설: 자리를 바꾸면 b − a가 된다. 합 비트를 뒤집는 것은 −(a+b)−1이다. 자리올림의 방향은 늘 낮은 자리에서 높은 자리다.
-  source:
-    quote: "b의 비트마다 XOR를 하나씩 붙이고, 첫 칸의 자리올림 입력에 1을 넣는다."
+  explanation: '`sub=1`이면 b의 비트마다 XOR에 1이 들어가 0010이 1101(13)로 뒤집히고, 첫 칸의 자리올림 입력 `cin`도 1이 된다. 6 + 13 + 1 = 20이라 4비트 결과는 4다. 원고 코드로 실행하면 `add_sub(6, 2, 1)`은 (4, 1, 0)이다.
 
+    오답 해설: "1110(14), 자리올림 입력 0"은 −2를 미리 다 만들어 b에 넣는다고 본 것이다. 회로는 +1을 b가 아니라 첫 칸의 자리올림 입력으로 더한다. "0010(2), 자리올림 입력 1"은 XOR가 b를 뒤집는다는 점을 놓쳤다. "1101(13), 자리올림 입력 0"은 +1을 빠뜨려 6 + 13 = 19, 곧 3이 나온다.
+
+    '
+  source:
+    quote: b의 비트마다 XOR를 하나씩 붙이고, 첫 칸의 자리올림 입력에 1을 넣는다.
 - id: ch04-e09
   rev: 1
   placement: end
-  section: '4-6'
+  section: 4-6
   objective: 4
   type: ox
   difficulty: 2
-  prompt: "4비트 가산기에서 맨 위 칸으로 들어간 자리올림과 맨 위 칸에서 나온 자리올림이 서로 다르면 2의 보수 오버플로다."
+  prompt: 4비트 `add_sub(7, 1, 0)`에서는 맨 위 칸에서 나오는 자리올림이 0인데도 오버플로 표시가 1이다.
   answer: true
-  explanation: |
-    참이다. 이 장의 회로는 두 자리올림의 XOR로 오버플로를 판정했고, 2장의 부호 규칙과 256가지 입력 모두에서 같은 결과를 냈다.
-    오답 해설: 거짓을 고르면 마지막 자리올림 하나만으로 판정한다고 본 것이다. 마지막 자리올림은 부호 없는 해석의 넘침이다.
-  source:
-    quote: "두 규칙이 256가지 모두에서 같다."
+  explanation: '참이다. 0111 + 0001에서 칸마다 자리올림은 1, 1, 1, 0이다. 맨 위 칸으로 들어간 자리올림은 1이고 나온 자리올림은 0이라 둘의 XOR가 1이다. 7 + 1 = 8은 4비트 2의 보수 범위(-8~7)를 넘는다.
 
+    오답 해설: 거짓을 고르면 마지막 자리올림 하나만으로 오버플로를 판정한다고 본 것이다. 마지막 자리올림은 부호 없는 해석의 넘침을 알려 준다.
+
+    '
+  source:
+    quote: 7 + 1은 8인데 4비트 2의 보수로는 -8이라 오버플로가 1이다.
 - id: ch04-e10
   rev: 1
   placement: end
-  section: '4-7'
+  section: 4-7
   objective: 5
   type: mcq
   difficulty: 1
-  prompt: "2비트 디코더에 번호 `11`을 넣었다. 출력 `[y0, y1, y2, y3]`은?"
-  choices: ["[0, 0, 0, 1]", "[1, 0, 0, 0]", "[1, 1, 0, 0]", "[0, 0, 1, 1]"]
-  answer: 0
-  explanation: |
-    11은 3번이므로 3번 출력만 1이다. 디코더의 출력은 하나만 켜진다.
-    오답 해설: "[1, 0, 0, 0]"은 0번이 켜진 경우다. 나머지 두 보기는 출력이 둘 켜져 디코더의 동작이 아니다.
-  source:
-    quote: "2비트 번호를 받아 출력 넷 중 그 번호의 출력 하나만 1로 만드는 회로를 **디코더**(decoder)라고 한다."
+  prompt: 2비트 디코더에 번호 `11`을 넣었다. 출력 `[y0, y1, y2, y3]`은?
+  choices:
+  - '[1, 1, 0, 0]'
+  - '[1, 0, 0, 0]'
+  - '[0, 0, 1, 1]'
+  - '[0, 0, 0, 1]'
+  answer: 3
+  explanation: '11은 3번이므로 3번 출력만 1이다. 디코더의 출력은 하나만 켜진다.
 
+    오답 해설: "[1, 0, 0, 0]"은 0번이 켜진 경우다. 나머지 두 보기는 출력이 둘 켜져 디코더의 동작이 아니다.
+
+    '
+  source:
+    quote: 2비트 번호를 받아 출력 넷 중 그 번호의 출력 하나만 1로 만드는 회로를 **디코더**(decoder)라고 한다.
 - id: ch04-e11
   rev: 1
   placement: end
-  section: '4-7'
+  section: 4-7
   objective: 5
   type: blank
   difficulty: 2
-  prompt: "선택 비트 s가 0이면 a를, 1이면 b를 내는 멀티플렉서의 식 `¬s·a + ____`에서 빈칸을 쓴다. AND는 ·로 쓴다."
-  answer: ["s·b", "b·s", "sb", "s b"]
-  explanation: |
-    s가 1일 때만 b가 살아남아야 하므로 s·b다. s가 0이면 이 항이 0이 되고 앞 항 ¬s·a만 남는다.
+  prompt: 4-7절의 `mux4(a, b, d)`에서 데이터 칸에 `d = [1, 1, 1, 0]`을 넣으면 선택 비트 a, b에 대해 어떤 게이트와 같아지는가? 게이트 이름을 영문 대문자로 쓴다.
+  answer:
+  - NAND
+  explanation: '선택 비트 a b를 2진수로 읽은 번호의 데이터가 나온다. 번호 0, 1, 2는 1이고 a = b = 1인 번호 3만 0이므로 NAND의 진리표다. 멀티플렉서는 데이터 칸에 넣은 진리표 출력 열을 그대로 꺼낸다.
+
+    '
   source:
-    quote: "식은 ¬s·a + s·b다."
+    quote: 멀티플렉서는 진리표를 그대로 들고 있다가 입력에 맞는 칸을 꺼내는 회로이기도 하다.

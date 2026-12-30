@@ -1,254 +1,329 @@
 - id: ch07-i01
   rev: 1
   placement: inline
-  section: '7-2'
+  section: 7-2
   objective: 1
   type: mcq
-  prompt: "`jump_only` 프로그램에서 두 번째 호출(6번지 `JMP 40`)로 들어간 서브루틴이 44번지의 `JMP 4`를 실행했다. 바로 다음에 실행되는 명령은?"
-  choices: ["4번지의 LOADI 2", "8번지의 HALT", "0번지의 LOADI 1", "42번지의 OUT"]
+  prompt: '`jump_only` 프로그램에서 두 번째 호출(6번지 `JMP 40`)로 들어간 서브루틴이 44번지의 `JMP 4`를 실행했다. 바로 다음에 실행되는 명령은?'
+  choices:
+  - 4번지의 LOADI 2
+  - 0번지의 LOADI 1
+  - 42번지의 OUT
+  - 8번지의 HALT
   answer: 0
-  explanation: |
-    JMP의 목적지는 명령에 박힌 4 하나뿐이라, 어디서 불렀든 4번지로 간다. 그래서 LOADI 2와 JMP 40을 되풀이한다.
+  explanation: 'JMP의 목적지는 명령에 박힌 4 하나뿐이라, 어디서 불렀든 4번지로 간다. 그래서 LOADI 2와 JMP 40을 되풀이한다.
+
     오답 해설: 8번지로 가려면 부른 곳(6번지)의 다음 주소를 기억해야 하는데 JMP는 기억하지 않는다. 0번지나 42번지로 가는 명령은 없다.
+
+    '
   source:
-    quote: "두 번째 호출도 4번지로 돌아가 `LOADI 2`와 `JMP 40`을 끝없이 되풀이한다."
+    quote: 두 번째 호출도 4번지로 돌아가 `LOADI 2`와 `JMP 40`을 끝없이 되풀이한다.
 - id: ch07-i02
   rev: 1
   placement: inline
-  section: '7-3'
+  section: 7-3
   objective: 1
   type: mcq
-  prompt: "`with_call` 프로그램에서 6번지의 `CALL 40`을 실행한 직후 스택 맨 위의 값은?"
-  choices: ["8", "6", "40", "4"]
-  answer: 0
-  explanation: |
-    CALL은 페치가 끝난 뒤의 PC, 곧 다음 명령 주소 6 + 2 = 8을 넣는다. 그래서 RET이 8번지로 돌아간다.
+  prompt: '`with_call` 프로그램에서 6번지의 `CALL 40`을 실행한 직후 스택 맨 위의 값은?'
+  choices:
+  - '6'
+  - '4'
+  - '8'
+  - '40'
+  answer: 2
+  explanation: 'CALL은 페치가 끝난 뒤의 PC, 곧 다음 명령 주소 6 + 2 = 8을 넣는다. 그래서 RET이 8번지로 돌아간다.
+
     오답 해설: 6은 CALL 명령 자신의 주소다. 40은 목적지이고 PC에 들어간다. 4는 첫 번째 호출의 반환 주소로, 이미 RET이 꺼냈다.
+
+    '
   source:
-    quote: "같은 `RET`이 한 번은 4번지로, 한 번은 8번지로 돌아갔다."
+    quote: 같은 `RET`이 한 번은 4번지로, 한 번은 8번지로 돌아갔다.
 - id: ch07-i03
   rev: 1
   placement: inline
-  section: '7-4'
+  section: 7-4
   objective: 2
   type: blank
-  prompt: "`recursive` 프로그램을 n = 5로 실행하면 스택이 가장 깊을 때 몇 칸인가? 정수로 쓴다."
-  answer: ["11"]
-  explanation: "f(5)부터 f(1)까지 다섯 호출이 반환 주소와 지킨 n을 두 칸씩 쌓아 10칸, f(0)이 반환 주소 한 칸을 더해 11칸이다."
+  prompt: '`recursive` 프로그램을 n = 5로 실행하면 스택이 가장 깊을 때 몇 칸인가? 정수로 쓴다.'
+  answer:
+  - '11'
+  explanation: f(5)부터 f(1)까지 다섯 호출이 반환 주소와 지킨 n을 두 칸씩 쌓아 10칸, f(0)이 반환 주소 한 칸을 더해 11칸이다.
   source:
-    quote: "그래서 가장 깊을 때 7칸이다."
+    quote: 그래서 가장 깊을 때 7칸이다.
 - id: ch07-i04
   rev: 1
   placement: inline
-  section: '7-4'
+  section: 7-4
   objective: 2
   type: ox
-  prompt: "재귀 서브루틴 f에서 44번지의 `PUSH`와 50번지의 `POP`을 빼도, 안쪽 호출에서 돌아온 뒤 누산기에는 그 단계의 n이 남아 있다."
+  prompt: 재귀 서브루틴 f에서 44번지의 `PUSH`와 50번지의 `POP`을 빼도, 안쪽 호출에서 돌아온 뒤 누산기에는 그 단계의 n이 남아 있다.
   answer: false
-  explanation: |
-    안쪽 호출들이 같은 누산기에서 1씩 빼므로 돌아오면 누산기는 0이다. 바깥 단계의 n은 스택에 지켜 두어야 되찾을 수 있다.
+  explanation: '안쪽 호출들이 같은 누산기에서 1씩 빼므로 돌아오면 누산기는 0이다. 바깥 단계의 n은 스택에 지켜 두어야 되찾을 수 있다.
+
     오답 해설: 참으로 보면 호출마다 누산기가 따로 있다고 본 것이다. 가상 CPU의 누산기는 하나뿐이다.
+
+    '
   source:
-    quote: "`PUSH`가 없으면 안쪽 호출이 누산기를 0까지 줄여 버려 돌아온 뒤 n을 알 수 없다."
+    quote: '`PUSH`가 없으면 안쪽 호출이 누산기를 0까지 줄여 버려 돌아온 뒤 n을 알 수 없다.'
 - id: ch07-i05
   rev: 1
   placement: inline
-  section: '7-5'
+  section: 7-5
   objective: 3
   type: mcq
-  prompt: "x86-64 Linux에서 `long f(long x, long y)`를 부른다. 호출 규약에 따라 y는 어디로 전달되나?"
-  choices: ["%rsi", "%rdi", "%rax", "%rdx"]
-  answer: 0
-  explanation: |
-    정수 인수는 왼쪽부터 %rdi, %rsi, %rdx … 순서다. x가 %rdi, y가 %rsi다. add3에서 b가 %rsi로 들어온 것과 같다.
+  prompt: x86-64 Linux에서 `long f(long x, long y)`를 부른다. 호출 규약에 따라 y는 어디로 전달되나?
+  choices:
+  - '%rax'
+  - '%rdi'
+  - '%rsi'
+  - '%rdx'
+  answer: 2
+  explanation: '정수 인수는 왼쪽부터 %rdi, %rsi, %rdx … 순서다. x가 %rdi, y가 %rsi다. add3에서 b가 %rsi로 들어온 것과 같다.
+
     오답 해설: %rdi는 첫 인수다. %rax는 반환값 레지스터다. %rdx는 세 번째 인수다.
+
+    '
   source:
-    quote: "정수 인수를 왼쪽부터 `%rdi`, `%rsi`, `%rdx`, `%rcx`, `%r8`, `%r9` 순서로 넣고"
+    quote: 정수 인수를 왼쪽부터 `%rdi`, `%rsi`, `%rdx`, `%rcx`, `%r8`, `%r9` 순서로 넣고
 - id: ch07-i06
   rev: 1
   placement: inline
-  section: '7-5'
+  section: 7-5
   objective: 3
   type: mcq
-  prompt: "`add3`에는 `subq …, %rsp`가 없는데 `main`에는 `subq $16, %rsp`가 있다. 가장 알맞은 이유는?"
-  choices: ["add3는 다른 함수를 부르지 않아 레드 존을 쓸 수 있지만, main은 call이 반환 주소를 스택에 넣기 때문이다", "add3에는 지역 변수가 없기 때문이다", "main만 인수를 받기 때문이다", "-O0에서는 프로그램의 첫 함수만 프레임을 만들기 때문이다"]
-  answer: 0
-  explanation: |
-    %rsp 아래 128바이트(레드 존)는 다른 함수를 부르지 않는 함수가 쓸 수 있다. main은 add3와 printf를 부르므로 call이 그 자리에 반환 주소를 쓰게 된다. 그래서 %rsp를 내려 자기 칸을 따로 마련한다.
-    오답 해설: add3에도 지역 변수 s가 -8(%rbp)에 있다. main(void)는 인수를 받지 않는다. add3는 main보다 먼저 나오지만 프레임 기준점(%rbp)을 만든다.
+  prompt: '`add3`에는 `subq …, %rsp`가 없는데 `main`에는 `subq $16, %rsp`가 있다. 가장 알맞은 이유는?'
+  choices:
+  - -O0에서는 가장 먼저 실행되는 main만 프레임을 만들고, 나머지 함수는 레지스터만 쓰기 때문이다
+  - main은 인수 argc와 argv를 받으므로, 그 값을 둘 자리를 %rsp를 내려 따로 마련하기 때문이다
+  - add3에는 지역 변수가 없어 스택에 둘 값이 없지만, main에는 지역 변수가 있기 때문이다
+  - add3는 다른 함수를 부르지 않아 레드 존을 쓰지만, main은 call이 그 자리에 반환 주소를 쓰기 때문이다
+  answer: 3
+  explanation: '%rsp 아래 128바이트(레드 존)는 다른 함수를 부르지 않는 함수가 %rsp를 내리지 않고 쓸 수 있다. main은 add3와 printf를 부르므로 call이 그 자리에 반환 주소를 쓰게 된다. 그래서 %rsp를 내려 자기 칸을 따로 마련한다.
+
+    오답 해설: ''main만 프레임을 만든다''는 틀렸다. add3도 `pushq %rbp`와 `movq %rsp, %rbp`로 프레임 기준점을 만든다. ''argc와 argv를 받는다''는 틀렸다. 이 main은 `main(void)`라 인수를 받지 않는다. ''add3에는 지역 변수가 없다''는 틀렸다. add3의 지역 변수 s가 -8(%rbp)에 있다.
+
+    '
   source:
-    quote: "`add3`를 부르면 `call`이 반환 주소를 스택에 넣으므로 레드 존을 쓸 수 없기 때문이다."
+    quote: '`add3`를 부르면 `call`이 반환 주소를 스택에 넣으므로 레드 존을 쓸 수 없기 때문이다.'
 - id: ch07-i07
   rev: 1
   placement: inline
-  section: '7-6'
+  section: 7-6
   objective: 3
   type: ox
-  prompt: "C 소스에서 재귀로 쓴 함수는 컴파일한 기계어에서도 늘 자기 자신을 `call`한다."
+  prompt: 7-6절의 `fact`를 `-O2`로 컴파일한 기계어로 `fact(n)`을 계산하면, n이 커질수록 `fact`가 스택에 쌓는 프레임 수도 n만큼 늘어난다.
   answer: false
-  explanation: |
-    -O2로 컴파일한 fact에는 call이 없고, 재귀가 .L2로 돌아가는 반복문으로 바뀌었다. 최적화 수준과 함수 모양에 따라 달라진다.
-    오답 해설: 참으로 보면 -O0 출력만 보고 일반화한 것이다.
+  explanation: '거짓이다. `-O2`의 `fact`에는 `call`이 없고 재귀가 `.L2`로 돌아가는 반복문으로 바뀌었으며 프레임도 만들지 않는다. 그래서 n이 커져도 반복 횟수만 늘고 쌓이는 프레임은 늘지 않는다.
+
+    오답 해설: 참을 고르면 `-O0` 출력처럼 C 소스의 재귀가 기계어에서도 늘 자기 자신을 `call`한다고 본 것이다. 깊이만큼 프레임이 쌓이는 것은 최적화가 꺼진 코드나 반복으로 바꾸지 못한 재귀다.
+
+    '
   source:
-    quote: "C 소스가 재귀라고 해서 기계어도 늘 재귀인 것은 아니다."
+    quote: 컴파일러가 재귀를 `.L2`로 돌아가는 반복문으로 바꿨고 프레임도 만들지 않는다.
 - id: ch07-i08
   rev: 1
   placement: inline
-  section: '7-7'
+  section: 7-7
   objective: 4
   type: mcq
-  prompt: "GCC의 `-fstack-protector`가 넣는 보호 값이 하는 일로 알맞은 것은?"
-  choices: ["넘침을 막지는 못하고, 함수가 돌아가기 전에 보호 값이 바뀌었는지 검사해 프로그램을 끝낸다", "버퍼에 쓰는 바이트 수를 세어 넘치기 직전에 복사를 멈춘다", "반환 주소 칸을 쓸 수 없게 만든다", "입력을 snprintf처럼 버퍼 크기로 잘라 낸다"]
-  answer: 0
-  explanation: |
-    보호 값은 함수에 들어갈 때 정하고 끝날 때 검사한다. 넘침은 이미 일어난 뒤이므로 막는 것이 아니라 ret 전에 알아채는 것이다.
-    오답 해설: 복사를 멈추거나 잘라 내는 것은 경계 검사(snprintf 같은 함수)의 일이다. 반환 주소 칸을 쓰지 못하게 하는 기능은 이 장의 보호 값 설명에 없다.
+  prompt: GCC의 `-fstack-protector`가 넣는 보호 값이 하는 일로 알맞은 것은?
+  choices:
+  - 버퍼에 쓰는 바이트 수를 세다가 버퍼 크기에 이르면 그 자리에서 복사를 멈춰 넘침을 막는다
+  - 버퍼가 넘쳐도 쓰기는 그대로 일어나고, ret 직전에 보호 값이 바뀐 것을 보고 프로그램을 끝낸다
+  - 반환 주소 칸을 쓸 수 없는 칸으로 바꿔, 넘친 바이트가 반환 주소에 들어가지 못하게 한다
+  - 입력을 받을 때 snprintf처럼 버퍼 크기에 맞게 잘라 내서 넘칠 일이 없게 한다
+  answer: 1
+  explanation: '보호 값은 함수에 들어갈 때 정하고 끝날 때 검사한다. 넘침은 이미 일어난 뒤이므로 막는 것이 아니라 ret 전에 알아채고 프로그램을 끝낸다.
+
+    오답 해설: ''복사를 멈춰 넘침을 막는다''와 ''snprintf처럼 잘라 낸다''는 경계 검사의 일이다. 보호 값은 쓰기를 멈추지 않는다. ''반환 주소 칸을 쓸 수 없게 한다''는 이 장의 보호 값 설명에 없다. 보호 값은 칸을 막는 것이 아니라 바뀌었는지 검사한다.
+
+    '
   source:
-    quote: "보호 값은 넘침을 막지는 못하고, 넘친 뒤 `ret`을 하기 전에 알아챈다."
+    quote: 보호 값은 넘침을 막지는 못하고, 넘친 뒤 `ret`을 하기 전에 알아챈다.
 - id: ch07-e01
   rev: 1
   placement: end
-  section: '7-3'
+  section: 7-3
   objective: 1
   type: mcq
-  prompt: "반환 주소를 스택 대신 메모리의 고정된 한 칸에 적기로 했다. 어떤 경우에 프로그램이 틀리게 돌아가나?"
-  choices: ["서브루틴이 또 다른 서브루틴을 부를 때", "서브루틴을 한 곳에서 한 번만 부를 때", "서브루틴이 누산기를 쓰지 않을 때", "서브루틴이 OUT을 쓸 때"]
-  answer: 0
-  explanation: |
-    안쪽 호출이 같은 칸에 자기 반환 주소를 적으면 바깥 호출의 반환 주소가 사라진다. 나중에 적은 것을 먼저 꺼내는 스택이 필요한 이유다.
-    오답 해설: 한 번만 부르면 칸 하나로 충분하다. 누산기나 OUT은 반환 주소를 적는 칸과 관계가 없다.
+  prompt: 반환 주소를 스택 대신 메모리의 고정된 한 칸에 적는다고 하자. main이 서브루틴 A를 부르고, A가 서브루틴 B를 부른다. B가 돌아온 뒤 A가 돌아가는 명령을 실행하면 어디로 가는가?
+  choices:
+  - main 안, A를 부른 바로 다음 자리
+  - A 안, B를 부른 바로 다음 자리
+  - B의 첫 명령, 곧 A가 B를 부를 때 간 곳
+  - 메모리 0번지, 곧 프로그램이 처음 시작한 곳
+  answer: 1
+  explanation: 'A가 B를 부를 때 그 고정된 칸에 B의 반환 주소(A 안, B를 부른 다음 자리)를 적으면서 main으로 돌아갈 주소가 지워진다. B는 맞게 A로 돌아오지만, A가 돌아갈 때 읽는 칸에도 같은 주소가 있어 A 안으로 다시 간다. 그래서 나중에 적은 것을 먼저 꺼내는 스택이 필요하다.
+
+    오답 해설: ''main 안, A를 부른 다음 자리''는 원래 가야 할 곳이지만 그 주소는 이미 덮어써졌다. ''B의 첫 명령''은 부를 때의 목적지와 돌아갈 주소를 혼동했다. ''0번지''는 칸이 비었다고 본 것이다. 칸에는 B를 부를 때 적은 주소가 남아 있다.
+
+    '
   source:
-    quote: "서브루틴이 또 다른 서브루틴을 부르면 첫 반환 주소가 덮어써진다."
+    quote: 서브루틴이 또 다른 서브루틴을 부르면 첫 반환 주소가 덮어써진다.
 - id: ch07-e02
   rev: 1
   placement: end
-  section: '7-3'
+  section: 7-3
   objective: 1
   type: predict
-  prompt: "리스트로 호출 스택을 흉내 낸다. 출력은?"
-  code: |
-    stack, log = [], []
-    def call(r):
-        stack.append(r)
-        log.append(len(stack))
-    def ret():
-        return stack.pop()
-    call(4); call(50); ret(); call(50); ret(); ret()
-    print(max(log), stack)
-  choices: ["2 []", "3 []", "2 [4]", "1 []"]
+  prompt: 리스트로 호출 스택을 흉내 낸다. 출력은?
+  code: "stack, log = [], []\ndef call(r):\n    stack.append(r)\n    log.append(len(stack))\ndef ret():\n    return stack.pop()\ncall(4); call(50); ret(); call(50); ret(); ret()\nprint(max(log), stack)\n"
+  choices:
+  - 2 []
+  - 1 []
+  - 2 [4]
+  - 3 []
   answer: 0
-  explanation: |
-    첫 call(4) 뒤 깊이 1, call(50) 뒤 2, ret으로 1, 다시 call(50)으로 2, ret 두 번으로 비었다. 가장 깊을 때 2이고 스택은 빈 리스트다.
+  explanation: '첫 call(4) 뒤 깊이 1, call(50) 뒤 2, ret으로 1, 다시 call(50)으로 2, ret 두 번으로 비었다. 가장 깊을 때 2이고 스택은 빈 리스트다.
+
     오답 해설: 3은 ret을 하지 않고 계속 쌓은 경우다. [4]는 마지막 ret을 빠뜨린 것이다. 1은 안쪽 호출을 세지 않은 것이다.
+
+    '
   source:
-    quote: "나중에 적은 것을 먼저 꺼내야 하므로 **스택**(stack)이 알맞다."
+    quote: 나중에 적은 것을 먼저 꺼내야 하므로 **스택**(stack)이 알맞다.
 - id: ch07-e03
   rev: 1
   placement: end
-  section: '7-7'
+  section: 7-7
   objective: 4
   type: predict
-  prompt: "7-7절 모형처럼 24바이트 프레임의 16~23번 바이트에 반환 주소를 리틀 엔디언으로 담고, 경계 검사 없이 18바이트를 앞에서부터 쓴다. 출력은?"
-  code: |
-    frame = bytearray(24)
+  prompt: 7-7절 모형처럼 24바이트 프레임의 16~23번 바이트에 반환 주소를 리틀 엔디언으로 담고, 경계 검사 없이 18바이트를 앞에서부터 쓴다. 출력은?
+  code: 'frame = bytearray(24)
+
     frame[16:24] = (0x401136).to_bytes(8, "little")
+
     data = b"A" * 16 + b"\x00\x20"
+
     frame[:len(data)] = data
+
     print(hex(int.from_bytes(frame[16:24], "little")))
-  choices: ["0x402000", "0x401136", "0x2000", "0x200040"]
-  answer: 0
-  explanation: |
-    16번과 17번 바이트가 0x00, 0x20으로 바뀐다. 리틀 엔디언이라 가장 낮은 바이트가 먼저이므로 원래 36 11 40이 00 20 40이 되어 0x402000이다.
+
+    '
+  choices:
+  - '0x200040'
+  - '0x401136'
+  - '0x2000'
+  - '0x402000'
+  answer: 3
+  explanation: '16번과 17번 바이트가 0x00, 0x20으로 바뀐다. 리틀 엔디언이라 가장 낮은 바이트가 먼저이므로 원래 36 11 40이 00 20 40이 되어 0x402000이다.
+
     오답 해설: 0x401136은 덮어쓰지 않았다고 본 것이다. 0x2000은 위쪽 바이트 0x40까지 지워졌다고 본 것이다. 0x200040은 바이트 순서를 거꾸로 읽은 것이다.
+
+    '
   source:
-    quote: "19바이트 입력은 `buf` 8바이트와 저장한 `%rbp` 8바이트를 지나 반환 주소의 아래 바이트 셋을 덮었다."
+    quote: 19바이트 입력은 `buf` 8바이트와 저장한 `%rbp` 8바이트를 지나 반환 주소의 아래 바이트 셋을 덮었다.
 - id: ch07-e04
   rev: 1
   placement: end
-  section: '7-4'
+  section: 7-4
   objective: 2
   type: blank
-  prompt: "`StackCPU(recursive, stack_limit=230)`으로 바꾸면 스택은 230~255번지 26칸이다. 넘치지 않고 끝까지 실행할 수 있는 가장 큰 n은? 정수로 쓴다."
-  answer: ["12"]
-  explanation: "깊이 n일 때 2n + 1칸이 필요하다. 2 × 12 + 1 = 25칸은 들어가고, n = 13이면 27칸이 필요해 넘친다."
+  prompt: '`StackCPU(recursive, stack_limit=230)`으로 바꾸면 스택은 230~255번지 26칸이다. 넘치지 않고 끝까지 실행할 수 있는 가장 큰 n은? 정수로 쓴다.'
+  answer:
+  - '12'
+  explanation: 깊이 n일 때 2n + 1칸이 필요하다. 2 × 12 + 1 = 25칸은 들어가고, n = 13이면 27칸이 필요해 넘친다.
   source:
-    quote: "n이 27이면 2 × 27 + 1 = 55칸으로 끝난다."
+    quote: n이 27이면 2 × 27 + 1 = 55칸으로 끝난다.
 - id: ch07-e05
   rev: 1
   placement: end
-  section: '7-5'
+  section: 7-5
   objective: 3
   type: ox
-  prompt: "psABI에 따르면 다른 함수를 부르지 않는 함수는 `%rsp`를 내리지 않고도 `%rsp` 아래 128바이트를 자기 프레임으로 쓸 수 있다."
+  prompt: psABI에 따르면 다른 함수를 부르지 않는 함수는 `%rsp`를 내리지 않고도 `%rsp` 아래 128바이트를 자기 프레임으로 쓸 수 있다.
   answer: true
-  explanation: |
-    이 영역이 레드 존이다. 신호·인터럽트 처리기가 건드리지 않으므로 다른 함수를 부르지 않는 add3가 -40(%rbp)까지 썼다.
+  explanation: '이 영역이 레드 존이다. 신호·인터럽트 처리기가 건드리지 않으므로 다른 함수를 부르지 않는 add3가 -40(%rbp)까지 썼다.
+
     오답 해설: 거짓으로 보면 지역 변수를 쓰려면 늘 subq로 %rsp를 내려야 한다고 본 것이다.
+
+    '
   source:
-    quote: "다른 함수를 부르지 않는 함수는 이 영역을 프레임 전체로 쓸 수 있다고 적는다."
+    quote: 다른 함수를 부르지 않는 함수는 이 영역을 프레임 전체로 쓸 수 있다고 적는다.
 - id: ch07-e06
   rev: 1
   placement: end
-  section: '7-5'
+  section: 7-5
   objective: 3
   type: mcq
-  prompt: "x86-64 함수가 프롤로그 `pushq %rbp` / `movq %rsp, %rbp`를 마친 직후, `8(%rbp)`에는 무엇이 있나?"
-  choices: ["call이 넣은 반환 주소", "호출자의 %rbp", "첫 번째 인수", "첫 번째 지역 변수"]
-  answer: 0
-  explanation: |
-    call이 반환 주소를 넣고, pushq %rbp가 그 아래에 호출자의 %rbp를 넣는다. 지금 %rbp는 저장한 %rbp를 가리키므로 0(%rbp)가 호출자의 %rbp, 그 위 8(%rbp)가 반환 주소다.
+  prompt: x86-64 함수가 프롤로그 `pushq %rbp` / `movq %rsp, %rbp`를 마친 직후, `8(%rbp)`에는 무엇이 있나?
+  choices:
+  - 첫 번째 인수
+  - 호출자의 %rbp
+  - call이 넣은 반환 주소
+  - 첫 번째 지역 변수
+  answer: 2
+  explanation: 'call이 반환 주소를 넣고, pushq %rbp가 그 아래에 호출자의 %rbp를 넣는다. 지금 %rbp는 저장한 %rbp를 가리키므로 0(%rbp)가 호출자의 %rbp, 그 위 8(%rbp)가 반환 주소다.
+
     오답 해설: 호출자의 %rbp는 0(%rbp)다. 이 함수의 첫 인수는 %rdi로 들어와 -24(%rbp)처럼 아래쪽에 저장된다. 지역 변수도 아래쪽(-8(%rbp))이다.
+
+    '
   source:
-    quote: "프롤로그를 마치면 `0(%rbp)`에는 호출자의 `%rbp`가, `8(%rbp)`에는 `call`이 넣은 반환 주소가 있다."
+    quote: 프롤로그를 마치면 `0(%rbp)`에는 호출자의 `%rbp`가, `8(%rbp)`에는 `call`이 넣은 반환 주소가 있다.
 - id: ch07-e07
   rev: 1
   placement: end
-  section: '7-5'
+  section: 7-5
   objective: 3
   type: blank
-  prompt: "x86-64 Linux에서 `long`을 돌려주는 함수는 반환값을 어느 레지스터에 두나? 레지스터 이름을 쓴다."
-  answer: ["%rax", "rax"]
-  explanation: "psABI는 정수 반환값을 %rax에 둔다. add3의 마지막 addq가 %rax에 합을 남기고, main은 call 뒤에 %rax를 읽는다."
+  prompt: x86-64 Linux에서 `long`을 돌려주는 함수는 반환값을 어느 레지스터에 두나? 레지스터 이름을 쓴다.
+  answer:
+  - '%rax'
+  - rax
+  explanation: psABI는 정수 반환값을 %rax에 둔다. add3의 마지막 addq가 %rax에 합을 남기고, main은 call 뒤에 %rax를 읽는다.
   source:
-    quote: "정수 반환값은 `%rax`에 둔다고 정한다."
+    quote: 정수 반환값은 `%rax`에 둔다고 정한다.
 - id: ch07-e08
   rev: 1
   placement: end
-  section: '7-6'
+  section: 7-6
   objective: 3
   type: mcq
-  prompt: "`-O2`로 컴파일한 `fact`의 어셈블리에 `call fact`가 없는 이유는?"
-  choices: ["컴파일러가 재귀를 반복문으로 바꿨기 때문이다", "-O2는 재귀 함수를 컴파일하지 않기 때문이다", "fact가 레드 존만 쓰기 때문이다", "main이 fact를 부르지 않기 때문이다"]
+  prompt: '`-O2`로 컴파일한 `fact`의 어셈블리에 `call fact`가 없는 이유는?'
+  choices:
+  - 컴파일러가 재귀를 반복문으로 바꿨기 때문이다
+  - main이 fact를 부르지 않기 때문이다
+  - fact가 레드 존만 쓰기 때문이다
+  - -O2는 재귀 함수를 컴파일하지 않기 때문이다
   answer: 0
-  explanation: |
-    -O2의 fact는 .L2로 되돌아가는 반복문이고 프레임도 만들지 않는다.
+  explanation: '-O2의 fact는 .L2로 되돌아가는 반복문이고 프레임도 만들지 않는다.
+
     오답 해설: 재귀 함수도 정상으로 컴파일된다. 레드 존은 프레임 자리를 정하는 규칙일 뿐 call을 없애지 않는다. main이 fact를 부르지 않는 것은 사실이지만(120을 미리 계산), 그것으로는 fact 함수 안에 call이 없는 이유가 설명되지 않는다.
+
+    '
   source:
-    quote: "컴파일러가 재귀를 `.L2`로 돌아가는 반복문으로 바꿨고 프레임도 만들지 않는다."
+    quote: 컴파일러가 재귀를 `.L2`로 돌아가는 반복문으로 바꿨고 프레임도 만들지 않는다.
 - id: ch07-e09
   rev: 1
   placement: end
-  section: '7-7'
+  section: 7-7
   objective: 4
   type: ox
-  prompt: "`int n = snprintf(buf, sizeof buf, \"%s\", name);`에서 n이 `sizeof buf` 이상이면 name이 잘려서 담겼다."
+  prompt: '`int n = snprintf(buf, sizeof buf, "%s", name);`에서 n이 `sizeof buf` 이상이면 name이 잘려서 담겼다.'
   answer: true
-  explanation: |
-    snprintf는 크기 제한이 없었다면 썼을 글자 수를 돌려준다. 그 수가 버퍼 크기 이상이면 널 문자 자리를 빼고 다 담지 못한 것이다. 예에서 8바이트 버퍼에 11을 돌려주며 overflo만 담았다.
+  explanation: 'snprintf는 크기 제한이 없었다면 썼을 글자 수를 돌려준다. 그 수가 버퍼 크기 이상이면 널 문자 자리를 빼고 다 담지 못한 것이다. 예에서 8바이트 버퍼에 11을 돌려주며 overflo만 담았다.
+
     오답 해설: 거짓으로 보면 돌려준 값이 실제로 담은 글자 수라고 본 것이다.
+
+    '
   source:
-    quote: "돌려준 길이가 버퍼 크기 이상이면 잘린 것이다."
+    quote: 돌려준 길이가 버퍼 크기 이상이면 잘린 것이다.
 - id: ch07-e10
   rev: 1
   placement: end
-  section: '7-7'
+  section: 7-7
   objective: 4
   type: mcq
-  prompt: "7-7절의 첫 모형(`buf` 8바이트, 저장한 `%rbp` 8바이트, 반환 주소 8바이트)에서 `unsafe_copy`는 입력 뒤에 널 바이트 하나를 더 쓴다. 반환 주소를 건드리지 않는 가장 긴 입력은 몇 바이트인가?"
-  choices: ["15", "16", "7", "8"]
-  answer: 0
-  explanation: |
-    입력 15바이트와 널 바이트 1개를 합한 16바이트는 0~15번 바이트, 곧 buf와 저장한 %rbp 칸에 들어간다. 16바이트 입력이면 널 바이트가 16번, 곧 반환 주소의 첫 바이트를 덮는다.
+  prompt: 7-7절의 첫 모형(`buf` 8바이트, 저장한 `%rbp` 8바이트, 반환 주소 8바이트)에서 `unsafe_copy`는 입력 뒤에 널 바이트 하나를 더 쓴다. 반환 주소를 건드리지 않는 가장 긴 입력은 몇 바이트인가?
+  choices:
+  - '8'
+  - '7'
+  - '16'
+  - '15'
+  answer: 3
+  explanation: '입력 15바이트와 널 바이트 1개를 합한 16바이트는 0~15번 바이트, 곧 buf와 저장한 %rbp 칸에 들어간다. 16바이트 입력이면 널 바이트가 16번, 곧 반환 주소의 첫 바이트를 덮는다.
+
     오답 해설: 16은 널 바이트를 빼먹은 값이다. 7과 8은 buf만 넘지 않는 길이로, 저장한 %rbp는 덮여도 반환 주소는 남는다는 점을 놓친 것이다.
+
+    '
   source:
-    quote: "19바이트 입력은 `buf` 8바이트와 저장한 `%rbp` 8바이트를 지나 반환 주소의 아래 바이트 셋을 덮었다."
+    quote: 19바이트 입력은 `buf` 8바이트와 저장한 `%rbp` 8바이트를 지나 반환 주소의 아래 바이트 셋을 덮었다.

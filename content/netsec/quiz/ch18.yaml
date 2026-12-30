@@ -1,251 +1,285 @@
 - id: ch18-i01
   rev: 1
   placement: inline
-  section: '18-2'
+  section: 18-2
   objective: 1
   type: mcq
-  prompt: "바깥 손님이 접속하는 웹 서버와 고객 데이터베이스를 어디에 두는 것이 DMZ의 뜻에 맞나?"
-  choices: ["둘 다 DMZ에 둔다", "웹 서버는 DMZ에, 데이터베이스는 그보다 안쪽 구역에 둔다", "데이터베이스는 DMZ에, 웹 서버는 안쪽 구역에 둔다", "둘 다 인터넷에 직접 둔다"]
-  answer: 1
-  explanation: "DMZ는 내부망과 외부망 사이의 경계 구간으로, 바깥에는 공개해도 되는 정보에만 제한된 접근을 준다. 그래서 바깥에서 접속해야 하는 웹 서버를 두고, 데이터베이스는 더 안쪽에 둔다. 데이터베이스를 DMZ나 인터넷에 두면 바깥에 더 가까워진다."
+  prompt: 온라인 상점에 손님이 접속하는 공개 웹 서버, 주문 데이터베이스, 직원만 쓰는 관리 화면이 있다. 관리 화면은 바깥에서 접속할 일이 없다. DMZ의 뜻에 맞게 DMZ에 둘 것은?
+  choices:
+  - 공개 웹 서버만
+  - 셋 모두
+  - 공개 웹 서버와 주문 데이터베이스
+  - 관리 화면만
+  answer: 0
+  explanation: 'DMZ는 내부망과 외부망 사이의 경계 구간으로, 바깥에는 공개해도 되는 정보에만 제한된 접근을 주고 내부망은 가린다. 바깥에서 접속해야 하는 것은 공개 웹 서버뿐이므로 그것만 DMZ에 두고, 데이터베이스와 관리 화면은 더 안쪽 구역에 둔다. 오답 해설: 셋 모두 DMZ에 두면 바깥에 공개할 필요가 없는 것까지 바깥 가까이 놓인다. 주문 데이터베이스는 웹 서버가 쓰더라도 바깥 손님이 직접 접속할 대상이 아니다. 관리 화면은 바깥 접속이 필요 없으므로 DMZ에 둘 이유가 없다.'
   source:
-    quote: "바깥에서 접속해야 하는 웹 서버는 DMZ에 두고, 데이터베이스는 그보다 안쪽 구역에 둔다."
+    quote: 바깥의 믿을 수 없는 쪽에는 공개해도 되는 정보에만 제한된 접근을 주고, 내부망은 바깥 공격으로부터 가린다는 것이다.
 - id: ch18-i02
   rev: 1
   placement: inline
-  section: '18-3'
+  section: 18-3
   objective: 1
   type: mcq
-  prompt: "`client`에서 `api`의 주소로 `nc`를 실행하자 시간 초과가 아니라 곧바로 `Network is unreachable`이 나왔다. 이유는?"
-  choices: ["api가 8443번에서 듣지 않는다", "client의 경로 표에는 자기 구역 서브넷만 있고 기본 경로도 없어, 보낼 경로가 처음부터 없다", "api가 상호 TLS로 거절했다", "방화벽이 패킷을 조용히 버렸다"]
-  answer: 1
-  explanation: "client의 ip route에는 10.77.18.0/28 한 줄뿐이고 default가 없다. 그래서 커널은 다른 구역의 주소로 패킷을 내보내지 못하고 바로 오류를 낸다. 패킷을 조용히 버렸다면 시간 초과가 났을 것이고, 듣지 않는 포트라면 거절이, TLS 거절이라면 연결은 맺어진 뒤였을 것이다."
+  prompt: '`client`에서 `api`의 주소로 `nc`를 실행하자 시간 초과가 아니라 곧바로 `Network is unreachable`이 나왔다. 이유는?'
+  choices:
+  - api가 8443번에서 듣지 않는다
+  - 방화벽이 패킷을 조용히 버렸다
+  - client의 경로 표에는 자기 구역 서브넷만 있고 기본 경로도 없어, 보낼 경로가 처음부터 없다
+  - api가 상호 TLS로 거절했다
+  answer: 2
+  explanation: client의 ip route에는 10.77.18.0/28 한 줄뿐이고 default가 없다. 그래서 커널은 다른 구역의 주소로 패킷을 내보내지 못하고 바로 오류를 낸다. 패킷을 조용히 버렸다면 시간 초과가 났을 것이고, 듣지 않는 포트라면 거절이, TLS 거절이라면 연결은 맺어진 뒤였을 것이다.
   source:
-    quote: "패킷을 보낼 경로가 처음부터 없다는 뜻이다."
+    quote: 패킷을 보낼 경로가 처음부터 없다는 뜻이다.
 - id: ch18-i03
   rev: 1
   placement: inline
-  section: '18-4'
+  section: 18-4
   objective: 2
   type: predict
-  prompt: "18-4절의 `shortest_path`와 같은 너비 우선 탐색이다. 출력은?"
-  code: |
-    from collections import deque
-
-    def shortest_path(flows, start, goal):
-        prev = {start: None}
-        queue = deque([start])
-        while queue:
-            zone = queue.popleft()
-            for nxt in flows.get(zone, []):
-                if nxt not in prev:
-                    prev[nxt] = zone
-                    queue.append(nxt)
-        if goal not in prev:
-            return None
-        path, zone = [], goal
-        while zone is not None:
-            path.append(zone)
-            zone = prev[zone]
-        return path[::-1]
-
-    flows = {"internet": ["front"], "front": ["app"], "app": ["data"], "office": ["app"]}
-    print(shortest_path(flows, "office", "data"), shortest_path(flows, "internet", "office"))
-  choices: ["['office', 'app', 'data'] None", "['office', 'data'] None", "['office', 'app', 'data'] ['internet', 'front', 'app', 'office']", "None None"]
-  answer: 0
-  explanation: "office는 app으로, app은 data로 열 수 있어 경로는 office → app → data다. 간선은 새 연결을 여는 방향이라 app에서 office로 가는 간선이 없으므로 internet에서 office로는 길이 없다(None). 둘째 보기는 app을 건너뛰었고, 셋째 보기는 간선 방향을 거꾸로 읽었다."
+  prompt: 18-4절의 `shortest_path`와 같은 너비 우선 탐색이다. 출력은?
+  code: "from collections import deque\n\ndef shortest_path(flows, start, goal):\n    prev = {start: None}\n    queue = deque([start])\n    while queue:\n        zone = queue.popleft()\n        for nxt in flows.get(zone, []):\n            if nxt not in prev:\n                prev[nxt] = zone\n                queue.append(nxt)\n    if goal not in prev:\n        return None\n    path, zone = [], goal\n    while zone is not None:\n        path.append(zone)\n        zone = prev[zone]\n    return path[::-1]\n\nflows = {\"internet\": [\"front\"], \"front\": [\"app\"], \"app\": [\"data\"], \"office\": [\"app\"]}\nprint(shortest_path(flows, \"office\", \"data\"), shortest_path(flows, \"internet\", \"office\"))\n"
+  choices:
+  - '[''office'', ''data''] None'
+  - '[''office'', ''app'', ''data''] None'
+  - None None
+  - '[''office'', ''app'', ''data''] [''internet'', ''front'', ''app'', ''office'']'
+  answer: 1
+  explanation: 'office는 app으로, app은 data로 열 수 있어 경로는 office → app → data다. 간선은 새 연결을 여는 방향이라 app에서 office로 가는 간선이 없으므로 internet에서 office로는 길이 없다(None). 오답 해설: `[''office'', ''data'']`는 app을 건너뛰었다. `[''internet'', ''front'', ''app'', ''office'']`가 든 보기는 office → app 간선을 거꾸로 읽었다. `None None`은 office에서 data로 가는 길도 없다고 본 것이다.'
   source:
-    quote: "간선은 새 연결을 여는 방향만 뜻하므로, 데이터 구역이 바깥으로 먼저 연결을 열 수 없다는 뜻이다."
+    quote: 간선은 새 연결을 여는 방향만 뜻하므로, 데이터 구역이 바깥으로 먼저 연결을 열 수 없다는 뜻이다.
 - id: ch18-i04
   rev: 1
   placement: inline
-  section: '18-4'
+  section: 18-4
   objective: 2
   type: mcq
-  prompt: "장애를 급히 고치다 `front → data` 허용을 추가했다. 이 실수의 위험으로 가장 알맞은 것은?"
-  choices: ["data 구역이 바깥으로 연결을 열 수 있게 된다", "앞단의 웹 서버 하나만 털려도 app 구역을 거치지 않고 데이터 서버에 바로 닿는다", "internet에서 data로 가는 길이 사라진다", "app 구역의 서비스가 data에 닿지 못한다"]
-  answer: 1
-  explanation: "가장 짧은 경로가 internet → front → data로 바뀌어 app 구역을 건너뛴다. 간선은 front에서 data로 여는 방향이라 data가 바깥으로 여는 길은 생기지 않는다. 길이 사라지지도 않고, app → data 허용은 그대로다."
+  prompt: 18-4절의 `flows`(`internet → front → app → data`)에 허용 하나를 더한다. 그 결과 `internet`에서 `data`까지 `app` 구역을 거치지 않는 경로가 생기는 것은?
+  choices:
+  - '`internet → app`'
+  - '`data → front`'
+  - '`front → data`'
+  - '`office → data`'
+  answer: 2
+  explanation: '`front → data`를 더하면 가장 짧은 경로가 internet → front → data가 되어 app 구역을 건너뛴다. 앞단의 웹 서버 하나만 털려도 데이터 서버에 바로 닿는 실수다. 오답 해설: `internet → app`은 경로를 줄이지만 internet → app → data로 여전히 app을 거친다. `data → front`는 data에서 새 연결을 여는 방향이라 internet에서 data로 가는 길을 만들지 않는다. `office → data`는 internet에서 office로 가는 간선이 없어 internet에서 시작한 경로가 생기지 않는다(그래도 `violations`에는 걸린다). 네 경우는 18-4절의 `shortest_path`로 실행해 확인했다.'
   source:
-    quote: "이제 앞단의 웹 서버 하나만 털려도 데이터 서버에 바로 닿는다."
+    quote: 이제 앞단의 웹 서버 하나만 털려도 데이터 서버에 바로 닿는다.
 - id: ch18-i05
   rev: 1
   placement: inline
-  section: '18-5'
+  section: 18-5
   objective: 3
   type: ox
-  prompt: "`app` 구역의 `rogue`는 다른 구역과 분리되어 있으므로 같은 구역의 `api` 8443번에도 TCP로 닿지 못한다."
+  prompt: '`app` 구역의 `rogue`는 다른 구역과 분리되어 있으므로 같은 구역의 `api` 8443번에도 TCP로 닿지 못한다.'
   answer: false
-  explanation: "같은 구역 안에서는 이름 풀이도 되고 경로도 있어 rogue의 nc가 succeeded로 끝났다. 망 분리는 구역 사이를 막을 뿐 같은 구역 안의 동서 트래픽은 막지 않는다."
+  explanation: 같은 구역 안에서는 이름 풀이도 되고 경로도 있어 rogue의 nc가 succeeded로 끝났다. 망 분리는 구역 사이를 막을 뿐 같은 구역 안의 동서 트래픽은 막지 않는다.
   source:
-    quote: "같은 구역 안에서는 Compose의 이름 풀이도 되고 경로도 있다."
+    quote: 같은 구역 안에서는 Compose의 이름 풀이도 되고 경로도 있다.
 - id: ch18-i06
   rev: 1
   placement: inline
-  section: '18-6'
+  section: 18-6
   objective: 3
   type: mcq
-  prompt: "`batch`는 실험용 CA가 서명한 클라이언트 인증서로 `api`를 불렀는데 403을 받았다. 이 결과가 보여 주는 것은?"
-  choices: ["batch의 인증서가 위조되었다", "인증(상대가 batch임을 확인)은 통과했지만, 권한(허용 목록)은 따로 판정해 거절했다", "TLS 핸드셰이크가 실패했다", "api가 batch의 주소를 막았다"]
+  prompt: '`batch`는 실험용 CA가 서명한 클라이언트 인증서로 `api`를 불렀는데 403을 받았다. 이 결과가 보여 주는 것은?'
+  choices:
+  - batch의 인증서가 위조되었다
+  - 인증(상대가 batch임을 확인)은 통과했지만, 권한(허용 목록)은 따로 판정해 거절했다
+  - TLS 핸드셰이크가 실패했다
+  - api가 batch의 주소를 막았다
   answer: 1
-  explanation: "batch는 TLS를 통과해 api 로그에 caller가 batch로 남았다. 그 뒤 허용 목록에 없어 403을 받았다. 인증서가 위조였다면 TLS에서 끊겼을 것이고(rogue처럼), 주소 차단은 이 앱에 없다."
+  explanation: batch는 TLS를 통과해 api 로그에 caller가 batch로 남았다. 그 뒤 허용 목록에 없어 403을 받았다. 인증서가 위조였다면 TLS에서 끊겼을 것이고(rogue처럼), 주소 차단은 이 앱에 없다.
   source:
-    quote: "`batch`는 실험용 CA가 서명한 진짜 인증서가 있어 TLS를 통과했지만 권한이 없어 403을 받았다."
+    quote: '`batch`는 실험용 CA가 서명한 진짜 인증서가 있어 TLS를 통과했지만 권한이 없어 403을 받았다.'
 - id: ch18-i07
   rev: 1
   placement: inline
-  section: '18-6'
+  section: 18-6
   objective: 3
   type: mcq
-  prompt: "`rogue`의 요청은 `api`의 앱 로그(`docker compose logs api`)에 남지 않았다. 이유는?"
-  choices: ["rogue가 로그를 지웠다", "TLS 단계에서 끊겨 앱의 요청 처리까지 오지 못했다", "rogue는 api에 TCP로도 닿지 못했다", "api는 403만 기록한다"]
-  answer: 1
-  explanation: "api.py는 TLS를 통과한 요청만 처리하고 로그를 남긴다. rogue는 인증서가 없어 핸드셰이크에서 끊겼다. 18-5절에서 TCP로는 닿았고, api는 200도 기록했다. 이 시도를 보려면 패킷 기록 같은 다른 기록이 필요하다."
+  prompt: '`rogue`의 요청은 `api`의 앱 로그(`docker compose logs api`)에 남지 않았다. 이유는?'
+  choices:
+  - rogue는 api에 TCP로도 닿지 못했다
+  - rogue가 로그를 지웠다
+  - api는 403만 기록한다
+  - TLS 단계에서 끊겨 앱의 요청 처리까지 오지 못했다
+  answer: 3
+  explanation: api.py는 TLS를 통과한 요청만 처리하고 로그를 남긴다. rogue는 인증서가 없어 핸드셰이크에서 끊겼다. 18-5절에서 TCP로는 닿았고, api는 200도 기록했다. 이 시도를 보려면 패킷 기록 같은 다른 기록이 필요하다.
   source:
-    quote: "`rogue`의 시도는 TLS에서 끊겨 앱 로그에 남지 않았다."
+    quote: '`rogue`의 시도는 TLS에서 끊겨 앱 로그에 남지 않았다.'
 - id: ch18-i08
   rev: 1
   placement: inline
-  section: '18-7'
+  section: 18-7
   objective: 4
   type: mcq
-  prompt: "NIST SP 800-207에 비추어, \"사무실 내부망에서 온 요청이니 인증 없이 믿는다\"는 설계의 문제는?"
-  choices: ["제로 트러스트는 망의 위치만으로 암묵적 신뢰를 주지 않는다", "제로 트러스트는 내부망을 쓰지 말라고 한다", "제로 트러스트는 망 분리를 금지한다", "문제가 없다. 내부망은 암묵적 신뢰 구역이다"]
+  prompt: NIST SP 800-207에 비추어, "사무실 내부망에서 온 요청이니 인증 없이 믿는다"는 설계의 문제는?
+  choices:
+  - 제로 트러스트는 망의 위치만으로 암묵적 신뢰를 주지 않는다
+  - 제로 트러스트는 망 분리를 금지한다
+  - 제로 트러스트는 내부망을 쓰지 말라고 한다
+  - 문제가 없다. 내부망은 암묵적 신뢰 구역이다
   answer: 0
-  explanation: "NIST SP 800-207은 물리적 위치나 망의 위치만으로 장치나 계정에 암묵적 신뢰를 주지 않는다고 하고, 기업 사설망 전체를 암묵적 신뢰 구역으로 보지 않는다. 내부망이나 망 분리를 금지하지는 않으며, 이 장의 결론도 망 분리와 상호 인증을 함께 쓰는 것이다."
+  explanation: NIST SP 800-207은 물리적 위치나 망의 위치만으로 장치나 계정에 암묵적 신뢰를 주지 않는다고 하고, 기업 사설망 전체를 암묵적 신뢰 구역으로 보지 않는다. 내부망이나 망 분리를 금지하지는 않으며, 이 장의 결론도 망 분리와 상호 인증을 함께 쓰는 것이다.
   source:
-    quote: "같은 문서는 제로 트러스트가 물리적 위치나 망의 위치(내부망인지 인터넷인지)만으로 장치나 계정에 암묵적 신뢰를 주지 않는다고 적는다."
+    quote: 같은 문서는 제로 트러스트가 물리적 위치나 망의 위치(내부망인지 인터넷인지)만으로 장치나 계정에 암묵적 신뢰를 주지 않는다고 적는다.
 - id: ch18-i09
   rev: 1
   placement: inline
-  section: '18-8'
+  section: 18-8
   objective: 3
   type: ox
-  prompt: "18장 실험이 끝나면 컨테이너를 지운 뒤 작업 폴더의 `pki`도 지운다. 그 안에 개인 키가 있기 때문이다."
+  prompt: 8·14장의 `pki`와 달리 18장의 `pki`는 작업 폴더에 만든 폴더(`./pki`)다. 그래서 `docker compose -p ns18 down -v`를 실행한 뒤에도 남아 있어, 개인 키를 없애려면 `rm -r pki`로 따로 지운다.
   answer: true
-  explanation: "pki에는 CA와 서비스의 개인 키가 들어 있다. 하루짜리 실험 키라도 남겨 둘 이유가 없으므로 rm -r pki로 지운다. --user로 만들었으므로 sudo 없이 지울 수 있다."
+  explanation: 18장은 `mkdir -p pki`로 작업 폴더에 폴더를 만들고 `./pki/web.key:/pki/web.key:ro`처럼 파일을 마운트했다. 8·14장에서 `-v`가 지운 것은 이름 붙은 볼륨 `pki`였고, 작업 폴더의 파일은 `down -v`가 지우지 않는다. 그래서 18-8절은 `docker compose -p ns18 down -v` 다음에 `rm -r pki`를 따로 실행한다. 거짓으로 고르면 `-v`가 마운트한 작업 폴더까지 지운다고 본 것이다.
   source:
-    quote: "실험이 끝나면 컨테이너와 망을 지우고, 개인 키가 든 `pki` 폴더도 지운다."
+    quote: 실험이 끝나면 컨테이너와 망을 지우고, 개인 키가 든 `pki` 폴더도 지운다.
 - id: ch18-e01
   rev: 1
   placement: end
-  section: '18-2'
+  section: 18-2
   objective: 1
   type: blank
-  prompt: "같은 데이터센터 안의 서버끼리 오가는 흐름을 ____ 트래픽이라고 한다. 빈칸에 두 글자 방향 이름을 적는다."
-  answer: ["동서"]
-  explanation: "바깥과 안을 오가는 흐름은 남북 트래픽, 서버끼리 오가는 흐름은 동서 트래픽이다. 전통적인 방화벽은 동서 트래픽을 지나치기 쉽다."
+  prompt: 18-5절에서 `app` 구역의 `rogue`가 같은 구역의 `api` 8443번에 연결했다. 이 흐름은 남북과 동서 가운데 ____ 트래픽이다. 두 글자 방향 이름을 적는다.
+  answer:
+  - 동서
+  - 동서 트래픽
+  - east-west
+  explanation: '같은 데이터센터 안의 서버끼리 오가는 흐름이 동서 트래픽이다. `rogue → api`는 바깥과 안을 오가는 흐름(남북)이 아니라 같은 구역 안의 서비스끼리 오간다. 전통적인 방화벽이 지나치기 쉬운 쪽이 이 흐름이다. 흔한 실수: 공격자의 흐름이라 바깥에서 온 남북 트래픽으로 보는 것인데, 방향은 누가 보냈는지가 아니라 어디와 어디 사이인지로 나눈다.'
   source:
-    quote: "바깥과 안을 오가는 흐름을 **남북 트래픽**(north-south traffic), 같은 데이터센터 안의 서버끼리 오가는 흐름을 **동서 트래픽**(east-west traffic)이라고 한다."
+    quote: 바깥과 안을 오가는 흐름을 **남북 트래픽**(north-south traffic), 같은 데이터센터 안의 서버끼리 오가는 흐름을 **동서 트래픽**(east-west traffic)이라고 한다.
 - id: ch18-e02
   rev: 1
   placement: end
-  section: '18-3'
+  section: 18-3
   objective: 1
   type: mcq
-  prompt: "이 장의 구성에서 `db`에 닿을 수 있는 컨테이너는?"
-  choices: ["client와 web", "web과 api", "api뿐", "app 구역의 모든 컨테이너"]
-  answer: 2
-  explanation: "db는 data 구역에만 붙어 있고, data에 함께 붙은 컨테이너는 api뿐이다. web은 front와 app에만 붙어 Network is unreachable이 났다. app 구역의 batch와 rogue도 data에 붙지 않았다."
+  prompt: 이 장의 구성에서 `db`에 닿을 수 있는 컨테이너는?
+  choices:
+  - app 구역의 모든 컨테이너
+  - api뿐
+  - client와 web
+  - web과 api
+  answer: 1
+  explanation: 'db는 data 구역에만 붙어 있고, data에 함께 붙은 컨테이너는 api뿐이다. 오답 해설: web은 front와 app에만 붙어 Network is unreachable이 났다. client는 front 구역에만 붙어 있다. app 구역의 batch와 rogue도 data에 붙지 않았다.'
   source:
-    quote: "`db`에 닿는 것은 `data`에 붙은 `api`뿐이다."
+    quote: '`db`에 닿는 것은 `data`에 붙은 `api`뿐이다.'
 - id: ch18-e03
   rev: 1
   placement: end
-  section: '18-3'
+  section: 18-3
   objective: 3
   type: mcq
-  prompt: "`compose.yaml`에서 `web`은 `web.key`만, `batch`는 `batch.key`만 마운트했다. 이렇게 한 가장 중요한 이유는?"
-  choices: ["컨테이너가 더 빨리 뜬다", "한 서비스가 털려도 그 서비스의 인증서로 얻을 수 있는 권한만큼만 피해가 생기게 한다", "openssl이 키 하나만 읽을 수 있다", "Compose가 같은 파일을 두 번 마운트하지 못한다"]
-  answer: 1
-  explanation: "각 서비스가 자기 키만 가지면 batch가 털려도 공격자는 web 행세를 할 수 없다. 5장의 최소 권한이고, 18-6절도 인증서 하나가 털리면 그 서비스의 권한만큼만 피해가 생긴다고 적는다. 속도나 도구의 제약 때문이 아니다."
+  prompt: '`compose.yaml`에서 `web`은 `web.key`만, `batch`는 `batch.key`만 마운트했다. 이렇게 한 가장 중요한 이유는?'
+  choices:
+  - openssl이 키 하나만 읽을 수 있다
+  - 컨테이너가 더 빨리 뜬다
+  - Compose가 같은 파일을 두 번 마운트하지 못한다
+  - 한 서비스가 털려도 그 서비스의 인증서로 얻을 수 있는 권한만큼만 피해가 생기게 한다
+  answer: 3
+  explanation: 각 서비스가 자기 키만 가지면 batch가 털려도 공격자는 web 행세를 할 수 없다. 5장의 최소 권한이고, 18-6절도 인증서 하나가 털리면 그 서비스의 권한만큼만 피해가 생긴다고 적는다. 속도나 도구의 제약 때문이 아니다.
   source:
-    quote: "각 서비스는 **자기 키만** 마운트한다."
+    quote: 각 서비스는 **자기 키만** 마운트한다.
 - id: ch18-e04
   rev: 1
   placement: end
-  section: '18-4'
+  section: 18-4
   objective: 2
   type: predict
-  prompt: "18-4절의 `violations` 함수다. 출력은?"
-  code: |
-    def violations(flows, protected, allowed_callers):
-        return sorted(z for z, outs in flows.items() if protected in outs and z not in allowed_callers)
-
-    flows = {"internet": ["front"], "front": ["app"], "app": ["data"], "office": ["app", "data"], "backup": ["data"]}
-    print(violations(flows, "data", {"app", "backup"}))
-  choices: ["[]", "['office']", "['backup', 'office']", "['app', 'backup', 'office']"]
-  answer: 1
-  explanation: "data로 직접 여는 구역은 app, office, backup이고, 그중 허용 목록(app, backup)에 없는 것은 office뿐이다. 빈 목록은 office를 놓친 답, 셋째와 넷째 보기는 허용 목록을 빼지 않은 답이다."
+  prompt: 18-4절의 `violations` 함수다. 출력은?
+  code: "def violations(flows, protected, allowed_callers):\n    return sorted(z for z, outs in flows.items() if protected in outs and z not in allowed_callers)\n\nflows = {\"internet\": [\"front\"], \"front\": [\"app\"], \"app\": [\"data\"], \"office\": [\"app\", \"data\"], \"backup\": [\"data\"]}\nprint(violations(flows, \"data\", {\"app\", \"backup\"}))\n"
+  choices:
+  - '[]'
+  - '[''backup'', ''office'']'
+  - '[''office'']'
+  - '[''app'', ''backup'', ''office'']'
+  answer: 2
+  explanation: 'data로 직접 여는 구역은 app, office, backup이고, 그중 허용 목록(app, backup)에 없는 것은 office뿐이다. 오답 해설: 빈 목록은 office를 놓친 답이다. `[''backup'', ''office'']`와 `[''app'', ''backup'', ''office'']`는 허용 목록을 빼지 않은 답이다.'
   source:
-    quote: "`violations`는 \"데이터 구역을 직접 부를 수 있는 구역은 `app`뿐\"이라는 정책을 검사한다."
+    quote: '`violations`는 "데이터 구역을 직접 부를 수 있는 구역은 `app`뿐"이라는 정책을 검사한다.'
 - id: ch18-e05
   rev: 1
   placement: end
-  section: '18-5'
+  section: 18-5
   objective: 3
   type: mcq
-  prompt: "구역을 더 잘게 나누는 마이크로 분할만으로 같은 구역 안의 침입자 문제가 다 풀리지 않는 이유는?"
-  choices: ["마이크로 분할은 NIST가 금지한 방법이다", "한 구역 안에 둘 이상의 서비스가 있으면 그 안의 동서 트래픽 문제가 남는다", "마이크로 분할을 하면 TLS를 쓸 수 없다", "마이크로 분할은 남북 트래픽만 나눈다"]
-  answer: 1
-  explanation: "18-5절은 구역을 아무리 잘게 나눠도 한 구역 안에 서비스가 둘 이상이면 같은 문제가 남는다고 했다. 그래서 상대가 누구인지 확인하는 상호 TLS를 더한다. NIST는 마이크로 분할을 소개하며, TLS와 함께 쓸 수 있다."
+  prompt: 마이크로 분할로 `api`를 따로 구역에 두었는데, 같은 구역에 로그 수집 서비스도 함께 두었다. 로그 수집 서비스가 털렸을 때 알맞은 설명은?
+  choices:
+  - 같은 구역이라 `api`에 TCP로 닿으므로, `api`가 상대가 누구인지 확인하지 않으면 막지 못한다
+  - 마이크로 분할을 했으므로 `api`에 닿지 못한다
+  - 같은 구역 안의 흐름도 방화벽이 남북 트래픽으로 보고 막는다
+  - '`api`가 TLS 서버 인증서만 쓰면 막힌다'
+  answer: 0
+  explanation: '18-5절은 구역을 아무리 잘게 나눠도 한 구역 안에 둘 이상의 서비스가 있으면 같은 문제가 남는다고 했다. `rogue`가 같은 구역의 `api`에 닿았듯, 털린 로그 수집 서비스도 `api`에 닿는다. 그래서 18-6절은 상호 TLS로 상대를 확인한다. 오답 해설: 마이크로 분할은 구역 사이를 막을 뿐 같은 구역 안은 막지 않는다. 같은 구역 안의 흐름은 동서 트래픽이고, 전통적인 방화벽이 지나치기 쉽다. 서버 인증서만 쓰는 TLS(8장)는 클라이언트가 서버를 확인할 뿐, 서버가 클라이언트를 확인하지 않는다.'
   source:
-    quote: "그러나 구역을 아무리 잘게 나눠도, 한 구역 안에 둘 이상의 서비스가 있으면 같은 문제가 남는다."
+    quote: 그러나 구역을 아무리 잘게 나눠도, 한 구역 안에 둘 이상의 서비스가 있으면 같은 문제가 남는다.
 - id: ch18-e06
   rev: 1
   placement: end
-  section: '18-6'
+  section: 18-6
   objective: 3
   type: mcq
-  prompt: "`rogue`는 실험용 CA 인증서 `ca.pem`을 가지고 `curl --cacert /pki/ca.pem`으로 `api`를 불렀지만 `alert certificate required`로 끊겼다. 무엇이 있어야 TLS를 통과하나?"
-  choices: ["`ca.pem`을 `--cert`로 넘기면 된다", "실험용 CA가 서명한 자기 클라이언트 인증서와 그 개인 키", "api의 서버 인증서 `api.pem`", "api와 같은 구역에 붙는 것"]
-  answer: 1
-  explanation: "--cacert의 CA 인증서는 서버를 확인하는 데 쓰는 공개 정보일 뿐이다. 서버가 CERT_REQUIRED로 요구하는 것은 그 CA가 서명한 클라이언트 인증서이고, 그것을 쓰려면 짝이 되는 개인 키가 있어야 한다. 서버 인증서는 클라이언트용이 아니며, rogue는 이미 같은 구역에 있었다."
+  prompt: '`rogue`는 실험용 CA 인증서 `ca.pem`을 가지고 `curl --cacert /pki/ca.pem`으로 `api`를 불렀지만 `alert certificate required`로 끊겼다. 무엇이 있어야 TLS를 통과하나?'
+  choices:
+  - api의 서버 인증서 `api.pem`
+  - '`ca.pem`을 `--cert`로 넘기면 된다'
+  - api와 같은 구역에 붙는 것
+  - 실험용 CA가 서명한 자기 클라이언트 인증서와 그 개인 키
+  answer: 3
+  explanation: --cacert의 CA 인증서는 서버를 확인하는 데 쓰는 공개 정보일 뿐이다. 서버가 CERT_REQUIRED로 요구하는 것은 그 CA가 서명한 클라이언트 인증서이고, 그것을 쓰려면 짝이 되는 개인 키가 있어야 한다. 서버 인증서는 클라이언트용이 아니며, rogue는 이미 같은 구역에 있었다.
   source:
-    quote: "`rogue`는 18-5절에서 TCP로는 닿았지만 TLS 단계에서 서버가 \"인증서가 필요하다\"는 경고를 보내 끊었다."
+    quote: '`rogue`는 18-5절에서 TCP로는 닿았지만 TLS 단계에서 서버가 "인증서가 필요하다"는 경고를 보내 끊었다.'
 - id: ch18-e07
   rev: 1
   placement: end
-  section: '18-6'
+  section: 18-6
   objective: 3
   type: blank
-  prompt: "서버도 클라이언트에게 인증서를 요구해 서로를 확인하는 TLS를 영문 약어(4글자)로 적는다."
-  answer: ["mTLS"]
-  explanation: "상호 TLS(mutual TLS, mTLS)다. 8장의 TLS에서는 클라이언트만 서버를 확인했다."
+  prompt: 서버도 클라이언트에게 인증서를 요구해 서로를 확인하는 TLS를 영문 약어(4글자)로 적는다.
+  answer:
+  - mTLS
+  explanation: 상호 TLS(mutual TLS, mTLS)다. 8장의 TLS에서는 클라이언트만 서버를 확인했다.
   source:
-    quote: "**상호 TLS**(mutual TLS, mTLS)는 서버도 클라이언트에게 인증서를 요구해 서로를 확인한다."
+    quote: '**상호 TLS**(mutual TLS, mTLS)는 서버도 클라이언트에게 인증서를 요구해 서로를 확인한다.'
 - id: ch18-e08
   rev: 1
   placement: end
-  section: '18-7'
+  section: 18-7
   objective: 4
   type: ox
-  prompt: "이 장의 결론은, 상호 TLS를 쓰면 망 분리는 필요 없다는 것이다."
+  prompt: 이 장의 결론은, 상호 TLS를 쓰면 망 분리는 필요 없다는 것이다.
   answer: false
-  explanation: "18-7절은 망 분리가 길을 줄이고 상호 인증과 권한 확인이 길 위의 상대를 확인하며, 둘 중 하나만으로는 18-4절의 실수나 18-5절의 침입자를 막지 못한다고 결론짓는다."
+  explanation: 18-7절은 망 분리가 길을 줄이고 상호 인증과 권한 확인이 길 위의 상대를 확인하며, 둘 중 하나만으로는 18-4절의 실수나 18-5절의 침입자를 막지 못한다고 결론짓는다.
   source:
-    quote: "둘 중 하나만으로는 18-4절의 실수나 18-5절의 침입자를 막지 못한다."
+    quote: 둘 중 하나만으로는 18-4절의 실수나 18-5절의 침입자를 막지 못한다.
 - id: ch18-e09
   rev: 1
   placement: end
-  section: '18-7'
+  section: 18-7
   objective: 4
   type: mcq
-  prompt: "실험에서 \"연결마다 TLS 핸드셰이크에서 인증서를 확인했다\"는 NIST SP 800-207의 어느 원칙과 짝지었나?"
-  choices: ["모든 통신은 망의 위치와 상관없이 보호한다", "자원 접근은 세션 단위로 허락한다", "자산과 망의 상태 정보를 최대한 모아 개선에 쓴다", "모든 데이터와 서비스를 자원으로 본다"]
-  answer: 1
-  explanation: "18-7절의 표는 연결마다의 인증서 확인을 '세션 단위 허락'과 짝지었다. 첫 보기는 같은 구역 안에서도 TLS로 보호한 것, 셋째는 api 로그, 넷째는 표에 고르지 않은 원칙이다."
+  prompt: 실험에서 "연결마다 TLS 핸드셰이크에서 인증서를 확인했다"는 NIST SP 800-207의 어느 원칙과 짝지었나?
+  choices:
+  - 모든 통신은 망의 위치와 상관없이 보호한다
+  - 자산과 망의 상태 정보를 최대한 모아 개선에 쓴다
+  - 모든 데이터와 서비스를 자원으로 본다
+  - 자원 접근은 세션 단위로 허락한다
+  answer: 3
+  explanation: '18-7절의 표는 연결마다의 인증서 확인을 ''세션 단위 허락''과 짝지었다. 연결(세션)이 새로 열릴 때마다 확인하기 때문이다. 오답 해설: ''모든 통신은 망의 위치와 상관없이 보호한다''는 같은 `app` 구역 안에서도 `web → api`를 TLS로 보호한 것과 짝지은 원칙이다. ''상태 정보를 모아 개선에 쓴다''는 `api` 로그에 호출자와 결과를 남긴 것과 짝지었다. ''모든 데이터와 서비스를 자원으로 본다''는 표에 고르지 않은 원칙이다.'
   source:
-    quote: "| 자원 접근은 세션 단위로 허락한다 | 연결마다 TLS 핸드셰이크에서 인증서를 확인한다 |"
+    quote: '| 자원 접근은 세션 단위로 허락한다 | 연결마다 TLS 핸드셰이크에서 인증서를 확인한다 |'
 - id: ch18-e10
   rev: 1
   placement: end
-  section: '18-7'
+  section: 18-7
   objective: 4
   type: mcq
-  prompt: "제로 트러스트 문서의 PDP와 PEP의 역할을 바르게 나눈 것은?"
-  choices: ["PDP는 접근 결정을 내리고, PEP는 그 결정을 집행한다", "PDP는 패킷을 캡처하고, PEP는 로그를 저장한다", "PDP는 인증서를 발급하고, PEP는 인증서를 폐기한다", "둘은 같은 것의 다른 이름이다"]
-  answer: 0
-  explanation: "정책 결정 지점(PDP)이 접근을 결정하고 정책 시행 지점(PEP)이 집행한다. 이 장의 api.py는 둘을 한 프로그램에 담았다. 캡처, 로그 저장, 인증서 발급은 이 둘의 정의가 아니다."
+  prompt: 제로 트러스트 문서의 PDP와 PEP의 역할을 바르게 나눈 것은?
+  choices:
+  - 둘은 같은 것의 다른 이름이다
+  - PDP는 패킷을 캡처하고, PEP는 로그를 저장한다
+  - PDP는 인증서를 발급하고, PEP는 인증서를 폐기한다
+  - PDP는 접근 결정을 내리고, PEP는 그 결정을 집행한다
+  answer: 3
+  explanation: 정책 결정 지점(PDP)이 접근을 결정하고 정책 시행 지점(PEP)이 집행한다. 이 장의 api.py는 둘을 한 프로그램에 담았다. 캡처, 로그 저장, 인증서 발급은 이 둘의 정의가 아니다.
   source:
-    quote: "제로 트러스트 문서는 접근 결정을 내리는 곳을 정책 결정 지점(PDP), 결정을 집행하는 곳을 정책 시행 지점(PEP)으로 나눈다."
+    quote: 제로 트러스트 문서는 접근 결정을 내리는 곳을 정책 결정 지점(PDP), 결정을 집행하는 곳을 정책 시행 지점(PEP)으로 나눈다.

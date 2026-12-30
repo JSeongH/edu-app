@@ -1,260 +1,294 @@
 - id: ch15-i01
   rev: 1
   placement: inline
-  section: '15-2'
+  section: 15-2
   objective: 1
   type: mcq
-  prompt: "회사 서버로 들어오는 회선이 공격 트래픽으로 가득 차 정상 패킷이 서버에 닿지 못한다. 어느 대책이 이 상황에 효과가 있나?"
-  choices: ["서버의 nftables에 공격 주소를 막는 규칙을 넣는다", "서버의 `tcp_syncookies`를 1로 켠다", "회선 제공자나 앞단 방어 서비스에서 트래픽을 걸러 낸다", "앱에 주소별 토큰 버킷을 둔다"]
-  answer: 2
-  explanation: "대역폭 고갈은 회선이 먼저 가득 차므로 패킷이 서버 커널에 도착하기 전에 막혀야 한다. 그래서 서버 앞단에서 걸러 낸다. 서버의 nftables, SYN 쿠키, 앱의 토큰 버킷은 모두 패킷이 서버에 도착한 뒤에 동작하므로 회선이 가득 찬 상황을 풀지 못한다."
+  prompt: 회사 서버로 들어오는 회선이 공격 트래픽으로 가득 차 정상 패킷이 서버에 닿지 못한다. 어느 대책이 이 상황에 효과가 있나?
+  choices:
+  - 서버의 `tcp_syncookies`를 1로 켠다
+  - 회선 제공자나 앞단 방어 서비스에서 트래픽을 걸러 낸다
+  - 앱에 주소별 토큰 버킷을 둔다
+  - 서버의 nftables에 공격 주소를 막는 규칙을 넣는다
+  answer: 1
+  explanation: 대역폭 고갈은 회선이 먼저 가득 차므로 패킷이 서버 커널에 도착하기 전에 막혀야 한다. 그래서 서버 앞단에서 걸러 낸다. 서버의 nftables, SYN 쿠키, 앱의 토큰 버킷은 모두 패킷이 서버에 도착한 뒤에 동작하므로 회선이 가득 찬 상황을 풀지 못한다.
   source:
-    quote: "그래서 대역폭 고갈은 서버 안의 nftables 규칙으로 막을 수 없다."
+    quote: 그래서 대역폭 고갈은 서버 안의 nftables 규칙으로 막을 수 없다.
 - id: ch15-i02
   rev: 1
   placement: inline
-  section: '15-3'
+  section: 15-3
   objective: 2
   type: mcq
-  prompt: "이 장의 `listen.py`가 `accept()`를 부르지 않아도 실험이 되는 이유는?"
-  choices: ["3방향 핸드셰이크는 앱이 아니라 커널이 처리하기 때문이다", "scapy가 서버 대신 연결을 받아들이기 때문이다", "`sysctls:`로 accept를 자동으로 켰기 때문이다", "internal 망에서는 accept가 필요 없기 때문이다"]
-  answer: 0
-  explanation: "핸드셰이크와 반열린 연결 대기열은 커널이 관리하므로 앱이 accept()를 부르지 않아도 SYN-RECEIVED 연결이 생긴다. scapy는 공격자 쪽에서 SYN을 만들 뿐이고, sysctls:는 SYN 쿠키 같은 커널 값을 정한다. internal 망 여부는 accept와 관계없다."
+  prompt: 이 장의 `listen.py`가 `accept()`를 부르지 않아도 실험이 되는 이유는?
+  choices:
+  - scapy가 서버 대신 연결을 받아들이기 때문이다
+  - '`sysctls:`로 accept를 자동으로 켰기 때문이다'
+  - internal 망에서는 accept가 필요 없기 때문이다
+  - 3방향 핸드셰이크는 앱이 아니라 커널이 처리하기 때문이다
+  answer: 3
+  explanation: 핸드셰이크와 반열린 연결 대기열은 커널이 관리하므로 앱이 accept()를 부르지 않아도 SYN-RECEIVED 연결이 생긴다. scapy는 공격자 쪽에서 SYN을 만들 뿐이고, sysctls:는 SYN 쿠키 같은 커널 값을 정한다. internal 망 여부는 accept와 관계없다.
   source:
-    quote: "그래서 3방향 핸드셰이크는 커널이 처리하고, 앱은 아무 일도 하지 않는다."
+    quote: 그래서 3방향 핸드셰이크는 커널이 처리하고, 앱은 아무 일도 하지 않는다.
 - id: ch15-i03
   rev: 1
   placement: inline
-  section: '15-4'
+  section: 15-4
   objective: 2
   type: mcq
-  prompt: "RST를 막기 전, SYN 20개를 보냈는데 서버의 `syn-recv`가 0개였다. 가장 알맞은 설명은?"
-  choices: ["서버가 SYN을 하나도 받지 못했다", "공격자 커널이 모르는 연결의 SYN-ACK에 RST로 답해 서버가 반열린 연결을 지웠다", "서버의 SYN 쿠키가 대기열을 비웠다", "tcpdump가 패킷을 가로채 서버에 전달하지 않았다"]
-  answer: 1
-  explanation: "캡처에 SYN 20, SYN-ACK 20, RST 20이 보였다. 서버는 SYN을 받아 답했고, scapy가 만든 SYN을 모르는 공격자 커널이 RST를 보내 반열린 연결이 지워졌다. srv-off는 쿠키를 끈 서버이고, tcpdump는 패킷을 복사해 볼 뿐 가로채지 않는다."
+  prompt: RST를 막기 전, SYN 20개를 보냈는데 서버의 `syn-recv`가 0개였다. 가장 알맞은 설명은?
+  choices:
+  - 서버가 SYN을 하나도 받지 못했다
+  - 서버의 SYN 쿠키가 대기열을 비웠다
+  - 공격자 커널이 모르는 연결의 SYN-ACK에 RST로 답해 서버가 반열린 연결을 지웠다
+  - tcpdump가 패킷을 가로채 서버에 전달하지 않았다
+  answer: 2
+  explanation: 캡처에 SYN 20, SYN-ACK 20, RST 20이 보였다. 서버는 SYN을 받아 답했고, scapy가 만든 SYN을 모르는 공격자 커널이 RST를 보내 반열린 연결이 지워졌다. srv-off는 쿠키를 끈 서버이고, tcpdump는 패킷을 복사해 볼 뿐 가로채지 않는다.
   source:
-    quote: "그래서 자기가 연 적 없는 연결의 SYN-ACK가 오면 RST로 \"그런 연결은 없다\"고 답한다."
+    quote: 그래서 자기가 연 적 없는 연결의 SYN-ACK가 오면 RST로 "그런 연결은 없다"고 답한다.
 - id: ch15-i04
   rev: 1
   placement: inline
-  section: '15-4'
+  section: 15-4
   objective: 2
   type: ox
-  prompt: "Linux 기본값(`tcp_synack_retries` 5)에서 대기열을 한 번 채운 공격자가 SYN을 더 보내지 않으면, 반열린 연결은 약 1분 뒤에 사라진다."
+  prompt: Linux 기본값(`tcp_synack_retries` 5)인 서버에서, RST를 막은 공격자가 대기열을 한 번 채운 뒤 SYN을 더 보내지 않았다. 2분 뒤 `ss -tan state syn-recv`에는 그때 생긴 반열린 연결이 남아 있지 않다.
   answer: true
-  explanation: "커널 문서는 기본값 5에서 반열린 연결이 63초 뒤에 끝난다고 적는다. 그래서 공격자는 1분마다 SYN을 조금씩 더 보내 대기열을 채워 둔다. 거짓으로 보면 반열린 연결이 영원히 남는다고 본 것이다."
+  explanation: 커널 문서는 기본값 5에서 반열린 연결이 63초 뒤에 끝난다고 적는다. 2분(120초)은 63초보다 길므로 그때의 반열린 연결은 모두 사라졌다. 그래서 공격자는 1분에 한 번씩 SYN을 조금씩 더 보내 대기열을 채워 둔다. 거짓으로 고르면 반열린 연결이 ACK가 올 때까지 계속 남는다고 본 것이다.
   source:
-    quote: "Linux 커널 문서는 SYN-ACK를 다시 보내는 기본 횟수(`tcp_synack_retries`)가 5이고, 이때 반열린 연결은 63초 뒤에 끝난다고 적는다."
+    quote: Linux 커널 문서는 SYN-ACK를 다시 보내는 기본 횟수(`tcp_synack_retries`)가 5이고, 이때 반열린 연결은 63초 뒤에 끝난다고 적는다.
 - id: ch15-i05
   rev: 1
   placement: inline
-  section: '15-5'
+  section: 15-5
   objective: 3
   type: mcq
-  prompt: "쿠키를 끈 서버의 대기열이 찬 상태에서 손님이 접속하면 손님 화면에는 무엇이 보이나?"
-  choices: ["즉시 `Connection refused`", "`Connection ... succeeded!`", "시간 초과(`timed out`)", "`Network is unreachable`"]
-  answer: 2
-  explanation: "대기열이 찬 서버는 손님의 SYN을 조용히 버려 손님은 3초 동안 기다리다 시간 초과를 본다. Connection refused는 RST를 받을 때(15-7절의 연결 제한)이고, 성공은 쿠키를 켠 서버의 결과다. Network is unreachable은 경로가 없을 때의 오류다."
+  prompt: 쿠키를 끈 서버의 대기열이 찬 상태에서 손님이 접속하면 손님 화면에는 무엇이 보이나?
+  choices:
+  - 시간 초과(`timed out`)
+  - 즉시 `Connection refused`
+  - '`Connection ... succeeded!`'
+  - '`Network is unreachable`'
+  answer: 0
+  explanation: 대기열이 찬 서버는 손님의 SYN을 조용히 버려 손님은 3초 동안 기다리다 시간 초과를 본다. Connection refused는 RST를 받을 때(15-7절의 연결 제한)이고, 성공은 쿠키를 켠 서버의 결과다. Network is unreachable은 경로가 없을 때의 오류다.
   source:
-    quote: "서버는 손님의 SYN을 대기열이 찼다는 이유로 조용히 버렸다."
+    quote: 서버는 손님의 SYN을 대기열이 찼다는 이유로 조용히 버렸다.
 - id: ch15-i06
   rev: 1
   placement: inline
-  section: '15-6'
+  section: 15-6
   objective: 3
   type: mcq
-  prompt: "쿠키를 켠 `srv-on`에 SYN 20개를 보낸 뒤에도 `syn-recv`는 9개였다. 그런데 손님은 접속에 성공했다. 이유는?"
-  choices: ["쿠키가 반열린 연결 9개를 지워 자리를 만들었다", "대기열이 찬 뒤의 SYN에 상태를 순서 번호에 담은 SYN-ACK로 답하고, 돌아온 ACK로 연결을 맺었다", "손님의 SYN은 우선순위가 높아 대기열 맨 앞에 들어갔다", "쿠키를 켜면 대기열 길이가 두 배가 된다"]
-  answer: 1
-  explanation: "SYN 쿠키는 대기열을 비우지 않고(9개 그대로), 대기열이 찬 뒤에 온 SYN을 기억하지 않는 대신 순서 번호에 정보를 담아 보낸다. 손님만 ACK를 보내 SyncookiesRecv가 1이 됐다. 우선순위나 대기열 확장은 일어나지 않았다."
+  prompt: 쿠키를 켠 `srv-on`에 SYN 20개를 보낸 뒤에도 `syn-recv`는 9개였다. 그런데 손님은 접속에 성공했다. 이유는?
+  choices:
+  - 쿠키를 켜면 대기열 길이가 두 배가 된다
+  - 쿠키가 반열린 연결 9개를 지워 자리를 만들었다
+  - 손님의 SYN은 우선순위가 높아 대기열 맨 앞에 들어갔다
+  - 대기열이 찬 뒤의 SYN에 상태를 순서 번호에 담은 SYN-ACK로 답하고, 돌아온 ACK로 연결을 맺었다
+  answer: 3
+  explanation: SYN 쿠키는 대기열을 비우지 않고(9개 그대로), 대기열이 찬 뒤에 온 SYN을 기억하지 않는 대신 순서 번호에 정보를 담아 보낸다. 손님만 ACK를 보내 SyncookiesRecv가 1이 됐다. 우선순위나 대기열 확장은 일어나지 않았다.
   source:
-    quote: "차이는 대기열이 찬 뒤에 온 SYN을 처리하는 방식이다."
+    quote: 차이는 대기열이 찬 뒤에 온 SYN을 처리하는 방식이다.
 - id: ch15-i07
   rev: 1
   placement: inline
-  section: '15-6'
+  section: 15-6
   objective: 3
   type: ox
-  prompt: "정상 접속이 아주 많아 대기열이 자주 차는 서버라면, 대기열을 늘리기보다 SYN 쿠키에 기대는 것이 커널 문서의 권고다."
+  prompt: 정상 접속이 아주 많아 대기열이 자주 차는 서버라면, 대기열을 늘리기보다 SYN 쿠키에 기대는 것이 커널 문서의 권고다.
   answer: false
-  explanation: "커널 문서는 쿠키가 비상용 장치이며 정상 접속이 많은 서버를 버티게 하려고 쓰면 안 된다고 경고한다. 그런 서버는 대기열 길이를 먼저 늘린다. 쿠키는 일부 TCP 옵션과 맞지 않는 대가도 있다."
+  explanation: 커널 문서는 쿠키가 비상용 장치이며 정상 접속이 많은 서버를 버티게 하려고 쓰면 안 된다고 경고한다. 그런 서버는 대기열 길이를 먼저 늘린다. 쿠키는 일부 TCP 옵션과 맞지 않는 대가도 있다.
   source:
-    quote: "Linux 커널 문서는 쿠키가 비상용 장치이며, 정상 접속이 많은 서버를 버티게 하려고 쓰면 안 된다고 경고한다."
+    quote: Linux 커널 문서는 쿠키가 비상용 장치이며, 정상 접속이 많은 서버를 버티게 하려고 쓰면 안 된다고 경고한다.
 - id: ch15-i08
   rev: 1
   placement: inline
-  section: '15-7'
+  section: 15-7
   objective: 4
   type: mcq
-  prompt: "`guard`의 규칙을 `ct count over 2`로 바꾸고 `conn.py`로 같은 주소에서 연결 5개를 열면 몇 개가 성공하나?"
-  choices: ["1개", "2개", "3개", "5개"]
-  answer: 1
-  explanation: "over N은 추적 중인 연결이 N개를 넘으면 거절한다. 연결 2개가 맺어진 뒤 세 번째 SYN이 올 때 이미 2개이므로 새 연결을 포함하면 2를 넘어 거절된다. 원래 규칙(over 3)에서 세 개가 성공한 것과 같은 계산이다. 1개는 '이상이면'으로 읽은 실수, 3개는 원래 규칙의 결과, 5개는 규칙이 없을 때다."
+  prompt: '`guard`의 규칙을 `ct count over 2`로 바꾸고 `conn.py`로 같은 주소에서 연결 5개를 열면 몇 개가 성공하나?'
+  choices:
+  - 3개
+  - 1개
+  - 2개
+  - 5개
+  answer: 2
+  explanation: over N은 추적 중인 연결이 N개를 넘으면 거절한다. 연결 2개가 맺어진 뒤 세 번째 SYN이 올 때 이미 2개이므로 새 연결을 포함하면 2를 넘어 거절된다. 원래 규칙(over 3)에서 세 개가 성공한 것과 같은 계산이다. 1개는 '이상이면'으로 읽은 실수, 3개는 원래 규칙의 결과, 5개는 규칙이 없을 때다.
   source:
-    quote: "네 번째 SYN이 올 때 이 주소의 연결은 이미 3개였고, \"3개를 넘으면\"에 해당해 RST를 받았다."
+    quote: 네 번째 SYN이 올 때 이 주소의 연결은 이미 3개였고, "3개를 넘으면"에 해당해 RST를 받았다.
 - id: ch15-i09
   rev: 1
   placement: inline
-  section: '15-8'
+  section: 15-8
   objective: 4
   type: predict
-  prompt: "15-8절의 토큰 버킷과 같은 코드다. 출력은?"
-  code: |
-    class TokenBucket:
-        def __init__(self, rate, capacity):
-            self.rate, self.capacity = rate, capacity
-            self.tokens, self.last = capacity, 0.0
-        def allow(self, now):
-            self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)
-            self.last = now
-            if self.tokens >= 1:
-                self.tokens -= 1
-                return True
-            return False
-
-    b = TokenBucket(rate=1, capacity=2)
-    print(sum(b.allow(t) for t in [0, 0, 0, 0, 10, 10, 10]))
-  choices: ["3", "4", "5", "7"]
+  prompt: 15-8절의 토큰 버킷과 같은 코드다. 출력은?
+  code: "class TokenBucket:\n    def __init__(self, rate, capacity):\n        self.rate, self.capacity = rate, capacity\n        self.tokens, self.last = capacity, 0.0\n    def allow(self, now):\n        self.tokens = min(self.capacity, self.tokens + (now - self.last) * self.rate)\n        self.last = now\n        if self.tokens >= 1:\n            self.tokens -= 1\n            return True\n        return False\n\nb = TokenBucket(rate=1, capacity=2)\nprint(sum(b.allow(t) for t in [0, 0, 0, 0, 10, 10, 10]))\n"
+  choices:
+  - '5'
+  - '4'
+  - '3'
+  - '7'
   answer: 1
-  explanation: "0초에 통 크기 2만큼 두 요청이 통과하고 나머지 둘은 거절된다. 10초 동안 10개가 채워지지만 통 크기 2를 넘지 못하므로 10초의 세 요청 중 둘만 통과한다. 합은 4다. 5는 10초 동안 쌓인 토큰을 통 크기로 자르지 않은 계산이고, 7은 제한이 없을 때, 3은 10초에 하나만 통과한다고 본 것이다."
+  explanation: 0초에 통 크기 2만큼 두 요청이 통과하고 나머지 둘은 거절된다. 10초 동안 10개가 채워지지만 통 크기 2를 넘지 못하므로 10초의 세 요청 중 둘만 통과한다. 합은 4다. 5는 10초 동안 쌓인 토큰을 통 크기로 자르지 않은 계산이고, 7은 제한이 없을 때, 3은 10초에 하나만 통과한다고 본 것이다.
   source:
-    quote: "토큰은 정해진 속도로 다시 채워지지만 통의 크기를 넘지 않는다."
+    quote: 토큰은 정해진 속도로 다시 채워지지만 통의 크기를 넘지 않는다.
 - id: ch15-i10
   rev: 1
   placement: inline
-  section: '15-9'
+  section: 15-9
   objective: 4
   type: ox
-  prompt: "실험이 끝난 뒤 `docker compose -p ns15 down -v`만 하면, 공격자 컨테이너에 넣었던 RST 차단 규칙은 따로 지우지 않아도 남지 않는다."
+  prompt: 실험이 끝난 뒤 `docker compose -p ns15 down -v`만 하면, 공격자 컨테이너에 넣었던 RST 차단 규칙은 따로 지우지 않아도 남지 않는다.
   answer: true
-  explanation: "nftables 규칙과 반열린 연결은 그 컨테이너의 네트워크 네임스페이스 안에만 있어 컨테이너를 지우면 함께 사라진다. 내 PC의 규칙을 바꾼 것이 아니다."
+  explanation: nftables 규칙과 반열린 연결은 그 컨테이너의 네트워크 네임스페이스 안에만 있어 컨테이너를 지우면 함께 사라진다. 내 PC의 규칙을 바꾼 것이 아니다.
   source:
-    quote: "반열린 연결과 nftables 규칙은 컨테이너의 네트워크 네임스페이스 안에만 있으므로 컨테이너와 함께 사라진다."
+    quote: 반열린 연결과 nftables 규칙은 컨테이너의 네트워크 네임스페이스 안에만 있으므로 컨테이너와 함께 사라진다.
 - id: ch15-e01
   rev: 1
   placement: end
-  section: '15-2'
+  section: 15-2
   objective: 1
   type: mcq
-  prompt: "검색 페이지 하나가 데이터베이스를 오래 붙잡는다. 공격자가 이 페이지만 초당 수십 번 요청하자 앱의 데이터베이스 연결이 바닥났다. 이 공격은 어느 갈래이고, 어디서 막는 것이 알맞나?"
-  choices: ["대역폭 고갈, 회선 제공자", "프로토콜 상태 고갈, SYN 쿠키", "응용 자원 고갈, 앱의 속도 제한과 연결 제한", "반사·증폭 공격, 출발지 주소 걸러 내기"]
-  answer: 2
-  explanation: "먼저 바닥난 것이 앱의 데이터베이스 연결이므로 응용 자원 고갈이고, 표대로 앱의 속도 제한과 연결 제한으로 막는다. 회선은 가득 차지 않았고, 핸드셰이크는 정상으로 끝나 SYN 쿠키와 상관없다. 공개 서버의 큰 응답을 이용한 것도 아니다."
+  prompt: 검색 페이지 하나가 데이터베이스를 오래 붙잡는다. 공격자가 이 페이지만 초당 수십 번 요청하자 앱의 데이터베이스 연결이 바닥났다. 이 공격은 어느 갈래이고, 어디서 막는 것이 알맞나?
+  choices:
+  - 응용 자원 고갈, 앱의 속도 제한과 연결 제한
+  - 대역폭 고갈, 회선 제공자
+  - 반사·증폭 공격, 출발지 주소 걸러 내기
+  - 프로토콜 상태 고갈, SYN 쿠키
+  answer: 0
+  explanation: 먼저 바닥난 것이 앱의 데이터베이스 연결이므로 응용 자원 고갈이고, 표대로 앱의 속도 제한과 연결 제한으로 막는다. 회선은 가득 차지 않았고, 핸드셰이크는 정상으로 끝나 SYN 쿠키와 상관없다. 공개 서버의 큰 응답을 이용한 것도 아니다.
   source:
-    quote: "| 응용 자원 고갈(application layer) | 앱의 작업자, 데이터베이스 연결, CPU | 무거운 검색 요청을 반복한다 | 앱의 속도 제한, 연결 제한 |"
+    quote: '| 응용 자원 고갈(application layer) | 앱의 작업자, 데이터베이스 연결, CPU | 무거운 검색 요청을 반복한다 | 앱의 속도 제한, 연결 제한 |'
 - id: ch15-e02
   rev: 1
   placement: end
-  section: '15-4'
+  section: 15-4
   objective: 2
   type: blank
-  prompt: "서버에서 SYN-RECEIVED 상태의 TCP 연결만 보려면 `ss -tan state ____`를 실행한다. 빈칸을 채운다."
-  answer: ["syn-recv"]
-  explanation: "ss의 state 필터 이름은 syn-recv다. 첫 줄은 열 제목이므로 개수를 셀 때는 tail -n +2로 뺀다."
+  prompt: 서버에서 SYN-RECEIVED 상태의 TCP 연결만 보려면 `ss -tan state ____`를 실행한다. 빈칸을 채운다.
+  answer:
+  - syn-recv
+  explanation: ss의 state 필터 이름은 syn-recv다. 첫 줄은 열 제목이므로 개수를 셀 때는 tail -n +2로 뺀다.
   source:
-    quote: "`ss -tan state syn-recv`는 `SYN-RECEIVED` 상태의 TCP 연결만 보인다."
+    quote: '`ss -tan state syn-recv`는 `SYN-RECEIVED` 상태의 TCP 연결만 보인다.'
 - id: ch15-e03
   rev: 1
   placement: end
-  section: '15-4'
+  section: 15-4
   objective: 2
   type: mcq
-  prompt: "실제 공격자가 출발지 주소를 속이면, 이 장의 실험에서 공격자 쪽 RST를 막은 것과 같은 효과가 나는 이유는?"
-  choices: ["속인 주소에 컴퓨터가 없으면 SYN-ACK에 RST로 답할 쪽이 없어 반열린 연결이 남는다", "주소를 속이면 서버가 SYN-ACK를 보내지 않는다", "주소를 속이면 서버의 SYN 쿠키가 꺼진다", "주소를 속이면 대기열 길이가 줄어든다"]
-  answer: 0
-  explanation: "반열린 연결을 지우는 것은 RST였다. 속인 주소에 아무도 없으면 RST가 오지 않으므로 서버는 63초 동안 반열린 연결을 기억한다. 서버는 속인 주소로도 SYN-ACK를 보내며, 쿠키 설정과 대기열 길이는 출발지 주소로 바뀌지 않는다."
+  prompt: 출발지 주소를 속인 SYN 범람에서, 속인 주소 가운데 하나가 실제로 켜져 있는 다른 컴퓨터의 주소였다. 서버가 그 주소로 보낸 SYN-ACK와 그 반열린 연결은 어떻게 되나?
+  choices:
+  - 그 컴퓨터가 ACK로 답해 연결이 맺어진다
+  - 서버는 속인 주소로는 SYN-ACK를 보내지 않으므로 아무 일도 없다
+  - 그 컴퓨터는 자기가 연 적 없는 연결이라 RST로 답하고, 서버는 그 반열린 연결을 지운다
+  - 주소와 상관없이 반열린 연결은 63초 동안 남는다
+  answer: 2
+  explanation: '15-4절에서 공격자 커널은 자기가 연 적 없는 연결의 SYN-ACK에 RST로 답했고, 서버는 RST를 받고 반열린 연결을 지웠다. 속인 주소에 켜진 컴퓨터가 있으면 그 컴퓨터가 같은 일을 한다. 반열린 연결이 남는 것은 속인 주소에 컴퓨터가 없어 RST가 오지 않을 때다. 오답 해설: 그 컴퓨터는 SYN을 보낸 적이 없으므로 ACK로 연결을 이어 가지 않는다. 서버는 SYN에 적힌 출발지 주소로 SYN-ACK를 보낸다. 63초는 RST가 오지 않을 때 반열린 연결이 끝나는 시간이고, RST가 오면 그 전에 지워진다.'
   source:
-    quote: "속인 주소에 컴퓨터가 없으면 RST가 오지 않아 반열린 연결이 남는다."
+    quote: 속인 주소에 컴퓨터가 없으면 RST가 오지 않아 반열린 연결이 남는다.
 - id: ch15-e04
   rev: 1
   placement: end
-  section: '15-4'
+  section: 15-4
   objective: 2
   type: mcq
-  prompt: "RST를 막은 공격자가 쿠키를 끈 서버에 SYN 30개를 보냈다. 이 원고의 커널처럼 반열린 연결이 9개까지 쌓인다면 `TcpExtTCPReqQFullDrop`은 몇이 되나? (이전 값은 0이고 다른 접속은 없다)"
-  choices: ["9", "21", "30", "39"]
+  prompt: RST를 막은 공격자가 쿠키를 끈 서버에 SYN 30개를 보냈다. 이 원고의 커널처럼 반열린 연결이 9개까지 쌓인다면 `TcpExtTCPReqQFullDrop`은 몇이 되나? (이전 값은 0이고 다른 접속은 없다)
+  choices:
+  - '9'
+  - '21'
+  - '39'
+  - '30'
   answer: 1
-  explanation: "대기열에 남은 수와 버린 수의 합이 보낸 수다. 9개가 남으면 30 - 9 = 21개를 버린다. 실험의 20개에서 9 + 11 = 20이었던 것과 같은 계산이다. 9는 남은 수, 30은 보낸 수, 39는 둘을 더한 실수다."
+  explanation: 대기열에 남은 수와 버린 수의 합이 보낸 수다. 9개가 남으면 30 - 9 = 21개를 버린다. 실험의 20개에서 9 + 11 = 20이었던 것과 같은 계산이다. 9는 남은 수, 30은 보낸 수, 39는 둘을 더한 실수다.
   source:
-    quote: "9와 11을 더하면 보낸 SYN 20개다."
+    quote: 9와 11을 더하면 보낸 SYN 20개다.
 - id: ch15-e05
   rev: 1
   placement: end
-  section: '15-5'
+  section: 15-5
   objective: 3
   type: ox
-  prompt: "반열린 연결이 수천 개의 서로 다른 출발지 주소에서 왔다면, 출발지 주소를 방화벽에서 하나씩 막는 방법만으로 충분히 대응할 수 있다."
+  prompt: 반열린 연결이 수천 개의 서로 다른 출발지 주소에서 왔다면, 출발지 주소를 방화벽에서 하나씩 막는 방법만으로 충분히 대응할 수 있다.
   answer: false
-  explanation: "출발지를 속인 공격은 주소가 흩어지므로 주소를 막는 방법이 잘 통하지 않는다. 그래서 주소와 상관없이 동작하는 SYN 쿠키 같은 방어가 필요하다. 한 주소에 몰린 실험의 경우와 구별해야 한다."
+  explanation: 출발지를 속인 공격은 주소가 흩어지므로 주소를 막는 방법이 잘 통하지 않는다. 그래서 주소와 상관없이 동작하는 SYN 쿠키 같은 방어가 필요하다. 한 주소에 몰린 실험의 경우와 구별해야 한다.
   source:
-    quote: "출발지를 속인 공격은 주소가 흩어지므로 주소를 막는 방법이 잘 통하지 않는다."
+    quote: 출발지를 속인 공격은 주소가 흩어지므로 주소를 막는 방법이 잘 통하지 않는다.
 - id: ch15-e06
   rev: 1
   placement: end
-  section: '15-5'
+  section: 15-5
   objective: 3
   type: blank
-  prompt: "SYN 쿠키를 켠 서버가 대기열이 찬 뒤 쿠키를 담은 SYN-ACK를 보낸 횟수를 보려면 `nstat -az ____`를 실행한다. 빈칸의 카운터 이름을 적는다."
-  answer: ["TcpExtSyncookiesSent"]
-  explanation: "TcpExtSyncookiesSent는 쿠키로 답한 수, TcpExtSyncookiesRecv는 쿠키가 담긴 ACK를 받아 연결을 맺은 수다. 실험에서는 각각 12와 1이었다."
+  prompt: SYN 쿠키를 켠 서버가 대기열이 찬 뒤 쿠키를 담은 SYN-ACK를 보낸 횟수를 보려면 `nstat -az ____`를 실행한다. 빈칸의 카운터 이름을 적는다.
+  answer:
+  - TcpExtSyncookiesSent
+  explanation: TcpExtSyncookiesSent는 쿠키로 답한 수, TcpExtSyncookiesRecv는 쿠키가 담긴 ACK를 받아 연결을 맺은 수다. 실험에서는 각각 12와 1이었다.
   source:
-    quote: "| 쿠키로 답한 요청(15-6절) | `nstat -az TcpExtSyncookiesSent` | 쿠키를 켠 서버에서 늘어난다 |"
+    quote: '| 쿠키로 답한 요청(15-6절) | `nstat -az TcpExtSyncookiesSent` | 쿠키를 켠 서버에서 늘어난다 |'
 - id: ch15-e07
   rev: 1
   placement: end
-  section: '15-6'
+  section: 15-6
   objective: 3
   type: mcq
-  prompt: "`srv-on` 실험에서 `TcpExtSyncookiesSent`는 12, `TcpExtSyncookiesRecv`는 1이었다. 두 숫자가 다른 이유는?"
-  choices: ["쿠키 11개가 위조로 판정되어 버려졌다", "공격자는 ACK를 보내지 않고 손님만 ACK를 보냈다", "쿠키는 12번 중 1번만 성공하도록 만들어졌다", "tcpdump가 ACK 11개를 가로챘다"]
-  answer: 1
-  explanation: "쿠키를 담은 SYN-ACK는 공격자에게 11개, 손님에게 1개 갔다. 공격자는 ACK를 보내지 않으므로 서버가 받은 쿠키 ACK는 손님의 1개뿐이다. 위조 판정이나 확률은 관계없고, srv-on에는 캡처를 붙이지도 않았다."
+  prompt: '`srv-on` 실험에서 `TcpExtSyncookiesSent`는 12, `TcpExtSyncookiesRecv`는 1이었다. 두 숫자가 다른 이유는?'
+  choices:
+  - 공격자는 ACK를 보내지 않고 손님만 ACK를 보냈다
+  - 쿠키는 12번 중 1번만 성공하도록 만들어졌다
+  - tcpdump가 ACK 11개를 가로챘다
+  - 쿠키 11개가 위조로 판정되어 버려졌다
+  answer: 0
+  explanation: 쿠키를 담은 SYN-ACK는 공격자에게 11개, 손님에게 1개 갔다. 공격자는 ACK를 보내지 않으므로 서버가 받은 쿠키 ACK는 손님의 1개뿐이다. 위조 판정이나 확률은 관계없고, srv-on에는 캡처를 붙이지도 않았다.
   source:
-    quote: "공격자는 ACK를 보내지 않았고, 손님만 ACK를 보내 `SyncookiesRecv`가 1이 됐다."
+    quote: 공격자는 ACK를 보내지 않았고, 손님만 ACK를 보내 `SyncookiesRecv`가 1이 됐다.
 - id: ch15-e08
   rev: 1
   placement: end
-  section: '15-7'
+  section: 15-7
   objective: 4
   type: mcq
-  prompt: "직원 30명이 NAT로 공인 주소 하나를 함께 쓰는 회사에서 서버에 주소별 `ct count over 3`을 걸었다. 어떤 일이 생기기 쉬운가?"
-  choices: ["SYN 범람만 막고 정상 직원에게는 영향이 없다", "NAT 뒤의 직원 넷째부터 정상 연결이 거절된다", "직원마다 연결 3개씩 모두 90개가 허용된다", "NAT 주소는 conntrack이 세지 않아 제한이 걸리지 않는다"]
-  answer: 1
-  explanation: "서버에는 30명이 한 주소로 보이므로 주소별 연결이 3개를 넘는 순간부터 정상 직원도 거절된다. 그래서 제한 값은 평소 사용량을 재 보고 정한다. 서버는 NAT 뒤의 사람을 구별하지 못하므로 90개가 허용되지 않고, conntrack은 주소가 NAT 주소여도 연결을 센다."
+  prompt: 직원 30명이 NAT로 공인 주소 하나를 함께 쓰는 회사가 있다. 출근 시간에 직원마다 서버에 연결을 하나씩 연다. 서버에 주소별 `ct count over 3`을 걸었다면 어떤 일이 생기기 쉬운가?
+  choices:
+  - 직원마다 연결 3개씩 모두 90개가 허용된다
+  - NAT 주소는 conntrack이 세지 않아 제한이 걸리지 않는다
+  - SYN 범람만 막고 정상 직원에게는 영향이 없다
+  - NAT 뒤의 직원 넷째부터 정상 연결이 거절된다
+  answer: 3
+  explanation: 서버에는 30명이 한 주소로 보이므로 주소별 연결이 3개를 넘는 순간부터 정상 직원도 거절된다. 그래서 제한 값은 평소 사용량을 재 보고 정한다. 서버는 NAT 뒤의 사람을 구별하지 못하므로 90개가 허용되지 않고, conntrack은 주소가 NAT 주소여도 연결을 센다.
   source:
-    quote: "회사 하나가 NAT로 주소 하나를 함께 쓰면(2장) 직원 넷만 접속해도 넷째가 거절된다."
+    quote: 회사 하나가 NAT로 주소 하나를 함께 쓰면(2장) 직원 넷만 접속해도 넷째가 거절된다.
 - id: ch15-e09
   rev: 1
   placement: end
-  section: '15-7'
+  section: 15-7
   objective: 4
   type: mcq
-  prompt: "`limit rate 1/minute burst 4 packets`인 규칙에 ping 20개를 0.2초 간격으로 보낸 결과 4개가 돌아왔다. 같은 ping을 하나 더 보내기 전에 몇 분을 쉬면 다시 4개를 연달아 받을 수 있나? (토큰 버킷 모형으로 생각한다)"
-  choices: ["약 1분", "약 4분", "약 20분", "쉬어도 다시는 4개를 받지 못한다"]
-  answer: 1
-  explanation: "분당 1개씩 채워지고 통 크기는 4이므로, 비어 있는 통이 다시 4개가 되려면 약 4분이 걸린다. 1분 쉬면 1개만 찬다. 20분을 쉬어도 통 크기 4를 넘게 쌓이지 않으며, 시간이 지나면 다시 채워지므로 마지막 보기도 틀리다."
+  prompt: '`limit rate 1/minute burst 4 packets`인 규칙에 ping 20개를 0.2초 간격으로 보낸 결과 4개가 돌아왔다. 같은 ping을 다시 4개 연달아 받으려면 그 전에 적어도 몇 분을 쉬어야 하나? (토큰 버킷 모형으로 생각한다)'
+  choices:
+  - 약 4분
+  - 약 1분
+  - 약 20분
+  - 쉬어도 다시는 4개를 받지 못한다
+  answer: 0
+  explanation: '분당 1개씩 채워지고 통 크기는 4이므로, 비어 있는 통이 다시 4개가 되려면 약 4분이 걸린다. 오답 해설: 1분 쉬면 1개만 찬다. 20분을 쉬어도 4개를 받지만, 4분이 지나면 통이 더 차지 않으므로 적어도 쉬어야 하는 시간이 아니다. ''다시는 받지 못한다''는 토큰이 다시 채워지지 않는다고 본 것인데, 토큰은 정해진 속도로 다시 찬다.'
   source:
-    quote: "처음 받은 4개가 `burst 4`의 몫이다."
+    quote: 처음 받은 4개가 `burst 4`의 몫이다.
 - id: ch15-e10
   rev: 1
   placement: end
-  section: '15-8'
+  section: 15-8
   objective: 4
   type: predict
-  prompt: "15-8절의 고정 창 함수다. 출력은?"
-  code: |
-    def fixed_window(times, limit, window):
-        counts = {}
-        result = []
-        for t in times:
-            w = int(t // window)
-            counts[w] = counts.get(w, 0) + 1
-            result.append(counts[w] <= limit)
-        return result
-
-    print(sum(fixed_window([0.5, 0.8, 0.9, 1.1, 1.2, 1.3, 1.4], limit=2, window=1)))
-  choices: ["2", "4", "5", "7"]
-  answer: 1
-  explanation: "0번 창(0.5, 0.8, 0.9)에서 2개, 1번 창(1.1~1.4)에서 2개가 통과해 합이 4다. 2는 창을 하나로 본 계산, 7은 제한이 없을 때, 5는 한 창에 3개를 허용한 실수다. 0.9와 1.1처럼 경계 양쪽에 몰린 요청이 각각 다른 창으로 세어진다."
+  prompt: 15-8절의 고정 창 함수다. 출력은?
+  code: "def fixed_window(times, limit, window):\n    counts = {}\n    result = []\n    for t in times:\n        w = int(t // window)\n        counts[w] = counts.get(w, 0) + 1\n        result.append(counts[w] <= limit)\n    return result\n\nprint(sum(fixed_window([0.5, 0.8, 0.9, 1.1, 1.2, 1.3, 1.4], limit=2, window=1)))\n"
+  choices:
+  - '2'
+  - '7'
+  - '5'
+  - '4'
+  answer: 3
+  explanation: 0번 창(0.5, 0.8, 0.9)에서 2개, 1번 창(1.1~1.4)에서 2개가 통과해 합이 4다. 2는 창을 하나로 본 계산, 7은 제한이 없을 때, 5는 한 창에 3개를 허용한 실수다. 0.9와 1.1처럼 경계 양쪽에 몰린 요청이 각각 다른 창으로 세어진다.
   source:
-    quote: "고정 창은 창의 경계에 몰린 요청을 놓친다."
+    quote: 고정 창은 창의 경계에 몰린 요청을 놓친다.
