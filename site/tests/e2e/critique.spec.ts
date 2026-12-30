@@ -54,8 +54,9 @@ test('과목 홈은 이어볼 장이 소개보다 먼저, 첫 화면은 읽는 �
 	expect(await y('.course-next')).toBeLessThan(await y('.course-intro'));
 	await expect(page.locator('.course-intro')).toContainText('파이썬 문법을 읽을 수 있으면');
 	await page.goto('/');
-	await expect(page.locator('[data-subject="ai"] .subject-reading')).toHaveText('4장 읽는 중');
-	await expect(page.locator('.subject-reading')).toHaveCount(1);
+	await expect(page.locator('[data-subject="ai"] .subject-count')).toContainText('4장 읽는 중');
+	await expect(page.locator('.subject-count', { hasText: '읽는 중' })).toHaveCount(1);
+	await expect(page.locator('.subject-cells .is-reading')).toHaveCount(1);
 });
 
 test('참고 자료는 이름에 링크가 걸리고, 인쇄용에는 주소가 남는다', async ({ page }) => {

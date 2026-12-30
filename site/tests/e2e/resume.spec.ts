@@ -40,17 +40,19 @@ test('장을 다 풀면 마지막 문제 아래에 결과가 나오고 첫 화�
 	await page.goto('/c/ch06/');
 	const n = await answerAll(page);
 	const end = page.locator('.chapter-end');
+	await end.scrollIntoViewIfNeeded(); // 화면에 들어올 때 켜진다(client:visible)
 	await expect(end).toContainText(`이 장을 마쳤다. ${n}문항 중`);
 	await expect(end).toContainText('부터 오늘의 복습에 다시 나온다');
 	await expect(end.getByRole('link', { name: '다음 장 읽기' })).toHaveAttribute('href', '/c/ch07/');
-	// 마지막 문항은 틀리게 답했다. 번호를 누르면 그 문제로 간다
-	const last = end.getByRole('link', { name: `${n}번`, exact: true });
-	await last.click();
-	await expect(page.locator('.chapter-quiz .quiz').nth(n - 1)).toBeInViewport();
+	// 틀린 문항의 번호를 누르면 그 문제로 간다(어느 문항이 틀리는지는 퀴즈 내용에 따라 다르다)
+	const wrong = end.getByRole('link', { name: /^\d+번$/ }).last();
+	const no = parseInt(await wrong.innerText(), 10);
+	await wrong.click();
+	await expect(page.locator('.chapter-quiz .quiz').nth(no - 1)).toBeInViewport();
 	await page.goto('/');
-	await expect(page.locator('.home-next')).toContainText('C 언어 6장을 마쳤다. 다음은 7장');
-	await expect(page.locator('.home-next').getByRole('link', { name: '다음 장 읽기' })).toHaveAttribute('href', '/c/ch07/');
-	await expect(page.locator('.home-review')).toContainText(`(${n}문항)`);
+	await expect(page.locator('.today-card')).toContainText('C 언어 6장을 마쳤다 · 다음은 7장');
+	await expect(page.locator('.today-card').getByRole('link', { name: '다음 장 읽기' })).toHaveAttribute('href', '/c/ch07/');
+	await expect(page.locator('.today-review')).toContainText(`, ${n}문항이다`);
 	await page.goto('/c/');
 	await expect(page.getByRole('link', { name: '다음 장 읽기' })).toHaveAttribute('href', '/c/ch07/');
 });

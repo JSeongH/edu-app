@@ -17,7 +17,7 @@ if (!/^\d{2,5}$/.test(port)) {
 }
 process.env.EDU_PORT = port;
 process.env.SITE_URL ||= `http://localhost:${port}`;
-process.env.BASE_URL ||= `http://localhost:${port}`;
+// BASE_URL은 넣지 않는다: 빌드가 물려받으면 Astro의 기본 경로(import.meta.env.BASE_URL)가 바뀌어 메뉴의 현재 장 표시가 사라진다
 const py = process.platform === 'win32' ? 'python' : 'python3';
 const subject = subjectFromEnv();
 const chapters = fs
