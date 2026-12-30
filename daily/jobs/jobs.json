@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "categories": {
     "ai": "AI 개발자",
     "embedded": "임베디드",
@@ -7,6 +7,50 @@
     "algo": "알고리즘"
   },
   "jobs": [
+    {
+      "id": "n33",
+      "cat": "ai",
+      "title": "연구소 빅데이터 분석·AI 솔루션 개발자 (신입/경력)",
+      "company": "이씨마이너",
+      "loc": "서울 강남구 · 마감 2027-01-01",
+      "level": "신입·경력 무관 · 대졸(4년) 이상, 졸업 예정자 지원 가능",
+      "deadline": "2027-01-01",
+      "entry": true,
+      "undergrad": true,
+      "desc": "LLM·에이전트·RAG 기반 AI 플랫폼 연구개발, 영상·텍스트·센서 멀티모달 데이터 분석, MLOps 구축.",
+      "tags": [
+        "LLM",
+        "RAG",
+        "에이전트",
+        "MLOps",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ecminer-yeonguso-bigdeiteo-ai-solrusyeon-gaebalja-caeyong-gonggo-ju-issimaineo-tvqqsyz3",
+      "source": "freehire",
+      "found": "2026-12-31"
+    },
+    {
+      "id": "n34",
+      "cat": "ai",
+      "title": "AI 개발자 · AI AX 바이브 코딩 개발자",
+      "company": "글로벌비전",
+      "loc": "서울 강서구 · 마감 2027-01-07",
+      "level": "신입·경력 3년 이상 · 초대졸 이상",
+      "deadline": "2027-01-07",
+      "entry": true,
+      "undergrad": true,
+      "desc": "사내 업무 자동화 도구와 AI 에이전트·챗봇 개발, 로컬 LLM 서버 활용, 통화 분석(STT→LLM) 파이프라인과 RAG 문서 검색 구축.",
+      "tags": [
+        "LLM",
+        "RAG",
+        "에이전트",
+        "STT",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ai-gaebalja-ai-ax-baibeu-koding-gaebalja-caeyonghabnida-ju-geulrobeolbijeon-kenyobs5",
+      "source": "freehire",
+      "found": "2026-12-31"
+    },
     {
       "id": "n31",
       "cat": "ai",
@@ -324,7 +368,8 @@
       ],
       "url": "https://linkareer.com/activity/371538",
       "source": "링커리어",
-      "found": "2026-12-25"
+      "found": "2026-12-25",
+      "closed": "2026-12-31"
     },
     {
       "id": "n19",
