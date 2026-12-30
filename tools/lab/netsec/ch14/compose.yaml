@@ -7,6 +7,7 @@ services:
     volumes:
       - ./:/lab:ro
       - pki:/pki
+      - trust:/trust
     networks:
       lab:
         ipv4_address: 10.77.14.2
@@ -16,7 +17,7 @@ services:
     hostname: client
     volumes:
       - ./:/lab:ro
-      - pki:/pki:ro
+      - trust:/trust:ro
     networks:
       lab:
         ipv4_address: 10.77.14.3
@@ -24,17 +25,18 @@ services:
   attacker:
     image: netsec-lab:1
     hostname: attacker
-    cap_add: [NET_ADMIN, NET_RAW]
+    cap_add: [NET_RAW]
     sysctls:
       net.ipv4.ip_forward: "1"
       net.ipv4.conf.all.send_redirects: "0"
     volumes:
       - ./:/lab:ro
-      - pki:/pki
     networks:
       lab:
         ipv4_address: 10.77.14.4
         mac_address: "02:00:0a:4d:0e:04"
+        driver_opts:
+          com.docker.network.endpoint.sysctls: "net.ipv4.conf.IFNAME.send_redirects=0"
 networks:
   lab:
     internal: true
@@ -44,3 +46,4 @@ networks:
           gateway: 10.77.14.1
 volumes:
   pki:
+  trust:

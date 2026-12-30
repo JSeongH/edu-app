@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" role="img" aria-labelledby="title desc">
-  <title id="title">main이 add3를 부른 뒤 add3의 프롤로그를 마친 순간의 x86-64 스택</title>
+  <title id="title">add3(1, 2, 3)가 지역 변수 s를 -8(%rbp)에 저장한 직후의 x86-64 스택</title>
   <desc id="desc">위가 높은 주소이고 스택은 아래로 자란다. 맨 위에 main의 프레임이 있고 그 안의 -8(%rbp) 칸에 지역 변수 r이 있다. 그 아래에 call add3가 넣은 반환 주소 8바이트가 8(%rbp) 자리에 있다. 그 아래 0(%rbp) 칸에 add3가 pushq로 저장한 main의 %rbp가 있고, 지금 %rbp와 %rsp가 모두 이 칸을 가리킨다. 그 아래는 %rsp보다 낮은 레드 존으로, -8(%rbp)에 지역 변수 s, -16(%rbp)는 쓰지 않는 칸, -24·-32·-40(%rbp)에 레지스터 %rdi, %rsi, %rdx로 들어온 인수 a, b, c가 저장된다. 지역 배열이 넘치면 높은 주소 쪽인 저장한 %rbp와 반환 주소를 덮는다.</desc>
   <rect width="680" height="470" rx="16" fill="#232a35"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
-    <text x="24" y="36" font-size="19" font-weight="700">add3(1, 2, 3)의 프롤로그를 마친 순간의 스택</text>
+    <text x="24" y="36" font-size="19" font-weight="700">add3(1, 2, 3)가 s를 -8(%rbp)에 저장한 직후의 스택</text>
     <text x="24" y="62" font-size="12" fill="#a0aec0">높은 주소</text>
     <path d="M60 70 V440" fill="none" stroke="#a0aec0" stroke-width="1.5"/>
     <path d="M60 450 l-6 -12 h12 z" fill="#a0aec0"/>

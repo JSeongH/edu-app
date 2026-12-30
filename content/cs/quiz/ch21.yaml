@@ -188,13 +188,13 @@
   difficulty: 2
   prompt: WHERE id + 0 = 5는 WHERE id = 5와 뜻이 같으므로 SQLite는 두 질의를 모두 INTEGER PRIMARY KEY로 찾는다.
   answer: false
-  explanation: '원고의 계획에서 id = 5는 SEARCH, id + 0 = 5는 SCAN이었다. 열에 계산을 씌우면 B-트리의 정렬 순서로 범위를 찾을 수 없다.
+  explanation: '원고의 계획에서 id = 5는 SEARCH, id + 0 = 5는 SCAN이었다. 열에 계산을 씌우면 그 열의 B-트리 정렬 순서로는 찾을 수 없다.
 
     오답 해설: "참"은 뜻이 같으면 실행 방법도 같다고 본 경우다.
 
     '
   source:
-    quote: 열에 계산을 씌우면 B-트리의 정렬 순서로 찾을 수 없다
+    quote: 열에 계산을 씌우면 그 열의 B-트리 정렬 순서로는 찾을 수 없다
 - id: ch21-e03
   rev: 1
   placement: end

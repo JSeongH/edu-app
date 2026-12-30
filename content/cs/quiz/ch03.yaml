@@ -242,9 +242,9 @@
   objective: 3
   type: ox
   difficulty: 2
-  prompt: Python의 `bytes.decode("utf-8")`은 `C0 80`처럼 1바이트로 적을 값을 길게 적은 바이트열을 U+0000으로 해독한다.
+  prompt: Python의 `bytes.decode("utf-8")`은 `C0 80`처럼 1바이트로 적을 값을 길게 적은 바이트열을 U+0000으로 디코딩한다.
   answer: false
-  explanation: '거짓이다. Python의 디코더는 `C0 80`을 invalid start byte로 거부한다. RFC 3629는 디코더가 이런 잘못된 바이트열을 해독하지 않도록 막으라고 요구한다. U+0000을 돌려준 것은 3-5절에서 만든 허술한 디코더다.
+  explanation: '거짓이다. Python의 디코더는 `C0 80`을 invalid start byte로 거부한다. RFC 3629는 디코더가 이런 잘못된 바이트열을 디코딩하지 않도록 막으라고 요구한다. U+0000을 돌려준 것은 3-5절에서 만든 허술한 디코더다.
 
     오답 해설: 참을 고르면 직접 만든 디코더와 Python의 디코더를 같은 것으로 본 것이다.
 
@@ -276,7 +276,7 @@
 
     '
   source:
-    quote: '`errors="replace"`를 주면 오류 대신 대체 문자 `U+FFFD`(�)를 넣고 계속 읽는다.'
+    quote: '`errors="replace"`를 주면 오류 대신 대체 문자(replacement character) `U+FFFD`(�)를 넣고 계속 읽는다.'
 - id: ch03-e07
   rev: 1
   placement: end

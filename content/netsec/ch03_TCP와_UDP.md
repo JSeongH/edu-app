@@ -38,7 +38,7 @@ objectives:
 
 ## 3-2. 포트와 소켓
 
-2장의 IP는 패킷을 **호스트**까지 나른다. 그런데 한 호스트에는 웹 서버, DNS 서버, SSH 서버가 함께 돈다. 받은 데이터를 어느 프로그램에 줄지는 전송 계층이 정한다. 그 표시가 **포트**(port)다. TCP와 UDP 헤더의 첫 두 칸이 출발지 포트와 목적지 포트이고, 각각 16비트라 0~65535다.
+2장의 IP는 패킷을 **호스트**까지 나른다. 그런데 한 호스트에는 웹 서버, DNS 서버, SSH 서버가 함께 돈다. 받은 데이터를 어느 프로그램에 줄지는 전송 계층이 정한다. 그 표시가 **포트**(port)다. 전송 계층의 대표 프로토콜은 **TCP**(Transmission Control Protocol)와 **UDP**(User Datagram Protocol)다. TCP와 UDP 헤더의 첫 두 칸이 출발지 포트와 목적지 포트이고, 각각 16비트라 0~65535다.
 
 IP 주소와 포트 번호의 짝을 **소켓**(socket) 주소라 하고, 프로그램이 이 주소로 데이터를 주고받는 창구도 소켓이라 부른다. TCP 연결 하나는 네 값으로 정해진다. 출발지 주소·포트와 목적지 주소·포트다. 같은 서버 포트 9000에 클라이언트 둘이 붙어도, 클라이언트 쪽 포트가 달라 연결이 섞이지 않는다.
 
@@ -129,7 +129,7 @@ State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
 LISTEN 0      1            0.0.0.0:9000      0.0.0.0:*
 ```
 
-`ss`의 `-t`는 TCP, `-l`은 듣는 소켓만, `-n`은 번호 그대로 보이라는 뜻이다([Linux 7장](/linux/ch07/)). 끝의 `'sport = :9000'`은 출발지(자기) 포트가 9000인 줄만 고르는 거르개다. `0.0.0.0:9000`은 이 컨테이너의 모든 주소에서 9000번을 듣는다는 뜻이다. 상태 `LISTEN`이 연결을 기다리는 상태다. 상대 쪽 `0.0.0.0:*`은 아직 정해진 상대가 없다는 표시다.
+`ss`의 `-t`는 TCP, `-l`은 듣는 소켓만, `-n`은 번호 그대로 보이라는 뜻이다([Linux 7장](/linux/ch07/)). 끝의 `'sport = :9000'`은 출발지(자기) 포트가 9000인 줄만 고르는 거르개다. `0.0.0.0:9000`은 이 컨테이너의 모든 주소에서 9000번을 듣는다는 뜻이다. `LISTEN`은 연결을 기다리는 상태다. 상대 쪽 `0.0.0.0:*`은 아직 정해진 상대가 없다는 표시다.
 
 ::quiz{id="ch03-i02"}
 
@@ -321,11 +321,13 @@ UDP는 다르다. 9003번은 서버가 `ping`을 받았고 아무 답도 보내�
 | 듣는다 | SYN-ACK가 오고 연결이 맺어진다 | 데이터를 받는다. 응용이 답하지 않으면 아무것도 오지 않는다 |
 | 닫혔다 | RST가 온다(`Connection refused`) | ICMP port unreachable이 온다. 보내는 프로그램은 모를 수 있다 |
 
+Linux 커널은 port unreachable 같은 ICMP 오류를 상대마다 속도 제한한다(커널 문서의 `icmp_ratelimit`, `icmp_ratemask`). 그래서 닫힌 UDP 포트에 짧은 간격으로 여러 번 보내면 일부에만 ICMP가 온다. 작성 환경에서 한 컨테이너가 다른 컨테이너의 닫힌 포트로 UDP 20개를 한꺼번에 보내자 ICMP는 6개만 왔다. 이 개수는 커널과 설정에 따라 다르다. UDP 스캔(→10장)의 결과를 읽을 때 이 점을 기억한다.
+
 ::quiz{id="ch03-i07"}
 
 ## 3-8. UDP: 연결 없이 보내기
 
-**UDP**(User Datagram Protocol)는 핸드셰이크도, 순서 번호도, 확인 응답도 없이 데이터를 한 덩어리씩 보낸다. RFC 768의 UDP 헤더는 출발지 포트, 목적지 포트, 길이, 체크섬의 네 칸, 각 16비트로 모두 8바이트다. RFC 768은 "delivery and duplicate protection are not guaranteed"라고 적는다. 순서대로 확실히 가야 하는 응용은 TCP를 쓰라고 덧붙인다. 그래서 짧은 질문과 답 하나로 끝나는 DNS(→4장)처럼, 빨리 보내고 잃으면 다시 묻는 응용이 UDP를 쓴다. **TCP**(Transmission Control Protocol)는 그 반대로 연결을 맺고, 모든 바이트에 번호를 붙여 빠짐없이 순서대로 전한다.
+UDP는 핸드셰이크도, 순서 번호도, 확인 응답도 없이 데이터를 한 덩어리씩 보낸다. RFC 768의 UDP 헤더는 출발지 포트, 목적지 포트, 길이, 체크섬의 네 칸, 각 16비트로 모두 8바이트다. RFC 768은 "delivery and duplicate protection are not guaranteed"라고 적는다. 순서대로 확실히 가야 하는 응용은 TCP를 쓰라고 덧붙인다. 그래서 짧은 질문과 답 하나로 끝나는 DNS(→4장)처럼, 빨리 보내고 잃으면 다시 묻는 응용이 UDP를 쓴다. TCP는 그 반대로 연결을 맺고, 모든 바이트에 번호를 붙여 빠짐없이 순서대로 전한다.
 
 3-7절에서 보낸 쪽이 ICMP를 몰랐던 것을 Python으로 다시 본다. 닫힌 포트를 하나 구해 UDP로 보낸다. `connect()`를 하지 않은 소켓과 한 소켓을 비교한다.
 
@@ -450,3 +452,4 @@ docker compose -p ns03 down -v
 - ss(8) 매뉴얼(`-t`, `-l`, `-n`, `state` 거르개): <https://man7.org/linux/man-pages/man8/ss.8.html>
 - nc(1) 매뉴얼(OpenBSD, `-l`, `-p`, `-u`, `-z`, `-w`, `-N`): <https://man.openbsd.org/nc.1>
 - Python 3.12, socket: <https://docs.python.org/3.12/library/socket.html>
+- Linux 커널 문서, IP Sysctl(`icmp_ratelimit`, `icmp_ratemask`): <https://docs.kernel.org/networking/ip-sysctl.html>

@@ -11,7 +11,7 @@
   - 윗줄은 안쪽 패킷, 아랫줄은 바깥 패킷이다
   - 서로 다른 두 패킷이 차례로 지나갔다
   answer: 0
-  explanation: tcpdump는 터널 패킷 하나를 두 줄로 찍는다. 윗줄은 실험망 주소 사이의 UDP 4789번 바깥 패킷이고, 아랫줄은 그 데이터 칸에 실린 안쪽 UDP다. 패킷이 둘이었다면 각 줄마다 바깥 머리가 따로 있었을 것이고, 응답이라면 주소 방향이 반대여야 한다.
+  explanation: tcpdump는 터널 패킷 하나를 두 줄로 찍는다. 윗줄은 실험망 주소 사이의 UDP 4789번 바깥 패킷이고, 아랫줄은 그 데이터 칸에 실린 안쪽 UDP다. 패킷이 둘이었다면 각 줄마다 바깥 헤더가 따로 있었을 것이고, 응답이라면 주소 방향이 반대여야 한다.
   source:
     quote: 윗줄은 바깥 패킷으로, 실험망 주소 사이의 UDP 4789번이다.
 - id: ch16-i02
@@ -45,7 +45,7 @@
   - '1350'
   - '1372'
   answer: 2
-  explanation: VXLAN이 덧붙이는 바이트는 20 + 8 + 8 + 14 = 50이므로 1400 - 50 = 1350이다. 1364는 안쪽 이더넷 머리 14를 빼먹은 값, 1372는 UDP 머리만 뺀 값, 1450은 링크 MTU 1500일 때의 값이다.
+  explanation: VXLAN이 덧붙이는 바이트는 20 + 8 + 8 + 14 = 50이므로 1400 - 50 = 1350이다. 1364는 안쪽 이더넷 헤더 14를 빼먹은 값, 1372는 UDP 헤더만 뺀 값, 1450은 링크 MTU 1500일 때의 값이다.
   source:
     quote: VXLAN의 계산값 1450은 커널이 정한 값과 같다.
 - id: ch16-i04
@@ -167,7 +167,7 @@
   - '4789'
   explanation: RFC 7348은 VXLAN이 UDP 목적지 포트 4789를 쓴다고 정한다. 캡처의 바깥 패킷에도 4789가 보였다.
   source:
-    quote: RFC 7348에 따르면 VXLAN은 이더넷 프레임을 UDP에 싣고, 8바이트 VXLAN 머리에 24비트 망 번호(VNI)를 담으며, UDP 목적지 포트로 4789를 쓴다.
+    quote: RFC 7348에 따르면 VXLAN은 이더넷 프레임을 UDP에 싣고, 8바이트 VXLAN 헤더에 24비트 망 번호(VNI)를 담으며, UDP 목적지 포트로 4789를 쓴다.
 - id: ch16-e03
   rev: 1
   placement: end
@@ -190,11 +190,11 @@
   section: 16-3
   objective: 2
   type: ox
-  prompt: '`vx0`의 MTU가 1450일 때 `ping -M do -s 1422`는 통과하고 `-s 1423`은 실패한 것은, ping의 `-s` 값에 ICMP 머리 8바이트와 IP 머리 20바이트가 더해지기 때문이다.'
+  prompt: '`vx0`의 MTU가 1450일 때 `ping -M do -s 1422`는 통과하고 `-s 1423`은 실패한 것은, ping의 `-s` 값에 ICMP 헤더 8바이트와 IP 헤더 20바이트가 더해지기 때문이다.'
   answer: true
   explanation: 1422 + 8 + 20 = 1450이라 정확히 맞고, 1423이면 1451바이트라 DF 때문에 보내기 전에 실패한다. -s는 ICMP 데이터 크기만 뜻한다.
   source:
-    quote: ICMP 머리 8바이트와 IP 머리 20바이트를 더하면 1422는 정확히 1450바이트, 1423은 1451바이트다.
+    quote: ICMP 헤더 8바이트와 IP 헤더 20바이트를 더하면 1422는 정확히 1450바이트, 1423은 1451바이트다.
 - id: ch16-e05
   rev: 1
   placement: end
@@ -210,7 +210,7 @@
   answer: 0
   explanation: 16-4절은 포트 전달이 TCP 연결의 바이트 흐름만 옮긴다고 했고, 16-6절의 VPN은 IP 패킷 전체를 옮겨 프로그램마다 포트를 따로 전달할 필요가 없다. 포트 전달도 SSH로 암호화되어 eth0에서 보고서가 보이지 않았다. 4789는 VXLAN의 포트다.
   source:
-    quote: VXLAN이 IP 패킷을 싣는 것과 달리, 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮긴다.
+    quote: VXLAN이 이더넷 프레임을 통째로 싣는 것과 달리, 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮긴다.
 - id: ch16-e06
   rev: 1
   placement: end
@@ -237,7 +237,7 @@
   answer:
   - AllowTcpForwarding no
   - DisableForwarding yes
-  explanation: sshd_config(5)에 따르면 AllowTcpForwarding의 기본값은 yes이고 no는 모든 TCP 전달을 막는다. 실험에서는 /etc/ssh/sshd_config.d/10-lab.conf에 넣고 sshd -t로 검사한 뒤 HUP으로 다시 읽혔다. 원고는 `DisableForwarding`이 X11, 에이전트, TCP 전달을 모두 끈다고 적으므로 `DisableForwarding yes`도 TCP 전달을 모두 막는 한 줄이라 정답으로 본다.
+  explanation: sshd_config(5)에 따르면 AllowTcpForwarding의 기본값은 yes이고 no는 모든 TCP 전달을 막는다. 실험에서는 /etc/ssh/sshd_config.d/10-lab.conf에 넣고 sshd -t로 검사한 뒤 HUP으로 다시 읽혔다. 원고는 `DisableForwarding`이 X11, 에이전트, TCP, 유닉스 소켓(StreamLocal) 전달을 모두 끈다고 적으므로 `DisableForwarding yes`도 TCP 전달을 모두 막는 한 줄이라 정답으로 본다.
   source:
     quote: '`sshd_config(5)` 문서에 따르면 `AllowTcpForwarding`의 기본값은 `yes`이고, `no`는 모든 TCP 전달을 막는다.'
 - id: ch16-e08
@@ -271,7 +271,7 @@
   answer: 1
   explanation: 공개 웹사이트 주소는 10.20.0.0/16에 들지 않아 eth0으로 나가므로 터널을 지나지 않는다. 그래서 카페 망에서 평문이 보일 수 있다. WireGuard는 AllowedIPs에 맞는 트래픽만 터널로 보내며, 분할 터널링이어도 다른 사이트 접속은 막히지 않는다.
   source:
-    quote: '| 분할 터널링 | 업무와 상관없는 트래픽이 회사 회선을 쓰지 않는다 | 카페 와이파이의 다른 트래픽은 그대로 노출되고, 노트북이 두 망에 동시에 걸쳐 있다 |'
+    quote: '| 분할 터널링 | 업무와 상관없는 트래픽이 회사 회선을 쓰지 않는다 | 카페 와이파이로 나가는 다른 트래픽은 VPN의 보호를 받지 않아 각 앱의 TLS에만 기대고(평문 프로토콜이면 내용이 보인다), 노트북이 두 망에 동시에 걸쳐 있다 |'
 - id: ch16-e10
   rev: 1
   placement: end

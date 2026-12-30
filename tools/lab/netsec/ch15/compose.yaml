@@ -12,7 +12,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.15.2
-    mac_address: "02:42:0a:4d:0f:02"
+        mac_address: "02:42:0a:4d:0f:02"
   cap-off:
     image: netsec-lab:1
     network_mode: "service:srv-off"
@@ -24,7 +24,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.15.3
-    mac_address: "02:42:0a:4d:0f:03"
+        mac_address: "02:42:0a:4d:0f:03"
   guard:
     <<: *listener
     cap_add: [NET_ADMIN]
@@ -32,7 +32,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.15.6
-    mac_address: "02:42:0a:4d:0f:06"
+        mac_address: "02:42:0a:4d:0f:06"
   attacker:
     image: netsec-lab:1
     cap_add: [NET_ADMIN, NET_RAW]
@@ -41,7 +41,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.15.4
-    mac_address: "02:42:0a:4d:0f:04"
+        mac_address: "02:42:0a:4d:0f:04"
   client:
     image: netsec-lab:1
     volumes:
@@ -49,7 +49,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.15.5
-    mac_address: "02:42:0a:4d:0f:05"
+        mac_address: "02:42:0a:4d:0f:05"
 networks:
   lab:
     internal: true

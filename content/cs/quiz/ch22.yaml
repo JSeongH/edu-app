@@ -115,7 +115,7 @@
 
     '
   source:
-    quote: Docker 문서에 따르면 기본 seccomp 프로필이 새 네임스페이스를 만드는 `unshare` 시스템 콜을 막고
+    quote: 같은 문서에 따르면 이 기본 프로필이 새 네임스페이스를 만드는 `unshare` 시스템 콜을 막고
 - id: ch22-i07
   rev: 1
   placement: inline

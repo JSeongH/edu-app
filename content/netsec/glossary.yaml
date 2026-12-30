@@ -11,6 +11,12 @@
 - term: 기본 경로
   english: default route
   defined_in: ch00
+- term: 장식자
+  english: decorator
+  defined_in: ch00
+- term: 리스트 컴프리헨션
+  english: list comprehension
+  defined_in: ch00
 - term: 응용 계층
   english: application layer
   defined_in: ch01
@@ -55,6 +61,9 @@
   defined_in: ch01
 - term: MTU
   english: maximum transmission unit
+  defined_in: ch01
+- term: ICMP
+  english: Internet Control Message Protocol
   defined_in: ch01
 - term: IP
   english: Internet Protocol
@@ -157,6 +166,9 @@
   defined_in: ch04
 - term: 세션
   english: session
+  defined_in: ch04
+- term: 빅 엔디언
+  english: big-endian
   defined_in: ch04
 - term: 기밀성
   english: confidentiality
@@ -284,6 +296,15 @@
 - term: 신뢰 저장소
   english: trust store
   defined_in: ch07
+- term: 타원 곡선 암호
+  english: elliptic curve cryptography
+  defined_in: ch07
+- term: 인증서 서명 요청
+  english: certificate signing request, CSR
+  defined_in: ch07
+- term: 발급자 키 식별자
+  english: Authority Key Identifier, AKI
+  defined_in: ch07
 - term: TLS
   english: Transport Layer Security
   defined_in: ch08
@@ -370,6 +391,9 @@
   defined_in: ch11
 - term: 공개 키 인증
   english: public key authentication
+  defined_in: ch11
+- term: WebAuthn
+  english: Web Authentication
   defined_in: ch11
 - term: 해석기
   english: interpreter
@@ -458,6 +482,18 @@
 - term: 동적 ARP 검사
   english: Dynamic ARP Inspection
   defined_in: ch14
+- term: 요청받지 않은 ARP 응답
+  english: unsolicited ARP reply
+  defined_in: ch14
+- term: ICMP 재지정
+  english: ICMP redirect
+  defined_in: ch14
+- term: 재귀 리졸버
+  english: recursive resolver
+  defined_in: ch14
+- term: 스텁 리졸버
+  english: stub resolver
+  defined_in: ch14
 - term: 서비스 거부
   english: denial of service
   defined_in: ch15
@@ -479,6 +515,12 @@
 - term: 토큰 버킷
   english: token bucket
   defined_in: ch15
+- term: 버스트
+  english: burst
+  defined_in: ch15
+- term: 고정 창
+  english: fixed window
+  defined_in: ch15
 - term: 터널링
   english: tunneling
   defined_in: ch16
@@ -493,6 +535,24 @@
   defined_in: ch16
 - term: VXLAN
   english: Virtual eXtensible Local Area Network
+  defined_in: ch16
+- term: 인증 헤더
+  english: Authentication Header, AH
+  defined_in: ch16
+- term: 캡슐화 보안 페이로드
+  english: Encapsulating Security Payload, ESP
+  defined_in: ch16
+- term: 인터넷 키 교환
+  english: Internet Key Exchange, IKE
+  defined_in: ch16
+- term: 보안 연관
+  english: security association, SA
+  defined_in: ch16
+- term: 전체 터널링
+  english: full tunneling
+  defined_in: ch16
+- term: 점프 서버
+  english: jump host
   defined_in: ch16
 - term: 로그 삽입
   english: log injection
@@ -512,6 +572,18 @@
 - term: 사고 대응
   english: incident response
   defined_in: ch17
+- term: 경로 거슬러 오르기
+  english: path traversal
+  defined_in: ch17
+- term: 생명 주기
+  english: life cycle
+  defined_in: ch17
+- term: 봉쇄
+  english: containment
+  defined_in: ch17
+- term: 증거 보존
+  english: evidence preservation
+  defined_in: ch17
 - term: 망 분리
   english: network segmentation
   defined_in: ch18
@@ -529,6 +601,12 @@
   defined_in: ch18
 - term: 제로 트러스트
   english: zero trust
+  defined_in: ch18
+- term: 정책 결정 지점
+  english: policy decision point, PDP
+  defined_in: ch18
+- term: 정책 집행 지점
+  english: policy enforcement point, PEP
   defined_in: ch18
 - term: 보안 점검
   english: security assessment

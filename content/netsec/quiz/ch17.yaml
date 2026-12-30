@@ -169,7 +169,7 @@
   source:
     quote: OWASP의 Logging Cheat Sheet는 사건마다 **언제, 어디서, 누가, 무엇을**(when, where, who and what) 남기라고 한다.
 - id: ch17-e02
-  rev: 1
+  rev: 2
   placement: end
   section: 17-2
   objective: 1
@@ -181,9 +181,9 @@
   - 로그에 시간대가 함께 적혀 있는지
   - 출발지 주소가 NAT 주소인지
   answer: 2
-  explanation: 시계가 다르면 로그를 비교할 수 없으므로 시간대를 함께 적는다. 9시간 차이는 시간대 차이일 가능성이 크다. JSON 여부, 비밀값 가리기, NAT는 시각 비교와 관계없다.
+  explanation: 시간대 설정은 컨테이너와 서버마다 다를 수 있으므로 로그에 시간대를 함께 적는다. 9시간 차이는 시간대 차이일 가능성이 크다. JSON 여부, 비밀값 가리기, NAT는 시각 비교와 관계없다.
   source:
-    quote: 로그의 시각은 컨테이너와 서버마다 시계가 다르면 비교할 수 없다.
+    quote: 그래도 시간대 설정은 컨테이너마다 다를 수 있다.
 - id: ch17-e03
   rev: 1
   placement: end

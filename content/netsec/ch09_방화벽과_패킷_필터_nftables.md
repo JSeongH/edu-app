@@ -33,7 +33,7 @@ objectives:
 | 표, 체인, 훅, 정책 | 기본 체인 선언 한 줄을 읽고 종류, 훅, 우선순위, 정책을 말한다 |
 | 상태 기반 기본 거부 | 80번만 허용한 뒤 80, 8080, 5432번의 결과가 성공, `Connection refused`, `timed out`으로 갈리는 이유를 말한다 |
 | 규칙 순서 | 앞에 끼워 넣은 규칙 하나가 뒤의 허용 규칙을 무력화하는 것을 보이고 Python 모형으로 재현한다 |
-| NAT, forward, Docker | 마스커레이드 전후로 서버가 본 출발지 주소를 비교하고, forward 필터가 바깥에서 먼저 여는 연결만 막는 것을 확인하고, `flush ruleset`이 Docker의 DNS를 깨는 것을 확인한다 |
+| NAT, forward, Docker | 마스커레이드 전후로 서버가 본 출발지 주소를 비교하고, forward 필터가 바깥에서 먼저 여는 연결만 막는 것을 확인하고, `flush ruleset`이 Docker의 DNS를 깨는 것을 확인한다(호스트 iptables가 nf_tables 뒤판일 때) |
 | 실습 노트북 09 | [문제 노트북](/notebooks/netsec/문제/ch09_방화벽과_패킷_필터_nftables.ipynb)의 점검 셀이 모두 통과한다. 막히면 [해설 노트북](/notebooks/netsec/해설/ch09_방화벽과_패킷_필터_nftables.ipynb)을 본다 |
 
 ## 9-2. 패킷 필터와 nftables의 구조
@@ -45,14 +45,14 @@ nftables 설정은 세 단계로 담긴다.
 | 단위 | 하는 일 | 이 장의 예 |
 |---|---|---|
 | 표(table) | 체인을 담는 그릇. 주소 계열(family)을 정한다 | `table inet filter`(IPv4와 IPv6를 함께) |
-| 체인(chain) | 규칙을 순서대로 담는다 | `chain input` |
+| 체인(chain) | 규칙을 순서대로 담는다. 2장에서 본 체인이다 | `chain input` |
 | 규칙(rule) | 조건과 판정 | `tcp dport 80 accept` |
 
 nft(8) 매뉴얼에 따르면 체인은 두 가지다. **기본 체인**(base chain)은 네트워크 스택에서 패킷이 들어오는 입구이고, 일반 체인은 점프 대상으로 규칙을 정리하는 데 쓴다. 기본 체인에는 종류(type), **훅**(hook), 우선순위(priority)를 반드시 적는다. 훅은 그림의 다섯 지점(prerouting, input, forward, output, postrouting)이다. 같은 훅에 기본 체인이 여럿이면 우선순위 값이 작은 체인을 먼저 지난다. 종류는 대부분 `filter`를 쓰고, 주소를 바꾸는 체인은 `nat`을 쓴다.
 
 기본 체인에는 **기본 정책**(policy)도 적는다. 매뉴얼은 정책을 체인 안의 규칙이 명시적으로 허용하거나 거부하지 않은 패킷을 어떻게 할지 정하는 값이라고 설명하고, `accept`(기본값)와 `drop` 두 가지가 있다고 적는다. 정책을 `drop`으로 두고 필요한 것만 허용하는 방식을 **기본 거부**(default deny)라고 한다. OWASP 개발자 가이드도 명시적으로 허용하지 않은 접근은 기본으로 거부하라고 권한다(5장의 최소 권한과 같은 생각이다).
 
-판정은 셋을 주로 쓴다. 매뉴얼에 따르면 `accept`와 `drop`은 규칙 평가를 바로 끝내는 절대 판정이다. `reject`는 맞은 패킷에 오류 패킷을 돌려보내는 점만 빼면 `drop`과 같다.
+판정은 셋을 주로 쓴다. 매뉴얼에 따르면 `accept`와 `drop`은 규칙 평가를 바로 끝내는 절대 판정이다. 다만 둘이 끝내는 범위는 다르다. 매뉴얼은 `accept`한 패킷도 다른 훅에서, 또는 같은 훅에서 뒤에 평가되는 다른 기본 체인(우선순위 값이 더 큰 체인)에서 버려질 수 있다고 적는다. `drop`은 그 자리에서 끝나고, 뒤의 체인이나 훅은 평가되지 않으므로 다시 받아들일 수 없다. 작성 환경에서 같은 input 훅에 우선순위 0인 체인(ICMP `accept`)과 우선순위 10인 체인(ICMP `drop`)을 따로 두자, 두 규칙의 카운터가 모두 1이 되고 ping은 실패했다. 뒤의 체인을 지우자 ping이 성공했다. `reject`는 맞은 패킷에 오류 패킷을 돌려보내는 점만 빼면 `drop`과 같다.
 
 | 판정 | 패킷 | 보내는 쪽이 보는 것 |
 |---|---|---|
@@ -165,7 +165,7 @@ Connection to 10.77.9.2 8080 port [tcp/http-alt] succeeded!
 Connection to 10.77.9.2 5432 port [tcp/postgresql] succeeded!
 ```
 
-아무 규칙도 넣지 않았는데 `table ip nat`이 이미 있다. Docker가 컨테이너마다 넣는 표로, 9-9절에서 다시 본다. 세 포트는 모두 열려 있다. 이제 규칙 파일을 불러온다.
+아무 규칙도 넣지 않았는데 `table ip nat`이 이미 있다. Docker가 사용자 정의 네트워크에 붙은 컨테이너에 넣는 표로, 9-9절에서 다시 본다. 작성 환경에서 기본 `bridge` 망에 붙인 컨테이너에는 이 표가 없었다. 또 작성 환경 호스트의 iptables는 nf_tables 뒤판(`iptables --version`에 `(nf_tables)`)이다. 호스트가 legacy 뒤판이면 Docker의 규칙이 `nft`에 보이지 않을 수 있고, 이 장의 `table ip nat` 출력과 9-9절 `flush ruleset`의 결과도 다를 수 있다(미검증). 세 포트는 모두 열려 있다. 이제 규칙 파일을 불러온다.
 
 ```bash
 docker compose -p ns09 exec server nft -f /lab/ruleset.nft
@@ -302,7 +302,7 @@ docker compose -p ns09 exec server nft list chain inet filter input | grep count
 
 ## 9-6. 규칙 순서
 
-nftables는 체인의 규칙을 위에서부터 평가하고, `accept`나 `drop` 같은 절대 판정이 나오면 거기서 끝낸다. 그러면 **80번을 막는 규칙을 맨 앞에 끼워 넣으면** 뒤에 있는 `tcp dport 80 accept`는 어떻게 될까? `nft insert`는 체인의 맨 앞에 규칙을 넣는다.
+nftables는 체인의 규칙을 위에서부터 평가하고, `accept`나 `drop` 같은 절대 판정이 나오면 그 체인의 평가를 거기서 끝낸다. 그러면 **80번을 막는 규칙을 맨 앞에 끼워 넣으면** 뒤에 있는 `tcp dport 80 accept`는 어떻게 될까? `nft insert`는 체인의 맨 앞에 규칙을 넣는다.
 
 ```bash
 docker compose -p ns09 exec server nft insert rule inet filter input tcp dport 80 drop
@@ -535,9 +535,9 @@ sudo iptables-save | grep -E 'DOCKER-INTERNAL.*10\.77\.9\.'
 
 internal 망의 브리지로 나가는 패킷 중 출발지가 실험망 서브넷이 아닌 것과, 브리지에서 들어오는 패킷 중 목적지가 실험망 서브넷이 아닌 것을 버린다. 0장에서 확인한 "internal 망은 바깥에 닿지 않는다"는 성질을 만드는 규칙이 이것이다. 출발지가 `192.168.50.2`인 패킷은 첫 규칙에 걸렸다. 작성 환경에서 `iptables -L DOCKER-INTERNAL -v -n -x`로 보니, NAT 없이 한 번 접속한 뒤 첫 규칙의 카운터가 0에서 2(SYN과 재전송)로 늘었다. 마스커레이드로 출발지를 `10.77.9.4`로 바꾸자 이 규칙에 걸리지 않고 통과했다. 이 명령은 Linux 호스트의 root 권한이 필요하며, Docker Desktop과 WSL에서 같은 결과가 나오는지는 확인하지 못했다(미검증).
 
-Docker 문서는 iptables 방식에서 사용자 규칙을 `DOCKER-USER` 체인에 넣으라고 권한다. Docker 29.0.0부터는 nftables 방식도 쓸 수 있지만 실험 기능이고, 그 방식에는 `DOCKER-USER` 체인이 없어 별도의 표와 기본 체인을 만들어야 한다고 적는다. [Docker 5-2](/docker/ch05/)에서 본 것처럼 Docker로 공개한 포트는 ufw 규칙이 적용되기 전에 라우팅되어 ufw 설정이 무시된다. 호스트 방화벽으로 컨테이너를 지키려면 이런 구조를 먼저 알아야 한다.
+Docker 문서는 iptables 방식에서 사용자 규칙을 `DOCKER-USER` 체인에 넣으라고 권한다. Docker 29.0.0부터는 nftables 방식도 쓸 수 있지만 실험 기능이고, 그 방식에는 `DOCKER-USER` 체인이 없어 별도의 표와 기본 체인을 만들어야 한다고 적는다. [Docker 5-2](/docker/ch05/)에서 본 것처럼 Docker로 공개한 포트는 ufw 규칙이 적용되기 전에 라우팅되어 ufw 설정이 무시된다. 9-2절에서 본 것처럼 `accept`는 그 기본 체인의 평가만 끝낸다. 그래서 호스트에 내 표를 따로 만들어 `accept`해도, 같은 훅에 있는 Docker의 체인이 그 패킷을 버릴 수 있다. Docker의 nftables 문서도 nftables의 `accept` 규칙은 최종 판정이 아니라서, 받아들인 패킷을 다른 기본 체인이 버릴 수 있다고 적는다. 호스트 방화벽으로 컨테이너를 지키려면 이런 구조를 먼저 알아야 한다.
 
-**둘째, 컨테이너 안의 규칙.** 9-3절에서 아무것도 넣기 전에 본 `table ip nat`은 Docker가 컨테이너의 네임스페이스에 넣은 표다. 내장 DNS 서버(`127.0.0.11`)로 가는 질의를 실제 DNS 처리 포트로 돌려보내는 규칙이 들어 있다(작성 환경의 `nft list ruleset`에서 `ip daddr 127.0.0.11 … dport 53`을 바꾸는 규칙을 확인했다. 포트 번호는 컨테이너마다 달라 싣지 않았다). 흔히 쓰는 `flush ruleset`으로 "깨끗하게" 시작하면 이 표까지 지워진다.
+**둘째, 컨테이너 안의 규칙.** 9-3절에서 아무것도 넣기 전에 본 `table ip nat`은 Docker가 컨테이너의 네임스페이스에 넣은 표다. 내장 DNS 서버(`127.0.0.11`)로 가는 질의를 실제 DNS 처리 포트로 돌려보내는 규칙이 들어 있다(작성 환경의 `nft list ruleset`에서 `ip daddr 127.0.0.11 … dport 53`을 바꾸는 규칙을 확인했다. 포트 번호는 컨테이너마다 달라 싣지 않았다). 흔히 쓰는 `flush ruleset`으로 "깨끗하게" 시작하면 이 표까지 지워진다. 아래 결과는 호스트 iptables가 nf_tables 뒤판인 작성 환경의 것이다(9-3절).
 
 ```bash
 docker compose -p ns09 exec gw bash -c 'nft list tables; getent hosts server || echo "이름 풀이 실패"

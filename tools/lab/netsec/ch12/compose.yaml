@@ -1,4 +1,3 @@
-name: ns12
 x-app: &app
   image: netsec-lab:1
   volumes:
@@ -13,7 +12,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.12.2
-    mac_address: "02:42:0a:4d:0c:02"
+        mac_address: "02:00:0a:4d:0c:02"
   safe:
     <<: *app
     environment:
@@ -21,7 +20,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.12.3
-    mac_address: "02:42:0a:4d:0c:03"
+        mac_address: "02:00:0a:4d:0c:03"
   client:
     image: netsec-lab:1
     volumes:
@@ -30,7 +29,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.12.4
-    mac_address: "02:42:0a:4d:0c:04"
+        mac_address: "02:00:0a:4d:0c:04"
 networks:
   lab:
     internal: true

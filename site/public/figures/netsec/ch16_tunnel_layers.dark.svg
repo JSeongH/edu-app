@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
   <title id="title">터널 안팎의 패킷: VXLAN과 SSH 포트 전달</title>
-  <desc id="desc">위쪽은 VXLAN 패킷의 구조다. 바깥 IPv4 머리 20바이트, UDP 머리 8바이트(목적지 4789), VXLAN 머리 8바이트, 안쪽 이더넷 머리 14바이트가 붙어 모두 50바이트가 덧붙고, 그 뒤에 안쪽 IP 패킷이 실린다. 안쪽 UDP 내용 password=hunter2는 캡처에서 그대로 보인다. 링크 MTU 1500에서 50을 빼 안쪽 MTU는 1450이다. 아래쪽은 SSH 로컬 포트 전달이다. 클라이언트의 127.0.0.1:9000으로 들어간 요청이 22번 SSH 연결 안에서 암호화되어 서버의 sshd에 닿고, sshd가 127.0.0.1:8080 웹 서버에 평문으로 다시 연결한다. 서버 eth0 캡처에는 보고서 글자가 0번, lo 캡처에는 1번 보인다.</desc>
+  <desc id="desc">위쪽은 VXLAN 패킷의 구조다. 바깥 IPv4 헤더 20바이트, UDP 헤더 8바이트(목적지 4789), VXLAN 헤더 8바이트, 안쪽 이더넷 헤더 14바이트가 붙어 모두 50바이트가 덧붙고, 그 뒤에 안쪽 IP 패킷이 실린다. 안쪽 UDP 내용 password=hunter2는 캡처에서 그대로 보인다. 링크 MTU 1500에서 50을 빼 안쪽 MTU는 1450이다. 아래쪽은 SSH 로컬 포트 전달이다. 클라이언트의 127.0.0.1:9000으로 들어간 요청이 22번 SSH 연결 안에서 암호화되어 서버의 sshd에 닿고, sshd가 127.0.0.1:8080 웹 서버에 평문으로 다시 연결한다. 서버 eth0 캡처에는 보고서 글자가 0번, lo 캡처에는 1번 보인다.</desc>
   <rect width="680" height="400" rx="16" fill="#232a35"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
     <text x="24" y="34" font-size="19" font-weight="700">터널은 패킷을 싣는다, 암호화는 따로다</text>

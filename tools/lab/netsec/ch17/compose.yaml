@@ -9,7 +9,7 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.17.2
-    mac_address: "02:42:0a:4d:11:02"
+        mac_address: "02:42:0a:4d:11:02"
   capture:
     image: netsec-lab:1
     network_mode: "service:web"
@@ -19,19 +19,19 @@ services:
     networks:
       lab:
         ipv4_address: 10.77.17.3
-    mac_address: "02:42:0a:4d:11:03"
+        mac_address: "02:42:0a:4d:11:03"
   user:
     image: netsec-lab:1
     networks:
       lab:
         ipv4_address: 10.77.17.4
-    mac_address: "02:42:0a:4d:11:04"
+        mac_address: "02:42:0a:4d:11:04"
   guesser:
     image: netsec-lab:1
     networks:
       lab:
         ipv4_address: 10.77.17.5
-    mac_address: "02:42:0a:4d:11:05"
+        mac_address: "02:42:0a:4d:11:05"
 networks:
   lab:
     internal: true

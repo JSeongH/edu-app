@@ -38,11 +38,11 @@ objectives:
 
 ## 4-2. DNS: 이름을 주소로 바꾸는 질문
 
-3장까지 패킷은 모두 IP 주소로 상대를 가리켰다. 사람은 주소 대신 `www.lab.test` 같은 **도메인 이름**(domain name)을 쓴다. 이름을 주소로 바꿔 주는 체계가 **DNS**(Domain Name System)다. RFC 1035는 DNS 메시지의 모양을 정하고, 질의를 UDP 53번 포트로 보낸다고 적는다. 3-8절에서 본 대로 질문 하나와 답 하나로 끝나는 대화라 UDP를 쓴다.
+3장까지 패킷은 모두 IP 주소로 상대를 가리켰다. 사람은 주소 대신 `www.lab.test` 같은 **도메인 이름**(domain name)을 쓴다. 이름을 주소로 바꿔 주는 체계가 **DNS**(Domain Name System)다. RFC 1035는 DNS 메시지의 모양을 정하고, 이름 서버에 UDP 53번과 TCP 53번으로 접속할 수 있다고 적는다. 보통의 질의에는 UDP를 권한다. 3-8절에서 본 대로 질문 하나와 답 하나로 끝나는 대화이기 때문이다. 이 장의 실험도 UDP를 쓴다.
 
 DNS 서버가 가진 정보 한 줄을 **기록**(resource record)이라 한다. 기록마다 종류(TYPE)가 있다. RFC 1035는 A(값 1, 호스트 주소), NS(2, 이름 서버), CNAME(5, 별명의 정식 이름), MX(15, 메일 교환), TXT(16, 문자열)를 정한다. IPv6 주소를 담는 AAAA는 RFC 3596이 값 28로 더했다.
 
-**질의**(query) 메시지는 12바이트 머리와 질문 칸으로 이루어진다. 머리의 첫 16비트는 질의 ID다. RFC 1035는 이 값을 질의를 만든 프로그램이 정하고 응답에 그대로 복사해, 질의와 응답을 짝짓는 데 쓴다고 적는다. 그다음 16비트가 플래그, 그 뒤 네 칸이 질문·답·권한·추가 기록의 개수다. 질문 칸의 이름은 점을 빼고 **라벨마다 길이 한 바이트와 그 글자들**을 차례로 적고, 길이 0인 바이트로 끝낸다. 그 뒤에 종류와 클래스(IN은 1)가 2바이트씩 온다. `www.lab.test`의 A 질의는 몇 바이트일까? 예측한 뒤 직접 만든다.
+**질의**(query) 메시지는 12바이트 헤더와 질문 칸으로 이루어진다. 헤더의 첫 16비트는 질의 ID다. RFC 1035는 이 값을 질의를 만든 프로그램이 정하고 응답에 그대로 복사해, 질의와 응답을 짝짓는 데 쓴다고 적는다. 그다음 16비트가 플래그, 그 뒤 네 칸이 질문·답·권한·추가 기록의 개수다. 질문 칸의 이름은 점을 빼고 **라벨마다 길이 한 바이트와 그 글자들**을 차례로 적고, 길이 0인 바이트로 끝낸다. 그 뒤에 종류와 클래스(IN은 1)가 2바이트씩 온다. `www.lab.test`의 A 질의는 몇 바이트일까? 예측한 뒤 직접 만든다.
 
 ```python
 import struct
@@ -56,17 +56,17 @@ def dns_query(name, qid=0x1234, qtype=1):
 
 q = dns_query("www.lab.test")
 print(len(q), "바이트")
-print("머리 ", q[:12].hex(" "))
+print("헤더 ", q[:12].hex(" "))
 print("질문 ", q[12:].hex(" "))
 ```
 
 ```output
 30 바이트
-머리  12 34 01 00 00 01 00 00 00 00 00 00
+헤더  12 34 01 00 00 01 00 00 00 00 00 00
 질문  03 77 77 77 03 6c 61 62 04 74 65 73 74 00 00 01 00 01
 ```
 
-머리 12바이트, 이름 14바이트(`03 www 03 lab 04 test 00`), 종류와 클래스 4바이트로 모두 30바이트다. 플래그 `0x0100`은 RD(recursion desired) 비트 하나만 켠 값이다. RFC 1035는 RD를 "이 질의를 끝까지 대신 풀어 달라"는 요청으로 정하고, 응답에 그대로 복사한다고 적는다. `!`는 3장에서처럼 네트워크 바이트 순서(빅 엔디언)로 묶으라는 뜻이다. 이 바이트들 어디에도 암호화는 없다. 이름이 글자 그대로 들어 있다.
+헤더 12바이트, 이름 14바이트(`03 www 03 lab 04 test 00`), 종류와 클래스 4바이트로 모두 30바이트다. 플래그 `0x0100`은 RD(recursion desired) 비트 하나만 켠 값이다. RFC 1035는 RD를 "이 질의를 끝까지 대신 풀어 달라"는 요청으로 정하고, 응답에 그대로 복사한다고 적는다. `!`는 3장에서처럼 네트워크 바이트 순서, 곧 빅 엔디언(big-endian)으로 묶으라는 뜻이다. 이 바이트들 어디에도 암호화는 없다. 이름이 글자 그대로 들어 있다.
 
 ::quiz{id="ch04-i01"}
 
@@ -172,7 +172,7 @@ flags: qr rd ra
 status: REFUSED
 ```
 
-`status`는 응답 머리의 응답 코드(RCODE)다. RFC 1035는 0을 오류 없음, 3을 이름 오류(그런 이름이 없다)로 정하고, `dig`는 이것을 `NOERROR`, `NXDOMAIN`으로 적는다. 플래그 `qr`은 응답이라는 표시, `rd`는 질의에서 복사된 RD, `ra`는 서버가 대신 풀어 줄 수 있다는 표시다. `aa`는 답한 서버가 그 이름의 권한 서버라는 표시로, 직접 가진 기록으로 답한 `www.lab.test`에만 붙었다. `example.com`은 `REFUSED`, 곧 답을 거절했다. 왜 그런지 dnsmasq의 기록을 본다.
+`status`는 응답 헤더의 응답 코드(RCODE)다. RFC 1035는 0을 오류 없음, 3을 이름 오류(그런 이름이 없다)로 정하고, `dig`는 이것을 `NOERROR`, `NXDOMAIN`으로 적는다. 플래그 `qr`은 응답이라는 표시, `rd`는 질의에서 복사된 RD, `ra`는 서버가 대신 풀어 줄 수 있다는 표시다. `aa`는 답한 서버가 그 이름의 권한 서버라는 표시로, 직접 가진 기록으로 답한 `www.lab.test`에만 붙었다. `example.com`은 `REFUSED`, 곧 답을 거절했다. 왜 그런지 dnsmasq의 기록을 본다.
 
 ```bash
 docker compose -p ns04 logs dns --no-log-prefix | grep -E "upstream|query|config"
@@ -216,7 +216,7 @@ IP 10.77.4.4.40053 > 10.77.4.2.53: 41741+ A? www.lab.test. (30)
 IP 10.77.4.2.53 > 10.77.4.4.40053: 41741* 1/0/0 A 10.77.4.3 (46)
 ```
 
-첫 줄은 `+short`가 찍은 답이다. tcpdump 매뉴얼에 따르면 질의 줄의 `41741`은 질의 ID, `+`는 RD가 켜졌다는 표시, 끝의 `(30)`은 IP·UDP 머리를 뺀 길이다. 4-2절에서 만든 30바이트와 같다. 응답 줄은 같은 ID로 시작하고, `*`는 권한 있는 답(AA), `1/0/0`은 답·권한·추가 기록의 개수다. 질의 ID는 `dig`가 매번 새로 골라 실행마다 달라서 이 출력은 `sample`이다. ID 칸(다섯째 칸)만 빼면 매번 같다.
+첫 줄은 `+short`가 찍은 답이다. tcpdump 매뉴얼에 따르면 질의 줄의 `41741`은 질의 ID, `+`는 RD가 켜졌다는 표시, 끝의 `(30)`은 IP·UDP 헤더를 뺀 길이다. 4-2절에서 만든 30바이트와 같다. 응답 줄은 같은 ID로 시작하고, `*`는 권한 있는 답(AA), `1/0/0`은 답·권한·추가 기록의 개수다. 질의 ID는 `dig`가 매번 새로 골라 실행마다 달라서 이 출력은 `sample`이다. ID 칸(다섯째 칸)만 빼면 매번 같다.
 
 ```bash
 docker compose -p ns04 exec dns sh -c 'tcpdump -n -t -r /tmp/dns.pcap 2>/dev/null' | cut -d' ' -f1-4,6-
@@ -247,7 +247,7 @@ nameserver 127.0.0.11
 
 이름을 풀었으니 웹 서버에 요청을 보낸다. **HTTP**(Hypertext Transfer Protocol)는 요청 하나에 응답 하나를 주고받는 응용 계층 프로토콜이고, 3장의 TCP 연결 위에서 글자로 오간다. RFC 9112는 HTTP/1.1 메시지의 모양을 `HTTP-message = start-line CRLF *( field-line CRLF ) CRLF [ message-body ]`로 정한다.
 
-첫 줄(start-line), 머리 줄 여러 개, **빈 줄 하나**, 그리고 있을 수도 없을 수도 있는 본문이다. 줄은 모두 CRLF(`\r\n`)로 끝난다. 요청의 첫 줄은 **요청 줄**(request line)로 `메서드 대상 버전`이고, 응답의 첫 줄은 **상태 줄**(status line)로 `버전 상태코드 이유문구`다. 요청 줄과 상태 줄 다음의 `이름: 값` 줄 하나하나를 **머리**(header field)라 한다. 빈 줄 뒤가 **본문**(message body)이고, 본문 길이는 `Content-Length` 머리의 10진수 값이 정한다. RFC 9112는 HTTP/1.1 요청에 `Host` 머리를 반드시 보내라고 정한다.
+첫 줄(start-line), 머리 줄 여러 개, **빈 줄 하나**, 그리고 있을 수도 없을 수도 있는 본문이다. 줄은 모두 CRLF(`\r\n`)로 끝난다. 요청의 첫 줄은 **요청 줄**(request line)로 `메서드 대상 버전`이고, 응답의 첫 줄은 **상태 줄**(status line)로 `버전 상태코드 이유문구`다. 요청 줄과 상태 줄 다음의 `이름: 값` 줄 하나하나를 **머리**(header field)라 한다. 이더넷·IP·TCP·UDP·DNS의 헤더는 정해진 자리에 놓인 바이트 칸이다. HTTP의 머리는 이름과 값을 글자로 적은 한 줄이라, 이 과목은 둘을 다른 이름으로 부른다. 빈 줄 뒤가 **본문**(message body)이고, 본문 길이는 보통 `Content-Length` 머리의 10진수 값이 정한다. RFC 9112 6.3절은 다른 경우도 정한다. 예를 들어 `Transfer-Encoding` 머리가 있으면 그것이 `Content-Length`보다 우선한다. RFC 9112는 HTTP/1.1 요청에 `Host` 머리를 반드시 보내라고 정한다.
 
 로그인 요청 하나를 바이트 그대로 적고 규칙대로 나눠 본다. 본문 `user=kim&password=hunter2`는 몇 바이트일까?
 
@@ -299,7 +299,7 @@ docker compose -p ns04 exec client sh -c 'curl -sS -v http://www.lab.test/memo 2
 <
 ```
 
-요청 줄 `GET /memo HTTP/1.1`, 머리 셋, 빈 줄(`>`만 있는 줄)이 요청이다. GET은 본문이 없다. 응답은 상태 줄 `HTTP/1.1 401 Unauthorized`, 머리 셋, 빈 줄, 그리고 본문 23바이트다. 본문 `먼저 로그인한다`와 줄바꿈은 UTF-8로 한글 일곱 자 21바이트, 공백 1바이트, 줄바꿈 1바이트라 23바이트다. `Server` 머리는 서버 프로그램과 Python 판을 알려 준다. 공격자에게는 공격 표면(→5장)을 알려 주는 단서다.
+요청 줄 `GET /memo HTTP/1.1`, 머리 셋, 빈 줄(`>`만 있는 줄)이 요청이다. GET은 본문이 없다. 응답은 상태 줄 `HTTP/1.1 401 Unauthorized`, 머리 넷(위 출력에서는 `Date`를 빼서 셋), 빈 줄, 그리고 본문 23바이트다. 본문 `먼저 로그인한다`와 줄바꿈은 UTF-8로 한글 일곱 자 21바이트, 공백 1바이트, 줄바꿈 1바이트라 23바이트다. `Server` 머리는 서버 프로그램과 Python 판을 알려 준다. 공격자에게는 공격 표면(→5장)을 알려 주는 단서다.
 
 MDN은 401을 요청에 올바른 인증 정보가 없어 실패했다는 뜻으로 설명하고, 원래 `WWW-Authenticate` 머리와 함께 보내는 코드라고 적는다. 이 실험 서버는 짧게 쓰려고 그 머리를 생략했다.
 
@@ -519,10 +519,10 @@ docker compose -p ns04 exec neighbor grep -a -c hunter2 /tmp/n.txt
 | 자리 | 예 | 이 장의 실험 |
 |---|---|---|
 | 양 끝의 컴퓨터 | 서버, 사용자 PC | `cap`(서버의 네트워크를 함께 씀) |
-| 가운데의 장치 | 공유기와 라우터처럼 패킷을 받아 다음 홉으로 넘기는 장치(2장) | (실험하지 않음) |
+| 가운데의 장치 | 공유기와 라우터처럼 패킷을 받아 다음 홉으로 넘기는 장치(2장), 실험망 브리지를 가진 내 PC(Docker 호스트) | (캡처하지 않음. 1장 1-7절 참고) |
 | 경로로 끼어든 자리 | 거짓 ARP 응답으로 스위치를 속인 컴퓨터 | 14장에서 한다(→14장) |
 
-같은 브리지에 있다는 것만으로는 경로 위가 아니다. 그러나 1장 1-9절에서 본 것처럼 링크 계층은 같은 망 안의 장치를 서로 믿는다. 공격자가 그 믿음을 이용해 스스로 경로 위에 서면, 지금 `cap`이 본 것을 그대로 본다.
+같은 브리지의 다른 포트에 있다는 것만으로는 경로 위가 아니다. 그러나 1장 1-9절에서 본 것처럼 링크 계층은 같은 망 안의 장치를 서로 믿는다. 공격자가 그 믿음을 이용해 스스로 경로 위에 서면, 지금 `cap`이 본 것을 그대로 본다.
 
 ::quiz{id="ch04-i10"}
 
@@ -603,9 +603,10 @@ docker compose -p ns04 down -v
 
 ## 4-12. 공식 문서와 참고 자료
 
-- RFC 1035, Domain Names: Implementation and Specification(메시지 머리, 질문 칸, TYPE, RCODE, UDP 53): <https://rfc-editor.org/rfc/rfc1035.html>
+- RFC 1035, Domain Names: Implementation and Specification(메시지 헤더, 질문 칸, TYPE, RCODE, 4.2절 UDP·TCP 53): <https://rfc-editor.org/rfc/rfc1035.html>
+- RFC 5452, Measures for Making DNS More Resilient against Forged Answers(3절 응답을 받아들이는 조건): <https://www.rfc-editor.org/rfc/rfc5452>
 - RFC 3596, DNS Extensions to Support IP Version 6(AAAA): <https://rfc-editor.org/rfc/rfc3596.html>
-- RFC 9112, HTTP/1.1(메시지 형식, 요청 줄, 상태 줄, Host, Content-Length): <https://rfc-editor.org/rfc/rfc9112.html>
+- RFC 9112, HTTP/1.1(메시지 형식, 요청 줄, 상태 줄, Host, 6.3절 본문 길이): <https://rfc-editor.org/rfc/rfc9112.html>
 - RFC 6265, HTTP State Management Mechanism(Set-Cookie, Cookie, Secure, 보안 고려 사항): <https://rfc-editor.org/rfc/rfc6265.html>
 - dnsmasq(8) 매뉴얼, Ubuntu 24.04: <https://manpages.ubuntu.com/manpages/noble/man8/dnsmasq.8.html>
 - dig(1) 매뉴얼, Ubuntu 24.04(`@server`, `-b`, `+noall`, `+answer`, `+short`, `+noedns`, `+noadflag`): <https://manpages.ubuntu.com/manpages/noble/man1/dig.1.html>

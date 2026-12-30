@@ -107,7 +107,7 @@ print(f"SHA-256 10만 번: {time.perf_counter() - t:.3f}초")
 SHA-256 10만 번: 0.047초
 ```
 
-작성 환경에서 0.05초쯤 걸렸다. 이 환경에서는 1초에 200만 번쯤 시도할 수 있다는 뜻이다. Python hashlib 문서는 `sha1(password)` 같은 단순한 방법이 무차별 대입에 버티지 못한다고 적는다. 또 SHA-256 같은 범용 해시는 솔트를 붙여도 비밀번호 해시에 알맞지 않다고 경고한다. 솔트는 표를 막고, 무차별 대입을 늦추는 일은 다음 절의 느린 해시가 맡는다.
+작성 환경에서 0.05초쯤 걸렸다. 이 환경에서는 1초에 200만 번쯤 시도할 수 있다는 뜻이다. Python hashlib 문서는 `sha1(password)` 같은 단순한 방법이 무차별 대입에 버티지 못한다고 적는다. 같은 문서의 BLAKE2 절(Randomized hashing 예)은 SHA-256 같은 범용 해시로 솔트를 붙여 해시하는 것도 비밀번호 해시에 알맞지 않다고 경고한다. 솔트는 표를 막고, 무차별 대입을 늦추는 일은 다음 절의 느린 해시가 맡는다.
 
 ::quiz{id="ch11-i02"}
 
@@ -211,7 +211,7 @@ NIST SP 800-63B도 같은 방향이다. 비밀번호는 솔트를 넣어 알맞�
 
 **다요소 인증**(multi-factor authentication)은 서로 다른 종류의 인증 요소를 둘 이상 요구하는 인증이다(NIST 용어집). 비밀번호가 새어도 공격자에게 휴대폰의 일회용 코드나 보안 키가 없으면 들어오지 못한다. OWASP 다요소 인증 지침은 이것이 비밀번호와 관련된 공격 대부분에 대한 가장 좋은 방어라고 적고, 무차별 대입, 크리덴셜 스터핑, 패스워드 스프레이를 예로 든다. 같은 지침은 같은 종류의 요소를 여럿 요구하는 것은 다요소 인증이 아니라고 적는다. OWASP 지침은 보안 질문을 아는 것에 넣는다. 비밀번호 다음에 보안 질문을 하나 더 묻는 것은 아는 것 둘이다.
 
-다요소 인증도 모든 것을 막지는 못한다. 가짜 로그인 페이지가 사용자에게서 비밀번호와 일회용 코드를 받아, 코드가 끝나기 전에 진짜 서비스에 그대로 넣는 경우다. NIST SP 800-63B는 사람이 출력을 옮겨 적는 방식(일회용 코드, 다른 경로로 받은 코드)은 그 출력이 지금 인증하는 세션에 묶이지 않으므로 피싱에 저항하지 않는다고 정한다. 가짜 검증자에게 인증 비밀이 넘어가는 것을 사용자의 주의에 기대지 않고 막는 성질을 **피싱 저항성**(phishing resistance)이라 한다. 같은 문서는 이를 이루는 방법으로 채널 묶기와 검증자 이름 묶기를 인정하고, 예로 클라이언트 인증서를 쓰는 TLS와 WebAuthn을 든다. 클라이언트 인증서를 쓰는 TLS는 상호 TLS(→18장)에서 다시 본다.
+다요소 인증도 모든 것을 막지는 못한다. 가짜 로그인 페이지가 사용자에게서 비밀번호와 일회용 코드를 받아, 코드가 끝나기 전에 진짜 서비스에 그대로 넣는 경우다. NIST SP 800-63B는 사람이 출력을 옮겨 적는 방식(일회용 코드, 다른 경로로 받은 코드)은 그 출력이 지금 인증하는 세션에 묶이지 않으므로 피싱에 저항하지 않는다고 정한다. 가짜 검증자에게 인증 비밀이 넘어가는 것을 사용자의 주의에 기대지 않고 막는 성질을 **피싱 저항성**(phishing resistance)이라 한다. 같은 문서는 이를 이루는 방법으로 채널 묶기와 검증자 이름 묶기를 인정하고, 예로 클라이언트 인증서를 쓰는 TLS와 WebAuthn을 든다. **WebAuthn**(Web Authentication)은 W3C 표준으로, 웹 애플리케이션이 공개 키 기반 자격 증명을 만들고 써서 사용자를 인증하게 하는 API를 정한다. 같은 표준은 로그인을 요청한 쪽의 출처(→13장)가 서명되는 값에 들어간다고 적는다. 7장의 전자 서명으로 로그인하되, 서명을 요청한 사이트에 묶는 셈이다. 클라이언트 인증서를 쓰는 TLS는 상호 TLS(→18장)에서 다시 본다.
 
 SSH의 두 방식을 이 눈으로 비교한다. RFC 4252에 따르면 비밀번호 방식은 패킷 안에 비밀번호를 평문으로 싣고, 그 패킷 전체를 전송 계층이 암호화한다. 그러니 접속한 서버는 비밀번호 자체를 받는다. [터미널과 Git 13장](/terminal-git/ch13/)에서 지문을 확인하지 않고 가짜 서버에 접속하면 그 서버에 비밀번호를 입력하게 된다고 한 이유다. 공개 키 방식에서 클라이언트가 보내는 것은 세션 식별자를 포함한 데이터에 개인 키로 만든 서명이다. 개인 키는 보내지 않는다.
 
@@ -430,7 +430,7 @@ print("실패 3번 이상:", [ip for ip, names in sorted(table.items()) if len(n
 
 정규식의 `(?:invalid user )?`가 없는 계정의 줄도 함께 잡는다. 이 부분을 빼면 `admin`과 `test`의 실패를 놓친다. 출발지별로 센 것도 중요하다. `intruder`는 계정마다 한 번씩만 시도했다. 계정별로 세면 어느 계정도 실패가 1번이라, 11-5절의 패스워드 스프레이 모양을 놓친다. 출발지 하나가 짧은 시간에 여러 계정을 건드렸다는 점이 신호다.
 
-기준 3번은 이 실험을 위해 고른 값이다. `client`처럼 오타를 몇 번 낸 정상 사용자가 걸릴 수도 있다. 몇 번, 몇 분 안을 기준으로 할지와 그 기준이 잘못 잡는 경우는 17장(→17장)에서 오탐과 미탐으로 따진다. 찾아낸 출발지의 연결을 줄이는 일은 15장(→15장)의 연결 제한이 맡는다. sshd의 `MaxAuthTries`는 sshd_config(5)에 따르면 연결 하나에서 허용하는 시도 수일 뿐이다. 연결을 새로 맺으면 다시 시도할 수 있으므로, 연결을 넘나드는 반복은 이렇게 로그에서 세야 보인다.
+기준 3번은 이 실험을 위해 고른 값이다. `client`처럼 오타를 몇 번 낸 정상 사용자가 걸릴 수도 있다. 몇 번, 몇 분 안을 기준으로 할지와 그 기준이 잘못 잡는 경우는 오탐과 미탐(→17장)으로 따진다. 찾아낸 출발지의 연결을 줄이는 일은 연결 제한(→15장)이 맡는다. sshd의 `MaxAuthTries`는 sshd_config(5)에 따르면 연결 하나에서 허용하는 시도 수일 뿐이다. 연결을 새로 맺으면 다시 시도할 수 있으므로, 연결을 넘나드는 반복은 이렇게 로그에서 세야 보인다.
 
 ::quiz{id="ch11-i09"}
 
@@ -602,7 +602,7 @@ docker ps -a --filter name=ns11
 docker network ls --filter name=ns11
 ```
 
-아래 두 명령이 머리줄만 보이면 컨테이너와 실험망이 모두 지워진 것이다. `client`에서 만든 키와 서버에 복사한 강화 설정도 컨테이너와 함께 사라진다. 작업 폴더의 `hardening.conf`는 남는다.
+위 블록의 마지막 두 명령이 머리줄만 보이면 컨테이너와 실험망이 모두 지워진 것이다. `client`에서 만든 키와 서버에 복사한 강화 설정도 컨테이너와 함께 사라진다. 작업 폴더의 `hardening.conf`는 남는다.
 
 ## 11-12. 자주 나는 문제
 
@@ -622,6 +622,7 @@ docker network ls --filter name=ns11
 - OWASP Cheat Sheet Series, Password Storage(솔트, 작업 계수, scrypt 설정): <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
 - OWASP Cheat Sheet Series, Multifactor Authentication: <https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html>
 - OWASP Cheat Sheet Series, Credential Stuffing Prevention(크리덴셜 스터핑, 패스워드 스프레이): <https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html>
+- W3C, Web Authentication: An API for accessing Public Key Credentials Level 3: <https://www.w3.org/TR/webauthn-3/>
 - NIST SP 800-63B-4, Authenticators(비밀번호 저장, 생체 정보, 피싱 저항성): <https://pages.nist.gov/800-63-4/sp800-63b/authenticators>
 - NIST SP 800-63B-4, Glossary(인증, 인증 요소, 다요소 인증, 솔트): <https://pages.nist.gov/800-63-4/sp800-63b/glossary/>
 - RFC 4252, The Secure Shell (SSH) Authentication Protocol(공개 키 방식과 비밀번호 방식): <https://datatracker.ietf.org/doc/html/rfc4252>

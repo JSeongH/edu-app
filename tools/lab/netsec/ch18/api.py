@@ -29,6 +29,21 @@ ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
 ctx.load_cert_chain("/pki/api.pem", "/pki/api.key")
 ctx.load_verify_locations("/pki/ca.pem")
 ctx.verify_mode = ssl.CERT_REQUIRED  # 클라이언트 인증서가 없거나 CA가 서명하지 않았으면 거절
-server = ThreadingHTTPServer(("0.0.0.0", 8443), Handler)
-server.socket = ctx.wrap_socket(server.socket, server_side=True)
-server.serve_forever()
+
+
+class TLSServer(ThreadingHTTPServer):
+    # TLS 핸드셰이크를 연결마다의 스레드에서 한다. 듣는 소켓을 통째로 감싸면 핸드셰이크가
+    # accept() 안에서 일어나, 말 없는 연결 하나가 다른 모든 연결을 막는다.
+    def finish_request(self, request, client_address):
+        request.settimeout(5)  # 5초 안에 핸드셰이크와 요청을 마치지 않으면 끊는다
+        try:
+            tls = ctx.wrap_socket(request, server_side=True)
+        except OSError:  # 인증서가 없거나, 시간 안에 핸드셰이크를 끝내지 않은 연결
+            return
+        try:
+            super().finish_request(tls, client_address)
+        finally:
+            self.shutdown_request(tls)  # 쓰기 쪽부터 닫아, 읽지 않은 요청이 남아도 응답이 먼저 간다
+
+
+TLSServer(("0.0.0.0", 8443), Handler).serve_forever()

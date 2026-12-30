@@ -47,7 +47,7 @@ objectives:
 |---|---|---|
 | 버전(Version) | 4 | IPv4는 4 |
 | 헤더 길이(IHL) | 4 | 32비트 단위. 옵션이 없으면 5, 곧 20바이트 |
-| 서비스 종류 | 8 | 우선순위 표시 |
+| 서비스 종류(지금은 DS 필드와 ECN) | 8 | 처리 우선순위(DSCP 6비트)와 혼잡 표시(ECN 2비트) |
 | 전체 길이(Total Length) | 16 | 헤더와 데이터를 합친 바이트 수. 최대 65,535 |
 | 식별·플래그·조각 위치 | 16·3·13 | 패킷을 조각낼 때 쓴다. 플래그의 DF는 "쪼개지 말라" |
 | TTL(Time to Live) | 8 | 지날 때마다 줄어드는 수명. 0이 되면 버린다(2-6절) |
@@ -214,7 +214,7 @@ default via 172.16.1.1 dev eth0
 
 ```bash
 docker compose -p ns02 exec router ip -n h1 route add unreachable 172.16.2.128/25
-docker compose -p ns02 exec router ip netns exec h1 ip route get 172.16.2.100
+docker compose -p ns02 exec router ip netns exec h1 ip route get 172.16.2.100 | head -1
 docker compose -p ns02 exec router ip netns exec h1 ping -c 1 -W 1 172.16.2.200
 ```
 
@@ -223,7 +223,7 @@ docker compose -p ns02 exec router ip netns exec h1 ping -c 1 -W 1 172.16.2.200
 ping: connect: No route to host
 ```
 
-`ip route get`은 그 목적지에 실제로 쓸 경로를 알려 준다. 첫 줄의 `cache` 같은 둘째 줄은 뺐다. `172.16.2.100`은 `/25` 범위 밖이라 `default`(`/0`) 한 줄에만 맞아 라우터로 간다. `172.16.2.200`은 `default`와 `172.16.2.128/25` 둘 다에 맞는다. 접두사가 긴 `/25`가 이겨 `No route to host`로 거절됐다. 같은 규칙을 Python으로 쓰면 다음과 같다.
+`ip route get`은 그 목적지에 실제로 쓸 경로를 알려 준다. 이 명령이 찍는 둘째 줄(`cache`)은 `head -1`로 뺐다. `172.16.2.100`은 `/25` 범위 밖이라 `default`(`/0`) 한 줄에만 맞아 라우터로 간다. `172.16.2.200`은 `default`와 `172.16.2.128/25` 둘 다에 맞는다. 접두사가 긴 `/25`가 이겨 `No route to host`로 거절됐다. 같은 규칙을 Python으로 쓰면 다음과 같다.
 
 ```python
 import ipaddress
@@ -334,7 +334,7 @@ IP 172.16.1.10 > 172.16.2.20: ICMP echo request, id 8, seq 1, length 64
 IP 172.16.2.20 > 172.16.1.10: ICMP echo reply, id 8, seq 1, length 64
 ```
 
-`h2`는 출발지 `172.16.1.10`을 그대로 본다. 이제 라우터에서 `r-h2`로 나가는 패킷에 마스커레이드를 건다. nftables 문법은 9장에서 배우므로 지금은 세 줄의 뜻만 본다(→9장). 첫 줄은 규칙을 담을 표 `lab`을, 둘째 줄은 패킷이 나가기 직전(postrouting)에 주소를 바꾸는 사슬을, 셋째 줄은 "`r-h2`로 나가면 마스커레이드"를 만든다.
+`h2`는 출발지 `172.16.1.10`을 그대로 본다. 이제 라우터에서 `r-h2`로 나가는 패킷에 마스커레이드를 건다. nftables 문법은 9장에서 배우므로 지금은 세 줄의 뜻만 본다(→9장). 첫 줄은 규칙을 담을 표 `lab`을, 둘째 줄은 패킷이 나가기 직전(postrouting)에 주소를 바꾸는 체인(→9장)을, 셋째 줄은 "`r-h2`로 나가면 마스커레이드"를 만든다.
 
 ```bash
 docker compose -p ns02 exec router nft add table ip lab
@@ -370,9 +370,9 @@ src=172.16.1.10 dst=172.16.2.20 src=172.16.2.20 dst=172.16.2.1
 ttl=63
 ```
 
-앞 두 칸은 원래 방향(`h1`→`h2`), 뒤 두 칸은 응답이 와야 할 모양(`h2`→`172.16.2.1`)이다. 응답이 뒤 두 칸 모양으로 오면 라우터는 이 기록을 찾아 목적지를 `172.16.1.10`으로 바꾼다. 남은 시간 같은 칸은 실행마다 달라 `awk`로 뺐다. ping마다 `-e`로 식별 번호를 다르게 준 이유도 이 표에 있다. nftables 매뉴얼은 nat 사슬에는 연결의 첫 패킷만 지나간다고 적는다. 마스커레이드를 걸기 전에 `id 8`로 보낸 ping의 기록은 "바꾸지 않음"으로 이미 정해졌다. 그래서 같은 번호를 다시 쓰면 그 기록이 남아 있는 동안 주소가 바뀌지 않는다.
+앞 두 칸은 원래 방향(`h1`→`h2`), 뒤 두 칸은 응답이 와야 할 모양(`h2`→`172.16.2.1`)이다. 응답이 뒤 두 칸 모양으로 오면 라우터는 이 기록을 찾아 목적지를 `172.16.1.10`으로 바꾼다. 남은 시간 같은 칸은 실행마다 달라 `awk`로 뺐다. ping마다 `-e`로 식별 번호를 다르게 준 이유도 이 표에 있다. nftables 매뉴얼은 nat 체인에는 연결의 첫 패킷만 지나간다고 적는다. 이 라우터 컨테이너에는 Docker가 내장 DNS 서버용 nat 규칙을 미리 넣어 두어, 우리가 규칙을 넣기 전부터 연결 추적이 동작한다(→9장). 그래서 마스커레이드를 걸기 전에 `id 8`로 보낸 ping의 기록은 "바꾸지 않음"으로 이미 정해졌다. 같은 번호를 다시 쓰면 그 기록이 남아 있는 동안 주소가 바뀌지 않는다.
 
-마지막 줄이 중요하다. 마스커레이드를 켠 뒤에도 **반대 방향, 곧 `h2`가 먼저 `h1`에 보낸 ping은 그대로 닿았다.** 이 규칙은 `r-h2`로 나가는 패킷의 출발지만 바꿀 뿐, 들어오는 연결을 막지 않는다. 집 공유기 뒤의 노트북에 인터넷에서 먼저 접속하기 어려운 것은 사설 주소로 가는 경로가 인터넷에 없기 때문이다. 막는 규칙이 따로 있어서가 아니다. **NAT는 방화벽이 아니다.** 막고 싶은 연결은 방화벽 규칙으로 막는다(→9장).
+마지막 줄이 중요하다. 마스커레이드를 켠 뒤에도 **반대 방향, 곧 `h2`가 먼저 `h1`에 보낸 ping은 그대로 닿았다.** 이 규칙은 `r-h2`로 나가는 패킷의 출발지만 바꿀 뿐, 들어오는 연결을 막지 않는다. 집 공유기 뒤의 노트북에 인터넷에서 먼저 접속하기 어려운 데는 이유가 둘 있다. 인터넷에는 사설 주소로 가는 경로가 없어서, 바깥의 상대는 공유기의 공인 주소로만 패킷을 보낼 수 있다. 그리고 공유기에 그 패킷에 맞는 변환 기록이 없으면 패킷은 안쪽의 어느 호스트로도 넘겨지지 않는다. RFC 4864는 NAT가 주는 것처럼 보이는 보안이 미리 만들어진 변환 기록이 없다는 데서 온다고 적는다. 같은 수준의 보호는 기본 방화벽으로도 얻는다고 덧붙인다. 집 공유기가 들어오는 연결을 막는 규칙을 따로 두는지는 제품마다 다르다(미검증). 이 효과는 NAT의 부수 효과일 뿐이다. 이 실험의 `h2`처럼 사설 주소로 가는 경로를 가진 쪽에서는 그대로 닿는다. **NAT는 방화벽이 아니다.** 막고 싶은 연결은 방화벽 규칙으로 막는다(→9장).
 
 ::quiz{id="ch02-i08"}
 
@@ -478,6 +478,9 @@ docker compose -p ns02 down -v
 - IANA, Protocol Numbers(ICMP 1, TCP 6, UDP 17): <https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xhtml>
 - RFC 4632, Classless Inter-domain Routing(접두사 표기, 최장 일치): <https://www.rfc-editor.org/rfc/rfc4632.html>
 - RFC 1918, Address Allocation for Private Internets: <https://www.rfc-editor.org/rfc/rfc1918.html>
+- RFC 4864, Local Network Protection for IPv6(2.2절 NAT의 보안 효과와 기본 방화벽): <https://www.rfc-editor.org/rfc/rfc4864.html>
+- RFC 2474, Definition of the Differentiated Services Field(DS 필드, DSCP): <https://www.rfc-editor.org/rfc/rfc2474>
+- RFC 3168, The Addition of Explicit Congestion Notification(ECN) to IP(5절 ECN 필드): <https://www.rfc-editor.org/rfc/rfc3168>
 - RFC 8200, IPv6 Specification: <https://www.rfc-editor.org/rfc/rfc8200.html>
 - RFC 4291, IPv6 Addressing Architecture: <https://www.rfc-editor.org/rfc/rfc4291.html>
 - RFC 3849, IPv6 Address Prefix Reserved for Documentation: <https://www.rfc-editor.org/rfc/rfc3849.html>
@@ -485,5 +488,5 @@ docker compose -p ns02 down -v
 - veth(4) 매뉴얼: <https://man7.org/linux/man-pages/man4/veth.4.html>
 - traceroute(8) 매뉴얼: <https://man7.org/linux/man-pages/man8/traceroute.8.html>
 - Linux 커널 문서, IP Sysctl(`ip_forward`): <https://docs.kernel.org/networking/ip-sysctl.html>
-- nftables 매뉴얼(nat 사슬, `srcnat` 우선순위): <https://www.netfilter.org/projects/nftables/manpage.html>
+- nftables 매뉴얼(nat 체인, `srcnat` 우선순위): <https://www.netfilter.org/projects/nftables/manpage.html>
 - Python 3.12, ipaddress: <https://docs.python.org/3.12/library/ipaddress.html>

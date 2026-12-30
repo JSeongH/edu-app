@@ -1,9 +1,7 @@
-"""ARP 기록을 지켜보며 한 IP의 MAC이 바뀌면 알린다(netsec 14장 탐지).
-표준 입력으로 "표시 IP MAC" 줄들을 받아, 같은 IP의 MAC이 앞과 달라지면 경고한다.
-"""
+# ARP 기록을 지켜보며 한 IP의 MAC이 바뀌면 알린다. 표준 입력으로 "표시 IP MAC" 줄들을 받는다.
 import sys
 
-seen = {}  # IP -> MAC
+seen = {}
 for line in sys.stdin:
     parts = line.split()
     if len(parts) != 3:

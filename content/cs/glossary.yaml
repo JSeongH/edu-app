@@ -38,6 +38,9 @@
 - term: 비트 필드
   english: bit field
   defined_in: ch01
+- term: 연산자 우선순위
+  english: operator precedence
+  defined_in: ch01
 - term: 부호 없는 정수
   english: unsigned integer
   defined_in: ch02
@@ -74,6 +77,9 @@
 - term: 부동소수점
   english: floating point
   defined_in: ch02
+- term: 숫자 아님 값
+  english: Not a Number
+  defined_in: ch02
 - term: 인코딩
   english: encoding
   defined_in: ch03
@@ -106,6 +112,9 @@
   defined_in: ch03
 - term: 바이트 순서 표시
   english: byte order mark, BOM
+  defined_in: ch03
+- term: 대체 문자
+  english: replacement character
   defined_in: ch03
 - term: 불 대수
   english: Boolean algebra
@@ -149,6 +158,9 @@
 - term: 디코더
   english: decoder
   defined_in: ch04
+- term: 다수결
+  english: majority
+  defined_in: ch04
 - term: 상태
   english: state
   defined_in: ch05
@@ -190,6 +202,9 @@
   defined_in: ch05
 - term: 상태 전이도
   english: state transition diagram
+  defined_in: ch05
+- term: 투명하다
+  english: transparent
   defined_in: ch05
 - term: 기계어
   english: machine code
@@ -244,6 +259,12 @@
   defined_in: ch06
 - term: 제어 해저드
   english: control hazard
+  defined_in: ch06
+- term: 클록 주기
+  english: clock cycle
+  defined_in: ch06
+- term: 비순차 실행
+  english: out-of-order execution
   defined_in: ch06
 - term: 호출 스택
   english: call stack
@@ -340,6 +361,9 @@
   defined_in: ch08
 - term: 더티
   english: dirty
+  defined_in: ch08
+- term: 미리 가져오기
+  english: prefetch
   defined_in: ch08
 - term: 운영체제
   english: operating system
@@ -725,6 +749,27 @@
 - term: 모호한 문법
   english: ambiguous grammar
   defined_in: ch17
+- term: ε-폐포
+  english: epsilon closure
+  defined_in: ch17
+- term: 비둘기집 원리
+  english: pigeonhole principle
+  defined_in: ch17
+- term: 역참조
+  english: backreference
+  defined_in: ch17
+- term: 연결
+  english: concatenation
+  defined_in: ch17
+- term: 선택
+  english: alternation
+  defined_in: ch17
+- term: 반복
+  english: Kleene star
+  defined_in: ch17
+- term: PEG
+  english: parsing expression grammar
+  defined_in: ch17
 - term: 결정 문제
   english: decision problem
   defined_in: ch18
@@ -767,6 +812,12 @@
 - term: 충족 가능성 문제
   english: satisfiability problem
   defined_in: ch18
+- term: 독립 집합
+  english: independent set
+  defined_in: ch18
+- term: 정점 덮개
+  english: vertex cover
+  defined_in: ch18
 - term: 컴파일러
   english: compiler
   defined_in: ch19
@@ -802,6 +853,9 @@
   defined_in: ch19
 - term: 상수 접기
   english: constant folding
+  defined_in: ch19
+- term: 트리 순회 인터프리터
+  english: tree-walking interpreter
   defined_in: ch19
 - term: 관계형 데이터베이스
   english: relational database
@@ -869,6 +923,12 @@
 - term: 매개변수화 질의
   english: parameterized query
   defined_in: ch20
+- term: 부속 질의
+  english: subquery
+  defined_in: ch20
+- term: 데이터베이스 정규화
+  english: database normalization
+  defined_in: ch20
 - term: 인덱스
   english: index
   defined_in: ch21
@@ -932,6 +992,9 @@
 - term: 체크포인트
   english: checkpoint
   defined_in: ch21
+- term: 직렬화 이상
+  english: serialization anomaly
+  defined_in: ch21
 - term: 가상화
   english: virtualization
   defined_in: ch22
@@ -952,6 +1015,12 @@
   defined_in: ch22
 - term: 컨테이너
   english: container
+  defined_in: ch22
+- term: seccomp
+  english: secure computing mode
+  defined_in: ch22
+- term: OOM killer
+  english: out-of-memory killer
   defined_in: ch22
 - term: 분산 시스템
   english: distributed system
@@ -995,6 +1064,12 @@
 - term: 합의
   english: consensus
   defined_in: ch23
+- term: 리더
+  english: leader
+  defined_in: ch23
+- term: 논리 시계
+  english: logical clock
+  defined_in: ch23
 - term: 어셈블러
   english: assembler
   defined_in: ch24
@@ -1010,3 +1085,30 @@
 - term: 두 단계 어셈블러
   english: two-pass assembler
   defined_in: ch24
+- term: 워드
+  english: word
+  defined_in: ch24
+- term: 인터럽트 서술자 표
+  english: Interrupt Descriptor Table
+  defined_in: ch09
+- term: 뮤텍스
+  english: mutex
+  defined_in: ch11
+- term: 주소 공간 식별자
+  english: address space identifier
+  defined_in: ch13
+- term: 교체 정책
+  english: replacement policy
+  defined_in: ch13
+- term: 시계 알고리즘
+  english: clock algorithm
+  defined_in: ch13
+- term: 파일 시스템 검사기
+  english: file system checker
+  defined_in: ch14
+- term: 순서 있는 저널링
+  english: ordered journaling
+  defined_in: ch14
+- term: 메시지 전달
+  english: message passing
+  defined_in: ch16

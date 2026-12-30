@@ -34,7 +34,7 @@ flags /tmp/connect.pcap
 echo "@@lab 5"
 ex -d cap tcpdump -i eth0 -n -U -w /tmp/syn.pcap 'tcp port 80'
 sleep 2
-ex scanner nmap -n -sS -g 40000 -p 80 server >/dev/null
+ex scanner nmap -n -sS -p 80 server >/dev/null
 sleep 1
 ex cap pkill -INT tcpdump
 sleep 1
@@ -68,8 +68,8 @@ ex scanner nmap -n -sS --reason -p $PORTS server | grep -E "$SHOW"
 echo "@@lab 11"
 ex -d cap tcpdump -i eth0 -n -U -w /tmp/fw.pcap 'tcp port 8080 or tcp port 5432'
 sleep 2
-ex scanner nmap -n -sS -g 40000 -p 8080 server >/dev/null
-ex scanner nmap -n -sS -g 40000 -p 5432 server >/dev/null
+ex scanner nmap -n -sS -p 8080 server >/dev/null
+ex scanner nmap -n -sS -p 5432 server >/dev/null
 sleep 1
 ex cap pkill -INT tcpdump
 sleep 1

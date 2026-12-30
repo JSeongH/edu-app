@@ -166,7 +166,7 @@ print('통과')"""),
             else:
                 raise ValueError(f"{no}행: 정의되지 않은 레이블 {name!r}")
         if not 0 <= operand <= 255:
-            raise ValueError(f"{no}행: 주소 {operand}가 0~255 밖이다")
+            raise ValueError(f"{no}행: 주소가 0~255 밖이다({operand})")
         code.append(encode(op, operand))
     return code"""),
     ("run", """code_a = assemble(PROG_A)
@@ -182,27 +182,27 @@ print('통과')"""),
     ("sol", """오류를 행 번호와 함께 내면 실행 전에 고칠 곳을 바로 찾는다. 이 검사가 없으면 `LAOD` 같은 오타가 엉뚱한 워드가 되어 실행 중에야 드러난다."""),
     ("md", """## 5. 주소 변환
 
-`translate(page_table, vaddr)`는 페이지 표(페이지 → 프레임 딕셔너리)로 가상 주소를 물리 주소로 바꾼다. 페이지 표에 없는 페이지면 `PageFault(vaddr)`를 낸다. 페이지 크기는 `PAGE`(16)다.
+`translate(page_table, vaddr)`는 페이지 표(페이지 → 프레임 딕셔너리)로 가상 주소를 물리 주소로 바꾼다. 페이지 표에 없는 페이지면 그 프로세스의 주소 공간 밖이므로 `InvalidAccess(vaddr)`를 낸다. 페이지 크기는 `PAGE`(16)다.
 
 <details><summary>힌트</summary>
 
 `page, offset = divmod(vaddr, PAGE)`로 나눈다.
 
 </details>"""),
-    ("run", """class PageFault(Exception):
+    ("run", """class InvalidAccess(Exception):
     pass"""),
     ("todo", """def translate(page_table, vaddr):
     ...""", """def translate(page_table, vaddr):
     page, offset = divmod(vaddr, PAGE)
     if page not in page_table:
-        raise PageFault(vaddr)
+        raise InvalidAccess(vaddr)
     return page_table[page] * PAGE + offset"""),
     ("run", """assert translate({0: 1}, 7) == 23 and translate({0: 3}, 7) == 55
 assert translate({0: 2, 1: 0}, 17) == 1
 try:
     translate({0: 3}, 40)
-    raise AssertionError("페이지 부재를 내지 않았다")
-except PageFault as e:
+    raise AssertionError("잘못된 접근을 내지 않았다")
+except InvalidAccess as e:
     assert e.args[0] == 40
 print('통과')"""),
     ("sol", """같은 가상 주소 7이 페이지 표에 따라 23과 55로 갈린다. 페이지 표에 없는 프레임은 그 프로세스가 가리킬 방법이 없다."""),

@@ -71,7 +71,7 @@
   source:
     quote: 한 번은 클라이언트에게서 받을 때(목적지 MAC이 공격자), 또 한 번은 공격자가 서버로 넘길 때다.
 - id: ch14-i05
-  rev: 1
+  rev: 2
   placement: inline
   section: 14-6
   objective: 2
@@ -85,7 +85,7 @@
   answer: 2
   explanation: '공격자 인증서는 실험용 루트가 서명하지 않은 자체 서명이라 검증에 실패했다. TLS 서버 인증이 위장(S)을 막았다.
 
-    오답 해설: ARP 표는 저절로 복구되지 않는다. ip_forward나 스위치 포트 차단은 이 실험과 관계없다.
+    오답 해설: 이 실험은 `--resolve`로 공격자 주소에 바로 접속했으므로, ARP 표가 진짜 MAC으로 돌아왔는지와 상관없이 공격자의 인증서를 받았다. 끊은 것은 인증서 검증이다. ip_forward나 스위치 포트 차단은 이 실험과 관계없다.
 
     '
   source:
@@ -131,7 +131,7 @@
   source:
     quote: 받은 ARP 응답으로 바뀌지 않는다
 - id: ch14-i08
-  rev: 1
+  rev: 2
   placement: inline
   section: 14-9
   objective: 4
@@ -139,17 +139,17 @@
   prompt: 실험을 끝낼 때 `docker compose -p ns14 down -v`의 `-v`가 함께 지우는 것은?
   choices:
   - 공격자 컨테이너만
-  - 이름 붙은 볼륨 `pki`와 그 안의 실험용 개인 키
+  - 이름 붙은 볼륨 `pki`·`trust`와 그 안의 실험용 키와 인증서
   - 호스트의 `~/netsec-lab/ch14` 폴더
   - 실험망의 서브넷 설정 파일
   answer: 1
-  explanation: '-v는 이름 붙은 볼륨까지 지우므로 pki 볼륨과 그 안의 개인 키가 사라진다.
+  explanation: '-v는 이름 붙은 볼륨까지 지우므로 pki·trust 볼륨과 그 안의 개인 키와 인증서가 사라진다.
 
     오답 해설: 컨테이너는 모두 지워지고, compose.yaml과 작업 폴더는 호스트에 남는다.
 
     '
   source:
-    quote: '`-v`가 이름 붙은 볼륨 `pki`까지 지우므로 실험용 개인 키가 함께 사라진다.'
+    quote: '`-v`가 이름 붙은 볼륨 `pki`와 `trust`까지 지우므로 실험용 개인 키와 인증서가 함께 사라진다.'
 - id: ch14-e01
   rev: 1
   placement: end
@@ -167,14 +167,14 @@
   source:
     quote: 새 하드웨어 주소가 옛 것을 대신한다
 - id: ch14-e02
-  rev: 1
+  rev: 2
   placement: end
   section: 14-2
   objective: 1
   type: ox
   prompt: 클라이언트가 `10.77.14.2`를 묻는 ARP 요청을 보내지 않는 동안에도, 공격자는 응답을 보내 클라이언트의 ARP 표에서 `10.77.14.2`의 MAC을 바꿀 수 있다.
   answer: true
-  explanation: 참이다. 공격자는 요청을 받지 않아도 응답을 보낼 수 있다. 서버의 IP를 자기 MAC으로 알리는 무상 ARP를 보내면, ARP가 응답을 확인하지 않으므로 받은 쪽 표가 공격자 MAC으로 바뀐다. 리눅스는 최근 통신한 `REACHABLE` 기록을 응답 한 번만으로는 잘 바꾸지 않으므로 공격자는 응답을 계속 보낸다. 거짓으로 고르면 ARP 응답이 요청에 대한 답으로만 받아들여진다고 본 것이다.
+  explanation: 참이다. 공격자는 요청을 받지 않아도 응답을 보낼 수 있다(요청받지 않은 ARP 응답). 서버의 IP를 자기 MAC으로 알리는 응답을 보내면, ARP가 응답을 확인하지 않으므로 그 IP의 기록을 가진 클라이언트의 표가 공격자 MAC으로 바뀐다. 다만 진짜 장치가 ARP를 보내면 기록이 되돌아가므로 공격자는 응답을 계속 보낸다. 거짓으로 고르면 ARP 응답이 요청에 대한 답으로만 받아들여진다고 본 것이다.
   source:
     quote: 공격자는 요청을 받지 않아도 응답을 보낼 수 있다.
 - id: ch14-e03

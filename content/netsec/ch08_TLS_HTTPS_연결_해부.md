@@ -24,7 +24,7 @@ objectives:
 
 ![클라이언트와 서버 사이의 TLS 1.3 핸드셰이크. ClientHello와 ServerHello는 평문이고, EncryptedExtensions, Certificate, CertificateVerify, Finished부터는 핸드셰이크 키로 암호화된다. 그 뒤 HTTP 요청과 응답은 애플리케이션 키로 암호화된다](/figures/netsec/ch08_tls13_handshake.svg)
 
-**그림 설명.** 왼쪽 세로선이 클라이언트(`10.77.8.3`), 오른쪽 세로선이 nginx 서버(`10.77.8.2`)다. 시간은 위에서 아래로 흐른다. 맨 위의 ClientHello와 ServerHello에는 키 교환 값(`key_share`)이 들어 있고 평문이다(흰 상자). ClientHello에는 서버 이름(SNI)도 들어 있다. 그다음 서버가 보내는 EncryptedExtensions, Certificate, CertificateVerify, Finished와 클라이언트의 Finished는 핸드셰이크 키로 암호화된다(노란 상자, `{ }`). 그 뒤 HTTP 요청과 응답이 애플리케이션 키로 암호화되어 오간다(초록 상자, `[ ]`). 괄호 표기는 RFC 9846의 그림을 따랐다. 오른쪽 칸은 각 단계가 6·7장의 어느 부품을 쓰는지 적었다. 8-4절에서 `openssl s_client -msg`로 이 순서를 그대로 관찰한다.
+**그림 설명.** 왼쪽 세로선이 클라이언트(`10.77.8.3`), 가운데 세로선이 nginx 서버(`10.77.8.2`)다. 시간은 위에서 아래로 흐른다. 맨 위의 ClientHello와 ServerHello에는 키 교환 값(`key_share`)이 들어 있고 평문이다(흰 상자). ClientHello에는 서버 이름(SNI)도 들어 있다. 그다음 서버가 보내는 EncryptedExtensions, Certificate, CertificateVerify, Finished와 클라이언트의 Finished는 핸드셰이크 키로 암호화된다(노란 상자, `{ }`). 그 뒤 HTTP 요청과 응답이 애플리케이션 키로 암호화되어 오간다(초록 상자, `[ ]`). 괄호 표기는 RFC 9846의 그림을 따랐다. 오른쪽 칸은 각 단계가 6·7장의 어느 부품을 쓰는지 적었다. 8-4절에서 `openssl s_client -msg`로 이 순서를 그대로 관찰한다.
 
 ## 8-1. 이 장의 목표
 
@@ -46,7 +46,7 @@ objectives:
 | 기밀성 | 연결이 맺어진 뒤 보낸 데이터는 양 끝만 볼 수 있다 | 키 교환(7장)과 인증 암호(6장) |
 | 무결성 | 연결이 맺어진 뒤 보낸 데이터는 공격자가 들키지 않고 바꿀 수 없다 | 인증 암호(6장) |
 
-RFC 9846은 TLS 연결을 맺는 과정인 **TLS 핸드셰이크**(TLS handshake)를 세 단계로 나눈다. 이 장에서 그냥 핸드셰이크라고 하면 TLS 핸드셰이크를 뜻한다. 키 교환 단계는 공통 키 재료를 만들고 암호 설정을 고른다. 서버 매개변수 단계는 나머지 설정을 정한다. 인증 단계는 서버(선택적으로 클라이언트)를 인증하고 핸드셰이크가 바뀌지 않았는지 확인한다. 같은 문서는 TLS 1.2와 달라진 점으로 ServerHello 뒤의 모든 핸드셰이크 메시지를 암호화하고, 고정 RSA와 고정 디피-헬만 방식을 없애 모든 공개 키 기반 키 교환이 **전방 비밀성**(forward secrecy)을 제공하게 했다고 적는다. 연결마다 새 키 교환 값(8-4절의 `Server Temp Key`)을 쓰므로, 이 성질은 흔히 "서버의 오래 쓰는 개인 키가 나중에 새어도 이미 끝난 연결의 키를 되살릴 수 없다"는 뜻으로 설명된다. 이 장에서 실험으로 확인하지는 않았다(미검증).
+RFC 9846은 TLS 연결을 맺는 과정인 **TLS 핸드셰이크**(TLS handshake)를 세 단계로 나눈다. 이 장에서 그냥 핸드셰이크라고 하면 TLS 핸드셰이크를 뜻한다. 키 교환 단계는 공통 키 재료를 만들고 암호 설정을 고른다. 서버 매개변수 단계는 나머지 설정을 정한다. 인증 단계는 서버(선택적으로 클라이언트)를 인증하고 핸드셰이크가 바뀌지 않았는지 확인한다. 같은 문서는 TLS 1.2와 달라진 점으로 ServerHello 뒤의 모든 핸드셰이크 메시지를 암호화하고, 정적(static) RSA와 정적 디피-헬만 암호 모음을 없애 모든 공개 키 기반 키 교환이 **전방 비밀성**(forward secrecy)을 제공하게 했다고 적는다. 연결마다 새 키 교환 값(8-4절의 `Server Temp Key`)을 쓰므로, 이 성질은 흔히 "서버의 오래 쓰는 개인 키가 나중에 새어도 이미 끝난 연결의 키를 되살릴 수 없다"는 뜻으로 설명된다. 이 장에서 실험으로 확인하지는 않았다(미검증).
 
 그림의 순서를 데이터로 두고, 경로 위의 관찰자가 평문으로 볼 수 있는 메시지를 고른다. 규칙은 하나다. ServerHello 뒤의 핸드셰이크 메시지는 암호화된다.
 
@@ -211,12 +211,12 @@ DONE
 | 출력 줄 | 뜻 | 이 과목의 부품 |
 |---|---|---|
 | `Protocol version: TLSv1.3` | 협상된 버전 | |
-| `Ciphersuite: TLS_AES_256_GCM_SHA384` | 본문을 보호하는 인증 암호와 해시 | AES-GCM(6-6절) |
+| `Ciphersuite: TLS_AES_256_GCM_SHA384` | 본문을 보호하는 인증 암호(AES-256-GCM)와, 핸드셰이크에서 키를 만드는 함수 HKDF에 쓰는 해시(SHA-384) | AES-GCM(6-6절) |
 | `Server Temp Key: X25519, 253 bits` | 이 연결에서만 쓴 키 교환 값의 종류 | 디피-헬만 키 교환(7-3절)의 타원 곡선판 |
 | `Signature type: ECDSA` | 서버가 핸드셰이크에 서명한 방식 | 전자 서명(7-4절) |
 | `Verification: OK`, `Verified peername` | 체인과 이름 검증 결과 | 인증서 체인(7-7절) |
 
-메시지 순서는 `-msg`로 본다. 출력에는 레코드 머리와 길이가 섞여 있어 `grep`과 `sed`로 메시지 이름만 남겼다. 길이는 인증서와 서명 값에 따라 실행마다 조금씩 다르다.
+메시지 순서는 `-msg`로 본다. 출력에는 레코드 헤더와 길이가 섞여 있어 `grep`과 `sed`로 메시지 이름만 남겼다. 길이는 인증서와 서명 값에 따라 실행마다 조금씩 다르다.
 
 ```bash
 docker compose -p ns08 exec client bash -c "openssl s_client -connect 10.77.8.2:443 -servername www.lab.test -CAfile /pki/root.crt -msg </dev/null 2>/dev/null \
@@ -235,7 +235,7 @@ docker compose -p ns08 exec client bash -c "openssl s_client -connect 10.77.8.2:
 >>> TLS 1.3, Alert, warning close_notify
 ```
 
-`>>>`는 클라이언트가 보낸 것, `<<<`는 받은 것이다. 그림과 같은 순서다. 클라이언트가 ClientHello를 보내고, 서버의 응답 한 묶음(ServerHello부터 Finished까지)을 받은 뒤 자기 Finished를 보낸다. 서버의 Certificate에는 서버와 중간 인증서가 들어 있다. RFC 9846에 따르면 CertificateVerify에는 그때까지 주고받은 핸드셰이크 메시지의 해시(transcript hash)에 대한 서명이 들어 있다. 서명은 서버 인증서의 개인 키로만 만들 수 있으므로, 인증서만 훔쳐 온 공격자는 이 메시지를 만들 수 없다. 클라이언트의 ChangeCipherSpec은 RFC 9846이 중간 장비와의 호환을 위해서만 남겨 둔 메시지다. 마지막 `close_notify`는 입력이 닫힌 클라이언트가 연결을 끝낸다고 알리는 경고(Alert) 메시지다.
+`>>>`는 클라이언트가 보낸 것, `<<<`는 받은 것이다. 그림과 같은 순서다. 클라이언트가 ClientHello를 보내고, 서버의 응답 한 묶음(ServerHello부터 Finished까지)을 받은 뒤 자기 Finished를 보낸다. 서버의 Certificate에는 서버와 중간 인증서가 들어 있다. RFC 9846에 따르면 CertificateVerify에는 그때까지 주고받은 핸드셰이크 메시지의 해시(transcript hash)에 대한 서명이 들어 있다. 서명은 서버 인증서의 개인 키로만 만들 수 있으므로, 인증서만 훔쳐 온 공격자는 이 메시지를 만들 수 없다. 클라이언트의 ChangeCipherSpec은 RFC 9846이 중간 장비와의 호환을 위해서만 남겨 둔 메시지다. 작성 환경의 OpenSSL 3.0.13에서 `openssl s_client -trace`로 레코드를 보니, 이 레코드는 다른 핸드셰이크 메시지와 달리 암호화 레코드(`ApplicationData`)에 싸이지 않은 평문이었고 내용은 1바이트(`change_cipher_spec (1)`)였다. 평문이지만 핸드셰이크 메시지가 아니고 담긴 정보도 없으므로, 8-2절의 모형은 이 레코드를 세지 않았다. 마지막 `close_notify`는 입력이 닫힌 클라이언트가 연결을 끝낸다고 알리는 경고(Alert) 메시지다.
 
 ::quiz{id="ch08-i03"}
 
@@ -387,7 +387,7 @@ hello over https
 
 | 경로 위 관찰자가 보는 것 | 이유 |
 |---|---|
-| 양쪽 IP 주소와 포트 | IP·TCP 머리는 TLS 아래 계층이다(2·3장) |
+| 양쪽 IP 주소와 포트 | IP·TCP 헤더는 TLS 아래 계층이다(2·3장) |
 | SNI의 서버 이름 | ClientHello는 평문이다 |
 | 연결 시각과 주고받은 양 | 패킷의 크기와 시각은 숨겨지지 않는다 |
 | (숨는 것) URL 경로, 머리, 쿠키, 본문 | 모두 애플리케이션 키로 암호화된다 |
