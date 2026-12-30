@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8090}:8000"
+    environment:
+      APP_TITLE: ${APP_TITLE:?APP_TITLE을 .env에 적는다}
+      ADMIN_TOKEN_FILE: /run/secrets/admin_token
+    env_file:
+      - app.env
+    secrets:
+      - admin_token
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  admin_token:
+    file: ./secrets/admin_token.txt

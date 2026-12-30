@@ -1,0 +1,231 @@
+- id: ch01-i01
+  rev: 1
+  placement: inline
+  section: '1-1'
+  objective: 1
+  type: mcq
+  prompt: "Linux에서 모든 파일과 폴더가 매달리는 디렉터리 나무의 시작점은?"
+  choices: ["`C:` 드라이브", "루트 디렉터리 `/`", "root 사용자의 홈 `/root`"]
+  answer: 1
+  explanation: "Linux에는 드라이브 문자가 없고 모든 것이 / 하나에서 갈라진다. /root는 이름만 비슷한 root 사용자의 홈 디렉터리다."
+  source:
+    quote: "모든 파일과 폴더가 **루트 디렉터리**(root directory) `/` 하나에서 갈라지는 나무에 매달린다."
+- id: ch01-i02
+  rev: 1
+  placement: inline
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: "서버에서 프로그램의 설정 파일과 로그 파일을 찾으려 한다. 각각 먼저 볼 디렉터리는?"
+  choices: ["`/etc`와 `/var/log`", "`/usr/bin`과 `/tmp`", "`/home`과 `/proc`"]
+  answer: 0
+  explanation: "설정은 /etc, 로그는 /var/log에 둔다. /usr/bin은 명령 프로그램, /tmp는 임시 파일, /home은 사용자 홈, /proc은 커널이 보여 주는 정보다."
+  source:
+    quote: "| `/etc` | 이 컴퓨터의 설정 파일 |"
+- id: ch01-i03
+  rev: 1
+  placement: inline
+  section: '1-2'
+  objective: 1
+  type: ox
+  prompt: "다음 실행 때 다시 쓸 파일은 `/tmp`에 두어도 안전하다."
+  answer: false
+  explanation: "/tmp는 예고 없이 지워질 수 있는 임시 파일 자리라, 남길 파일은 홈 디렉터리에 둔다. 오답 해설: 참으로 보면 /tmp를 보통 작업 폴더처럼 본 것이다."
+  source:
+    quote: "남겨야 할 파일은 `/tmp`가 아니라 홈 디렉터리에 둔다."
+- id: ch01-i04
+  rev: 1
+  placement: inline
+  section: '1-3'
+  objective: 2
+  type: mcq
+  prompt: "`ls -l /proc/meminfo`는 크기를 0으로 보여 주는데 `wc -c < /proc/meminfo`는 1503을 낸다. 까닭은?"
+  choices: ["파일이 손상되었기 때문이다", "읽는 순간 커널이 내용을 만들어 주기 때문이다", "wc -c가 바이트가 아니라 줄 수를 세기 때문이다"]
+  answer: 1
+  explanation: "/proc의 파일은 디스크에 저장된 것이 아니라 커널이 읽을 때마다 만들어 준다. 손상과는 관계없고, wc -c는 바이트 수를 센다(줄 수는 wc -l)."
+  source:
+    quote: "이 파일은 미리 저장된 것이 아니라 읽는 순간 커널이 만들어 주기 때문이다."
+- id: ch01-i05
+  rev: 1
+  placement: inline
+  section: '1-4'
+  objective: 2
+  type: mcq
+  prompt: "`ls -l` 출력의 첫 글자가 `l`이면 그 항목은 무엇인가?"
+  choices: ["디렉터리", "보통 파일", "심볼릭 링크", "문자 장치"]
+  answer: 2
+  explanation: "첫 글자 l은 심볼릭 링크다. 디렉터리는 d, 보통 파일은 -, 문자 장치는 c다."
+  source:
+    quote: "| `l` | 심볼릭 링크(1-6절) |"
+- id: ch01-i06
+  rev: 1
+  placement: inline
+  section: '1-4'
+  objective: 2
+  type: ox
+  prompt: "`file`은 확장자를 보고 종류를 판단하므로, 내용이 글자인 `photo.jpg`도 그림 파일로 나온다."
+  answer: false
+  explanation: "file은 내용을 보고 종류를 알려 주므로 photo.jpg는 Unicode text로 나온다. 오답 해설: 참으로 보면 file이 Windows 탐색기처럼 확장자를 믿는다고 본 것이다."
+  source:
+    quote: "`file`은 파일의 **내용**을 보고 종류를 알려 준다."
+- id: ch01-i07
+  rev: 1
+  placement: inline
+  section: '1-5'
+  objective: 3
+  type: mcq
+  prompt: "`ln notes.txt notes-hard.txt` 다음 `ls -li notes.txt notes-hard.txt`를 보면 두 이름은 어떤가?"
+  choices: ["inode 번호가 같고 링크 수는 2다", "inode 번호가 다르고 링크 수는 각각 1이다", "inode 번호가 같고 링크 수는 1이다"]
+  answer: 0
+  explanation: "하드 링크는 같은 inode에 이름을 하나 더 붙이므로 번호가 같고, 그 inode를 가리키는 이름이 둘이라 링크 수는 2다. 번호가 다르면 cp로 만든 복사본이다."
+  source:
+    quote: "맨 앞 inode 번호가 같다."
+- id: ch01-i08
+  rev: 1
+  placement: inline
+  section: '1-5'
+  objective: 3
+  type: ox
+  prompt: "하드 링크가 하나 남아 있으면 원래 이름을 `rm`으로 지워도 파일 내용은 남는다."
+  answer: true
+  explanation: "rm은 이름 하나를 지우고 링크 수를 줄일 뿐이고, 링크 수가 0이 되어야 내용이 사라진다. 오답 해설: 거짓으로 보면 rm이 이름과 상관없이 내용을 바로 지운다고 본 것이다."
+  source:
+    quote: "링크 수가 0이 되어야 내용이 사라진다."
+- id: ch01-i09
+  rev: 1
+  placement: inline
+  section: '1-6'
+  objective: 3
+  type: mcq
+  prompt: "현재 폴더에 `app.conf`가 있다. 하위 폴더 `configs/` 안에 이 파일을 가리키는 상대 경로 심볼릭 링크를 만드는 명령은?"
+  choices: ["`ln -s ../app.conf configs/app.conf`", "`ln -s app.conf configs/app.conf`", "`ln ../app.conf configs/`"]
+  answer: 0
+  explanation: "링크에 담은 상대 경로는 링크가 있는 configs/에서 풀리므로 ../app.conf라야 한다. app.conf로 적으면 configs/app.conf를 찾아 끊긴 링크가 되고, -s가 없는 ln은 하드 링크를 만든다."
+  source:
+    quote: "링크에 담은 상대 경로는 **링크가 있는 디렉터리를 기준으로** 풀린다."
+- id: ch01-i10
+  rev: 1
+  placement: inline
+  section: '1-6'
+  objective: 3
+  type: blank
+  prompt: "심볼릭 링크 `current`가 디렉터리 `releases/v1`을 가리킨다. `releases/v2`를 가리키도록 바꾸는 `ln` 명령 한 줄을 적는다."
+  answer: ["ln -sfn releases/v2 current", "ln -snf releases/v2 current", "ln -fsn releases/v2 current", "ln -fns releases/v2 current", "ln -nsf releases/v2 current", "ln -nfs releases/v2 current", "ln -s -f -n releases/v2 current", "ln -sf -n releases/v2 current", "ln -s -fn releases/v2 current", "ln -sn -f releases/v2 current"]
+  explanation: "-s는 심볼릭 링크, -f는 이미 있으면 바꾸기, -n은 디렉터리를 가리키는 링크를 따라 들어가지 않기다. -n이 없으면 releases/v1 안에 v2라는 링크가 새로 생긴다."
+  source:
+    quote: "이미 있는 링크를 바꿀 때는 `-f`(있으면 바꾼다)와 `-n`(링크가 가리키는 디렉터리 안으로 들어가지 않는다)을 함께 준다."
+- id: ch01-i11
+  rev: 1
+  placement: inline
+  section: '1-7'
+  objective: 4
+  type: mcq
+  prompt: "`df -h ~`가 보여 주는 것은?"
+  choices: ["홈 디렉터리 안의 파일 목록", "홈 디렉터리의 inode 번호", "홈 디렉터리가 들어 있는 파일 시스템의 크기와 남은 공간"]
+  answer: 2
+  explanation: "df에 경로를 주면 그 경로가 있는 파일 시스템 한 줄만 보여 준다. 파일 목록은 ls, inode 번호는 ls -i나 stat으로 본다."
+  source:
+    quote: "어떤 폴더가 어느 파일 시스템에 있는지는 그 경로를 붙여 묻는다."
+- id: ch01-e01
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: "관리자가 패키지 관리자 없이 직접 설치한 프로그램을 `bin`, `lib`, `share`처럼 `/usr`과 같은 모양으로 나눠 넣는 곳은?"
+  choices: ["`/opt`", "`/usr/local`", "`/var/lib`", "`/etc`"]
+  answer: 1
+  explanation: "/usr/local은 /usr과 같은 모양으로 나눠 넣는다. /opt는 프로그램 하나가 폴더 하나를 통째로 쓰고, /var/lib은 프로그램 상태, /etc는 설정 파일 자리다."
+  source:
+    quote: "`/usr/local`은 `bin`, `lib`, `share`처럼 `/usr`과 같은 모양으로 나눠 넣는다."
+- id: ch01-e02
+  rev: 1
+  placement: end
+  section: '1-3'
+  objective: 1
+  type: blank
+  prompt: "여기에 쓴 것은 모두 버려지는 장치 파일이다. 출력을 버릴 때 리다이렉션 대상으로 쓰는 이 파일의 절대 경로를 적는다."
+  answer: ["/dev/null"]
+  explanation: "/dev/null에 쓴 출력은 사라진다. 2>/dev/null처럼 오류 출력을 버릴 때도 쓴다."
+  source:
+    quote: "가장 자주 쓰는 것은 `/dev/null`이다."
+- id: ch01-e03
+  rev: 1
+  placement: end
+  section: '1-4'
+  objective: 2
+  type: blank
+  prompt: "파일 하나의 크기, inode 번호, 링크 수, 권한, 바꾼 시각을 한꺼번에 보여 주는 명령 이름을 적는다."
+  answer: ["stat"]
+  explanation: "stat은 파일 하나의 정보를 모두 보여 주고, -c로 필요한 항목만 뽑을 수도 있다."
+  source:
+    quote: "`stat`은 파일 하나의 정보를 모두 보여 준다."
+- id: ch01-e04
+  rev: 1
+  placement: end
+  section: '1-5'
+  objective: 3
+  type: mcq
+  prompt: "하드 링크로 할 수 없는 것은?"
+  choices: ["같은 파일 시스템의 보통 파일에 이름을 하나 더 붙인다", "한쪽 이름으로 고친 내용을 다른 이름에서 본다", "디렉터리에 링크를 만든다"]
+  answer: 2
+  explanation: "하드 링크는 디렉터리나 다른 파일 시스템의 파일에는 만들 수 없다. 같은 파일 시스템의 보통 파일에는 만들 수 있고, 두 이름이 같은 inode라 한쪽에서 고친 내용이 다른 쪽에도 보인다."
+  source:
+    quote: "디렉터리에는 만들 수 없고, 다른 파일 시스템(1-7절)에 있는 파일에는 만들 수 없다."
+- id: ch01-e05
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 3
+  type: ox
+  prompt: "심볼릭 링크의 대상 파일을 지우면 링크도 함께 자동으로 지워진다."
+  answer: false
+  explanation: "심볼릭 링크는 이름을 담고 있을 뿐이라 대상이 없어도 남아 있고, 끊긴 링크가 된다. 오답 해설: 참으로 보면 심볼릭 링크를 하드 링크나 대상의 일부로 본 것이다."
+  source:
+    quote: "심볼릭 링크는 이름을 가리킬 뿐이라, 대상이 사라지면 **끊긴 링크**가 된다."
+- id: ch01-e06
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 3
+  type: mcq
+  prompt: "하드 링크와 심볼릭 링크를 비교한 것 중 옳은 것은?"
+  choices: ["심볼릭 링크는 다른 파일 시스템의 파일도 가리킬 수 있다", "하드 링크는 `ls -l` 첫 글자가 `l`이다", "심볼릭 링크는 대상의 inode를 직접 가리킨다"]
+  answer: 0
+  explanation: "심볼릭 링크는 경로를 담으므로 다른 파일 시스템에도 쓸 수 있다. 하드 링크의 첫 글자는 원본과 같은 -이고, inode를 직접 가리키는 쪽은 하드 링크다."
+  source:
+    quote: "| 다른 파일 시스템 | 안 된다 | 된다 |"
+- id: ch01-e07
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 3
+  type: ox
+  prompt: "`ls -l`에서 `app-link.conf -> app.conf`로 보이는 심볼릭 링크의 크기가 8인 것은 담고 있는 경로 `app.conf`의 글자 수이기 때문이다."
+  answer: true
+  explanation: "심볼릭 링크는 다른 파일의 경로를 담은 작은 파일이라 크기가 그 경로의 길이다. 오답 해설: 거짓으로 보면 링크의 크기를 대상 파일의 크기로 본 것이다."
+  source:
+    quote: "링크의 크기 8은 담고 있는 글자 `app.conf`의 길이다."
+- id: ch01-e08
+  rev: 1
+  placement: end
+  section: '1-7'
+  objective: 4
+  type: ox
+  prompt: "파일 시스템을 디렉터리 나무의 한 가지에 붙인 자리를 마운트 지점이라고 한다."
+  answer: true
+  explanation: "df -h의 Mounted on 열이 마운트 지점이다. WSL의 /mnt/c도 C 드라이브를 붙인 마운트 지점이다. 오답 해설: 거짓으로 보면 마운트 지점을 디스크 장치 이름으로 본 것이다."
+  source:
+    quote: "붙인 자리를 **마운트 지점**(mount point)이라고 한다."
+- id: ch01-e09
+  rev: 1
+  placement: end
+  section: '1-4'
+  objective: 2
+  type: mcq
+  prompt: "`ls -ld /etc/os-release`가 `lrwxrwxrwx 1 root root 21 … /etc/os-release -> ../usr/lib/os-release`를 냈다. 옳은 해석은?"
+  choices: ["`/etc/os-release`는 디렉터리다", "누구나 `/usr/lib/os-release`를 고칠 수 있다", "`/etc/os-release`는 `../usr/lib/os-release`를 가리키는 심볼릭 링크다"]
+  answer: 2
+  explanation: "첫 글자 l과 ->가 심볼릭 링크라는 표시다. 디렉터리라면 첫 글자가 d다. 링크의 rwxrwxrwx는 쓰이지 않고, 고칠 수 있는지는 대상 파일의 권한으로 정해진다."
+  source:
+    quote: "0장에서 읽은 `/etc/os-release`는 사실 `/usr/lib/os-release`를 가리키는 링크였다."

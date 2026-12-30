@@ -7,6 +7,8 @@ site/src/content/docs/c/
 site/src/content/docs/dsa/
 site/src/content/docs/terminal-git/
 site/src/content/docs/claude/
+site/src/content/docs/linux/
+site/src/content/docs/docker/
 site/src/generated/
 .env
 .env.*

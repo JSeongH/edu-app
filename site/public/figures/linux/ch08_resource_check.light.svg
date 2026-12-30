@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">증상에서 모자란 자원을 찾아 대응하는 순서</title>
+  <desc id="desc">맨 위 상자는 느리다, 멈췄다, No space left on device, Killed 같은 증상이다. 그 아래 네 칸이 확인할 자원이다. CPU 칸은 uptime과 nproc로 부하 평균을, top에서 P로 지금 바쁜 프로세스를, ps aux --sort로 목록을 본다. 메모리 칸은 free -h의 available 열과 journalctl -k의 killed process 기록을 본다. 디스크 칸은 df -h, du -sh 와 sort -h, df -i, 지웠지만 열린 deleted 파일을 본다. 로그 칸은 /var/log, journalctl --disk-usage, logrotate를 본다. 맨 아래 띠는 공통 순서로 확인, 원인 찾기, 기록, 대응, 다시 확인을 차례로 잇는다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">무엇이 모자란가: 자원별 확인 명령</text>
+
+    <rect x="24" y="52" width="632" height="44" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="40" y="79" font-size="15" font-weight="700">증상</text>
+    <text x="90" y="79" font-size="14">느리다 · 멈췄다 · <tspan font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">No space left on device</tspan> · <tspan font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">Killed</tspan> · 500 오류</text>
+
+    <path d="M98 98 V110 M260 98 V110 M420 98 V110 M582 98 V110" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+
+    <rect x="24" y="112" width="148" height="176" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="36" y="136" font-size="15" font-weight="700">CPU</text>
+    <text x="118" y="136" font-size="12" fill="#2b6cb0">8-1~8-3</text>
+    <g font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="36" y="164">uptime, nproc</text>
+      <text x="36" y="206">top → P</text>
+      <text x="36" y="248">ps aux --sort</text>
+    </g>
+    <g font-size="12" fill="#718096">
+      <text x="36" y="182">부하 평균 ÷ CPU 수</text>
+      <text x="36" y="224">지금 바쁜 프로세스</text>
+      <text x="36" y="266">시작 이후 평균</text>
+    </g>
+
+    <rect x="184" y="112" width="148" height="176" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="196" y="136" font-size="15" font-weight="700">메모리</text>
+    <text x="270" y="136" font-size="12" fill="#2f855a">8-4·8-5</text>
+    <g font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="196" y="164">free -h</text>
+      <text x="196" y="206">journalctl -k</text>
+      <text x="196" y="248">ps --sort=-%mem</text>
+    </g>
+    <g font-size="12" fill="#718096">
+      <text x="196" y="182">available 열을 본다</text>
+      <text x="196" y="224">killed process 기록</text>
+      <text x="196" y="266">RSS가 큰 프로세스</text>
+    </g>
+
+    <rect x="344" y="112" width="148" height="176" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="356" y="136" font-size="15" font-weight="700">디스크</text>
+    <text x="430" y="136" font-size="12" fill="#718096">8-6·8-7</text>
+    <g font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="356" y="164">df -h</text>
+      <text x="356" y="190">du -sh * | sort -h</text>
+      <text x="356" y="216">df -i</text>
+      <text x="356" y="248">/proc/*/fd</text>
+    </g>
+    <g font-size="12" fill="#718096">
+      <text x="400" y="164">Use%</text>
+      <text x="400" y="216">inode 바닥</text>
+      <text x="356" y="266">(deleted) 열린 파일</text>
+    </g>
+
+    <rect x="504" y="112" width="152" height="176" rx="10" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="516" y="136" font-size="15" font-weight="700">로그</text>
+    <text x="604" y="136" font-size="12" fill="#718096">8-8</text>
+    <g font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">
+      <text x="516" y="164">/var/log</text>
+      <text x="516" y="206">journalctl</text>
+      <text x="516" y="222">  --disk-usage</text>
+      <text x="516" y="252">logrotate</text>
+    </g>
+    <g font-size="12" fill="#718096">
+      <text x="516" y="182">어떤 로그가 큰가</text>
+      <text x="516" y="270">돌리고 압축하고 지운다</text>
+    </g>
+
+    <text x="24" y="318" font-size="14" font-weight="700">공통 순서 (8-9)</text>
+    <g font-size="13">
+      <rect x="24" y="330" width="110" height="44" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="79" y="357" text-anchor="middle">1 확인</text>
+      <rect x="154" y="330" width="110" height="44" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="209" y="357" text-anchor="middle">2 원인 찾기</text>
+      <rect x="284" y="330" width="110" height="44" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="2"/>
+      <text x="339" y="357" text-anchor="middle">3 기록 남기기</text>
+      <rect x="414" y="330" width="110" height="44" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="469" y="357" text-anchor="middle">4 대응</text>
+      <rect x="544" y="330" width="112" height="44" rx="10" fill="#ffffff" stroke="#2f855a" stroke-width="2"/>
+      <text x="600" y="357" text-anchor="middle">5 다시 확인</text>
+    </g>
+    <g fill="#1f2d3a">
+      <path d="M136 352 h12 l-5 -5 M148 352 l-5 5" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+      <path d="M266 352 h12 l-5 -5 M278 352 l-5 5" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+      <path d="M396 352 h12 l-5 -5 M408 352 l-5 5" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+      <path d="M526 352 h12 l-5 -5 M538 352 l-5 5" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

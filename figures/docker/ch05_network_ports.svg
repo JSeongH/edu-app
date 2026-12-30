@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">포트 공개의 범위와 사용자 정의 네트워크 안의 이름 찾기</title>
+  <desc id="desc">위쪽은 호스트의 포트 공개다. 이 컴퓨터의 curl은 127.0.0.1:8052와 0.0.0.0:8051 둘 다로 접속하고, 같은 와이파이의 다른 기기는 0.0.0.0:8051로만 접속되며 127.0.0.1:8052에서는 거절된다. 8052는 net-local 컨테이너의 80번, 8051은 net-web 컨테이너의 80번으로 이어진다. 아래쪽은 사용자 정의 네트워크 net-demo다. redis-cli 컨테이너가 내장 DNS 서버 127.0.0.11에서 net-redis라는 이름을 찾아 6379번에 바로 접속한다. net-redis는 포트를 공개하지 않아 호스트의 127.0.0.1:6379로는 접속할 수 없다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">밖에서 들어오는 길은 -p, 컨테이너끼리는 이름으로</text>
+
+    <rect x="24" y="52" width="632" height="156" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="40" y="74" font-size="14" font-weight="700">-p로 호스트에 공개</text>
+    <rect x="40" y="88" width="150" height="40" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="115" y="113" text-anchor="middle" font-size="13">이 컴퓨터의 curl</text>
+    <rect x="40" y="150" width="150" height="40" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="115" y="175" text-anchor="middle" font-size="13">다른 기기(와이파이)</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <rect x="262" y="88" width="148" height="40" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="336" y="113" text-anchor="middle">127.0.0.1:8052</text>
+      <rect x="262" y="150" width="148" height="40" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="336" y="175" text-anchor="middle">0.0.0.0:8051</text>
+      <rect x="480" y="88" width="160" height="40" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+      <text x="560" y="113" text-anchor="middle">net-local :80</text>
+      <rect x="480" y="150" width="160" height="40" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+      <text x="560" y="175" text-anchor="middle">net-web :80</text>
+    </g>
+
+    <path d="M190 108 H252" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M262 108 l-10 -6 v12 z" fill="#2f855a"/>
+    <path d="M190 116 L254 162" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M262 168 l-12 -1 l7 -10 z" fill="#2f855a"/>
+    <path d="M190 170 H252" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M262 170 l-10 -6 v12 z" fill="#2f855a"/>
+    <text x="46" y="144" font-size="12" fill="#c53030" font-weight="700">다른 기기 → 8052는 거절</text>
+    <path d="M410 108 H470" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M480 108 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M410 170 H470" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M480 170 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <text x="262" y="82" font-size="12" fill="#718096">호스트 포트</text>
+    <text x="480" y="82" font-size="12" fill="#718096">컨테이너 포트</text>
+
+    <rect x="24" y="222" width="632" height="156" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="40" y="244" font-size="14" font-weight="700">사용자 정의 네트워크 net-demo</text>
+    <rect x="40" y="260" width="170" height="48" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="125" y="281" text-anchor="middle" font-size="13">redis-cli 컨테이너</text>
+    <text x="125" y="299" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">-h net-redis</text>
+    <rect x="40" y="322" width="170" height="40" rx="8" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+    <text x="125" y="341" text-anchor="middle" font-size="12">내장 DNS 서버</text>
+    <text x="125" y="356" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">127.0.0.11</text>
+    <path d="M125 308 V322" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="4 3"/>
+    <path d="M210 284 H300" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M310 284 l-10 -6 v12 z" fill="#2f855a"/>
+    <text x="220" y="276" font-size="12" fill="#2f855a" font-family="ui-monospace, Menlo, Consolas, monospace">:6379</text>
+    <rect x="310" y="260" width="170" height="48" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="395" y="281" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">net-redis</text>
+    <text x="395" y="299" text-anchor="middle" font-size="12">포트 공개 없음</text>
+    <text x="310" y="334" font-size="12" fill="#718096">같은 네트워크끼리는</text>
+    <text x="310" y="352" font-size="12" fill="#718096">-p 없이 바로 접속</text>
+    <rect x="500" y="260" width="140" height="48" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="570" y="281" text-anchor="middle" font-size="13">호스트에서</text>
+    <text x="570" y="299" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">127.0.0.1:6379</text>
+    <text x="570" y="334" text-anchor="middle" font-size="12" fill="#c53030" font-weight="700">접속 안 됨</text>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">메모 앱 서버의 구성</title>
+  <desc id="desc">왼쪽은 서버 바깥이다. 바깥에서 오는 연결은 가운데의 ufw를 지난다. ufw는 22번 포트 ssh만 허용하고, 8080 등 다른 포트로 오는 연결은 거부한다. 서버 안에서 sshd는 22번을 듣고 deploy 사용자만 키로 로그인시킨다. memo.service는 memo 사용자로 /opt/memo/app.py를 실행하고 127.0.0.1:8080에서만 들으며 메모를 /var/lib/memo에 쓴다. /opt/memo는 root 소유에 memo 그룹만 읽고, /var/lib/memo는 memo만 쓴다. 아래쪽에서 memo-backup.timer는 매일 03:00에 /var/lib/memo를 /var/backups/memo로 묶고, memo-check는 서비스, health 응답, 디스크, 메모리, 백업을 점검한다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">작은 서버 한 대: 메모 앱을 올린 모습</text>
+
+    <rect x="24" y="52" width="124" height="328" rx="12" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="86" y="76" text-anchor="middle" font-size="15" font-weight="700">바깥</text>
+    <text x="86" y="94" text-anchor="middle" font-size="12" fill="#a0aec0">다른 컴퓨터</text>
+    <rect x="36" y="112" width="100" height="52" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="86" y="134" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">ssh</text>
+    <text x="86" y="152" text-anchor="middle" font-size="12">개인 키</text>
+    <rect x="36" y="196" width="100" height="52" rx="8" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="86" y="218" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">:8080</text>
+    <text x="86" y="236" text-anchor="middle" font-size="12">다른 포트</text>
+
+    <rect x="164" y="52" width="24" height="328" rx="6" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="176" y="72" text-anchor="middle" font-size="12" font-weight="700">ufw</text>
+
+    <text x="86" y="184" text-anchor="middle" font-size="12" fill="#68d391">22/tcp 허용</text>
+    <path d="M138 222 H160" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M150 214 l12 16 M162 214 l-12 16" fill="none" stroke="#fc8181" stroke-width="2.5"/>
+    <text x="92" y="268" text-anchor="middle" font-size="12" fill="#fc8181">거부</text>
+
+    <rect x="204" y="52" width="452" height="328" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="220" y="76" font-size="15" font-weight="700">서버(Ubuntu 24.04)</text>
+
+    <rect x="226" y="98" width="190" height="72" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="240" y="122" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">sshd :22</text>
+    <text x="240" y="142" font-size="12">deploy만 키로 로그인</text>
+    <text x="240" y="160" font-size="12" fill="#a0aec0">비밀번호 로그인 끔</text>
+
+    <rect x="432" y="98" width="208" height="72" rx="10" fill="#232a35" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="446" y="122" font-size="13" font-weight="700">사용자</text>
+    <text x="446" y="142" font-size="12"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">deploy</tspan> 사람, sudo 그룹</text>
+    <text x="446" y="160" font-size="12"><tspan font-family="ui-monospace, Menlo, Consolas, monospace">memo</tspan> 앱 전용, 로그인 불가</text>
+
+    <rect x="226" y="184" width="414" height="88" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="240" y="208" font-size="14" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">memo.service</text>
+    <text x="356" y="208" font-size="12">User=memo, Restart=on-failure</text>
+    <text x="240" y="230" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">127.0.0.1:8080</text>
+    <text x="240" y="250" font-size="12">서버 자신만 접속</text>
+    <rect x="404" y="220" width="110" height="40" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="459" y="237" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">/opt/memo</text>
+    <text x="459" y="253" text-anchor="middle" font-size="12">코드 root:memo</text>
+    <rect x="522" y="220" width="110" height="40" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="577" y="237" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">/var/lib/memo</text>
+    <text x="577" y="253" text-anchor="middle" font-size="12">데이터 memo</text>
+
+    <rect x="226" y="286" width="230" height="80" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="240" y="310" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">memo-backup.timer</text>
+    <text x="240" y="330" font-size="12">매일 03:00 데이터를 묶어</text>
+    <text x="240" y="350" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">/var/backups/memo</text>
+
+    <rect x="470" y="286" width="170" height="80" rx="10" fill="#232a35" stroke="#68d391" stroke-width="2"/>
+    <text x="484" y="310" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">memo-check</text>
+    <text x="484" y="330" font-size="12">서비스 · health</text>
+    <text x="484" y="350" font-size="12">디스크 · 메모리 · 백업</text>
+
+    <path d="M138 138 H214" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M225 138 l-12 -6 v12 z" fill="#68d391"/>
+    <path d="M577 262 V276 H420 V284" fill="none" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="4 3"/>
+  </g>
+</svg>

@@ -1,0 +1,220 @@
+- id: ch01-i01
+  rev: 1
+  placement: inline
+  section: '1-2'
+  objective: 1
+  type: blank
+  prompt: "`docker pull nginx`처럼 태그를 빼고 이미지를 받으면 어떤 태그를 받는 것으로 보는가? 태그 이름만 적는다."
+  answer: ["latest", ":latest"]
+  explanation: "태그를 생략하면 latest로 본다. 그래서 docker pull nginx는 `nginx:latest`를 받는다. latest는 받은 때에 따라 내용이 달라지므로 이 과목은 판을 적은 태그를 쓴다."
+  source:
+    quote: "태그를 빼면 `latest`가 붙은 것으로 본다."
+- id: ch01-i02
+  rev: 1
+  placement: inline
+  section: '1-3'
+  objective: 2
+  type: mcq
+  prompt: "Docker 29의 `docker images` 출력에서 어떤 이미지의 `EXTRA` 열에 `U`가 있다. 뜻은?"
+  choices: ["그 이미지로 만든 컨테이너가 있다(In Use)", "그 이미지를 새 판으로 고칠 수 있다(Update)", "그 이미지의 태그가 지워졌다(Untagged)", "그 이미지는 압축되지 않았다(Uncompressed)"]
+  answer: 0
+  explanation: "EXTRA의 U는 In Use, 곧 그 이미지로 만든 컨테이너가 있다는 표시다. 터미널에서 실행하면 표 위의 범례에도 U In Use가 나온다. 갱신, 태그 없음, 압축 여부를 뜻하지 않는다."
+  source:
+    quote: "| `EXTRA` | `U`가 있으면 그 이미지로 만든 컨테이너가 있다(In Use) |"
+- id: ch01-i03
+  rev: 1
+  placement: inline
+  section: '1-4'
+  objective: 3
+  type: mcq
+  prompt: "alpine 컨테이너 안에서 셸을 열고 명령을 직접 쳐 보고 싶다. 알맞은 명령은?"
+  choices: ["`docker run --rm alpine:3.21 sh`", "`docker run -d alpine:3.21 sh`", "`docker run -it --rm alpine:3.21 sh`", "`docker exec alpine:3.21 sh`"]
+  answer: 2
+  explanation: "-i는 표준 입력을 열어 두고 -t는 터미널을 붙여 프롬프트가 보이게 한다. -it 없이 sh를 실행하면 입력을 받지 못해 바로 끝난다. -d는 뒤에서 실행해 셸에 손을 댈 수 없고, exec는 이미지가 아니라 실행 중인 컨테이너 이름을 받는다."
+  source:
+    quote: "컨테이너 안에서 셸을 쓰고 싶으면 `-i`와 `-t`를 함께(`-it`) 붙인다."
+- id: ch01-i04
+  rev: 1
+  placement: inline
+  section: '1-4'
+  objective: 3
+  type: ox
+  prompt: "`docker run`에 `--rm`을 붙이면 컨테이너가 멈출 때 그 자리에서 지워져 `docker ps -a`에 남지 않는다."
+  answer: true
+  explanation: "--rm은 멈춘 컨테이너를 곧바로 지운다. 한 번 쓰고 버릴 컨테이너에 붙이면 찌꺼기가 쌓이지 않는다. 오답 해설: 거짓으로 보면 --rm이 실행 전에 이미지를 지운다거나 아무 일도 하지 않는다고 본 것이다."
+  source:
+    quote: "`--rm`은 멈춘 컨테이너를 그 자리에서 지운다."
+- id: ch01-i05
+  rev: 1
+  placement: inline
+  section: '1-5'
+  objective: 3
+  type: mcq
+  prompt: "`nginx:1.27` 웹 서버를 터미널을 붙잡지 않고 뒤에서 실행하고, 이름을 `web`으로 붙이려 한다. 알맞은 명령은?"
+  choices: ["`docker run -it web nginx:1.27`", "`docker run -d --name web nginx:1.27`", "`docker run --rm nginx:1.27 web`", "`docker start --name web nginx:1.27`"]
+  answer: 1
+  explanation: "-d는 분리 모드로 뒤에서 실행하고 ID만 출력한다. --name으로 이름을 붙인다. -it는 터미널을 붙이는 옵션이고, 이미지 뒤의 web은 컨테이너 안에서 실행할 명령이 된다. docker start는 이미 있는 컨테이너를 켜는 명령이다."
+  source:
+    quote: "`-d`(`--detach`)를 붙이면 컨테이너를 뒤에서 실행하고 컨테이너 ID만 출력한 뒤 터미널을 돌려준다."
+- id: ch01-i06
+  rev: 1
+  placement: inline
+  section: '1-6'
+  objective: 4
+  type: mcq
+  prompt: "`docker exec -it life-web bash`로 들어간 셸에서 `exit`를 쳤다. 그 뒤 life-web 컨테이너는?"
+  choices: ["멈추고 Exited (0)이 된다", "지워진다", "다시 시작된다", "exec로 띄운 셸만 끝나고 컨테이너는 계속 돈다"]
+  answer: 3
+  explanation: "exec는 실행 중인 컨테이너 곁에 명령을 하나 더 띄운다. 그 셸이 끝나도 주 프로그램(nginx)은 그대로 돈다. 컨테이너가 멈추는 것은 docker run -it … sh처럼 셸이 주 프로그램일 때다."
+  source:
+    quote: "이 셸에서 `exit`하면 exec로 띄운 셸만 끝나고 컨테이너는 계속 돈다."
+- id: ch01-i07
+  rev: 1
+  placement: inline
+  section: '1-7'
+  objective: 4
+  type: ox
+  prompt: "`docker stop`은 컨테이너의 주 프로세스를 곧바로 KILL 신호로 강제 종료한다."
+  answer: false
+  explanation: "docker stop은 먼저 TERM 신호를 보내 정리할 기회를 주고, 기다려도(Linux 컨테이너 기본 10초) 끝나지 않을 때만 KILL로 강제 종료한다. 오답 해설: 참으로 보면 stop과 rm -f(또는 kill -9)를 같은 것으로 본 것이다."
+  source:
+    quote: "주 프로세스에 TERM **신호**(signal)를 보내 정리하고 끝나게 한다."
+- id: ch01-i08
+  rev: 1
+  placement: inline
+  section: '1-8'
+  objective: 5
+  type: mcq
+  prompt: "`docker ps -a`에서 컨테이너 상태가 `Exited (3) 10 seconds ago`다. 알맞은 해석은?"
+  choices: ["컨테이너가 3번 다시 시작되었다", "컨테이너가 3초 동안 실행 중이다", "주 프로그램이 종료 코드 3으로, 곧 실패로 끝났다", "컨테이너가 3개 만들어졌다"]
+  answer: 2
+  explanation: "Exited 뒤 괄호의 숫자는 종료 코드다. 0은 성공, 그 밖의 숫자는 실패다. 실행 중이면 Up으로 나오고, 다시 시작 횟수나 개수를 뜻하지 않는다."
+  source:
+    quote: "`Exited (3)`의 3이 **종료 코드**(exit code)다."
+- id: ch01-i09
+  rev: 1
+  placement: inline
+  section: '1-9'
+  objective: 5
+  type: mcq
+  prompt: "실행 중인 life-web 컨테이너 안에 /tmp/note.txt를 만들었다. 이 파일이 사라지는 경우는?"
+  choices: ["`docker stop life-web` 뒤 `docker start life-web`", "`docker rm -f life-web` 뒤 같은 이름으로 `docker run -d --name life-web nginx:1.27`", "`docker logs life-web`", "`docker exec life-web cat /tmp/note.txt`"]
+  answer: 1
+  explanation: "파일은 그 컨테이너의 쓰기 공간에 있다. 멈췄다 켜면 같은 컨테이너라 남지만, 지우고 새로 만들면 이름이 같아도 이미지에서 새로 만든 다른 컨테이너라 파일이 없다. logs와 cat은 읽기만 한다."
+  source:
+    quote: "이름은 같아도 이미지에서 새로 만든 다른 컨테이너다."
+- id: ch01-e01
+  rev: 1
+  placement: end
+  section: '1-1'
+  objective: 1
+  type: ox
+  prompt: "이미지 하나로 컨테이너를 여러 개 만들 수 있고, 컨테이너가 실행 중에 파일을 고쳐도 이미지는 바뀌지 않는다."
+  answer: true
+  explanation: "이미지는 읽기 전용 틀이고 같은 이미지로 여러 컨테이너를 만든다. 컨테이너에서 고친 파일은 그 컨테이너의 쓰기 공간에만 생긴다. 오답 해설: 거짓으로 보면 이미지와 컨테이너를 같은 것으로 본 것이다."
+  source:
+    quote: "| 개수 | 하나 | 같은 이미지로 여러 개 만들 수 있다 |"
+- id: ch01-e02
+  rev: 1
+  placement: end
+  section: '1-1'
+  objective: 1
+  type: mcq
+  prompt: "Docker Hub처럼 이미지를 보관하고 내려 주는 서버를 무엇이라 하는가?"
+  choices: ["레지스트리", "데몬", "태그", "컨테이너"]
+  answer: 0
+  explanation: "이미지를 보관하고 내려 주는 서버가 레지스트리다. 데몬은 이 컴퓨터에서 요청을 받아 일하는 프로그램, 태그는 이미지의 판 이름표, 컨테이너는 이미지로 만든 실행 단위다."
+  source:
+    quote: "이미지를 보관하고 내려 주는 서버를 **레지스트리**(registry)라고 한다."
+- id: ch01-e03
+  rev: 1
+  placement: end
+  section: '1-2'
+  objective: 1
+  type: mcq
+  prompt: "`docker pull alpine:3.21`의 마지막 줄에 나오는 이미지의 전체 이름은?"
+  choices: ["`alpine:latest`", "`hub.docker.com/alpine:3.21`", "`docker.io/library/alpine:3.21`", "`library/alpine`"]
+  answer: 2
+  explanation: "짧은 이름 앞에 레지스트리 docker.io와 공식 이미지 이름공간 library가 생략되어 있다. 태그는 3.21 그대로다. latest는 태그를 뺐을 때의 이름이고, hub.docker.com은 웹 사이트 주소이며, library/alpine에는 레지스트리와 태그가 빠졌다."
+  source:
+    quote: "| `library` | Docker Hub 공식 이미지가 모인 이름공간. 생략하면 이것 |"
+- id: ch01-e04
+  rev: 1
+  placement: end
+  section: '1-3'
+  objective: 2
+  type: blank
+  prompt: "이 컴퓨터에 받아 둔 이미지 목록을 보는 명령을 적는다(옵션 없이)."
+  answer: ["docker images", "docker image ls", "docker image list"]
+  explanation: "docker images와 docker image ls는 같은 명령이다. 이름을 주면 그 이미지만 보여 준다. docker ps는 이미지가 아니라 컨테이너 목록이다."
+  source:
+    quote: "받아 둔 이미지는 `docker images`(같은 명령: `docker image ls`)로 본다."
+- id: ch01-e05
+  rev: 1
+  placement: end
+  section: '1-5'
+  objective: 4
+  type: blank
+  prompt: "실행 중인 것뿐 아니라 멈춘 컨테이너까지 모두 보는 명령을 적는다."
+  answer: ["docker ps -a", "docker ps --all", "docker container ls -a", "docker container ls --all"]
+  explanation: "docker ps는 실행 중인 컨테이너만 보여 주고, -a를 붙이면 멈춘 컨테이너도 보인다. 컨테이너가 안 보일 때 먼저 확인한다."
+  source:
+    quote: "멈춘 것까지 모두 보려면 `-a`를 붙인다."
+- id: ch01-e06
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 4
+  type: mcq
+  prompt: "뒤에서 도는 life-web의 로그에 새 줄이 생길 때마다 계속 보고 싶다. 알맞은 명령은?"
+  choices: ["`docker logs --tail 20 life-web`", "`docker logs -f life-web`", "`docker exec life-web logs`", "`docker ps -f life-web`"]
+  answer: 1
+  explanation: "docker logs -f는 새 줄을 계속 보여 주고 Ctrl+C는 보기만 멈춘다. --tail 20은 마지막 20줄을 한 번 보여 주고 끝난다. 컨테이너 안에 logs라는 명령은 없고, ps의 -f는 필터 옵션이다."
+  source:
+    quote: "| `docker logs -f life-web` | 새 줄이 생길 때마다 계속 보여 준다. Ctrl+C는 보기만 멈추고 컨테이너는 그대로 돈다 |"
+- id: ch01-e07
+  rev: 1
+  placement: end
+  section: '1-7'
+  objective: 4
+  type: mcq
+  prompt: "`docker rm life-web`이 `container is running`으로 거절되었다. 데이터를 쓰는 컨테이너라 정리할 기회를 주고 지우고 싶다. 알맞은 순서는?"
+  choices: ["`docker rmi nginx:1.27`", "`docker start life-web` 뒤 `docker rm life-web`", "`docker logs life-web` 뒤 `docker rm life-web`", "`docker stop life-web` 뒤 `docker rm life-web`"]
+  answer: 3
+  explanation: "rm은 멈춘 컨테이너만 지운다. stop으로 TERM을 보내 정리하게 한 뒤 rm한다. rm -f도 지워지지만 정리할 기회 없이 끝낸다. rmi는 이미지를 지우는 명령이고, start나 logs로는 상태가 바뀌지 않는다."
+  source:
+    quote: "`rm -f`는 정리할 기회 없이 끝내므로 데이터를 쓰는 컨테이너(데이터베이스 등)에는 `stop` 다음 `rm`을 쓴다."
+- id: ch01-e08
+  rev: 1
+  placement: end
+  section: '1-8'
+  objective: 5
+  type: ox
+  prompt: "`docker run`은 컨테이너 안의 명령이 실패해도 언제나 종료 코드 0을 돌려준다."
+  answer: false
+  explanation: "docker run은 컨테이너의 종료 코드를 그대로 돌려준다. ls /nope가 실패하자 echo `$?`가 1을 찍었다. 그래서 스크립트에서 성공과 실패를 조건으로 쓸 수 있다. 오답 해설: 참으로 보면 docker 명령 자체가 실행된 것만 성공으로 본 것이다."
+  source:
+    quote: "`docker run`도 컨테이너의 종료 코드를 그대로 돌려준다."
+- id: ch01-e09
+  rev: 1
+  placement: end
+  section: '1-8'
+  objective: 5
+  type: mcq
+  prompt: "`docker create --name life-demo alpine:3.21 …`만 실행하고 아직 start하지 않았다. `docker ps -a`의 STATUS는?"
+  choices: ["`Created`", "`Up Less than a second`", "`Exited (0)`", "목록에 없다"]
+  answer: 0
+  explanation: "create는 컨테이너를 만들기만 하므로 created 상태이고 STATUS에 Created로 나온다. start해야 Up(running)이 되고, 프로그램이 끝나야 Exited가 된다. 지우기 전까지는 목록에 있다."
+  source:
+    quote: "| created | `docker create`로 만들기만 했다 | `Created` |"
+- id: ch01-e10
+  rev: 1
+  placement: end
+  section: '1-6'
+  objective: 4
+  type: ox
+  prompt: "멈춘(Exited) 컨테이너에도 `docker exec`로 명령을 실행할 수 있다."
+  answer: false
+  explanation: "exec 명령은 컨테이너의 주 프로세스가 실행 중일 때만 돈다. 멈춘 컨테이너에 exec하면 container … is not running 오류가 난다. 먼저 docker start로 켠다. 오답 해설: 참으로 보면 exec가 새 컨테이너를 만든다고 본 것이다."
+  source:
+    quote: "공식 문서도 exec 명령은 컨테이너의 주 프로세스(PID 1)가 실행 중일 때만 돈다고 밝힌다."

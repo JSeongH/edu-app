@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-30",
   "categories": {
     "ai": "AI 개발자",
     "embedded": "임베디드",
@@ -7,6 +7,137 @@
     "algo": "알고리즘"
   },
   "jobs": [
+    {
+      "id": "n31",
+      "cat": "ai",
+      "title": "RAG LLM 초·중급 개발자 (이천, 계약직)",
+      "company": "오픈테크",
+      "loc": "경기 이천시 · 마감 2027-01-07",
+      "level": "초급·중급 · 신입 가능 여부 표시 없음 · 계약직(2027.01~12 프로젝트)",
+      "deadline": "2027-01-07",
+      "desc": "제조 MES 구축 프로젝트에서 Java와 RAG·LLM 기술로 개발하는 계약직. 근무지는 고객사 사업장.",
+      "tags": [
+        "RAG",
+        "LLM",
+        "Java",
+        "계약직"
+      ],
+      "url": "https://freehire.me/jobs/iceon-rag-llm-co-junggeub-gaebalja-mojib-ju-opeuntekeu-ew4nis54",
+      "source": "freehire",
+      "found": "2026-12-30"
+    },
+    {
+      "id": "n32",
+      "cat": "embedded",
+      "title": "임베디드 시스템 개발자 (신입 가능)",
+      "company": "코드021",
+      "loc": "부산 부산진구 · 마감 2027-01-08 23:59 · 재택근무 가능",
+      "level": "경력 무관(신입 지원 가능) · 학력무관",
+      "deadline": "2027-01-08 23:59",
+      "entry": true,
+      "undergrad": true,
+      "desc": "MCU/MPU 펌웨어 개발과 IMU 등 센서 연동, I2C·SPI·UART 인터페이스 개발, 보드 디버깅과 PCB Bring-up.",
+      "tags": [
+        "임베디드",
+        "펌웨어",
+        "MCU",
+        "센서",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ju-kodeu021eseo-imbedideu-siseutem-gaebalja-mojibhaeyo-ju-kodeu021-kxvgxz2w",
+      "source": "freehire",
+      "found": "2026-12-30"
+    },
+    {
+      "id": "n27",
+      "cat": "ai",
+      "title": "AI 모델·에이전트 R&D 및 AI 서비스 개발 (신입/경력)",
+      "company": "스마트엠투엠",
+      "loc": "부산 해운대구 · 마감 2026-12-31",
+      "level": "경력 무관(신입 지원 가능) · 대졸(4년) 이상, 졸업 예정자 지원 가능",
+      "deadline": "2026-12-31",
+      "opens": "2026-12-01",
+      "entry": true,
+      "undergrad": true,
+      "desc": "LLM·sLLM 도메인 특화 모델과 멀티 에이전트 개발, RAG·GraphRAG와 지식그래프, FastAPI·React 기반 AI 서비스 개발과 배포.",
+      "tags": [
+        "LLM",
+        "RAG",
+        "GraphRAG",
+        "에이전트",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/ai-model-eijeonteu-r-amp-d-mic-ai-seobiseu-gaebal-bunya-mojib-sinib-gyeongryeog-ju-seumateuemtuem-sm3k57bn",
+      "source": "freehire",
+      "found": "2026-12-28"
+    },
+    {
+      "id": "n28",
+      "cat": "data",
+      "title": "데이터 엔지니어 · 데이터 사이언티스트 (각 1명)",
+      "company": "씨앤테크",
+      "loc": "대전 유성구 · 마감 2027-01-30",
+      "level": "경력 무관(신입 지원 가능) · 학력무관",
+      "deadline": "2027-01-30",
+      "opens": "2026-12-15",
+      "entry": true,
+      "undergrad": true,
+      "desc": "제조 설비 IoT 데이터 수집·적재 파이프라인과 마트 테이블 설계, Databricks 기반 품질 점검 자동화와 리스크 분석 모델 개발.",
+      "tags": [
+        "데이터엔지니어",
+        "Spark",
+        "Databricks",
+        "IoT",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/daejeon-deiteo-enjinieo-mic-deiteo-saieontiseuteu-cong-2in-ju-ssiaentekeu-otr4md2f",
+      "source": "freehire",
+      "found": "2026-12-28"
+    },
+    {
+      "id": "n29",
+      "cat": "embedded",
+      "title": "임베디드SW/FW 개발 (신입)",
+      "company": "쿤텍",
+      "loc": "경기도 · 마감 2027-01-19",
+      "level": "신입 · 대졸(4년) 이상, 졸업 예정자 지원 가능",
+      "deadline": "2027-01-19",
+      "entry": true,
+      "undergrad": true,
+      "desc": "EV 연구개발팀에서 가상머신 프로세서·주변장치(Peripheral) 개발. C/C++와 시스템 프로그래밍이 자격 요건, QEMU·BSP 경험 우대.",
+      "tags": [
+        "임베디드",
+        "C/C++",
+        "QEMU",
+        "BSP",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/imbedideusw-fwgaebal-sinib-kunteg-hgssggna",
+      "source": "freehire",
+      "found": "2026-12-28"
+    },
+    {
+      "id": "n30",
+      "cat": "embedded",
+      "title": "임베디드 소프트웨어 개발자 (신입)",
+      "company": "피엔비",
+      "loc": "서울 금천구 · 채용 시 마감",
+      "level": "신입 · 대학 졸업(2,3년) 이상, 졸업 예정자 지원 가능",
+      "opens": "2026-12-22",
+      "entry": true,
+      "undergrad": true,
+      "desc": "임베디드 펌웨어 개발과 장비 통신·데이터 수집 프로그램 개발, AI 영상인식·로봇 신규 프로젝트 참여.",
+      "tags": [
+        "임베디드",
+        "펌웨어",
+        "OpenCV",
+        "YOLO",
+        "신입"
+      ],
+      "url": "https://freehire.me/jobs/sinib-imbedideu-sopeuteuweeo-gaebalja-caeyong-ju-pienbi-dujxcvo3",
+      "source": "freehire",
+      "found": "2026-12-28"
+    },
     {
       "id": "n23",
       "cat": "ai",
@@ -383,7 +514,8 @@
       "url": "https://freehire.me/jobs/itf-ai-enjinieo-llm-rag-seogsa-sinib-yeonbong-3-500-4-000man-aitiepeu-itf-6g5uvzyg",
       "source": "freehire(사람인 원문)",
       "deadline": "2026-12-28",
-      "found": "2026-12-22"
+      "found": "2026-12-22",
+      "closed": "2026-12-29"
     },
     {
       "id": "n2",
@@ -400,7 +532,8 @@
       "url": "https://aifellowship.krafton.com/",
       "source": "크래프톤",
       "deadline": "2026-12-27 11:59",
-      "found": "2026-12-22"
+      "found": "2026-12-22",
+      "closed": "2026-12-28"
     },
     {
       "id": "n3",
@@ -418,7 +551,8 @@
       "url": "https://linkareer.com/activity/370565",
       "source": "링커리어",
       "deadline": "2026-12-28",
-      "found": "2026-12-22"
+      "found": "2026-12-22",
+      "closed": "2026-12-29"
     },
     {
       "id": "n4",
@@ -453,7 +587,8 @@
       "url": "https://toss.im/career/job-detail?job_id=4740827003&sub_position_id=4740827003",
       "source": "토스 채용",
       "deadline": "2026-12-27",
-      "found": "2026-12-22"
+      "found": "2026-12-22",
+      "closed": "2026-12-28"
     },
     {
       "id": "n6",

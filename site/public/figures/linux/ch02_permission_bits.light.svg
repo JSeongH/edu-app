@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" role="img" aria-labelledby="title desc">
+  <title id="title">권한 열 글자 읽기와 파일·디렉터리에서 r, w, x의 뜻</title>
+  <desc id="desc">위쪽은 ls -l의 -rwxr-x--- 1 student webdev backup.sh 줄을 나눠 읽는다. 첫 글자 -는 보통 파일이다. 다음 세 글자 rwx는 소유자 student의 권한으로 4+2+1=7, 그다음 r-x는 그룹 webdev의 권한으로 4+0+1=5, 마지막 ---는 기타 사용자의 권한으로 0이다. 그래서 숫자로 750이다. 아래 왼쪽은 파일에서 r은 내용 읽기, w는 내용 고치기, x는 실행이다. 아래 오른쪽은 디렉터리에서 r은 안의 이름 목록 보기, w는 안에 파일 만들기·지우기·이름 바꾸기(x도 필요), x는 들어가기와 안의 파일 열기다.</desc>
+  <rect width="680" height="392" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="22" y="36" font-size="19" font-weight="700">권한 열 글자 읽기: -rwxr-x--- = 750</text>
+    <text x="22" y="64" font-size="14" font-family="ui-monospace, Menlo, Consolas, monospace">-rwxr-x--- 1 student webdev 31 Dec 27 22:34 backup.sh</text>
+
+    <text x="65" y="94" text-anchor="middle" font-size="13" fill="#718096">종류</text>
+    <text x="185" y="94" text-anchor="middle" font-size="13" fill="#718096">소유자(u) student</text>
+    <text x="355" y="94" text-anchor="middle" font-size="13" fill="#718096">그룹(g) webdev</text>
+    <text x="525" y="94" text-anchor="middle" font-size="13" fill="#718096">기타(o) 나머지 모두</text>
+
+    <rect x="40" y="104" width="50" height="44" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="65" y="133" text-anchor="middle" font-size="19" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">-</text>
+    <rect x="110" y="104" width="150" height="44" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="185" y="133" text-anchor="middle" font-size="19" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">r w x</text>
+    <rect x="280" y="104" width="150" height="44" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="355" y="133" text-anchor="middle" font-size="19" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">r - x</text>
+    <rect x="450" y="104" width="150" height="44" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="525" y="133" text-anchor="middle" font-size="19" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">- - -</text>
+
+    <text x="65" y="172" text-anchor="middle" font-size="13">보통 파일</text>
+    <text x="185" y="172" text-anchor="middle" font-size="14">4 + 2 + 1 = 7</text>
+    <text x="355" y="172" text-anchor="middle" font-size="14">4 + 0 + 1 = 5</text>
+    <text x="525" y="172" text-anchor="middle" font-size="14">0 + 0 + 0 = 0</text>
+    <text x="620" y="133" font-size="17" font-weight="700" fill="#2b6cb0">750</text>
+
+    <rect x="24" y="196" width="308" height="178" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="40" y="222" font-size="15" font-weight="700">파일에서</text>
+    <g font-size="14">
+      <text x="40" y="256" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">r</text><text x="64" y="256">내용 읽기(cat)</text>
+      <text x="40" y="292" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">w</text><text x="64" y="292">내용 고치기(&gt;&gt;, 편집기 저장)</text>
+      <text x="40" y="328" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">x</text><text x="64" y="328">프로그램으로 실행(./backup.sh)</text>
+    </g>
+    <text x="40" y="360" font-size="12" fill="#718096">파일을 지울 수 있는지는 디렉터리가 정한다</text>
+
+    <rect x="348" y="196" width="308" height="178" rx="12" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="364" y="222" font-size="15" font-weight="700">디렉터리에서</text>
+    <g font-size="14">
+      <text x="364" y="256" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">r</text><text x="388" y="256">안의 이름 목록 보기(ls)</text>
+      <text x="364" y="292" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">w</text><text x="388" y="292">안에 만들기·지우기·이름 바꾸기</text>
+      <text x="364" y="328" font-weight="700" font-family="ui-monospace, Menlo, Consolas, monospace">x</text><text x="388" y="328">들어가기(cd), 안의 파일 열기</text>
+    </g>
+    <text x="364" y="360" font-size="12" fill="#718096">w로 무엇을 하든 x가 함께 있어야 한다</text>
+  </g>
+</svg>

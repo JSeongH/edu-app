@@ -12,6 +12,8 @@ const built = (subject: string) =>
 	fs.existsSync(path.resolve('dist', subject)) ? fs.readdirSync(path.resolve('dist', subject)).filter((d) => /^ch\d\d$/.test(d)).sort() : [];
 export const terminalGitChapters = built('terminal-git');
 export const claudeChapters = built('claude');
+export const linuxChapters = built('linux');
+export const dockerChapters = built('docker');
 export const publicStudyPaths = builtSubjects.flatMap((subject) => [
 	`/${subject}/`,
 	...fs.readdirSync(path.resolve('dist', subject)).filter((ch) => /^ch\d\d$/.test(ch)).map((ch) => `/${subject}/${ch}/`),

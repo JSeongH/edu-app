@@ -1,0 +1,208 @@
+- id: ch08-i01
+  rev: 1
+  placement: inline
+  section: '8-2'
+  objective: 2
+  type: mcq
+  prompt: "로컬 레지스트리를 띄울 때 `-v deploy-registry-data:/var/lib/registry`를 붙인 이유로 알맞은 것은?"
+  choices: ["올린 이미지가 저장되는 /var/lib/registry를 이름 있는 볼륨에 두려고", "레지스트리에 https(TLS)를 켜려고", "다른 컴퓨터에서도 레지스트리에 접속하게 하려고"]
+  answer: 0
+  explanation: "`registry:3`은 올린 이미지를 컨테이너 안의 /var/lib/registry에 저장하므로 그 폴더를 이름 있는 볼륨으로 붙인다. TLS는 인증서를 따로 붙여야 켜지고, 다른 컴퓨터의 접속은 포트 설정과 TLS의 문제라 볼륨과 관계가 없다. 오히려 -p `127.0.0.1:5000:5000`은 이 컴퓨터에만 연다."
+  source:
+    quote: "올린 이미지는 컨테이너 안의 `/var/lib/registry`에 저장되므로 이름 있는 볼륨을 붙인다"
+- id: ch08-i02
+  rev: 1
+  placement: inline
+  section: '8-3'
+  objective: 2
+  type: ox
+  prompt: "`docker tag hello-deploy:1.0.0 localhost:5000/student/hello-deploy:1.0.0`을 실행하면 이미지가 한 벌 더 복사되어 두 이름의 ID가 달라진다."
+  answer: false
+  explanation: "docker tag는 같은 이미지에 이름표를 하나 더 다는 것이라 복사하지 않고, 두 이름의 ID가 같다. 오답 해설: 참으로 보면 태그 붙이기를 이미지 복사나 새 빌드로 착각한 것이다."
+  source:
+    quote: "`docker tag`는 이미지를 복사하지 않는다. 같은 이미지에 이름표를 하나 더 다는 것이라 두 이름의 ID가 같다."
+- id: ch08-i03
+  rev: 1
+  placement: inline
+  section: '8-3'
+  objective: 1
+  type: mcq
+  prompt: "`docker push localhost:5000/student/hello-deploy:1.0.0` 출력의 마지막 줄 `1.0.0: digest: sha256:… size: 856`에서 `sha256:…` 값은 무엇인가?"
+  choices: ["이 컴퓨터에서 실행 중인 컨테이너의 ID", "레지스트리에 접속할 때 쓰는 비밀번호", "올린 이미지의 다이제스트", "가장 큰 층 하나의 크기"]
+  answer: 2
+  explanation: "push가 끝나면 올린 이미지의 다이제스트를 보여 준다. 내용에서 계산한 값이라 이 이미지의 진짜 이름 구실을 한다. 컨테이너 ID나 비밀번호가 아니고, 크기는 같은 줄의 size가 따로 보여 준다."
+  source:
+    quote: "마지막 줄의 다이제스트가 이 이미지의 진짜 이름이다."
+- id: ch08-i04
+  rev: 1
+  placement: inline
+  section: '8-4'
+  objective: 3
+  type: mcq
+  prompt: "`latest` 태그에 대한 설명으로 맞는 것은?"
+  choices: ["레지스트리가 가장 최근에 빌드된 이미지를 자동으로 가리키게 한다", "태그를 빠뜨렸을 때 쓰는 기본 이름이고, 마지막으로 그 이름을 붙여 올린 이미지를 가리킨다", "한 번 올리면 다른 이미지로 바꿀 수 없다"]
+  answer: 1
+  explanation: "latest는 특별한 뜻이 없는 기본 태그 이름이다. 누가 다른 이미지에 latest를 붙여 올리면 그쪽으로 바뀐다. 레지스트리가 최신 빌드를 따라가 주지 않으며, 태그는 언제든 다른 이미지로 다시 붙일 수 있다."
+  source:
+    quote: "태그를 빠뜨렸을 때 쓰는 기본 이름일 뿐이고, 마지막으로 그 이름을 붙여 올린 이미지를 가리킨다."
+- id: ch08-i05
+  rev: 1
+  placement: inline
+  section: '8-5'
+  objective: 4
+  type: mcq
+  prompt: "GHCR에 토큰으로 로그인할 때 `-p 토큰` 대신 `--password-stdin`으로 넘기는 이유는?"
+  choices: ["토큰 없이도 로그인할 수 있어서", "토큰이 셸 기록에 남지 않게 하려고", "로그인 정보를 암호화해서 config.json에 저장하려고"]
+  answer: 1
+  explanation: "-p 뒤에 토큰을 적으면 명령 줄째로 셸 기록에 남는다. 표준 입력으로 넘기면 기록에 남지 않는다. 토큰은 여전히 필요하고, 자격 증명 저장소가 없으면 config.json에는 암호화가 아닌 base64로 저장된다."
+  source:
+    quote: "토큰은 `--password-stdin`으로 표준 입력에 넘긴다. `-p 토큰`으로 쓰면 셸 기록에 남는다."
+- id: ch08-i06
+  rev: 1
+  placement: inline
+  section: '8-6'
+  objective: 4
+  type: blank
+  prompt: "교차 컴파일 Dockerfile에서 컴파일러 단계를 빌드하는 컴퓨터의 플랫폼으로 돌리려고 `FROM --platform=____ golang:1.24-alpine AS build`의 빈칸에 쓰는 값을 적는다."
+  answer: ["$BUILDPLATFORM", "${BUILDPLATFORM}"]
+  explanation: "`$BUILDPLATFORM`은 빌드하는 컴퓨터의 플랫폼이다. 컴파일러는 그 플랫폼에서 흉내 내기 없이 돌고, 만들 플랫폼은 TARGETOS·TARGETARCH로 받아 GOOS·GOARCH에 넘긴다."
+  source:
+    quote: "`--platform=$BUILDPLATFORM`은 컴파일러 단계를 빌드하는 컴퓨터의 플랫폼으로 돌려 흉내 내기를 피한다."
+- id: ch08-i07
+  rev: 1
+  placement: inline
+  section: '8-8'
+  objective: 5
+  type: mcq
+  prompt: "서버에서 1.1.0으로 바꿨는데 문제가 생겼다. 1.0.0으로 되돌리는 방법으로 알맞은 것은?"
+  choices: ["서버에 남은 1.0.0 이미지를 먼저 지운다", "레지스트리에서 latest 태그를 지운다", "docker compose down -v로 볼륨까지 지우고 다시 빌드한다", "`.env`를 APP_TAG=1.0.0으로 되돌리고 docker compose up -d를 실행한다"]
+  answer: 3
+  explanation: "되돌리기는 이전 태그로 같은 배포를 하는 것이다. 1.0.0 이미지가 서버에 남아 있으면 받지 않고 바로 바뀐다. 그래서 이전 이미지를 서둘러 지우지 않는다. latest는 서버가 쓰는 태그가 아니고, down -v는 데이터 볼륨까지 지우며 서버는 빌드하지 않는다."
+  source:
+    quote: "`.env`를 `APP_TAG=1.0.0`으로 되돌리고 `docker compose up -d`만 실행한다."
+- id: ch08-e01
+  rev: 1
+  placement: end
+  section: '8-1'
+  objective: 1
+  type: mcq
+  prompt: "이미지 이름 `nginx:1.27`을 빠뜨린 부분까지 채워 쓴 것은?"
+  choices: ["`localhost:5000/nginx:1.27`", "`ghcr.io/library/nginx:1.27`", "`docker.io/library/nginx:1.27`", "`docker.io/nginx/nginx:latest`"]
+  answer: 2
+  explanation: "호스트를 빠뜨리면 Docker Hub(docker.io), Docker Hub에서 이름공간을 빠뜨리면 공식 이미지용 library다. 태그 1.27은 적혀 있으므로 latest가 아니다. `localhost:5000`이나 ghcr.io는 이름에 적어야만 간다."
+  source:
+    quote: "그래서 `nginx:1.27`은 `docker.io/library/nginx:1.27`의 줄임말이다."
+- id: ch08-e02
+  rev: 1
+  placement: end
+  section: '8-1'
+  objective: 1
+  type: ox
+  prompt: "다이제스트는 사람이 정하는 이름이라 태그처럼 다른 이미지로 다시 붙일 수 있다."
+  answer: false
+  explanation: "다이제스트는 이미지 내용에서 계산한 sha256 값이다. 내용이 조금만 달라도 값이 달라지므로 같은 다이제스트는 언제나 같은 이미지다. 오답 해설: 다시 붙일 수 있는 것은 사람이 붙이는 태그다."
+  source:
+    quote: "내용이 한 바이트만 달라도 값이 달라지므로, 같은 다이제스트는 언제 받아도 같은 이미지다."
+- id: ch08-e03
+  rev: 1
+  placement: end
+  section: '8-3'
+  objective: 2
+  type: mcq
+  prompt: "레지스트리에 이미 있는 층이 포함된 이미지를 push하면 그 층은 어떻게 되는가?"
+  choices: ["같은 층을 덮어써 새 다이제스트를 만든다", "`Layer already exists`로 표시하고 건너뛴다", "충돌 오류로 push가 멈춘다"]
+  answer: 1
+  explanation: "레지스트리에 이미 있는 층은 다시 올리지 않고 Layer already exists로 건너뛴다. 덮어쓰거나 오류를 내지 않는다. 그래서 베이스 이미지가 같은 버전을 올리면 바뀐 층만 올라간다."
+  source:
+    quote: "이미 레지스트리에 있는 층은 `Layer already exists`로 건너뛴다."
+- id: ch08-e04
+  rev: 1
+  placement: end
+  section: '8-4'
+  objective: 3
+  type: blank
+  prompt: "이미지를 다이제스트로 받을 때 `localhost:5000/student/hello-deploy____sha256:f6a5…`처럼 태그의 `:` 자리에 쓰는 기호 한 글자를 적는다."
+  answer: ["@"]
+  explanation: "다이제스트는 이름 뒤에 @sha256:…로 붙인다. 콜론(:) 뒤에는 태그가 온다."
+  source:
+    quote: "태그 자리에 `@sha256:…`을 쓴다."
+- id: ch08-e05
+  rev: 1
+  placement: end
+  section: '8-4'
+  objective: 3
+  type: mcq
+  prompt: "여러 서버에 반드시 같은 이미지가 떠야 하고, 패치는 직접 확인한 뒤에만 바꾸려 한다. compose의 image에 적기에 가장 알맞은 것은?"
+  choices: ["`hello-deploy:latest`", "`hello-deploy`(태그 생략)", "`hello-deploy@sha256:…`"]
+  answer: 2
+  explanation: "다이제스트는 내용에서 계산한 값이라 같은 이미지를 보장하고, 새 패치는 다이제스트를 직접 바꿔야 들어온다. latest와 태그 생략은 같은 뜻이며 받을 때마다 다른 이미지가 될 수 있다."
+  source:
+    quote: "| 다이제스트 `@sha256:…` | 보장한다 | 다이제스트를 바꿔야 받는다 | 반드시 같은 이미지여야 할 때 |"
+- id: ch08-e06
+  rev: 1
+  placement: end
+  section: '8-5'
+  objective: 4
+  type: ox
+  prompt: "자격 증명 저장소가 없으면 `docker login` 정보는 `~/.docker/config.json`에 base64로 저장되며, base64는 암호화가 아니다."
+  answer: true
+  explanation: "자격 증명 저장소를 설정하지 않으면 로그인 정보가 config.json에 base64로 들어가고, base64는 누구나 되돌릴 수 있는 표기일 뿐이다. 그래서 이 파일을 공유하거나 저장소에 올리지 않는다. 오답 해설: 거짓으로 보면 base64를 암호화로 착각한 것이다."
+  source:
+    quote: "로그인 정보는 자격 증명 저장소가 없으면 `~/.docker/config.json`에 base64로 저장된다. base64는 암호화가 아니다."
+- id: ch08-e07
+  rev: 1
+  placement: end
+  section: '8-6'
+  objective: 4
+  type: mcq
+  prompt: "linux/amd64와 linux/arm64가 든 멀티 플랫폼 이미지를 amd64 컴퓨터에서 `--platform` 없이 `docker run`하면?"
+  choices: ["인덱스의 첫 매니페스트인 arm64용이 실행된다", "Docker가 자기 플랫폼에 맞는 amd64용을 골라 실행한다", "어느 것을 쓸지 몰라 exec format error가 난다"]
+  answer: 1
+  explanation: "멀티 플랫폼 이미지는 플랫폼별 매니페스트를 이미지 인덱스로 묶은 것이고, 받는 쪽이 자기 플랫폼에 맞는 것을 고른다. exec format error는 --platform linux/arm64로 다른 아키텍처용을 억지로 실행했을 때 났다."
+  source:
+    quote: "받는 쪽 Docker가 자기 플랫폼에 맞는 것을 골라 받는다."
+- id: ch08-e08
+  rev: 1
+  placement: end
+  section: '8-7'
+  objective: 4
+  type: ox
+  prompt: "예시 워크플로가 GHCR에 로그인하려면 개인 액세스 토큰을 만들어 저장소의 비밀값으로 따로 넣어 두어야 한다."
+  answer: false
+  explanation: "예시는 GitHub가 작업마다 만들어 주는 GITHUB_TOKEN으로 로그인하고, permissions의 packages: write로 올릴 권한을 준다. 오답 해설: 개인 액세스 토큰은 8-5절처럼 내 컴퓨터에서 docker login할 때 쓰는 방법이다."
+  source:
+    quote: "GitHub가 작업마다 만들어 주는 `GITHUB_TOKEN`으로 로그인한다. 토큰을 따로 저장할 필요가 없다"
+- id: ch08-e09
+  rev: 1
+  placement: end
+  section: '8-8'
+  objective: 5
+  type: mcq
+  prompt: "서버에서 새 버전으로 바꿀 때 `docker compose up -d` 앞에 `docker compose pull`을 먼저 실행하는 까닭은?"
+  choices: ["pull이 볼륨을 먼저 백업해 두므로", "pull이 옛 컨테이너를 지워 포트를 비워 두므로", "pull이 이미지를 서버에서 다시 빌드하므로", "새 이미지를 받는 동안에도 옛 컨테이너가 계속 요청을 받게 하려고"]
+  answer: 3
+  explanation: "pull은 이미지만 받아 두고 컨테이너는 건드리지 않는다. 그동안 옛 컨테이너가 요청을 받고, up -d가 이미지가 바뀐 서비스만 새로 만든다. pull은 볼륨 백업이나 빌드를 하지 않으며 컨테이너를 지우지도 않는다."
+  source:
+    quote: "`pull`이 먼저 새 이미지를 받아 두므로, 받는 동안에도 옛 컨테이너가 계속 요청을 받는다."
+- id: ch08-e10
+  rev: 1
+  placement: end
+  section: '8-8'
+  objective: 5
+  type: blank
+  prompt: "compose 프로젝트 폴더에서, 지금 떠 있는 컨테이너가 어떤 이미지 태그를 쓰는지 확인하는 명령을 적는다."
+  answer: ["docker compose images"]
+  explanation: "docker compose images는 프로젝트의 컨테이너마다 저장소, 태그, 이미지 ID를 보여 준다. 되돌린 뒤 실제로 1.0.0이 떠 있는지 확인할 때 쓴다."
+  source:
+    quote: "`docker compose images`로 지금 떠 있는 태그를 확인하고, 배포 기록에는 태그와 다이제스트를 함께 적는다."
+- id: ch08-e11
+  rev: 1
+  placement: end
+  section: '8-2'
+  objective: 2
+  type: ox
+  prompt: "`registry:3`으로 띄운 연습용 레지스트리를 다른 컴퓨터에서도 쓰게 하려면 먼저 TLS 인증서를 붙여야 한다."
+  answer: true
+  explanation: "연습용 레지스트리에는 TLS도 로그인도 없다. Docker는 127.0.0.0/8 범위의 로컬 레지스트리만 https 없이 허락하므로, 다른 컴퓨터에서 쓰려면 TLS를 먼저 붙인다는 것이 공식 문서의 안내다. 오답 해설: 거짓으로 보면 포트만 열면 된다고 본 것인데, 그러면 http: server gave HTTP response to HTTPS client 오류가 난다."
+  source:
+    quote: "다른 컴퓨터에서 접속하게 하려면 먼저 TLS 인증서를 붙여야 한다는 것이 공식 문서의 안내다."

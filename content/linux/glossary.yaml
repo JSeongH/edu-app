@@ -1,0 +1,177 @@
+- term: 커널
+  english: kernel
+  defined_in: ch00
+- term: 배포판
+  english: distribution
+  defined_in: ch00
+- term: LTS
+  english: long-term support
+  defined_in: ch00
+- term: WSL
+  english: Windows Subsystem for Linux
+  defined_in: ch00
+- term: 슈퍼유저
+  english: superuser
+  defined_in: ch00
+- term: 루트 디렉터리
+  english: root directory
+  defined_in: ch01
+- term: FHS
+  english: Filesystem Hierarchy Standard
+  defined_in: ch01
+- term: 장치 파일
+  english: device file
+  defined_in: ch01
+- term: 아이노드
+  english: inode
+  defined_in: ch01
+- term: 하드 링크
+  english: hard link
+  defined_in: ch01
+- term: 심볼릭 링크
+  english: symbolic link
+  defined_in: ch01
+- term: 마운트 지점
+  english: mount point
+  defined_in: ch01
+- term: UID
+  english: user ID
+  defined_in: ch02
+- term: GID
+  english: group ID
+  defined_in: ch02
+- term: 주 그룹
+  english: primary group
+  defined_in: ch02
+- term: 보조 그룹
+  english: supplementary group
+  defined_in: ch02
+- term: setuid
+  english: set user ID
+  defined_in: ch02
+- term: 스티키 비트
+  english: sticky bit
+  defined_in: ch02
+- term: 패키지 관리자
+  english: package manager
+  defined_in: ch03
+- term: 패키지
+  english: package
+  defined_in: ch03
+- term: 의존성
+  english: dependency
+  defined_in: ch03
+- term: 패키지 저장소
+  english: package repository
+  defined_in: ch03
+- term: 패키지 색인
+  english: package index
+  defined_in: ch03
+- term: 서명
+  english: signature
+  defined_in: ch03
+- term: 접근 로그
+  english: access log
+  defined_in: ch04
+- term: 상태 코드
+  english: status code
+  defined_in: ch04
+- term: 구분자
+  english: delimiter
+  defined_in: ch04
+- term: 필드
+  english: field
+  defined_in: ch04
+- term: 정규 표현식
+  english: regular expression
+  defined_in: ch04
+- term: 셸 스크립트
+  english: shell script
+  defined_in: ch05
+- term: 셔뱅
+  english: shebang
+  defined_in: ch05
+- term: 위치 매개변수
+  english: positional parameter
+  defined_in: ch05
+- term: 명령 치환
+  english: command substitution
+  defined_in: ch05
+- term: 함수
+  english: function
+  defined_in: ch05
+- term: 종료 상태
+  english: exit status
+  defined_in: ch05
+- term: 정적 분석
+  english: static analysis
+  defined_in: ch05
+- term: 데몬
+  english: daemon
+  defined_in: ch06
+- term: 유닛
+  english: unit
+  defined_in: ch06
+- term: 유닛 파일
+  english: unit file
+  defined_in: ch06
+- term: 저널
+  english: journal
+  defined_in: ch06
+- term: 크론탭
+  english: crontab
+  defined_in: ch06
+- term: 타이머 유닛
+  english: timer unit
+  defined_in: ch06
+- term: 네트워크 인터페이스
+  english: network interface
+  defined_in: ch07
+- term: IP 주소
+  english: IP address
+  defined_in: ch07
+- term: 루프백
+  english: loopback
+  defined_in: ch07
+- term: 기본 게이트웨이
+  english: default gateway
+  defined_in: ch07
+- term: 라우팅 표
+  english: routing table
+  defined_in: ch07
+- term: DNS
+  english: Domain Name System
+  defined_in: ch07
+- term: 소켓
+  english: socket
+  defined_in: ch07
+- term: 방화벽
+  english: firewall
+  defined_in: ch07
+- term: 부하 평균
+  english: load average
+  defined_in: ch08
+- term: 배치 모드
+  english: batch mode
+  defined_in: ch08
+- term: 스왑
+  english: swap
+  defined_in: ch08
+- term: OOM killer
+  english: out-of-memory killer
+  defined_in: ch08
+- term: 로그 돌리기
+  english: log rotation
+  defined_in: ch08
+- term: 시스템 사용자
+  english: system user
+  defined_in: ch09
+- term: 최소 권한 원칙
+  english: principle of least privilege
+  defined_in: ch09
+- term: 조각 파일
+  english: drop-in
+  defined_in: ch09
+- term: 상태 확인
+  english: health check
+  defined_in: ch09

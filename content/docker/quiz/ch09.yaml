@@ -1,0 +1,220 @@
+- id: ch09-i01
+  rev: 1
+  placement: inline
+  section: '9-1'
+  objective: 1
+  type: mcq
+  prompt: "9-1절의 점검 순서에서 `docker ps -a`로 상태와 종료 코드를 본 다음 단계는?"
+  choices: ["`docker exec`로 컨테이너 안에 들어간다", "`docker logs`로 마지막 오류 줄을 읽는다", "`docker events`로 사건 목록을 본다", "이미지를 `--no-cache`로 다시 빌드한다"]
+  answer: 1
+  explanation: "순서는 상태(ps -a) → 기록(logs) → 설정(inspect) → 안쪽(exec) → 사건·자원(events, stats)이다. exec와 events는 더 뒤 단계이고, 다시 빌드하기는 원인을 찾기 전에 하는 일이 아니다."
+  source:
+    quote: "| ② 기록 | `docker logs 이름` | 마지막 오류 줄. 위로 거슬러 올라가며 읽는다 |"
+- id: ch09-i02
+  rev: 1
+  placement: inline
+  section: '9-1'
+  objective: 1
+  type: ox
+  prompt: "`Exited (1)`로 끝난 컨테이너에도 `docker exec`로 들어가 파일을 볼 수 있다."
+  answer: false
+  explanation: "exec는 실행 중인 컨테이너에만 된다. 끝난 컨테이너에 실행하면 is not running 오류가 난다. 안을 보고 싶으면 같은 이미지로 셸을 따로 띄운다. 오답 해설: 참으로 보면 끝난 컨테이너와 실행 중인 컨테이너를 구분하지 않은 것이다."
+  source:
+    quote: "끝난 컨테이너에는 `exec`가 되지 않는다."
+- id: ch09-i03
+  rev: 1
+  placement: inline
+  section: '9-2'
+  objective: 2
+  type: mcq
+  prompt: "`docker run --rm busybox:1.37 foo`처럼 이미지에 없는 명령을 실행했을 때의 종료 코드는?"
+  choices: ["1", "125", "126", "127"]
+  answer: 3
+  explanation: "127은 명령을 찾을 수 없다는 뜻이다. 125는 옵션 오류 같은 Docker 자체의 오류, 126은 명령이 있지만 실행할 수 없을 때(/etc 같은 폴더), 1은 앱이 스스로 오류로 끝났을 때다."
+  source:
+    quote: "| 127 | 명령을 찾을 수 없음 | `docker run --rm busybox:1.37 foo` |"
+- id: ch09-i04
+  rev: 1
+  placement: inline
+  section: '9-2'
+  objective: 2
+  type: mcq
+  prompt: "`--init` 없이 띄운 `busybox:1.37 sleep 300` 컨테이너에 `docker stop`을 하면?"
+  choices: ["TERM이 먹지 않아 10초를 기다린 뒤 KILL로 끝나 137이 된다", "TERM을 받고 바로 끝나 143이 된다", "정상 종료로 0이 된다"]
+  answer: 0
+  explanation: "PID 1 프로세스는 처리 함수를 달지 않은 신호를 무시하므로 sleep은 TERM에 끝나지 않는다. docker stop은 10초 뒤 KILL을 보내고 128+9=137이 된다. 143은 --init을 붙여 init 프로세스가 TERM을 전해 줄 때 나왔다."
+  source:
+    quote: "그래서 `sleep 300`을 그대로 띄우면 TERM이 먹지 않아 10초를 기다린 뒤 137로 끝난다."
+- id: ch09-i05
+  rev: 1
+  placement: inline
+  section: '9-3'
+  objective: 3
+  type: mcq
+  prompt: "`-p 127.0.0.1:8083:80`으로 띄운 `trouble-web1`과 같은 사용자 정의 네트워크에 붙은 다른 컨테이너에서 nginx에 접속할 주소는?"
+  choices: ["`http://trouble-web1:8083/`", "`http://127.0.0.1:8083/`", "`http://trouble-web1/`"]
+  answer: 2
+  explanation: "컨테이너끼리는 이름과 컨테이너 안쪽 포트(80)로 접속한다. 8083은 호스트에 공개한 번호라 `trouble-web1:8083`은 Connection refused가 났다. 컨테이너 안의 127.0.0.1은 그 컨테이너 자신이다."
+  source:
+    quote: "호스트에 공개한 포트(8083)는 컨테이너끼리 쓰는 번호가 아니다."
+- id: ch09-i06
+  rev: 1
+  placement: inline
+  section: '9-4'
+  objective: 3
+  type: blank
+  prompt: "Dockerfile의 `RUN date +%T > /built-at.txt`가 캐시 때문에 다시 실행되지 않는다. 캐시를 쓰지 않고 빌드하려고 `docker build`에 붙이는 옵션을 적는다."
+  answer: ["--no-cache"]
+  explanation: "--no-cache는 빌드 캐시를 쓰지 않고 모든 지시어를 다시 실행한다. 실습에서도 이 옵션을 붙인 세 번째 빌드에서만 시각이 바뀌었다."
+  source:
+    quote: "`--no-cache`를 붙인 세 번째에서만 시각이 바뀐다."
+- id: ch09-i07
+  rev: 1
+  placement: inline
+  section: '9-5'
+  objective: 4
+  type: mcq
+  prompt: "방명록의 compose.yaml에서 app 서비스에 `ports`를 적지 않은 이유는?"
+  choices: ["바깥에서는 web의 `127.0.0.1:8084`로만 들어오게 하려고", "app은 포트를 듣지 않는 프로그램이라서", "헬스체크가 app의 포트를 대신 공개해 주므로"]
+  answer: 0
+  explanation: "app은 8000번을 듣지만 호스트에 공개하지 않고, nginx(web)가 같은 네트워크에서 `app:8000`으로 넘긴다. 바깥 입구를 web 하나로 줄인 것이다. 헬스체크는 컨테이너 안에서 `127.0.0.1:8000`을 부를 뿐 포트를 공개하지 않는다."
+  source:
+    quote: "app에는 `ports`가 없다. 바깥에서는 web의 `127.0.0.1:8084`로만 들어온다."
+- id: ch09-i08
+  rev: 1
+  placement: inline
+  section: '9-6'
+  objective: 3
+  type: mcq
+  prompt: "9-6절에서 app이 `PermissionError: [Errno 13] Permission denied: '/run/secrets/admin_token'`을 내며 재시작을 반복한 원인은?"
+  choices: ["/data 볼륨의 최상위 폴더가 root 소유였다", "nginx가 먼저 떠서 8000번 포트를 차지했다", "비밀값 파일의 모드가 600인데 앱이 UID 10001로 돈다", "ADMIN_TOKEN_FILE 환경 변수가 없었다"]
+  answer: 2
+  explanation: "file 비밀값은 호스트 파일을 바인드 마운트로 붙여 호스트의 소유자와 권한이 그대로 보인다. 모드 600은 소유자만 읽으므로 UID 10001은 못 읽는다. /data는 Dockerfile에서 app에게 줬고, 오류 문구는 /run/secrets 파일을 가리키며, 환경 변수가 없었다면 KeyError가 났다."
+  source:
+    quote: "파일 모드가 600인데 앱은 UID 10001로 돈다."
+- id: ch09-i09
+  rev: 1
+  placement: inline
+  section: '9-7'
+  objective: 4
+  type: ox
+  prompt: "1.1.0에서 1.0.0으로 되돌리려고 `.env`를 고치고 `docker compose up -d --wait`를 실행하면 app만 다시 만들어지고 web과 볼륨은 그대로다."
+  answer: true
+  explanation: "compose는 이미지나 설정이 바뀐 서비스만 다시 만든다. 바뀐 것은 app의 이미지 태그뿐이라 web과 guestbook-data 볼륨은 그대로이고 방명록 글도 남는다. 오답 해설: 거짓으로 보면 up -d가 모든 서비스와 볼륨을 새로 만든다고 본 것이다."
+  source:
+    quote: "app만 다시 만들어지고 web과 볼륨은 그대로다."
+- id: ch09-e01
+  rev: 1
+  placement: end
+  section: '9-1'
+  objective: 1
+  type: blank
+  prompt: "실행 중인 컨테이너 `trouble-app` 안에서 `sh`를 대화형으로 여는 명령을 적는다."
+  answer: ["docker exec -it trouble-app sh", "docker exec -ti trouble-app sh", "docker exec -i -t trouble-app sh", "docker exec -t -i trouble-app sh", "docker container exec -it trouble-app sh"]
+  explanation: "docker exec는 실행 중인 컨테이너 안에서 명령을 하나 더 실행한다. -i는 입력을 열어 두고 -t는 터미널을 붙여 셸을 대화형으로 쓴다. 점검 순서의 ④ 안쪽 단계다."
+  source:
+    quote: "| ④ 안쪽 | `docker exec -it 이름 sh` | 파일, 권한, 다른 컨테이너로의 연결. 실행 중일 때만 된다 |"
+- id: ch09-e02
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 2
+  type: mcq
+  prompt: "`docker run --rm --foo busybox:1.37`의 종료 코드와 뜻으로 맞는 것은?"
+  choices: ["1, 앱이 오류로 끝남", "125, Docker 자체의 오류", "126, 명령을 실행할 수 없음", "143, TERM 신호를 받고 끝남"]
+  answer: 1
+  explanation: "--foo는 없는 옵션이라 컨테이너를 만들기도 전에 Docker가 실패하고 125를 돌려준다. 1은 앱이 스스로 오류로 끝날 때, 126은 명령이 실행할 수 없는 것일 때, 143은 TERM으로 끝났을 때다."
+  source:
+    quote: "| 125 | Docker 자체의 오류(옵션, 포트 등) | `docker run --rm --foo busybox:1.37` |"
+- id: ch09-e03
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 2
+  type: ox
+  prompt: "종료 코드 137이 나왔다면 원인은 언제나 메모리 부족이다."
+  answer: false
+  explanation: "137은 128+9(KILL)로, 메모리 한도를 넘었을 때도 나오지만 docker stop이 10초 뒤 강제 종료했거나 docker kill을 했을 때도 나온다. 그래서 먼저 stop이나 kill을 했는지 떠올리고, 아니라면 메모리 한도와 커널 기록을 본다. 오답 해설: 참으로 보면 137의 원인 하나만 기억한 것이다."
+  source:
+    quote: "그러니 137을 보면 `docker stop`이나 `docker kill`을 했는지 먼저 떠올리고, 아니라면 메모리 한도와 커널 기록을 본다."
+- id: ch09-e04
+  rev: 1
+  placement: end
+  section: '9-2'
+  objective: 2
+  type: mcq
+  prompt: "종료 코드 143이 뜻하는 것은?"
+  choices: ["128 + 9(KILL). 강제로 끝났다", "명령을 찾을 수 없다", "128 + 15(TERM). TERM 신호를 받고 끝났다"]
+  answer: 2
+  explanation: "128보다 큰 값은 대개 128+신호 번호다. TERM은 15번이라 143이고, KILL(9번)은 137이다. 명령을 찾을 수 없을 때는 127이다."
+  source:
+    quote: "| 143 | 128 + 15(TERM). TERM 신호를 받고 끝남 | `docker run --init … sleep 300` 후 `docker stop` |"
+- id: ch09-e05
+  rev: 1
+  placement: end
+  section: '9-3'
+  objective: 3
+  type: mcq
+  prompt: "`Bind for 127.0.0.1:8083 failed: port is already allocated`가 나왔다. 먼저 할 일은?"
+  choices: ["`docker ps --filter publish=8083`으로 그 포트를 쓰는 컨테이너를 찾는다", "`docker build --no-cache`로 이미지를 다시 만든다", "볼륨의 소유자를 `chown`으로 바꾼다"]
+  answer: 0
+  explanation: "다른 컨테이너가 같은 호스트 주소와 포트를 쓰고 있다는 뜻이다. publish 필터로 찾아 멈추거나 다른 포트로 띄운다. 이미지 캐시나 볼륨 권한과는 관계가 없다."
+  source:
+    quote: "**포트 충돌**(port conflict)은 `docker ps --filter publish=포트`로 누가 그 포트를 쓰는지 찾는다."
+- id: ch09-e06
+  rev: 1
+  placement: end
+  section: '9-4'
+  objective: 3
+  type: ox
+  prompt: "`RUN`의 빌드 캐시는 명령 문자열만 보고 고르므로, `apt-get update`처럼 결과가 달라질 명령도 문자열이 같으면 옛 결과를 그대로 쓴다."
+  answer: true
+  explanation: "캐시는 실행 결과를 확인하지 않고 명령 문자열이 같은지만 본다. 그래서 실습의 date 명령도 두 번째 빌드에서 같은 시각을 보여 줬다. 오답 해설: 거짓으로 보면 Docker가 명령을 다시 실행해 결과를 비교한다고 본 것이다."
+  source:
+    quote: "`RUN`의 캐시는 명령 문자열만 보고 고른다."
+- id: ch09-e07
+  rev: 1
+  placement: end
+  section: '9-5'
+  objective: 4
+  type: mcq
+  prompt: "방명록의 nginx 설정에서 `resolver 127.0.0.11 valid=10s;`와 변수 `$app_upstream`을 쓴 이유는?"
+  choices: ["nginx가 바깥 인터넷의 DNS만 쓰게 하려고", "app을 다시 만들어 IP가 바뀌어도 요청 때 이름을 다시 찾게 하려고", "nginx에 https를 켜려고", "app의 8000번 포트를 호스트에 공개하려고"]
+  answer: 1
+  explanation: "proxy_pass에 이름을 바로 쓰면 시작할 때 찾은 IP를 계속 써서, 다시 만든 app의 IP가 바뀌면 502가 났다. 127.0.0.11은 Docker의 내장 DNS이고, 변수로 넘기면 요청 때 이름을 찾는다. https나 포트 공개와는 관계가 없다."
+  source:
+    quote: "변수에 담아 넘기면 요청 때 `resolver`로 이름을 찾고, 답은 `valid=10s`만큼 기억한다."
+- id: ch09-e08
+  rev: 1
+  placement: end
+  section: '9-6'
+  objective: 4
+  type: ox
+  prompt: "compose의 `file` 비밀값은 서비스의 긴 문법 `uid`, `gid`, `mode`로 컨테이너 안 파일의 소유자와 권한을 바꿀 수 있다."
+  answer: false
+  explanation: "file 비밀값은 호스트 파일을 바인드 마운트로 붙이므로 uid·gid·mode가 적용되지 않는다고 공식 문서가 밝힌다. 그래서 호스트에서 파일을 644로, 바깥 폴더를 700으로 맞췄다. 오답 해설: 참으로 보면 긴 문법이 모든 비밀값 종류에 듣는다고 본 것이다."
+  source:
+    quote: "서비스의 긴 문법에 있는 `uid`·`gid`·`mode`는 `file` 비밀값에는 적용되지 않는다고 공식 문서가 밝힌다."
+- id: ch09-e09
+  rev: 1
+  placement: end
+  section: '9-6'
+  objective: 4
+  type: blank
+  prompt: "`docker compose up -d`가 헬스체크를 통과할 때까지 기다렸다가 끝나게 하려고 붙이는 옵션을 적는다."
+  answer: ["--wait"]
+  explanation: "--wait는 서비스가 실행 중이고 헬스체크가 있으면 healthy가 될 때까지 기다린다. 그래서 바로 이어 보내는 curl이 준비되지 않은 서버에 가지 않는다."
+  source:
+    quote: "`--wait`는 헬스체크가 통과할 때까지 기다린다."
+- id: ch09-e10
+  rev: 1
+  placement: end
+  section: '9-8'
+  objective: 5
+  type: mcq
+  prompt: "마무리 점검표로 AI 과목 50장의 compose.yaml을 읽었을 때, 이 장이 권한 고칠 점은?"
+  choices: ["`127.0.0.1:`을 빼서 다른 컴퓨터에도 공개한다", "`USER appuser`를 지우고 root로 실행한다", "볼륨을 없애고 색인 파일을 이미지 안에 넣는다", "관리 키를 secrets로 옮기고 헬스체크와 버전 태그를 더한다"]
+  answer: 3
+  explanation: "50장은 루트가 아닌 사용자, 볼륨, 127.0.0.1 묶기는 이미 지켰다. 빠진 것은 비밀값을 환경 변수 대신 secrets로 넘기기, 헬스체크, 레지스트리 이름과 버전 태그다. 나머지 보기는 이미 잘한 것을 되돌리는 일이다."
+  source:
+    quote: "이 장의 방법대로 키를 `secrets`로 옮기고, `/health`를 부르는 헬스체크와 버전 태그를 더하면 서버로 옮길 준비가 끝난다."

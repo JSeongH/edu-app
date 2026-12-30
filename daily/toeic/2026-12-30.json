@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-30",
+  "words": [
+    {
+      "word": "accessible",
+      "meaning": "접근하기 쉬운, 이용 가능한",
+      "example": "easily accessible by subway 지하철로 쉽게 갈 수 있는"
+    },
+    {
+      "word": "adequate",
+      "meaning": "충분한, 적절한",
+      "example": "adequate parking space 충분한 주차 공간"
+    },
+    {
+      "word": "affordable",
+      "meaning": "가격이 적당한",
+      "example": "affordable housing 적당한 가격의 주택"
+    },
+    {
+      "word": "brief",
+      "meaning": "간단히 설명하다, 짧은",
+      "example": "brief the staff on the changes 직원들에게 변경 사항을 간단히 알리다"
+    },
+    {
+      "word": "cater",
+      "meaning": "(행사에) 음식을 공급하다",
+      "example": "cater the company banquet 회사 연회에 음식을 공급하다"
+    },
+    {
+      "word": "consecutive",
+      "meaning": "연속적인",
+      "example": "for three consecutive quarters 3분기 연속으로"
+    },
+    {
+      "word": "delinquent",
+      "meaning": "(지불이) 연체된",
+      "example": "a delinquent account 연체된 계좌"
+    },
+    {
+      "word": "downsize",
+      "meaning": "(인원·규모를) 줄이다",
+      "example": "downsize the workforce 인력을 줄이다"
+    },
+    {
+      "word": "evaluate",
+      "meaning": "평가하다",
+      "example": "evaluate employee performance 직원 성과를 평가하다"
+    },
+    {
+      "word": "fluctuation",
+      "meaning": "변동",
+      "example": "price fluctuations 가격 변동"
+    },
+    {
+      "word": "intermittent",
+      "meaning": "간헐적인",
+      "example": "intermittent power outages 간헐적인 정전"
+    },
+    {
+      "word": "periodical",
+      "meaning": "정기 간행물",
+      "example": "subscribe to a business periodical 경제 정기 간행물을 구독하다"
+    },
+    {
+      "word": "punctual",
+      "meaning": "시간을 엄수하는",
+      "example": "be punctual for meetings 회의 시간을 지키다"
+    },
+    {
+      "word": "repercussion",
+      "meaning": "(나쁜) 영향, 여파",
+      "example": "financial repercussions 재정적 여파"
+    },
+    {
+      "word": "vacancy",
+      "meaning": "공석, 빈방",
+      "example": "fill a vacancy 공석을 채우다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "arbitration",
+        "meaning": "중재"
+      },
+      {
+        "word": "collateral",
+        "meaning": "담보"
+      },
+      {
+        "word": "exempt",
+        "meaning": "면제된"
+      },
+      {
+        "word": "merger",
+        "meaning": "합병"
+      },
+      {
+        "word": "reconcile",
+        "meaning": "(장부 등을) 맞추다, 조정하다"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}

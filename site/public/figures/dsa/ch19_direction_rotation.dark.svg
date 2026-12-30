@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 392" role="img" aria-labelledby="title desc">
+  <title id="title">북·동·남·서 순서의 방향 배열과 나머지 연산으로 하는 회전</title>
+  <desc id="desc">방향 번호 0은 북, 1은 동, 2는 남, 3은 서이고 시계 방향 순서다. dr은 -1, 0, 1, 0이고 dc는 0, 1, 0, -1이다. 시계 방향으로 한 칸 가면 번호가 1 늘어 오른쪽 회전은 (d + 1) % 4, 왼쪽 회전은 (d + 3) % 4, 뒤로 돌기는 (d + 2) % 4다. 동쪽인 d = 1에서 오른쪽은 2 남, 왼쪽은 0 북, 뒤로는 3 서가 된다.</desc>
+  <rect width="680" height="392" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">방향 배열과 회전: 북·동·남·서를 시계 방향 순서로 둔다</text>
+    <text x="20" y="58" font-size="14" fill="#a0aec0">19-2절 코드의 방향 번호. 행 r은 아래로, 열 c는 오른쪽으로 커진다.</text>
+    <circle cx="180" cy="205" r="26" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="180" y="210" font-size="14" font-weight="700" text-anchor="middle">로봇</text>
+    <path d="M180 179 V152" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M180 144 l-5 8 h10 z" fill="#a0aec0"/>
+    <path d="M206 205 H230" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M238 205 l-8 -5 v10 z" fill="#a0aec0"/>
+    <path d="M180 231 V258" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M180 266 l-5 -8 h10 z" fill="#a0aec0"/>
+    <path d="M154 205 H130" fill="none" stroke="#a0aec0" stroke-width="2"/><path d="M122 205 l8 -5 v10 z" fill="#a0aec0"/>
+    <path d="M232 115 Q290 115 290 168" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M290 176 L285 168 L295 168 z" fill="#63b3ed"/>
+    <path d="M290 234 Q290 295 240 295" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M232 295 L240 290 L240 300 z" fill="#63b3ed"/>
+    <path d="M128 295 Q70 295 70 242" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M70 234 L75 242 L65 242 z" fill="#63b3ed"/>
+    <path d="M70 176 Q70 115 120 115" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <path d="M128 115 L120 120 L120 110 z" fill="#63b3ed"/>
+    <text x="302" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#63b3ed">+1</text>
+    <text x="302" y="302" font-size="14" font-weight="700" text-anchor="middle" fill="#63b3ed">+1</text>
+    <text x="58" y="302" font-size="14" font-weight="700" text-anchor="middle" fill="#63b3ed">+1</text>
+    <text x="58" y="124" font-size="14" font-weight="700" text-anchor="middle" fill="#63b3ed">+1</text>
+    <rect x="128" y="86" width="104" height="58" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="110" font-size="15" font-weight="700" text-anchor="middle">0 북 (N)</text>
+    <text x="180" y="132" font-size="13" text-anchor="middle" fill="#a0aec0">dr=-1, dc=0</text>
+    <rect x="238" y="176" width="104" height="58" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="290" y="200" font-size="15" font-weight="700" text-anchor="middle">1 동 (E)</text>
+    <text x="290" y="222" font-size="13" text-anchor="middle" fill="#a0aec0">dr=0, dc=1</text>
+    <rect x="128" y="266" width="104" height="58" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="180" y="290" font-size="15" font-weight="700" text-anchor="middle">2 남 (S)</text>
+    <text x="180" y="312" font-size="13" text-anchor="middle" fill="#a0aec0">dr=1, dc=0</text>
+    <rect x="18" y="176" width="104" height="58" rx="8" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="70" y="200" font-size="15" font-weight="700" text-anchor="middle">3 서 (W)</text>
+    <text x="70" y="222" font-size="13" text-anchor="middle" fill="#a0aec0">dr=0, dc=-1</text>
+    <text x="380" y="86" font-size="15" font-weight="700">방향 배열</text>
+    <rect x="380" y="96" width="60" height="30" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="410" y="116" font-size="14" font-weight="700" text-anchor="middle">d</text>
+    <rect x="440" y="96" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="465" y="116" font-size="14" text-anchor="middle" font-weight="700">0</text>
+    <rect x="490" y="96" width="50" height="30" fill="#1e3a5f" stroke="#a0aec0" stroke-width="1"/>
+    <text x="515" y="116" font-size="14" text-anchor="middle" font-weight="700">1</text>
+    <rect x="540" y="96" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="565" y="116" font-size="14" text-anchor="middle" font-weight="700">2</text>
+    <rect x="590" y="96" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="615" y="116" font-size="14" text-anchor="middle" font-weight="700">3</text>
+    <rect x="380" y="126" width="60" height="30" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="410" y="146" font-size="14" font-weight="700" text-anchor="middle">이름</text>
+    <rect x="440" y="126" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="465" y="146" font-size="14" text-anchor="middle">N</text>
+    <rect x="490" y="126" width="50" height="30" fill="#1e3a5f" stroke="#a0aec0" stroke-width="1"/>
+    <text x="515" y="146" font-size="14" text-anchor="middle">E</text>
+    <rect x="540" y="126" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="565" y="146" font-size="14" text-anchor="middle">S</text>
+    <rect x="590" y="126" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="615" y="146" font-size="14" text-anchor="middle">W</text>
+    <rect x="380" y="156" width="60" height="30" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="410" y="176" font-size="14" font-weight="700" text-anchor="middle">dr</text>
+    <rect x="440" y="156" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="465" y="176" font-size="14" text-anchor="middle">-1</text>
+    <rect x="490" y="156" width="50" height="30" fill="#1e3a5f" stroke="#a0aec0" stroke-width="1"/>
+    <text x="515" y="176" font-size="14" text-anchor="middle">0</text>
+    <rect x="540" y="156" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="565" y="176" font-size="14" text-anchor="middle">1</text>
+    <rect x="590" y="156" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="615" y="176" font-size="14" text-anchor="middle">0</text>
+    <rect x="380" y="186" width="60" height="30" fill="#2d3748" stroke="#a0aec0" stroke-width="1"/>
+    <text x="410" y="206" font-size="14" font-weight="700" text-anchor="middle">dc</text>
+    <rect x="440" y="186" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="465" y="206" font-size="14" text-anchor="middle">0</text>
+    <rect x="490" y="186" width="50" height="30" fill="#1e3a5f" stroke="#a0aec0" stroke-width="1"/>
+    <text x="515" y="206" font-size="14" text-anchor="middle">1</text>
+    <rect x="540" y="186" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="565" y="206" font-size="14" text-anchor="middle">0</text>
+    <rect x="590" y="186" width="50" height="30" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="615" y="206" font-size="14" text-anchor="middle">-1</text>
+    <text x="380" y="242" font-size="15" font-weight="700">회전은 나머지 연산 하나</text>
+    <text x="380" y="266" font-size="13" fill="#a0aec0">명령</text>
+    <text x="468" y="266" font-size="13" fill="#a0aec0">새 방향</text>
+    <text x="580" y="266" font-size="13" fill="#a0aec0">동(1)에서</text>
+    <text x="380" y="292" font-size="14" font-weight="700">R 시계</text>
+    <text x="468" y="292" font-size="14">(d + 1) % 4</text>
+    <text x="580" y="292" font-size="14" fill="#68d391" font-weight="700">→ 2 남</text>
+    <text x="380" y="318" font-size="14" font-weight="700">L 반시계</text>
+    <text x="468" y="318" font-size="14">(d + 3) % 4</text>
+    <text x="580" y="318" font-size="14" fill="#68d391" font-weight="700">→ 0 북</text>
+    <text x="380" y="344" font-size="14" font-weight="700">B 뒤로</text>
+    <text x="468" y="344" font-size="14">(d + 2) % 4</text>
+    <text x="580" y="344" font-size="14" fill="#68d391" font-weight="700">→ 3 서</text>
+    <text x="20" y="378" font-size="14" fill="#a0aec0">(d - 1) % 4는 d = 0일 때 -1이 되므로 4를 더한 (d + 3) % 4를 쓴다.</text>
+  </g>
+</svg>

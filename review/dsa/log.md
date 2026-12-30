@@ -94,3 +94,8 @@
 - 격리 풀이: 새 문항 114개를 정답·해설을 뺀 문제지와 원고 사본만으로 새 문맥 네 개에서 풀어 114/114 일치. 같은 풀이자들이 원고를 개념 검수해 지적 약 60건을 판정하고 반영했다(예: 8-5 후속자 연결 누락의 실제 증상은 해제 후 사용, 9-4 적재율과 9-6 점유율 구분, 6-6 사이클 리스트 해제는 이중 해제, 18-6 double 반복 한계, 17장 E의 뜻과 bellman_ford 반환 규약 통일).
 - 사이트: `npm run sync`, Vitest 94/94, `npm run build` 통과. 퀴즈 묶음 quiz.*.js가 2.01MiB가 되어 PWA 미리 저장 한도를 넘었으므로 astro.config.mjs의 한도를 4MiB로 늘렸다. 빌드 결과 dsa·c 내부 링크 깨짐 0, 모든 문항 id가 장 HTML에 있다. KaTeX 오류 0.
 - 확인하지 못한 것: Playwright 화면·접근성·PDF(브라우저 내려받기 불가), 새 4장의 핵심 그림(G11-1 미충족), 라이브러리 내부에 대한 기억 기반 서술(OpenJDK ArrayList 1.5배, libstdc++ vector 2배, TreeMap 레드-블랙 트리 등)의 공식 문서 대조. 7-6의 glibc 비교 횟수는 이 환경의 glibc 2.39에서만 쟀다.
+
+## 2026-12-28 (16~19장 그림, 사실 대조)
+
+- 16~19장에 핵심 그림을 하나씩 넣었다(ch16_meeting_selection, ch17_dijkstra_route, ch18_parametric_boundary, ch19_direction_rotation). 그림 속 값은 원고 코드를 실행해 얻은 값과 대조했다. 렌더러가 없어 겹침은 좌표 계산으로 확인했고, 배포 후 실제 화면으로 다시 본다.
+- 12-27에 기억으로 쓴 라이브러리 서술을 공식 자료와 대조했다: OpenJDK ArrayList 1.5배(`grow`의 `oldCapacity >> 1`), libstdc++ vector 2배(`_M_check_len`), `vector::clear`는 용량 유지, ArrayDeque 분할 상환 상수 시간(Javadoc), TreeMap 레드-블랙 트리(Javadoc), `std::set` 로그 시간과 흔한 레드-블랙 구현(cppreference), FNV-1a 상수(IETF 초안), Kozen·Zaks 1994 정리 2.2. 모두 맞았다. 7-6의 `std::sort` 최악 $O(n \log n)$ 요구에 "C++11부터"를 넣었다. 선형 탐사 0.5~0.7 한도는 Sedgewick 구현의 1/2까지만 확인했다.

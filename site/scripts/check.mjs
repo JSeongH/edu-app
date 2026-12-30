@@ -71,7 +71,7 @@ if (subject === 'js') {
 	// JS 과목: Node로 js 블록 대조, DOM 예제는 헤드리스 Chromium(tools/check_js_snippets.mjs·run_js_dom.mjs)
 	for (const f of chapters) await stepCounted(`G2-1 원고 코드 ${f.slice(0, 4)}`, process.execPath, ['../tools/check_js_snippets.mjs', `../content/${subject}/${f}`]);
 	if (chapters.length) await stepCounted('G2-1 DOM 예제', process.execPath, ['../tools/run_js_dom.mjs', ...chapters.map((f) => `../content/${subject}/${f}`)]);
-} else if (subject === 'terminal-git') {
+} else if (['terminal-git', 'linux', 'docker'].includes(subject)) {
 	for (const f of chapters) step('G2-1 원고 Bash 문법 ' + f.slice(0, 4), py, ['-I', '-X', 'utf8', '../tools/check_bash_snippets.py', '../content/' + subject + '/' + f], { shell: false });
 } else if (subject === 'claude') {
 	for (const f of chapters) step('G2-1 원고 Bash 문법 ' + f.slice(0, 4), py, ['-I', '-X', 'utf8', '../tools/check_bash_snippets.py', '--allow-none', '../content/' + subject + '/' + f], { shell: false });
@@ -93,7 +93,7 @@ if (!fast && subject === 'c') {
 		{ shell: false });
 }
 
-if (!fast && !['c', 'dsa', 'terminal-git', 'claude'].includes(subject)) {
+if (!fast && !['c', 'dsa', 'terminal-git', 'linux', 'docker', 'claude'].includes(subject)) {
 	const prefixes = chapters.map((f) => f.slice(0, 4));
 	// G2-3: 노트북을 다시 만들어도 커밋한 것과 같은지(git이 있으면 diff로 본다)
 	for (const ch of prefixes) spawnSync(py, ['-I', '-X', 'utf8', '../tools/build.py', ch], { stdio: 'ignore' });
@@ -103,7 +103,7 @@ if (!fast && !['c', 'dsa', 'terminal-git', 'claude'].includes(subject)) {
 if (!fast) {
 	const buildEnv = { ...process.env };
 	// Include AI and JS to exercise cross-subject isolation in the C checks.
-	if (['c', 'dsa', 'terminal-git', 'claude'].includes(subject)) delete buildEnv.EDU_SUBJECT;
+	if (['c', 'dsa', 'terminal-git', 'linux', 'docker', 'claude'].includes(subject)) delete buildEnv.EDU_SUBJECT;
 	step('빌드', 'npm', ['run', 'build'], { env: buildEnv });
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)
 	const up = await fetch(`http://localhost:${port}/`).then(() => true, () => false);
@@ -115,6 +115,8 @@ if (!fast) {
 	if (subject === 'dsa') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/dsa';
 	if (subject === 'terminal-git') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/terminal-git';
 	if (subject === 'claude') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/claude';
+	if (subject === 'linux') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/linux';
+	if (subject === 'docker') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/docker';
 	step('G10-1 PDF', 'node', ['scripts/print-pdf.mjs'], { env: pdfEnv });
 	if (server) {
 		server.kill();

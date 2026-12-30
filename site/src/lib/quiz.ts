@@ -65,7 +65,7 @@ const normalizeCommand = (s: string) => s.trim().replace(/\s+/g, ' ').replace(/[
 
 export function isCorrect(q: Question, given: number | boolean | string): boolean {
 	if (q.type === 'blank') {
-		const normalize = (text: string) => q.subject === 'dsa' ? normalizeDsa(text) : q.subject === 'terminal-git' ? normalizeCommand(text) : q.subject === 'c' || q.subject === 'claude'
+		const normalize = (text: string) => q.subject === 'dsa' ? normalizeDsa(text) : ['terminal-git', 'linux', 'docker'].includes(q.subject) ? normalizeCommand(text) : q.subject === 'c' || q.subject === 'claude'
 			? text.trim().replace(/[‘’`]/g, "'").replace(/[“”]/g, '"')
 			: normalizeBlank(text);
 		return (q.answer as string[]).some((answer) => normalize(answer) === normalize(String(given)));

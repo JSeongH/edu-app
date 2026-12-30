@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">컨테이너의 쓰기 층과 세 가지 마운트</title>
+  <desc id="desc">위쪽 큰 상자는 컨테이너 하나다. 맨 위의 쓰기 층은 컨테이너마다 하나씩 있고 docker rm과 함께 사라진다. 그 아래 이미지 층은 읽기 전용이다. 컨테이너 안의 세 경로가 바깥의 저장 공간에 연결된다. /var/lib/postgresql/data는 Docker가 관리하는 이름 있는 볼륨 vol-pgdata에 연결되어 컨테이너를 지워도 데이터가 남는다. /cache는 tmpfs 마운트로 호스트 메모리에 있어 컨테이너가 멈추면 사라진다. /usr/share/nginx/html은 호스트의 site 폴더를 ro로 바인드 마운트한 것이라 호스트에서 고치면 바로 보이고 컨테이너는 읽기만 한다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">남길 데이터는 컨테이너 밖에 둔다</text>
+
+    <rect x="24" y="52" width="632" height="160" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="76" font-size="15" font-weight="700">컨테이너</text>
+    <rect x="40" y="86" width="600" height="30" rx="6" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="52" y="106" font-size="13"><tspan font-weight="700">쓰기 층</tspan> — 컨테이너마다 하나, docker rm과 함께 사라진다</text>
+    <rect x="40" y="122" width="600" height="30" rx="6" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="52" y="142" font-size="13"><tspan font-weight="700">이미지 층</tspan> — 읽기 전용, 같은 이미지의 컨테이너가 함께 쓴다</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+      <rect x="40" y="164" width="184" height="30" rx="6" fill="#17181c" stroke="#68d391" stroke-width="2"/>
+      <text x="132" y="183" text-anchor="middle">/var/lib/postgresql/data</text>
+      <rect x="248" y="164" width="184" height="30" rx="6" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="340" y="183" text-anchor="middle">/cache</text>
+      <rect x="456" y="164" width="184" height="30" rx="6" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+      <text x="548" y="183" text-anchor="middle">/usr/share/nginx/html</text>
+    </g>
+
+    <path d="M132 194 V250" fill="none" stroke="#68d391" stroke-width="2.5"/>
+    <path d="M340 194 V250" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M548 194 V250" fill="none" stroke="#63b3ed" stroke-width="2.5"/>
+    <text x="558" y="228" font-size="12" fill="#63b3ed" font-family="ui-monospace, Menlo, Consolas, monospace">:ro</text>
+
+    <rect x="40" y="250" width="184" height="124" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="54" y="274" font-size="15" font-weight="700">이름 있는 볼륨</text>
+    <text x="54" y="296" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">vol-pgdata</text>
+    <text x="54" y="320" font-size="13">Docker가 관리한다</text>
+    <text x="54" y="342" font-size="13">컨테이너를 지워도</text>
+    <text x="54" y="360" font-size="13">데이터가 남는다</text>
+
+    <rect x="248" y="250" width="184" height="124" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="262" y="274" font-size="15" font-weight="700">tmpfs 마운트</text>
+    <text x="262" y="296" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">--tmpfs /cache</text>
+    <text x="262" y="320" font-size="13">호스트 메모리에 둔다</text>
+    <text x="262" y="342" font-size="13">디스크에 쓰지 않고</text>
+    <text x="262" y="360" font-size="13">멈추면 사라진다</text>
+
+    <rect x="456" y="250" width="184" height="124" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="470" y="274" font-size="15" font-weight="700">바인드 마운트</text>
+    <text x="470" y="296" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">"$PWD/site"</text>
+    <text x="470" y="320" font-size="13">호스트 폴더 그대로</text>
+    <text x="470" y="342" font-size="13">호스트에서 고치면</text>
+    <text x="470" y="360" font-size="13">바로 보인다</text>
+  </g>
+</svg>

@@ -15,6 +15,8 @@ export const SUBJECTS = [
 	{ id: 'c', label: 'C 언어', lang: 'c' },
 	{ id: 'dsa', label: '자료구조와 알고리즘', lang: 'c' },
 	{ id: 'terminal-git', label: '터미널과 Git', lang: 'bash' },
+	{ id: 'linux', label: 'Linux 서버 기초', lang: 'bash' },
+	{ id: 'docker', label: 'Docker', lang: 'bash' },
 	{ id: 'claude', label: 'Claude 잘 쓰기', lang: 'bash' },
 ];
 

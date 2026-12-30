@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 444" role="img" aria-labelledby="title desc">
+  <title id="title">회의실 배정에서 끝나는 시각 순으로 회의를 고르는 과정</title>
+  <desc id="desc">회의 8개 [1,4), [3,5), [0,6), [5,7), [3,9), [5,9), [6,10), [8,11)을 끝나는 시각 순으로 정렬해 위에서부터 놓았다. 처음 last_end는 -1이다. [1,4)를 고르면 last_end가 4가 되어, 시작 시각이 4보다 이른 [3,5)와 [0,6)을 버린다. [5,7)을 고르면 last_end가 7이 되어 [3,9), [5,9), [6,10)을 버린다. 마지막으로 [8,11)을 골라 모두 3개를 고른다. 출력은 by end: chosen: [1,4) [5,7) [8,11) -&gt; 3이다.</desc>
+  <rect width="680" height="444" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="20" y="34" font-size="19" font-weight="700">회의실 배정: 가장 일찍 끝나는 회의부터 고른다</text>
+    <text x="20" y="58" font-size="15" fill="#a0aec0">끝 시각 순으로 차례로 본다. 파란 점선은 고른 회의가 끝난 시각 last_end다.</text>
+    <text x="84" y="90" text-anchor="end" font-size="15" fill="#a0aec0">회의</text>
+    <text x="560" y="90" font-size="15" fill="#a0aec0">판정</text>
+    <path d="M100 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="100" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">0</text>
+    <path d="M140 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="140" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">1</text>
+    <path d="M180 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="180" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">2</text>
+    <path d="M220 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="220" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">3</text>
+    <path d="M260 98 V374" fill="none" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="260" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#63b3ed">4</text>
+    <path d="M300 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="300" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">5</text>
+    <path d="M340 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="340" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">6</text>
+    <path d="M380 98 V374" fill="none" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="380" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#63b3ed">7</text>
+    <path d="M420 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="420" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">8</text>
+    <path d="M460 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="460" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">9</text>
+    <path d="M500 98 V374" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="500" y="90" text-anchor="middle" font-size="14" fill="#a0aec0">10</text>
+    <path d="M540 98 V374" fill="none" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="540" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#63b3ed">11</text>
+    <rect x="140" y="108" width="120" height="24" rx="5" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="84" y="125" text-anchor="end" font-size="16">[1,4)</text>
+    <text x="560" y="125" font-size="15">1 ≥ -1 <tspan font-weight="700" fill="#68d391">고름</tspan></text>
+    <rect x="220" y="142" width="80" height="24" rx="5" fill="#2d3748"/>
+    <text x="84" y="159" text-anchor="end" font-size="16" fill="#a0aec0">[3,5)</text>
+    <text x="560" y="159" font-size="15" fill="#a0aec0">3 &lt; 4 <tspan font-weight="700" fill="#a0aec0">버림</tspan></text>
+    <rect x="100" y="176" width="240" height="24" rx="5" fill="#2d3748"/>
+    <text x="84" y="193" text-anchor="end" font-size="16" fill="#a0aec0">[0,6)</text>
+    <text x="560" y="193" font-size="15" fill="#a0aec0">0 &lt; 4 <tspan font-weight="700" fill="#a0aec0">버림</tspan></text>
+    <rect x="300" y="210" width="80" height="24" rx="5" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="84" y="227" text-anchor="end" font-size="16">[5,7)</text>
+    <text x="560" y="227" font-size="15">5 ≥ 4 <tspan font-weight="700" fill="#68d391">고름</tspan></text>
+    <rect x="220" y="244" width="240" height="24" rx="5" fill="#2d3748"/>
+    <text x="84" y="261" text-anchor="end" font-size="16" fill="#a0aec0">[3,9)</text>
+    <text x="560" y="261" font-size="15" fill="#a0aec0">3 &lt; 7 <tspan font-weight="700" fill="#a0aec0">버림</tspan></text>
+    <rect x="300" y="278" width="160" height="24" rx="5" fill="#2d3748"/>
+    <text x="84" y="295" text-anchor="end" font-size="16" fill="#a0aec0">[5,9)</text>
+    <text x="560" y="295" font-size="15" fill="#a0aec0">5 &lt; 7 <tspan font-weight="700" fill="#a0aec0">버림</tspan></text>
+    <rect x="340" y="312" width="160" height="24" rx="5" fill="#2d3748"/>
+    <text x="84" y="329" text-anchor="end" font-size="16" fill="#a0aec0">[6,10)</text>
+    <text x="560" y="329" font-size="15" fill="#a0aec0">6 &lt; 7 <tspan font-weight="700" fill="#a0aec0">버림</tspan></text>
+    <rect x="420" y="346" width="120" height="24" rx="5" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="84" y="363" text-anchor="end" font-size="16">[8,11)</text>
+    <text x="560" y="363" font-size="15">8 ≥ 7 <tspan font-weight="700" fill="#68d391">고름</tspan></text>
+    <text x="20" y="402" font-size="15">판정은 시작 시각과 그때의 last_end를 비교한다. 흐린 회의는 겹쳐서 버린다.</text>
+    <text x="20" y="428" font-size="16" font-weight="700" fill="#68d391">by end: chosen: [1,4) [5,7) [8,11) -&gt; 3</text>
+  </g>
+</svg>

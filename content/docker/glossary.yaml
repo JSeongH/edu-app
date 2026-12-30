@@ -1,0 +1,159 @@
+- term: 컨테이너
+  english: container
+  defined_in: ch00
+- term: 이미지
+  english: image
+  defined_in: ch00
+- term: 호스트
+  english: host
+  defined_in: ch00
+- term: 가상 머신
+  english: virtual machine
+  defined_in: ch00
+- term: 커널
+  english: kernel
+  defined_in: ch00
+- term: 데몬
+  english: daemon
+  defined_in: ch00
+- term: 레지스트리
+  english: registry
+  defined_in: ch01
+- term: 태그
+  english: tag
+  defined_in: ch01
+- term: 분리 모드
+  english: detached mode
+  defined_in: ch01
+- term: 생명주기
+  english: lifecycle
+  defined_in: ch01
+- term: 종료 코드
+  english: exit code
+  defined_in: ch01
+- term: 신호
+  english: signal
+  defined_in: ch01
+- term: 빌드 컨텍스트
+  english: build context
+  defined_in: ch02
+- term: 지시어
+  english: instruction
+  defined_in: ch02
+- term: exec 형식
+  english: exec form
+  defined_in: ch02
+- term: 셸 형식
+  english: shell form
+  defined_in: ch02
+- term: 층
+  english: layer
+  defined_in: ch03
+- term: 빌드 캐시
+  english: build cache
+  defined_in: ch03
+- term: 캐시 무효화
+  english: cache invalidation
+  defined_in: ch03
+- term: 멀티 스테이지 빌드
+  english: multi-stage build
+  defined_in: ch03
+- term: 빌드 단계
+  english: build stage
+  defined_in: ch03
+- term: 댕글링 이미지
+  english: dangling image
+  defined_in: ch03
+- term: 쓰기 층
+  english: writable layer
+  defined_in: ch04
+- term: 볼륨
+  english: volume
+  defined_in: ch04
+- term: 이름 있는 볼륨
+  english: named volume
+  defined_in: ch04
+- term: 익명 볼륨
+  english: anonymous volume
+  defined_in: ch04
+- term: 바인드 마운트
+  english: bind mount
+  defined_in: ch04
+- term: tmpfs 마운트
+  english: tmpfs mount
+  defined_in: ch04
+- term: 포트 공개
+  english: port publishing
+  defined_in: ch05
+- term: 브리지 네트워크
+  english: bridge network
+  defined_in: ch05
+- term: 사용자 정의 네트워크
+  english: user-defined network
+  defined_in: ch05
+- term: 내장 DNS 서버
+  english: embedded DNS server
+  defined_in: ch05
+- term: 호스트 네트워크
+  english: host network
+  defined_in: ch05
+- term: 서비스
+  english: service
+  defined_in: ch06
+- term: 프로젝트 이름
+  english: project name
+  defined_in: ch06
+- term: 헬스체크
+  english: healthcheck
+  defined_in: ch06
+- term: 재시작 정책
+  english: restart policy
+  defined_in: ch06
+- term: 비밀값
+  english: secret
+  defined_in: ch07
+- term: 변수 치환
+  english: interpolation
+  defined_in: ch07
+- term: 능력
+  english: capability
+  defined_in: ch07
+- term: 취약점 검사
+  english: vulnerability scanning
+  defined_in: ch07
+- term: 이미지 저장소
+  english: repository
+  defined_in: ch08
+- term: 다이제스트
+  english: digest
+  defined_in: ch08
+- term: 매니페스트
+  english: manifest
+  defined_in: ch08
+- term: 멀티 플랫폼 이미지
+  english: multi-platform image
+  defined_in: ch08
+- term: 이미지 인덱스
+  english: image index
+  defined_in: ch08
+- term: 교차 컴파일
+  english: cross-compilation
+  defined_in: ch08
+- term: 되돌리기
+  english: rollback
+  defined_in: ch08
+- term: init 프로세스
+  english: init process
+  defined_in: ch09
+- term: 메모리 부족
+  english: out of memory
+  defined_in: ch09
+- term: 포트 충돌
+  english: port conflict
+  defined_in: ch09
+- term: 재시작 반복
+  english: restart loop
+  defined_in: ch09
+- term: 업스트림
+  english: upstream
+  defined_in: ch09

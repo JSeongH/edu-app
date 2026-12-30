@@ -92,7 +92,47 @@ const claude: Course = {
 	},
 	draftedChapters: new Set(),
 };
-const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude };
+const linux: Course = {
+	parts: [
+		{ name: '1부 시스템 다루기', chapters: [0, 1, 2, 3] },
+		{ name: '2부 텍스트와 자동화', chapters: [4, 5] },
+		{ name: '3부 서버 운영', chapters: [6, 7, 8, 9] },
+	],
+	plannedTitles: {
+		0: '과정 안내와 실습 환경',
+		1: '파일 시스템 구조와 링크',
+		2: '사용자, 그룹, 권한',
+		3: '패키지 설치와 관리',
+		4: '텍스트 처리로 로그 읽기',
+		5: '셸 스크립트 작성',
+		6: '서비스와 예약 작업',
+		7: '네트워크 확인 명령',
+		8: '자원 확인과 장애 대응',
+		9: '종합 실습: 작은 서버 준비하기',
+	},
+	draftedChapters: new Set(),
+};
+const docker: Course = {
+	parts: [
+		{ name: '1부 이미지와 컨테이너', chapters: [0, 1, 2, 3] },
+		{ name: '2부 데이터와 네트워크', chapters: [4, 5] },
+		{ name: '3부 여러 서비스와 배포', chapters: [6, 7, 8, 9] },
+	],
+	plannedTitles: {
+		0: '과정 안내와 설치',
+		1: '이미지와 컨테이너',
+		2: 'Dockerfile로 이미지 만들기',
+		3: '층과 빌드 캐시, 작은 이미지',
+		4: '볼륨과 바인드 마운트',
+		5: '네트워크와 포트',
+		6: 'Docker Compose로 여러 서비스 띄우기',
+		7: '설정, 비밀값, 보안',
+		8: '레지스트리와 배포',
+		9: '문제 해결과 종합 실습',
+	},
+	draftedChapters: new Set(),
+};
+const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude, linux, docker };
 // 과목 이름으로 찾는다. 자기 속성만 본다(constructor 같은 상속 속성을 학습 지도로 읽지 않게).
 export function courseOf(subject: string): Course | undefined {
 	return Object.hasOwn(courses, subject) ? courses[subject] : undefined;
@@ -105,6 +145,8 @@ const blurbs: Record<string, string> = {
 	c: '첫 프로그램부터 포인터, 동적 메모리, 파일 입출력까지 익히고 지출 기록기를 만든다.',
 	dsa: 'C17로 배열·연결 구조·트리·그래프를 구현하며 탐색·정렬·백트래킹·동적 계획법·탐욕법·최단 경로·매개 변수 탐색·구현 문제를 익힌다.',
 	'terminal-git': 'Git Bash로 파일을 찾고, Git으로 변경을 기록하고, 안전한 협업 흐름을 익힌다. 환경 변수, 프로세스와 포트, ssh 원격 접속까지 다룬다.',
+	linux: 'Ubuntu 서버에서 파일 시스템, 사용자와 권한, 패키지, 셸 스크립트, systemd 서비스, 네트워크와 자원 확인을 익히고 작은 서버를 직접 준비한다.',
+	docker: '이미지와 컨테이너, Dockerfile과 빌드 캐시, 볼륨과 네트워크, Compose, 비밀값과 배포까지 익히고 여러 컨테이너로 된 서비스를 띄운다.',
 	claude: '요청을 빠짐없이 쓰고, 결과를 근거로 검증하고, Claude Code의 도구를 문제에 맞게 고른다.',
 };
 export function blurbOf(subject: string): string {

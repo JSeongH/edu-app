@@ -8,6 +8,8 @@ const demos = {
 	c: ['포인터가 가리키는 곳', 'p가 가리킬 변수를 고르고 *p를 1 늘린다. 어느 변수의 값이 바뀌는지 본다.'],
 	js: ['클릭 이벤트', '버튼을 누를 때마다 클릭 횟수가 1씩 는다. 아래 코드가 글자를 바꾼다.'],
 	dsa: ['너비 우선 탐색', '뿌리에서 가까운 노드부터, 같은 층에서는 왼쪽부터 방문한다.'],
+	linux: ['권한 숫자', '소유자·그룹·기타의 r, w, x를 켜고 끈다. 세 자리 숫자와 ls -l 표기가 함께 바뀐다.'],
+	docker: ['빌드 캐시', '바꿀 파일을 고르고 다시 빌드한다. 어느 줄부터 캐시를 쓰지 못하고 다시 실행되는지 본다.'],
 	'terminal-git': ['브랜치 합치기', '명령을 차례로 눌러 새 브랜치에서 고친 내용을 main에 합친다.'],
 } as const;
 
@@ -62,6 +64,43 @@ button.onclick = () => {
 	</>;
 }
 
+// 권한 비트: 소유자·그룹·기타 × r(4)·w(2)·x(1)
+const who = ['소유자', '그룹', '기타'] as const;
+const bits = [['r', 4], ['w', 2], ['x', 1]] as const;
+function Perm() {
+	const [on, set] = useState([6, 4, 4]);
+	const flip = (i: number, v: number) => set(on.map((n, j) => (j === i ? n ^ v : n)));
+	const text = on.map((n) => bits.map(([c, v]) => (n & v ? c : '-')).join('')).join('');
+	return <>
+		{who.map((w, i) => (
+			<span key={w} className="demo-group" role="group" aria-label={w}>
+				<span className="demo-label">{w}</span>
+				{bits.map(([c, v]) => <button type="button" key={c} aria-pressed={(on[i] & v) !== 0} onClick={() => flip(i, v)}>{c}</button>)}
+			</span>
+		))}
+		<output>chmod {on.join('')} → -{text}</output>
+	</>;
+}
+
+// Dockerfile 줄과 각 줄이 읽는 파일. 바뀐 파일을 읽는 첫 줄부터 아래는 모두 다시 실행된다
+const steps = [
+	['FROM python:3.12-slim', null],
+	['COPY requirements.txt .', 'requirements.txt'],
+	['RUN pip install -r requirements.txt', null],
+	['COPY . .', 'app.py'],
+	['CMD ["python", "app.py"]', null],
+] as const;
+function Cache() {
+	const [changed, set] = useState<'app.py' | 'requirements.txt'>('app.py');
+	const miss = steps.findIndex(([, reads]) => reads === changed);
+	return <>
+		<span className="demo-label" id="demo-file">고친 파일</span>
+		{(['app.py', 'requirements.txt'] as const).map((f) => <button type="button" key={f} aria-pressed={changed === f} aria-describedby="demo-file" onClick={() => set(f)}>{f}</button>)}
+		<pre><code>{steps.map(([line], i) => `${i < miss ? 'CACHED ' : '실행   '} ${line}`).join('\n')}</code></pre>
+		<output>{miss}개 줄은 캐시를 쓰고, {steps.length - miss}개 줄은 다시 실행한다.</output>
+	</>;
+}
+
 // 명령 하나를 실행하면 그 결과 문장이 나온다
 const history = [
 	['git switch -c lab', 'main에 있다. 새 브랜치 lab을 만들고 옮겨 간다.'],
@@ -102,7 +141,7 @@ function Tree() {
 	</>;
 }
 
-const parts = { ai: Neuron, c: Pointer, claude: Prompt, js: Counter, dsa: Tree, 'terminal-git': Branch };
+const parts = { ai: Neuron, c: Pointer, claude: Prompt, js: Counter, dsa: Tree, 'terminal-git': Branch, linux: Perm, docker: Cache };
 
 export default function CourseDemo({ id }: { id: DemoId }) {
 	const [run, reset] = useState(0);

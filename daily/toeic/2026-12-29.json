@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-29",
+  "words": [
+    {
+      "word": "abide",
+      "meaning": "(규칙 등을) 따르다",
+      "example": "abide by the terms of the contract 계약 조건을 따르다"
+    },
+    {
+      "word": "arbitration",
+      "meaning": "중재",
+      "example": "settle a dispute through arbitration 중재로 분쟁을 해결하다"
+    },
+    {
+      "word": "auditor",
+      "meaning": "감사관, 회계 감사인",
+      "example": "an external auditor 외부 감사인"
+    },
+    {
+      "word": "collateral",
+      "meaning": "담보",
+      "example": "use property as collateral 부동산을 담보로 쓰다"
+    },
+    {
+      "word": "courteous",
+      "meaning": "예의 바른, 정중한",
+      "example": "courteous customer service 정중한 고객 응대"
+    },
+    {
+      "word": "dismantle",
+      "meaning": "해체하다, 분해하다",
+      "example": "dismantle the old equipment 낡은 장비를 해체하다"
+    },
+    {
+      "word": "encompass",
+      "meaning": "포함하다, 아우르다",
+      "example": "encompass a wide range of services 다양한 서비스를 아우르다"
+    },
+    {
+      "word": "exempt",
+      "meaning": "면제된",
+      "example": "exempt from sales tax 판매세가 면제된"
+    },
+    {
+      "word": "insolvent",
+      "meaning": "지급 불능의, 파산한",
+      "example": "an insolvent company 지급 불능 상태의 회사"
+    },
+    {
+      "word": "ledger",
+      "meaning": "장부, 원장",
+      "example": "record transactions in the ledger 장부에 거래를 기록하다"
+    },
+    {
+      "word": "merger",
+      "meaning": "합병",
+      "example": "announce a merger with a rival firm 경쟁사와의 합병을 발표하다"
+    },
+    {
+      "word": "payroll",
+      "meaning": "급여 대장, 급여 지급",
+      "example": "process the monthly payroll 월급을 처리하다"
+    },
+    {
+      "word": "reconcile",
+      "meaning": "(장부 등을) 맞추다, 조정하다",
+      "example": "reconcile the accounts 계좌 내역을 맞추다"
+    },
+    {
+      "word": "supervise",
+      "meaning": "감독하다, 관리하다",
+      "example": "supervise new employees 신입 직원을 감독하다"
+    },
+    {
+      "word": "tariff",
+      "meaning": "관세, 요금표",
+      "example": "impose a tariff on imports 수입품에 관세를 부과하다"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "adhere",
+        "meaning": "(규칙 등을) 지키다, 고수하다"
+      },
+      {
+        "word": "embark",
+        "meaning": "시작하다, 착수하다"
+      },
+      {
+        "word": "impending",
+        "meaning": "곧 닥칠, 임박한"
+      },
+      {
+        "word": "liaison",
+        "meaning": "연락 담당자, 연락"
+      },
+      {
+        "word": "streamline",
+        "meaning": "간소화하다, 능률화하다"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}

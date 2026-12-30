@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">systemd가 관리하는 서비스와 cron이 정해진 시각에 실행하는 작업</title>
+  <desc id="desc">왼쪽은 systemd가 PID 1로 서비스를 관리하는 흐름이다. /etc/systemd/system/tick.service 유닛 파일을 만들고 daemon-reload와 enable --now를 실행하면 tick.sh가 실행 중(active)이 된다. kill -9로 죽으면 Restart=on-failure에 따라 3초 뒤 다시 켜지고, 서비스가 출력한 줄은 저널에 쌓여 journalctl -u tick으로 읽는다. 오른쪽은 cron이다. crontab 한 줄은 분, 시, 일, 월, 요일 다섯 칸과 명령으로 이루어지고, 0 3 * * *는 매일 새벽 3시다. cron은 HOME, LOGNAME, SHELL=/bin/sh, PATH 정도만 주고 ~/.bashrc를 읽지 않으므로 절대 경로를 쓰고, 출력은 &gt;&gt; 파일 2&gt;&amp;1로 남긴다. 아래에는 같은 일을 systemd 타이머의 OnCalendar로 할 수 있다고 적혀 있다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">계속 도는 서비스는 systemd, 정해진 시각의 일은 cron</text>
+
+    <rect x="24" y="56" width="304" height="320" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="80" font-size="15" font-weight="700">systemd (PID 1)</text>
+    <rect x="40" y="92" width="272" height="34" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="52" y="114" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">/etc/systemd/system/tick.service</text>
+    <path d="M176 128 V146" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M176 154 l-6 -10 h12 z" fill="#e2e8f0"/>
+    <text x="188" y="145" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">daemon-reload</text>
+    <text x="188" y="160" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">enable --now</text>
+    <rect x="40" y="168" width="272" height="52" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="54" y="190" font-size="14" font-weight="700">tick.sh 실행 중</text>
+    <text x="54" y="210" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">Active: active (running)</text>
+    <rect x="40" y="232" width="272" height="56" rx="10" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+    <text x="54" y="254" font-size="13">kill -9로 죽으면 3초 뒤 다시 켠다</text>
+    <text x="54" y="276" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">Restart=on-failure</text>
+    <rect x="40" y="300" width="272" height="60" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="54" y="322" font-size="13">출력한 줄은 저널에 쌓인다</text>
+    <text x="54" y="344" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">journalctl -u tick</text>
+
+    <rect x="352" y="56" width="304" height="320" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="368" y="80" font-size="15" font-weight="700">cron (crontab 한 줄)</text>
+    <rect x="368" y="92" width="272" height="72" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <g font-size="12" fill="#a0aec0" text-anchor="middle">
+      <text x="394" y="112">분</text><text x="430" y="112">시</text><text x="466" y="112">일</text><text x="502" y="112">월</text><text x="538" y="112">요일</text>
+    </g>
+    <g font-size="16" font-family="ui-monospace, Menlo, Consolas, monospace" text-anchor="middle">
+      <text x="394" y="134">0</text><text x="430" y="134">3</text><text x="466" y="134">*</text><text x="502" y="134">*</text><text x="538" y="134">*</text>
+    </g>
+    <text x="572" y="134" font-size="13">명령</text>
+    <text x="382" y="154" font-size="12">매일 새벽 3시에 실행</text>
+    <rect x="368" y="176" width="272" height="96" rx="10" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="382" y="198" font-size="13" font-weight="700">cron이 주는 환경은 작다</text>
+    <text x="382" y="218" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">HOME LOGNAME SHELL=/bin/sh PATH</text>
+    <text x="382" y="240" font-size="13" fill="#fc8181">~/.bashrc를 읽지 않는다</text>
+    <text x="382" y="260" font-size="13">→ 명령과 파일은 절대 경로로</text>
+    <rect x="368" y="284" width="272" height="44" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="382" y="311" font-size="13" font-family="ui-monospace, Menlo, Consolas, monospace">&gt;&gt; backup.log 2&gt;&amp;1</text>
+    <text x="534" y="311" font-size="12">로 기록</text>
+    <text x="368" y="350" font-size="12" fill="#a0aec0">같은 일을 systemd 타이머로:</text>
+    <text x="368" y="366" font-size="12" fill="#a0aec0" font-family="ui-monospace, Menlo, Consolas, monospace">OnCalendar=*-*-* 03:00:00</text>
+  </g>
+</svg>

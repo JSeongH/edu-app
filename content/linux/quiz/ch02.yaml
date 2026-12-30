@@ -1,0 +1,233 @@
+- id: ch02-i01
+  rev: 1
+  placement: inline
+  section: '2-1'
+  objective: 1
+  type: mcq
+  prompt: "`id`가 `uid=1000(student) gid=1000(student) groups=1000(student),27(sudo)`를 냈다. 여기서 `sudo`는 student의 무엇인가?"
+  choices: ["주 그룹", "보조 그룹", "사용자 이름"]
+  answer: 1
+  explanation: "gid=에 나온 student가 주 그룹이고, groups=에만 더 나온 sudo는 보조 그룹이다. 사용자 이름은 uid= 괄호 안의 student다."
+  source:
+    quote: "주 그룹 말고 더 속한 그룹을 **보조 그룹**(supplementary group)이라고 한다."
+- id: ch02-i02
+  rev: 1
+  placement: inline
+  section: '2-2'
+  objective: 1
+  type: mcq
+  prompt: "`/etc/passwd`의 `student:x:1000:1000::/home/student:/bin/bash`에서 두 번째 칸 `x`의 뜻은?"
+  choices: ["비밀번호가 없어 누구나 로그인할 수 있다", "실행 권한이 있다는 표시다", "실제 비밀번호 해시는 `/etc/shadow`에 있다"]
+  answer: 2
+  explanation: "/etc/passwd는 누구나 읽으므로 비밀번호 해시는 root와 shadow 그룹만 읽는 /etc/shadow에 두고 이 칸에는 x만 적는다. 비밀번호가 없다는 뜻도, 권한 표시도 아니다."
+  source:
+    quote: "| 2 비밀번호 | `x` | 실제 비밀번호 해시는 `/etc/shadow`에 있다 |"
+- id: ch02-i03
+  rev: 1
+  placement: inline
+  section: '2-3'
+  objective: 2
+  type: blank
+  prompt: "권한 `rw-r-----`를 숫자 세 자리로 적는다."
+  answer: ["640", "0640"]
+  explanation: "소유자 rw-는 4+2=6, 그룹 r--는 4, 기타 ---는 0이라 640이다."
+  source:
+    quote: "| `640` | `rw-r-----` | 나와 그룹만 읽는 설정 파일 |"
+- id: ch02-i04
+  rev: 1
+  placement: inline
+  section: '2-3'
+  objective: 2
+  type: ox
+  prompt: "파일의 소유자 권한이 `---`이어도, 그룹 묶음에 r이 있고 소유자가 그 그룹에 속하면 소유자는 그 파일을 읽을 수 있다."
+  answer: false
+  explanation: "권한은 처음 맞는 묶음 하나만 본다. 소유자는 소유자 묶음 ---에 걸려 읽지 못한다(chmod 044 실험). 오답 해설: 참으로 보면 세 묶음 중 하나라도 허락하면 된다고 본 것이다."
+  source:
+    quote: "내가 소유자면 소유자 묶음만 보고, 그룹 묶음에 r이 있어도 쓰지 않는다."
+- id: ch02-i05
+  rev: 1
+  placement: inline
+  section: '2-4'
+  objective: 2
+  type: mcq
+  prompt: "`backup.sh`의 권한이 `-rw-r--r--`다. 나에게만 실행 권한을 더하는 명령은?"
+  choices: ["`chmod 777 backup.sh`", "`chmod u+x backup.sh`", "`chmod a=x backup.sh`"]
+  answer: 1
+  explanation: "u+x는 소유자 묶음에만 x를 더해 744가 된다. 777은 누구나 고칠 수 있게 열어 버리고, a=x는 모두의 권한을 x 하나로 정해 r과 w를 빼앗는다."
+  source:
+    quote: "| 나에게 실행 권한 더하기 | `chmod u+x backup.sh` | `744` |"
+- id: ch02-i06
+  rev: 1
+  placement: inline
+  section: '2-5'
+  objective: 3
+  type: mcq
+  prompt: "일반 사용자 student가 자기 파일에 `chown root notes.txt`를 실행하면?"
+  choices: ["`Operation not permitted`로 거절된다", "소유자가 root로 바뀐다", "그룹만 root로 바뀐다"]
+  answer: 0
+  explanation: "소유자 변경은 root만 할 수 있어 거절된다. 자기 파일이라도 남에게 넘길 수 없다. 바꾸려면 sudo chown을 쓴다."
+  source:
+    quote: "남에게 파일을 넘기는 일이라 소유자 변경은 root만 할 수 있다."
+- id: ch02-i07
+  rev: 1
+  placement: inline
+  section: '2-6'
+  objective: 3
+  type: mcq
+  prompt: "권한이 `444`인 `a.txt`가 student에게 rwx가 있는 디렉터리 안에 있다. student가 `rm -f a.txt`를 실행하면?"
+  choices: ["읽기 전용이라 지워지지 않는다", "root만 지울 수 있다", "지워진다"]
+  answer: 2
+  explanation: "지울 수 있는지는 파일이 아니라 디렉터리의 w가 정한다. 디렉터리에 w와 x가 있으므로 읽기 전용 파일도 지워진다. -f가 없으면 지울지 한 번 묻는다."
+  source:
+    quote: "읽기 전용 파일이라도 쓸 수 있는 디렉터리 안에 있으면 지울 수 있다."
+- id: ch02-i08
+  rev: 1
+  placement: inline
+  section: '2-6'
+  objective: 3
+  type: mcq
+  prompt: "umask가 `022`일 때 새로 만든 파일과 새로 만든 디렉터리의 권한은?"
+  choices: ["`666`과 `777`", "`600`과 `700`", "`644`와 `755`", "`755`와 `644`"]
+  answer: 2
+  explanation: "파일은 666, 디렉터리는 777에서 그룹과 기타의 w(022)를 빼므로 644와 755다. 666과 777은 umask를 빼기 전 값이고, 600과 700은 umask 077일 때다. 마지막 보기는 파일과 디렉터리를 바꿔 쓴 것이다."
+  source:
+    quote: "umask `022`는 그룹과 기타의 w를 빼라는 뜻이라 파일은 `644`, 디렉터리는 `755`가 된다."
+- id: ch02-i09
+  rev: 1
+  placement: inline
+  section: '2-7'
+  objective: 4
+  type: mcq
+  prompt: "보조 그룹으로 `users`를 가진 deploy에게 `-a` 없이 `sudo usermod -G webdev deploy`를 실행하면?"
+  choices: ["webdev가 더해지고 users도 그대로 남는다", "webdev에 들어가고 users에서는 빠진다", "-a가 없어 명령이 거절된다"]
+  answer: 1
+  explanation: "-G만 쓰면 적은 그룹 목록으로 보조 그룹을 통째로 바꾸므로 users에서 빠진다. 기존 그룹을 남기고 더하려면 -aG를 쓴다. 명령 자체는 거절되지 않는다."
+  source:
+    quote: "`-G`만 쓰면 적은 그룹 말고 다른 보조 그룹에서 모두 빠진다."
+- id: ch02-i10
+  rev: 1
+  placement: inline
+  section: '2-7'
+  objective: 4
+  type: ox
+  prompt: "`sudo usermod -aG webdev student`를 친 바로 그 셸에서 `id`를 치면 webdev가 곧바로 보인다."
+  answer: false
+  explanation: "그룹은 로그인할 때 정해지므로 지금 셸의 id에는 아직 없다. id student는 /etc/group을 읽어 보여 주고, 새로 로그인하면 id에도 나온다. 오답 해설: 참으로 보면 /etc/group을 고치는 즉시 실행 중인 셸에 반영된다고 본 것이다."
+  source:
+    quote: "그룹은 로그인할 때 정해져 지금 셸에는 반영되지 않는다."
+- id: ch02-i11
+  rev: 1
+  placement: inline
+  section: '2-8'
+  objective: 4
+  type: mcq
+  prompt: "`/tmp`의 권한은 `drwxrwxrwt`다. 끝의 `t`(스티키 비트)가 하는 일은?"
+  choices: ["누구나 파일을 만들 수 있지만 남의 파일은 지울 수 없게 한다", "누구나 남의 파일도 지울 수 있게 한다", "root만 파일을 만들 수 있게 한다"]
+  answer: 0
+  explanation: "스티키 비트는 누구나 쓸 수 있는 디렉터리에서 자기 파일만 지우게 한다. 이것이 없는 777 디렉터리라면 남의 파일도 지울 수 있다. 모두에게 rwx가 있으므로 root만 만들 수 있는 것도 아니다."
+  source:
+    quote: "누구나 쓸 수 있는 디렉터리에서 **자기 파일만 지울 수 있게** 한다."
+- id: ch02-e01
+  rev: 1
+  placement: end
+  section: '2-1'
+  objective: 1
+  type: ox
+  prompt: "root 사용자의 UID는 0이다."
+  answer: true
+  explanation: "/etc/passwd의 root 줄 `root:x:0:0`:…에서 세 번째 칸이 UID 0이다. 오답 해설: 거짓으로 보면 첫 사용자의 1000을 root의 번호로 본 것이다."
+  source:
+    quote: "root의 UID는 0이다."
+- id: ch02-e02
+  rev: 1
+  placement: end
+  section: '2-3'
+  objective: 2
+  type: mcq
+  prompt: "숫자 권한 `755`를 기호로 쓴 것은?"
+  choices: ["`rwxr-xr-x`", "`rw-r--r--`", "`rwx------`", "`rwxrwxrwx`"]
+  answer: 0
+  explanation: "7=rwx, 5=r-x, 5=r-x다. rw-r--r--는 644, rwx------는 700, rwxrwxrwx는 777이다."
+  source:
+    quote: "| `755` | `rwxr-xr-x` | 실행 파일, 누구나 들어가 볼 수 있는 디렉터리 |"
+- id: ch02-e03
+  rev: 1
+  placement: end
+  section: '2-4'
+  objective: 2
+  type: blank
+  prompt: "`notes.txt`를 소유자만 읽고 쓰고 다른 사람은 아무 권한도 없게, 숫자 표기의 chmod 명령으로 적는다."
+  answer: ["chmod 600 notes.txt", "chmod 0600 notes.txt"]
+  explanation: "소유자 rw-=6, 그룹과 기타 0이라 600이다. 비밀 파일이나 ssh 개인 키에 쓰는 권한이다."
+  source:
+    quote: "메모 파일을 나만 읽고 쓰게 바꿔 보자."
+- id: ch02-e04
+  rev: 1
+  placement: end
+  section: '2-6'
+  objective: 3
+  type: mcq
+  prompt: "디렉터리에 r 권한만 있고 x 권한은 없다. `ls`와 그 안의 파일 열기는 어떻게 되는가?"
+  choices: ["이름 목록도 볼 수 없다", "안의 파일은 열 수 있지만 이름 목록은 볼 수 없다", "이름 목록은 보이지만 안의 파일은 열 수 없다"]
+  answer: 2
+  explanation: "디렉터리의 r은 이름 목록 보기, x는 안으로 들어가 파일을 여는 권한이다. 그래서 r만 있으면 이름만 보인다. 두 번째 보기는 x만 있을 때의 모습이다."
+  source:
+    quote: "r만 있으면 안의 **이름**은 보이지만 x가 없어 안의 파일을 열 수 없다."
+- id: ch02-e05
+  rev: 1
+  placement: end
+  section: '2-5'
+  objective: 3
+  type: ox
+  prompt: "`chgrp`는 파일의 소유자도 쓸 수 있지만, 자기가 속한 그룹으로만 바꿀 수 있다."
+  answer: true
+  explanation: "student는 속하지 않은 users로는 바꾸지 못해 Operation not permitted가 났다. 오답 해설: 거짓으로 보면 chgrp도 chown처럼 root만 쓸 수 있다고 보았거나, 아무 그룹으로나 바꿀 수 있다고 본 것이다."
+  source:
+    quote: "단 내가 속한 그룹으로만 바꿀 수 있다."
+- id: ch02-e06
+  rev: 1
+  placement: end
+  section: '2-7'
+  objective: 4
+  type: blank
+  prompt: "사용자 deploy를 지금 속한 보조 그룹은 그대로 두고 webdev 그룹에 더하는 usermod 명령을 sudo를 붙여 적는다."
+  answer: ["sudo usermod -aG webdev deploy", "sudo usermod -a -G webdev deploy", "sudo usermod -G webdev -a deploy", "sudo usermod --append --groups webdev deploy", "sudo usermod -a --groups webdev deploy", "sudo usermod --append -G webdev deploy"]
+  explanation: "-a는 더하기, -G는 보조 그룹 지정이다. -a를 빼면 적은 그룹 말고 다른 보조 그룹에서 빠진다."
+  source:
+    quote: "사용자를 보조 그룹에 넣을 때는 `usermod -aG`를 쓴다."
+- id: ch02-e07
+  rev: 1
+  placement: end
+  section: '2-7'
+  objective: 4
+  type: mcq
+  prompt: "Ubuntu에서 `sudo useradd tester`처럼 옵션 없이 사용자를 만들면?"
+  choices: ["홈 디렉터리와 `/bin/bash` 셸이 준비된다", "홈 디렉터리가 만들어지지 않고 셸은 `/bin/sh`가 된다", "비밀번호와 설명을 차례로 묻는다"]
+  answer: 1
+  explanation: "useradd는 낮은 수준의 도구라 -m, -s를 주지 않으면 홈이 없고 셸이 /bin/sh다. 홈을 만들고 비밀번호와 설명을 묻는 것은 adduser다."
+  source:
+    quote: "옵션 없이 쓰면 홈 디렉터리를 만들지 않고 셸도 `/bin/sh`가 된다."
+- id: ch02-e08
+  rev: 1
+  placement: end
+  section: '2-8'
+  objective: 4
+  type: mcq
+  prompt: "ssh 개인 키 `~/.ssh/id_ed25519`에 알맞은 권한은?"
+  choices: ["`644`", "`755`", "`777`", "`600`"]
+  answer: 3
+  explanation: "개인 키는 나만 읽고 써야 한다. 644처럼 남이 읽을 수 있으면 ssh가 UNPROTECTED PRIVATE KEY FILE 경고를 내고 키를 쓰지 않는다. 755와 777은 더 넓다."
+  source:
+    quote: "남이 읽을 수 있는 키는 이미 새어 나갔을 수 있다고 보기 때문이다."
+- id: ch02-e09
+  rev: 1
+  placement: end
+  section: '2-8'
+  objective: 4
+  type: mcq
+  prompt: "`/usr/bin/passwd`는 `-rwsr-xr-x root root`다. 일반 사용자가 이 명령으로 자기 비밀번호를 바꿀 수 있는 까닭은?"
+  choices: ["setuid 때문에 파일 소유자 root의 권한으로 돌기 때문이다", "`/etc/shadow`를 누구나 쓸 수 있기 때문이다", "passwd가 실행될 때 sudo 비밀번호를 대신 묻기 때문이다"]
+  answer: 0
+  explanation: "소유자 자리의 s가 setuid다. 실행한 사람이 아니라 소유자 root의 권한으로 돌아 root만 쓸 수 있는 /etc/shadow에 적는다. /etc/shadow는 root와 shadow 그룹만 읽을 수 있고, passwd는 sudo를 부르지 않는다."
+  source:
+    quote: "이 프로그램은 실행한 사람이 아니라 **파일 소유자의 권한으로** 돈다."

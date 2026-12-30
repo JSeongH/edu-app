@@ -641,7 +641,7 @@ curl -s http://127.0.0.1:8000/health
 docker compose down                 # 멈추고 컨테이너를 지운다. 볼륨의 색인은 남는다
 ```
 
-이 원고를 쓴 환경에는 Docker가 없어 위 명령은 실행하지 못했다. 예제 프로젝트의 시험과 uvicorn 실행, curl 요청은 확인했다. Docker의 동작과 명령은 아래 공식 문서와 대조했다. 처음 실행할 때 문제가 생기면 `docker compose logs api`의 마지막 줄부터 읽는다. lifespan의 점검(임베딩 방식 불일치)이나 패키지 설치 오류가 여기에 나온다.
+이 원고를 쓴 환경에는 Docker가 없어 위 명령은 실행하지 못했다. 예제 프로젝트의 시험과 uvicorn 실행, curl 요청은 확인했다. Docker의 동작과 명령은 아래 공식 문서와 대조했다. 이미지·층 캐시·볼륨·포트·Compose를 처음부터 차례로 익히려면 [Docker 과목](/docker/)을 본다. 특히 [Docker 2장](/docker/ch02/)(Dockerfile과 exec 형식), [Docker 4장](/docker/ch04/)(볼륨), [Docker 6장](/docker/ch06/)(Compose와 healthcheck), [Docker 7장](/docker/ch07/)(비밀값)이 이 절과 바로 이어진다. 처음 실행할 때 문제가 생기면 `docker compose logs api`의 마지막 줄부터 읽는다. lifespan의 점검(임베딩 방식 불일치)이나 패키지 설치 오류가 여기에 나온다.
 
 ::quiz{id="ch50-i10"}
 
