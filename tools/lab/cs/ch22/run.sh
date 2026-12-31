@@ -29,5 +29,6 @@ for pair in uts:--uts net:--net mnt:--mount ipc:--ipc; do
   if [ "$before" = "$after" ]; then echo "$ns 같음"; else echo "$ns 다름"; fi
 done
 
+docker pull -q ubuntu:24.04 >/dev/null 2>&1 || true   # 처음 받을 때 나오는 안내가 출력에 섞이지 않게 한다
 echo "@@lab 7"
 docker run --rm ubuntu:24.04 unshare --fork --pid --mount-proc ps 2>&1 || true

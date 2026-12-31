@@ -109,8 +109,10 @@ print("UDP 1개 보냄")
 
 **예측해 보자.** 서버의 `eth0`에서 캡처하면 무엇이 보일까? 안쪽 주소 `192.168.42.x`가 보일까?
 
+캡처 조건의 `udp[28:2] != 0x86dd`는 안쪽 프레임이 IPv6인 패킷을 뺀다. UDP 헤더 8바이트, VXLAN 헤더 8바이트, 안쪽 이더넷의 두 MAC 주소 12바이트를 지난 28바이트 자리에 안쪽 프레임의 종류가 있고, IPv6의 값이 `0x86dd`다. 컨테이너에서 IPv6가 켜져 있으면 `vx0`이 생기자마자 IPv6가 이웃을 찾는 패킷을 보낸다. 이 조건이 없으면 `-c 3`이 그 패킷들로 먼저 찰 수 있다.
+
 ```bash
-docker compose -p ns16 exec -d capture tcpdump -n -i eth0 -c 3 -w /tmp/vx.pcap udp port 4789
+docker compose -p ns16 exec -d capture tcpdump -n -i eth0 -c 3 -w /tmp/vx.pcap 'udp port 4789 and udp[28:2] != 0x86dd'
 docker compose -p ns16 exec client python3 /root/send_udp.py
 docker compose -p ns16 exec capture sh -c 'tcpdump -n -t -r /tmp/vx.pcap 2>/dev/null'
 ```

@@ -11,7 +11,7 @@ $C cp send_udp.py client:/root/send_udp.py >/dev/null 2>&1
 echo "@@lab 1"
 $C exec -T server sh -c 'ip link add vx0 address 02:00:00:00:42:01 type vxlan id 42 remote 10.77.16.3 dstport 4789 srcport 4789 4790 dev eth0 2>/dev/null && ip addr add 192.168.42.1/24 dev vx0 && ip link set vx0 up'
 $C exec -T client sh -c 'ip link add vx0 address 02:00:00:00:42:02 type vxlan id 42 remote 10.77.16.2 dstport 4789 srcport 4789 4790 dev eth0 2>/dev/null && ip addr add 192.168.42.2/24 dev vx0 && ip link set vx0 up'
-$C exec -T -d capture tcpdump -n -i eth0 -c 3 -w /tmp/vx.pcap udp port 4789
+$C exec -T -d capture tcpdump -n -i eth0 -c 3 -w /tmp/vx.pcap 'udp port 4789 and udp[28:2] != 0x86dd'
 sleep 1
 $C exec -T client python3 /root/send_udp.py
 sleep 2

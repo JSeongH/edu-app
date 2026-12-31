@@ -44,6 +44,7 @@ ex client nc -zv -w 2 10.77.9.2 80 2>&1 || true
 ex server nft -f /lab/ruleset.nft
 ex client nc -zv -w 2 10.77.9.2 80 2>&1
 
+# 원고의 출력은 호스트의 bridge-nf-call-iptables가 1일 때의 것이다(9-9절). 아니면 lab 8에 SYN 한 줄이 더 나온다.
 echo "@@lab 8"
 ex gw bash /lab/gw.sh
 ex gw sysctl net.ipv4.ip_forward

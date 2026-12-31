@@ -387,7 +387,7 @@ net.ipv4.ip_forward = 1
 nc: connect to 10.77.9.2 port 80 (tcp) timed out: Operation now in progress
 ```
 
-`gw`의 포워딩은 켜져 있지만(2장) 접속은 시간 초과로 끝났고, 서버 쪽 캡처에는 한 줄도 없다. 출발지가 `192.168.50.2`인 패킷은 서버에 닿기 전에 버려졌다. 9-9절에서 이 패킷을 버린 규칙을 찾는다. 이제 `gw`에 마스커레이드 규칙을 넣는다. Docker가 만든 `ip nat` 표와 섞이지 않게 표 이름을 `lab_nat`으로 따로 둔다.
+`gw`의 포워딩은 켜져 있지만(2장) 접속은 시간 초과로 끝났고, 서버 쪽 캡처에는 한 줄도 없다. 출발지가 `192.168.50.2`인 패킷은 서버에 닿기 전에 버려졌다. 9-9절에서 이 패킷을 버린 규칙을 찾는다. 캡처에 `192.168.50.2.40050 > 10.77.9.2.80: Flags [S],` 한 줄이 보이는 컴퓨터도 있다. 접속은 똑같이 시간 초과로 끝나지만 막힌 곳이 다르다. 그 까닭도 9-9절에서 본다. 이제 `gw`에 마스커레이드 규칙을 넣는다. Docker가 만든 `ip nat` 표와 섞이지 않게 표 이름을 `lab_nat`으로 따로 둔다.
 
 ```nft
 # 게이트웨이의 출발지 NAT. Docker가 만든 ip nat 표와 섞이지 않게 표 이름을 따로 둔다.
@@ -535,6 +535,14 @@ sudo iptables-save | grep -E 'DOCKER-INTERNAL.*10\.77\.9\.'
 
 internal 망의 브리지로 나가는 패킷 중 출발지가 실험망 서브넷이 아닌 것과, 브리지에서 들어오는 패킷 중 목적지가 실험망 서브넷이 아닌 것을 버린다. 0장에서 확인한 "internal 망은 바깥에 닿지 않는다"는 성질을 만드는 규칙이 이것이다. 출발지가 `192.168.50.2`인 패킷은 첫 규칙에 걸렸다. 작성 환경에서 `iptables -L DOCKER-INTERNAL -v -n -x`로 보니, NAT 없이 한 번 접속한 뒤 첫 규칙의 카운터가 0에서 2(SYN과 재전송)로 늘었다. 마스커레이드로 출발지를 `10.77.9.4`로 바꾸자 이 규칙에 걸리지 않고 통과했다. 이 명령은 Linux 호스트의 root 권한이 필요하며, Docker Desktop과 WSL에서 같은 결과가 나오는지는 확인하지 못했다(미검증).
 
+이 규칙이 같은 브리지에 붙은 컨테이너 사이의 패킷까지 보려면 조건이 있다. 호스트의 커널 모듈 `br_netfilter`가 올라와 있고 `bridge-nf-call-iptables`가 1이어야 한다. 커널 문서는 이 값이 1이면 브리지를 지나는 IPv4 패킷을 iptables 체인에 넘긴다고 적는다. 호스트에서 값을 확인한다.
+
+```bash
+cat /proc/sys/net/bridge/bridge-nf-call-iptables
+```
+
+`1`이면 위의 설명대로 규칙에 걸린다. `0`이거나 파일이 없으면(모듈이 올라오지 않았다) 같은 브리지 안의 패킷은 이 규칙을 거치지 않는다. 그러면 9-7절의 SYN이 서버까지 닿아 캡처에 한 줄이 남는다. 그래도 접속은 되지 않는다. internal 망의 서버에는 `192.168.50.2`로 가는 경로가 없어 답을 보내지 못하기 때문이다. Ubuntu 24.04에서 Docker Engine 28.0.4와 29.10.2로 이 값을 바꿔 가며 9-7절을 다시 실행했더니, 두 버전 모두 1일 때만 캡처가 비었다.
+
 Docker 문서는 iptables 방식에서 사용자 규칙을 `DOCKER-USER` 체인에 넣으라고 권한다. Docker 29.0.0부터는 nftables 방식도 쓸 수 있지만 실험 기능이고, 그 방식에는 `DOCKER-USER` 체인이 없어 별도의 표와 기본 체인을 만들어야 한다고 적는다. [Docker 5-2](/docker/ch05/)에서 본 것처럼 Docker로 공개한 포트는 ufw 규칙이 적용되기 전에 라우팅되어 ufw 설정이 무시된다. 9-2절에서 본 것처럼 `accept`는 그 기본 체인의 평가만 끝낸다. 그래서 호스트에 내 표를 따로 만들어 `accept`해도, 같은 훅에 있는 Docker의 체인이 그 패킷을 버릴 수 있다. Docker의 nftables 문서도 nftables의 `accept` 규칙은 최종 판정이 아니라서, 받아들인 패킷을 다른 기본 체인이 버릴 수 있다고 적는다. 호스트 방화벽으로 컨테이너를 지키려면 이런 구조를 먼저 알아야 한다.
 
 **둘째, 컨테이너 안의 규칙.** 9-3절에서 아무것도 넣기 전에 본 `table ip nat`은 Docker가 컨테이너의 네임스페이스에 넣은 표다. 내장 DNS 서버(`127.0.0.11`)로 가는 질의를 실제 DNS 처리 포트로 돌려보내는 규칙이 들어 있다(작성 환경의 `nft list ruleset`에서 `ip daddr 127.0.0.11 … dport 53`을 바꾸는 규칙을 확인했다. 포트 번호는 컨테이너마다 달라 싣지 않았다). 흔히 쓰는 `flush ruleset`으로 "깨끗하게" 시작하면 이 표까지 지워진다. 아래 결과는 호스트 iptables가 nf_tables 뒤판인 작성 환경의 것이다(9-3절).
@@ -583,6 +591,7 @@ docker network ls --filter name=ns09
 
 - nft(8), Ubuntu 24.04 매뉴얼(nftables 1.0.9): <https://manpages.ubuntu.com/manpages/noble/man8/nft.8.html>
 - Ubuntu Security Docs, nftables(`nft -f`의 원자적 적용): <https://documentation.ubuntu.com/security/security-features/network/firewall/nftables/>
+- Linux 커널 문서, IP Sysctl(`bridge-nf-call-iptables`): <https://docs.kernel.org/networking/ip-sysctl.html>
 - Docker Docs, Packet filtering and firewalls: <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 - Docker Docs, Docker with iptables: <https://docs.docker.com/engine/network/firewall-iptables/>
 - Docker Docs, Docker with nftables: <https://docs.docker.com/engine/network/firewall-nftables/>

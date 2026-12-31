@@ -277,8 +277,8 @@ networks:
 useradd -m -s /bin/bash lab
 echo 'lab:lab-pass-2026' | chpasswd
 mkdir -p /run/sshd && ssh-keygen -A >/dev/null
-# -D: 데몬이 되지 않고 앞에서 돈다. -e: 로그를 표준 오류로 보낸다(docker logs로 읽는다).
-exec /usr/sbin/sshd -D -e
+# -D: 데몬이 되지 않고 앞에서 돈다. -e: 로그를 표준 오류로 보낸다(docker logs로 읽는다). -4: IPv4 주소만 쓴다.
+exec /usr/sbin/sshd -D -e -4
 ```
 
 Ubuntu 매뉴얼의 sshd(8)에 따르면 `-D`를 주면 sshd가 데몬이 되지 않고, `-e`를 주면 로그를 시스템 로그 대신 표준 오류에 쓴다. 컨테이너의 표준 오류는 `docker compose logs`가 모은다. 그래서 이 실험의 sshd 로그는 `docker logs`로 읽는다. `exec`로 띄웠으므로 sshd가 컨테이너의 PID 1이다. 셋째 `try.sh`와 넷째 `hardening.conf`는 각각 11-7절과 11-10절에서 본다.
