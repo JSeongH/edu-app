@@ -586,5 +586,5 @@ docker network ls --filter name=ns09
 - Docker Docs, Packet filtering and firewalls: <https://docs.docker.com/engine/network/packet-filtering-firewalls/>
 - Docker Docs, Docker with iptables: <https://docs.docker.com/engine/network/firewall-iptables/>
 - Docker Docs, Docker with nftables: <https://docs.docker.com/engine/network/firewall-nftables/>
-- OWASP Developer Guide, Principles of security: <https://devguide.owasp.org/02-foundations/03-security-principles>
+- OWASP Developer Guide, Principles of security: <https://devguide.owasp.org/en/02-foundations/03-security-principles/>
 - capabilities(7), Ubuntu 24.04 매뉴얼(CAP_NET_ADMIN): <https://manpages.ubuntu.com/manpages/noble/man7/capabilities.7.html>
