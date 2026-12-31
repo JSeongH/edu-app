@@ -1,12 +1,14 @@
 // G4-7 문항이 장 HTML에 정확히 한 번, G4-8 JS 없이도 문항·정답 보임, G7-2 키보드만으로 풀이·그림 조작.
 import { expect, test } from '@playwright/test';
-import { builtSubjects, chapters, claudeChapters, dockerChapters, linuxChapters, quizIds, terminalGitChapters } from './pages';
+import { builtSubjects, chapters, claudeChapters, csChapters, dockerChapters, linuxChapters, netsecChapters, quizIds, terminalGitChapters } from './pages';
 
 const quizPages = [
 	...(builtSubjects.includes('ai') ? chapters.map((ch) => ['ai', ch] as const) : []),
 	...(builtSubjects.includes('terminal-git') ? terminalGitChapters.map((ch) => ['terminal-git', ch] as const) : []),
 	...(builtSubjects.includes('linux') ? linuxChapters.map((ch) => ['linux', ch] as const) : []),
 	...(builtSubjects.includes('docker') ? dockerChapters.map((ch) => ['docker', ch] as const) : []),
+	...(builtSubjects.includes('netsec') ? netsecChapters.map((ch) => ['netsec', ch] as const) : []),
+	...(builtSubjects.includes('cs') ? csChapters.map((ch) => ['cs', ch] as const) : []),
 	...(builtSubjects.includes('claude') ? claudeChapters.map((ch) => ['claude', ch] as const) : []),
 ];
 

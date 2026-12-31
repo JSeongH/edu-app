@@ -104,7 +104,7 @@ if (!fast && !['c', 'dsa', 'terminal-git', 'linux', 'docker', 'claude'].includes
 if (!fast) {
 	const buildEnv = { ...process.env };
 	// Include AI and JS to exercise cross-subject isolation in the C checks.
-	if (['c', 'dsa', 'terminal-git', 'linux', 'docker', 'claude'].includes(subject)) delete buildEnv.EDU_SUBJECT;
+	if (['c', 'dsa', 'terminal-git', 'linux', 'docker', 'claude', 'netsec', 'cs'].includes(subject)) delete buildEnv.EDU_SUBJECT;
 	step('빌드', 'npm', ['run', 'build'], { env: buildEnv });
 	// 이미 떠 있는 미리보기 서버가 있으면 그것을 쓴다(Astro 7은 미리보기 서버를 하나만 띄운다)
 	const up = await fetch(`http://localhost:${port}/`).then(() => true, () => false);
@@ -118,6 +118,8 @@ if (!fast) {
 	if (subject === 'claude') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/claude';
 	if (subject === 'linux') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/linux';
 	if (subject === 'docker') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/docker';
+	if (subject === 'netsec') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/netsec';
+	if (subject === 'cs') pdfEnv.EDU_PDF_OUT ||= '../review/tmp/pdf/cs';
 	step('G10-1 PDF', 'node', ['scripts/print-pdf.mjs'], { env: pdfEnv });
 	if (server) {
 		server.kill();

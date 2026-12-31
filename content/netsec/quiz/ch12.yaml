@@ -137,7 +137,7 @@
   prompt: '`html.escape(''a<b'')`의 결과 문자열을 적는다(따옴표는 빼고).'
   answer:
   - a&lt;b
-  explanation: 'html.escape는 `<`를 `&lt;`로 바꾼다. 그래서 결과는 a&lt;b다. 브라우저는 이것을 태그가 아니라 글자 `<`로 보인다. 흔한 실수: `&gt;`는 `>`를 바꾼 것이고, `&amp;`는 `&`를 바꾼 것이다.'
+  explanation: 'html.escape는 `<`를 `&lt;`로 바꾼다. 그래서 결과는 `a&lt;b`다. 브라우저는 이것을 태그가 아니라 글자 `<`로 보인다. 흔한 실수: `&gt;`는 `>`를 바꾼 것이고, `&amp;`는 `&`를 바꾼 것이다.'
   source:
     quote: Python 문서는 `html.escape(s, quote=True)`가 `&`, `<`, `>`를 바꾸고, `quote`가 참이면 큰따옴표와 작은따옴표도 바꾼다고 적는다.
 - id: ch12-i10

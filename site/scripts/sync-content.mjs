@@ -306,7 +306,7 @@ function convertQuiz(p, file) {
 		// C output choices are literal output: preserve newlines and characters
 		// such as < and backticks in web, no-JS and print views alike.
 		choicesHtml: (q.choices ?? []).map((c) =>
-			['c', 'dsa', 'terminal-git', 'linux', 'docker'].includes(p.subject) && q.type === 'predict'
+			['c', 'dsa', 'terminal-git', 'linux', 'docker', 'netsec', 'cs'].includes(p.subject) && q.type === 'predict'
 				? `<pre><code>${String(c).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`
 				: html(String(c)),
 		),
