@@ -1,0 +1,106 @@
+{
+  "date": "2027-01-01",
+  "words": [
+    {
+      "word": "annual",
+      "meaning": "연례의, 연간의",
+      "example": "the annual shareholders' meeting 연례 주주총회"
+    },
+    {
+      "word": "anniversary",
+      "meaning": "기념일",
+      "example": "the company's tenth anniversary 회사 창립 10주년"
+    },
+    {
+      "word": "bilateral",
+      "meaning": "양자 간의, 쌍방의",
+      "example": "a bilateral trade agreement 양자 무역 협정"
+    },
+    {
+      "word": "capacity",
+      "meaning": "수용력, 생산 능력",
+      "example": "operate at full capacity 최대 생산 능력으로 가동하다"
+    },
+    {
+      "word": "chronic",
+      "meaning": "만성적인",
+      "example": "a chronic labor shortage 만성적인 인력 부족"
+    },
+    {
+      "word": "diversify",
+      "meaning": "다각화하다",
+      "example": "diversify the product line 제품군을 다각화하다"
+    },
+    {
+      "word": "draft",
+      "meaning": "초안",
+      "example": "the first draft of the proposal 제안서 초안"
+    },
+    {
+      "word": "escalate",
+      "meaning": "확대되다, 상부에 보고하다",
+      "example": "escalate the issue to a manager 문제를 관리자에게 보고하다"
+    },
+    {
+      "word": "headcount",
+      "meaning": "인원수",
+      "example": "reduce headcount 인원을 줄이다"
+    },
+    {
+      "word": "innovation",
+      "meaning": "혁신",
+      "example": "drive innovation 혁신을 이끌다"
+    },
+    {
+      "word": "milestone",
+      "meaning": "중요한 단계, 이정표",
+      "example": "reach a major milestone 중요한 단계에 이르다"
+    },
+    {
+      "word": "objective",
+      "meaning": "목표",
+      "example": "meet quarterly objectives 분기 목표를 달성하다"
+    },
+    {
+      "word": "resolution",
+      "meaning": "결의, 해결, 다짐",
+      "example": "pass a resolution 결의안을 통과시키다"
+    },
+    {
+      "word": "retirement",
+      "meaning": "은퇴, 퇴직",
+      "example": "a retirement plan 퇴직 연금 제도"
+    },
+    {
+      "word": "upcoming",
+      "meaning": "다가오는",
+      "example": "the upcoming fiscal year 다가오는 회계연도"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "aptitude",
+        "meaning": "적성, 소질"
+      },
+      {
+        "word": "commend",
+        "meaning": "칭찬하다"
+      },
+      {
+        "word": "meticulous",
+        "meaning": "꼼꼼한, 세심한"
+      },
+      {
+        "word": "preside",
+        "meaning": "(회의를) 주재하다"
+      },
+      {
+        "word": "tenure",
+        "meaning": "재임 기간, 종신 재직권"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}
