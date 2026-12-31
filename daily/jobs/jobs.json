@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "categories": {
     "ai": "AI 개발자",
     "embedded": "임베디드",
@@ -7,6 +7,26 @@
     "algo": "알고리즘"
   },
   "jobs": [
+    {
+      "id": "n35",
+      "cat": "embedded",
+      "title": "임베디드/제어 SW 개발자 (계약직)",
+      "company": "에이투마인드",
+      "loc": "서울 강남구 · 마감 2027-01-23",
+      "level": "경력무관 · 계약직 · 대졸(4년) 이상",
+      "deadline": "2027-01-23",
+      "entry": true,
+      "undergrad": true,
+      "desc": "임베디드·제어 소프트웨어 개발(UART). 공고에 상세 업무 설명이 거의 없어 원문 확인이 필요해요.",
+      "tags": [
+        "임베디드",
+        "UART",
+        "계약직"
+      ],
+      "url": "https://freehire.me/jobs/imbedideu-jeeo-sw-gaebalja-ju-eitumaindeu-le365m43",
+      "source": "freehire",
+      "found": "2027-01-01"
+    },
     {
       "id": "n33",
       "cat": "ai",
@@ -113,7 +133,8 @@
       ],
       "url": "https://freehire.me/jobs/ai-model-eijeonteu-r-amp-d-mic-ai-seobiseu-gaebal-bunya-mojib-sinib-gyeongryeog-ju-seumateuemtuem-sm3k57bn",
       "source": "freehire",
-      "found": "2026-12-28"
+      "found": "2026-12-28",
+      "closed": "2027-01-01"
     },
     {
       "id": "n28",
@@ -202,7 +223,8 @@
       ],
       "url": "https://freehire.me/jobs/ai-gaebalja-mojib-helseukeeo-yiryo-eumseonginsig-llm-ju-biteukeompyuteo-phrdbjgo",
       "source": "freehire",
-      "found": "2026-12-27"
+      "found": "2026-12-27",
+      "closed": "2027-01-01"
     },
     {
       "id": "n24",
