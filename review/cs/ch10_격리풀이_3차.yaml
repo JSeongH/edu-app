@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind3/cs_ch10/quiz.yaml
+- /home/user/blind3/cs_ch10/원고.md
+answers:
+- id: ch10-e09
+  answer: 1
+  quote: SIGKILL은 처리기를 달 수 없다.
+  confidence: 높음
+  flags: []
+  note: '종료 코드 근거: 표의 "신호 N으로 끝났다. -15는 SIGTERM, -9는 SIGKILL". SIGTERM 처리기는 SIGKILL에 쓰이지 않으므로 보기 0·2·3은 틀린다.'

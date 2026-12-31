@@ -1,0 +1,16 @@
+read_files:
+- /home/user/blind3/netsec_ch04/quiz.yaml
+- /home/user/blind3/netsec_ch04/원고.md
+answers:
+- id: ch04-e01
+  answer: '41741'
+  quote: RFC 1035는 이 값을 질의를 만든 프로그램이 정하고 응답에 그대로 복사해, 질의와 응답을 짝짓는 데 쓴다고 적는다.
+  confidence: 높음
+  flags: []
+  note: '질의 줄의 ID 근거: "tcpdump 매뉴얼에 따르면 질의 줄의 `41741`은 질의 ID". 헤더 첫 16비트가 질의 ID라는 근거: "헤더의 첫 16비트는 질의 ID다."'
+- id: ch04-e05
+  answer: 3
+  quote: 본문 길이는 보통 `Content-Length` 머리의 10진수 값이 정한다.
+  confidence: 높음
+  flags: []
+  note: 원고는 "보통"이라고 쓰고 예외로 Transfer-Encoding만 들지만, 문제가 Transfer-Encoding이 없다고 정했으므로 Content-Length 5바이트, 곧 'user='가 본문이다. 나머지 바이트를 서버가 어떻게 다루는지는 원고에 없지만 이 문항은 본문만 묻는다.

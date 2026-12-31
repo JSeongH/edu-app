@@ -1,0 +1,74 @@
+name: ns18
+services:
+  client:
+    image: netsec-lab:1
+    networks:
+      front:
+        ipv4_address: 10.77.18.2
+  web:
+    image: netsec-lab:1
+    volumes:
+      - ./pki/ca.pem:/pki/ca.pem:ro
+      - ./pki/web.pem:/pki/web.pem:ro
+      - ./pki/web.key:/pki/web.key:ro
+    networks:
+      front:
+        ipv4_address: 10.77.18.3
+      app:
+        ipv4_address: 10.77.18.18
+  batch:
+    image: netsec-lab:1
+    volumes:
+      - ./pki/ca.pem:/pki/ca.pem:ro
+      - ./pki/batch.pem:/pki/batch.pem:ro
+      - ./pki/batch.key:/pki/batch.key:ro
+    networks:
+      app:
+        ipv4_address: 10.77.18.21
+  rogue:
+    image: netsec-lab:1
+    volumes:
+      - ./pki/ca.pem:/pki/ca.pem:ro
+    networks:
+      app:
+        ipv4_address: 10.77.18.20
+  api:
+    image: netsec-lab:1
+    volumes:
+      - ./api.py:/lab/api.py:ro
+      - ./pki/ca.pem:/pki/ca.pem:ro
+      - ./pki/api.pem:/pki/api.pem:ro
+      - ./pki/api.key:/pki/api.key:ro
+    command: ["python3", "-u", "/lab/api.py"]
+    networks:
+      app:
+        ipv4_address: 10.77.18.19
+      data:
+        ipv4_address: 10.77.18.34
+  db:
+    image: netsec-lab:1
+    volumes:
+      - ./db.py:/lab/db.py:ro
+    command: ["python3", "-u", "/lab/db.py"]
+    networks:
+      data:
+        ipv4_address: 10.77.18.35
+networks:
+  front:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.18.0/28
+          gateway: 10.77.18.1
+  app:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.18.16/28
+          gateway: 10.77.18.17
+  data:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.18.32/28
+          gateway: 10.77.18.33

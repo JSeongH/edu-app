@@ -1,0 +1,373 @@
+- id: ch07-i01
+  rev: 1
+  placement: inline
+  section: 7-2
+  objective: 1
+  type: mcq
+  prompt: 처음 접속하는 웹 서버와 6장의 AES 키를 쓰려 한다. 키를 HTTP 평문으로 먼저 보내고 그다음부터 암호화하면 어떤 문제가 생기나?
+  choices:
+  - AES는 키를 평문으로 받으면 동작하지 않는다
+  - 경로 위의 관찰자가 키를 가져가 이후의 암호문을 모두 푼다
+  - 서버가 키를 저장할 곳이 없다
+  - 키가 너무 길어 HTTP에 담을 수 없다
+  answer: 1
+  explanation: '대칭 키를 안전하게 나눌 통로가 없다는 것이 키 분배 문제다. 키를 평문으로 보내면 4장의 캡처처럼 관찰자가 키를 보고, 그 키로 모든 암호문을 푼다.
+
+    오답 해설: AES는 키가 어떻게 전달됐는지 모른다. 32바이트 키는 HTTP에 충분히 담긴다. 서버의 저장 공간은 이 문제와 상관없다.
+
+    '
+  source:
+    quote: 그 키를 안전하게 나눌 통로가 있다면 애초에 암호가 필요 없었을 것이다.
+- id: ch07-i02
+  rev: 1
+  placement: inline
+  section: 7-3
+  objective: 1
+  type: predict
+  prompt: 7-3절과 같은 방법으로 p=23, g=5, 앨리스의 비밀 a=4, 밥의 비밀 b=3으로 계산한다. 출력은?
+  code: 'p, g = 23, 5
+
+    a, b = 4, 3
+
+    A, B = pow(g, a, p), pow(g, b, p)
+
+    print(A, B, pow(B, a, p), pow(A, b, p))
+
+    '
+  choices:
+  - 4 10 10 4
+  - 625 125 18 18
+  - 4 10 18 18
+  - 4 10 18 12
+  answer: 2
+  explanation: A = 5^4 mod 23 = 625 mod 23 = 4, B = 5^3 mod 23 = 125 mod 23 = 10이다. 두 사람이 계산한 공통 비밀은 둘 다 g^(ab) mod p = 5^12 mod 23 = 18로 같다. 오답 해설 - '4 10 10 4'는 상대의 값을 거듭제곱하지 않고 그대로 쓴 것이다. '625 125 18 18'은 A와 B에서 mod p를 빼먹은 것이다. '4 10 18 12'처럼 두 값이 다르면 키 교환이 되지 않는다. RFC 2631대로 두 값은 같은 g^(ab) mod p다.
+  source:
+    quote: RFC 2631은 두 값이 같은 `g^(ab) mod p`라고 적는다.
+- id: ch07-i03
+  rev: 1
+  placement: inline
+  section: 7-4
+  objective: 2
+  type: mcq
+  prompt: 앨리스가 개인 키로 서명한 파일을 밥이 앨리스의 공개 키로 검증해 `Verified OK`를 얻었다. 이것으로 알 수 있는 것은?
+  choices:
+  - 공개 키가 앨리스의 것임이 증명되었다
+  - 밥도 같은 서명을 만들 수 있다
+  - 그 공개 키의 짝인 개인 키를 가진 쪽이 이 내용 그대로 서명했다
+  - 파일 내용이 암호화되어 있었다
+  answer: 2
+  explanation: '서명은 개인 키로만 만들고 공개 키로 검증하므로, 통과하면 그 개인 키 주인이 이 내용에 서명했다는 뜻이다. 한 바이트라도 바뀌면 Verification failure가 났다.
+
+    오답 해설: 서명은 내용을 숨기지 않는다. 밥은 개인 키가 없어 서명을 만들 수 없다. 공개 키의 주인은 서명만으로 알 수 없다(7-5절).
+
+    '
+  source:
+    quote: 서명은 개인 키를 가진 앨리스만 만들 수 있으므로, 검증이 통과하면 앨리스가 만들었다고 말할 수 있다.
+- id: ch07-i04
+  rev: 1
+  placement: inline
+  section: 7-4
+  objective: 2
+  type: ox
+  prompt: 두 회사가 같은 HMAC 키를 나눠 쓰고 있다면, 올바른 태그가 붙은 메시지를 두 회사 중 어느 쪽이 만들었는지 태그만으로 가릴 수 있다.
+  answer: false
+  explanation: 'HMAC은 키를 아는 쪽이 모두 태그를 만들 수 있어 누가 만들었는지 가릴 수 없다. 이것을 가리려면 전자 서명이 필요하다.
+
+    오답 해설: 참으로 보면 태그를 서명처럼 본 것이다. 서명은 개인 키 주인만 만들 수 있지만, HMAC 키는 양쪽이 똑같이 갖고 있다.
+
+    '
+  source:
+    quote: HMAC은 키를 아는 쪽이 모두 태그를 만들 수 있어 "둘 중 누가 만들었나"를 가릴 수 없었다.
+- id: ch07-i05
+  rev: 1
+  placement: inline
+  section: 7-5
+  objective: 2
+  type: mcq
+  prompt: 7-5절에서 밥은 맬러리가 바꿔치기한 공개 키로 맬러리의 서명을 검증해 True를 얻었다. 이 공격을 막으려면 무엇이 필요한가?
+  choices:
+  - 서명 알고리즘을 RSA에서 타원 곡선으로 바꾼다
+  - 공개 키의 주인이 누구인지 믿을 만한 쪽이 서명해 보증해 둔다
+  - 해시를 SHA-256보다 긴 것으로 바꾼다
+  - 앨리스가 공개 키에 HMAC 태그를 붙여 보낸다
+  answer: 1
+  explanation: 서명은 수학적으로 옳았고 틀린 것은 신원이다. 그래서 이 공개 키가 누구 것인지 믿을 만한 쪽이 서명해 보증한 문서, 곧 인증서(7-6절)가 필요하다. 오답 해설 - 알고리즘이나 해시를 바꿔도 맬러리의 키로 만든 서명은 맬러리의 공개 키로 통과한다. HMAC 태그를 붙이려면 앨리스와 밥이 먼저 비밀 키를 나눠 가져야 하는데, 그 키를 나눌 안전한 통로가 없다는 것이 7-2절의 키 분배 문제다.
+  source:
+    quote: 서명은 수학적으로 옳은데 **신원**이 틀렸다.
+- id: ch07-i06
+  rev: 1
+  placement: inline
+  section: 7-6
+  objective: 3
+  type: mcq
+  prompt: '`openssl x509 -noout -subject -issuer`로 본 인증서의 subject와 issuer가 모두 `CN = NetSec Lab Root CA`다. 이 인증서는?'
+  choices:
+  - 자체 서명한 루트 CA 인증서
+  - 만료된 인증서
+  - SAN이 없어 쓸 수 없는 인증서
+  - 중간 CA가 서명한 서버 인증서
+  answer: 0
+  explanation: '주체와 발급자가 같은 것은 자기 개인 키로 자기에게 서명했다는 표시다. 7-6절의 root.crt가 그랬다.
+
+    오답 해설: 중간 CA가 서명했다면 issuer가 중간 CA 이름이었을 것이다. SAN 유무와 만료 여부는 subject와 issuer만으로 알 수 없다.
+
+    '
+  source:
+    quote: '`subject`(주체)와 `issuer`(발급자)가 같다. 이것이 자체 서명의 표시다.'
+- id: ch07-i07
+  rev: 2
+  placement: inline
+  section: 7-7
+  objective: 4
+  type: mcq
+  prompt: '`openssl verify -CAfile root.crt server.crt`가 `error 20 at 0 depth lookup`으로 실패했다. 가장 알맞은 해결은?'
+  choices:
+  - '`-verify_hostname www.lab.test`를 더한다'
+  - 루트 인증서를 새로 만든다
+  - '`-attime`으로 시각을 앞당긴다'
+  - '`-untrusted inter.crt`로 중간 인증서를 준다'
+  answer: 3
+  explanation: '깊이 0(서버 인증서)의 발급자인 중간 CA 인증서를 못 찾은 것이다. 중간 인증서를 -untrusted로 주면 체인이 이어져 OK가 났다.
+
+    오답 해설: 이름 검사는 오류 62의 문제이고, 시각은 오류 10의 문제다. 루트를 새로 만들어도 서버 인증서의 발급자(중간 CA) 인증서가 없으니 깊이 0의 오류 20은 그대로다. 중간 인증서까지 주더라도 새 루트는 중간 CA에 서명한 키가 아니므로 이번에는 깊이 1에서 실패한다.
+
+    '
+  source:
+    quote: 중간이 없으면 깊이 0(서버)의 발급자를 못 찾고, 루트가 없으면 깊이 1(중간)의 발급자를 못 찾는다.
+- id: ch07-i08
+  rev: 1
+  placement: inline
+  section: 7-7
+  objective: 4
+  type: predict
+  prompt: 7-7절의 `name_ok` 규칙(RFC 9525의 와일드카드 규칙)이다. 출력은?
+  code: "def name_ok(pattern, host):\n    p, h = pattern.lower().split(\".\"), host.lower().split(\".\")\n    if len(p) != len(h):\n        return False\n    return (p[0] == \"*\" or p[0] == h[0]) and p[1:] == h[1:]\nprint(name_ok(\"*.lab.test\", \"API.lab.test\"), name_ok(\"*.lab.test\", \"x.api.lab.test\"), name_ok(\"www.*.test\", \"www.lab.test\"))\n"
+  choices:
+  - True True False
+  - False False True
+  - True False False
+  - True False True
+  answer: 2
+  explanation: 대소문자를 무시하므로 API.lab.test는 *.lab.test에 맞는다. 와일드카드는 이름표 하나에만 맞으므로 x.api.lab.test는 이름표 수가 달라 False다. 와일드카드는 가장 왼쪽 이름표에만 올 수 있으므로 www.*.test는 맞지 않는다. 오답 해설 - 'True True False'는 와일드카드가 여러 이름표를 덮는다고 본 것이다. 'True False True'는 가운데 와일드카드를 허용한 것이다. 'False False True'는 대소문자를 구별하고 가운데 와일드카드까지 허용한 것이다.
+  source:
+    quote: RFC 9525는 와일드카드가 가장 왼쪽 이름표(label) 전체에만 올 수 있고 이름표 하나에만 맞는다고 정한다.
+- id: ch07-i09
+  rev: 1
+  placement: inline
+  section: 7-8
+  objective: 4
+  type: ox
+  prompt: 실험용 루트 CA를 내 PC의 시스템 신뢰 저장소에 넣으면, 그 루트가 서명한 인증서는 이름이 무엇이든 내 PC에서 통과할 수 있게 된다.
+  answer: true
+  explanation: '신뢰 저장소에 루트를 넣는 것은 그 CA가 서명한 모든 이름의 인증서를 믿겠다는 뜻이다. 그래서 실험용 루트는 컨테이너 안의 -CAfile로만 쓴다.
+
+    오답 해설: 거짓으로 보면 루트를 특정 이름에만 쓸 수 있다고 본 것이다. 이름 제한은 인증서마다 SAN으로 걸지만, 그 인증서를 만드는 것은 루트 키를 가진 쪽 마음이다.
+
+    '
+  source:
+    quote: 신뢰 저장소에 루트를 넣는 일은 그 CA가 서명한 **모든** 이름의 인증서를 믿겠다는 뜻이다.
+- id: ch07-i10
+  rev: 1
+  placement: inline
+  section: 7-9
+  objective: 3
+  type: mcq
+  prompt: 8장 실험은 7장에서 만든 인증서를 어떻게 얻나?
+  choices:
+  - 7장에서 만든 키를 저장소에 커밋해 둔다
+  - 같은 명령으로 인증서를 새로 만든다
+  - 7장 컨테이너의 /work를 그대로 이어 쓴다
+  - 인터넷의 공개 CA에서 받는다
+  answer: 1
+  explanation: '7장의 /work는 tmpfs라 down -v와 함께 개인 키가 사라진다. 8장은 같은 명령으로 새로 만든다.
+
+    오답 해설: tmpfs는 컨테이너를 내리면 비므로 이어 쓸 수 없다. 실험망은 internal이라 바깥 CA에 닿지 않고, 실험 이름 lab.test는 공개 CA가 발급하지 않는다. 개인 키는 저장소에 커밋하지 않는다.
+
+    '
+  source:
+    quote: 8장은 이 장과 같은 명령으로 인증서를 새로 만들어 쓴다.
+- id: ch07-e01
+  rev: 1
+  placement: end
+  section: 7-3
+  objective: 1
+  type: mcq
+  prompt: 7-3절에서 도청자가 p=23일 때 앨리스의 비밀 a를 찾아낸 방법과 그것이 실제로 통하지 않는 이유를 바르게 짝지은 것은?
+  choices:
+  - 1부터 p-1까지 다 넣어 봤다 / 실제 수는 다 넣어 볼 수 없을 만큼 커서
+  - A를 해시로 역산했다 / 해시가 바뀌어서
+  - 앨리스의 컴퓨터를 해킹했다 / 방화벽이 있어서
+  - B와 A를 곱했다 / 곱셈이 느려서
+  answer: 0
+  explanation: 'p가 5비트라 g^x mod p가 A가 되는 x를 전부 시도할 수 있었다. 키 교환의 안전성은 A를 보고 a를 찾는 계산이 사실상 불가능할 만큼 수가 크다는 데서 나온다.
+
+    오답 해설: 이 계산에는 해시가 없다. 해킹이나 방화벽은 이 실험과 무관하다. A와 B를 곱해도 공통 비밀이 나오지 않는다.
+
+    '
+  source:
+    quote: 키 교환의 안전성은 "A를 보고 a를 찾는 계산이 사실상 불가능할 만큼 수가 크다"는 데서 나온다.
+- id: ch07-e02
+  rev: 1
+  placement: end
+  section: 7-3
+  objective: 1
+  type: ox
+  prompt: 7-3절의 디피-헬만에서 p를 5비트가 아니라 2048비트처럼 아주 크게 키우면, 중간에서 A와 B를 자기 값으로 바꿔치기하는 공격자도 막을 수 있다.
+  answer: false
+  explanation: p를 키우면 A를 보고 a를 찾는 계산이 사실상 불가능해져 도청만 하는 사람을 막는다. 그러나 바꿔치기하는 사람은 a를 찾을 필요 없이 자기 값을 보낼 뿐이고, 앨리스는 받은 값이 밥이 보낸 것인지 확인할 방법이 없다. 그래서 수의 크기와 관계없이 막지 못하고, 키 교환은 서명과 함께 쓴다. 참으로 보면 도청(값을 보고 계산하기)과 바꿔치기(값을 바꾸기)를 같은 위협으로 본 것이다.
+  source:
+    quote: 도청만 하는 사람은 막지만, **중간에서 A와 B를 자기 값으로 바꿔치기하는 사람**은 막지 못한다.
+- id: ch07-e03
+  rev: 1
+  placement: end
+  section: 7-4
+  objective: 2
+  type: predict
+  prompt: 7-4절의 학습용 RSA(n=3233, e=17, d=2753)다. 출력은?
+  code: 'n, e, d = 3233, 17, 2753
+
+    m = 65
+
+    s = pow(m, d, n)
+
+    print(pow(s, e, n) == m, pow(s, e, n) == 66)
+
+    '
+  choices:
+  - False False
+  - False True
+  - True True
+  - True False
+  answer: 3
+  explanation: 's = m^d mod n으로 서명하고 s^e mod n으로 되돌리면 원래 m(65)이 나온다. 다른 값(66)과는 같지 않다.
+
+    오답 해설: e와 d가 짝이므로 검증은 원래 값에서만 통과한다. 둘 다 True라면 서명이 아무 메시지에나 맞는다는 뜻이 되어 서명의 의미가 없다.
+
+    '
+  source:
+    quote: 서명을 `s = m^d mod n`, 검증을 `m = s^e mod n`으로 적는다.
+- id: ch07-e04
+  rev: 1
+  placement: end
+  section: 7-4
+  objective: 2
+  type: mcq
+  prompt: STRIDE의 부인(Repudiation)에 대한 대책으로 7-4절이 든 것은?
+  choices:
+  - 전자 서명
+  - AES-CBC 암호화
+  - 디피-헬만 키 교환
+  - HMAC 태그
+  answer: 0
+  explanation: '서명은 개인 키 주인만 만들 수 있어 "내가 보내지 않았다"고 부인하기 어렵게 만든다.
+
+    오답 해설: HMAC은 키를 가진 양쪽이 모두 만들 수 있어 누가 만들었는지 가리지 못한다. 암호화는 기밀성, 키 교환은 공통 비밀을 위한 것이다.'
+  source:
+    quote: 5장 STRIDE의 부인(R)에 대한 대책이 되는 이유다.
+- id: ch07-e05
+  rev: 1
+  placement: end
+  section: 7-6
+  objective: 3
+  type: blank
+  prompt: 7-6절에서 서버 인증서를 `openssl x509 -text`로 보면 `X509v3 ____:` 줄 아래에 `DNS:www.lab.test, DNS:lab.test`가 나온다. 빈칸에 들어갈 확장 이름을 출력에 나온 영문 그대로 적는다.
+  answer:
+  - Subject Alternative Name
+  - X509v3 Subject Alternative Name
+  explanation: 서버가 쓸 수 있는 DNS 이름은 주체 대체 이름(SAN)에 적고, openssl은 이 확장을 `X509v3 Subject Alternative Name`으로 찍는다. 확장 파일과 명령 옵션에서 쓰는 `subjectAltName`은 설정 이름이라 이 출력 줄의 글자와 다르다. 대소문자는 구별하지 않는다.
+  source:
+    quote: 서버 이름은 **주체 대체 이름**(subject alternative name, SAN)에 적는다.
+- id: ch07-e06
+  rev: 1
+  placement: end
+  section: 7-6
+  objective: 3
+  type: mcq
+  prompt: 서버 인증서에 `basicConstraints=critical,CA:FALSE`를 넣은 이유는?
+  choices:
+  - 서버 이름을 여러 개 넣는다
+  - 서버 인증서를 자체 서명으로 만든다
+  - 서버 인증서의 키로 다른 인증서에 서명하지 못하게 한다
+  - 유효 기간을 30일로 정한다
+  answer: 2
+  explanation: 'CA:TRUE는 다른 인증서에 서명해도 된다는 뜻이므로, 서버 인증서는 CA:FALSE로 그 권한을 막는다.
+
+    오답 해설: 자체 서명 여부는 subject와 issuer로 드러나고, 이름은 SAN, 기간은 -days로 정한다.
+
+    '
+  source:
+    quote: 서버 인증서는 `CA:FALSE`라 다른 인증서에 서명할 수 없고, 이름 두 개(`www.lab.test`, `lab.test`)에 쓸 수 있다.
+- id: ch07-e07
+  rev: 1
+  placement: end
+  section: 7-7
+  objective: 4
+  type: mcq
+  prompt: 체인이 제대로 이어진 인증서를 `-verify_hostname evil.lab.test`로 검증했다. 나오는 오류는?
+  choices:
+  - error 20 unable to get local issuer certificate
+  - error 10 certificate has expired
+  - error 25 path length constraint exceeded
+  - error 62 hostname mismatch
+  answer: 3
+  explanation: '체인과 기간은 맞고 이름만 SAN에 없으므로 오류 62가 난다.
+
+    오답 해설: 오류 20은 발급자를 못 찾을 때, 오류 10은 기간이 지났을 때, 오류 25는 중간 CA 아래에 CA를 더 두었을 때다.
+
+    '
+  source:
+    quote: 'error 62 at 0 depth lookup: hostname mismatch'
+- id: ch07-e08
+  rev: 1
+  placement: end
+  section: 7-7
+  objective: 4
+  type: mcq
+  prompt: 공격자가 이름만 `CN=NetSec Lab Root CA`로 같게 만든 가짜 루트를 -CAfile로 줬더니 검증이 실패했다. 7-7절이 든 직접 이유는?
+  choices:
+  - 가짜 루트의 유효 기간이 짧아서
+  - SAN에 evil.lab.test가 없어서
+  - 가짜 루트에 keyUsage가 없어서 CA:TRUE가 무시되어서
+  - 중간 인증서의 Authority Key Identifier가 가짜 루트의 키 식별자와 달라 발급자로 인정되지 않아서
+  answer: 3
+  explanation: '후보 발급자가 되려면 이름이 맞고 Authority Key Identifier가 후보의 키 식별자와 같아야 한다. 키가 다르니 이 조건이 깨져 오류 20이 났다.
+
+    오답 해설: 가짜 루트의 기간은 3650일로 진짜와 같다. keyUsage가 없다는 이유로 나온 오류가 아니다(오류는 발급자를 못 찾았다는 20). 이 검증에서는 이름 검사를 하지 않았다.
+
+    '
+  source:
+    quote: openssl-verification-options 매뉴얼은 후보 발급자가 되려면 이름이 맞고, 이 식별자가 후보의 키 식별자와 같아야 한다고 적는다.
+- id: ch07-e09
+  rev: 1
+  placement: end
+  section: 7-7
+  objective: 4
+  type: predict
+  prompt: 7-7절의 `validate` 모형과 같은 규칙으로, 체인의 이음새만 본다. 출력은?
+  code: "chain = [{\"subject\": \"www\", \"issuer\": \"Inter\"}, {\"subject\": \"Inter\", \"issuer\": \"Root\", \"ca\": True}, {\"subject\": \"Root\", \"issuer\": \"Root\", \"ca\": True}]\nbroken = [chain[0], chain[2]]\ndef links(c):\n    return all(a[\"issuer\"] == b[\"subject\"] for a, b in zip(c, c[1:]))\nprint(links(chain), links(broken), len(list(zip(broken, broken[1:]))))\n"
+  choices:
+  - True True 1
+  - True False 1
+  - False False 2
+  - True False 2
+  answer: 1
+  explanation: '완전한 체인은 www→Inter, Inter→Root가 모두 이어져 True다. 중간을 뺀 체인은 www의 발급자 Inter가 Root와 달라 False이고, 짝은 하나다.
+
+    오답 해설: 중간을 빼면 이음새가 끊어지므로 True가 될 수 없다. zip(c, c[1:])은 원소 2개짜리 목록에서 짝 하나만 만든다.
+
+    '
+  source:
+    quote: 인증서를 사전으로 두고, 체인의 이음새, CA 표시, 유효 기간, 신뢰하는 루트, 이름을 차례로 본다.
+- id: ch07-e10
+  rev: 1
+  placement: end
+  section: 7-8
+  objective: 4
+  type: blank
+  prompt: 7-7절처럼 `openssl verify -CAfile root.crt -untrusted inter.crt server.crt`로 검증한다. 검증이 출발하는 신뢰 앵커는 깊이(depth) 몇의 인증서인가? (숫자)
+  answer:
+  - '2'
+  - 깊이 2
+  explanation: 신뢰 앵커는 처음부터 믿는 루트 인증서이고, 이 명령에서는 -CAfile로 준 root.crt다. 7-7절에서 깊이 0이 서버, 1이 중간, 2가 루트였으므로 깊이 2다. 0으로 답했다면 검증할 대상(서버 인증서)과 검증의 출발점을 헷갈린 것이다. 1로 답했다면 체인을 잇는 데만 쓰는 -untrusted의 중간 인증서를 믿는 인증서로 본 것이다.
+  source:
+    quote: 처음부터 믿는 루트 인증서를 **신뢰 앵커**(trust anchor)라고 하고, 그 모음을 **신뢰 저장소**(trust store)라고 한다.

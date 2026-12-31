@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+  <title id="title">1, 0, 1 감지기의 상태 전이도</title>
+  <desc id="desc">상태 S0, S1, S2, S3이 왼쪽부터 원으로 놓여 있다. 시작 화살표가 S0을 가리킨다. S0은 입력 0이면 자기 자신으로, 1이면 S1로 간다. S1은 1이면 자기 자신으로, 0이면 S2로 간다. S2는 0이면 S0으로, 1이면 S3으로 간다. S3은 0이면 S2로, 1이면 S1로 간다. S0, S1, S2의 출력은 0이고 S3의 출력만 1이다.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="430" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">1, 0, 1이 이어 들어오면 출력 1: 상태 전이도</text>
+
+    <g fill="none" stroke="#1f2d3a" stroke-width="2" marker-end="url(#ah)">
+      <path d="M28 230 H72"/>
+      <path d="M146 230 H232"/>
+      <path d="M306 230 H392"/>
+      <path d="M466 230 H552"/>
+      <path d="M96 197 C 66 128, 154 128, 124 197"/>
+      <path d="M256 263 C 228 334, 312 334, 284 263"/>
+      <path d="M580 195 C 540 86, 320 86, 282 196"/>
+      <path d="M572 262 C 550 312, 470 312, 450 263"/>
+      <path d="M420 265 C 400 404, 132 404, 113 267"/>
+    </g>
+    <text x="26" y="220" font-size="12" fill="#718096">시작</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="15" font-weight="700" text-anchor="middle">
+      <text x="189" y="220" fill="#2b6cb0">1</text>
+      <text x="349" y="220" fill="#c53030">0</text>
+      <text x="509" y="220" fill="#2b6cb0">1</text>
+      <text x="110" y="128" fill="#c53030">0</text>
+      <text x="302" y="326" fill="#2b6cb0">1</text>
+      <text x="430" y="104" fill="#2b6cb0">1</text>
+      <text x="510" y="322" fill="#c53030">0</text>
+      <text x="266" y="388" fill="#c53030">0</text>
+    </g>
+
+    <circle cx="110" cy="230" r="36" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <circle cx="270" cy="230" r="36" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <circle cx="430" cy="230" r="36" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <circle cx="590" cy="230" r="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="3"/>
+    <g text-anchor="middle">
+      <text x="110" y="228" font-size="16" font-weight="700">S0</text>
+      <text x="110" y="248" font-size="12" fill="#718096">출력 0</text>
+      <text x="270" y="228" font-size="16" font-weight="700">S1</text>
+      <text x="270" y="248" font-size="12" fill="#718096">출력 0</text>
+      <text x="430" y="228" font-size="16" font-weight="700">S2</text>
+      <text x="430" y="248" font-size="12" fill="#718096">출력 0</text>
+      <text x="590" y="228" font-size="16" font-weight="700">S3</text>
+      <text x="590" y="248" font-size="12" fill="#2f855a" font-weight="700">출력 1</text>
+    </g>
+    <text x="24" y="418" font-size="12" fill="#718096">원 안: 상태와 그 상태의 출력 · 화살표 위 수: 클록 한 번에 들어온 입력</text>
+  </g>
+</svg>

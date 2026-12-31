@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/netsec_ch14/quiz.yaml
+- /home/user/blind4/netsec_ch14/원고.md
+answers:
+- id: ch14-i07
+  answer: 3
+  quote: '`ip neigh replace 10.77.14.2 lladdr 02:00:0a:4d:0e:02 dev eth0 nud permanent`로 넣은 항목은 ip-neighbour 매뉴얼이 "영원히 유효하고 관리자만 지울 수 있다"고 적는 상태라, 받은 ARP 응답으로 바뀌지 않는다.'
+  confidence: 높음
+  flags: []
+  note: 동적 ARP 검사는 관리형 스위치 기능이라 소프트웨어 브리지에는 없다고 원고가 적는다. ip_forward를 끄는 것은 공격자 쪽 설정.

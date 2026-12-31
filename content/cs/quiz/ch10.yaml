@@ -1,0 +1,409 @@
+- id: ch10-i01
+  rev: 1
+  placement: inline
+  section: 10-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 같은 프로그램 파일을 터미널 두 개에서 한 번씩 실행했다. 두 실행이 모두 끝나기 전의 상황으로 맞는 것은?
+  choices:
+  - 프로세스 하나를 두 터미널이 나눠 쓴다
+  - PID는 같고 상태만 다른 프로세스 두 개가 생긴다
+  - 프로세스가 두 개 생기고 PID가 서로 다르다
+  - 프로그램 파일이 디스크에 두 개로 복사된다
+  answer: 2
+  explanation: '프로세스는 실행 중인 프로그램 하나이므로 실행할 때마다 하나씩 생기고, 운영체제가 각각 번호(PID)를 붙인다.
+
+    오답 해설: 두 실행이 프로세스 하나를 나눠 쓰지 않는다. 실행한다고 프로그램 파일이 복사되지는 않는다. PID는 프로세스마다 붙는 번호라 둘이 같을 수 없다.
+
+    '
+  source:
+    quote: 같은 프로그램을 두 번 실행하면 프로세스가 두 개 생긴다.
+- id: ch10-i02
+  rev: 1
+  placement: inline
+  section: 10-3
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 실행 중인 프로세스가 디스크 읽기를 요청했고, 잠시 뒤 읽기가 끝났다. 다른 사건은 아직 없다. 이 프로세스의 지금 상태는?
+  choices:
+  - 준비
+  - 좀비
+  - 대기
+  - 실행
+  answer: 0
+  explanation: '입출력을 요청하면 대기 상태로 가고, 입출력이 끝나면 준비 상태로 돌아간다. CPU를 다시 받으려면 스케줄러의 배정이 있어야 한다.
+
+    오답 해설: 실행은 배정을 받은 뒤의 상태다. 대기는 입출력이 끝나기 전의 상태다. 좀비는 프로세스가 끝난 뒤의 상태다.
+
+    '
+  source:
+    quote: '**입출력이 끝났다고 바로 CPU를 받지는 않는다.**'
+- id: ch10-i03
+  rev: 1
+  placement: inline
+  section: 10-3
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 대기 상태의 프로세스에 스케줄러가 CPU를 배정하면 그 프로세스는 바로 실행 상태가 된다.
+  answer: false
+  explanation: '스케줄러는 준비 상태의 프로세스만 고른다. 대기 상태의 프로세스는 기다리던 사건이 끝나 준비 상태가 된 뒤에야 배정을 받을 수 있다. 10-3절의 모형도 이 전이를 거부했다.
+
+    오답 해설: "참"을 고르면 대기와 준비를 같은 상태로 본 것이다.
+
+    '
+  source:
+    quote: 스케줄러는 준비 상태의 프로세스 중에서만 다음 실행할 것을 고른다.
+- id: ch10-i04
+  rev: 1
+  placement: inline
+  section: 10-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: fork_demo.py에서 자식 분기의 `x += 1`을 `x = 99`로 바꿨다. 다른 줄은 그대로다. 부모가 찍는 x는?
+  choices:
+  - '10'
+  - '11'
+  - '99'
+  - 실행마다 다르다
+  answer: 0
+  explanation: 'fork 뒤 부모와 자식은 메모리를 따로 가진다. 자식이 바꾼 값은 부모의 x에 보이지 않으므로 부모는 10을 찍는다.
+
+    오답 해설: 11은 원래 코드에서 자식이 찍는 값이다. 99는 자식의 x다. 부모는 waitpid 뒤에 자기 x를 찍으므로 실행마다 달라지지 않는다.
+
+    '
+  source:
+    quote: The child process and the parent process run in separate memory spaces.
+- id: ch10-i05
+  rev: 1
+  placement: inline
+  section: 10-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: '`python3.12 buffer_demo.py | cat`에서 print가 한 번 실행됐는데 줄이 두 번 나온 까닭은?'
+  choices:
+  - fork가 print 문을 한 번 더 실행해서
+  - 파이프가 같은 바이트를 두 번 전달해서
+  - fork가 아직 내보내지 않은 출력 버퍼까지 복제해서
+  - cat이 받은 줄을 두 번 찍어서
+  answer: 2
+  explanation: '출력이 파이프로 갈 때 Python은 글자를 버퍼에 모아 둔다. fork는 그 버퍼까지 복제하므로 부모와 자식이 끝나면서 각각 내보낸다.
+
+    오답 해설: 자식은 fork가 돌아온 자리부터 실행하므로 앞의 print를 다시 실행하지 않는다. cat과 파이프는 받은 바이트를 그대로 넘길 뿐이다. -u로 실행하면 한 번만 나오는 것도 원인이 버퍼라는 증거다.
+
+    '
+  source:
+    quote: '`fork`는 아직 내보내지 않은 이 버퍼까지 복제한다.'
+- id: ch10-i06
+  rev: 1
+  placement: inline
+  section: 10-5
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: 부모가 살아 있는 동안 끝난 자식은, 부모가 wait로 종료 정보를 거둬 가기 전까지 좀비 상태로 남는다.
+  answer: true
+  explanation: '운영체제는 부모가 종료 코드를 읽을 때까지 자식의 PID와 종료 정보를 남겨 둔다. zombie_demo.py에서도 wait 전에는 Z (zombie)였고 wait 뒤에 /proc에서 사라졌다.
+
+    오답 해설: "거짓"을 고르면 자식이 끝나는 순간 모든 기록이 사라진다고 본 것이다.
+
+    '
+  source:
+    quote: A child that terminates, but has not been waited for becomes a "zombie".
+- id: ch10-i07
+  rev: 1
+  placement: inline
+  section: 10-6
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: exec_demo.py의 자식에서 `print("이 줄은 찍히지 않는다")`가 실행되지 않는 까닭은? execvp는 성공했다.
+  choices:
+  - 부모가 먼저 끝나 자식이 함께 끝나서
+  - 성공한 exec는 그 프로세스를 echo로 바꾸고 돌아오지 않아서
+  - echo가 자식의 출력을 가로채 지워서
+  - exec가 새 PID를 가진 다른 프로세스를 만들어서
+  answer: 1
+  explanation: 'exec는 지금 프로그램을 새 프로그램으로 바꾸므로 돌아갈 옛 Python 코드가 남지 않는다.
+
+    오답 해설: 부모는 waitpid로 자식을 기다린다. exec는 새 프로세스를 만들지 않고 PID도 그대로다. echo는 자기 인수를 찍을 뿐 다른 출력을 지우지 않는다.
+
+    '
+  source:
+    quote: 성공한 `exec`는 돌아오지 않는다.
+- id: ch10-i08
+  rev: 1
+  placement: inline
+  section: 10-7
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'import os
+
+    r, w = os.pipe()
+
+    os.write(w, b"abc")
+
+    os.close(w)
+
+    print(os.read(r, 2), os.read(r, 10), os.read(r, 10))
+
+    '
+  choices:
+  - b'ab' b'c' b'c'
+  - b'abc' b'' b''
+  - 오류가 난다
+  - b'ab' b'c' b''
+  answer: 3
+  explanation: '첫 read는 최대 2바이트라 b''ab''를, 둘째 read는 남은 b''c''를 읽는다. 쓰기 끝이 모두 닫혔고 버퍼가 비었으므로 셋째 read는 EOF인 b''''를 돌려준다.
+
+    오답 해설: "b''ab'' b''c'' b''c''"는 읽은 바이트가 버퍼에 남는다고 본 것이다. 읽은 바이트는 버퍼에서 빠진다. "b''abc'' b'''' b''''"는 첫 read가 요청한 2바이트보다 많이 읽는다고 본 것이다. "오류가 난다"는 쓰기 끝을 닫은 뒤의 read가 오류를 낸다고 본 것이다. 이때 read는 오류가 아니라 EOF를 돌려준다.
+
+    '
+  source:
+    quote: 두 번째 `read`는 빈 바이트열 `b''`를 돌려줬다.
+- id: ch10-i09
+  rev: 1
+  placement: inline
+  section: 10-7
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 부모가 Popen(stdin=PIPE)로 띄운 자식에게 숫자 세 줄을 쓰고 flush했다. p.stdin.close()는 부르지 않았다. 자식은 표준 입력을 끝까지 읽어 합을 찍는 프로그램인데 끝나지 않는다. 원인은?
+  choices:
+  - 쓰기 끝이 아직 열려 있어 자식이 EOF를 보지 못한다
+  - 자식이 SIGPIPE를 받아 멈췄다
+  - 부모가 읽는 끝을 닫아 자식이 읽지 못한다
+  - 세 줄이 파이프 용량 65,536바이트를 넘었다
+  answer: 0
+  explanation: '쓰기 끝을 가리키는 파일 디스크립터가 하나라도 열려 있으면 버퍼가 빈 뒤의 read는 데이터가 더 올 때까지 기다린다. 부모가 stdin을 닫아야 자식이 EOF를 보고 끝난다.
+
+    오답 해설: 세 줄은 몇 바이트뿐이라 용량을 넘지 않는다. SIGPIPE는 읽는 쪽이 없는 파이프에 쓸 때 쓰는 쪽이 받는다. 읽는 끝은 자식이 가지고 있다.
+
+    '
+  source:
+    quote: 쓰기 끝이 하나라도 열려 있고 버퍼가 비어 있으면 `read`는 데이터가 올 때까지 기다린다.
+- id: ch10-i10
+  rev: 1
+  placement: inline
+  section: 10-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: Linux에서 subprocess로 띄운 자식의 returncode가 -9였다. 무슨 뜻인가?
+  choices:
+  - 자식이 스스로 종료 코드 9를 골랐다
+  - 자식의 신호 처리기가 9번 실행됐다
+  - 자식이 신호 9(SIGKILL)로 끝났다
+  - 자식이 9초 동안 응답하지 않아 시간 초과가 났다
+  answer: 2
+  explanation: 'POSIX에서 음수 -N은 신호 N으로 끝났다는 뜻이고, signal(7) 표에서 9는 SIGKILL이다.
+
+    오답 해설: 스스로 고른 종료 코드는 양수로 보인다. returncode는 시간 초과나 처리기 실행 횟수를 나타내지 않는다.
+
+    '
+  source:
+    quote: '`subprocess` 문서는 음수 `-N`이 신호 `N`으로 끝났다는 뜻이며 POSIX에서만 그렇다고 적는다.'
+- id: ch10-e01
+  rev: 1
+  placement: end
+  section: 10-3
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 10-3절의 전이 규칙 일부로 만든 아래 코드의 출력은?
+  code: "T = {(\"준비\", \"배정\"): \"실행\", (\"실행\", \"타이머\"): \"준비\",\n     (\"실행\", \"입출력 요청\"): \"대기\", (\"대기\", \"입출력 완료\"): \"준비\"}\ns = \"준비\"\nfor e in [\"배정\", \"입출력 요청\", \"입출력 완료\", \"배정\", \"타이머\"]:\n    s = T[(s, e)]\nprint(s)\n"
+  choices:
+  - 실행
+  - 대기
+  - 오류가 난다
+  - 준비
+  answer: 3
+  explanation: '준비→실행→대기→준비→실행을 거치고, 마지막 타이머 사건으로 실행에서 준비로 돌아간다.
+
+    오답 해설: 실행은 타이머 직전의 상태다. 대기는 입출력 완료 전에만 머문다. 다섯 사건 모두 표에 있는 전이라 KeyError가 나지 않는다.
+
+    '
+  source:
+    quote: 여섯째 줄의 타이머는 [9장](/cs/ch09/)의 선점이다.
+- id: ch10-e02
+  rev: 1
+  placement: end
+  section: 10-3
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: "T = {(\"준비\", \"배정\"): \"실행\", (\"실행\", \"타이머\"): \"준비\",\n     (\"실행\", \"입출력 요청\"): \"대기\", (\"대기\", \"입출력 완료\"): \"준비\"}\ns = \"준비\"\nfor e in [\"배정\", \"입출력 요청\", \"배정\"]:\n    s = T[(s, e)]\nprint(s)\n"
+  choices:
+  - 준비
+  - 대기
+  - 오류가 난다
+  - 실행
+  answer: 2
+  explanation: '두 사건 뒤 상태는 대기다. 대기에서 배정하는 전이는 표에 없으므로 T[("대기", "배정")]에서 KeyError가 난다. 대기 중인 프로세스는 CPU를 받을 수 없다.
+
+    오답 해설: 실행이나 준비가 찍히려면 대기에서 배정 전이가 있어야 한다. 대기는 마지막 배정 전의 상태이고, 그 뒤 줄에서 오류가 나 print까지 가지 않는다.
+
+    '
+  source:
+    quote: 표에 없는 전이는 일어날 수 없다.
+- id: ch10-e03
+  rev: 1
+  placement: end
+  section: 10-2
+  objective: 1
+  type: blank
+  difficulty: 2
+  prompt: 타이머 인터럽트로 CPU를 빼앗을 때 커널이 그 프로세스의 레지스터 값을 적어 두는 프로세스별 기록을 영문 약자 세 글자로 쓰자.
+  answer:
+  - PCB
+  explanation: '프로세스 제어 블록(PCB)에는 PID, 상태, 멈춘 순간의 레지스터 값, 열린 파일 목록이 들어간다. 다시 실행할 때 그 값을 레지스터로 되돌리므로 프로세스는 멈췄다는 사실을 모른 채 이어 간다.
+
+    '
+  source:
+    quote: '[9장](/cs/ch09/)의 타이머 인터럽트로 CPU를 빼앗을 때 커널은 지금 레지스터 값을 PCB에 적어 둔다.'
+- id: ch10-e04
+  rev: 1
+  placement: end
+  section: 10-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: fork 뒤 자식과 부모가 각각 한 줄씩 찍는다. 부모는 waitpid를 부르지 않고 바로 찍는다. 두 줄의 순서로 맞는 설명은?
+  choices:
+  - 항상 자식 줄이 먼저 나온다
+  - 항상 부모 줄이 먼저 나온다
+  - 자식은 부모가 끝나기 전에는 찍을 수 없다
+  - 스케줄러가 정하므로 실행마다 달라질 수 있다
+  answer: 3
+  explanation: '부모와 자식은 별개의 프로세스라 누가 먼저 CPU를 받을지는 스케줄러가 정한다. fork_demo.py가 자식 줄을 늘 먼저 보인 것은 부모가 waitpid로 기다렸기 때문이다.
+
+    오답 해설: 기다림이 없으면 어느 쪽 순서도 보장되지 않는다. 자식은 부모와 상관없이 CPU를 받으면 바로 찍을 수 있다.
+
+    '
+  source:
+    quote: '`waitpid`가 없으면 두 프로세스 중 어느 쪽이 먼저 찍을지는 스케줄러가 정한다.'
+- id: ch10-e05
+  rev: 1
+  placement: end
+  section: 10-4
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: Linux의 fork는 호출되는 순간 부모의 메모리 내용 전체를 새 물리 메모리에 복사한다.
+  answer: false
+  explanation: 'Linux는 쓰기 시 복사를 쓴다. 처음에는 두 프로세스가 같은 물리 메모리를 읽고, 한쪽이 쓸 때 그 부분만 복사한다. 그래서 fork의 주된 비용은 페이지 표 복제다.
+
+    오답 해설: "참"을 고르면 메모리가 따로라는 성질과 복사 시점을 혼동한 것이다. 따로인 것은 쓴 뒤의 값이다.
+
+    '
+  source:
+    quote: 처음에는 두 프로세스가 같은 물리 메모리를 함께 읽고, 어느 한쪽이 쓰는 순간에 그 부분만 복사한다.
+- id: ch10-e06
+  rev: 1
+  placement: end
+  section: 10-6
+  objective: 2
+  type: mcq
+  difficulty: 3
+  prompt: 셸이 `wc a.txt > out.txt`를 실행한다. 표준 출력을 out.txt로 바꾸는 일은 언제 누가 하나?
+  choices:
+  - wait 뒤에 부모가 한다
+  - fork 뒤, exec 전에 자식이 한다
+  - exec 뒤에 wc가 스스로 한다
+  - fork 전에 셸 자신이 한다
+  answer: 1
+  explanation: 'fork와 exec 사이에 자식은 아직 셸의 코드를 실행한다. 이때 표준 출력을 닫고 파일을 열어 두면 exec로 바뀐 wc가 그 파일에 쓴다.
+
+    오답 해설: 셸 자신이 바꾸면 셸의 출력까지 파일로 간다. wc는 >를 모른다. wait 뒤에는 wc가 이미 끝났다.
+
+    '
+  source:
+    quote: 이 틈에 표준 출력을 닫고 파일을 열어 두면, `exec`로 바뀐 프로그램은 화면 대신 그 파일에 쓴다.
+- id: ch10-e07
+  rev: 1
+  placement: end
+  section: 10-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: 'import subprocess, sys
+
+    r = subprocess.run([sys.executable, "-c", "raise SystemExit(3)"])
+
+    print(r.returncode)
+
+    '
+  choices:
+  - 오류가 난다
+  - '0'
+  - '-3'
+  - '3'
+  answer: 3
+  explanation: 'run은 자식이 끝나기를 기다렸다가 결과를 돌려줄 뿐 실패 코드라고 예외를 내지 않는다. 자식이 3으로 끝났으므로 returncode는 3이다.
+
+    오답 해설: 0은 성공일 때다. 음수는 신호로 끝났을 때(POSIX)다. 종료 코드가 0이 아니어도 run은 기본으로 예외를 내지 않는다.
+
+    '
+  source:
+    quote: 자식이 `SystemExit(7)`로 끝났으므로 `returncode`는 7이다.
+- id: ch10-e08
+  rev: 1
+  placement: end
+  section: 10-7
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 쓰기 끝의 파일 디스크립터가 모두 닫히고 버퍼도 빈 파이프에서 `os.read(r, 100)`이 돌려주는 값을 Python 표기로 쓰자.
+  answer:
+  - b''
+  - b""
+  explanation: '쓰기 끝이 모두 닫히면 read는 EOF를 본다. Python의 os.read는 EOF를 빈 바이트열 b''''로 돌려준다.
+
+    '
+  source:
+    quote: pipe(7)은 쓰기 끝을 가리키는 파일 디스크립터가 **모두** 닫히면 `read`가 EOF를 본다고 적는다.
+- id: ch10-e09
+  rev: 1
+  placement: end
+  section: 10-8
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: Linux에서 SIGTERM 처리기를 달아 정리하고 끝나게 만든 서버를 Python `subprocess.Popen`으로 띄우고 `kill -9`를 보냈다. 서버는 어떻게 끝나고, 부모가 받는 `returncode`는 무엇인가?
+  choices:
+  - SIGTERM 처리기가 실행되어 파일을 닫은 뒤 returncode 0으로 끝난다
+  - 처리기가 실행되지 않고 바로 끝나며, returncode는 -9다
+  - SIGTERM 처리기가 실행되어 정리한 뒤 returncode -9로 끝난다
+  - SIGTERM 처리기가 있으므로 신호를 무시하고 계속 실행된다
+  answer: 1
+  explanation: '`kill -9`는 SIGKILL을 보낸다. SIGKILL은 잡거나 무시할 수 없어 처리기를 달 수 없으므로, 서버는 정리할 기회 없이 기본 동작으로 끝난다. 신호 9로 끝났으므로 POSIX에서 `returncode`는 -9다(10-8절 표의 음수 -N).
+
+    오답 해설: ''처리기가 실행되어 종료 코드 0''은 SIGTERM을 보냈을 때의 결과다. SIGTERM 처리기는 SIGKILL에 쓰이지 않는다. ''정리한 뒤 -9''는 처리기가 실행되었다고 본 점이 틀렸다. ''신호를 무시하고 계속 실행''은 SIGKILL이 무시할 수 없는 신호라는 점을 놓쳤다.
+
+    '
+  source:
+    quote: SIGKILL은 처리기를 달 수 없다.
+- id: ch10-e10
+  rev: 1
+  placement: end
+  section: 10-8
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: Linux에서 SIGTERM 처리기를 달고 그 안에서 sys.exit(0)으로 끝난 자식에게 terminate()를 보내면 returncode는 -15다.
+  answer: false
+  explanation: '처리기가 신호를 받아 실행됐고 자식은 sys.exit(0)으로 스스로 끝났으므로 returncode는 0이다. -15는 처리기 없이 SIGTERM의 기본 동작으로 끝났을 때 나온다.
+
+    오답 해설: "참"을 고르면 신호를 받은 사실과 신호로 끝난 사실을 같은 것으로 본 것이다.
+
+    '
+  source:
+    quote: 이번에는 종료 코드가 -15가 아니라 0이다.

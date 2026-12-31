@@ -1,0 +1,20 @@
+read_files: ["/home/user/blind2/netsec_ch11/quiz.yaml", "/home/user/blind2/netsec_ch11/원고.md"]
+answers:
+  - id: ch11-e01
+    answer: "다요소"
+    quote: "같은 지침은 같은 종류의 요소를 여럿 요구하는 것은 다요소 인증이 아니라고 적는다. OWASP 지침은 보안 질문을 아는 것에 넣는다. 비밀번호 다음에 보안 질문을 하나 더 묻는 것은 아는 것 둘이다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고의 예(비밀번호 + 보안 질문)와 결론을 그대로 옮기고 낱말 하나만 비웠다. '다중 인증', 'MFA', '다중 요소' 같은 표기를 인정할지 채점 기준이 필요하다."
+  - id: ch11-e03
+    answer: false
+    quote: "hashlib 문서에 따르면 `maxmem`이 메모리를 제한하고, OpenSSL 1.1.0의 기본값은 32 MiB다. 128 MiB가 필요한 설정이므로 한도를 올려야 한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch11-e02
+    answer: 1
+    quote: "작성 환경에서 0.05초쯤 걸렸다. 이 환경에서는 1초에 200만 번쯤 시도할 수 있다는 뜻이다."
+    confidence: 높음
+    flags: []
+    note: "100명 × 1,000만 = 10억 번 ÷ 200만 = 500초. 3번은 솔트가 표만 막고 무차별 대입은 막지 못한다는 원고(\"솔트는 표를 막고, 무차별 대입을 늦추는 일은 다음 절의 느린 해시가 맡는다.\")와 어긋난다."

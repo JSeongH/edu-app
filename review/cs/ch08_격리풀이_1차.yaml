@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/cs_ch08/quiz.yaml", "/home/user/blind/cs_ch08/원고.md"]
+answers:
+  - id: ch08-e04
+    answer: 0
+    quote: "Drepper의 글은 대부분의 캐시가 **최근에 가장 오래 쓰지 않은**(least recently used, LRU) 줄을 먼저 내보낸다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 \"5 ['B', 'A']\". 적중은 세 번째 A 하나뿐이다."
+  - id: ch08-e01
+    answer: false
+    quote: "**시간 지역성**(temporal locality)은 방금 쓴 데이터를 곧 다시 쓸 가능성이 높다는 것이다."
+    confidence: 높음
+    flags: []
+    note: "같은 변수를 되풀이해 읽는 것은 시간 지역성이다."
+  - id: ch08-i05
+    answer: 0
+    quote: "2-길에서는 a, b, c가 차례로 오며 늘 가장 오래된 줄을 밀어낸다. 다음에 필요한 줄이 바로 방금 밀려난 줄이라 모두 실패한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch08-e03
+    answer: 0
+    quote: "찾는 줄의 태그가 그 자리의 태그와 같으면 **적중**(hit)이고, 다르면 **실패**(miss)다. 실패하면 메모리에서 줄을 가져와 그 자리를 덮어쓴다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 2. 모든 주소가 집합 0에 들어가며 4(블록 0)와 두 번째 0만 적중한다."
+  - id: ch08-e08
+    answer: 0
+    quote: "나중 쓰기는 쓰기 횟수를 크게 줄이는 대신, 한동안 메모리의 값이 캐시보다 낡아 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch08-i02
+    answer: 0
+    quote: "둘 다 1024번 읽지만, 차례로 읽으면 줄 64개만 건드리고 줄 하나에서 16번을 읽는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch08-i01
+    answer: "16"
+    quote: "크기는 줄 크기 × 집합 수 × 길 수다."
+    confidence: 높음
+    flags: []
+    note: "2048K = 2,097,152바이트 ÷ 64 ÷ 2048 = 16. 원고 sample 출력의 '길=16'과도 같다."
+  - id: ch08-i04
+    answer: 0
+    quote: "줄 64바이트 × 집합 64개 = 4096바이트이므로, 4096바이트 떨어진 주소는 늘 같은 집합에 들어간다."
+    confidence: 높음
+    flags: []
+    note: "8192는 4096의 배수라 a[i]와 b[i]가 늘 같은 집합. 원고 코드로 pairwise(DirectMappedCache(), 0, 8192) 실행 결과 (0, 2048)."
+  - id: ch08-e07
+    answer: false
+    quote: "이 배율은 CPU, 캐시 크기, 컴파일 옵션에 따라 달라지므로 고정된 결론으로 쓰지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch08-e06
+    answer: 0
+    quote: "2차원 배열을 다룰 때는 안쪽 반복이 마지막 첨자를 바꾸게 쓴다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch08-e05
+    answer: "4096"
+    quote: "줄 64바이트 × 집합 64개 = 4096바이트이므로, 4096바이트 떨어진 주소는 늘 같은 집합에 들어간다."
+    confidence: 높음
+    flags: [복수 정답 가능]
+    note: "8192, 12288처럼 4096의 배수도 '그 배수이면 늘 같은 집합' 조건을 만족한다. 의도한 답은 가장 작은 값 4096으로 보인다. 문항에 '가장 작은'을 넣으면 하나로 정해진다."
+  - id: ch08-i08
+    answer: "128"
+    quote: "배열을 차례로 쓰면 즉시 쓰기는 `int` 하나마다 1024번, 나중 쓰기는 줄마다 한 번씩 64번이다."
+    confidence: 높음
+    flags: []
+    note: "8KiB ÷ 64바이트 = 128줄. 원고 WriteCache 코드로 실행해 flush() 결과 128 확인."
+  - id: ch08-e10
+    answer: 0
+    quote: "L1 데이터 캐시는 줄 64바이트 × 집합 64개 × 12길 = 49,152바이트, 곧 48K다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 식이 보기에 그대로 있다."
+  - id: ch08-e02
+    answer: 0
+    quote: "그래서 캐시는 바이트 하나가 아니라 이웃 바이트를 묶은 **캐시 줄**(cache line)을 한 번에 가져온다."
+    confidence: 높음
+    flags: []
+    note: "앞 문장 '**공간 지역성**(spatial locality)은 이웃한 메모리를 함께 쓸 가능성이 높다는 것이다.'가 이유다."
+  - id: ch08-e09
+    answer: "500"
+    quote: "**즉시 쓰기**(write-through)는 쓸 때마다 메모리에도 바로 쓴다."
+    confidence: 높음
+    flags: []
+    note: "원고 출력의 '같은 변수에 1000번 → through 1000'과 같은 규칙."
+  - id: ch08-i06
+    answer: "4096"
+    quote: "크기는 줄 크기 × 집합 수 × 길 수다."
+    confidence: 높음
+    flags: []
+    note: "64 × 16 × 4 = 4096."
+  - id: ch08-i03
+    answer: 0
+    quote: "줄 크기와 집합 수가 2의 거듭제곱이므로 [1장](/cs/ch01/)의 시프트와 마스크로 나눌 수 있다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I 실행 결과 (1, 17, 20). 오프셋 5비트, 인덱스 7비트."
+  - id: ch08-i07
+    answer: 0
+    quote: "한 열의 256개 원소는 256개의 서로 다른 줄에 있고, 그 줄들은 주소가 1024바이트 간격이라 64개 집합 중 4개에만 몰린다."
+    confidence: 높음
+    flags: []
+    note: ""

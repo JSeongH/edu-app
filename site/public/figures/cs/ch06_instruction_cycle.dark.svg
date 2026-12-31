@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">가상 CPU의 명령 주기: 페치, 디코드, 실행</title>
+  <desc id="desc">왼쪽은 메모리 256칸이다. 0번지부터 LOAD 100, ADD 101, STORE 102, HALT 0이 두 칸씩 들어 있고 100번지에 7, 101번지에 5가 있다. 102번지의 12는 프로그램이 끝난 뒤의 결과다. 오른쪽 CPU 안에는 PC, IR, 인수, 누산기 레지스터가 있고, 0번지 LOAD 100을 한 바퀴 돈 직후의 값이 적혀 있다. PC는 페치에서 0에서 2로 올랐고, IR은 2, 인수는 100, 누산기는 7이다. 1 페치는 PC가 가리키는 두 칸을 IR과 인수로 읽고 PC에 2를 더한다. 2 디코드는 IR의 연산 코드로 할 일을 고른다. 3 실행은 누산기나 메모리를 바꾸고, JMP와 JZ는 PC를 새 주소로 바꾼다. 세 단계가 HALT까지 고리처럼 되풀이된다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">명령 주기: PC가 가리키는 두 칸을 읽고, 고르고, 실행한다</text>
+
+    <rect x="24" y="56" width="200" height="324" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="80" font-size="14" font-weight="700">메모리 (256칸)</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="40" y="106" fill="#a0aec0">주소</text>
+      <text x="96" y="106" fill="#a0aec0">값</text>
+      <text x="150" y="106" fill="#a0aec0">뜻</text>
+      <rect x="36" y="114" width="176" height="26" rx="4" fill="#4a4220" stroke="#fc8181" stroke-width="2"/>
+      <text x="40" y="132">0,1</text><text x="96" y="132">2 100</text><text x="150" y="132">LOAD</text>
+      <text x="40" y="160">2,3</text><text x="96" y="160">4 101</text><text x="150" y="160">ADD</text>
+      <text x="40" y="186">4,5</text><text x="96" y="186">3 102</text><text x="150" y="186">STORE</text>
+      <text x="40" y="212">6,7</text><text x="96" y="212">0   0</text><text x="150" y="212">HALT</text>
+      <text x="40" y="240" fill="#a0aec0">…</text>
+      <rect x="36" y="252" width="176" height="76" rx="4" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+      <text x="40" y="272">100</text><text x="96" y="272">7</text><text x="150" y="272">데이터</text>
+      <text x="40" y="296">101</text><text x="96" y="296">5</text><text x="150" y="296">데이터</text>
+      <text x="40" y="320">102</text><text x="96" y="320">12</text><text x="150" y="320">끝난 뒤</text>
+    </g>
+    <text x="40" y="360" font-size="12" fill="#a0aec0">명령 하나 = [연산 코드, 피연산자]</text>
+
+    <rect x="260" y="56" width="396" height="324" rx="12" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="276" y="80" font-size="14" font-weight="700">CPU</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <rect x="276" y="94" width="84" height="40" rx="6" fill="#5a2626" stroke="#fc8181" stroke-width="2"/>
+      <text x="318" y="119" text-anchor="middle">PC 0→2</text>
+      <rect x="372" y="94" width="84" height="40" rx="6" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+      <text x="414" y="119" text-anchor="middle">IR 2</text>
+      <rect x="468" y="94" width="84" height="40" rx="6" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+      <text x="510" y="119" text-anchor="middle">인수 100</text>
+      <rect x="564" y="94" width="80" height="40" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+      <text x="604" y="119" text-anchor="middle">acc 7</text>
+    </g>
+    <text x="468" y="152" font-size="11" fill="#a0aec0">0번지 LOAD를 한 바퀴 돈 직후</text>
+
+    <rect x="300" y="168" width="150" height="56" rx="10" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="375" y="192" text-anchor="middle" font-size="14" font-weight="700">① 페치</text>
+    <text x="375" y="212" text-anchor="middle" font-size="12">두 칸 읽기, PC += 2</text>
+    <rect x="490" y="168" width="150" height="56" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="565" y="192" text-anchor="middle" font-size="14" font-weight="700">② 디코드</text>
+    <text x="565" y="212" text-anchor="middle" font-size="12">연산 코드로 할 일 고르기</text>
+    <rect x="395" y="282" width="150" height="56" rx="10" fill="#1c4532" stroke="#68d391" stroke-width="2"/>
+    <text x="470" y="306" text-anchor="middle" font-size="14" font-weight="700">③ 실행</text>
+    <text x="470" y="326" text-anchor="middle" font-size="12">acc·메모리·PC 바꾸기</text>
+
+    <path d="M450 196 H480" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M490 196 l-10 -6 v12 z" fill="#e2e8f0"/>
+    <path d="M565 224 L520 274" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M514 281 l3 -12 l8 8 z" fill="#e2e8f0"/>
+    <path d="M420 282 L380 234" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M374 226 l10 6 l-9 7 z" fill="#e2e8f0"/>
+    <text x="292" y="262" font-size="12" fill="#a0aec0">HALT까지 되풀이</text>
+
+    <path d="M224 127 H262 V196 H290" fill="none" stroke="#fc8181" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M300 196 l-10 -6 v12 z" fill="#fc8181"/>
+    <text x="292" y="154" font-size="11" fill="#fc8181">PC가 가리킨 두 칸</text>
+    <path d="M395 322 H288 V146" fill="none" stroke="#fc8181" stroke-width="2"/>
+    <path d="M288 136 l-6 10 h12 z" fill="#fc8181"/>
+    <text x="296" y="364" font-size="12" fill="#fc8181">JMP·JZ는 실행 단계에서 PC를 새 주소로 바꾼다</text>
+  </g>
+</svg>

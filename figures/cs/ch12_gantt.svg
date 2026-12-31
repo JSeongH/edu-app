@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">작업 넷을 네 스케줄러로 실행한 간트 차트</title>
+  <desc id="desc">작업 A(0초 도착, 6초), B(1초, 3초), C(2초, 1초), D(3초, 4초)를 네 방식으로 실행했다. 가로축은 0초에서 14초다. FCFS: A 0~6초, B 6~9초, C 9~10초, D 10~14초. 평균 반환 8.25초, 평균 응답 4.75초. SJF: A 0~6초, C 6~7초, B 7~10초, D 10~14초. 평균 반환 7.75초, 평균 응답 4.25초. STCF: A 0~1초, B 1~2초, C 2~3초, B 3~5초, D 5~9초, A 9~14초. 평균 반환 6.25초, 평균 응답 0.50초. RR q=2: A 0~2초, B 2~4초, C 4~5초, A 5~7초, D 7~9초, B 9~10초, A 10~12초, D 12~14초. 평균 반환 8.75초, 평균 응답 1.75초.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">같은 작업 넷, 스케줄러 넷</text>
+    <text x="24" y="60" font-size="13" fill="#718096">A: 0초 도착·6초  B: 1초·3초  C: 2초·1초  D: 3초·4초</text>
+    <text x="534" y="92" font-size="12" fill="#718096">평균 반환 · 응답</text>
+    <text x="24" y="129" font-size="14" font-weight="700">FCFS</text>
+    <rect x="96" y="104" width="180" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="111" y="128" text-anchor="middle" font-size="13">A</text>
+    <text x="141" y="128" text-anchor="middle" font-size="13">A</text>
+    <text x="171" y="128" text-anchor="middle" font-size="13">A</text>
+    <text x="201" y="128" text-anchor="middle" font-size="13">A</text>
+    <text x="231" y="128" text-anchor="middle" font-size="13">A</text>
+    <text x="261" y="128" text-anchor="middle" font-size="13">A</text>
+    <rect x="276" y="104" width="90" height="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="291" y="128" text-anchor="middle" font-size="13">B</text>
+    <text x="321" y="128" text-anchor="middle" font-size="13">B</text>
+    <text x="351" y="128" text-anchor="middle" font-size="13">B</text>
+    <rect x="366" y="104" width="30" height="36" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="381" y="128" text-anchor="middle" font-size="13">C</text>
+    <rect x="396" y="104" width="120" height="36" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="411" y="128" text-anchor="middle" font-size="13">D</text>
+    <text x="441" y="128" text-anchor="middle" font-size="13">D</text>
+    <text x="471" y="128" text-anchor="middle" font-size="13">D</text>
+    <text x="501" y="128" text-anchor="middle" font-size="13">D</text>
+    <text x="534" y="128" font-size="14">8.25 · 4.75</text>
+    <text x="24" y="181" font-size="14" font-weight="700">SJF</text>
+    <rect x="96" y="156" width="180" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="111" y="180" text-anchor="middle" font-size="13">A</text>
+    <text x="141" y="180" text-anchor="middle" font-size="13">A</text>
+    <text x="171" y="180" text-anchor="middle" font-size="13">A</text>
+    <text x="201" y="180" text-anchor="middle" font-size="13">A</text>
+    <text x="231" y="180" text-anchor="middle" font-size="13">A</text>
+    <text x="261" y="180" text-anchor="middle" font-size="13">A</text>
+    <rect x="276" y="156" width="30" height="36" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="291" y="180" text-anchor="middle" font-size="13">C</text>
+    <rect x="306" y="156" width="90" height="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="321" y="180" text-anchor="middle" font-size="13">B</text>
+    <text x="351" y="180" text-anchor="middle" font-size="13">B</text>
+    <text x="381" y="180" text-anchor="middle" font-size="13">B</text>
+    <rect x="396" y="156" width="120" height="36" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="411" y="180" text-anchor="middle" font-size="13">D</text>
+    <text x="441" y="180" text-anchor="middle" font-size="13">D</text>
+    <text x="471" y="180" text-anchor="middle" font-size="13">D</text>
+    <text x="501" y="180" text-anchor="middle" font-size="13">D</text>
+    <text x="534" y="180" font-size="14">7.75 · 4.25</text>
+    <text x="24" y="233" font-size="14" font-weight="700">STCF</text>
+    <rect x="96" y="208" width="30" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="111" y="232" text-anchor="middle" font-size="13">A</text>
+    <rect x="126" y="208" width="30" height="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="141" y="232" text-anchor="middle" font-size="13">B</text>
+    <rect x="156" y="208" width="30" height="36" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="171" y="232" text-anchor="middle" font-size="13">C</text>
+    <rect x="186" y="208" width="60" height="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="201" y="232" text-anchor="middle" font-size="13">B</text>
+    <text x="231" y="232" text-anchor="middle" font-size="13">B</text>
+    <rect x="246" y="208" width="120" height="36" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="261" y="232" text-anchor="middle" font-size="13">D</text>
+    <text x="291" y="232" text-anchor="middle" font-size="13">D</text>
+    <text x="321" y="232" text-anchor="middle" font-size="13">D</text>
+    <text x="351" y="232" text-anchor="middle" font-size="13">D</text>
+    <rect x="366" y="208" width="150" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="381" y="232" text-anchor="middle" font-size="13">A</text>
+    <text x="411" y="232" text-anchor="middle" font-size="13">A</text>
+    <text x="441" y="232" text-anchor="middle" font-size="13">A</text>
+    <text x="471" y="232" text-anchor="middle" font-size="13">A</text>
+    <text x="501" y="232" text-anchor="middle" font-size="13">A</text>
+    <text x="534" y="232" font-size="14">6.25 · 0.50</text>
+    <text x="24" y="285" font-size="14" font-weight="700">RR q=2</text>
+    <rect x="96" y="260" width="60" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="111" y="284" text-anchor="middle" font-size="13">A</text>
+    <text x="141" y="284" text-anchor="middle" font-size="13">A</text>
+    <rect x="156" y="260" width="60" height="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="171" y="284" text-anchor="middle" font-size="13">B</text>
+    <text x="201" y="284" text-anchor="middle" font-size="13">B</text>
+    <rect x="216" y="260" width="30" height="36" fill="#fefcbf" stroke="#718096" stroke-width="1.5"/>
+    <text x="231" y="284" text-anchor="middle" font-size="13">C</text>
+    <rect x="246" y="260" width="60" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="261" y="284" text-anchor="middle" font-size="13">A</text>
+    <text x="291" y="284" text-anchor="middle" font-size="13">A</text>
+    <rect x="306" y="260" width="60" height="36" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="321" y="284" text-anchor="middle" font-size="13">D</text>
+    <text x="351" y="284" text-anchor="middle" font-size="13">D</text>
+    <rect x="366" y="260" width="30" height="36" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="381" y="284" text-anchor="middle" font-size="13">B</text>
+    <rect x="396" y="260" width="60" height="36" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="411" y="284" text-anchor="middle" font-size="13">A</text>
+    <text x="441" y="284" text-anchor="middle" font-size="13">A</text>
+    <rect x="456" y="260" width="60" height="36" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="471" y="284" text-anchor="middle" font-size="13">D</text>
+    <text x="501" y="284" text-anchor="middle" font-size="13">D</text>
+    <text x="534" y="284" font-size="14">8.75 · 1.75</text>
+    <path d="M96 316 H516" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M96 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="96" y="338" text-anchor="middle" font-size="12" fill="#718096">0</text>
+    <path d="M126 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M156 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="156" y="338" text-anchor="middle" font-size="12" fill="#718096">2</text>
+    <path d="M186 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M216 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="216" y="338" text-anchor="middle" font-size="12" fill="#718096">4</text>
+    <path d="M246 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M276 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="276" y="338" text-anchor="middle" font-size="12" fill="#718096">6</text>
+    <path d="M306 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M336 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="336" y="338" text-anchor="middle" font-size="12" fill="#718096">8</text>
+    <path d="M366 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M396 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="396" y="338" text-anchor="middle" font-size="12" fill="#718096">10</text>
+    <path d="M426 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M456 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="456" y="338" text-anchor="middle" font-size="12" fill="#718096">12</text>
+    <path d="M486 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <path d="M516 316 V322" fill="none" stroke="#718096" stroke-width="1"/>
+    <text x="516" y="338" text-anchor="middle" font-size="12" fill="#718096">14</text>
+    <text x="306" y="358" text-anchor="middle" font-size="12" fill="#718096">시간(초)</text>
+  </g>
+</svg>

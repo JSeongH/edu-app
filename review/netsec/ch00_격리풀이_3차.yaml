@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind3/netsec_ch00/quiz.yaml
+- /home/user/blind3/netsec_ch00/원고.md
+answers:
+- id: ch00-e08
+  answer: 3
+  quote: '`10.77.0.1:18001`로 온 연결은 받을 소켓이 없어 거절된다.'
+  confidence: 높음
+  flags: []
+  note: 보기 0은 "internal 망이어도 **게이트웨이에는 닿는다.**"와 같은 실험의 18000번 성공으로 배제된다. 정답 보기만 이유를 길게 적어 다소 눈에 띄지만 다른 보기도 원고로 각각 배제되므로 표시하지 않았다.

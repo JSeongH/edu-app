@@ -1,0 +1,114 @@
+read_files:
+- /home/user/blind/cs_ch23/quiz.yaml
+- /home/user/blind/cs_ch23/원고.md
+answers:
+- id: ch23-e05
+  answer: '4'
+  quote: 읽기 집합과 쓰기 집합의 크기 합이 전체보다 크면 비둘기집 원리로 반드시 겹치기 때문이다.
+  confidence: 높음
+  flags: []
+  note: 2 + W > 5에서 W ≥ 4.
+- id: ch23-i03
+  answer: '27'
+  quote: 각자의 시계로 적으면 받은 시각(7)이 보낸 시각(10)보다 앞선다.
+  confidence: 높음
+  flags: []
+  note: 실제 도착 시각 20 + 4 = 24에 B의 어긋남 +3을 더해 27. 원고 계산식 recv_stamp = real_send + delay + offset["B"]와 같은 방식.
+- id: ch23-e06
+  answer: false
+  quote: 이 일관성은 21장 ACID의 일관성(제약을 지킨다)과 뜻이 다르다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 원고 문장을 거의 그대로 부정한 OX라 이해보다 기억을 묻는다.
+- id: ch23-i05
+  answer: 2
+  quote: 어떤 쓰기 집합과 어떤 읽기 집합을 골라도 겹친다면 읽기는 늘 최신 쓰기를 하나 이상 본다.
+  confidence: 높음
+  flags: []
+  note: R + 3 > 5에서 R ≥ 3.
+- id: ch23-e10
+  answer: 0
+  quote: 원인인 보내기가 결과인 받기보다 늦은 것처럼 기록된다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch23-i02
+  answer: 0
+  quote: 보낸 순서는 받는 쪽에서 보장되지 않는다.
+  confidence: 높음
+  flags:
+  - 조건 부족
+  note: 시드 5의 지연은 원고에 없어 실행해야만 알 수 있다. python3.12 -I 실행 결과 yzx. 손 계산으로는 풀 수 없어 '조건 부족'에 가깝지만, 원고가 시드 고정 재현을 설명하므로 실행 확인 문항으로 보았다.
+- id: ch23-e04
+  answer: 0
+  quote: 첫 줄은 a → b이면 언제나 L(a) < L(b)라는 뜻이다.
+  confidence: 높음
+  flags: []
+  note: y → x라면 L(y) < L(x)여야 하는데 5 > 2이므로 y → x는 아니다(대우). x → y는 원고의 a3·c4 예처럼 확실하지 않다.
+- id: ch23-i04
+  answer: 2
+  quote: 여기서는 그 값을 `max(지금, 붙은 값) + 1`로 정한다.
+  confidence: 높음
+  flags: []
+  note: max(5, 9) + 1 = 10.
+- id: ch23-e08
+  answer: 0
+  quote: 4대는 3대와 같이 1대만 견딘다.
+  confidence: 높음
+  flags: []
+  note: 5대는 2대를 견딘다(원고 출력 '5 과반수 3 겹침 True 견디는 고장 2').
+- id: ch23-e09
+  answer: 0
+  quote: 앞 목록(모든 조합 확인)과 뒤 목록(R + W > N)이 칸마다 같다.
+  confidence: 높음
+  flags: []
+  note: 2 + 2 = 4는 4보다 크지 않아 False, 2 + 3 = 5 > 4라 True. python3.12 실행 결과 'False True'.
+- id: ch23-e01
+  answer: false
+  quote: 하지만 상대 컴퓨터가 죽었는지 느린지는 TCP도 알려 주지 못한다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch23-i07
+  answer: '3'
+  quote: 과반수가 살아 있어야 결정할 수 있으므로 견디는 고장 수는 n − 과반수다.
+  confidence: 높음
+  flags: []
+  note: 과반수 7 // 2 + 1 = 4, 7 − 4 = 3.
+- id: ch23-i06
+  answer: 0
+  quote: 다수결 정책은 과반수(2개 이상)가 있는 왼쪽 무리의 쓰기만 받고 오른쪽은 거부한다.
+  confidence: 높음
+  flags: []
+  note: N = 5의 과반수는 3이므로 {2, 3, 4}만 받는다.
+- id: ch23-e02
+  answer: 0
+  quote: 같은 시각에 도착하면 먼저 보낸 메시지를 먼저 꺼낸다.
+  confidence: 높음
+  flags: []
+  note: a-2는 seq 1, b-1은 seq 2라 튜플 비교에서 a-2가 먼저다.
+- id: ch23-i08
+  answer: true
+  quote: 서버는 이미 처리한 번호가 다시 오면 처리하지 않고 저장해 둔 답을 돌려준다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch23-e03
+  answer: 0
+  quote: 프로세스는 사건마다 시계를 1 늘린다.
+  confidence: 높음
+  flags: []
+  note: p2 = 2로 m을 보내고, q4 = max(3, 2) + 1 = 4, q5 = 5. python3.12 실행 결과 '4 5'.
+- id: ch23-e07
+  answer: 0
+  quote: 쓰기는 늘 되지만 같은 버전 2에 값이 두 개 생겼다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch23-i01
+  answer: 0
+  quote: 그래서 시간 초과 뒤에 그냥 다시 보내면 "답장 분실"과 "서버 느림"에서 주문이 두 번 생긴다.
+  confidence: 높음
+  flags: []
+  note: ''

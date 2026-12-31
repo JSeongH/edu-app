@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/cs_ch16/quiz.yaml", "/home/user/blind/cs_ch16/원고.md"]
+answers:
+  - id: ch16-e06
+    answer: 0
+    quote: "순차 일관성에서는 어느 쪽이든 먼저 실행된 저장이 있으므로 `r0`와 `r1`이 둘 다 0일 수 없다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-i05
+    answer: 0
+    quote: "주소를 줄 크기로 나눈 몫이 같은지 본다"
+    confidence: 높음
+    flags: []
+    note: "120//64 = 1, 136//64 = 2. 실행 결과 'False 1 2'."
+  - id: ch16-i06
+    answer: 0
+    quote: "저장 버퍼가 있으면 `r0=0 r1=0`이 새로 나온다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-i08
+    answer: 0
+    quote: "`fence`는 자기 버퍼가 빌 때까지 다음 명령으로 넘어가지 못하게 하는 명령인데, 16-7절에서 쓴다."
+    confidence: 높음
+    flags: []
+    note: "코어 1이 y = 1을 버퍼에 둔 채 x를 먼저 읽고(0), 그 뒤 코어 0이 x를 비우고 y를 읽으면(0) 둘 다 0. 원고가 이 경우를 직접 보이지 않아 응용 문항이다. 원고의 all_outcomes에 코어 0에만 fence를 넣어 돌려 'r0=0 r1=0'이 남는 것을 확인했다(예측 문항 외 원고 코드 실행)."
+  - id: ch16-i04
+    answer: false
+    quote: "E에서 쓰면 버스 메시지 없이 M이 되고, S에서 쓰려면 다른 사본을 무효화해야 한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e01
+    answer: false
+    quote: "즉시 쓰기에서는 메모리까지 1이 되지만 C1은 여전히 자기 캐시의 0을 읽는다."
+    confidence: 높음
+    flags: []
+    note: "ch16-i01과 같은 내용을 OX로 다시 묻는다. 두 문항이 겹친다."
+  - id: ch16-e03
+    answer: 0
+    quote: "I에서 읽으면 다른 캐시에 사본이 없을 때 E, 있을 때 S가 된다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 \"('S', ['I', 'S', 'I'])\"."
+  - id: ch16-i02
+    answer: 1
+    quote: "M을 UniqueDirty, E를 UniqueClean에 대응시킨다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-i01
+    answer: 0
+    quote: "즉시 쓰기에서는 메모리까지 1이 되지만 C1은 여전히 자기 캐시의 0을 읽는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-i03
+    answer: 0
+    quote: "이제 C0이 읽으면 C1이 M이던 값을 메모리에 되쓰고 둘 다 S가 된다."
+    confidence: 높음
+    flags: []
+    note: "C0 read(BusRd, E) → C0 write(버스 없이 M) → C1 read(BusRd, C0 되쓰기, 둘 다 S). 버스 2번. 원고 MESI 클래스로 돌려 'S S 2' 확인."
+  - id: ch16-e02
+    answer: 0
+    quote: "| S | Shared(공유) | 있을 수 있다 | 같다 | 바로 | 다른 사본을 무효화한 뒤 M으로 |"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e04
+    answer: "19"
+    quote: "같은 줄에 놓이면 쓰기 200번이 모두 버스를 쓰고 무효화가 199번 생긴다."
+    confidence: 높음
+    flags: []
+    note: "쓰기 20번 중 첫 쓰기만 무효화할 사본이 없다. 원고 count_traffic으로 돌려 (20, 19) 확인."
+  - id: ch16-e09
+    answer: "M"
+    quote: "M 상태의 줄을 다른 코어가 요청하면 그 코어는 메모리에 되쓴다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch16-e05
+    answer: 0
+    quote: "해결은 자주 쓰는 변수를 코어마다 다른 줄에 두는 것이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e07
+    answer: 0
+    quote: "읽기는 자기 버퍼에 같은 주소가 있으면 그 값을, 없으면 메모리를 읽는다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '3 2 0'."
+  - id: ch16-e10
+    answer: 0
+    quote: "x86-TSO 논문은 이 시험에서 두 레지스터가 모두 0인 결과가 x86에서 허용된다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "보기 1(저장끼리 순서 바뀜)은 원고가 Intel 목차 제목으로만 다룬 내용과 반대이고, 원고는 그 본문을 '읽지 못했다'고 밝힌다. 정답은 하나로 정해진다."
+  - id: ch16-i07
+    answer: true
+    quote: "선입선출 버퍼에서는 `x = 1`이 `y = 1`보다 먼저 메모리에 반영되므로 `r0=1 r1=0`이 나오지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e08
+    answer: true
+    quote: "`r0=0 r1=0`이 사라지고 순차 일관성과 같은 세 결과만 남았다."
+    confidence: 높음
+    flags: []
+    note: ""

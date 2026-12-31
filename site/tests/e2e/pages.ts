@@ -14,6 +14,8 @@ export const terminalGitChapters = built('terminal-git');
 export const claudeChapters = built('claude');
 export const linuxChapters = built('linux');
 export const dockerChapters = built('docker');
+export const netsecChapters = built('netsec');
+export const csChapters = built('cs');
 export const publicStudyPaths = builtSubjects.flatMap((subject) => [
 	`/${subject}/`,
 	...fs.readdirSync(path.resolve('dist', subject)).filter((ch) => /^ch\d\d$/.test(ch)).map((ch) => `/${subject}/${ch}/`),

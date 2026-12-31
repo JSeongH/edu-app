@@ -1,0 +1,20 @@
+read_files: ["/home/user/blind2/cs_ch11/quiz.yaml", "/home/user/blind2/cs_ch11/원고.md"]
+answers:
+  - id: ch11-e05
+    answer: "임계 구역"
+    quote: "공유 변수를 읽고 고치는 코드 조각을 **임계 구역**(critical section)이라고 한다."
+    confidence: 높음
+    flags: []
+    note: "'한 번에 한 스레드만 실행해야 하는'은 상호 배제의 설명이라 '상호 배제'로 답하는 학습자가 있을 수 있으나, 문항이 '코드 조각을 무엇이라고 하나'로 물어 답은 임계 구역 하나다."
+  - id: ch11-e09
+    answer: 3
+    quote: "GIL은 명령 하나하나를 지킬 뿐, 우리 counter의 읽기와 쓰기를 한 덩어리로 묶어 주지는 않는다."
+    confidence: 높음
+    flags: []
+    note: "함께 쓰는 근거: 'Python 3.12 FAQ는 Python이 스레드를 바이트코드 명령 사이에서만 바꾼다고 설명하고', '한 순간에 스레드 하나만 Python 코드를 실행한다고 적는다.'"
+  - id: ch11-e08
+    answer: 0
+    quote: "A가 락 1을 쥐고 락 2를 기다리는 동안 B가 락 2를 쥐고 락 1을 기다리면 둘 다 영원히 멈춘다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "정답 보기가 원고 문장과 거의 같다. 다만 '일어날 수 있는 일'로 물어 '늘 멈춘다'가 아님을 이해하는지 보는 장치는 있다."

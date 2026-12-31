@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/netsec_ch15/quiz.yaml
+- /home/user/blind4/netsec_ch15/원고.md
+answers:
+- id: ch15-e10
+  answer: 3
+  quote: 고정 창은 창의 경계에 몰린 요청을 놓친다.
+  confidence: 높음
+  flags: []
+  note: 0번 창 3개 중 2개 통과, 1번 창 4개 중 2개 통과 → True 4개. python3.12로 실행해 4 확인. 근거 문장은 함수 정의 바로 앞 문장(코드는 원고와 같다).

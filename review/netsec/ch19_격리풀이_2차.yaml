@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/netsec_ch19/quiz.yaml", "/home/user/blind2/netsec_ch19/원고.md"]
+answers:
+  - id: ch19-e05
+    answer: 1
+    quote: "SQLite 문서에 따르면 `--`부터 줄 끝까지는 주석이므로, 원래 쿼리의 나머지 `%'`는 무시된다."
+    confidence: 높음
+    flags: []
+    note: "`--`가 없으면 쿼리 끝이 `… OR hidden=1%'`가 되어 짝 없는 작은따옴표가 남는다. 원고의 쿼리 꼴(`f\"SELECT name FROM items WHERE hidden = 0 AND name LIKE '%{q}%'\"`)로 python3.12 -I -c에서 sqlite3로 실행해 `OperationalError unrecognized token: \"'\"`을 확인했다(`--`가 있을 때는 3건). 원고는 오류 경우를 직접 보이지 않아, 주석이 '나머지 `%'`'를 없애 준다는 문장에서 거꾸로 추론해야 한다."
+  - id: ch19-e09
+    answer: 2
+    quote: "점검을 미리 알리지 않았다면 운영자는 이 경보를 공격으로 다뤄야 한다. 그래서 점검 규칙에 시점과 출발지 주소를 적어 두고 운영자와 나눈다."
+    confidence: 높음
+    flags: []
+    note: "점검 규칙에 없는 10.77.19.9는 알린 점검이 아니므로 공격으로 다룬다."
+  - id: ch19-i03
+    answer: 1
+    quote: "인터페이스 이름 대신 주소로 적은 이유는, 컨테이너가 두 망에 붙을 때 어느 쪽이 `eth0`이 될지 기대지 않으려는 것이다."
+    confidence: 높음
+    flags: []
+    note: "기본 거부 근거: \"방화벽은 9장의 기본 거부다.\" 이번 실행에서 eth0이 back이면 front에서 온 8443번은 어떤 accept에도 맞지 않는다. 3번(두 망 모두 열림)은 back 쪽 eth0으로 들어온 8443번만 열리므로 틀린다."
+  - id: ch19-i09
+    answer: 0
+    quote: "한쪽만 있으면, 예를 들어 설정 파일은 고쳤지만 sshd를 다시 시작하지 않은 경우를 놓칠 수 있다."
+    confidence: 중간
+    flags: []
+    note: "`sshd -T`는 설정 파일을 읽어 `passwordauthentication no`를 찍고, 돌고 있는 sshd는 `none` 요청에 password를 목록에 넣는다. 다만 원고가 `-T`를 '설정 파일을 검사하고, 실제로 적용되는 설정을 표준 출력에 찍은 뒤 끝난다'고 설명해, '실제로 적용되는 설정'을 '지금 돌고 있는 sshd의 설정'으로 읽는 학습자는 1번(둘 다 비밀번호를 받는다)을 고를 수 있다. 원고에 '-T는 돌고 있는 sshd가 아니라 지금 설정 파일을 읽은 결과다' 같은 한 줄이 있으면 갈림이 사라진다. 실행 확인은 하지 않았다(미검증)."

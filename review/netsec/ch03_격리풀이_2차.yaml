@@ -1,0 +1,50 @@
+read_files: ["/home/user/blind2/netsec_ch03/quiz.yaml", "/home/user/blind2/netsec_ch03/원고.md"]
+answers:
+  - id: ch03-i05
+    answer: 2
+    quote: "확인 응답 번호는 받은 마지막 바이트가 아니라 **다음에 받을 바이트의 번호**다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 `1 11 12`를 확인했다. 원고의 hello(6바이트) 예가 `1:7`, `ack 7`, `ack 8`인 것과 같은 규칙이다."
+  - id: ch03-e05
+    answer: 1
+    quote: "RFC 9293은 경로 밖의 공격자가 ISN을 짐작하거나 맞힐 수 있으면 보안 문제가 생긴다고 적는다. 번호를 맞힌 공격자는 남의 연결에 끼워 넣을 가짜 세그먼트를 만들 수 있기 때문이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch03-i02
+    answer: 1
+    quote: "서버가 `127.0.0.1`로 들었으므로 이 컴퓨터 자신만 접속할 수 있다([터미널과 Git 12장](/terminal-git/ch12/))."
+    confidence: 높음
+    flags: []
+    note: "LISTEN 상태 근거: \"상태 `LISTEN`이 연결을 기다리는 상태다. 상대 쪽 `0.0.0.0:*`은 아직 정해진 상대가 없다는 표시다.\" `-t`가 TCP라는 근거도 같은 절에 있다."
+  - id: ch03-e02
+    answer: 3
+    quote: "TCP와 UDP 헤더의 첫 두 칸이 출발지 포트와 목적지 포트이고, 각각 16비트라 0~65535다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch03-e11
+    answer: 2
+    quote: "`byte >> i & 1`은 i번째 비트만 꺼낸다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 `0xa`를 확인했다. SYN(비트 1)=2, PSH(비트 3)=8, 합 10."
+  - id: ch03-e06
+    answer: 1
+    quote: "RFC 9293은 먼저 끊은 쪽이 TIME-WAIT 상태에서 2 × MSL 동안 머물러야 한다고 정하고, MSL을 2분으로 잡는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch03-e09
+    answer: "SYN+RST"
+    quote: "NAMES = [\"FIN\", \"SYN\", \"RST\", \"PSH\", \"ACK\", \"URG\", \"ECE\", \"CWR\"]   # 낮은 비트부터"
+    confidence: 높음
+    flags: []
+    note: "0x06 = 00000110, 비트 1(SYN)과 비트 2(RST)."
+  - id: ch03-e01
+    answer: "10.77.3.3:40000"
+    quote: "`10.77.3.3.40000`은 주소 `10.77.3.3`의 포트 40000이다. tcpdump는 마지막 점 뒤에 포트를 붙인다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고가 같은 캡처 줄의 같은 주소를 바로 풀어 준다. 클라이언트가 어느 쪽인지만 판단하면 되고, 그것도 '클라이언트(`10.77.3.3:40000`)'로 그림 설명에 적혀 있다."

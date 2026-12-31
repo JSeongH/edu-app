@@ -1,0 +1,122 @@
+read_files: ["/home/user/blind/cs_ch13/quiz.yaml", "/home/user/blind/cs_ch13/원고.md"]
+answers:
+  - id: ch13-i01
+    answer: false
+    quote: "두 프로세스가 같은 가상 주소를 써도 표가 다르면 다른 물리 칸에 닿는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-i08
+    answer: true
+    quote: "OPT | 앞으로 가장 늦게 쓸 페이지. 미래를 알아야 하므로 비교 기준으로만 쓴다"
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "표의 OPT 설명을 거의 그대로 옮겼다."
+  - id: ch13-i02
+    answer: 0
+    quote: "프레임 번호 7을 4비트 왼쪽으로 밀어 112를 만들고, 오프셋 5를 붙여 117이 됐다."
+    confidence: 높음
+    flags: []
+    note: "45 = VPN 2, 오프셋 13, 프레임 5 → 80|13 = 93. python3.12 -I -c 실행 결과 '2 13 93'."
+  - id: ch13-i07
+    answer: 0
+    quote: "3을 들일 때 FIFO는 가장 먼저 들어온 0을 내보낸다. 그런데 0은 바로 다음에 쓰이므로 곧 부재가 다시 난다. LRU는 가장 오래 안 쓴 2를 내보내고"
+    confidence: 높음
+    flags: []
+    note: "FIFO: m m h m(1 내보냄) m = 4. LRU: m m h m(2 내보냄) h = 3."
+  - id: ch13-i10
+    answer: 0
+    quote: "`dict`에서 노드를 찾고, 노드의 `prev`와 `next` 포인터 몇 개만 바꾼다. 그래서 프레임 수와 상관없이 접근 하나에 드는 일이 일정하다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장을 거의 그대로 옮겼고 오답 보기가 약하다(특히 '캐시 크기를 3으로')."
+  - id: ch13-i06
+    answer: 0
+    quote: "열 순서는 한 열을 내려가는 동안 페이지 넷을 모두 지나가고, 칸이 2개뿐인 TLB는 다음 열에서 다시 필요한 변환을 이미 버렸다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장을 거의 그대로 옮겼다. '행 순서는 TLB를 거치지 않기 때문' 같은 오답은 쉽게 지워진다."
+  - id: ch13-e02
+    answer: "1048576"
+    quote: "32비트 주소에 4KiB 페이지라면 오프셋이 12비트, VPN이 20비트다."
+    confidence: 높음
+    flags: []
+    note: "원고 출력 '1048576 4 MiB'와 같다. 2**20."
+  - id: ch13-i09
+    answer: 0
+    quote: "프레임 N+1개의 메모리 내용이 늘 프레임 N개일 때의 내용을 포함한다는 성질이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch13-e10
+    answer: 0
+    quote: "디스크 읽기는 입출력이므로 그동안 프로세스는 [10장](/cs/ch10/)의 대기 상태에 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-e07
+    answer: 0
+    quote: "FIFO는 프레임 3개에서 부재 9번, 4개에서 10번이다. 메모리를 늘렸는데 더 나빠졌다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-i04
+    answer: 0
+    quote: "존재 비트만 꺼진 페이지는 프로그램 잘못이 아니므로 디스크에서 가져온 뒤 다시 실행한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-e05
+    answer: 0
+    quote: "| FIFO | 가장 먼저 들어온 페이지 |"
+    confidence: 높음
+    flags: []
+    note: "4를 들일 때 가장 먼저 들어온 1을 내보내 마지막 1이 부재. 실행 결과 'mmmhmm'."
+  - id: ch13-e06
+    answer: "첫 참조 부재"
+    quote: "OSTEP은 이것을 **첫 참조 부재**(compulsory miss)라고 부른다."
+    confidence: 높음
+    flags: []
+    note: "영문 compulsory miss도 허용할지 정답지에서 정해 둘 필요가 있다."
+  - id: ch13-e01
+    answer: 0
+    quote: "프레임 번호 7을 4비트 왼쪽으로 밀어 112를 만들고, 오프셋 5를 붙여 117이 됐다."
+    confidence: 높음
+    flags: []
+    note: "60 = VPN 3, 오프셋 12. 프레임 2 → 32+12 = 44. 원고 13-4절 PTE 예에서는 VPN 3이 유효하지 않은 페이지지만, 문항이 표를 따로 주므로 문제없다."
+  - id: ch13-e08
+    answer: 0
+    quote: "공식 문서에 따르면 `move_to_end`는 키를 맨 끝으로 옮기고, `popitem(last=False)`는 맨 앞 항목을 꺼낸다."
+    confidence: 높음
+    flags: []
+    note: "[1,2,3] → [2,3,1] → [3,1] → [3,1,4]. 실행 결과 '[3, 1, 4]'."
+  - id: ch13-e03
+    answer: 0
+    quote: "| 더티 비트(dirty) | 메모리에 올라온 뒤 내용이 바뀌었는가 | 내보낼 때 디스크에 다시 써야 하는지 정한다 |"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-i03
+    answer: "12"
+    quote: "32비트 주소에 4KiB 페이지라면 오프셋이 12비트, VPN이 20비트다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch13-i05
+    answer: 0
+    quote: "페이지마다 첫 원소에서만 실패하고, 같은 페이지의 나머지 원소는 적중한다."
+    confidence: 높음
+    flags: []
+    note: "VPN 0,0,0,0,1,1,0,0. 실행 결과 'mhhhmhhh'."
+  - id: ch13-e09
+    answer: true
+    quote: "[dsa 6-5절](/dsa/ch06/)의 더미 노드를 머리와 꼬리에 하나씩 두면 빈 리스트나 끝 노드를 따로 처리하지 않아도 된다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch13-e04
+    answer: true
+    quote: "다른 프로세스로 바꾸면 같은 VPN이 다른 프레임을 뜻한다. OSTEP은 두 가지 대책을 든다. 프로세스를 바꿀 때 TLB를 모두 비우거나, TLB 항목마다 어느 주소 공간의 변환인지 표시하는 ASID(address space identifier)를 두는 것이다."
+    confidence: 중간
+    flags: []
+    note: "'엉뚱한 물리 칸에 접근할 수 있다'는 원고가 직접 쓰지 않았지만 위 문장에서 바로 추론된다."

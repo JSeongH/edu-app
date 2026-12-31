@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/cs_ch00/quiz.yaml", "/home/user/blind2/cs_ch00/원고.md"]
+answers:
+  - id: ch00-e02
+    answer: true
+    quote: "위층으로 갈수록 아래층에서 만든 모형을 부품으로 쓴다."
+    confidence: 높음
+    flags: []
+    note: "0-2절 표에서 12장은 운영체제(9~15장, 22장), 7장은 CPU와 메모리(6~8장, 16장) 층이다. 운영체제 층이 CPU와 메모리 층 위에 있다."
+  - id: ch00-i02
+    answer: 2
+    quote: "4장의 가산기 모형은 전압과 전선 길이를 다루지 않는다. 0과 1이 게이트를 지나 어떤 값이 되는지만 계산한다. 그래서 모형의 결론에는 늘 범위가 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch00-e11
+    answer: "시드"
+    quote: "`random.Random(2026)`처럼 시작값(시드)을 정한 난수 생성기는 같은 수열을 다시 만든다."
+    confidence: 높음
+    flags: []
+    note: "같은 시드라도 Python 버전과 관계없이 random()만 보장된다는 문장도 원고에 있다. '시작값'(세 글자)이 아니라 두 글자로 '시드'."
+  - id: ch00-e03
+    answer: "추상화"
+    quote: "이렇게 아래층의 복잡한 사정을 감추고 위층에 간단한 사용법만 보여 주는 것을 **추상화**(abstraction)라고 한다."
+    confidence: 높음
+    flags: []
+    note: "영문 abstraction도 같은 뜻으로 채점할지 정해 두면 좋다."

@@ -1,0 +1,137 @@
+read_files:
+- /home/user/blind/netsec_ch12/quiz.yaml
+- /home/user/blind/netsec_ch12/원고.md
+answers:
+- id: ch12-e07
+  answer: false
+  quote: 같은 치트 시트는 알맞은 보호가 값이 쓰이는 자리에 따라 다르고, HTML 인코딩만으로는 JavaScript, CSS, URL 안의 값을 지키지 못한다고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-e06
+  answer: 3
+  quote: 다섯째 줄처럼 따옴표까지 바꾸면 입력 전체가 `value`의 값으로 남는다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 <a title="x&quot; id=&quot;y">.
+- id: ch12-e02
+  answer: 1
+  quote: 같은 입력이 이번에는 0행이다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 2 0.
+- id: ch12-i06
+  answer: 1
+  quote: 이어 붙인 문자열은 `;`를 경계로 명령 두 개(`wc -l report.txt`와 `id`)가 된다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 ['wc', '-l', 'todo.txt', ';', 'cat', 'x'].
+- id: ch12-e01
+  answer: '''It''''s'''
+  quote: SQLite 문서는 문자열 상수를 작은따옴표로 감싸 만들고, 문자열 안의 작은따옴표는 작은따옴표 두 개를 잇달아 써서 나타낸다고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i01
+  answer: 1
+  quote: 값 안에 해석기에게 특별한 글자(작은따옴표, `;`, `<`)가 있으면 값이 문장의 구조를 바꾼다.
+  confidence: 높음
+  flags: []
+  note: '덧붙인 근거: "겉모습은 다르지만 원인은 하나라는 뜻이다."'
+- id: ch12-e05
+  answer: 1
+  quote: 셸을 거친 첫 명령은 두 명령을 실행했다. 인자 목록으로 실행한 둘째 명령은 `report.txt; id`라는 이름의 파일을 찾다가 없다고 했다.
+  confidence: 높음
+  flags: []
+  note: 원고의 실험은 subprocess가 아니라 sh -c와 docker compose exec로 같은 차이를 보였다. 문제에 작업 폴더(cwd)가 없지만 셸 쪽에서 wc가 성공하든 실패하든 id는 실행되므로 정답은 하나로 정해진다.
+- id: ch12-e04
+  answer: 0
+  quote: 질의를 f-문자열로 만들었는지, `?`와 튜플로 나눠 넘겼는지가 결과를 갈랐다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-e03
+  answer: false
+  quote: 같은 문서는 신뢰할 수 없는 값을 손으로 이스케이프해 질의를 만들지 말라고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i08
+  answer: 2
+  quote: 고친 판은 저장할 때가 아니라 HTML에 넣는 순간에 바꿨다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i09
+  answer: a&lt;b
+  quote: 고친 판은 `<`와 `>`를 `&lt;`와 `&gt;`로 바꿨다.
+  confidence: 높음
+  flags: []
+  note: python3.12로 html.escape('a<b') 결과 a&lt;b를 확인할 수 있다(코드 문항이 아니라 따로 실행하지 않았다).
+- id: ch12-e09
+  answer: 2
+  quote: 풀지 않고 `'`를 찾으면 `%27`로 적힌 시도를 모두 놓친다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i05
+  answer: 0
+  quote: 작은따옴표 하나에 500이 나는 서버는 입력을 질의에 이어 붙이고 있다는 강한 신호다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-e10
+  answer: true
+  quote: 그러나 마지막 줄의 정상 이름 `O'Brien`도 골랐다.
+  confidence: 높음
+  flags: []
+  note: O'Brien 줄은 원고가 가정해 더한 줄이다.
+- id: ch12-i02
+  answer: 3
+  quote: 그래서 `owner`가 무엇이든 3행이 모두 남는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i11
+  answer: false
+  quote: 메모와 댓글은 앱의 메모리에만 있으므로 컨테이너와 함께 사라진다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i10
+  answer: 3
+  quote: 접근 로그는 요청 줄만 기록하므로 POST 본문으로 들어온 저장형 XSS는 이 로그로 찾을 수 없다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i07
+  answer: 2
+  quote: OWASP 명령 삽입 방어 치트 시트는 첫째 방어로 운영체제 명령을 직접 부르지 않는 것을 들고, 언어의 내장 함수가 좋은 대안이라고 적는다.
+  confidence: 높음
+  flags: []
+  note: 보기 3은 원고의 "치트 시트는 인자를 목록으로 나누는 것도 인자 검사를 대신하지 않는다고 적는다."로 틀린다.
+- id: ch12-e08
+  answer: 0
+  quote: 요청에 담긴 입력이 같은 요청의 응답에 바로 되돌아오면 **반사형 XSS**(reflected XSS)다.
+  confidence: 중간
+  flags:
+  - 조건 부족
+  note: 문제가 검색어를 인코딩하지 않고 넣는다는 조건을 적지 않았다. '문제'가 있다고 했으므로 반사형 XSS로 읽지만, 인코딩 여부를 문제에 밝히는 편이 낫다.
+- id: ch12-i03
+  answer: 2
+  quote: 첫 줄은 제목이 아니라 문자열 `'title'`을 행마다 돌려줬다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-i04
+  answer: false
+  quote: SQL 오류가 나면 두 판 모두 사용자에게는 "서버 오류"만 보이고, 자세한 내용은 `log_message`로 서버 로그에 남긴다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch12-e11
+  answer: 1
+  quote: 많은 애플리케이션이 작은따옴표 같은 특수 문자를 정상 입력으로 받아야 하기 때문이다.
+  confidence: 높음
+  flags: []
+  note: ''

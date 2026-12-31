@@ -1,0 +1,16 @@
+read_files:
+- /home/user/blind4/netsec_ch09/quiz.yaml
+- /home/user/blind4/netsec_ch09/원고.md
+answers:
+- id: ch09-e07
+  answer: 3
+  quote: nft(8) 매뉴얼은 2장에서 본 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT의 특별한 형태로 설명하고, postrouting에서만 의미가 있다고 적는다.
+  confidence: 높음
+  flags: []
+  note: '그림 설명: ''들어온 패킷은 모두 prerouting 훅을 지난 뒤 경로 결정(routing)을 만난다.'' 경로 결정 전이라 나갈 인터페이스가 없다는 결론은 두 문장을 엮은 추론이며 원고가 그대로 쓰지는 않았다. 보기 0은 output 훅 설명.'
+- id: ch09-e11
+  answer: 1
+  quote: 그래서 80번 허용은 두 판에 함께 걸리지만, ping 허용은 IPv4에만 걸린다.
+  confidence: 높음
+  flags: []
+  note: 체인에 ICMP 허용 규칙이 아예 없으므로 IPv6 ping(new)은 정책 drop. tcp dport 22는 계열 비교가 없어 IPv4·IPv6 둘 다 허용, IPv4 응답은 established로 허용. 다만 이 체인에는 icmp 규칙이 없어 '번역의 차이'를 몰라도 풀리며(IPv4 ping도 버려짐), 원고는 IPv6 패킷 동작을 미검증이라 적었다.

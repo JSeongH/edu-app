@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/netsec_ch16/quiz.yaml", "/home/user/blind/netsec_ch16/원고.md"]
+answers:
+  - id: ch16-i01
+    answer: 1
+    quote: "tcpdump는 패킷 하나를 두 줄로 찍었다."
+    confidence: 높음
+    flags: []
+    note: "뒤 문장 '윗줄은 바깥 패킷으로, 실험망 주소 사이의 UDP 4789번이다. 아랫줄은 그 안에 실린 안쪽 내용이다.'"
+  - id: ch16-i02
+    answer: false
+    quote: "보인다. VXLAN은 패킷을 다른 곳으로 옮길 뿐 내용을 감추지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-i03
+    answer: 0
+    quote: "VXLAN의 계산값 1450은 커널이 정한 값과 같다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 '1350'(1400 - 50)."
+  - id: ch16-i04
+    answer: 1
+    quote: "서버 입장에서 이 연결은 자기 자신(`127.0.0.1`)에서 온 것이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-i05
+    answer: 1
+    quote: "암호화는 터널의 두 끝 사이에서만 유지된다. 터널 끝을 지난 구간은 다시 평문이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고의 두 문장을 이어 붙인 것이다."
+  - id: ch16-i06
+    answer: 1
+    quote: "같은 문서는 사용자에게 셸까지 막지 않으면 전달을 꺼도 보안이 나아지지 않는다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "다음 문장 '셸이 있으면 사용자가 자기 전달 프로그램을 설치할 수 있기 때문이다.'"
+  - id: ch16-i07
+    answer: 0
+    quote: "`AllowedIPs`는 그 상대에게서 받아들일 출발지 주소이자, 그 상대에게 보낼 목적지 주소의 목록이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 정의 문장을 거의 그대로 옮겼다."
+  - id: ch16-i08
+    answer: 1
+    quote: '"""table: (목적지 네트워크, 나갈 장치) 목록. 가장 긴 접두사가 이긴다(2장)."""'
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 'eth1 wg0'. 근거는 16-7절 route 함수의 독스트링."
+  - id: ch16-i09
+    answer: false
+    quote: "`www` 폴더는 내 PC에 남으므로 필요 없으면 지운다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e01
+    answer: 1
+    quote: "안쪽에서 보면 `vx0` 두 개가 같은 스위치에 붙은 것과 같아서, ARP 브로드캐스트도 터널을 지난다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e02
+    answer: "4789"
+    quote: "RFC 7348에 따르면 VXLAN은 이더넷 프레임을 UDP에 싣고, 8바이트 VXLAN 머리에 24비트 망 번호(VNI)를 담으며, UDP 목적지 포트로 4789를 쓴다."
+    confidence: 높음
+    flags: [원고 근거 없음]
+    note: "숫자 4789는 원고에 있으나, 문항의 'IANA가 배정한'이라는 사실은 원고에 없다(원고는 RFC 7348과 Docker 문서를 근거로 든다). 발문을 'RFC 7348이 정한'으로 바꾸면 원고와 맞는다. 암기형에 가깝다."
+  - id: ch16-e03
+    answer: 0
+    quote: "안쪽 MTU를 줄이지 않으면 1500바이트 안쪽 패킷이 1550바이트 바깥 패킷이 되어 링크 MTU를 넘는다."
+    confidence: 높음
+    flags: []
+    note: "뒤 문장 '바깥 패킷이 조각나거나, DF가 켜져 있으면 버려진다. 작은 패킷은 통하는데 큰 파일 전송만 멈추는 증상은 대개 이 문제다.'"
+  - id: ch16-e04
+    answer: true
+    quote: "ICMP 머리 8바이트와 IP 머리 20바이트를 더하면 1422는 정확히 1450바이트, 1423은 1451바이트다."
+    confidence: 높음
+    flags: []
+    note: "실패의 직접 원인에는 '-M do'(DF)도 있으나, 문항은 경계가 1422/1423인 이유를 묻고 있어 참으로 판단."
+  - id: ch16-e05
+    answer: 0
+    quote: "VXLAN이 IP 패킷을 싣는 것과 달리, 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮긴다."
+    confidence: 높음
+    flags: []
+    note: "16-6절 'SSH 포트 전달과 달리 VPN은 IP 패킷 전체를 옮기므로 프로그램마다 포트를 따로 전달할 필요가 없다.'도 근거. 참고(문항 밖): 원고는 16-2절에서 VXLAN이 '이더넷 프레임'을 싣는다고 하고 16-4절에서는 'IP 패킷을 싣는'다고 해 표현이 엇갈린다."
+  - id: ch16-e06
+    answer: 0
+    quote: "방화벽에는 22번 연결 하나만 보이기 때문이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장 그대로다."
+  - id: ch16-e07
+    answer: "AllowTcpForwarding no"
+    quote: "`sshd_config(5)` 문서에 따르면 `AllowTcpForwarding`의 기본값은 `yes`이고, `no`는 모든 TCP 전달을 막는다."
+    confidence: 중간
+    flags: [복수 정답 가능]
+    note: "원고는 같은 문단에서 '`DisableForwarding`은 X11, 에이전트, TCP 전달을 모두 끈다'고 적는다. 그래서 'DisableForwarding yes'도 '모든 TCP 전달을 막는 한 줄'이 된다. 발문에 'TCP 전달만 막는'이나 '16-5절 실험에서 쓴'을 넣으면 하나로 정해진다."
+  - id: ch16-e08
+    answer: 3
+    quote: "| 모드 | 전송 모드(위 계층 데이터 보호), 터널 모드(IP 패킷 전체 보호) | 터널 하나(IP 패킷 전체) |"
+    confidence: 높음
+    flags: []
+    note: "같은 표의 '| 보호 방식 | AH는 무결성과 출처 인증, ESP는 여기에 기밀성까지 | ...'와 함께 근거."
+  - id: ch16-e09
+    answer: 1
+    quote: "| 분할 터널링 | 업무와 상관없는 트래픽이 회사 회선을 쓰지 않는다 | 카페 와이파이의 다른 트래픽은 그대로 노출되고, 노트북이 두 망에 동시에 걸쳐 있다 |"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch16-e10
+    answer: 1
+    quote: "전체 터널에서는 VPN 서버 주소 `198.51.100.7`만 `/32` 경로로 `eth0`에 남기고 나머지는 모두 `wg0`으로 간다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 'wg0'."

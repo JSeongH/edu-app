@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360" role="img" aria-labelledby="title desc">
+  <title id="title">ping 요청 하나의 캡슐화: 56바이트 데이터가 98바이트 프레임이 되기까지</title>
+  <desc id="desc">네 줄의 막대가 위에서 아래로 쌓여 있다. 첫 줄은 응용의 데이터 56바이트다. 둘째 줄은 ICMP 헤더 8바이트가 앞에 붙은 ICMP 메시지 64바이트다. 셋째 줄은 IP 헤더 20바이트가 앞에 붙은 IP 패킷 84바이트다. 넷째 줄은 이더넷 헤더 14바이트(목적지 MAC 6, 출발지 MAC 6, 이더넷 타입 0x0800 2)가 앞에 붙은 이더넷 프레임 98바이트다. 왼쪽에는 응용, 인터넷 계층의 ICMP, 인터넷 계층의 IP, 링크 계층이 적혀 있다.</desc>
+  <rect width="680" height="360" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="18" font-weight="700">캡슐화: 아래층으로 갈수록 헤더가 하나씩 붙는다</text>
+
+    <text x="24" y="86" font-size="13" font-weight="700">응용</text>
+    <text x="24" y="102" font-size="11" fill="#718096">ping 데이터</text>
+    <rect x="368" y="68" width="200" height="40" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="468" y="93" text-anchor="middle" font-size="13">데이터 56</text>
+    <text x="656" y="93" text-anchor="end" font-size="13" font-weight="700">56</text>
+
+    <text x="24" y="146" font-size="13" font-weight="700">ICMP</text>
+    <text x="24" y="162" font-size="11" fill="#718096">인터넷 계층</text>
+    <rect x="320" y="128" width="48" height="40" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="344" y="153" text-anchor="middle" font-size="12">8</text>
+    <rect x="368" y="128" width="200" height="40" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="468" y="153" text-anchor="middle" font-size="13">데이터 56</text>
+    <text x="656" y="153" text-anchor="end" font-size="13" font-weight="700">64</text>
+
+    <text x="24" y="206" font-size="13" font-weight="700">IP</text>
+    <text x="24" y="222" font-size="11" fill="#718096">인터넷 계층</text>
+    <rect x="232" y="188" width="88" height="40" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="276" y="213" text-anchor="middle" font-size="12">IP 20</text>
+    <rect x="320" y="188" width="48" height="40" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="344" y="213" text-anchor="middle" font-size="12">8</text>
+    <rect x="368" y="188" width="200" height="40" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="468" y="213" text-anchor="middle" font-size="13">데이터 56</text>
+    <text x="656" y="213" text-anchor="end" font-size="13" font-weight="700">84</text>
+
+    <text x="24" y="266" font-size="13" font-weight="700">이더넷</text>
+    <text x="24" y="282" font-size="11" fill="#718096">링크 계층</text>
+    <rect x="116" y="248" width="116" height="40" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="174" y="273" text-anchor="middle" font-size="12">이더넷 14</text>
+    <rect x="232" y="248" width="88" height="40" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="276" y="273" text-anchor="middle" font-size="12">IP 20</text>
+    <rect x="320" y="248" width="48" height="40" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="344" y="273" text-anchor="middle" font-size="12">8</text>
+    <rect x="368" y="248" width="200" height="40" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="468" y="273" text-anchor="middle" font-size="13">데이터 56</text>
+    <text x="656" y="273" text-anchor="end" font-size="13" font-weight="700">98</text>
+    <text x="656" y="60" text-anchor="end" font-size="11" fill="#718096">바이트</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11">
+      <text x="116" y="312">목적지 MAC 6 · 출발지 MAC 6 · 타입 0x0800 2</text>
+    </g>
+    <path d="M174 290 V300" fill="none" stroke="#c53030" stroke-width="1.5"/>
+    <text x="24" y="340" font-size="12" fill="#718096">ping의 56(84)은 데이터와 IP 패킷, 응답 줄의 64는 ICMP, 캡처 -e의 length 98은 프레임 크기다.</text>
+  </g>
+</svg>

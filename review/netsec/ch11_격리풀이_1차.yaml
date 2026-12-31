@@ -1,0 +1,144 @@
+read_files:
+- /home/user/blind/netsec_ch11/quiz.yaml
+- /home/user/blind/netsec_ch11/원고.md
+answers:
+- id: ch11-i09
+  answer: 0
+  quote: 이 부분을 빼면 `admin`과 `test`의 실패를 놓친다.
+  confidence: 높음
+  flags: []
+  note: '실행 결과 {''10.77.11.4'': 1, ''10.77.11.3'': 1}.'
+- id: ch11-e06
+  answer: 0
+  quote: 이 실험의 실패 줄은 모두 `from IP port N ssh2`로 끝나므로 IP는 끝에서 넷째 칸이다.
+  confidence: 높음
+  flags: []
+  note: '실행 결과 {''10.77.11.3'': 3, ''10.77.11.4'': 1}. 원고: 이 줄은 연결이 아니라 시도마다 하나다.'
+- id: ch11-i12
+  answer: 0
+  quote: '`Failed password`로 세면 0이다. 시도는 그대로 있었는데 규칙이 하나도 잡지 못한다. 설정을 바꾸면 로그 문구가 바뀌고, 탐지 규칙도 함께 바꿔야 한다.'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i07
+  answer: 0
+  quote: root는 비밀번호로는 로그인하지 못하고 키로는 할 수 있다는 뜻이다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i01
+  answer: 0
+  quote: 그래서 키 로그인은 가진 것에 든다.
+  confidence: 높음
+  flags: []
+  note: 암호 문구를 걸지 않았으므로 아는 것은 더해지지 않는다.
+- id: ch11-i08
+  answer: false
+  quote: 계정이 있는지 없는지는 이 답만으로는 알 수 없다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i05
+  answer: 0
+  quote: 작업 계수를 함께 적어 두어야 나중에 계수를 올려도 옛 줄을 검증할 수 있다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i06
+  answer: 0
+  quote: NIST SP 800-63B는 사람이 출력을 옮겨 적는 방식(일회용 코드, 다른 경로로 받은 코드)은 그 출력이 지금 인증하는 세션에 묶이지 않으므로 피싱에 저항하지 않는다고 정한다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i11
+  answer: 0
+  quote: 클라이언트에는 `Permission denied`만 보이고, 까닭은 서버 로그에만 있다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i13
+  answer: 0
+  quote: '`without-password`는 root의 비밀번호 로그인을 막지만 키 로그인은 허락하므로 `no`와 다르다.'
+  confidence: 높음
+  flags: []
+  note: 실행 결과 ['permitrootlogin'].
+- id: ch11-e09
+  answer: 0
+  quote: 키 로그인이 되는 것을 확인했으니 비밀번호 로그인을 끈다. 순서가 중요하다.
+  confidence: 높음
+  flags: []
+  note: '뒤 근거: "파일을 고친 뒤에는 이렇게 `sshd -T`로 확인한다."'
+- id: ch11-i03
+  answer: false
+  quote: 솔트는 표를 막고, 무차별 대입을 늦추는 일은 다음 절의 느린 해시가 맡는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-e02
+  answer: 0
+  quote: 사용자 한 명의 솔트와 값을 들고, 후보 비밀번호를 하나씩 넣어 계산해 보는 것이다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 거의 그대로 옮겼다. ch11-i03과 같은 내용을 묻는다.
+- id: ch11-e04
+  answer: 0
+  quote: OWASP 지침은 해시 계산이 대체로 1초보다 짧아야 한다고 하고, 계수가 너무 높으면 로그인 요청만으로 CPU를 소진시키는 서비스 거부(→15장)가 가능하다고 경고한다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-e08
+  answer: StrictModes
+  quote: 이 검사를 켜는 것이 기본값 yes인 `StrictModes`다.
+  confidence: 높음
+  flags: []
+  note: 대소문자(strictmodes)를 허용할지 정해 둘 필요가 있다.
+- id: ch11-e05
+  answer: 0
+  quote: 공개 키 방식에서 클라이언트가 보내는 것은 세션 식별자를 포함한 데이터에 개인 키로 만든 서명이다.
+  confidence: 높음
+  flags: []
+  note: '앞 근거: "그러니 접속한 서버는 비밀번호 자체를 받는다."'
+- id: ch11-e01
+  answer: 다요소
+  quote: 같은 지침은 같은 종류의 요소를 여럿 요구하는 것은 다요소 인증이 아니라고 적는다.
+  confidence: 중간
+  flags:
+  - 복수 정답 가능
+  note: '''2요소'', ''이중'', ''다중 요소''처럼 같은 뜻의 다른 낱말도 빈칸에 들어갈 수 있다. 원고 용어 ''다요소''만 정답으로 할지 허용 답을 정해 둬야 한다.'
+- id: ch11-i02
+  answer: 0
+  quote: 표만 봐도 두 사람의 비밀번호가 같다는 것이 드러난다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-i04
+  answer: 0
+  quote: 검증은 저장한 줄에서 매개변수와 솔트를 꺼내 똑같이 다시 계산하고, 6장처럼 `==` 대신 `hmac.compare_digest`로 비교한다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 True False.
+- id: ch11-e07
+  answer: false
+  quote: 연결을 새로 맺으면 다시 시도할 수 있으므로, 연결을 넘나드는 반복은 이렇게 로그에서 세야 보인다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-e03
+  answer: false
+  quote: 작성 환경에서는 `maxmem`을 정확히 128 MiB(`2**27`)로 주어도 같은 오류가 났고, 그보다 조금 넉넉하게 주자 계산이 됐다.
+  confidence: 높음
+  flags: []
+  note: 작성 환경의 환경 의존 출력(pc)에 기댄 문항이다. 기본 maxmem 32 MiB < 128 MiB라는 이해로도 풀린다.
+- id: ch11-i10
+  answer: 0
+  quote: 계정별로 세면 어느 계정도 실패가 1번이라, 11-5절의 패스워드 스프레이 모양을 놓친다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch11-e10
+  answer: 0
+  quote: sshd_config(5)는 특별한 말이 없으면 키워드마다 처음 얻은 값을 쓴다고 적는다.
+  confidence: 높음
+  flags: []
+  note: '덧붙인 근거: "뒤에 적은 값이 앞의 값을 덮어쓰지 않는다."'

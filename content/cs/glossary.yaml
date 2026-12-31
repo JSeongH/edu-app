@@ -1,0 +1,1114 @@
+# cs 용어 사전. 장별 작성자 용어 파일을 합쳤다(같은 용어·영문은 앞 장 하나만 남김).
+- term: 추상화
+  english: abstraction
+  defined_in: ch00
+- term: 모형
+  english: model
+  defined_in: ch00
+- term: 비트
+  english: bit
+  defined_in: ch01
+- term: 바이트
+  english: byte
+  defined_in: ch01
+- term: 니블
+  english: nibble
+  defined_in: ch01
+- term: 자릿값
+  english: place value
+  defined_in: ch01
+- term: 기수
+  english: base
+  defined_in: ch01
+- term: 최상위 비트
+  english: most significant bit, MSB
+  defined_in: ch01
+- term: 최하위 비트
+  english: least significant bit, LSB
+  defined_in: ch01
+- term: 비트 연산
+  english: bitwise operation
+  defined_in: ch01
+- term: 시프트
+  english: shift
+  defined_in: ch01
+- term: 마스크
+  english: mask
+  defined_in: ch01
+- term: 비트 필드
+  english: bit field
+  defined_in: ch01
+- term: 연산자 우선순위
+  english: operator precedence
+  defined_in: ch01
+- term: 부호 없는 정수
+  english: unsigned integer
+  defined_in: ch02
+- term: 오버플로
+  english: overflow
+  defined_in: ch02
+- term: 자리올림
+  english: carry
+  defined_in: ch02
+- term: 2의 보수
+  english: two's complement
+  defined_in: ch02
+- term: 부호 비트
+  english: sign bit
+  defined_in: ch02
+- term: 정의되지 않은 동작
+  english: undefined behavior
+  defined_in: ch02
+- term: 구현 정의 동작
+  english: implementation-defined behavior
+  defined_in: ch02
+- term: 배정밀도
+  english: double precision
+  defined_in: ch02
+- term: 지수
+  english: exponent
+  defined_in: ch02
+- term: 가수
+  english: significand
+  defined_in: ch02
+- term: 바이어스
+  english: bias
+  defined_in: ch02
+- term: 부동소수점
+  english: floating point
+  defined_in: ch02
+- term: 숫자 아님 값
+  english: Not a Number
+  defined_in: ch02
+- term: 인코딩
+  english: encoding
+  defined_in: ch03
+- term: 디코딩
+  english: decoding
+  defined_in: ch03
+- term: 유니코드
+  english: Unicode
+  defined_in: ch03
+- term: 코드 포인트
+  english: code point
+  defined_in: ch03
+- term: 정규화
+  english: normalization
+  defined_in: ch03
+- term: 이어지는 바이트
+  english: continuation byte
+  defined_in: ch03
+- term: 바이트 순서
+  english: byte order
+  defined_in: ch03
+- term: 엔디언
+  english: endianness
+  defined_in: ch03
+- term: 빅 엔디언
+  english: big-endian
+  defined_in: ch03
+- term: 리틀 엔디언
+  english: little-endian
+  defined_in: ch03
+- term: 바이트 순서 표시
+  english: byte order mark, BOM
+  defined_in: ch03
+- term: 대체 문자
+  english: replacement character
+  defined_in: ch03
+- term: 불 대수
+  english: Boolean algebra
+  defined_in: ch04
+- term: 논리 게이트
+  english: logic gate
+  defined_in: ch04
+- term: 진리표
+  english: truth table
+  defined_in: ch04
+- term: 조합 회로
+  english: combinational circuit
+  defined_in: ch04
+- term: 드모르간 법칙
+  english: De Morgan's laws
+  defined_in: ch04
+- term: 최소항
+  english: minterm
+  defined_in: ch04
+- term: 곱의 합
+  english: sum of products
+  defined_in: ch04
+- term: 범용 게이트
+  english: universal gate
+  defined_in: ch04
+- term: 반가산기
+  english: half adder
+  defined_in: ch04
+- term: 전가산기
+  english: full adder
+  defined_in: ch04
+- term: 가산기
+  english: adder
+  defined_in: ch04
+- term: 리플 캐리 가산기
+  english: ripple-carry adder
+  defined_in: ch04
+- term: 멀티플렉서
+  english: multiplexer
+  defined_in: ch04
+- term: 디코더
+  english: decoder
+  defined_in: ch04
+- term: 다수결
+  english: majority
+  defined_in: ch04
+- term: 상태
+  english: state
+  defined_in: ch05
+- term: 순차 회로
+  english: sequential circuit
+  defined_in: ch05
+- term: 되먹임
+  english: feedback
+  defined_in: ch05
+- term: SR 래치
+  english: SR latch
+  defined_in: ch05
+- term: D 래치
+  english: D latch
+  defined_in: ch05
+- term: 클록
+  english: clock
+  defined_in: ch05
+- term: 상승 에지
+  english: rising edge
+  defined_in: ch05
+- term: D 플립플롭
+  english: D flip-flop
+  defined_in: ch05
+- term: 플립플롭
+  english: flip-flop
+  defined_in: ch05
+- term: 레지스터
+  english: register
+  defined_in: ch05
+- term: 카운터
+  english: counter
+  defined_in: ch05
+- term: 유한 상태 기계
+  english: finite state machine
+  defined_in: ch05
+- term: 상태 전이표
+  english: state transition table
+  defined_in: ch05
+- term: 상태 전이도
+  english: state transition diagram
+  defined_in: ch05
+- term: 투명하다
+  english: transparent
+  defined_in: ch05
+- term: 기계어
+  english: machine code
+  defined_in: ch06
+- term: 명령어 집합
+  english: instruction set
+  defined_in: ch06
+- term: 연산 코드
+  english: opcode
+  defined_in: ch06
+- term: 피연산자
+  english: operand
+  defined_in: ch06
+- term: 니모닉
+  english: mnemonic
+  defined_in: ch06
+- term: 어셈블리어
+  english: assembly language
+  defined_in: ch06
+- term: 역어셈블
+  english: disassemble
+  defined_in: ch06
+- term: 프로그램 카운터
+  english: program counter
+  defined_in: ch06
+- term: 명령 레지스터
+  english: instruction register
+  defined_in: ch06
+- term: 누산기
+  english: accumulator
+  defined_in: ch06
+- term: 페치
+  english: fetch
+  defined_in: ch06
+- term: 디코드
+  english: decode
+  defined_in: ch06
+- term: 명령 주기
+  english: instruction cycle
+  defined_in: ch06
+- term: 분기
+  english: branch
+  defined_in: ch06
+- term: 조건 분기
+  english: conditional branch
+  defined_in: ch06
+- term: 파이프라인
+  english: pipeline
+  defined_in: ch06
+- term: 처리량
+  english: throughput
+  defined_in: ch06
+- term: 제어 해저드
+  english: control hazard
+  defined_in: ch06
+- term: 클록 주기
+  english: clock cycle
+  defined_in: ch06
+- term: 비순차 실행
+  english: out-of-order execution
+  defined_in: ch06
+- term: 호출 스택
+  english: call stack
+  defined_in: ch07
+- term: 서브루틴
+  english: subroutine
+  defined_in: ch07
+- term: 반환 주소
+  english: return address
+  defined_in: ch07
+- term: 스택
+  english: stack
+  defined_in: ch07
+- term: 스택 포인터
+  english: stack pointer
+  defined_in: ch07
+- term: 호출자
+  english: caller
+  defined_in: ch07
+- term: 피호출자
+  english: callee
+  defined_in: ch07
+- term: 스택 프레임
+  english: stack frame
+  defined_in: ch07
+- term: 프롤로그
+  english: prologue
+  defined_in: ch07
+- term: 에필로그
+  english: epilogue
+  defined_in: ch07
+- term: 호출 규약
+  english: calling convention
+  defined_in: ch07
+- term: 레드 존
+  english: red zone
+  defined_in: ch07
+- term: 버퍼 넘침
+  english: buffer overflow
+  defined_in: ch07
+- term: 보호 변수
+  english: guard variable
+  defined_in: ch07
+- term: 메모리 계층
+  english: memory hierarchy
+  defined_in: ch08
+- term: 캐시
+  english: cache
+  defined_in: ch08
+- term: 시간 지역성
+  english: temporal locality
+  defined_in: ch08
+- term: 공간 지역성
+  english: spatial locality
+  defined_in: ch08
+- term: 캐시 줄
+  english: cache line
+  defined_in: ch08
+- term: 집합
+  english: set
+  defined_in: ch08
+- term: 오프셋
+  english: offset
+  defined_in: ch08
+- term: 집합 인덱스
+  english: set index
+  defined_in: ch08
+- term: 태그
+  english: tag
+  defined_in: ch08
+- term: 직접 사상
+  english: direct-mapped
+  defined_in: ch08
+- term: 적중
+  english: hit
+  defined_in: ch08
+- term: 실패
+  english: miss
+  defined_in: ch08
+- term: 적중률
+  english: hit rate
+  defined_in: ch08
+- term: k-길 집합 연관
+  english: k-way set-associative
+  defined_in: ch08
+- term: 최근에 가장 오래 쓰지 않은
+  english: least recently used
+  defined_in: ch08
+- term: 즉시 쓰기
+  english: write-through
+  defined_in: ch08
+- term: 나중 쓰기
+  english: write-back
+  defined_in: ch08
+- term: 더티
+  english: dirty
+  defined_in: ch08
+- term: 미리 가져오기
+  english: prefetch
+  defined_in: ch08
+- term: 운영체제
+  english: operating system
+  defined_in: ch09
+- term: 커널
+  english: kernel
+  defined_in: ch09
+- term: 사용자 모드
+  english: user mode
+  defined_in: ch09
+- term: 커널 모드
+  english: kernel mode
+  defined_in: ch09
+- term: 특권 명령
+  english: privileged instruction
+  defined_in: ch09
+- term: 트랩 표
+  english: trap table
+  defined_in: ch09
+- term: 인터럽트
+  english: interrupt
+  defined_in: ch09
+- term: 예외
+  english: exception
+  defined_in: ch09
+- term: 폴트
+  english: fault
+  defined_in: ch09
+- term: 트랩
+  english: trap
+  defined_in: ch09
+- term: 타이머 인터럽트
+  english: timer interrupt
+  defined_in: ch09
+- term: 선점
+  english: preemption
+  defined_in: ch09
+- term: 문맥 교환
+  english: context switch
+  defined_in: ch09
+- term: 감싼 함수
+  english: wrapper function
+  defined_in: ch09
+- term: 프로세스
+  english: process
+  defined_in: ch10
+- term: PID
+  english: process ID
+  defined_in: ch10
+- term: 부모 프로세스
+  english: parent process
+  defined_in: ch10
+- term: 자식 프로세스
+  english: child process
+  defined_in: ch10
+- term: 프로세스 제어 블록
+  english: process control block
+  defined_in: ch10
+- term: 실행
+  english: running
+  defined_in: ch10
+- term: 준비
+  english: ready
+  defined_in: ch10
+- term: 대기
+  english: blocked
+  defined_in: ch10
+- term: 좀비
+  english: zombie
+  defined_in: ch10
+- term: 프로세스 간 통신
+  english: interprocess communication
+  defined_in: ch10
+- term: 쓰기 시 복사
+  english: copy-on-write
+  defined_in: ch10
+- term: 종료 코드
+  english: exit status
+  defined_in: ch10
+- term: 고아 프로세스
+  english: orphan process
+  defined_in: ch10
+- term: 파이프
+  english: pipe
+  defined_in: ch10
+- term: 파일 디스크립터
+  english: file descriptor
+  defined_in: ch10
+- term: EOF
+  english: end of file
+  defined_in: ch10
+- term: 신호
+  english: signal
+  defined_in: ch10
+- term: 신호 처리기
+  english: signal handler
+  defined_in: ch10
+- term: 스레드
+  english: thread
+  defined_in: ch11
+- term: 끼어들기
+  english: interleaving
+  defined_in: ch11
+- term: 잃어버린 갱신
+  english: lost update
+  defined_in: ch11
+- term: 경쟁 상태
+  english: race condition
+  defined_in: ch11
+- term: 전역 인터프리터 락
+  english: global interpreter lock
+  defined_in: ch11
+- term: 임계 구역
+  english: critical section
+  defined_in: ch11
+- term: 상호 배제
+  english: mutual exclusion
+  defined_in: ch11
+- term: 락
+  english: lock
+  defined_in: ch11
+- term: 원자성
+  english: atomicity
+  defined_in: ch11
+- term: 스케줄링
+  english: scheduling
+  defined_in: ch12
+- term: 스케줄러
+  english: scheduler
+  defined_in: ch12
+- term: 작업
+  english: job
+  defined_in: ch12
+- term: 반환 시간
+  english: turnaround time
+  defined_in: ch12
+- term: 대기 시간
+  english: waiting time
+  defined_in: ch12
+- term: 응답 시간
+  english: response time
+  defined_in: ch12
+- term: 간트 차트
+  english: Gantt chart
+  defined_in: ch12
+- term: FCFS
+  english: first come, first served
+  defined_in: ch12
+- term: 호위 효과
+  english: convoy effect
+  defined_in: ch12
+- term: SJF
+  english: shortest job first
+  defined_in: ch12
+- term: 비선점
+  english: non-preemptive
+  defined_in: ch12
+- term: STCF
+  english: shortest time-to-completion first
+  defined_in: ch12
+- term: 라운드 로빈
+  english: round robin
+  defined_in: ch12
+- term: 시간 할당량
+  english: time slice
+  defined_in: ch12
+- term: 우선순위
+  english: priority
+  defined_in: ch12
+- term: 기아
+  english: starvation
+  defined_in: ch12
+- term: 다단계 피드백 큐
+  english: multi-level feedback queue
+  defined_in: ch12
+- term: 우선순위 올려 주기
+  english: priority boost
+  defined_in: ch12
+- term: 가상 주소
+  english: virtual address
+  defined_in: ch13
+- term: 물리 주소
+  english: physical address
+  defined_in: ch13
+- term: 주소 공간
+  english: address space
+  defined_in: ch13
+- term: 가상 메모리
+  english: virtual memory
+  defined_in: ch13
+- term: 메모리 관리 장치
+  english: memory management unit
+  defined_in: ch13
+- term: 페이지
+  english: page
+  defined_in: ch13
+- term: 페이지 프레임
+  english: page frame
+  defined_in: ch13
+- term: 가상 페이지 번호
+  english: virtual page number
+  defined_in: ch13
+- term: 페이지 표
+  english: page table
+  defined_in: ch13
+- term: 페이지 표 항목
+  english: page table entry
+  defined_in: ch13
+- term: TLB
+  english: translation lookaside buffer
+  defined_in: ch13
+- term: 페이지 부재
+  english: page fault
+  defined_in: ch13
+- term: 스왑 공간
+  english: swap space
+  defined_in: ch13
+- term: 첫 참조 부재
+  english: compulsory miss
+  defined_in: ch13
+- term: 벨레이디 이상
+  english: Belady's anomaly
+  defined_in: ch13
+- term: 스택 성질
+  english: stack property
+  defined_in: ch13
+- term: 블록
+  english: block
+  defined_in: ch14
+- term: 슈퍼블록
+  english: superblock
+  defined_in: ch14
+- term: 아이노드
+  english: inode
+  defined_in: ch14
+- term: 직접 포인터
+  english: direct pointer
+  defined_in: ch14
+- term: 간접 포인터
+  english: indirect pointer
+  defined_in: ch14
+- term: 디렉터리
+  english: directory
+  defined_in: ch14
+- term: 심볼릭 링크
+  english: symbolic link
+  defined_in: ch14
+- term: 비트맵
+  english: bitmap
+  defined_in: ch14
+- term: 단편화
+  english: fragmentation
+  defined_in: ch14
+- term: 충돌 일관성
+  english: crash consistency
+  defined_in: ch14
+- term: 저널링
+  english: journaling
+  defined_in: ch14
+- term: 하드 링크
+  english: hard link
+  defined_in: ch14
+- term: 세마포어
+  english: semaphore
+  defined_in: ch15
+- term: 유계 버퍼
+  english: bounded buffer
+  defined_in: ch15
+- term: 생산자-소비자 문제
+  english: producer-consumer problem
+  defined_in: ch15
+- term: 바쁜 대기
+  english: busy waiting
+  defined_in: ch15
+- term: 조건 변수
+  english: condition variable
+  defined_in: ch15
+- term: 교착 상태
+  english: deadlock
+  defined_in: ch15
+- term: 점유 대기
+  english: hold and wait
+  defined_in: ch15
+- term: 비선점 조건
+  english: no preemption
+  defined_in: ch15
+- term: 순환 대기
+  english: circular wait
+  defined_in: ch15
+- term: 라이브락
+  english: livelock
+  defined_in: ch15
+- term: 회피
+  english: avoidance
+  defined_in: ch15
+- term: 은행원 알고리즘
+  english: banker's algorithm
+  defined_in: ch15
+- term: 안전 상태
+  english: safe state
+  defined_in: ch15
+- term: 대기 그래프
+  english: wait-for graph
+  defined_in: ch15
+- term: 사이클
+  english: cycle
+  defined_in: ch15
+- term: 멀티코어
+  english: multicore
+  defined_in: ch16
+- term: 캐시 일관성
+  english: cache coherence
+  defined_in: ch16
+- term: 스누핑
+  english: snooping
+  defined_in: ch16
+- term: MESI 프로토콜
+  english: MESI protocol
+  defined_in: ch16
+- term: 거짓 공유
+  english: false sharing
+  defined_in: ch16
+- term: 순차 일관성
+  english: sequential consistency
+  defined_in: ch16
+- term: 저장 버퍼
+  english: store buffer
+  defined_in: ch16
+- term: 메모리 재배치
+  english: memory reordering
+  defined_in: ch16
+- term: 메모리 모델
+  english: memory model
+  defined_in: ch16
+- term: 메모리 장벽
+  english: memory barrier
+  defined_in: ch16
+- term: 알파벳
+  english: alphabet
+  defined_in: ch17
+- term: 언어
+  english: language
+  defined_in: ch17
+- term: 결정적 유한 오토마타
+  english: deterministic finite automaton
+  defined_in: ch17
+- term: 수락 상태
+  english: accepting state
+  defined_in: ch17
+- term: 비결정적 유한 오토마타
+  english: nondeterministic finite automaton
+  defined_in: ch17
+- term: ε-전이
+  english: epsilon transition
+  defined_in: ch17
+- term: 부분집합 구성
+  english: subset construction
+  defined_in: ch17
+- term: 정규 언어
+  english: regular language
+  defined_in: ch17
+- term: 정규 표현식
+  english: regular expression
+  defined_in: ch17
+- term: 문맥 자유 문법
+  english: context-free grammar
+  defined_in: ch17
+- term: 단말 기호
+  english: terminal
+  defined_in: ch17
+- term: 비단말 기호
+  english: nonterminal
+  defined_in: ch17
+- term: 생산 규칙
+  english: production rule
+  defined_in: ch17
+- term: 유도
+  english: derivation
+  defined_in: ch17
+- term: 구문 트리
+  english: parse tree
+  defined_in: ch17
+- term: 모호한 문법
+  english: ambiguous grammar
+  defined_in: ch17
+- term: ε-폐포
+  english: epsilon closure
+  defined_in: ch17
+- term: 비둘기집 원리
+  english: pigeonhole principle
+  defined_in: ch17
+- term: 역참조
+  english: backreference
+  defined_in: ch17
+- term: 연결
+  english: concatenation
+  defined_in: ch17
+- term: 선택
+  english: alternation
+  defined_in: ch17
+- term: 반복
+  english: Kleene star
+  defined_in: ch17
+- term: PEG
+  english: parsing expression grammar
+  defined_in: ch17
+- term: 결정 문제
+  english: decision problem
+  defined_in: ch18
+- term: 결정 가능
+  english: decidable
+  defined_in: ch18
+- term: 튜링 기계
+  english: Turing machine
+  defined_in: ch18
+- term: 범용 튜링 기계
+  english: universal Turing machine
+  defined_in: ch18
+- term: 처치-튜링 논제
+  english: Church-Turing thesis
+  defined_in: ch18
+- term: 정지 문제
+  english: halting problem
+  defined_in: ch18
+- term: 대각선 논법
+  english: diagonal argument
+  defined_in: ch18
+- term: 다항 시간
+  english: polynomial time
+  defined_in: ch18
+- term: 증명서
+  english: certificate
+  defined_in: ch18
+- term: 검증기
+  english: verifier
+  defined_in: ch18
+- term: P 대 NP 문제
+  english: P versus NP problem
+  defined_in: ch18
+- term: 환원
+  english: reduction
+  defined_in: ch18
+- term: NP 완전
+  english: NP-complete
+  defined_in: ch18
+- term: 충족 가능성 문제
+  english: satisfiability problem
+  defined_in: ch18
+- term: 독립 집합
+  english: independent set
+  defined_in: ch18
+- term: 정점 덮개
+  english: vertex cover
+  defined_in: ch18
+- term: 컴파일러
+  english: compiler
+  defined_in: ch19
+- term: 인터프리터
+  english: interpreter
+  defined_in: ch19
+- term: 토큰화
+  english: tokenization
+  defined_in: ch19
+- term: 구문 분석
+  english: parsing
+  defined_in: ch19
+- term: 토큰
+  english: token
+  defined_in: ch19
+- term: 재귀 하강 구문 분석
+  english: recursive descent parsing
+  defined_in: ch19
+- term: 결합
+  english: associativity
+  defined_in: ch19
+- term: 왼쪽 재귀
+  english: left recursion
+  defined_in: ch19
+- term: 추상 구문 트리
+  english: abstract syntax tree
+  defined_in: ch19
+- term: 스택 기계
+  english: stack machine
+  defined_in: ch19
+- term: 바이트코드
+  english: bytecode
+  defined_in: ch19
+- term: 상수 접기
+  english: constant folding
+  defined_in: ch19
+- term: 트리 순회 인터프리터
+  english: tree-walking interpreter
+  defined_in: ch19
+- term: 관계형 데이터베이스
+  english: relational database
+  defined_in: ch20
+- term: SQL
+  english: Structured Query Language
+  defined_in: ch20
+- term: 갱신 이상
+  english: update anomaly
+  defined_in: ch20
+- term: 삽입 이상
+  english: insertion anomaly
+  defined_in: ch20
+- term: 삭제 이상
+  english: deletion anomaly
+  defined_in: ch20
+- term: 관계
+  english: relation
+  defined_in: ch20
+- term: 행
+  english: row
+  defined_in: ch20
+- term: 열
+  english: column
+  defined_in: ch20
+- term: 스키마
+  english: schema
+  defined_in: ch20
+- term: 기본 키
+  english: primary key
+  defined_in: ch20
+- term: 외래 키
+  english: foreign key
+  defined_in: ch20
+- term: 무결성 제약
+  english: integrity constraint
+  defined_in: ch20
+- term: 조인
+  english: join
+  defined_in: ch20
+- term: 내부 조인
+  english: inner join
+  defined_in: ch20
+- term: 왼쪽 외부 조인
+  english: left outer join
+  defined_in: ch20
+- term: 집계 함수
+  english: aggregate function
+  defined_in: ch20
+- term: 함수 종속
+  english: functional dependency
+  defined_in: ch20
+- term: 제1정규형
+  english: first normal form
+  defined_in: ch20
+- term: 제2정규형
+  english: second normal form
+  defined_in: ch20
+- term: 제3정규형
+  english: third normal form
+  defined_in: ch20
+- term: SQL 삽입
+  english: SQL injection
+  defined_in: ch20
+- term: 매개변수화 질의
+  english: parameterized query
+  defined_in: ch20
+- term: 부속 질의
+  english: subquery
+  defined_in: ch20
+- term: 데이터베이스 정규화
+  english: database normalization
+  defined_in: ch20
+- term: 인덱스
+  english: index
+  defined_in: ch21
+- term: 전체 테이블 스캔
+  english: full table scan
+  defined_in: ch21
+- term: B-트리
+  english: B-tree
+  defined_in: ch21
+- term: 쿼리 계획
+  english: query plan
+  defined_in: ch21
+- term: 커버링 인덱스
+  english: covering index
+  defined_in: ch21
+- term: 트랜잭션
+  english: transaction
+  defined_in: ch21
+- term: 커밋
+  english: commit
+  defined_in: ch21
+- term: 롤백
+  english: rollback
+  defined_in: ch21
+- term: 일관성
+  english: consistency
+  defined_in: ch21
+- term: 격리
+  english: isolation
+  defined_in: ch21
+- term: 지속성
+  english: durability
+  defined_in: ch21
+- term: 직렬 가능
+  english: serializable
+  defined_in: ch21
+- term: 격리 수준
+  english: isolation level
+  defined_in: ch21
+- term: 더티 읽기
+  english: dirty read
+  defined_in: ch21
+- term: 반복 불가능 읽기
+  english: nonrepeatable read
+  defined_in: ch21
+- term: 팬텀 읽기
+  english: phantom read
+  defined_in: ch21
+- term: 로그
+  english: log
+  defined_in: ch21
+- term: 로그 선행 기록
+  english: write-ahead logging
+  defined_in: ch21
+- term: 복구
+  english: recovery
+  defined_in: ch21
+- term: 롤백 저널
+  english: rollback journal
+  defined_in: ch21
+- term: 체크포인트
+  english: checkpoint
+  defined_in: ch21
+- term: 직렬화 이상
+  english: serialization anomaly
+  defined_in: ch21
+- term: 가상화
+  english: virtualization
+  defined_in: ch22
+- term: 가상 머신
+  english: virtual machine
+  defined_in: ch22
+- term: 하이퍼바이저
+  english: hypervisor
+  defined_in: ch22
+- term: 게스트 모드
+  english: guest mode
+  defined_in: ch22
+- term: 네임스페이스
+  english: namespace
+  defined_in: ch22
+- term: 컨트롤 그룹
+  english: control group
+  defined_in: ch22
+- term: 컨테이너
+  english: container
+  defined_in: ch22
+- term: seccomp
+  english: secure computing mode
+  defined_in: ch22
+- term: OOM killer
+  english: out-of-memory killer
+  defined_in: ch22
+- term: 분산 시스템
+  english: distributed system
+  defined_in: ch23
+- term: 부분 실패
+  english: partial failure
+  defined_in: ch23
+- term: 시간 제한
+  english: timeout
+  defined_in: ch23
+- term: 멱등
+  english: idempotent
+  defined_in: ch23
+- term: TCP
+  english: Transmission Control Protocol
+  defined_in: ch23
+- term: 선행 관계
+  english: happened-before relation
+  defined_in: ch23
+- term: 동시적
+  english: concurrent
+  defined_in: ch23
+- term: 램포트 시계
+  english: Lamport clock
+  defined_in: ch23
+- term: 복제
+  english: replication
+  defined_in: ch23
+- term: 복제본
+  english: replica
+  defined_in: ch23
+- term: 정족수
+  english: quorum
+  defined_in: ch23
+- term: 네트워크 분할
+  english: network partition
+  defined_in: ch23
+- term: CAP 정리
+  english: CAP theorem
+  defined_in: ch23
+- term: 합의
+  english: consensus
+  defined_in: ch23
+- term: 리더
+  english: leader
+  defined_in: ch23
+- term: 논리 시계
+  english: logical clock
+  defined_in: ch23
+- term: 어셈블러
+  english: assembler
+  defined_in: ch24
+- term: 레이블
+  english: label
+  defined_in: ch24
+- term: 지시어
+  english: directive
+  defined_in: ch24
+- term: 기호 표
+  english: symbol table
+  defined_in: ch24
+- term: 두 단계 어셈블러
+  english: two-pass assembler
+  defined_in: ch24
+- term: 워드
+  english: word
+  defined_in: ch24
+- term: 인터럽트 서술자 표
+  english: Interrupt Descriptor Table
+  defined_in: ch09
+- term: 뮤텍스
+  english: mutex
+  defined_in: ch11
+- term: 주소 공간 식별자
+  english: address space identifier
+  defined_in: ch13
+- term: 교체 정책
+  english: replacement policy
+  defined_in: ch13
+- term: 시계 알고리즘
+  english: clock algorithm
+  defined_in: ch13
+- term: 파일 시스템 검사기
+  english: file system checker
+  defined_in: ch14
+- term: 순서 있는 저널링
+  english: ordered journaling
+  defined_in: ch14
+- term: 메시지 전달
+  english: message passing
+  defined_in: ch16

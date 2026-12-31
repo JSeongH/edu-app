@@ -1,0 +1,6 @@
+table inet lab {
+	chain out {
+		type filter hook output priority filter; policy accept;
+		tcp flags rst counter drop
+	}
+}

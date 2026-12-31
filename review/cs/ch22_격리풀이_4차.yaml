@@ -1,0 +1,16 @@
+read_files:
+- /home/user/blind4/cs_ch22/quiz.yaml
+- /home/user/blind4/cs_ch22/원고.md
+answers:
+- id: ch22-i04
+  answer: 0
+  quote: '`ps`는 `/proc`를 읽어 목록을 만들므로, 이 옵션이 없으면 호스트의 `/proc`를 읽어 호스트 프로세스가 그대로 보인다.'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch22-i07
+  answer: 1
+  quote: '`unshare(2)`에 따르면 새 PID 네임스페이스를 만든 프로세스 자신은 그 안으로 옮겨지지 않고, 그 프로세스가 처음 만드는 자식이 PID 1이 된다.'
+  confidence: 높음
+  flags: []
+  note: ''

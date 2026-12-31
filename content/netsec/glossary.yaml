@@ -1,0 +1,628 @@
+# netsec 용어 사전. 장별 작성자 용어 파일을 합쳤다(같은 용어·영문은 앞 장 하나만 남김).
+- term: 게이트웨이
+  english: gateway
+  defined_in: ch00
+- term: 다이제스트
+  english: digest
+  defined_in: ch00
+- term: 서브넷
+  english: subnet
+  defined_in: ch00
+- term: 기본 경로
+  english: default route
+  defined_in: ch00
+- term: 장식자
+  english: decorator
+  defined_in: ch00
+- term: 리스트 컴프리헨션
+  english: list comprehension
+  defined_in: ch00
+- term: 응용 계층
+  english: application layer
+  defined_in: ch01
+- term: 전송 계층
+  english: transport layer
+  defined_in: ch01
+- term: 인터넷 계층
+  english: internet layer
+  defined_in: ch01
+- term: 링크 계층
+  english: link layer
+  defined_in: ch01
+- term: 캡슐화
+  english: encapsulation
+  defined_in: ch01
+- term: 프레임
+  english: frame
+  defined_in: ch01
+- term: 이더넷 타입
+  english: EtherType
+  defined_in: ch01
+- term: MAC 주소
+  english: MAC address
+  defined_in: ch01
+- term: 브로드캐스트
+  english: broadcast
+  defined_in: ch01
+- term: 유니캐스트
+  english: unicast
+  defined_in: ch01
+- term: 무상 ARP
+  english: gratuitous ARP
+  defined_in: ch01
+- term: ARP
+  english: Address Resolution Protocol
+  defined_in: ch01
+- term: 브리지
+  english: bridge
+  defined_in: ch01
+- term: 전달 표
+  english: FDB, forwarding database
+  defined_in: ch01
+- term: MTU
+  english: maximum transmission unit
+  defined_in: ch01
+- term: ICMP
+  english: Internet Control Message Protocol
+  defined_in: ch01
+- term: IP
+  english: Internet Protocol
+  defined_in: ch02
+- term: 접두사
+  english: prefix
+  defined_in: ch02
+- term: CIDR
+  english: Classless Inter-Domain Routing
+  defined_in: ch02
+- term: 네트워크 주소
+  english: network address
+  defined_in: ch02
+- term: 브로드캐스트 주소
+  english: broadcast address
+  defined_in: ch02
+- term: 라우터
+  english: router
+  defined_in: ch02
+- term: 네트워크 네임스페이스
+  english: network namespace
+  defined_in: ch02
+- term: veth
+  english: virtual Ethernet
+  defined_in: ch02
+- term: 다음 홉
+  english: next hop
+  defined_in: ch02
+- term: 최장 접두사 일치
+  english: longest prefix match
+  defined_in: ch02
+- term: 사설 주소
+  english: private address
+  defined_in: ch02
+- term: NAT
+  english: network address translation
+  defined_in: ch02
+- term: 마스커레이드
+  english: masquerade
+  defined_in: ch02
+- term: 포트
+  english: port
+  defined_in: ch03
+- term: 소켓
+  english: socket
+  defined_in: ch03
+- term: 3방향 핸드셰이크
+  english: three-way handshake
+  defined_in: ch03
+- term: 순서 번호
+  english: sequence number
+  defined_in: ch03
+- term: 확인 응답 번호
+  english: acknowledgment number
+  defined_in: ch03
+- term: 시작 번호
+  english: ISN, initial sequence number
+  defined_in: ch03
+- term: UDP
+  english: User Datagram Protocol
+  defined_in: ch03
+- term: TCP
+  english: Transmission Control Protocol
+  defined_in: ch03
+- term: 도메인 이름
+  english: domain name
+  defined_in: ch04
+- term: DNS
+  english: Domain Name System
+  defined_in: ch04
+- term: 기록
+  english: resource record
+  defined_in: ch04
+- term: 질의
+  english: query
+  defined_in: ch04
+- term: 평문
+  english: plaintext
+  defined_in: ch04
+- term: HTTP
+  english: Hypertext Transfer Protocol
+  defined_in: ch04
+- term: 요청 줄
+  english: request line
+  defined_in: ch04
+- term: 상태 줄
+  english: status line
+  defined_in: ch04
+- term: 머리
+  english: header field
+  defined_in: ch04
+- term: 본문
+  english: message body
+  defined_in: ch04
+- term: 쿠키
+  english: cookie
+  defined_in: ch04
+- term: 세션 ID
+  english: session ID
+  defined_in: ch04
+- term: 세션
+  english: session
+  defined_in: ch04
+- term: 빅 엔디언
+  english: big-endian
+  defined_in: ch04
+- term: 기밀성
+  english: confidentiality
+  defined_in: ch05
+- term: 무결성
+  english: integrity
+  defined_in: ch05
+- term: 가용성
+  english: availability
+  defined_in: ch05
+- term: 자산
+  english: asset
+  defined_in: ch05
+- term: 위협
+  english: threat
+  defined_in: ch05
+- term: 취약점
+  english: vulnerability
+  defined_in: ch05
+- term: 위험
+  english: risk
+  defined_in: ch05
+- term: 대책
+  english: control
+  defined_in: ch05
+- term: 위협 모델
+  english: threat model
+  defined_in: ch05
+- term: 공격 표면
+  english: attack surface
+  defined_in: ch05
+- term: 최소 권한
+  english: least privilege
+  defined_in: ch05
+- term: 능력
+  english: capability
+  defined_in: ch05
+- term: 심층 방어
+  english: defense in depth
+  defined_in: ch05
+- term: 해시 함수
+  english: hash function
+  defined_in: ch06
+- term: 역상 저항성
+  english: preimage resistance
+  defined_in: ch06
+- term: 제2 역상 저항성
+  english: second preimage resistance
+  defined_in: ch06
+- term: 충돌 저항성
+  english: collision resistance
+  defined_in: ch06
+- term: 메시지 인증 코드
+  english: message authentication code
+  defined_in: ch06
+- term: 태그
+  english: tag
+  defined_in: ch06
+- term: 대칭 키 암호
+  english: symmetric-key cipher
+  defined_in: ch06
+- term: 블록 암호
+  english: block cipher
+  defined_in: ch06
+- term: 운용 방식
+  english: mode of operation
+  defined_in: ch06
+- term: 초기화 벡터
+  english: initialization vector
+  defined_in: ch06
+- term: 패딩
+  english: padding
+  defined_in: ch06
+- term: 암호화 후 MAC
+  english: encrypt-then-MAC
+  defined_in: ch06
+- term: 논스
+  english: nonce
+  defined_in: ch06
+- term: 인증 암호
+  english: authenticated encryption
+  defined_in: ch06
+- term: 공개 키 암호
+  english: public-key cryptography
+  defined_in: ch07
+- term: 공개 키
+  english: public key
+  defined_in: ch07
+- term: 개인 키
+  english: private key
+  defined_in: ch07
+- term: 디피-헬만 키 교환
+  english: Diffie-Hellman key exchange
+  defined_in: ch07
+- term: 전자 서명
+  english: digital signature
+  defined_in: ch07
+- term: 인증서
+  english: certificate
+  defined_in: ch07
+- term: 인증 기관
+  english: certificate authority
+  defined_in: ch07
+- term: 인증 경로
+  english: certification path
+  defined_in: ch07
+- term: 루트 CA
+  english: root CA
+  defined_in: ch07
+- term: 자체 서명 인증서
+  english: self-signed certificate
+  defined_in: ch07
+- term: 기본 제약
+  english: basic constraints
+  defined_in: ch07
+- term: 중간 CA
+  english: intermediate CA
+  defined_in: ch07
+- term: 주체 대체 이름
+  english: subject alternative name
+  defined_in: ch07
+- term: 신뢰 앵커
+  english: trust anchor
+  defined_in: ch07
+- term: 신뢰 저장소
+  english: trust store
+  defined_in: ch07
+- term: 타원 곡선 암호
+  english: elliptic curve cryptography
+  defined_in: ch07
+- term: 인증서 서명 요청
+  english: certificate signing request, CSR
+  defined_in: ch07
+- term: 발급자 키 식별자
+  english: Authority Key Identifier, AKI
+  defined_in: ch07
+- term: TLS
+  english: Transport Layer Security
+  defined_in: ch08
+- term: TLS 핸드셰이크
+  english: TLS handshake
+  defined_in: ch08
+- term: 전방 비밀성
+  english: forward secrecy
+  defined_in: ch08
+- term: SNI
+  english: Server Name Indication
+  defined_in: ch08
+- term: 방화벽
+  english: firewall
+  defined_in: ch09
+- term: 패킷 필터
+  english: packet filter
+  defined_in: ch09
+- term: 체인
+  english: chain
+  defined_in: ch09
+- term: 기본 체인
+  english: base chain
+  defined_in: ch09
+- term: 훅
+  english: hook
+  defined_in: ch09
+- term: 우선순위
+  english: priority
+  defined_in: ch09
+- term: 기본 정책
+  english: policy
+  defined_in: ch09
+- term: 기본 거부
+  english: default deny
+  defined_in: ch09
+- term: 상태 기반 필터
+  english: stateful filter
+  defined_in: ch09
+- term: 포트 스캔
+  english: port scan
+  defined_in: ch10
+- term: 연결 스캔
+  english: connect scan
+  defined_in: ch10
+- term: SYN 스캔
+  english: SYN scan
+  defined_in: ch10
+- term: UDP 스캔
+  english: UDP scan
+  defined_in: ch10
+- term: 버전 탐지
+  english: version detection
+  defined_in: ch10
+- term: 인증
+  english: authentication
+  defined_in: ch11
+- term: 인증 요소
+  english: authentication factor
+  defined_in: ch11
+- term: 솔트
+  english: salt
+  defined_in: ch11
+- term: 무차별 대입
+  english: brute-force attack
+  defined_in: ch11
+- term: 키 유도 함수
+  english: key derivation function
+  defined_in: ch11
+- term: 작업 계수
+  english: work factor
+  defined_in: ch11
+- term: 크리덴셜 스터핑
+  english: credential stuffing
+  defined_in: ch11
+- term: 패스워드 스프레이
+  english: password spraying
+  defined_in: ch11
+- term: 다요소 인증
+  english: multi-factor authentication
+  defined_in: ch11
+- term: 피싱 저항성
+  english: phishing resistance
+  defined_in: ch11
+- term: 공개 키 인증
+  english: public key authentication
+  defined_in: ch11
+- term: WebAuthn
+  english: Web Authentication
+  defined_in: ch11
+- term: 해석기
+  english: interpreter
+  defined_in: ch12
+- term: 삽입
+  english: injection
+  defined_in: ch12
+- term: SQL
+  english: Structured Query Language
+  defined_in: ch12
+- term: 문자열 리터럴
+  english: string literal
+  defined_in: ch12
+- term: SQL 삽입
+  english: SQL injection
+  defined_in: ch12
+- term: 자리표시자
+  english: placeholder
+  defined_in: ch12
+- term: 매개변수화 질의
+  english: parameterized query
+  defined_in: ch12
+- term: 허용 목록
+  english: allow-list
+  defined_in: ch12
+- term: 명령 삽입
+  english: command injection
+  defined_in: ch12
+- term: 교차 사이트 스크립팅
+  english: cross-site scripting, XSS
+  defined_in: ch12
+- term: 반사형 XSS
+  english: reflected XSS
+  defined_in: ch12
+- term: 저장형 XSS
+  english: stored XSS
+  defined_in: ch12
+- term: 출력 인코딩
+  english: output encoding
+  defined_in: ch12
+- term: 세션 탈취
+  english: session hijacking
+  defined_in: ch13
+- term: 세션 고정
+  english: session fixation
+  defined_in: ch13
+- term: 가상 터미널
+  english: TTY
+  defined_in: ch13
+- term: 쿠키 저장소
+  english: cookie jar
+  defined_in: ch13
+- term: 교차 사이트 요청 위조
+  english: cross-site request forgery, CSRF
+  defined_in: ch13
+- term: 동일 출처 정책
+  english: same-origin policy
+  defined_in: ch13
+- term: CSRF 토큰
+  english: CSRF token
+  defined_in: ch13
+- term: 인가
+  english: authorization
+  defined_in: ch13
+- term: 접근 제어
+  english: access control
+  defined_in: ch13
+- term: 안전하지 않은 직접 객체 참조
+  english: insecure direct object reference, IDOR
+  defined_in: ch13
+- term: ARP 위장
+  english: ARP spoofing
+  defined_in: ch14
+- term: ARP 캐시 중독
+  english: ARP cache poisoning
+  defined_in: ch14
+- term: 중간자
+  english: man-in-the-middle
+  defined_in: ch14
+- term: DNSSEC
+  english: DNS Security Extensions
+  defined_in: ch14
+- term: 정적 ARP 항목
+  english: static ARP entry
+  defined_in: ch14
+- term: 동적 ARP 검사
+  english: Dynamic ARP Inspection
+  defined_in: ch14
+- term: 요청받지 않은 ARP 응답
+  english: unsolicited ARP reply
+  defined_in: ch14
+- term: ICMP 재지정
+  english: ICMP redirect
+  defined_in: ch14
+- term: 재귀 리졸버
+  english: recursive resolver
+  defined_in: ch14
+- term: 스텁 리졸버
+  english: stub resolver
+  defined_in: ch14
+- term: 서비스 거부
+  english: denial of service
+  defined_in: ch15
+- term: 분산 서비스 거부
+  english: distributed denial of service
+  defined_in: ch15
+- term: 반사·증폭 공격
+  english: reflection amplification
+  defined_in: ch15
+- term: 반열린 연결
+  english: half-open connection
+  defined_in: ch15
+- term: SYN 범람
+  english: SYN flood
+  defined_in: ch15
+- term: SYN 쿠키
+  english: SYN cookie
+  defined_in: ch15
+- term: 토큰 버킷
+  english: token bucket
+  defined_in: ch15
+- term: 버스트
+  english: burst
+  defined_in: ch15
+- term: 고정 창
+  english: fixed window
+  defined_in: ch15
+- term: 터널링
+  english: tunneling
+  defined_in: ch16
+- term: 로컬 포트 전달
+  english: local port forwarding
+  defined_in: ch16
+- term: 가상 사설망
+  english: virtual private network
+  defined_in: ch16
+- term: 분할 터널링
+  english: split tunneling
+  defined_in: ch16
+- term: VXLAN
+  english: Virtual eXtensible Local Area Network
+  defined_in: ch16
+- term: 인증 헤더
+  english: Authentication Header, AH
+  defined_in: ch16
+- term: 캡슐화 보안 페이로드
+  english: Encapsulating Security Payload, ESP
+  defined_in: ch16
+- term: 인터넷 키 교환
+  english: Internet Key Exchange, IKE
+  defined_in: ch16
+- term: 보안 연관
+  english: security association, SA
+  defined_in: ch16
+- term: 전체 터널링
+  english: full tunneling
+  defined_in: ch16
+- term: 점프 서버
+  english: jump host
+  defined_in: ch16
+- term: 로그 삽입
+  english: log injection
+  defined_in: ch17
+- term: 시그니처 탐지
+  english: signature-based detection
+  defined_in: ch17
+- term: 이상 탐지
+  english: anomaly detection
+  defined_in: ch17
+- term: 오탐
+  english: false positive
+  defined_in: ch17
+- term: 미탐
+  english: false negative
+  defined_in: ch17
+- term: 사고 대응
+  english: incident response
+  defined_in: ch17
+- term: 경로 거슬러 오르기
+  english: path traversal
+  defined_in: ch17
+- term: 생명 주기
+  english: life cycle
+  defined_in: ch17
+- term: 봉쇄
+  english: containment
+  defined_in: ch17
+- term: 증거 보존
+  english: evidence preservation
+  defined_in: ch17
+- term: 망 분리
+  english: network segmentation
+  defined_in: ch18
+- term: 비무장지대
+  english: demilitarized zone
+  defined_in: ch18
+- term: 남북 트래픽
+  english: north-south traffic
+  defined_in: ch18
+- term: 동서 트래픽
+  english: east-west traffic
+  defined_in: ch18
+- term: 상호 TLS
+  english: mutual TLS
+  defined_in: ch18
+- term: 제로 트러스트
+  english: zero trust
+  defined_in: ch18
+- term: 정책 결정 지점
+  english: policy decision point, PDP
+  defined_in: ch18
+- term: 정책 집행 지점
+  english: policy enforcement point, PEP
+  defined_in: ch18
+- term: 보안 점검
+  english: security assessment
+  defined_in: ch19
+- term: 점검 규칙
+  english: rules of engagement
+  defined_in: ch19
+- term: 외부 보안 시험
+  english: external security testing
+  defined_in: ch19
+- term: 내부 보안 시험
+  english: internal security testing
+  defined_in: ch19
+- term: 근본 원인
+  english: root cause
+  defined_in: ch19
+- term: 잔여 위험
+  english: residual risk
+  defined_in: ch19

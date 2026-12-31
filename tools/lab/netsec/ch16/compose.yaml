@@ -1,0 +1,37 @@
+name: ns16
+services:
+  server:
+    image: netsec-lab:1
+    cap_add: [NET_ADMIN]
+    volumes:
+      - ./www:/srv/www:ro
+    command:
+      - sh
+      - -c
+      - |
+        useradd -m -s /bin/bash lab
+        mkdir -p /run/sshd && ssh-keygen -A >/dev/null
+        python3 -m http.server 8080 --bind 127.0.0.1 -d /srv/www 2>/dev/null &
+        exec /usr/sbin/sshd -D -e
+    networks:
+      lab:
+        ipv4_address: 10.77.16.2
+        mac_address: "02:42:0a:4d:10:02"
+  capture:
+    image: netsec-lab:1
+    network_mode: "service:server"
+    cap_add: [NET_ADMIN, NET_RAW]
+  client:
+    image: netsec-lab:1
+    cap_add: [NET_ADMIN]
+    networks:
+      lab:
+        ipv4_address: 10.77.16.3
+        mac_address: "02:42:0a:4d:10:03"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.16.0/28
+          gateway: 10.77.16.1

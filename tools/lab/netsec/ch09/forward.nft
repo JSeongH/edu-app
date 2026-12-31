@@ -1,0 +1,13 @@
+# 게이트웨이의 forward 필터. 안쪽(veth-gw)에서 시작한 연결과 그 응답만 지나가게 한다.
+table inet lab_fwd {}
+delete table inet lab_fwd
+
+table inet lab_fwd {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        iifname "veth-gw" accept
+        counter drop
+    }
+}

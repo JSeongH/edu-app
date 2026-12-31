@@ -1,0 +1,122 @@
+read_files: ["/home/user/blind/netsec_ch01/quiz.yaml", "/home/user/blind/netsec_ch01/원고.md"]
+answers:
+  - id: ch01-e03
+    answer: 1
+    quote: "**ARP 응답**: `server`가 `client`의 MAC 주소로만 \"`10.77.1.2`는 `02:00:0a:4d:01:02`에 있다\"고 답한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기 'server가 client의 MAC으로만 보낸 ARP 응답'이 원고 문장 표현과 같다. 목적지 MAC과 Reply를 읽으면 풀리므로 이해도 묻긴 한다."
+  - id: ch01-i04
+    answer: 1
+    quote: "`network_mode: \"service:server\"`는 `cap`이 자기 네트워크를 따로 갖지 않고 `server`의 네트워크 장치와 주소를 그대로 쓰게 한다. 그래서 `cap`에서 캡처하면 `server`의 `eth0`에 들어오고 나가는 프레임이 모두 보인다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 두 문장을 합쳐 옮긴 것이다."
+  - id: ch01-i03
+    answer: 1
+    quote: "| 이더넷 타입(EtherType) | 2바이트 | 안에 든 데이터의 종류. IPv4는 `0x0800`, ARP는 `0x0806` |"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-i09
+    answer: 3
+    quote: "1472 1500 통과"
+    confidence: 높음
+    flags: []
+    note: "원고 1-8절 output 블록과 'IP 헤더 20바이트와 ICMP 헤더 8바이트를 더해 1500을 넘지 않는 가장 큰 데이터' 계산. 1500-20-8=1472."
+  - id: ch01-e07
+    answer: 1
+    quote: "`neighbor`의 이웃 표도 여전히 0줄이다. 요청을 받았지만 대상이 자기가 아니어서 기록을 만들지 않았다. RFC 826도 대상이 아닌 장치는 이미 가진 기록만 고친다고 정한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기 '대상이 아닌 장치는 이미 가진 기록만 고친다'가 원고 문장 그대로다."
+  - id: ch01-i01
+    answer: 1
+    quote: "L2는 데이터 링크, L3는 네트워크, L4는 전송, L7은 응용이다."
+    confidence: 높음
+    flags: []
+    note: "TCP/IP 쪽 대응은 1-2절 표의 '인터넷 계층(internet layer) | … | 네트워크' 줄."
+  - id: ch01-e08
+    answer: 2
+    quote: "이더넷 헤더 14바이트는 MTU에 들어가지 않는다. 그래서 1500바이트 IP 패킷은 1514바이트 프레임이 된다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고에 답 숫자가 그대로 있다."
+  - id: ch01-e02
+    answer: "캡슐화"
+    quote: "위층이 만든 데이터를 아래층에 넘기면, 아래층은 자기 헤더를 앞에 붙여 다시 아래로 넘긴다. 이것을 **캡슐화**(encapsulation)라고 한다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정의 문장을 그대로 문제로 옮긴 용어 암기형 빈칸이다."
+  - id: ch01-e10
+    answer: 1
+    quote: "같은 망의 누구나 \"누가 누구를 찾는지\"를 안다. 망 안에 어떤 장치가 있는지 조용히 알아낼 수 있다"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-i06
+    answer: false
+    quote: "눈여겨볼 점은 `server`가 아무것도 묻지 않았는데 `client`의 MAC을 안다는 것이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-e06
+    answer: 2
+    quote: "**넘치게 보내기**: 브로드캐스트와, 전달 표에 없는 목적지로 가는 프레임은 들어온 포트를 뺀 모든 포트로 보낸다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-e04
+    answer: 0
+    quote: "연산 1은 요청(REQUEST)이고 응답(REPLY)은 2다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 '2 28 10.77.1.2'를 확인했다. arp[14:18]은 보낸 쪽 IP(spa) 칸이다."
+  - id: ch01-i02
+    answer: 2
+    quote: "헤더는 층마다 붙으므로, 같은 데이터라도 아래층으로 갈수록 크기가 커진다."
+    confidence: 높음
+    flags: []
+    note: "100+8(ICMP)+20(IP)+14(이더넷)=142. 1-3절 계산 방식 그대로."
+  - id: ch01-e05
+    answer: false
+    quote: "**같은 스위치에 붙어 있다고 남의 유니캐스트가 보이지는 않는다.**"
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-i10
+    answer: 1
+    quote: "ARP 메시지에는 보낸 쪽이 진짜인지 확인하는 칸이 없다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 표 문장과 거의 같다. 원고는 '셋째 줄이 14장의 ARP 위장으로 이어진다'고 명시한다."
+  - id: ch01-i07
+    answer: 1
+    quote: "`neighbor`에는 브로드캐스트인 ARP 요청 하나만 왔다. 유니캐스트 세 개는 오지 않았다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-e01
+    answer: 1
+    quote: "| 전송 계층(transport layer) | 응용끼리 끝과 끝을 잇는다 | TCP, UDP(→3장) | 전송 |"
+    confidence: 높음
+    flags: []
+    note: "암기형에 가깝다."
+  - id: ch01-i05
+    answer: 1
+    quote: "**ARP 요청**: `client`가 목적지 `ff:ff:ff:ff:ff:ff`, 곧 브로드캐스트로 \"`10.77.1.2`는 누구인가, `10.77.1.3`에게 알려 달라\"고 묻는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-i08
+    answer: 0
+    quote: "- **보내기**: 목적지 MAC 주소로 전달 표를 찾아 그 포트로만 보낸다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c로 실행해 '2 -> client'를 확인했다. 첫 프레임에서 client를 배웠으므로 둘째 프레임은 client 포트로만 간다."
+  - id: ch01-e09
+    answer: "MTU"
+    quote: "**MTU**(maximum transmission unit)는 한 프레임에 실을 수 있는 위층 데이터의 최대 크기다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정의 문장을 그대로 문제로 옮긴 용어 암기형 빈칸이다. e02와 같은 유형(정의→용어)이 장 끝에 둘 있다."

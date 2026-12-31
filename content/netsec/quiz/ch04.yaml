@@ -1,0 +1,339 @@
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: 4-2
+  objective: 1
+  type: predict
+  prompt: 4-2절의 `dns_query`로 `shop.lab.test`의 AAAA 질의를 만든다. 출력은?
+  code: "import struct\n\ndef dns_query(name, qid=0x1234, qtype=1):\n    header = struct.pack(\"!HHHHHH\", qid, 0x0100, 1, 0, 0, 0)\n    qname = b\"\".join(bytes([len(label)]) + label.encode(\"ascii\") for label in name.split(\".\"))\n    return header + qname + b\"\\x00\" + struct.pack(\"!HH\", qtype, 1)\n\nq = dns_query(\"shop.lab.test\", qtype=28)\nprint(len(q), q[-4:].hex(\" \"))\n"
+  choices:
+  - 30 00 1c 00 01
+  - 27 00 1c 00 01
+  - 31 00 1c 00 01
+  - 31 00 01 00 1c
+  answer: 2
+  explanation: 헤더 12바이트, 이름은 라벨마다 길이 바이트가 붙어 5+4+5=14바이트에 끝 0 한 바이트를 더해 15바이트, 종류와 클래스 4바이트로 모두 31바이트다. AAAA의 값 28은 16진수 1c라 끝 4바이트는 종류 00 1c, 클래스 00 01 순서다. 오답 해설 - 30은 끝의 길이 0 바이트를 빠뜨린 값이고, 27은 길이 바이트와 끝 0을 모두 빠뜨린 값이다. '31 00 01 00 1c'는 길이는 맞지만 종류와 클래스의 순서를 바꿨다. 코드는 struct.pack("!HH", qtype, 1)로 종류를 먼저 묶는다.
+  source:
+    quote: 질문 칸의 이름은 점을 빼고 **라벨마다 길이 한 바이트와 그 글자들**을 차례로 적고, 길이 0인 바이트로 끝낸다.
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: 4-3
+  objective: 1
+  type: mcq
+  prompt: 실험망의 `dns`(`10.77.4.2`)에 `db.lab.test`(기록 없음), `www.lab.test`, `api.example.org`를 차례로 물었다. `dig`가 찍는 `status`를 차례로 적은 것은?
+  choices:
+  - NXDOMAIN, NOERROR, REFUSED
+  - NXDOMAIN, NOERROR, NXDOMAIN
+  - REFUSED, NOERROR, REFUSED
+  - NOERROR, NOERROR, REFUSED
+  answer: 0
+  explanation: '`local=/lab.test/` 때문에 서버는 lab.test 아래 이름을 스스로 답한다. 기록이 없는 db.lab.test는 이름 오류, 곧 NXDOMAIN이고, 기록이 있는 www.lab.test는 NOERROR다. 바깥 이름 api.example.org는 `no-resolv`로 위쪽 서버를 두지 않아 물어볼 곳이 없으므로 거절(REFUSED)한다. 오답 해설 - 바깥 이름을 NXDOMAIN으로 본 것은 ''없는 이름''과 ''물어볼 곳이 없는 이름''을 구별하지 못한 것이다. db.lab.test를 REFUSED로 본 것은 local=/lab.test/의 뜻을 놓쳤다. 기록이 없는데 NOERROR로 본 것은 응답 코드 3(이름 오류)을 놓쳤다.'
+  source:
+    quote: '`no-resolv`로 위쪽 서버를 두지 않았으므로, 실험망 바깥 이름은 물어볼 곳이 없어 거절했다.'
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: 4-3
+  objective: 1
+  type: mcq
+  prompt: '`dig @10.77.4.2 shop.lab.test +noall +answer`가 `CNAME www.lab.test.` 줄과 `A 10.77.4.3` 줄을 찍었다. 두 줄의 TTL은 모두 0이다. 이 결과의 뜻으로 맞는 것은?'
+  choices:
+  - 두 이름에 서로 다른 주소가 하나씩 있다
+  - TTL 0은 이 기록이 이미 만료되어 쓸 수 없다는 뜻이다
+  - CNAME 줄은 이 이름의 메일 서버를 가리킨다
+  - '`shop.lab.test`는 `www.lab.test`의 별명이고, 그 정식 이름의 주소가 `10.77.4.3`이다'
+  answer: 3
+  explanation: CNAME은 별명의 정식 이름을 알려 주는 기록이고, 서버는 그 정식 이름의 A 기록을 함께 보냈다. 주소는 `www.lab.test`의 것 하나뿐이다. TTL 0은 답을 기억해 두지 말라는 뜻이지 만료된 기록이라는 뜻이 아니다. 메일 교환은 MX 기록이다.
+  source:
+    quote: '`shop.lab.test`를 물으면 CNAME 한 줄과 그 정식 이름의 A 한 줄이 함께 왔다.'
+- id: ch04-i04
+  rev: 1
+  placement: inline
+  section: 4-4
+  objective: 1
+  type: mcq
+  prompt: 경로 밖의 공격자가 가짜 DNS 응답을 진짜 응답보다 먼저 보내 리졸버가 받아들이게 하려 한다. RFC 5452가 짐작할 수 없게 고르라고 요구하는 두 값, 곧 공격자가 맞혀야 하는 값은?
+  choices:
+  - TTL과 클래스
+  - RD 비트와 AA 비트
+  - 리졸버의 MAC 주소와 TTL
+  - 출발지 포트와 질의 ID
+  answer: 3
+  explanation: 받는 쪽은 주소와 포트, 질의 ID, 질문이 모두 맞는 응답만 받아들인다. 그래서 출발지 포트와 질의 ID가 무작위면 경로 밖의 공격자가 맞히기 어렵다. TTL과 클래스는 응답을 고르는 기준이 아니다. RD는 질의에서 복사되고 AA는 서버가 붙이는 표시라 비밀이 아니다. 경로 밖의 공격자는 MAC 주소를 쓰지 않는다.
+  source:
+    quote: 그리고 출발지 포트와 질의 ID를 짐작할 수 없게 고르라고 요구한다.
+- id: ch04-i05
+  rev: 1
+  placement: inline
+  section: 4-5
+  objective: 2
+  type: predict
+  prompt: 4-5절과 같은 규칙으로 요청을 나눈다. 출력은?
+  code: "raw = (b\"POST /login HTTP/1.1\\r\\n\"\n       b\"Host: www.lab.test\\r\\n\"\n       b\"Content-Length: 13\\r\\n\"\n       b\"\\r\\n\"\n       b\"user=lee&pw=x\")\nhead, body = raw.split(b\"\\r\\n\\r\\n\", 1)\nlines = head.decode(\"ascii\").split(\"\\r\\n\")\nprint(len(lines), lines[0].split(\" \")[1], len(body))\n"
+  choices:
+  - 2 /login 13
+  - 3 /login 13
+  - 4 /login 13
+  - 3 POST 13
+  answer: 1
+  explanation: '`\r\n\r\n`에서 나누면 머리 쪽에는 요청 줄과 머리 두 줄, 모두 세 줄이 남는다. 빈 줄은 나누는 기준으로 쓰여 사라지므로 4가 아니다. 요청 줄도 줄 하나로 세므로 2가 아니다. 요청 줄을 공백으로 나누면 0번이 메서드, 1번이 대상이라 `/login`이 나온다.'
+  source:
+    quote: '`\r\n\r\n`, 곧 CRLF 바로 뒤의 빈 줄이 머리와 본문의 경계다.'
+- id: ch04-i06
+  rev: 1
+  placement: inline
+  section: 4-5
+  objective: 2
+  type: mcq
+  prompt: 4장 로그인 서버가 본문 `로그인 실패` 뒤에 줄바꿈 하나를 붙여 UTF-8로 보낸다. 응답의 `Content-Length` 값은?
+  choices:
+  - '16'
+  - '15'
+  - '17'
+  - '7'
+  answer: 2
+  explanation: '`Content-Length`는 글자 수가 아니라 바이트 수다. 한글 다섯 자는 UTF-8로 15바이트, 공백 1바이트, 줄바꿈 1바이트라 17이다. 7은 글자 수를 센 값이다. 16은 줄바꿈을 빠뜨렸고, 15는 한글만 센 값이다.'
+  source:
+    quote: 본문 `먼저 로그인한다`와 줄바꿈은 UTF-8로 한글 일곱 자 21바이트, 공백 1바이트, 줄바꿈 1바이트라 23바이트다.
+- id: ch04-i07
+  rev: 1
+  placement: inline
+  section: 4-6
+  objective: 3
+  type: mcq
+  prompt: kim이 로그인해 받은 쿠키 `sid=…`를 다른 컴퓨터가 그대로 복사해 `/memo`를 요청했다. 4장 로그인 서버의 판단은?
+  choices:
+  - 출발지 IP가 달라 거절한다
+  - 같은 세션 ID가 두 번 쓰여 그 세션을 지운다
+  - kim의 요청으로 보고 메모를 준다
+  - 비밀번호를 다시 묻는다
+  answer: 2
+  explanation: 서버는 쿠키의 세션 ID를 표에서 찾아 사용자를 정할 뿐, 누가 보냈는지는 따지지 않는다. 모형에서도 복사한 쿠키의 요청이 kim으로 나왔다. 서버 코드에는 출발지 주소를 비교하거나, 비밀번호를 다시 묻거나, 중복 사용을 세는 부분이 없다.
+  source:
+    quote: '**서버는 쿠키 값만 보고 사용자를 정한다.**'
+- id: ch04-i08
+  rev: 1
+  placement: inline
+  section: 4-6
+  objective: 3
+  type: predict
+  prompt: 세션 ID를 `secrets` 대신 차례 번호로 나눠 주는 서버를 흉내 냈다. 출력은?
+  code: "SESSIONS = {}\ncounter = 0\n\ndef login(user):\n    global counter\n    counter += 1\n    sid = f\"{counter:04d}\"\n    SESSIONS[sid] = user\n    return sid\n\nmine = login(\"kim\")\nlogin(\"lee\")\nprint(mine, SESSIONS.get(\"0002\"), SESSIONS.get(\"0003\"))\n"
+  choices:
+  - 0001 None None
+  - 0002 lee None
+  - 0001 lee None
+  - 0001 kim lee
+  answer: 2
+  explanation: kim은 0001을 받았고 다음 로그인한 lee가 0002를 받았다. 자기 값이 0001인 사람은 0002를 넣어 lee의 세션을 바로 얻는다. 0003은 아직 아무도 받지 않아 None이다. 0002를 None으로 본 보기는 짐작한 값이 통하지 않는다고 착각한 것이고, kim이 받은 값은 첫 번호 0001이다.
+  source:
+    quote: 세션 ID를 `0001`, `0002`처럼 차례로 나눠 준다면 다음 사용자의 값을 그대로 맞힐 수 있다.
+- id: ch04-i09
+  rev: 1
+  placement: inline
+  section: 4-7
+  objective: 4
+  type: mcq
+  prompt: 4-7절에서 `neighbor`는 kim의 비밀 메모를 읽었다. 이때 `neighbor`가 서버에 보낸 것은?
+  choices:
+  - '`client`의 MAC 주소로 꾸민 프레임'
+  - 가짜 DNS 응답
+  - '`cap`의 캡처에서 꺼낸 세션 ID를 담은 쿠키'
+  - 캡처에서 얻은 비밀번호로 새로 로그인한 요청
+  answer: 2
+  explanation: '`neighbor`는 캡처에서 `sid=` 값 하나를 꺼내 `curl -b`로 보냈고, 비밀번호 없이 kim의 메모를 받았다. 로그인 요청은 보내지 않았다. MAC 주소나 DNS 응답을 꾸미는 일은 이 실험에서 하지 않았다.'
+  source:
+    quote: 비밀번호를 몰라도 kim의 메모를 읽었다.
+- id: ch04-i10
+  rev: 1
+  placement: inline
+  section: 4-8
+  objective: 4
+  type: mcq
+  prompt: 4-8절에서 `neighbor`의 캡처에는 `hunter2`가 0번 보였다. `neighbor`가 `cap`처럼 `hunter2`를 보려면 무엇이 바뀌어야 하나?
+  choices:
+  - neighbor의 캡처 시간을 10초보다 길게 늘린다
+  - neighbor가 스스로 경로 위에 서서 client와 web 사이의 프레임이 자기 포트로 오게 한다
+  - neighbor를 client, web과 같은 서브넷에 붙인다
+  - neighbor의 tcpdump에 -A 대신 다른 출력 옵션을 준다
+  answer: 1
+  explanation: 브리지는 목적지 MAC을 아는 유니캐스트를 그 포트로만 보내므로, client와 web 사이의 세그먼트는 neighbor의 포트로 오지 않는다. 자기 포트로 오지 않은 프레임은 캡처 프로그램을 켜도 볼 수 없다. 그래서 neighbor가 보려면 거짓 ARP 응답처럼 링크 계층의 믿음을 이용해 스스로 경로 위에 서야 한다(→14장). 오답 해설 - 프레임이 오지 않으니 시간을 늘려도 0번이다. neighbor(10.77.4.5)는 이미 같은 10.77.4.0/28에 있다. 출력 옵션은 받은 패킷을 찍는 모양만 바꾸므로 받지 못한 패킷이 보이게 하지 못한다.
+  source:
+    quote: 공격자가 그 믿음을 이용해 스스로 경로 위에 서면, 지금 `cap`이 본 것을 그대로 본다.
+- id: ch04-i11
+  rev: 1
+  placement: inline
+  section: 4-9
+  objective: 4
+  type: mcq
+  prompt: kim이 로그아웃하자 `neighbor`의 훔친 쿠키 요청이 `먼저 로그인한다`로 끝났다. 그래도 남는 문제는?
+  choices:
+  - 캡처로 이미 드러난 비밀번호
+  - 서버 쪽 표에 남아 계속 통하는 세션 ID
+  - DNS 서버 기록에서 사라진 질의
+  - 공격자가 가진 쿠키 값이 저절로 바뀌는 것
+  answer: 0
+  explanation: 로그아웃은 서버 쪽 표에서 세션을 지워 훔친 쿠키를 무효로 만들 뿐이다. 평문으로 보낸 비밀번호는 이미 관찰자의 손에 있다. 세션은 지워졌으므로 계속 통하지 않는다. 쿠키 값은 공격자 손에 그대로 있지만 가리키는 세션이 없다. DNS 기록은 로그아웃과 상관이 없다.
+  source:
+    quote: 평문으로 보낸 비밀번호는 이 방법으로 되돌릴 수 없다.
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: 4-2
+  objective: 1
+  type: blank
+  prompt: '4-4절의 질의 줄은 `IP 10.77.4.4.40053 > 10.77.4.2.53: 41741+ A? www.lab.test. (30)`이다. 이 질의에 대한 진짜 응답이라면 DNS 헤더의 첫 16비트에는 어떤 수가 들어 있어야 하나? (10진수)'
+  answer:
+  - '41741'
+  explanation: 헤더의 첫 16비트는 질의 ID다. 질의를 만든 프로그램이 정하고 응답에 그대로 복사하므로, 응답도 41741을 달고 와야 짝이 맞는다. tcpdump 응답 줄이 같은 41741로 시작한 까닭이다. 질의 ID가 맞지 않는 응답은 RFC 5452대로 받아들이지 않는다. 0이나 1로 답했다면 ID를 응답이 새로 정한다고 본 것이다.
+  source:
+    quote: 헤더의 첫 16비트는 질의 ID다.
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: 4-3
+  objective: 1
+  type: mcq
+  prompt: 4장 실험망의 `dns`에 기록이 없는 `db.lab.test`를 물었다. 응답의 `flags`로 맞는 것은?
+  choices:
+  - qr aa rd ra
+  - qr rd ra
+  - qr aa
+  - rd ra
+  answer: 1
+  explanation: qr은 응답이라는 표시, rd는 질의에서 복사된 RD, ra는 서버가 대신 풀어 줄 수 있다는 표시다. aa는 서버가 직접 가진 기록으로 답했을 때 붙고, 4-3절에서도 www.lab.test에만 붙고 없는 이름 nope.lab.test에는 붙지 않았다. db.lab.test도 기록이 없으므로 aa가 없다. 오답 해설 - 'qr aa rd ra'는 www.lab.test처럼 기록이 있을 때의 모양이다. 'qr aa'는 질의에서 복사되는 rd를 빠뜨렸다. 'rd ra'는 응답이라는 표시 qr을 빠뜨렸다.
+  source:
+    quote: '`aa`는 답한 서버가 그 이름의 권한 서버라는 표시로, 직접 가진 기록으로 답한 `www.lab.test`에만 붙었다.'
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: 4-3
+  objective: 1
+  type: ox
+  prompt: dnsmasq의 `log-queries` 기록에는 어떤 이름을 물었는지만 남고, 누가 물었는지는 남지 않는다.
+  answer: false
+  explanation: 기록 줄 `query[A] www.lab.test from 10.77.4.4`처럼 묻는 쪽의 주소가 함께 남는다. DNS 서버를 운영하는 쪽은 누가 어떤 이름에 접속하려 했는지 알 수 있다.
+  source:
+    quote: '**DNS 서버의 기록에는 누가(`from 10.77.4.4`) 어떤 이름을 물었는지가 그대로 남는다.**'
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: 4-4
+  objective: 1
+  type: mcq
+  prompt: '`shop.lab.test`를 물었을 때 dns 쪽에서 캡처한 응답 줄이 `IP 10.77.4.2.53 > 10.77.4.4.40053: 28728* 2/0/0 CNAME www.lab.test., A 10.77.4.3 (73)`이다. 이 줄에 대한 설명으로 맞는 것은?'
+  choices:
+  - 질의 ID는 28728이고, 권한 있는 답으로 답 기록 둘(CNAME, A)이 왔다
+  - 질의 ID는 28728이고, 답 기록은 없이 권한 기록 둘이 왔다
+  - 질의 ID는 2이고, 답 기록은 0개, 추가 기록은 0개다
+  - 질의 ID는 28728이고, *는 RD가 켜졌다는 표시다
+  answer: 0
+  explanation: 응답 줄은 질의 ID로 시작하고, *는 권한 있는 답(AA), 2/0/0은 답·권한·추가 기록의 개수다. 그래서 답 기록이 둘이고, 그 둘이 뒤에 적힌 CNAME과 A다. 4-3절에서 shop.lab.test를 물으면 CNAME 한 줄과 정식 이름의 A 한 줄이 함께 온 것과 같다. 오답 해설 - 2/0/0을 권한 기록 둘로 읽으면 순서(답·권한·추가)를 바꿔 읽은 것이다. 2는 질의 ID가 아니라 답 기록 개수다. RD 표시는 질의 줄의 +이고, 응답 줄의 *는 AA다.
+  source:
+    quote: 응답 줄은 같은 ID로 시작하고, `*`는 권한 있는 답(AA), `1/0/0`은 답·권한·추가 기록의 개수다.
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: 4-5
+  objective: 2
+  type: mcq
+  prompt: '로그인 요청을 손으로 보냈다. 머리에 `Content-Length: 5`라고 잘못 적고(`Transfer-Encoding` 머리는 없다), 빈 줄 뒤에 `user=kim&password=hunter2`를 붙였다. HTTP/1.1 규칙대로라면 서버가 이 요청의 본문으로 읽는 것은?'
+  choices:
+  - user=kim&password=hunter2
+  - kim&password=hunter2
+  - 빈 줄 뒤에서 연결이 끝날 때까지 온 바이트 모두
+  - user=
+  answer: 3
+  explanation: 빈 줄 뒤가 본문이고, Transfer-Encoding 머리가 없으면 본문 길이는 Content-Length 머리의 10진수 값이 정한다. 그래서 서버는 빈 줄 뒤 5바이트 `user=`만 본문으로 읽는다. 4장 web.py는 parse_qs로 이 본문을 풀므로 user 값이 비어 로그인이 실패한다. 오답 해설 - 본문 전체를 읽는다고 본 보기는 서버가 실제로 온 바이트를 다 센다고 착각한 것이다. 'kim&…'은 이름 칸을 건너뛴다고 본 것이다. 연결이 끝날 때까지 읽는 것은 Content-Length가 정하는 HTTP/1.1 규칙과 다르다.
+  source:
+    quote: 빈 줄 뒤가 **본문**(message body)이고, 본문 길이는 보통 `Content-Length` 머리의 10진수 값이 정한다.
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: 4-5
+  objective: 2
+  type: ox
+  prompt: '`curl -d "user=kim&password=hunter2"`로 보낸 `application/x-www-form-urlencoded` 본문은, 평문 HTTP 캡처에서 비밀번호가 글자 그대로 보인다.'
+  answer: true
+  explanation: 이 형식은 이름과 값을 `=`와 `&`로 이어 적는 규칙일 뿐 암호화가 아니다. `parse_qs`로 바로 풀리고, 4-7절의 서버 쪽 캡처에서도 `password=hunter2`가 그대로 보였다.
+  source:
+    quote: 이 형식은 글자를 옮겨 적는 규칙일 뿐 숨기는 장치가 아니다.
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: 4-6
+  objective: 3
+  type: predict
+  prompt: 4-6절의 서버 쪽 규칙을 작은 모형으로 따라간다. 출력은?
+  code: "from http.cookies import SimpleCookie\n\nSESSIONS = {\"ab12\": \"kim\"}\n\ndef who(cookie_header):\n    cookie = SimpleCookie(cookie_header)\n    return SESSIONS.get(cookie[\"sid\"].value) if \"sid\" in cookie else None\n\nprint(who(\"sid=ab12\"), who(\"sid=ab13\"), who(\"\"))\n"
+  choices:
+  - kim None None
+  - kim kim None
+  - None None None
+  - kim None kim
+  answer: 0
+  explanation: 서버는 쿠키 값만 보고 사용자를 정한다. sid=ab12는 표에 있어 kim이다. sid=ab13은 한 글자만 달라도 표에 없는 값이라 None이다. 빈 머리에는 sid가 없어 None이다. 오답 해설 - 'kim kim None'은 비슷한 값이면 통한다고 본 것인데, 짐작한 쿠키는 4-6절 모형에서도 None이었다. 'None None None'은 표에 있는 값도 거절한다고 본 것이다. 'kim None kim'은 쿠키가 없을 때 마지막 사용자로 정한다고 착각한 것이다.
+  source:
+    quote: '**서버는 쿠키 값만 보고 사용자를 정한다.**'
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: 4-6
+  objective: 3
+  type: mcq
+  prompt: 4-6절에서 curl 쿠키 파일의 sid 줄 만료 칸이 `0`이었다. 그런데 같은 파일을 `-b`로 준 셋째 요청에는 이 쿠키가 실려 kim의 메모를 받았다. 만료 칸 `0`의 뜻으로 맞는 것은?
+  choices:
+  - 0초 뒤에 지워진다
+  - 만료 시각이 정해져 있지 않다
+  - 이미 만료되어 다음 요청에는 실리지 않는다
+  - 서버 쪽 표에 적힌 세션 번호다
+  answer: 1
+  explanation: 원고는 쿠키 파일의 0을 만료 시각이 없다는 뜻으로 적는다. 서버의 Set-Cookie에 Expires도 Max-Age도 없었기 때문이다. 오답 해설 - 0초 뒤 지워지거나 이미 만료된 쿠키라면 셋째 요청에 실리지 않았을 것이다. 세션 번호는 sid 칸의 값이고 만료 칸과 관계없다.
+  source:
+    quote: 쿠키 파일의 `0`은 만료 시각이 없다는 뜻이다.
+- id: ch04-e09
+  rev: 1
+  placement: end
+  section: 4-8
+  objective: 4
+  type: blank
+  prompt: 4-7절의 로그인과 메모 요청 동안, `cap`과 `neighbor`뿐 아니라 `dns` 컨테이너 안에서도 `tcp port 80`을 `-A`로 캡처했다고 하자. 4-8절의 결론대로라면 `dns`의 캡처에서 `hunter2`는 몇 번 보이겠나? (숫자)
+  answer:
+  - '0'
+  - 0번
+  explanation: 평문은 경로 위에 있는 누구나 보지만, 같은 브리지에 있다는 것만으로는 경로 위가 아니다. client와 web 사이의 세그먼트는 서로를 목적지로 하는 유니캐스트라 dns의 포트로 오지 않는다. 그래서 neighbor처럼 0번이다. 1로 답했다면 같은 망의 컨테이너는 모두 볼 수 있다고 본 것이다.
+  source:
+    quote: 정확히는 **경로 위에 있는 누구나** 본다.
+- id: ch04-e10
+  rev: 1
+  placement: end
+  section: 4-9
+  objective: 4
+  type: mcq
+  prompt: 세션 쿠키에 `Secure` 속성을 붙였다. 쿠키를 받은 뒤 사용자가 평문 `http://www.lab.test/memo`로 메모를 요청하면 어떻게 되나?
+  choices:
+  - 쿠키가 요청에 실리지 않아 서버가 `401`과 `먼저 로그인한다`로 답한다
+  - 쿠키가 암호화되어 실리고 서버가 메모를 준다
+  - 쿠키가 평문으로 실리고 서버가 메모를 준다
+  - 쿠키가 실리지만 서버가 다른 IP 주소에서 온 쿠키라며 거절한다
+  answer: 0
+  explanation: RFC 6265는 Secure 속성이 붙은 쿠키를 안전한 통로로 가는 요청에만 싣는다고 정한다. 평문 HTTP 요청에는 쿠키가 실리지 않으므로, 서버는 쿠키 없는 요청으로 보고 4-5절처럼 401로 답한다. 오답 해설 - Secure는 쿠키를 싣는 조건을 정할 뿐 값을 암호화하지 않는다. 쿠키가 평문 HTTP로 실리지 않게 하는 것이 이 속성의 목적이다. 4장 서버는 쿠키 값만 보고 사용자를 정하며 출발지 주소를 비교하지 않는다.
+  source:
+    quote: RFC 6265는 이 속성이 붙은 쿠키를 안전한 통로로 가는 요청에만 싣는다고 정한다
+- id: ch04-e11
+  rev: 1
+  placement: end
+  section: 4-9
+  objective: 4
+  type: mcq
+  prompt: 4-9절의 `web` 접근 기록 네 줄만으로는 알 수 **없는** 것은?
+  choices:
+  - 10.77.4.5가 GET /memo에 200을 받은 적이 있다
+  - 10.77.4.4가 로그아웃(POST /logout)을 요청했다
+  - 로그아웃 뒤 10.77.4.5의 GET /memo가 401로 거절됐다
+  - 10.77.4.4와 10.77.4.5의 GET /memo가 같은 세션 ID로 왔다
+  answer: 3
+  explanation: 기록에는 클라이언트 IP 주소, 시각, 요청 줄, 상태 코드가 남지만 세션 ID는 없다. 그래서 두 GET /memo가 같은 세션이었다는 것까지는 알 수 없다. 오답 해설 - 10.77.4.5의 200, 10.77.4.4의 POST /logout, 그 뒤 10.77.4.5의 401은 모두 기록 줄에 주소와 요청 줄, 상태 코드로 그대로 남아 있다.
+  source:
+    quote: 다만 이 기록에는 세션 ID가 없어서, 두 줄이 같은 세션이었다는 것까지는 알 수 없다.

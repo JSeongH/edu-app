@@ -1,0 +1,122 @@
+read_files: ["/home/user/blind/netsec_ch15/quiz.yaml", "/home/user/blind/netsec_ch15/원고.md"]
+answers:
+  - id: ch15-i01
+    answer: 2
+    quote: "그래서 대역폭 고갈은 서버 안의 nftables 규칙으로 막을 수 없다."
+    confidence: 높음
+    flags: []
+    note: "15-2절 표의 '대역폭 고갈 | 서버까지 오는 회선 | ... | 서버 앞단(회선 제공자, 앞단 방어 서비스)'도 근거."
+  - id: ch15-i02
+    answer: 0
+    quote: "그래서 3방향 핸드셰이크는 커널이 처리하고, 앱은 아무 일도 하지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-i03
+    answer: 1
+    quote: '그래서 자기가 연 적 없는 연결의 SYN-ACK가 오면 RST로 "그런 연결은 없다"고 답한다.'
+    confidence: 높음
+    flags: []
+    note: '뒤 문장 "서버는 RST를 받고 반열린 연결을 지운다."와 함께 근거.'
+  - id: ch15-i04
+    answer: true
+    quote: "Linux 커널 문서는 SYN-ACK를 다시 보내는 기본 횟수(`tcp_synack_retries`)가 5이고, 이때 반열린 연결은 63초 뒤에 끝난다고 적는다."
+    confidence: 중간
+    flags: []
+    note: "원고 값은 63초다. 문항의 '약 1분'을 63초로 받아들이면 참이다. '약'의 폭을 학습자가 망설일 수 있다."
+  - id: ch15-i05
+    answer: 2
+    quote: "거절 메시지가 아니라 시간 초과다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-i06
+    answer: 1
+    quote: "차이는 대기열이 찬 뒤에 온 SYN을 처리하는 방식이다."
+    confidence: 높음
+    flags: []
+    note: "15-6절 '대신 연결에 필요한 정보를 SYN-ACK의 순서 번호에 담아 보낸다.'와 '서버는 이 1개로 연결을 맺었다.'도 근거."
+  - id: ch15-i07
+    answer: false
+    quote: "Linux 커널 문서는 쿠키가 비상용 장치이며, 정상 접속이 많은 서버를 버티게 하려고 쓰면 안 된다고 경고한다."
+    confidence: 높음
+    flags: []
+    note: "뒤 문장 '그런 서버라면 대기열 길이(...)를 먼저 늘린다.'"
+  - id: ch15-i08
+    answer: 1
+    quote: '네 번째 SYN이 올 때 이 주소의 연결은 이미 3개였고, "3개를 넘으면"에 해당해 RST를 받았다.'
+    confidence: 높음
+    flags: []
+    note: "over 3에서 3개 성공이므로 over 2에서는 2개 성공. 원고의 Red Hat 예('ct count over 2'로 주소마다 SSH 연결을 2개로 제한)와도 맞는다."
+  - id: ch15-i09
+    answer: 1
+    quote: "토큰은 정해진 속도로 다시 채워지지만 통의 크기를 넘지 않는다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 '4'."
+  - id: ch15-i10
+    answer: true
+    quote: "반열린 연결과 nftables 규칙은 컨테이너의 네트워크 네임스페이스 안에만 있으므로 컨테이너와 함께 사라진다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e01
+    answer: 2
+    quote: "| 응용 자원 고갈(application layer) | 앱의 작업자, 데이터베이스 연결, CPU | 무거운 검색 요청을 반복한다 | 앱의 속도 제한, 연결 제한 |"
+    confidence: 높음
+    flags: []
+    note: "15-2절 표의 행."
+  - id: ch15-e02
+    answer: "syn-recv"
+    quote: "`ss -tan state syn-recv`는 `SYN-RECEIVED` 상태의 TCP 연결만 보인다."
+    confidence: 높음
+    flags: []
+    note: "암기형에 가깝다."
+  - id: ch15-e03
+    answer: 0
+    quote: "속인 주소에 컴퓨터가 없으면 RST가 오지 않아 반열린 연결이 남는다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장과 거의 같다."
+  - id: ch15-e04
+    answer: 1
+    quote: "9와 11을 더하면 보낸 SYN 20개다."
+    confidence: 높음
+    flags: []
+    note: "30 - 9 = 21. 'TcpExtTCPReqQFullDrop은 대기열이 차서 버린 연결 요청의 수이고 11이다.'"
+  - id: ch15-e05
+    answer: false
+    quote: "출발지를 속인 공격은 주소가 흩어지므로 주소를 막는 방법이 잘 통하지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e06
+    answer: "TcpExtSyncookiesSent"
+    quote: "| 쿠키로 답한 요청(15-6절) | `nstat -az TcpExtSyncookiesSent` | 쿠키를 켠 서버에서 늘어난다 |"
+    confidence: 높음
+    flags: []
+    note: "암기형에 가깝다."
+  - id: ch15-e07
+    answer: 1
+    quote: "공격자는 ACK를 보내지 않았고, 손님만 ACK를 보내 `SyncookiesRecv`가 1이 됐다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e08
+    answer: 1
+    quote: "회사 하나가 NAT로 주소 하나를 함께 쓰면(2장) 직원 넷만 접속해도 넷째가 거절된다."
+    confidence: 높음
+    flags: []
+    note: "직원마다 연결 하나씩 연다는 가정이 원고 문장에 기대고 있다. 문항 자체에는 그 가정이 적혀 있지 않지만 '쉽다'는 표현으로 정답은 하나로 정해진다."
+  - id: ch15-e09
+    answer: 1
+    quote: "토큰은 정해진 속도로 다시 채워지지만 통의 크기를 넘지 않는다."
+    confidence: 높음
+    flags: []
+    note: "분당 1개로 통 크기 4를 다시 채우려면 약 4분. '15-7절의 ping 20개 중 4개 통과는 이 모형에서 통 크기 4, 분당 1개로 계산한 결과와 같다.'"
+  - id: ch15-e10
+    answer: 1
+    quote: "토큰 버킷과 자주 비교하는 방식은 1초 단위로 요청 수를 세는 고정 창이다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 '4'."

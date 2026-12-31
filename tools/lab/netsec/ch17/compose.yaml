@@ -1,0 +1,41 @@
+name: ns17
+services:
+  web:
+    image: netsec-lab:1
+    cap_add: [NET_ADMIN]
+    volumes:
+      - ./app.py:/lab/app.py:ro
+    command: ["python3", "-u", "/lab/app.py"]
+    networks:
+      lab:
+        ipv4_address: 10.77.17.2
+        mac_address: "02:42:0a:4d:11:02"
+  capture:
+    image: netsec-lab:1
+    network_mode: "service:web"
+    cap_add: [NET_ADMIN, NET_RAW]
+  scanner:
+    image: netsec-lab:1
+    networks:
+      lab:
+        ipv4_address: 10.77.17.3
+        mac_address: "02:42:0a:4d:11:03"
+  user:
+    image: netsec-lab:1
+    networks:
+      lab:
+        ipv4_address: 10.77.17.4
+        mac_address: "02:42:0a:4d:11:04"
+  guesser:
+    image: netsec-lab:1
+    networks:
+      lab:
+        ipv4_address: 10.77.17.5
+        mac_address: "02:42:0a:4d:11:05"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.17.0/28
+          gateway: 10.77.17.1

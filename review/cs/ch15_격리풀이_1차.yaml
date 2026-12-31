@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/cs_ch15/quiz.yaml", "/home/user/blind/cs_ch15/원고.md"]
+answers:
+  - id: ch15-e05
+    answer: 0
+    quote: "판정은 다음과 같다. need ≤ work인 스레드를 하나 찾아 끝냈다고 보고 그 allocation을 work에 돌려받는다."
+    confidence: 높음
+    flags: []
+    note: "avail 1 → P1(need 1) 끝내 3 → P0(need 2) 끝내 4 → P2(need 3). 실행 결과 '[1, 0, 2]'."
+  - id: ch15-i02
+    answer: 0
+    quote: "카운터를 0으로 시작하면 세마포어는 순서를 맞추는 신호가 된다. 아래에서 `second` 스레드를 먼저 시작해도 `first`가 반납하기 전에는 지나가지 못한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-i03
+    answer: false
+    quote: "Python 공식 문서는 `notify()`가 락을 풀지 않으므로 깨어난 스레드는 알린 스레드가 락을 놓은 뒤에야 `wait()`에서 돌아온다고 적는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-i07
+    answer: "P0 P1 P2"
+    quote: "어떤 실행 순서로 모든 스레드에게 need를 채워 주고 끝낼 수 있으면 그 상태를 **안전 상태**(safe state)라고 한다."
+    confidence: 높음
+    flags: [보기가 정답을 암시]
+    note: "need = P0 2, P1 3, P2 1. available 2로 번호가 작은 P0부터 된다 → work 5 → P1 → P2. 원고의 is_safe로 실행해도 ['P0', 'P1', 'P2']. 문제가 답 형식 예로 든 'P0 P1 P2'가 정답과 글자까지 같다. 형식 예를 'P2 P0 P1' 같은 다른 순서로 바꾸거나 수치를 바꿔야 한다."
+  - id: ch15-i01
+    answer: 0
+    quote: "세마포어는 누가 얻었는지 기억하지 않고 개수만 센다. 그래서 얻지 않은 스레드도 반납할 수 있고, 실수로 반납을 한 번 더 하면 카운터가 처음 값보다 커진다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '[True, False, True, True]'."
+  - id: ch15-e07
+    answer: "0"
+    quote: "T2는 더 기다리지 않으므로 사이클이 사라졌다."
+    confidence: 높음
+    flags: []
+    note: "T2를 지우고 T1이 락을 얻으면 남은 간선은 T3 → T1, T4 → T1뿐이고 T1은 아무것도 기다리지 않는다. 사이클 없음."
+  - id: ch15-e10
+    answer: "0"
+    quote: "A가 나가면 카운터는 그대로 0이고 C가 들어간다."
+    confidence: 높음
+    flags: []
+    note: "A, B, C가 들어가 카운터 0, D·E 대기. A가 반납하면 D에게 바로 넘어가 카운터는 0 그대로."
+  - id: ch15-i08
+    answer: false
+    quote: "그래서 은행원은 자원이 남아 있어도 P0을 기다리게 한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e02
+    answer: false
+    quote: "다만 이 순서는 `Barrier`로 일부러 만든 것이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e06
+    answer: 0
+    quote: "회피는 최대 요구량을 미리 알아야 쓸 수 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e04
+    answer: 0
+    quote: "이를 **라이브락**(livelock)이라고 한다. OSTEP은 다시 시도하기 전에 무작위로 잠깐 기다리는 방법을 제안한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-i09
+    answer: 0
+    quote: "T4도 멈춰 있지만 사이클에 들지 않았다. T4는 사이클 속 T1을 기다릴 뿐이라, 사이클이 풀리면 함께 풀린다. T5는 아무것도 기다리지 않는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e08
+    answer: 0
+    quote: "이 버퍼는 \"가득 참\"과 \"비어 있음\"을 한 조건 변수로 기다린다. 그래서 상태를 바꿀 때마다 `notify_all()`로 모두 깨우고, 깨어난 스레드가 각자 `while`로 자기 조건을 다시 본다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "정답 보기가 원고 문장을 거의 그대로 옮겼다."
+  - id: ch15-i05
+    answer: 0
+    quote: "T1과 T2가 첫 락을 하나씩 잡자마자 실행할 수 있는 스레드가 사라졌다."
+    confidence: 높음
+    flags: []
+    note: "문항이 '아래 스케줄'이라 했지만 스케줄은 보기에 있다. 문구를 '다음 중 어느 스케줄을 주면'처럼 고치면 더 분명하다. 다른 보기(T1,T1 / T2,T2,T2 / T1,T1,T1)는 한 스레드가 두 락을 다 잡아 교착이 아니다."
+  - id: ch15-e03
+    answer: 1
+    quote: "| **점유 대기**(hold and wait) | 자원을 쥔 채 다른 자원을 기다린다 | T1은 A를 쥔 채 B를 기다린다 |"
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "문항 문장이 원고 표의 칸을 그대로 옮겼다."
+  - id: ch15-e01
+    answer: 1
+    quote: "`BoundedSemaphore`는 카운터가 처음 값을 넘으면 `ValueError`를 낸다."
+    confidence: 높음
+    flags: []
+    note: "실행하면 ValueError: Semaphore released too many times가 나고 '끝'은 출력되지 않는다."
+  - id: ch15-i06
+    answer: 3
+    quote: "OSTEP은 그중 순환 대기를 깨는 방법을 가장 실용적이라고 보고, 락을 얻는 순서를 전체에 하나로 정하는 방법을 든다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch15-e09
+    answer: true
+    quote: "락마다 주인이 하나뿐이면 대기 그래프에 **사이클**(cycle)이 있는 것과 교착 상태는 같은 뜻이다."
+    confidence: 중간
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: "원고 문장의 대우다. 다만 '프로그램'이 락 말고 세마포어·조건 변수도 쓰면 사이클 없이도 멈출 수 있어, '락만 쓰는 프로그램'으로 범위를 밝히면 더 안전하다."
+  - id: ch15-i04
+    answer: 0
+    quote: "C1은 깨어났지만 락을 다시 얻기 전에 C2가 먼저 들어와 빵을 가져갔다."
+    confidence: 높음
+    flags: []
+    note: ""

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">가상 주소 21을 물리 주소 117로 바꾸기</title>
+  <desc id="desc">주소 공간 64바이트, 페이지 16바이트인 예다. 가상 주소 21은 6비트 2진수 010101이다. 위 2비트 01은 가상 페이지 번호 1, 아래 4비트 0101은 오프셋 5다. 페이지 표의 칸 0은 프레임 3, 칸 1은 프레임 7, 칸 2는 프레임 5, 칸 3은 프레임 2를 가리킨다. 칸 1에서 프레임 7을 찾아 2진수 111로 쓰고 오프셋 0101을 그대로 붙이면 물리 주소 1110101, 곧 117이다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/>
+    </marker>
+  </defs>
+  <rect width="680" height="380" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">페이지 번호만 바꾸고 오프셋은 그대로 붙인다</text>
+    <text x="24" y="58" font-size="13" fill="#718096">주소 공간 64바이트, 페이지 16바이트: 오프셋 4비트, 가상 페이지 번호 2비트</text>
+
+    <text x="40" y="96" font-size="14" font-weight="700">가상 주소 21</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">
+      <rect x="40" y="108" width="72" height="44" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="76" y="137" text-anchor="middle">01</text>
+      <rect x="112" y="108" width="120" height="44" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="172" y="137" text-anchor="middle">0101</text>
+    </g>
+    <text x="76" y="172" text-anchor="middle" font-size="12" fill="#2b6cb0">VPN 1</text>
+    <text x="172" y="172" text-anchor="middle" font-size="12">오프셋 5</text>
+
+    <text x="300" y="96" font-size="14" font-weight="700">페이지 표</text>
+    <g font-size="14">
+      <rect x="300" y="108" width="60" height="32" fill="#e2e8f0" stroke="#718096" stroke-width="1"/>
+      <text x="330" y="129" text-anchor="middle">VPN</text>
+      <rect x="360" y="108" width="80" height="32" fill="#e2e8f0" stroke="#718096" stroke-width="1"/>
+      <text x="400" y="129" text-anchor="middle">프레임</text>
+      <rect x="300" y="140" width="60" height="32" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="330" y="161" text-anchor="middle">0</text>
+      <rect x="360" y="140" width="80" height="32" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="400" y="161" text-anchor="middle">3</text>
+      <rect x="300" y="172" width="60" height="32" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+      <text x="330" y="193" text-anchor="middle" font-weight="700">1</text>
+      <rect x="360" y="172" width="80" height="32" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+      <text x="400" y="193" text-anchor="middle" font-weight="700">7</text>
+      <rect x="300" y="204" width="60" height="32" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="330" y="225" text-anchor="middle">2</text>
+      <rect x="360" y="204" width="80" height="32" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="400" y="225" text-anchor="middle">5</text>
+      <rect x="300" y="236" width="60" height="32" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="330" y="257" text-anchor="middle">3</text>
+      <rect x="360" y="236" width="80" height="32" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+      <text x="400" y="257" text-anchor="middle">2</text>
+    </g>
+    <path d="M76 152 C 76 200, 230 190, 294 188" fill="none" stroke="#2b6cb0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="150" y="210" font-size="12" fill="#2b6cb0">VPN으로 칸을 찾는다</text>
+
+    <text x="480" y="96" font-size="14" font-weight="700">물리 주소 117</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20">
+      <rect x="480" y="108" width="72" height="44" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+      <text x="516" y="137" text-anchor="middle">111</text>
+      <rect x="552" y="108" width="104" height="44" rx="6" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+      <text x="604" y="137" text-anchor="middle">0101</text>
+    </g>
+    <text x="516" y="172" text-anchor="middle" font-size="12" fill="#2f855a">프레임 7</text>
+    <text x="604" y="172" text-anchor="middle" font-size="12">오프셋 5</text>
+    <path d="M440 188 C 480 188, 516 200, 516 178" fill="none" stroke="#2f855a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="604" y="190" text-anchor="middle" font-size="12" fill="#718096">가상 주소의 오프셋을</text>
+    <text x="604" y="206" text-anchor="middle" font-size="12" fill="#718096">그대로 붙인다</text>
+
+    <g font-size="13">
+      <text x="40" y="316">7 × 16 + 5 = 117</text>
+      <text x="40" y="340" font-family="ui-monospace, Menlo, Consolas, monospace">(7 &lt;&lt; 4) | 5 = 0b1110101 = 117</text>
+    </g>
+    <text x="480" y="316" font-size="12" fill="#718096">같은 페이지 안의 주소 0~15는</text>
+    <text x="480" y="334" font-size="12" fill="#718096">모두 같은 프레임으로 간다</text>
+  </g>
+</svg>

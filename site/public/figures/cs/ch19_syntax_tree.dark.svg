@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 470" role="img" aria-labelledby="title desc">
+  <title id="title">2 * (3 + 4) - 5의 토큰, 추상 구문 트리, 스택 기계 코드</title>
+  <desc id="desc">맨 위는 토큰 아홉 개 2, 곱하기, 여는 괄호, 3, 더하기, 4, 닫는 괄호, 빼기, 5다. 가운데는 추상 구문 트리다. 뿌리는 빼기이고 왼쪽 자식은 곱하기, 오른쪽 자식은 5다. 곱하기의 왼쪽 자식은 2, 오른쪽 자식은 더하기이고, 더하기의 자식은 3과 4다. 괄호는 트리에 없다. 맨 아래는 트리를 왼쪽, 오른쪽, 연산자 순으로 읽은 스택 기계 코드 일곱 개 PUSH 2, PUSH 3, PUSH 4, BINARY 더하기, BINARY 곱하기, PUSH 5, BINARY 빼기와 결과 9다.</desc>
+  <rect width="680" height="470" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="32" font-size="18" font-weight="700">글자 → 토큰 → 추상 구문 트리 → 스택 기계 코드</text>
+
+    <text x="24" y="66" font-size="13" fill="#a0aec0">토큰(19-3절)</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="16" text-anchor="middle">
+      <rect x="120" y="46" width="40" height="30" rx="6" fill="#1c4532" stroke="#68d391"/><text x="140" y="67">2</text>
+      <rect x="166" y="46" width="40" height="30" rx="6" fill="#1e3a5f" stroke="#63b3ed"/><text x="186" y="67">*</text>
+      <rect x="212" y="46" width="40" height="30" rx="6" fill="#2d3748" stroke="#a0aec0"/><text x="232" y="67">(</text>
+      <rect x="258" y="46" width="40" height="30" rx="6" fill="#1c4532" stroke="#68d391"/><text x="278" y="67">3</text>
+      <rect x="304" y="46" width="40" height="30" rx="6" fill="#1e3a5f" stroke="#63b3ed"/><text x="324" y="67">+</text>
+      <rect x="350" y="46" width="40" height="30" rx="6" fill="#1c4532" stroke="#68d391"/><text x="370" y="67">4</text>
+      <rect x="396" y="46" width="40" height="30" rx="6" fill="#2d3748" stroke="#a0aec0"/><text x="416" y="67">)</text>
+      <rect x="442" y="46" width="40" height="30" rx="6" fill="#1e3a5f" stroke="#63b3ed"/><text x="462" y="67">-</text>
+      <rect x="488" y="46" width="40" height="30" rx="6" fill="#1c4532" stroke="#68d391"/><text x="508" y="67">5</text>
+    </g>
+
+    <text x="24" y="118" font-size="13" fill="#a0aec0">추상 구문 트리</text>
+    <text x="24" y="136" font-size="13" fill="#a0aec0">(19-4·19-5절)</text>
+    <g stroke="#e2e8f0" stroke-width="2">
+      <path d="M340 136 L226 194"/>
+      <path d="M340 136 L454 194"/>
+      <path d="M220 200 L146 264"/>
+      <path d="M220 200 L294 264"/>
+      <path d="M300 270 L246 334"/>
+      <path d="M300 270 L354 334"/>
+    </g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" font-weight="700" text-anchor="middle">
+      <circle cx="340" cy="130" r="24" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="340" y="136">-</text>
+      <circle cx="220" cy="200" r="24" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="220" y="206">*</text>
+      <circle cx="460" cy="200" r="24" fill="#1c4532" stroke="#68d391" stroke-width="2"/><text x="460" y="206">5</text>
+      <circle cx="140" cy="270" r="24" fill="#1c4532" stroke="#68d391" stroke-width="2"/><text x="140" y="276">2</text>
+      <circle cx="300" cy="270" r="24" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/><text x="300" y="276">+</text>
+      <circle cx="240" cy="340" r="24" fill="#1c4532" stroke="#68d391" stroke-width="2"/><text x="240" y="346">3</text>
+      <circle cx="360" cy="340" r="24" fill="#1c4532" stroke="#68d391" stroke-width="2"/><text x="360" y="346">4</text>
+    </g>
+    <text x="500" y="268" font-size="13">더 깊은 + 가</text>
+    <text x="500" y="286" font-size="13">먼저 계산된다.</text>
+    <text x="500" y="304" font-size="13">괄호는 트리 모양으로</text>
+    <text x="500" y="322" font-size="13">바뀌어 사라진다.</text>
+
+    <rect x="24" y="376" width="632" height="76" rx="10" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="40" y="398" font-size="13" font-weight="700">스택 기계 코드(19-7절): 왼쪽 → 오른쪽 → 연산자 순서</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">
+      <text x="40" y="432">PUSH 2</text>
+      <text x="112" y="432">PUSH 3</text>
+      <text x="184" y="432">PUSH 4</text>
+      <text x="256" y="432" fill="#63b3ed">BINARY +</text>
+      <text x="344" y="432" fill="#63b3ed">BINARY *</text>
+      <text x="432" y="432">PUSH 5</text>
+      <text x="504" y="432" fill="#63b3ed">BINARY -</text>
+      <text x="592" y="432" font-weight="700" fill="#fc8181">= 9</text>
+    </g>
+  </g>
+</svg>

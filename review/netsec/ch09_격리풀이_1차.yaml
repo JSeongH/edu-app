@@ -1,0 +1,130 @@
+read_files:
+- /home/user/blind/netsec_ch09/quiz.yaml
+- /home/user/blind/netsec_ch09/원고.md
+answers:
+- id: ch09-e04
+  answer: 0
+  quote: '`reject with tcp reset`은 그 모습을 흉내 내고, `drop`은 아무 답도 하지 않는다.'
+  confidence: 높음
+  flags: []
+  note: '표: reject with tcp reset → 바로 `Connection refused`.'
+- id: ch09-e08
+  answer: false
+  quote: 규칙을 넣기 전에는 마스커레이드가 켜져 있는데도 `outside`가 먼저 건 연결이 성공했다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-e07
+  answer: 0
+  quote: nft(8) 매뉴얼은 2장에서 본 마스커레이드를 언제나 나가는 인터페이스의 IP 주소로 바꾸는 출발지 NAT의 특별한 형태로 설명하고, postrouting에서만 의미가 있다고 적는다.
+  confidence: 높음
+  flags: []
+  note: 회상 문항에 가깝다.
+- id: ch09-i02
+  answer: false
+  quote: 곧 이 규칙은 IPv4 패킷에만 맞는다.
+  confidence: 높음
+  flags: []
+  note: 원고는 IPv6 패킷으로는 확인하지 못했다고 적지만(미검증), 번역 결과로 IPv4만 맞는다고 판단한다.
+- id: ch09-e03
+  answer: false
+  quote: 이 규칙이 없으면 서버가 바깥으로 연결을 열었을 때 돌아오는 응답(출발지 포트가 80이 아닌 패킷)까지 정책에 걸려 버려진다.
+  confidence: 높음
+  flags: []
+  note: input 체인의 다른 규칙이 무엇인지 문제에 없지만, 원고의 일반 규칙으로 판단할 수 있다.
+- id: ch09-e06
+  answer: 0
+  quote: 그래서 운영하는 서버에서는 명령으로 하나씩 고치기보다 규칙 파일 전체를 고쳐 `nft -f`로 한 번에 불러오는 편이 순서를 한눈에 확인하기 쉽다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-i05
+  answer: 0
+  quote: tcpdump는 패킷이 input 훅에 닿기 전에 장치에서 잡으므로, 버려진 패킷도 캡처에는 보인다.
+  confidence: 높음
+  flags: []
+  note: 보기 2는 cap이 서버 네임스페이스를 공유하므로 틀리다.
+- id: ch09-i09
+  answer: 0
+  quote: 흔히 쓰는 `flush ruleset`으로 "깨끗하게" 시작하면 이 표까지 지워진다.
+  confidence: 높음
+  flags: []
+  note: 9-9절 실행에서 flush 뒤 이름 풀이가 실패했다.
+- id: ch09-e10
+  answer: 0
+  quote: 출발지가 `192.168.50.2`인 패킷은 첫 규칙에 걸렸다.
+  confidence: 높음
+  flags: []
+  note: '''첫 규칙''은 DOCKER-INTERNAL의 `! -s 10.77.9.0/28 -o br-... -j DROP`이다.'
+- id: ch09-e01
+  answer: 0
+  quote: 같은 훅에 기본 체인이 여럿이면 우선순위 값이 작은 체인을 먼저 지난다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-e11
+  answer: 0
+  quote: '`tcp dport 80`에는 계열 비교가 없고 4계층 프로토콜만 본다.'
+  confidence: 중간
+  flags: []
+  note: 이 표에는 ICMP 허용 규칙이 아예 없으므로 IPv6 ping은 정책 drop에 걸린다. 22번 허용은 계열 비교가 없어 IPv4·IPv6 모두에 맞는다. 다만 원고는 IPv6 패킷으로 직접 확인하지 못했다(미검증). 문제의 '9-3절의 번역 결과에 따르면'은 정답 판단에 꼭 필요하지 않다(ping 허용 규칙이 없으므로).
+- id: ch09-i06
+  answer: 0
+  quote: 끼워 넣은 규칙이 연결 상태 규칙보다 앞에 있으므로, 이미 맺어진 80번 연결의 패킷까지 버린다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-e09
+  answer: 0
+  quote: 그 방식에는 `DOCKER-USER` 체인이 없어 별도의 표와 기본 체인을 만들어야 한다고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-i07
+  answer: 0
+  quote: 서버가 본 출발지는 `192.168.50.2`가 아니라 `gw`의 주소 `10.77.9.4`다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-i01
+  answer: 0
+  quote: '| `drop` | 소리 없이 버린다 | 응답이 없어 기다리다 시간 초과 |'
+  confidence: 높음
+  flags: []
+  note: 정책 drop이므로 규칙에 맞지 않은 패킷은 drop 판정을 받는다.
+- id: ch09-i08
+  answer: 0
+  quote: 서버를 지키는 규칙은 input에, 두 망 사이를 지키는 규칙은 forward에 건다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-e05
+  answer: 0
+  quote: nftables는 체인의 규칙을 위에서부터 평가하고, `accept`나 `drop` 같은 절대 판정이 나오면 거기서 끝낸다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 drop accept.
+- id: ch09-i10
+  answer: false
+  quote: 컨테이너를 지우면 그 네트워크 네임스페이스와 그 안의 nftables 규칙, `inside`·`outside` 네임스페이스도 함께 사라진다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-i04
+  answer: 0
+  quote: 넷째 줄을 보자. 목적지가 5432번이어도 이미 맺어진 연결의 패킷이면 통과한다.
+  confidence: 높음
+  flags: []
+  note: 실행 결과 ['accept', 'drop', 'accept'].
+- id: ch09-i03
+  answer: 0
+  quote: 80번은 허용, 8080번은 거절(`reject`), 5432번은 어느 규칙에도 맞지 않아 정책(`drop`)으로 간다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch09-e02
+  answer: forward
+  quote: 그런 패킷은 그림의 input 훅을 지나고, 다른 컴퓨터로 넘겨지는 패킷만 forward 훅을 지난다.
+  confidence: 높음
+  flags: []
+  note: ''

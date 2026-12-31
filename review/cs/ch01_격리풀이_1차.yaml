@@ -1,0 +1,110 @@
+read_files: ["/home/user/blind/cs_ch01/quiz.yaml", "/home/user/blind/cs_ch01/원고.md"]
+answers:
+  - id: ch01-e05
+    answer: 0
+    quote: "2진수를 오른쪽부터 4비트씩 묶고 묶음마다 16진수 한 자리로 바꾸면 된다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 -I -c 실행 결과 10100101 7e."
+  - id: ch01-e08
+    answer: 0
+    quote: "둘을 AND하면 가장 낮은 1 비트만 지워진 `1000`이 남는다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 10100000."
+  - id: ch01-e09
+    answer: 0
+    quote: "`perm & W`는 쓰기 비트가 꺼져 있어 0이다."
+    confidence: 높음
+    flags: []
+    note: "perm = 6 = R | W이므로 실행 비트(1)가 꺼져 있다. 실행 결과 False."
+  - id: ch01-e02
+    answer: "255"
+    quote: "바이트 하나는 256가지 값을 담는다. 0부터 세면 0에서 255까지다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 문장의 숫자를 그대로 묻는다."
+  - id: ch01-i01
+    answer: 1
+    quote: "반대로 k가지 상태를 구분하려면 비트가 몇 개 필요할까? $2^n$이 k 이상이 되는 가장 작은 n이다."
+    confidence: 높음
+    flags: []
+    note: "2^8 = 256 < 300 ≤ 512 = 2^9."
+  - id: ch01-e10
+    answer: "5"
+    quote: "def pack565(r, g, b):\n    return (r << 11) | (g << 5) | b"
+    confidence: 높음
+    flags: []
+    note: "근거는 1-7절 코드 블록의 pack565 정의다. 파랑 5비트 위에 놓으므로 5칸."
+  - id: ch01-i03
+    answer: 0
+    quote: "나머지는 낮은 자리부터 나온다."
+    confidence: 높음
+    flags: []
+    note: "나머지 1, 0, 1, 1을 거꾸로 읽어 1101."
+  - id: ch01-e11
+    answer: 0
+    quote: "요일 7개를 3비트에 담으면 한 가지 비트 조합이 남는다."
+    confidence: 높음
+    flags: []
+    note: "12가지는 4비트(16가지)가 필요하고 16 − 12 = 4가 남는다."
+  - id: ch01-i06
+    answer: 0
+    quote: "그래서 켜기는 OR, 끄기는 뒤집은 마스크와 AND, 뒤집기는 XOR다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch01-i07
+    answer: 0
+    quote: "묶음을 꺼내려면 오른쪽으로 밀어 맨 아래로 옮긴 뒤 폭만큼의 1로 마스크한다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 5. 0b11010110 >> 2 = 0b110101, 아래 3비트 101 = 5."
+  - id: ch01-e06
+    answer: 0
+    quote: "8진수는 $8=2^3$이므로 3비트씩 묶는다."
+    confidence: 높음
+    flags: []
+    note: "f\"{0o644:09b}\" 실행 결과 110100100."
+  - id: ch01-i02
+    answer: 0
+    quote: "왼쪽 숫자부터 읽으면서 \"지금까지의 값에 기수를 곱하고 새 숫자를 더한다\"를 반복하면 같은 값이 나온다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 7 256."
+  - id: ch01-e07
+    answer: false
+    quote: "`~0b1100`이 `0b0011`인 3이 아니라 -13이다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 문장의 앞부분을 그대로 옮긴 틀린 문장이다. 실행 결과 -13."
+  - id: ch01-e03
+    answer: 0
+    quote: "10진수 507은 5×100 + 0×10 + 7×1이다."
+    confidence: 높음
+    flags: []
+    note: "b² + 2b + 1 = 16에서 b = 3. 3~9를 대입해 확인한 결과도 3뿐이다."
+  - id: ch01-i04
+    answer: "00111100"
+    quote: "16진수 한 자리를 4비트로 펼친다."
+    confidence: 높음
+    flags: []
+    note: "f\"{0x3c:08b}\" 실행 결과 00111100. 밑줄(0011_1100)이나 공백 표기를 받을지 채점 기준에 적어 두면 좋다."
+  - id: ch01-e04
+    answer: 0
+    quote: "기수가 16이어도 방법은 같다. 16으로 나누고 나머지를 모은다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 [6, 4]."
+  - id: ch01-i05
+    answer: 0
+    quote: "Python에서는 비교 연산보다 `&`가 먼저 계산된다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 True 2 3."
+  - id: ch01-e01
+    answer: false
+    quote: "비트 하나가 늘 때마다 앞의 모든 경우가 \"새 비트가 0인 경우\"와 \"1인 경우\"로 둘씩 갈린다."
+    confidence: 높음
+    flags: []
+    note: "하나가 아니라 두 배로 는다. 이 장의 보기 번호 정답은 i01(1번)을 빼고 모두 0번이다(13개 중 12개). 보기 순서를 섞을 것을 권한다."

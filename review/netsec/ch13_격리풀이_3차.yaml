@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind3/netsec_ch13/quiz.yaml
+- /home/user/blind3/netsec_ch13/원고.md
+answers:
+- id: ch13-e02
+  answer: 1
+  quote: '`Lax`는 여기에 더해, 다른 사이트에서 왔더라도 주소창이 바뀌는 최상위 이동이면서 안전한 메서드(POST, PUT, DELETE 제외)인 요청에도 보낸다.'
+  confidence: 높음
+  flags: []
+  note: '"직접 적어"라는 조건이 기본값 Lax의 2분 예외("쿠키를 설정한 지 2분이 지나지 않은 POST 요청에도 쿠키를 붙인다")를 배제한다. 원고는 이 브라우저 동작을 미검증으로 표시했고, 문항도 "MDN의 설명에 따르면"으로 범위를 좁혀 정답은 하나로 정해진다.'

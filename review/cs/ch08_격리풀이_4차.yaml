@@ -1,0 +1,16 @@
+read_files:
+- /home/user/blind4/cs_ch08/quiz.yaml
+- /home/user/blind4/cs_ch08/원고.md
+answers:
+- id: ch08-i03
+  answer: 2
+  quote: Drepper의 글도 같은 방식으로, 아래 O비트를 줄 안의 오프셋, 그다음 S비트를 집합 선택, 나머지를 태그로 나눈다.
+  confidence: 높음
+  flags: []
+  note: 오프셋 5비트, 인덱스 7비트. 0x1234 → 태그 1, 인덱스 17, 오프셋 20. 실행 결과 (1, 17, 20).
+- id: ch08-e04
+  answer: 2
+  quote: 아래 시뮬레이터는 집합마다 태그 목록을 두고, 앞쪽일수록 오래 쓰지 않은 줄로 관리한다.
+  confidence: 높음
+  flags: []
+  note: A실패 B실패 A적중 C실패(B 축출) B실패(A 축출) A실패(C 축출). 실패 5, 목록 ['B','A'].

@@ -1,0 +1,32 @@
+read_files: ["/home/user/blind2/cs_ch04/quiz.yaml", "/home/user/blind2/cs_ch04/원고.md"]
+answers:
+  - id: ch04-e09
+    answer: true
+    quote: "7 + 1은 8인데 4비트 2의 보수로는 -8이라 오버플로가 1이다."
+    confidence: 높음
+    flags: []
+    note: "출력 블록 '(8, 0, 1)'에서 둘째 값(cout)이 0, 셋째 값(overflow)이 1이다. 오버플로는 '맨 위 칸으로 들어간 자리올림과 맨 위 칸에서 나온 자리올림의 XOR'로 판정한다."
+  - id: ch04-i04
+    answer: true
+    quote: "NAND의 두 입력에 같은 값을 넣으면 NOT이 된다."
+    confidence: 높음
+    flags: []
+    note: "NAND(a,1)=NOT(AND(a,1))=NOT(a). 원고는 NAND(a,a)만 보이므로 진리표('AND가 0일 때, 곧 하나라도 0일 때')로 추론해야 한다. 이해를 묻는 좋은 문항."
+  - id: ch04-i07
+    answer: 0
+    quote: "이 모형에서는 맨 위 합 비트가 2×n단계, 마지막 자리올림이 2×n + 1단계에 나온다."
+    confidence: 높음
+    flags: []
+    note: "2×16+1=33. 보기 32는 합 비트 단계, 34는 17×2로 오답 유도."
+  - id: ch04-e08
+    answer: 0
+    quote: "뺄셈은 2장의 규칙 a − b = a + ¬b + 1을 쓴다. b의 비트마다 XOR를 하나씩 붙이고, 첫 칸의 자리올림 입력에 1을 넣는다."
+    confidence: 높음
+    flags: []
+    note: "2=0010을 sub=1과 XOR하면 1101(13), cin=sub=1."
+  - id: ch04-e11
+    answer: "NAND"
+    quote: "데이터 칸에 XOR의 진리표 출력 열 `0, 1, 1, 0`을 넣고 선택 비트에 a와 b를 넣으면 XOR가 된다."
+    confidence: 높음
+    flags: []
+    note: "선택 00,01,10,11에 1,1,1,0이 나오는 진리표는 NAND. 문항은 mux4(a, b, d)로 적었고 원고 정의는 mux4(s1, s0, d)라 a가 s1(높은 자리)이다. NAND는 대칭이라 답에 영향 없음."

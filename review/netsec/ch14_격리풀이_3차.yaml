@@ -1,0 +1,11 @@
+read_files:
+- /home/user/blind3/netsec_ch14/quiz.yaml
+- /home/user/blind3/netsec_ch14/원고.md
+answers:
+- id: ch14-i08
+  answer: 1
+  quote: '`-v`가 이름 붙은 볼륨 `pki`와 `trust`까지 지우므로 실험용 개인 키와 인증서가 함께 사라진다.'
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 거의 그대로 옮겼다. 절 중간 문항이라 허용할 수도 있지만, 오답 보기(호스트 폴더, 서브넷 설정 파일)가 왜 남는지 생각하게 하는 장치가 약하다.

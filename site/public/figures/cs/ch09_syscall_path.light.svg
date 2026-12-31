@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420" role="img" aria-labelledby="title desc">
+  <title id="title">x86-64 Linux에서 write 시스템 콜이 지나가는 길</title>
+  <desc id="desc">위쪽은 사용자 모드, 아래쪽은 커널 모드이고 가운데 점선이 경계다. 1 사용자 프로그램이 write(1, "hello\n", 6)을 부른다. 2 glibc의 감싼 함수가 rax에 시스템 콜 번호 1, rdi에 1, rsi에 버퍼 주소, rdx에 6을 넣고 syscall 명령을 실행한다. 3 CPU가 커널 모드로 바뀌어 커널 진입점으로 간다. 4 커널이 번호 1을 보고 write 처리기를 실행해 바이트를 쓴다. 5 반환값 6을 rax에 넣고 사용자 모드로 돌아온다. 실패하면 rax에 오류가 오고 감싼 함수가 -1을 돌려주며 errno를 정한다.</desc>
+  <rect width="680" height="420" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">시스템 콜: 사용자 모드에서 커널 모드로 갔다가 돌아온다</text>
+    <rect x="24" y="52" width="632" height="160" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="40" y="74" font-size="13" font-weight="700" fill="#2b6cb0">사용자 모드</text>
+    <rect x="24" y="236" width="632" height="160" rx="12" fill="#ffffff" stroke="#c53030" stroke-width="1.5"/>
+    <text x="40" y="258" font-size="13" font-weight="700" fill="#c53030">커널 모드</text>
+    <path d="M24 224 H656" fill="none" stroke="#718096" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="560" y="220" font-size="11" fill="#718096">모드 경계</text>
+
+    <rect x="40" y="88" width="180" height="96" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="130" y="112" text-anchor="middle" font-size="13" font-weight="700">① 사용자 프로그램</text>
+    <text x="130" y="138" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">write(1, "hello\n", 6)</text>
+    <text x="130" y="162" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">os.write(1, …)</text>
+
+    <rect x="260" y="88" width="230" height="96" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="375" y="110" text-anchor="middle" font-size="13" font-weight="700">② glibc 감싼 함수</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+      <text x="276" y="132">rax=1  rdi=1</text>
+      <text x="276" y="150">rsi=버퍼  rdx=6</text>
+      <text x="276" y="170" font-weight="700">syscall</text>
+    </g>
+
+    <rect x="520" y="88" width="120" height="96" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="580" y="112" text-anchor="middle" font-size="13" font-weight="700">⑤ 돌아옴</text>
+    <text x="580" y="138" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">rax = 6</text>
+    <text x="580" y="160" text-anchor="middle" font-size="11">실패면 -1, errno</text>
+
+    <rect x="200" y="280" width="170" height="80" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="285" y="304" text-anchor="middle" font-size="13" font-weight="700">③ 커널 진입점</text>
+    <text x="285" y="326" text-anchor="middle" font-size="12">모드를 커널로,</text>
+    <text x="285" y="344" text-anchor="middle" font-size="12">번호 1을 본다</text>
+    <rect x="420" y="280" width="200" height="80" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="520" y="304" text-anchor="middle" font-size="13" font-weight="700">④ write 처리기</text>
+    <text x="520" y="326" text-anchor="middle" font-size="12">디스크립터 1에</text>
+    <text x="520" y="344" text-anchor="middle" font-size="12">6바이트를 쓴다</text>
+
+    <path d="M220 136 H250" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M260 136 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <path d="M330 184 V270" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M330 280 l-6 -12 h12 z" fill="#c53030"/>
+    <text x="338" y="246" font-size="12" fill="#c53030">트랩</text>
+    <path d="M370 320 H410" fill="none" stroke="#c53030" stroke-width="2"/>
+    <path d="M420 320 l-10 -6 v12 z" fill="#c53030"/>
+    <path d="M580 280 V194" fill="none" stroke="#2f855a" stroke-width="2.5"/>
+    <path d="M580 184 l-6 12 h12 z" fill="#2f855a"/>
+    <text x="588" y="246" font-size="12" fill="#2f855a">돌아가기</text>
+  </g>
+</svg>

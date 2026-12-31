@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">24장에서 만드는 작은 컴퓨터의 전체 구성</title>
+  <desc id="desc">위쪽 줄은 번역 과정이다. 어셈블리 소스가 어셈블러로 들어가 1단계에서 기호 표(loop는 0, n은 7)를, 2단계에서 기계어 워드 0207, 0800 등을 만들고, 그 결과가 기계어 A와 B가 된다. 아래쪽 줄은 실행 과정이다. 오른쪽 물리 메모리에는 16워드짜리 프레임 네 개가 있고 프레임 1에 A, 프레임 3에 B가 실려 있으며 프레임 0과 2는 비어 있다. 가운데 커널 상자에는 A와 B의 PCB(PC와 ACC 저장 칸), 준비 큐, 페이지 표 A는 0에서 1, B는 0에서 3이 있다. 왼쪽 CPU는 PC와 ACC 두 레지스터를 가지고, 메모리에 접근할 때 페이지 표로 주소를 변환한다. CPU 아래 타이머가 명령 3개마다 인터럽트를 걸면 커널이 CPU의 레지스터를 PCB에 저장하고 다음 프로세스의 값을 복원한다.</desc>
+  <rect width="680" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a" font-size="13">
+    <text x="24" y="32" font-size="18" font-weight="700">글자 → 숫자 → 실행, 그리고 CPU 하나를 나눠 쓰기</text>
+
+    <!-- 번역 줄 -->
+    <rect x="24" y="52" width="140" height="92" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="94" y="72" text-anchor="middle" font-weight="700">어셈블리 소스</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+      <text x="36" y="94">loop: LOAD n</text>
+      <text x="36" y="112">      OUT</text>
+      <text x="36" y="130">n: .word 3</text>
+    </g>
+    <path d="M164 98 H192" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M200 98 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <rect x="200" y="52" width="240" height="92" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="320" y="72" text-anchor="middle" font-weight="700">두 단계 어셈블러</text>
+    <text x="212" y="96">1단계 기호 표: loop → 0, n → 7</text>
+    <text x="212" y="118">2단계 기계어: 0207 0800 …</text>
+    <text x="212" y="136" font-size="11" fill="#718096">24-3·24-4절</text>
+    <path d="M440 98 H468" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M476 98 l-10 -6 v12 z" fill="#1f2d3a"/>
+    <rect x="476" y="52" width="180" height="92" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="566" y="72" text-anchor="middle" font-weight="700">기계어</text>
+    <text x="566" y="96" text-anchor="middle">A: 9워드</text>
+    <text x="566" y="118" text-anchor="middle">B: 11워드</text>
+
+    <!-- 물리 메모리 -->
+    <text x="586" y="178" text-anchor="middle" font-weight="700">물리 메모리(64워드)</text>
+    <rect x="516" y="186" width="140" height="40" fill="#ffffff" stroke="#718096"/>
+    <text x="586" y="211" text-anchor="middle" fill="#718096">프레임 0: 빈칸</text>
+    <rect x="516" y="226" width="140" height="40" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="586" y="251" text-anchor="middle">프레임 1: A</text>
+    <rect x="516" y="266" width="140" height="40" fill="#ffffff" stroke="#718096"/>
+    <text x="586" y="291" text-anchor="middle" fill="#718096">프레임 2: 빈칸</text>
+    <rect x="516" y="306" width="140" height="40" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="586" y="331" text-anchor="middle">프레임 3: B</text>
+    <path d="M566 144 V160" fill="none" stroke="#1f2d3a" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="656" y="364" text-anchor="end" font-size="11" fill="#718096">24-6절: 커널이 페이지 표대로 싣는다</text>
+
+    <!-- CPU와 타이머 -->
+    <rect x="24" y="186" width="140" height="80" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="94" y="208" text-anchor="middle" font-weight="700">CPU</text>
+    <rect x="36" y="220" width="54" height="32" rx="4" fill="#f7fafc" stroke="#1f2d3a"/>
+    <text x="63" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">PC</text>
+    <rect x="98" y="220" width="54" height="32" rx="4" fill="#f7fafc" stroke="#1f2d3a"/>
+    <text x="125" y="241" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ACC</text>
+    <rect x="24" y="300" width="140" height="46" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="94" y="320" text-anchor="middle" font-weight="700">타이머</text>
+    <text x="94" y="338" text-anchor="middle" font-size="12">명령 3개마다 인터럽트</text>
+    <path d="M94 300 V274" fill="none" stroke="#c53030" stroke-width="2"/>
+    <path d="M94 266 l-6 10 h12 z" fill="#c53030"/>
+
+    <!-- 커널 -->
+    <rect x="200" y="186" width="280" height="160" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="340" y="206" text-anchor="middle" font-weight="700">커널</text>
+    <rect x="212" y="216" width="124" height="44" rx="6" fill="#bee3f8" stroke="#2b6cb0"/>
+    <text x="274" y="234" text-anchor="middle" font-size="12">PCB A</text>
+    <text x="274" y="252" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">pc=3 acc=2</text>
+    <rect x="344" y="216" width="124" height="44" rx="6" fill="#c6f6d5" stroke="#2f855a"/>
+    <text x="406" y="234" text-anchor="middle" font-size="12">PCB B</text>
+    <text x="406" y="252" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, Consolas, monospace">pc=0 acc=0</text>
+    <text x="212" y="284" font-size="12">준비 큐(라운드 로빈): B → A</text>
+    <text x="212" y="306" font-size="12">페이지 표: A {0: 1}, B {0: 3}</text>
+    <text x="212" y="330" font-size="11" fill="#718096">24-7절: 저장 → 큐 뒤로 → 복원</text>
+
+    <!-- CPU ↔ 커널 -->
+    <path d="M164 226 H192" fill="none" stroke="#c53030" stroke-width="2"/>
+    <path d="M200 226 l-10 -6 v12 z" fill="#c53030"/>
+    <path d="M200 248 H172" fill="none" stroke="#2b6cb0" stroke-width="2"/>
+    <path d="M164 248 l10 -6 v12 z" fill="#2b6cb0"/>
+    <text x="168" y="216" font-size="11" fill="#c53030">저장</text>
+    <text x="168" y="266" font-size="11" fill="#2b6cb0">복원</text>
+    <!-- CPU → 메모리 -->
+    <path d="M94 186 V164 H500 V206 H508" fill="none" stroke="#718096" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <path d="M516 206 l-10 -6 v12 z" fill="#718096"/>
+    <text x="210" y="158" font-size="11" fill="#718096">메모리 접근은 페이지 표로 주소 변환</text>
+  </g>
+</svg>

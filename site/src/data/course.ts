@@ -132,7 +132,72 @@ const docker: Course = {
 	},
 	draftedChapters: new Set(),
 };
-const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude, linux, docker };
+const netsec: Course = {
+	parts: [
+		{ name: '1부 초급: 네트워크가 동작하는 방식', chapters: [0, 1, 2, 3, 4, 5] },
+		{ name: '2부 중급: 보호 기술', chapters: [6, 7, 8, 9, 10, 11] },
+		{ name: '3부 고급: 공격의 이해, 탐지, 설계', chapters: [12, 13, 14, 15, 16, 17, 18, 19] },
+	],
+	plannedTitles: {
+		0: '과정 안내와 실험실',
+		1: '링크 계층과 캡슐화',
+		2: 'IP, 서브넷, 라우팅, NAT',
+		3: 'TCP와 UDP',
+		4: 'DNS와 HTTP, 쿠키와 세션, 평문의 문제',
+		5: '보안의 기본 개념',
+		6: '암호의 기초: 해시, MAC, 대칭 암호',
+		7: '공개 키, 전자 서명, 인증서',
+		8: 'TLS: HTTPS 연결 해부',
+		9: '방화벽과 패킷 필터: nftables',
+		10: '포트 스캔과 노출 점검',
+		11: '인증과 SSH 서버 강화',
+		12: '웹 공격 1: 삽입',
+		13: '웹 공격 2: 세션과 접근 제어',
+		14: '같은 망 안의 공격: ARP 위장, DNS 위장, 중간자',
+		15: '서비스 거부와 속도 제한',
+		16: '터널과 VPN',
+		17: '로그, 탐지, 사고 대응',
+		18: '네트워크 분리와 제로 트러스트',
+		19: '종합 실습: 작은 서비스 지키기',
+	},
+	draftedChapters: new Set(),
+};
+const cs: Course = {
+	parts: [
+		{ name: '1부 초급: 데이터와 회로', chapters: [0, 1, 2, 3, 4, 5] },
+		{ name: '2부 중급: 컴퓨터 구조와 운영체제', chapters: [6, 7, 8, 9, 10, 11, 12, 13, 14] },
+		{ name: '3부 고급: 동시성 심화, 이론, 언어, 데이터, 시스템', chapters: [15, 16, 17, 18, 19, 20, 21, 22, 23, 24] },
+	],
+	plannedTitles: {
+		0: '과정 안내',
+		1: '수와 진법',
+		2: '정수와 실수의 표현',
+		3: '문자와 인코딩, 바이트 순서',
+		4: '불 대수와 조합 회로',
+		5: '순차 회로와 상태 기계',
+		6: 'CPU는 명령을 어떻게 실행하나',
+		7: '함수 호출과 스택',
+		8: '메모리 계층과 캐시',
+		9: '운영체제, 인터럽트, 시스템 콜',
+		10: '프로세스와 프로세스 간 통신',
+		11: '스레드와 경쟁 상태',
+		12: 'CPU 스케줄링',
+		13: '가상 메모리와 페이징',
+		14: '파일 시스템과 저장 장치',
+		15: '동기화와 교착 상태',
+		16: '멀티코어, 캐시 일관성, 메모리 순서',
+		17: '오토마타와 문법',
+		18: '계산 가능성과 복잡도',
+		19: '컴파일러와 인터프리터',
+		20: '관계 모델과 SQL',
+		21: '인덱스와 트랜잭션',
+		22: '가상화와 컨테이너의 원리',
+		23: '분산 시스템 기초',
+		24: '종합 실습: 작은 컴퓨터 만들기',
+	},
+	draftedChapters: new Set(),
+};
+const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude, linux, docker, netsec, cs };
 // 과목 이름으로 찾는다. 자기 속성만 본다(constructor 같은 상속 속성을 학습 지도로 읽지 않게).
 export function courseOf(subject: string): Course | undefined {
 	return Object.hasOwn(courses, subject) ? courses[subject] : undefined;
@@ -148,6 +213,8 @@ const blurbs: Record<string, string> = {
 	linux: 'Ubuntu 서버에서 파일 시스템, 사용자와 권한, 패키지, 셸 스크립트, systemd 서비스, 네트워크와 자원 확인을 익히고 작은 서버를 직접 준비한다.',
 	docker: '이미지와 컨테이너, Dockerfile과 빌드 캐시, 볼륨과 네트워크, Compose, 비밀값과 배포까지 익히고 여러 컨테이너로 된 서비스를 띄운다.',
 	claude: '요청을 빠짐없이 쓰고, 결과를 근거로 검증하고, Claude Code의 도구를 문제에 맞게 고른다.',
+	netsec: '패킷이 오가는 방식에서 출발해 암호, TLS, 방화벽, 인증, 웹 공격과 방어, 서비스 거부, 탐지와 사고 대응까지 내 컴퓨터 안의 실험망에서 직접 확인한다.',
+	cs: '비트와 논리 회로에서 출발해 CPU, 메모리, 운영체제, 동시성, 계산 이론, 컴파일러, 데이터베이스, 가상화, 분산 시스템까지 작은 모형을 직접 만들어 확인한다.',
 };
 export function blurbOf(subject: string): string {
 	return Object.hasOwn(blurbs, subject) ? blurbs[subject] : '';

@@ -1,0 +1,116 @@
+read_files: ["/home/user/blind/cs_ch18/quiz.yaml", "/home/user/blind/cs_ch18/원고.md"]
+answers:
+  - id: ch18-e04
+    answer: 0
+    quote: "판정이 \"멈춤\"이면 `d`는 루프를 돌고, \"안 멈춤\"이면 바로 멈춘다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 'False 멈춤'."
+  - id: ch18-e10
+    answer: 0
+    quote: "SAT의 검증과 탐색도 부분합과 같은 모양이다."
+    confidence: 높음
+    flags: []
+    note: "(F, T, F)는 셋째 절 (x1이 아님 또는 x2)을 만족하지 못한다. 실행 결과 'True False'."
+  - id: ch18-i02
+    answer: 0
+    quote: "전이 함수는 (상태, 읽은 기호)마다 (쓸 기호, 머리를 옮길 방향, 다음 상태)를 정한다."
+    confidence: 높음
+    flags: []
+    note: "네 칸을 뒤집으며 오른쪽으로 4걸음, 빈칸에서 왼쪽으로 1걸음 → 머리 3, 5걸음. 실행 결과 '0110 3 5'."
+  - id: ch18-e05
+    answer: 0
+    quote: "정지 문제가 결정 불가능하다는 말은 \"모든 프로그램에 대해 늘 맞는 하나의 판정기가 없다\"는 뜻이다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch18-i01
+    answer: false
+    quote: "\"대부분 멈춘다\"나 \"답이 예일 때만 멈춘다\"는 결정 가능하다는 뜻이 아니다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i08
+    answer: 0
+    quote: "부분합은 증명서(고른 위치들)의 길이가 입력 크기 이하이고 확인이 덧셈 몇 번이므로 NP에 든다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i04
+    answer: 0
+    quote: "기계의 전이 표를 **데이터**로 받아 그대로 흉내 낸다. 그래서 `run_tm` 하나로 INC도 EQ도 실행했다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch18-i09
+    answer: 0
+    quote: "S가 독립 집합인 것과 나머지 V − S가 정점 덮개인 것은 늘 같다."
+    confidence: 높음
+    flags: []
+    note: "7 − 3 = 4. 원고 예(정점 6개, 3 + 3 = 6)를 다른 수치로 응용한 문항."
+  - id: ch18-e02
+    answer: 0
+    quote: "기계는 입력 밖의 빈칸에도 쓸 수 있다."
+    confidence: 높음
+    flags: []
+    note: "1 세 칸에서 3걸음, 빈칸에 1을 쓰고 왼쪽으로 1걸음 → 머리 2, 4걸음. 실행 결과 '1111 2 4'."
+  - id: ch18-e07
+    answer: true
+    quote: "P에 든 문제는 증명서를 무시하고 직접 풀어도 다항 시간이므로 NP에도 든다. 그래서 P ⊆ NP다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-e06
+    answer: "1048576"
+    quote: "하지만 답이 없으면 2²⁰ = 1,048,576개를 모두 봐야 \"아니요\"라고 말할 수 있다."
+    confidence: 높음
+    flags: []
+    note: "원고 출력 '목표 1: 1048576 개 확인'과 같다. 빈 부분집합도 후보로 센다. '1,048,576'처럼 쉼표를 넣은 답을 허용할지 정답지에서 정해 둘 필요가 있다."
+  - id: ch18-e01
+    answer: 0
+    quote: "튜링 기계는 테이프에 쓰고, 왼쪽으로도 돌아가고, 입력 밖의 빈칸까지 기억 공간으로 쓴다."
+    confidence: 높음
+    flags: [원고 문장을 베낀 너무 쉬운 문항]
+    note: ""
+  - id: ch18-i06
+    answer: false
+    quote: "5000걸음 뒤에 멈추는 프로그램을 \"안 멈춤\"으로 판정했다. 한도를 늘리면 그보다 오래 걸리는 프로그램이 또 있다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i05
+    answer: 0
+    quote: "거짓이라면 `paradox`는 곧바로 멈춘다. 역시 틀렸다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-e03
+    answer: false
+    quote: "같은 항목은 이 논제가 모호하고 직관적인 개념인 계산 가능성을 형식적인 정의와 같다고 놓는 것이라 엄밀히는 증명할 수 없다고 적는다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-e08
+    answer: 0
+    quote: "같은 글의 명제에 따르면 NP 완전 문제 하나라도 P에 들면 P = NP다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch18-i03
+    answer: 0
+    quote: "오른쪽 끝까지 간 뒤, 1은 0으로 바꾸며 왼쪽으로 받아올림을 옮기고, 0이나 빈칸을 만나면 1을 쓰고 멈춘다."
+    confidence: 높음
+    flags: []
+    note: "오른쪽 5걸음 + 받아올림 4걸음 = 9. 맨 앞 0이 1이 되므로 자리가 늘지 않아 '1000'. 원고 run_tm으로 ('done', '1000', 9) 확인(예측 문항 외 원고 코드 실행)."
+  - id: ch18-i07
+    answer: 0
+    quote: "n이 10에서 50이 될 때 n³은 125배가 되지만 2ⁿ은 약 10¹²배가 된다."
+    confidence: 높음
+    flags: []
+    note: "실행 결과 '[1, 131, 17179869]'. 보기 3은 자릿수 하나만 다른 계산 함정."
+  - id: ch18-e09
+    answer: 0
+    quote: "문제 A의 입력을 문제 B의 입력으로 다항 시간에 바꾸고, 바꾼 입력에서 B의 답이 원래 A의 답과 늘 같다면, B를 푸는 방법으로 A도 풀 수 있다."
+    confidence: 높음
+    flags: []
+    note: ""

@@ -1,0 +1,32 @@
+read_files: ["/home/user/blind2/netsec_ch16/quiz.yaml", "/home/user/blind2/netsec_ch16/원고.md"]
+answers:
+  - id: ch16-i07
+    answer: 1
+    quote: "`AllowedIPs`는 그 상대에게서 받아들일 출발지 주소이자, 그 상대에게 보낼 목적지 주소의 목록이다."
+    confidence: 높음
+    flags: []
+    note: "10.30.0.5는 10.20.0.0/16 밖이다."
+  - id: ch16-e02
+    answer: "4789"
+    quote: "RFC 7348에 따르면 VXLAN은 이더넷 프레임을 UDP에 싣고, 8바이트 VXLAN 머리에 24비트 망 번호(VNI)를 담으며, UDP 목적지 포트로 4789를 쓴다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "포트 번호를 외웠는지만 묻는 암기 문항이다. 이해를 묻는 문항으로 바꾸려면 캡처 줄(`IP 10.77.16.3.4789 > 10.77.16.2.4789: VXLAN …`)에서 바깥과 안쪽을 가르게 하는 편이 낫다."
+  - id: ch16-e06
+    answer: 0
+    quote: "9장의 방화벽도 22번을 허용했다면 이 흐름을 막지 못한다. 방화벽에는 22번 연결 하나만 보이기 때문이다. 공격자가 계정 하나를 빼앗으면 같은 방법으로 내부 서비스에 닿는다."
+    confidence: 높음
+    flags: []
+    note: "서버 안에서 연결을 다시 여는 쪽이 sshd라는 근거: \"서버 안의 `lo`에는 sshd가 웹 서버에 다시 연결한 평문 HTTP가 있어 한 번 보인다.\" 문제에 `AllowTcpForwarding`이 기본값(yes)이라는 조건이 적혀 있지 않지만 기본값이 yes이므로 갈리지 않는다."
+  - id: ch16-i05
+    answer: 2
+    quote: "암호화는 터널의 두 끝 사이에서만 유지된다. 터널 끝을 지난 구간은 다시 평문이다."
+    confidence: 높음
+    flags: []
+    note: "16-4절에서는 터널 끝 뒤의 구간이 서버 안의 lo였고, 이 문제에서는 서버→web2의 선 위 구간이 된다."
+  - id: ch16-e07
+    answer: "AllowTcpForwarding no"
+    quote: "`sshd_config(5)` 문서에 따르면 `AllowTcpForwarding`의 기본값은 `yes`이고, `no`는 모든 TCP 전달을 막는다."
+    confidence: 중간
+    flags: ["복수 정답 가능"]
+    note: "같은 문단이 \"`DisableForwarding`은 X11, 에이전트, TCP 전달을 모두 끈다\"고 적으므로 `DisableForwarding yes`도 모든 TCP 전달을 막는 한 줄이다. 정답을 하나로 정하려면 문제를 'TCP 전달만 막는'이나 '16-5절 실험에서 쓴'으로 좁혀야 한다."

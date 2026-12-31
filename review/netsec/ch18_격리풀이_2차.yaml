@@ -1,0 +1,32 @@
+read_files: ["/home/user/blind2/netsec_ch18/quiz.yaml", "/home/user/blind2/netsec_ch18/원고.md", "/home/user/blind2/netsec_ch08/원고.md", "/home/user/blind2/netsec_ch14/원고.md"]
+answers:
+  - id: ch18-i01
+    answer: 0
+    quote: "바깥에서 접속해야 하는 웹 서버는 DMZ에 두고, 데이터베이스는 그보다 안쪽 구역에 둔다."
+    confidence: 높음
+    flags: []
+    note: "관리 화면은 바깥에서 접속할 일이 없으므로 '공개해도 되는 정보에만 제한된 접근을 주는' DMZ에 두지 않는다."
+  - id: ch18-i09
+    answer: true
+    quote: "실험이 끝나면 컨테이너와 망을 지우고, 개인 키가 든 `pki` 폴더도 지운다. 키는 하루짜리지만 남겨 둘 이유가 없다."
+    confidence: 중간
+    flags: []
+    note: "18장은 `mkdir -p pki`로 작업 폴더에 만들고 `- ./pki/ca.pem:/pki/ca.pem:ro`처럼 묶어 붙인다. `down -v`가 이 폴더를 지우지 않는다는 문장은 원고에 직접 없고, 정리 절의 `rm -r pki`에서 끌어내야 한다. 8·14장과의 비교는 18장 원고 밖의 내용이다(8장 원고 '`-v`가 이름 붙은 볼륨 `pki`와 `cap`까지 지우므로', 14장 compose의 `pki:/pki`로 확인)."
+  - id: ch18-i04
+    answer: 2
+    quote: "규칙 하나로 `app` 구역을 건너뛰는 경로가 생겼다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고 18-4절이 바로 `front → data`를 더한 예(`mistake`)와 결과 `['internet', 'front', 'data']`를 보였다. 보기에서 원고 예와 같은 것을 고르면 된다. 0번 `internet → app`은 app을 거치고, 3번 office는 internet에서 닿지 않는다."
+  - id: ch18-e01
+    answer: "동서"
+    quote: "바깥과 안을 오가는 흐름을 **남북 트래픽**(north-south traffic), 같은 데이터센터 안의 서버끼리 오가는 흐름을 **동서 트래픽**(east-west traffic)이라고 한다."
+    confidence: 높음
+    flags: []
+    note: "18-5절 제목도 '같은 구역 안의 위험: 동서 트래픽'이다."
+  - id: ch18-e05
+    answer: 0
+    quote: "그러나 구역을 아무리 잘게 나눠도, 한 구역 안에 둘 이상의 서비스가 있으면 같은 문제가 남는다. 그래서 다음 절은 망의 위치 대신 **상대가 누구인지**를 확인한다."
+    confidence: 높음
+    flags: []
+    note: "3번(서버 인증서만)은 rogue 실험에서 클라이언트 인증서를 요구해야 막혔다는 점과 어긋난다."

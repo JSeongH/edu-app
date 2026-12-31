@@ -1,0 +1,10 @@
+read_files:
+- /home/user/blind4/netsec_ch08/quiz.yaml
+- /home/user/blind4/netsec_ch08/원고.md
+answers:
+- id: ch08-e07
+  answer: 0
+  quote: 실험망처럼 사설 CA를 쓰는 곳에서는 `-k` 대신 `--cacert`로 **그 CA만** 믿게 한다.
+  confidence: 높음
+  flags: []
+  note: 원고는 검증을 끈 경우(-k)만 직접 서술하고 --cacert일 때 맬러리 인증서가 실패한다는 문장은 없다. 8-6절 첫째 실패(unable to get local issuer certificate)와 엮어 추론하는 응용 문항.

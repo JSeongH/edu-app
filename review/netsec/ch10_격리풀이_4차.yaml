@@ -1,0 +1,23 @@
+read_files:
+- /home/user/blind4/netsec_ch10/quiz.yaml
+- /home/user/blind4/netsec_ch10/원고.md
+answers:
+- id: ch10-i01
+  answer: 2
+  quote: 아주 작은 범위 `10.77.10.0/30`만 적어도 네트워크 주소 `.0`과 게이트웨이 `.1`이 대상에 들어온다. 0장에서 본 것처럼 게이트웨이는 내 PC 자신이다.
+  confidence: 높음
+  flags: []
+  note: 10-2절 '대상은 내가 띄운 실험망의 컨테이너 이름이나 IP를 하나씩 적은 것뿐이다. ... 게이트웨이 주소를 넣지 않는다.'도 근거. 보기 3은 출력(.0~.3 네 줄)과 모순.
+- id: ch10-i03
+  answer: 3
+  quote: SYN, SYN-ACK, ACK로 3장의 3방향 핸드셰이크가 끝까지 맺어진다. 그다음 스캐너는 데이터를 보내지 않고 곧바로 RST로 연결을 끊는다. 핸드셰이크가 끝났으므로 서버의 앱은 연결 하나를 받는다.
+  confidence: 높음
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 보기가 원고 문장을 거의 그대로 이었고 보기 중 가장 길다. 보기 0(SYN 스캔 설명)은 좋은 오답.
+- id: ch10-e01
+  answer: -sL
+  quote: '`-sL`은 nmap 문서에 따르면 지정한 망의 호스트를 나열만 하고 대상에 패킷을 보내지 않는다.'
+  confidence: 높음
+  flags: []
+  note: 원고 명령은 `-sL -n`이지만 옵션 하나를 묻으므로 -sL. 빈칸 앞뒤에 `가 있어 -sL만 적는다.

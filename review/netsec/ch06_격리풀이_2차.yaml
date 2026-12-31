@@ -1,0 +1,38 @@
+read_files: ["/home/user/blind2/netsec_ch06/quiz.yaml", "/home/user/blind2/netsec_ch06/원고.md"]
+answers:
+  - id: ch06-i02
+    answer: 0
+    quote: "해시에는 비밀이 없으니 누구나 올바른 다이제스트를 만들 수 있기 때문이다. 해시는 내려받은 파일이 전송 중에 우연히 깨졌는지 확인하는 데는 쓸모 있다. 하지만 다이제스트가 메시지와 같은 길로 오면 공격자의 변조는 막지 못한다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch06-e06
+    answer: 2
+    quote: "openssl enc 매뉴얼은 이 명령이 출력을 흘려보내기 시작한 뒤에야 인증 태그를 검사할 수 있어서 CCM과 GCM 같은 인증 암호 방식을 지원하지 않으며 앞으로도 지원하지 않겠다고 적는다. 인증 암호가 쓸모없어서가 아니라, 검사 전에 평문을 내보내는 도구에는 맞지 않기 때문이다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch06-e05
+    answer: 0
+    quote: "그러니 첫째 암호문 블록의 한 바이트를 바꾸면 둘째 평문 블록의 **같은 자리** 바이트가 같은 비트만큼 바뀐다."
+    confidence: 높음
+    flags: []
+    note: "둘째 블록 `b;amount=0000100`의 13번(0부터) 바이트가 '1'이므로 '5'가 된다. 첫째 블록이 깨지고 종료 코드가 0인 근거: \"복호화는 오류 없이 끝났고(종료 코드 0) 금액은 `9000100`이 되었다. 대신 첫째 평문 블록은 알아볼 수 없는 바이트로 깨졌다.\" 실행 확인은 하지 않았다."
+  - id: ch06-e01
+    answer: 1
+    quote: "| 제2 역상 저항성(second preimage resistance) | 주어진 메시지와 같은 다이제스트를 내는 **다른** 메시지 |"
+    confidence: 높음
+    flags: []
+    note: "A가 이미 정해져 있으므로 아무 두 메시지(충돌)가 아니라 제2 역상이다."
+  - id: ch06-i09
+    answer: false
+    quote: "`/work`는 메모리 위의 임시 폴더(`tmpfs`)라서 컨테이너를 내리면 이 장에서 만든 키와 파일이 모두 사라진다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch06-e04
+    answer: "2"
+    quote: "ECB 암호문은 같은 줄 셋이다. 암호를 풀지 않고도 \"같은 블록이 반복된다\"는 정보가 새어 나간다."
+    confidence: 높음
+    flags: []
+    note: "ECB는 '블록마다 따로 암호화한다'. A의 암호문 셋은 같고 B의 것 하나가 다르다."

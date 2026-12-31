@@ -1,0 +1,26 @@
+read_files: ["/home/user/blind2/netsec_ch07/quiz.yaml", "/home/user/blind2/netsec_ch07/원고.md"]
+answers:
+  - id: ch07-i05
+    answer: 1
+    quote: "필요한 것은 \"이 공개 키는 `www.lab.test`의 것이다\"라고 믿을 만한 누군가가 서명해 둔 문서다. 그것이 인증서다."
+    confidence: 높음
+    flags: []
+    note: "3번(HMAC)은 미리 나눈 키가 있어야 해서 이 상황의 해법이 아니다. 원고는 이 점을 직접 다루지 않지만 정답을 갈 정도는 아니다."
+  - id: ch07-e02
+    answer: false
+    quote: "이 계산에는 빈틈이 하나 있다. 도청만 하는 사람은 막지만, **중간에서 A와 B를 자기 값으로 바꿔치기하는 사람**은 막지 못한다. 앨리스는 받은 값이 밥이 보낸 것인지 확인할 방법이 없다."
+    confidence: 높음
+    flags: []
+    note: "p를 키우면 도청자의 전수 조사만 막는다: \"키 교환의 안전성은 \"A를 보고 a를 찾는 계산이 사실상 불가능할 만큼 수가 크다\"는 데서 나온다.\""
+  - id: ch07-e05
+    answer: "Subject Alternative Name"
+    quote: "서버 이름은 **주체 대체 이름**(subject alternative name, SAN)에 적는다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "원고의 출력 줄 `X509v3 Subject Alternative Name: `을 그대로 비운 문항이라 출력 모양을 외웠는지만 묻는다. 대소문자 표기를 그대로 요구하므로 채점 기준(대소문자 무시 여부)을 정해 둘 필요가 있다."
+  - id: ch07-e10
+    answer: "2"
+    quote: "깊이(depth) 0이 서버, 1이 중간, 2가 루트다."
+    confidence: 높음
+    flags: []
+    note: "신뢰 앵커가 루트라는 근거: \"처음부터 믿는 루트 인증서를 **신뢰 앵커**(trust anchor)라고 하고\". '검증이 출발하는'이라는 말은 원고의 \"검증은 결국 \"어떤 루트를 믿는가\"에서 출발한다.\"와 맞는다."

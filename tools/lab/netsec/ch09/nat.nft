@@ -1,0 +1,10 @@
+# 게이트웨이의 출발지 NAT. Docker가 만든 ip nat 표와 섞이지 않게 표 이름을 따로 둔다.
+table ip lab_nat {}
+delete table ip lab_nat
+
+table ip lab_nat {
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "eth0" ip saddr 192.168.50.0/24 masquerade
+    }
+}

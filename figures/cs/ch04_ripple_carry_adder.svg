@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">4비트 리플 캐리 가산기: 11 + 6</title>
+  <desc id="desc">전가산기 FA 네 개가 오른쪽 0번 비트부터 왼쪽 3번 비트까지 한 줄로 이어져 있다. 위에서 a = 1011, b = 0110의 비트가 칸마다 들어오고, 0번 칸의 오른쪽에서 자리올림 입력 0이 들어온다. 0번부터 3번 칸이 내보내는 자리올림은 차례로 0, 1, 1, 1이고 각각 왼쪽 칸으로 넘어간다. 아래로 나오는 합 비트는 높은 자리부터 0001이고, 3번 칸의 자리올림 1이 맨 왼쪽으로 나온다. 결과는 1×16 + 1 = 17이다.</desc>
+  <rect width="680" height="380" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="19" font-weight="700">자리올림이 오른쪽에서 왼쪽으로 번져 간다: 11 + 6 = 17</text>
+    <text x="24" y="62" font-size="13" fill="#718096">a = 1011, b = 0110 (오른쪽이 0번 비트)</text>
+    <text x="556" y="98" font-size="13" text-anchor="middle">a0=1</text>
+    <text x="600" y="98" font-size="13" text-anchor="middle">b0=0</text>
+    <path d="M556 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M556 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <path d="M600 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M600 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <rect x="526" y="150" width="104" height="70" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="578" y="182" font-size="16" text-anchor="middle" font-weight="700">FA 0번</text>
+    <text x="578" y="204" font-size="12" text-anchor="middle" fill="#718096">전가산기</text>
+    <path d="M578 220 V254" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M578 262 l-5 -9 h10 z" fill="#2f855a"/>
+    <rect x="544" y="266" width="68" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="578" y="288" font-size="15" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">s0=1</text>
+    <path d="M526 185 H488" fill="none" stroke="#718096" stroke-width="2.5"/>
+    <path d="M480 185 l9 -5 v10 z" fill="#718096"/>
+    <text x="503" y="177" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#718096" font-weight="700">c=0</text>
+    <text x="406" y="98" font-size="13" text-anchor="middle">a1=1</text>
+    <text x="450" y="98" font-size="13" text-anchor="middle">b1=1</text>
+    <path d="M406 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M406 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <path d="M450 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M450 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <rect x="376" y="150" width="104" height="70" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="428" y="182" font-size="16" text-anchor="middle" font-weight="700">FA 1번</text>
+    <text x="428" y="204" font-size="12" text-anchor="middle" fill="#718096">전가산기</text>
+    <path d="M428 220 V254" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M428 262 l-5 -9 h10 z" fill="#2f855a"/>
+    <rect x="394" y="266" width="68" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="428" y="288" font-size="15" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">s1=0</text>
+    <path d="M376 185 H338" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M330 185 l9 -5 v10 z" fill="#c53030"/>
+    <text x="353" y="177" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c53030" font-weight="700">c=1</text>
+    <text x="256" y="98" font-size="13" text-anchor="middle">a2=0</text>
+    <text x="300" y="98" font-size="13" text-anchor="middle">b2=1</text>
+    <path d="M256 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M256 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <path d="M300 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M300 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <rect x="226" y="150" width="104" height="70" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="278" y="182" font-size="16" text-anchor="middle" font-weight="700">FA 2번</text>
+    <text x="278" y="204" font-size="12" text-anchor="middle" fill="#718096">전가산기</text>
+    <path d="M278 220 V254" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M278 262 l-5 -9 h10 z" fill="#2f855a"/>
+    <rect x="244" y="266" width="68" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="278" y="288" font-size="15" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">s2=0</text>
+    <path d="M226 185 H188" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M180 185 l9 -5 v10 z" fill="#c53030"/>
+    <text x="203" y="177" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c53030" font-weight="700">c=1</text>
+    <text x="106" y="98" font-size="13" text-anchor="middle">a3=1</text>
+    <text x="150" y="98" font-size="13" text-anchor="middle">b3=0</text>
+    <path d="M106 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M106 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <path d="M150 106 V142" fill="none" stroke="#1f2d3a" stroke-width="1.5"/>
+    <path d="M150 150 l-5 -9 h10 z" fill="#1f2d3a"/>
+    <rect x="76" y="150" width="104" height="70" rx="10" fill="#bee3f8" stroke="#2b6cb0" stroke-width="2"/>
+    <text x="128" y="182" font-size="16" text-anchor="middle" font-weight="700">FA 3번</text>
+    <text x="128" y="204" font-size="12" text-anchor="middle" fill="#718096">전가산기</text>
+    <path d="M128 220 V254" fill="none" stroke="#2f855a" stroke-width="2"/>
+    <path d="M128 262 l-5 -9 h10 z" fill="#2f855a"/>
+    <rect x="94" y="266" width="68" height="34" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="128" y="288" font-size="15" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">s3=0</text>
+    <path d="M76 185 H38" fill="none" stroke="#c53030" stroke-width="2.5"/>
+    <path d="M30 185 l9 -5 v10 z" fill="#c53030"/>
+    <text x="53" y="177" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#c53030" font-weight="700">c=1</text>
+    <path d="M670 185 H638" fill="none" stroke="#718096" stroke-width="2.5"/>
+    <path d="M630 185 l9 -5 v10 z" fill="#718096"/>
+    <text x="652" y="177" font-size="13" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" fill="#718096">0</text>
+    <text x="24" y="356" font-size="15">합 비트(높은 자리부터) <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">0001</tspan>, 마지막 자리올림 <tspan font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="700">1</tspan> → 1×16 + 1 = 17</text>
+  </g>
+</svg>

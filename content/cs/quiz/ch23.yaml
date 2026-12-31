@@ -1,0 +1,348 @@
+- id: ch23-i01
+  rev: 1
+  placement: inline
+  section: 23-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 주문 요청 뒤 시간 초과가 났고 클라이언트가 같은 주문을 그대로 다시 보낸다. 23-2절의 다섯 경우 가운데 주문이 두 번 생길 수 있는 두 경우는?
+  choices:
+  - 서버 다운, 답장 분실
+  - 요청 분실, 서버 느림
+  - 서버 다운, 요청 분실
+  - 답장 분실, 서버 느림
+  answer: 3
+  explanation: '답장 분실과 서버 느림에서는 서버가 첫 요청을 이미 처리했다. 클라이언트는 시간 초과만 보므로 이를 모르고 다시 보내 두 번째 주문을 만든다.
+
+    오답 해설: 서버 다운과 요청 분실에서는 첫 요청이 처리되지 않았으므로 재시도가 첫 주문이 된다. 나머지 두 보기는 이런 경우를 하나씩 섞었다.
+
+    '
+  source:
+    quote: 그래서 시간 초과 뒤에 그냥 다시 보내면 "답장 분실"과 "서버 느림"에서 주문이 두 번 생긴다.
+- id: ch23-i02
+  rev: 1
+  placement: inline
+  section: 23-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 23-3절의 시뮬레이터에서 무작위 지연 대신 정해 둔 지연을 쓴다. A가 시각 0, 1, 2에 x, y, z를 차례로 보낸다. 아래 코드의 출력은?
+  code: "import heapq\ndef simulate(sends, delays):\n    queue = []\n    for seq, ((t, src, dst, text), d) in enumerate(zip(sends, delays)):\n        heapq.heappush(queue, (t + d, seq, src, dst, text))\n    log = []\n    while queue:\n        arrive, seq, src, dst, text = heapq.heappop(queue)\n        log.append((arrive, src, dst, text))\n    return log\nsends = [(0, \"A\", \"C\", \"x\"), (1, \"A\", \"C\", \"y\"), (2, \"A\", \"C\", \"z\")]\nprint(\"\".join(text for t, src, dst, text in simulate(sends, [10, 5, 6])))\n"
+  choices:
+  - yzx
+  - xzy
+  - xyz
+  - zyx
+  answer: 0
+  explanation: '도착 시각은 x가 0 + 10 = 10, y가 1 + 5 = 6, z가 2 + 6 = 8이다. heapq는 도착 시각이 가장 작은 것부터 꺼내므로 y(6), z(8), x(10) 순서다. 보낸 순서와 도착 순서가 다르다.
+
+    오답 해설: xyz는 보낸 순서가 그대로 지켜진다고 본 경우다. zyx는 늦게 보낸 메시지가 먼저 도착한다고 거꾸로 본 경우다. xzy는 지연 10과 5를 서로 바꿔 x에 5, y에 10을 붙인 경우다(x 5, z 8, y 11).
+
+    '
+  source:
+    quote: 보낸 순서는 받는 쪽에서 보장되지 않는다.
+- id: ch23-i03
+  rev: 1
+  placement: inline
+  section: 23-4
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: A의 시계는 정확하고 B의 시계는 3만큼 빠르다. A가 실제 시각 20에 보낸 메시지가 지연 4 뒤에 B에 도착했다. B가 자기 시계로 기록한 받은 시각은? 숫자로 쓴다.
+  answer:
+  - '27'
+  explanation: '실제 도착 시각은 20 + 4 = 24이고, B의 시계는 3 빠르므로 27로 적힌다. 시계가 늦는 쪽이 받으면 원고처럼 받은 시각이 보낸 시각보다 앞서 적힐 수도 있다.
+
+    '
+  source:
+    quote: 각자의 시계로 적으면 받은 시각(7)이 보낸 시각(10)보다 앞선다.
+- id: ch23-i04
+  rev: 1
+  placement: inline
+  section: 23-5
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: 시계가 5인 프로세스가 값 9가 붙은 메시지를 받았다. 이 장의 규칙으로 받기 사건의 램포트 시계 값은?
+  choices:
+  - '6'
+  - '15'
+  - '9'
+  - '10'
+  answer: 3
+  explanation: 'max(5, 9) + 1 = 10이다. 받기 사건이 보내기 사건(9)보다 커야 하고, 지금 시계(5)보다도 커야 한다.
+
+    오답 해설: 6은 붙은 값을 무시하고 1만 늘린 경우다. 9는 보내기와 같은 값이라 받기가 보내기보다 크다는 조건을 어긴다. 15는 두 값을 더한 경우다.
+
+    '
+  source:
+    quote: 여기서는 그 값을 `max(지금, 붙은 값) + 1`로 정한다.
+- id: ch23-i05
+  rev: 1
+  placement: inline
+  section: 23-6
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 복제본 5개(N = 5)에 쓰기를 3개(W = 3)에 한다. 어떤 읽기 집합을 골라도 최신 쓰기를 하나 이상 보게 하려면 R은 최소 몇이어야 하나?
+  choices:
+  - '5'
+  - '3'
+  - '1'
+  - '2'
+  answer: 1
+  explanation: 'R + W > N이어야 하므로 R + 3 > 5, 곧 R ≥ 3이다. 그러면 읽기 3개와 쓰기 3개의 합 6이 5보다 커서 반드시 겹친다.
+
+    오답 해설: R = 2면 쓰기에 닿지 않은 나머지 2개만 읽을 수 있다. R = 1은 더 그렇다. R = 5도 언제나 최신 값을 보지만 최소가 아니다.
+
+    '
+  source:
+    quote: 읽기 집합과 쓰기 집합의 크기 합이 전체보다 크면 비둘기집 원리로 반드시 겹치기 때문이다.
+- id: ch23-i06
+  rev: 1
+  placement: inline
+  section: 23-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 복제본 5개가 {0, 1}과 {2, 3, 4}로 분할됐다. 23-7절의 다수결 정책이면 어느 쪽 쓰기가 받아들여지나?
+  choices:
+  - 양쪽 모두 거부
+  - '{2, 3, 4} 쪽만'
+  - '{0, 1} 쪽만'
+  - 양쪽 모두
+  answer: 1
+  explanation: '과반수는 3개다. {2, 3, 4}는 3개라 쓰기를 받고, {0, 1}은 2개라 거부한다. 그래서 값이 둘로 갈리지 않는다.
+
+    오답 해설: {0, 1}은 과반수가 아니다. 양쪽 모두 받는 것은 "어디서나" 정책이다. 과반수 쪽이 있으므로 모두 거부되지는 않는다.
+
+    '
+  source:
+    quote: 다수결 정책은 과반수(2개 이상)가 있는 왼쪽 무리의 쓰기만 받고 오른쪽은 거부한다.
+- id: ch23-i07
+  rev: 1
+  placement: inline
+  section: 23-8
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: 서버 7대가 과반수 동의로 결정한다. 몇 대가 고장 나도 계속 결정할 수 있나? 숫자로 쓴다.
+  answer:
+  - '3'
+  explanation: '7대의 과반수는 7 // 2 + 1 = 4다. 4대가 살아 있으면 되므로 7 − 4 = 3대까지 견딘다.
+
+    '
+  source:
+    quote: 과반수가 살아 있어야 결정할 수 있으므로 견디는 고장 수는 n − 과반수다.
+- id: ch23-i08
+  rev: 1
+  placement: inline
+  section: 23-9
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 요청마다 고유 번호를 붙이고 서버가 이미 처리한 번호를 다시 처리하지 않으면, 시간 초과 뒤 재시도해도 주문이 두 번 생기지 않는다.
+  answer: true
+  explanation: '같은 번호의 두 번째 요청에는 저장해 둔 첫 답을 돌려주므로 여러 번 보내도 한 번 처리한 것과 같다. 이것이 멱등 연산이다.
+
+    오답 해설: "거짓"은 서버가 번호를 보지 않고 매번 새 주문으로 처리할 때의 이야기다.
+
+    '
+  source:
+    quote: 요청마다 고유 번호를 붙이고 서버가 중복을 걸러 멱등으로 만든다
+- id: ch23-e01
+  rev: 1
+  placement: end
+  section: 23-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: TCP를 쓰면 연결 상대 서버가 죽었는지, 살아 있지만 느린지 구별할 수 있다.
+  answer: false
+  explanation: 'TCP는 연결 안에서 바이트를 빠짐없이 순서대로 전달하려고 다시 보낼 뿐이다. 답이 오지 않는 이유는 알려 주지 않는다.
+
+    오답 해설: "참"이면 시간 초과 문제가 TCP로 사라져야 하는데, 연결이 끊긴 직전의 요청이 처리됐는지도 알 수 없다.
+
+    '
+  source:
+    quote: 하지만 상대 컴퓨터가 죽었는지 느린지는 TCP도 알려 주지 못한다.
+- id: ch23-e02
+  rev: 1
+  placement: end
+  section: 23-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 시드 3 결과에서 a-2와 b-1은 둘 다 시각 11에 도착했고 a-2가 먼저 꺼내졌다. 이유는?
+  choices:
+  - a-2의 지연이 b-1보다 짧기 때문
+  - A가 B보다 이름 순서가 앞서기 때문
+  - heapq가 동점이면 무작위로 고르기 때문
+  - 같은 시각이면 먼저 보낸(seq가 작은) 메시지를 먼저 꺼내도록 seq를 함께 넣었기 때문
+  answer: 3
+  explanation: '큐의 원소는 (도착 시각, seq, …)이라 도착 시각이 같으면 seq를 비교한다. a-2는 두 번째(seq 1), b-1은 세 번째(seq 2)로 보냈다.
+
+    오답 해설: 비교는 seq에서 끝나므로 이름까지 가지 않는다. a-2는 시각 1에 보내 지연 10, b-1은 시각 2에 보내 지연 9로 지연은 b-1이 짧다. heapq는 튜플을 정해진 규칙으로 비교하며 무작위가 없다.
+
+    '
+  source:
+    quote: 같은 시각에 도착하면 먼저 보낸 메시지를 먼저 꺼낸다.
+- id: ch23-e03
+  rev: 2
+  placement: end
+  section: 23-5
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: P가 두 번째 사건에서 Q에게 메시지를 보낸다. 아래 코드의 출력은?
+  code: "program = {\n    \"P\": [(\"p1\", \"local\"), (\"p2\", \"send\", \"m\", \"Q\")],\n    \"Q\": [(\"q1\", \"local\"), (\"q2\", \"local\"), (\"q3\", \"local\"), (\"q4\", \"recv\", \"m\"), (\"q5\", \"local\")],\n}\nclock = {p: 0 for p in program}\nstamp, sent = {}, {}\nfor p in (\"P\", \"Q\"):\n    for name, kind, *rest in program[p]:\n        if kind == \"recv\":\n            clock[p] = max(clock[p], sent[rest[0]]) + 1\n        else:\n            clock[p] += 1\n            if kind == \"send\":\n                sent[rest[0]] = clock[p]\n        stamp[name] = clock[p]\nprint(stamp[\"q4\"], stamp[\"q5\"])\n"
+  choices:
+  - 4 5
+  - 3 4
+  - 2 3
+  - 5 6
+  answer: 0
+  explanation: 'p2는 2이고 m에 2가 붙는다. Q는 세 사건 뒤 시계가 3이므로 q4 = max(3, 2) + 1 = 4, q5 = 5다.
+
+    오답 해설: "3 4"는 Q의 앞 사건을 무시하고 받을 때 붙은 값만 보아 2 + 1로 계산한 경우다. "5 6"은 두 값을 더한 경우다. "2 3"은 붙은 값 2를 그대로 시계로 쓰고 1을 더하지 않은 경우다.
+
+    '
+  source:
+    quote: c5는 max(4, 4) + 1 = 5, a4는 max(3, 6) + 1 = 7이다.
+- id: ch23-e04
+  rev: 1
+  placement: end
+  section: 23-5
+  objective: 3
+  type: mcq
+  difficulty: 3
+  prompt: 두 사건의 램포트 시계 값이 L(x) = 2, L(y) = 5다. 이것만으로 확실히 말할 수 있는 것은?
+  choices:
+  - x → y다
+  - x가 실제 시간으로 y보다 먼저 일어났다
+  - y → x는 아니다
+  - x와 y는 동시적이다
+  answer: 2
+  explanation: 'y → x라면 L(y) < L(x)여야 하는데 5 < 2가 아니므로 y → x일 수 없다. 나머지는 이 값만으로 정할 수 없다.
+
+    오답 해설: L(x) < L(y)라도 a3과 c4처럼 x → y가 아닐 수 있다. 반대로 x → y일 수도 있으므로 동시적이라고 단정할 수도 없다. 램포트 시계는 실제 시각을 재지 않는다.
+
+    '
+  source:
+    quote: 첫 줄은 a → b이면 언제나 L(a) < L(b)라는 뜻이다.
+- id: ch23-e05
+  rev: 1
+  placement: end
+  section: 23-6
+  objective: 4
+  type: blank
+  difficulty: 2
+  prompt: 복제본 5개(N = 5)에서 읽기를 2개(R = 2)에서 한다. 언제나 최신 쓰기를 보려면 W는 최소 몇이어야 하나? 숫자로 쓴다.
+  answer:
+  - '4'
+  explanation: 'R + W > N이어야 하므로 2 + W > 5, 곧 W ≥ 4다. W = 3이면 쓰기에 닿지 않은 2개만 읽을 수 있다.
+
+    '
+  source:
+    quote: 앞 목록(모든 조합 확인)과 뒤 목록(R + W > N)이 칸마다 같다.
+- id: ch23-e06
+  rev: 1
+  placement: end
+  section: 23-7
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: 23-7절의 "어디서나" 정책으로 분할 중 양쪽 쓰기를 모두 받아, 같은 버전 2에 left와 right 두 값이 생겼다. 각 복제본 안에서는 21장의 CHECK 같은 제약이 모두 지켜졌더라도, 이 시스템은 분할 중 CAP의 C(일관성)를 지키지 못했다.
+  answer: true
+  explanation: 'CAP의 C는 복제본이 여럿이어도 최신 사본 하나만 있는 것처럼 보이는 성질이다. 같은 버전에 값이 두 개 생겼으므로 어느 복제본을 읽느냐에 따라 답이 다르다. 그래서 CAP의 C를 지키지 못했다. 제약을 지키는 것은 21장 ACID의 C이고, 그것이 지켜져도 CAP의 C와는 상관이 없다. 23-7절이 "어디서나" 정책을 분할 중 A를 고른 것으로 본 이유다.
+
+    오답 해설: "거짓"을 고르면 같은 낱말 "일관성"을 같은 개념으로 보고, 제약이 지켜졌으니 일관성도 지켜졌다고 판단한 것이다.
+
+    '
+  source:
+    quote: 이 일관성은 21장 ACID의 일관성(제약을 지킨다)과 뜻이 다르다.
+- id: ch23-e07
+  rev: 1
+  placement: end
+  section: 23-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 복제본 {0, 1}과 {2}가 분할된 동안 양쪽 클라이언트가 x를 쓴다. 23-7절의 "어디서나" 정책이면 결과는?
+  choices:
+  - 과반수가 없는 쪽 쓰기만 거부된다
+  - 나중에 쓴 값이 자동으로 다른 쪽을 덮는다
+  - 두 쓰기가 모두 성공하지만 같은 버전에 값이 두 개 생긴다
+  - 두 쓰기가 모두 거부된다
+  answer: 2
+  explanation: '이 정책은 분할 중에도 쓰기를 늘 받는다(가용성을 고름). 그 대가로 같은 버전 2에 left와 right가 생겨 분할이 풀린 뒤 어느 쪽을 남길지 따로 정해야 한다.
+
+    오답 해설: 한쪽을 거부하는 것은 다수결 정책이다. 둘 다 거부하는 정책은 실험에 없다. 분할 중에는 메시지가 오가지 않으므로 다른 쪽을 덮을 수 없다.
+
+    '
+  source:
+    quote: 쓰기는 늘 되지만 같은 버전 2에 값이 두 개 생겼다.
+- id: ch23-e08
+  rev: 1
+  placement: end
+  section: 23-8
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 과반수 합의를 쓰는 서버를 4대에서 5대로 늘렸다. 견디는 고장 수는 어떻게 바뀌나?
+  choices:
+  - 1대에서 2대로 는다
+  - 과반수가 2로 줄어 3대를 견딘다
+  - 2대에서 3대로 는다
+  - 1대 그대로다
+  answer: 0
+  explanation: '4대는 과반수 3이라 1대, 5대도 과반수 3이라 2대를 견딘다.
+
+    오답 해설: 4대에서 5대로 늘리면 과반수는 그대로 3이고 견디는 수가 늘어난다. 4대가 2대를 견딘다고 본 경우는 과반수를 2로 잘못 센 것이다. 과반수가 서버를 늘려 줄어들 수는 없다.
+
+    '
+  source:
+    quote: 4대는 3대와 같이 1대만 견딘다.
+- id: ch23-e09
+  rev: 1
+  placement: end
+  section: 23-6
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 코드의 출력은?
+  code: "from itertools import combinations\ndef always_overlap(n, r, w):\n    nodes = range(n)\n    return all(set(rs) & set(ws) for rs in combinations(nodes, r) for ws in combinations(nodes, w))\nprint(always_overlap(4, 2, 2), always_overlap(4, 2, 3))\n"
+  choices:
+  - True True
+  - False False
+  - False True
+  - True False
+  answer: 2
+  explanation: 'N = 4에서 R = W = 2면 {0, 1}과 {2, 3}처럼 겹치지 않는 두 집합이 있어 False다. W = 3이면 2 + 3 > 4라 언제나 겹쳐 True다.
+
+    오답 해설: "True True"는 R = W = N/2도 충분하다고 본 경우다. 나머지 둘은 W = 3에서도 겹치지 않는 경우가 있다고 본 경우다.
+
+    '
+  source:
+    quote: 읽기 집합과 쓰기 집합의 크기 합이 전체보다 크면 비둘기집 원리로 반드시 겹치기 때문이다.
+- id: ch23-e10
+  rev: 1
+  placement: end
+  section: 23-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: 서버마다 자기 시계로 기록한 시각으로 여러 서버의 사건을 정렬하면 어떤 문제가 생기나?
+  choices:
+  - 시각이 정수가 아니라서 정렬할 수 없다
+  - 시계가 어긋나 메시지를 받은 사건이 보낸 사건보다 앞서 기록될 수 있다
+  - 모든 사건의 시각이 같아져 순서가 사라진다
+  - 램포트 시계보다 값이 커서 저장 공간을 많이 쓴다
+  answer: 1
+  explanation: '컴퓨터마다 시계가 조금씩 어긋나므로 원인(보내기)이 결과(받기)보다 늦게 적힐 수 있다. 그래서 인과 순서는 논리 시계로 정한다.
+
+    오답 해설: 시각은 정렬할 수 있는 값이다. 시각이 모두 같아지는 일은 없다. 저장 공간은 이 문제와 관계가 없다.
+
+    '
+  source:
+    quote: 원인인 보내기가 결과인 받기보다 늦은 것처럼 기록된다.

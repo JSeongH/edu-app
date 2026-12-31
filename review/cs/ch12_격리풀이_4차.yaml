@@ -1,0 +1,22 @@
+read_files:
+- /home/user/blind4/cs_ch12/quiz.yaml
+- /home/user/blind4/cs_ch12/원고.md
+answers:
+- id: ch12-i07
+  answer: 2
+  quote: 우선순위가 같으면 튜플의 다음 값인 도착 시각이 순서를 정한다.
+  confidence: 높음
+  flags: []
+  note: (1,1,Z) < (1,3,Y) < (2,0,X). 실행 결과 ['Z', 'Y', 'X'].
+- id: ch12-e01
+  answer: 3
+  quote: A는 5초에 끝났으므로 반환 시간이 5−0=5초다.
+  confidence: 높음
+  flags: []
+  note: B는 1초에 처음 실행, 7초에 끝남 → 반환 6, 대기 2, 응답 0. 실행 결과 [('A', 5, 2, 0), ('B', 6, 2, 0)].
+- id: ch12-e06
+  answer: 2
+  quote: '우선순위가 같은 항목끼리 비교할 수 없는 값(예: 사전)을 견줬다'
+  confidence: 높음
+  flags: []
+  note: 두 번째 push에서 우선순위 1이 같아 dict끼리 비교하다 TypeError. 실행 확인.

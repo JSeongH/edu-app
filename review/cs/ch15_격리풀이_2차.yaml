@@ -1,0 +1,32 @@
+read_files: ["/home/user/blind2/cs_ch15/quiz.yaml", "/home/user/blind2/cs_ch15/원고.md"]
+answers:
+  - id: ch15-e08
+    answer: 1
+    quote: "Python 공식 문서는 `notify()`가 락을 풀지 않으므로 깨어난 스레드는 알린 스레드가 락을 놓은 뒤에야 `wait()`에서 돌아온다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "함께 쓰는 근거: '그래서 상태를 바꿀 때마다 `notify_all()`로 모두 깨우고, 깨어난 스레드가 각자 `while`로 자기 조건을 다시 본다.' 원고 문장은 notify()를 말하지만 notify_all()도 같은 성질이라는 연결은 학습자가 해야 한다(원고에 notify_all의 락 동작을 따로 적은 문장은 없다)."
+  - id: ch15-e03
+    answer: 2
+    quote: "**순환 대기**(circular wait) | 기다림이 사슬로 이어져 처음으로 돌아온다 | T1 → T2 → T1"
+    confidence: 높음
+    flags: []
+    note: "기다림이 T1 → T3에서 끝나 처음으로 돌아오지 않는다. 상호 배제(락 A, B), 점유 대기(T1이 A를 쥔 채 B를 기다림), 비선점은 성립한다. 원고 표의 한 행을 인용했다."
+  - id: ch15-i07
+    answer: "P2 P0 P1"
+    quote: "need ≤ work인 스레드를 하나 찾아 끝냈다고 보고 그 allocation을 work에 돌려받는다."
+    confidence: 높음
+    flags: []
+    note: "need는 P0=4, P1=3, P2=1. work 2 → P2(→4) → P0(→6) → P1. 원고의 is_safe를 python3.12로 실행해 ['P2', 'P0', 'P1'] 확인."
+  - id: ch15-i05
+    answer: 1
+    quote: "T1과 T2가 첫 락을 하나씩 잡자마자 실행할 수 있는 스레드가 사라졌다."
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "정답 스케줄 ['T1', 'T2']가 원고 예제 그대로라 원고를 본 학습자는 기억만으로 고를 수 있다. 다른 보기(T1, T1 / T1, T1, T1 / T2, T2, T2)는 실행할 수 있는 스레드가 남아 교착이 아니다."
+  - id: ch15-e09
+    answer: true
+    quote: "락마다 주인이 하나뿐이면 대기 그래프에 **사이클**(cycle)이 있는 것과 교착 상태는 같은 뜻이다."
+    confidence: 높음
+    flags: []
+    note: "사이클이 없다. 함께 쓰는 근거: '남은 대기는 T1 → T2, T4 → T1의 사슬이다. T2가 끝나면 T1이, T1이 끝나면 T4가 차례로 진행한다.' 문항은 이 사슬을 한 칸 늘린 상황이다. '멈춰 있지만'이라는 말이 T3이 진행 중임을 전제로 하는데, T3이 아무것도 기다리지 않으니 진행할 수 있다고 읽었다."

@@ -90,6 +90,31 @@ const SUBJECT_TAGS = {
 		text: ['text', '파일 내용'],
 		python: ['python', 'Python'],
 	},
+	netsec: {
+		python: ['python', 'Python'],
+		'python norun': ['python', '실행하지 않는 코드'],
+		output: ['text', '출력'],
+		pc: ['text', '출력 (작성 PC 결과, 환경마다 다름)'],
+		sample: ['text', '출력 (실행마다 다름)'],
+		lab: ['text', '출력 (실험실 실행 결과)'],
+		bash: ['bash', '터미널 (WSL Ubuntu·실험실 컨테이너)'],
+		dockerfile: ['dockerfile', 'Dockerfile'],
+		compose: ['yaml', 'compose.yaml'],
+		nft: ['text', 'nftables 규칙 파일'],
+		conf: ['text', '설정 파일'],
+	},
+	cs: {
+		python: ['python', 'Python'],
+		'python norun': ['python', '실행하지 않는 코드'],
+		c: ['c', 'C'],
+		'c norun': ['c', 'C (실행하지 않는 코드)'],
+		output: ['text', '출력'],
+		pc: ['text', '출력 (작성 PC 결과, 환경마다 다름)'],
+		sample: ['text', '출력 (실행마다 다름)'],
+		lab: ['text', '출력 (작성 환경 실행 결과)'],
+		bash: ['bash', '터미널 (WSL Ubuntu)'],
+		conf: ['text', '설정 파일'],
+	},
 	claude: {
 		bash: ['bash', '터미널'],
 		powershell: ['powershell', 'PowerShell'],
@@ -281,7 +306,7 @@ function convertQuiz(p, file) {
 		// C output choices are literal output: preserve newlines and characters
 		// such as < and backticks in web, no-JS and print views alike.
 		choicesHtml: (q.choices ?? []).map((c) =>
-			['c', 'dsa', 'terminal-git', 'linux', 'docker'].includes(p.subject) && q.type === 'predict'
+			['c', 'dsa', 'terminal-git', 'linux', 'docker', 'netsec', 'cs'].includes(p.subject) && q.type === 'predict'
 				? `<pre><code>${String(c).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')}</code></pre>`
 				: html(String(c)),
 		),

@@ -1,0 +1,14 @@
+read_files: ["/home/user/blind2/netsec_ch12/quiz.yaml", "/home/user/blind2/netsec_ch12/원고.md"]
+answers:
+  - id: ch12-e05
+    answer: 3
+    quote: "셸을 거친 첫 명령은 두 명령을 실행했다. 인자 목록으로 실행한 둘째 명령은 `report.txt; id`라는 이름의 파일을 찾다가 없다고 했다. 글자는 같아도 해석기가 없으면 `;`는 그냥 글자다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch12-e08
+    answer: 2
+    quote: "요청에 담긴 입력이 같은 요청의 응답에 바로 되돌아오면 **반사형 XSS**(reflected XSS)다."
+    confidence: 높음
+    flags: []
+    note: "문제의 '같은 응답에 … 되돌려 보인다'가 정의 문장과 거의 같아 쉬운 편이다. 저장형과의 구별을 묻는 것이라 이해 문항으로 볼 수 있어 표시는 하지 않았다."

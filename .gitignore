@@ -9,6 +9,8 @@ site/src/content/docs/terminal-git/
 site/src/content/docs/claude/
 site/src/content/docs/linux/
 site/src/content/docs/docker/
+site/src/content/docs/netsec/
+site/src/content/docs/cs/
 site/src/generated/
 .env
 .env.*

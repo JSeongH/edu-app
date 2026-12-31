@@ -1,0 +1,22 @@
+read_files:
+- /home/user/blind4/cs_ch02/quiz.yaml
+- /home/user/blind4/cs_ch02/원고.md
+answers:
+- id: ch02-i03
+  answer: 2
+  quote: 같은 패턴을 부호 없는 정수로 읽은 값에서 맨 위 비트가 1일 때만 $2^n$을 빼면 된다.
+  confidence: 높음
+  flags: []
+  note: 0xFF를 16비트로 보면 맨 위 비트가 0이라 255. 실행 결과 '-128 127 255'.
+- id: ch02-i07
+  answer: 1
+  quote: -6.5는 부호 1, 지수 칸 1025(실제 2), 0.1은 지수 칸 1019(실제 -4)다.
+  confidence: 높음
+  flags: []
+  note: 4.0 = 1.0 × 2^2라 지수 칸은 2+1023=1025. 실행 결과 '0 1025'.
+- id: ch02-e05
+  answer: 2
+  quote: 3 − 5의 결과 254는 2의 보수로 -2다.
+  confidence: 높음
+  flags: []
+  note: 3-10=-7 → 256-7=249. 실행 결과 '7 249'.

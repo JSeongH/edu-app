@@ -1,0 +1,357 @@
+- id: ch13-i01
+  rev: 1
+  placement: inline
+  section: 13-2
+  objective: 1
+  type: mcq
+  prompt: 로그인한 뒤 서버가 요청을 보낸 사람을 alice로 대하는 근거는 무엇인가?
+  choices:
+  - 쿠키에 든 세션 ID가 서버 표에 alice로 적혀 있다는 것
+  - 요청마다 다시 보내는 비밀번호
+  - 브라우저의 종류와 판
+  - 요청의 출발지 IP 주소
+  answer: 0
+  explanation: '서버는 쿠키에 든 세션 ID를 표에서 찾아 alice로 대할 뿐, 보낸 사람이 정말 alice인지는 모른다. 그래서 세션 ID를 가진 사람은 누구든 alice로 행세할 수 있다. 오답 해설: 두 번째 요청부터 비밀번호는 묻지 않는다. 출발지 IP는 이 앱이 따지지 않으며 13-5절에서 공격자 컴퓨터의 요청도 통했다. 브라우저 종류는 서버가 확인하는 값이 아니다.'
+  source:
+    quote: 서버가 아는 것은 "이 ID를 보냈다"는 사실이지, 보낸 사람이 정말 alice라는 사실이 아니다.
+- id: ch13-i02
+  rev: 1
+  placement: inline
+  section: 13-3
+  objective: 2
+  type: mcq
+  prompt: 13-3절의 메모 앱은 `SAFE` 한 값으로 취약한 판과 고친 판을 가른다. 다음 가운데 `if SAFE:` 갈래가 없어 두 판이 똑같이 동작하는 곳은?
+  choices:
+  - 로그인할 때 비밀번호를 확인하는 곳
+  - 로그인할 때 세션 ID를 고르는 곳
+  - 로그아웃할 때 서버 표를 다루는 곳
+  - 설정 변경 때 CSRF 토큰을 검사하는 곳
+  answer: 0
+  explanation: '`app.py`의 비밀번호 확인(`USERS[user][0]` 비교)은 `if SAFE:` 앞에 있어 두 판이 같다. 이 장의 문제는 인증을 통과한 뒤에 생기므로 갈래도 그 뒤에 있다. 오답 해설: 세션 ID 고르기는 13-5절의 세션 고정을 가르는 갈래다. 로그아웃 때 서버 표 다루기는 고친 판만 서버 쪽 세션을 지우는 갈래다. CSRF 토큰 검사는 13-6절의 요청 위조를 가르는 갈래다.'
+  source:
+    quote: 로그인할 때 세션 ID를 고르는 곳, 쿠키 속성, 로그아웃, 설정 변경의 CSRF 토큰 검사, 메모와 관리 화면의 권한 검사다.
+- id: ch13-i03
+  rev: 1
+  placement: inline
+  section: 13-4
+  objective: 1
+  type: mcq
+  prompt: XSS 스크립트가 페이지에서 실행되는 상황에서, 세션 쿠키의 `HttpOnly`가 막는 것은?
+  choices:
+  - 다른 사이트의 폼이 메모 앱으로 제출되는 것
+  - 스크립트가 그 브라우저에서 fetch()로 메모 앱에 요청을 보내는 것
+  - 평문 HTTP 캡처로 쿠키가 보이는 것
+  - 스크립트가 쿠키 값을 읽어 공격자에게 보내는 것
+  answer: 3
+  explanation: 'HttpOnly는 JavaScript가 document.cookie 등으로 쿠키를 읽지 못하게 한다. 그래서 스크립트가 쿠키 값을 읽어 밖으로 보내는 것은 막는다. 오답 해설: MDN은 HttpOnly 쿠키도 fetch() 같은 JavaScript 요청에 그대로 실린다고 하므로, 스크립트가 그 브라우저에서 요청을 보내는 것은 막지 못한다. 평문 전송을 막는 것은 Secure이고, 다른 사이트에서 시작된 요청을 다루는 것은 SameSite다.'
+  source:
+    quote: OWASP 세션 관리 치트 시트도 `HttpOnly`는 쿠키의 기밀성만 지키고, XSS가 브라우저 안에서 세션을 쓰는 것은 막지 못한다고 적는다.
+- id: ch13-i04
+  rev: 1
+  placement: inline
+  section: 13-4
+  objective: 1
+  type: ox
+  prompt: 이 장의 고친 판 세션 쿠키에 `Secure`를 더해 평문 HTTP 실험망에서 그대로 띄웠다. MDN의 설명대로라면 이 쿠키는 설정되지 않으므로, 로그인한 뒤의 요청에 세션 쿠키가 실리지 않는다.
+  answer: true
+  explanation: MDN은 `http:` 사이트가 `Secure` 쿠키를 설정할 수 없다고 적는다. 작성 환경의 curl 8.5.0도 `http://`로 받은 `Secure` 쿠키를 쿠키 저장소에 적지 않았다. 저장되지 않은 쿠키는 다음 요청에 붙지 않으므로 로그인 상태가 이어지지 않는다. 그래서 이 장은 실험망에서 `Secure`를 빼고, 실제 서비스는 TLS 위에서 붙인다. 거짓으로 고르면 `Secure`가 쿠키를 받는 것은 그대로 두고 보낼 때만 따진다고 본 것이다. 브라우저의 실제 동작은 이 장에서 확인하지 않았다(미검증).
+  source:
+    quote: 이 원고를 쓴 환경의 curl 8.5.0도 `http://`로 받은 `Secure` 쿠키를 저장하지 않았다.
+- id: ch13-i05
+  rev: 1
+  placement: inline
+  section: 13-5
+  objective: 2
+  type: mcq
+  prompt: 취약한 판에서 공격자가 고른 `chosen-by-mallory`로 alice의 메모가 열린 이유는?
+  choices:
+  - 세션 ID가 22글자라서 짐작하기 쉬웠다
+  - 로그인할 때 요청에 든 세션 ID를 바꾸지 않고 그대로 썼다
+  - 취약한 판의 쿠키에 HttpOnly가 없었다
+  - 공격자가 alice의 비밀번호를 알았다
+  answer: 1
+  explanation: '취약한 판은 로그인할 때 요청에 든 세션 ID가 있으면 그대로 alice의 세션으로 삼았다. 그래서 공격자가 미리 심어 둔 ID가 로그인된 세션이 됐다. 고친 판은 로그인 때마다 새 무작위 ID를 만들어 공격자의 ID는 표에 없다(401). 오답 해설: 22글자 길이는 짐작을 막는 성질이고, 이 공격은 짐작이 아니라 심어 둔 ID를 쓴다. 공격자는 비밀번호를 쓰지 않았다. HttpOnly가 없다는 것은 스크립트 읽기와 관련 있을 뿐 이 결과의 원인이 아니다.'
+  source:
+    quote: 취약한 판은 요청에 든 ID를 그대로 alice의 세션으로 삼았다(`sid = self.cookie("sid") or ...`).
+- id: ch13-i06
+  rev: 1
+  placement: inline
+  section: 13-5
+  objective: 2
+  type: ox
+  prompt: 로그아웃 응답이 `Max-Age=0` 쿠키를 보내 브라우저의 세션 쿠키를 지웠다. 이 응답만으로 훔친 세션 ID는 더 이상 통하지 않게 된다.
+  answer: false
+  explanation: '취약한 판도 Max-Age=0 쿠키로 alice의 쿠키 저장소에서 쿠키를 지웠지만, 서버 표의 세션은 남아 로그아웃 뒤에도 훔친 ID가 통했다. 서버 쪽에서 세션을 지워야 한다. 오답 해설: 참으로 보면 클라이언트 쿠키를 지우는 것과 서버 세션을 지우는 것을 같게 본 것이다.'
+  source:
+    quote: 클라이언트의 쿠키를 지우는 것만으로는 부족하다.
+- id: ch13-i07
+  rev: 1
+  placement: inline
+  section: 13-6
+  objective: 3
+  type: mcq
+  prompt: 공격자 사이트가 메모 앱으로 폼을 제출할 수는 있는데도 CSRF 토큰을 미끼 폼에 넣지 못하는 이유는?
+  choices:
+  - 토큰이 HttpOnly 쿠키에 들어 있어서다
+  - 토큰이 든 메모 앱의 응답을 다른 출처인 공격자 사이트가 읽을 수 없어서다
+  - 폼 제출도 동일 출처 정책이 막기 때문이다
+  - 토큰이 22글자로 너무 길어서 폼에 넣을 수 없어서다
+  answer: 1
+  explanation: '토큰은 설정 화면의 응답 안에 있다. 동일 출처 정책은 다른 출처로 쓰는 것(폼 제출)은 대체로 허용하지만 다른 출처의 응답을 읽는 것은 대체로 막는다. 그래서 공격자 사이트는 토큰을 읽지 못한다. 오답 해설: 토큰은 쿠키가 아니라 폼의 숨은 칸으로 오가며, 치트 시트도 쿠키로 보내지 말라고 한다. 토큰은 22글자로 짧지만 무작위 128비트라 짐작할 수 없는 것이고, 길이 때문이 아니다. HttpOnly는 세션 쿠키의 속성이고 토큰과는 상관없다.'
+  source:
+    quote: 토큰은 설정 화면의 응답 안에 있는데, 동일 출처 정책 때문에 공격자 사이트는 그 응답을 읽지 못한다.
+- id: ch13-i08
+  rev: 1
+  placement: inline
+  section: 13-6
+  objective: 3
+  type: predict
+  prompt: 13-6절의 토큰 검사와 같은 꼴이다. 출력은?
+  code: "import hmac\nsession = {'csrf': 'Q7xk2mP0aZ'}\ndef ok(form):\n    return hmac.compare_digest(form.get('csrf', ''), session['csrf'])\nprint(ok({}), ok({'csrf': 'AAAAAAAAAA'}), ok({'csrf': 'Q7xk2mP0aZ'}))\n"
+  choices:
+  - True False True
+  - False True True
+  - False False True
+  - 오류가 난다
+  answer: 2
+  explanation: '토큰이 없으면 form.get이 빈 문자열을 돌려주고 compare_digest는 길이가 달라 False다. 짐작한 값도 False이고, 세션과 같은 값을 넣은 마지막 호출만 True다. 오답 해설: ''True False True''는 토큰 없이도 통과한다고 본 것으로, 취약한 판의 동작이다. ''오류가 난다''는 토큰이 없을 때 KeyError가 난다고 본 것인데, form.get의 기본값 ""를 놓쳤다. ''False True True''는 길이만 같으면 통과한다고 본 것이다.'
+  source:
+    quote: 토큰이 없거나 짐작한 값이면 거짓이다.
+- id: ch13-i09
+  rev: 1
+  placement: inline
+  section: 13-7
+  objective: 4
+  type: mcq
+  prompt: alice가 `/memo?id=2`로 bob의 메모를 봤다. 가장 알맞은 고침은?
+  choices:
+  - 화면에서 다른 사람의 메모 링크를 숨긴다
+  - 메모 번호를 짐작하기 어려운 무작위 문자열로 바꾼다
+  - 로그인했는지 한 번 더 확인한다
+  - 요청마다 메모의 주인이 요청한 사용자와 같은지 서버에서 확인한다
+  answer: 3
+  explanation: 'IDOR은 사용자가 보낸 식별자로 남의 객체에 닿는 문제다. 고친 판처럼 요청마다 그 메모의 주인과 요청한 사용자를 서버에서 비교한다. 오답 해설: OWASP 인가 치트 시트는 번호를 무작위로 바꾸거나 가리는 것만으로는 부족하다고 한다. 링크를 숨기는 것은 주소를 아는 사람의 직접 요청을 막지 못한다. 로그인 확인은 이미 하고 있었고, alice는 로그인한 사용자다.'
+  source:
+    quote: 고친 판은 메모의 주인이 요청한 사용자와 같은지 요청마다 확인했다.
+- id: ch13-i10
+  rev: 1
+  placement: inline
+  section: 13-7
+  objective: 4
+  type: predict
+  prompt: 13-7절의 `can`과 같은 꼴의 함수다. 출력은?
+  code: "USERS = {'alice': 'user', 'bob': 'user'}\nMEMOS = {3: 'alice'}\ndef can(user, action, memo_id=None):\n    if action == 'read_memo' and memo_id in MEMOS:\n        return MEMOS[memo_id] == user or USERS.get(user) == 'admin'\n    return False\nprint(can('alice', 'read_memo', 3), can('bob', 'read_memo', 3), can('alice', 'delete_memo', 3))\n"
+  choices:
+  - True True False
+  - True False True
+  - True False False
+  - True True True
+  answer: 2
+  explanation: '읽기 규칙은 주인이거나 admin일 때만 참이고, 규칙이 없는 동작은 마지막 return False로 거부된다. alice의 메모 3 읽기는 True, bob의 메모 3 읽기는 False, alice의 delete는 규칙이 없어 False다. 오답 해설: ''True False True''는 delete를 주인이면 허용한다고 본 것인데 규칙에 없다. ''True True False''는 로그인한 사용자면 모두 읽을 수 있다고 본 것이다. ''True True True''는 기본 거부를 기본 허용으로 거꾸로 본 것이다.'
+  source:
+    quote: 명시적으로 허용한 것만 통과하고 나머지는 거부하는 원칙을 **기본 거부**(deny by default)라고 한다.
+- id: ch13-i11
+  rev: 1
+  placement: inline
+  section: 13-8
+  objective: 4
+  type: mcq
+  prompt: A01이 접근 제어 실패의 예로 든 'POST, PUT, DELETE에 접근 제어가 빠진 API'를 찾는 데 13-8절의 방법이 쓸모 있는 이유는?
+  choices:
+  - GET 요청만 검사하면 되기 때문이다
+  - CSRF 토큰만 있으면 권한 검사가 필요 없기 때문이다
+  - 표를 만들면 서버가 빠진 검사를 자동으로 막기 때문이다
+  - 경로마다 검사를 적어 두면 검사가 빠진 경로가 빈칸으로 드러나기 때문이다
+  answer: 3
+  explanation: '접근 제어 실패는 검사를 잘못 짠 것보다 빠뜨린 것에서 많이 나온다. 경로마다 검사를 표로 적어 두면 빈칸, 곧 검사가 빠진 경로가 드러난다. 오답 해설: 표는 공격을 자동으로 막지 않으며 코드 검토와 시험으로 채워야 한다. GET만 보는 방법이 아니라 모든 경로를 적는다. CSRF 토큰은 상태를 바꾸는 경로에 더 필요한 검사일 뿐 권한 검사를 대신하지 않는다.'
+  source:
+    quote: 접근 제어 실패는 대개 검사를 잘못 짠 것보다 검사를 빠뜨린 것에서 나온다.
+- id: ch13-i12
+  rev: 1
+  placement: inline
+  section: 13-9
+  objective: 5
+  type: mcq
+  prompt: 취약한 판의 로그로는 13-9절처럼 bob의 메모 번호 훑기를 찾을 수 없는 이유는?
+  choices:
+  - 취약한 판은 요청을 거부하지 않아 거부 기록이 생기지 않기 때문이다
+  - bob이 요청마다 IP 주소를 바꿨기 때문이다
+  - 취약한 판은 로그를 전혀 남기지 않도록 만들어졌기 때문이다
+  - 로그에 시각이 남지 않기 때문이다
+  answer: 0
+  explanation: '취약한 판은 bob에게 남의 메모를 그냥 보여 줬으므로 거부 로그가 생기지 않는다. 탐지 재료는 방어 코드가 거절하며 남긴 기록이다. 오답 해설: 취약한 판도 같은 http.server라 로그를 남길 수 있다. 로그 시각은 sed로 지웠을 뿐 탐지와 상관없다. bob의 IP가 바뀌었다는 내용은 없다.'
+  source:
+    quote: 취약한 판은 bob에게 메모를 그냥 보여 줬으므로 거부 로그가 남지 않는다.
+- id: ch13-i13
+  rev: 1
+  placement: inline
+  section: 13-10
+  objective: 5
+  type: mcq
+  prompt: OWASP `Top 10:2025`에서 요청 위조(CSRF, CWE-352)가 속한 항목은?
+  choices:
+  - A09 Security Logging & Alerting Failures
+  - A01 Broken Access Control
+  - A07 Authentication Failures
+  - A05 Injection
+  answer: 1
+  explanation: 'A01 Broken Access Control의 CWE 목록에 CWE-352 Cross-Site Request Forgery가 들어 있다. 이름에 ''접근 제어''가 없는 문제도 같은 항목에 든다. 오답 해설: A05 Injection은 SQL 삽입·명령 삽입·XSS, A07 Authentication Failures는 세션 고정(CWE-384)과 세션 만료 부족(CWE-613)이 든 항목이다. A09는 로그와 경보 실패 항목이다.'
+  source:
+    quote: 이 장의 요청 위조처럼 이름에 "접근 제어"가 없어도 같은 항목에 드는 문제도 있다.
+- id: ch13-e01
+  rev: 1
+  placement: end
+  section: 13-2
+  objective: 1
+  type: blank
+  prompt: '`secrets.token_urlsafe(16)`이 담는 무작위 비트 수를 숫자로 적는다.'
+  answer:
+  - '128'
+  - 128비트
+  explanation: '16바이트는 16 × 8 = 128비트다. 13-2절 실행 결과도 22 128이었다. 흔한 실수: 22는 Base64로 적은 글자 수이지 비트 수가 아니다. 64는 OWASP가 정한 하한이다.'
+  source:
+    quote: 16바이트는 128비트이고, Base64로 적으면 22글자다.
+- id: ch13-e02
+  rev: 1
+  placement: end
+  section: 13-4
+  objective: 1
+  type: mcq
+  prompt: '`Set-Cookie`에 `SameSite=Lax`를 직접 적어 받은 세션 쿠키를 가진 브라우저에서, 다른 사이트의 폼이 메모 앱으로 POST를 제출한다. MDN의 설명에 따르면 쿠키는 어떻게 되나?'
+  choices:
+  - 브라우저가 쿠키를 지운다
+  - 다른 사이트에서 시작된 POST이므로 붙지 않는다
+  - 언제나 붙는다
+  - Secure 속성이 있을 때만 붙는다
+  answer: 1
+  explanation: 'Lax는 다른 사이트에서 온 요청이라도 최상위 이동이면서 안전한 메서드일 때만 쿠키를 보내고, 안전한 메서드에서 POST는 빠진다. 그래서 다른 사이트에서 시작된 POST에는 쿠키가 실리지 않는다. 2분 안의 POST에도 쿠키를 붙이는 느슨한 동작은 `SameSite`를 적지 않아 `Lax`가 기본값으로 적용된 경우의 이야기이고, 이 쿠키는 `Lax`를 직접 적었다. 다만 이 장의 실험은 curl이라 이 동작을 확인하지 못했다(미검증). 오답 해설: 언제나 붙는다는 것은 None의 동작이다. Secure는 HTTPS 여부를 따질 뿐 다른 사이트 여부를 정하지 않는다. Lax가 쿠키를 지우는 동작은 없다.'
+  source:
+    quote: '`Lax`는 여기에 더해, 다른 사이트에서 왔더라도 주소창이 바뀌는 최상위 이동이면서 안전한 메서드(POST, PUT, DELETE 제외)인 요청에도 보낸다.'
+- id: ch13-e03
+  rev: 1
+  placement: end
+  section: 13-4
+  objective: 1
+  type: ox
+  prompt: curl의 쿠키 저장소 파일에는 쿠키마다 `SameSite` 값을 적는 칸이 있어서, curl도 다른 사이트에서 시작된 요청에는 쿠키를 붙이지 않는다.
+  answer: false
+  explanation: '저장소 줄의 칸 7개에는 SameSite를 적는 자리가 없고, curl은 브라우저가 아니라서 어느 사이트에서 시작된 요청인지 따지지 않는다. 그래서 이 실험은 SameSite의 브라우저 동작을 보여 주지 못한다. 오답 해설: 참으로 보면 curl이 브라우저와 같게 쿠키 정책을 적용한다고 본 것이다.'
+  source:
+    quote: 줄의 칸 7개에는 `SameSite`를 적는 자리가 없다.
+- id: ch13-e04
+  rev: 1
+  placement: end
+  section: 13-5
+  objective: 2
+  type: mcq
+  prompt: OWASP 세션 관리 치트 시트가 세션 ID 재발급을 '반드시' 해야 한다고 한 때는?
+  choices:
+  - 메모를 읽을 때
+  - 비밀번호를 틀렸을 때
+  - 로그인(인증)할 때
+  - 요청을 받을 때마다
+  answer: 2
+  explanation: '치트 시트는 권한 수준이 바뀔 때마다 세션 ID를 새로 만들어야 하고, 그 가운데 인증(로그인) 때의 재발급은 반드시 해야 한다고 한다. 이것이 세션 고정을 막는다. 오답 해설: 메모를 읽을 때는 권한 수준이 바뀌지 않는다. 비밀번호를 틀리면 로그인이 안 되므로 새 세션이 생기지 않는다. 요청마다 재발급하라는 내용은 이 장이 든 치트 시트 문장에 없다.'
+  source:
+    quote: OWASP 치트 시트는 권한 수준이 바뀔 때마다 세션 ID를 새로 만들어야 하고, 그 가운데 인증(로그인) 때의 재발급은 반드시 해야 한다고 적는다.
+- id: ch13-e05
+  rev: 1
+  placement: end
+  section: 13-5
+  objective: 2
+  type: predict
+  prompt: 13-5절의 두 로그인 방식을 줄인 코드다. 출력은?
+  code: "import secrets\ndef login(sessions, old_sid, user, safe):\n    if safe:\n        sessions.pop(old_sid, None)\n        sid = secrets.token_urlsafe(16)\n    else:\n        sid = old_sid or secrets.token_urlsafe(16)\n    sessions[sid] = user\n    return sid\nvuln, safe = {}, {}\nlogin(vuln, 'fixed', 'alice', safe=False)\nlogin(safe, 'fixed', 'alice', safe=True)\nprint(vuln.get('fixed'), safe.get('fixed'))\n"
+  choices:
+  - alice None
+  - alice alice
+  - None alice
+  - None None
+  answer: 0
+  explanation: '취약한 방식은 요청에 든 ''fixed''를 그대로 세션 ID로 써서 공격자의 ''fixed''가 alice가 된다. 안전한 방식은 옛 ID를 지우고 새 ID를 만들므로 ''fixed''는 표에 없다. 그래서 alice None이다. 오답 해설: ''alice alice''는 두 방식 모두 ID가 고정된다고 본 것이다. ''None alice''는 두 방식을 거꾸로 본 것이다. ''None None''은 취약한 방식도 새 ID를 만든다고 본 것이다.'
+  source:
+    quote: 고친 판은 로그인할 때마다 이전 세션을 지우고 새 무작위 ID를 만든다.
+- id: ch13-e06
+  rev: 1
+  placement: end
+  section: 13-6
+  objective: 3
+  type: mcq
+  prompt: CSRF 토큰을 세션 쿠키 옆에 쿠키로 하나 더 두고, 서버가 '쿠키에 토큰이 있으면 통과'로 검사한다. 이 설계가 요청 위조를 막지 못하는 이유는?
+  choices:
+  - compare_digest를 쓰지 않았기 때문이다
+  - 토큰이 너무 짧아서 짐작되기 때문이다
+  - 브라우저가 위조 요청에도 그 쿠키를 알아서 붙이기 때문이다
+  - 쿠키에 HttpOnly를 붙이지 않았기 때문이다
+  answer: 2
+  explanation: '쿠키는 브라우저가 알아서 붙이므로 쿠키에 든 토큰은 공격자의 위조 요청에도 함께 실린다. 그래서 OWASP는 동기화 토큰을 쿠키로 보내지 말고 폼의 숨은 칸이나 요청 헤더로 보내라고 한다. 오답 해설: 토큰 길이는 짐작을 막는 성질이고 이 설계의 문제와 상관없다. compare_digest는 비교 시간을 고르게 할 뿐, 무엇을 비교하는지는 바꾸지 않는다. HttpOnly를 붙여도 쿠키는 여전히 자동으로 실린다.'
+  source:
+    quote: 쿠키는 브라우저가 알아서 붙이므로 쿠키에 든 토큰은 공격자의 위조 요청에도 함께 실리기 때문이다.
+- id: ch13-e07
+  rev: 1
+  placement: end
+  section: 13-6
+  objective: 3
+  type: ox
+  prompt: 고친 판의 설정 변경을 `GET /settings?email=…`로도 받게 바꿨다. 세션 쿠키가 `SameSite=Lax`이므로, 다른 사이트의 링크를 눌러 이 주소로 최상위 이동하는 요청에는 브라우저가 세션 쿠키를 붙이지 않는다.
+  answer: false
+  explanation: 13-4절의 MDN 설명에 따르면 `Lax`는 다른 사이트에서 왔더라도 최상위 이동이면서 안전한 메서드인 요청에는 쿠키를 보낸다. GET은 안전한 메서드라 이 위조 요청에도 쿠키가 실린다. 그래서 CSRF 치트 시트는 상태를 바꾸는 동작에 GET 요청을 쓰지 말라고 한다. 참으로 고르면 `Lax`가 다른 사이트의 요청을 모두 막는다고 본 것인데, 그것은 `Strict`에 가깝다. 이 장의 실험은 curl이라 브라우저 동작은 확인하지 않았다(미검증, MDN 기준).
+  source:
+    quote: 같은 치트 시트는 상태를 바꾸는 동작에 GET 요청을 쓰지 말라고 하고, XSS는 모든 CSRF 대책을 무너뜨릴 수 있다고 경고한다.
+- id: ch13-e08
+  rev: 1
+  placement: end
+  section: 13-7
+  objective: 4
+  type: mcq
+  prompt: 취약한 판에서 alice가 쿠키 저장소의 `role` 값을 `admin`으로 고쳐 관리 화면에 들어갔다. 원인을 가장 잘 설명한 것은?
+  choices:
+  - 세션 ID가 짐작하기 쉬웠다
+  - 관리 화면 링크가 메뉴에 보였다
+  - 관리자 비밀번호가 약했다
+  - 서버가 클라이언트가 보낸 역할 값을 믿었다
+  answer: 3
+  explanation: '취약한 판은 클라이언트가 보낸 role 쿠키로 관리자인지 판단했다. 쿠키는 클라이언트의 파일이라 사용자가 고칠 수 있다. 고친 판은 서버의 USERS에서 역할을 찾는다. 오답 해설: 세션 ID는 바꾸지 않았다. 관리자 비밀번호는 쓰이지 않았다. 링크를 숨겨도 주소를 아는 사람은 바로 요청을 보낼 수 있으므로 원인이 아니다.'
+  source:
+    quote: 쿠키는 클라이언트의 파일이다.
+- id: ch13-e09
+  rev: 1
+  placement: end
+  section: 13-7
+  objective: 4
+  type: blank
+  prompt: 13-7절의 `can` 함수에서 마지막 줄 `return False`를 `return True`로 바꾸면, 규칙을 정하지 않은 `alice delete_memo 1`이 허용으로 바뀐다. 이 고침이 깨뜨리는 원칙의 이름을 한글 네 글자로 적는다.
+  answer:
+  - 기본 거부
+  - 기본거부
+  - deny by default
+  explanation: '명시적으로 허용한 것만 통과하고 나머지는 거부하는 원칙이 기본 거부(deny by default)다. `can`은 마지막 `return False`로 정하지 않은 동작을 거부하므로, 이것을 True로 바꾸면 규칙이 없는 동작이 모두 허용된다. 띄어 쓰지 않은 ''기본거부''도 정답으로 본다. 흔한 실수: 최소 권한은 필요한 만큼만 주는 원칙이고, 기본 거부는 정하지 않은 것을 어떻게 다루는지에 대한 원칙이다.'
+  source:
+    quote: 명시적으로 허용한 것만 통과하고 나머지는 거부하는 원칙을 **기본 거부**(deny by default)라고 한다.
+- id: ch13-e10
+  rev: 1
+  placement: end
+  section: 13-9
+  objective: 5
+  type: mcq
+  prompt: 13-9절의 실험에서 세션 고정 시도가 고친 판의 '거부' 로그에 남지 않은 이유는?
+  choices:
+  - 공격자의 요청이 고친 판에 닿지 않았다
+  - 고친 판이 세션 고정을 막지 못했다
+  - sed가 그 줄을 지웠다
+  - 모르는 세션 ID는 deny가 아니라 401로 끝났다
+  answer: 3
+  explanation: '공격자의 ID는 서버 표에 없어 deny가 아니라 401 ''먼저 로그인한다''로 끝났다. 그래서 거부 목록에 없다. 실제 서비스라면 401도 따로 세어야 한다. 오답 해설: 공격자 요청은 고친 판에 닿아 401을 받았다. 고친 판은 세션 고정을 막았다. 로그 시각을 지운 것은 거부 줄의 수와 상관없다.'
+  source:
+    quote: 세션 고정과 로그아웃 뒤의 재사용은 `deny`가 아니라 401 "먼저 로그인한다"로 끝나서 이 목록에 없다.
+- id: ch13-e11
+  rev: 1
+  placement: end
+  section: 13-10
+  objective: 5
+  type: ox
+  prompt: OWASP `Top 10:2025`에서 세션 고정(CWE-384)은 A07 Authentication Failures 항목에 든다.
+  answer: true
+  explanation: 'A07 문서는 CWE-384 Session Fixation과 CWE-613 Insufficient Session Expiration을 목록에 둔다. 13-10절의 표도 세션 고정과 로그아웃 뒤에도 남는 세션을 A07에 짝지었다. 오답 해설: 거짓으로 보면 세션 문제를 접근 제어(A01)에 넣은 것인데, 요청 위조와 IDOR이 A01이다.'
+  source:
+    quote: '| 세션 고정, 로그아웃 뒤에도 남는 세션 | A07 Authentication Failures | CWE-384, CWE-613 |'

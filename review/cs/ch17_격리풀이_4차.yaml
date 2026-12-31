@@ -1,0 +1,22 @@
+read_files:
+- /home/user/blind4/cs_ch17/quiz.yaml
+- /home/user/blind4/cs_ch17/원고.md
+answers:
+- id: ch17-i02
+  answer: 2
+  quote: 나머지가 r인 수 뒤에 비트 b를 붙이면 값이 2r + b가 되므로, 다음 상태는 (2r + b) mod 3이다.
+  confidence: 높음
+  flags: []
+  note: 1011=11은 3의 배수가 아님. 경로 0→1→2→2→2. 실행 결과 '[0, 1, 2, 2, 2] False'.
+- id: ch17-e03
+  answer: 0
+  quote: 한 번 b를 읽으면 q에 머물러야 하므로 b 뒤의 a는 거부된다.
+  confidence: 높음
+  flags: []
+  note: a 뒤 {p, q}, b 뒤 {q}. 실행 결과 ['q'].
+- id: ch17-e05
+  answer: 1
+  quote: 이 역참조(backreference)로는 "같은 문자열이 두 번 반복된 문자열"처럼 정규 언어가 아닌 언어도 쓸 수 있다.
+  confidence: 높음
+  flags: []
+  note: '`[ab]`는 (a|b)로 바꿔 쓸 수 있으므로 1번만 역참조 때문에 정규 언어가 아니다.'

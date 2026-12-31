@@ -1,0 +1,112 @@
+read_files:
+- /home/user/blind/cs_ch21/quiz.yaml
+- /home/user/blind/cs_ch21/원고.md
+answers:
+- id: ch21-e01
+  answer: 0
+  quote: 필요한 열이 `dept`뿐이라 인덱스만 처음부터 끝까지 읽고 테이블은 읽지 않는다
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-e04
+  answer: 0
+  quote: 복구는 커밋 레코드가 있는 트랜잭션의 변경만 다시 적용한다.
+  confidence: 높음
+  flags: []
+  note: COMMIT은 트랜잭션 2만 있으므로 y=2만 남는다. python3.12 실행 결과 [('y', 2)].
+- id: ch21-i03
+  answer: 2
+  quote: 점수만 주면 다시 SCAN이다. 이 인덱스에서 점수가 90 이상인 항목은 학과마다 흩어져 있기 때문이다.
+  confidence: 높음
+  flags: []
+  note: dept만 주면 맨 왼쪽 열이라 SEARCH, id = 5는 INTEGER PRIMARY KEY로 SEARCH. 작성 PC와 같은 SQLite 3.45.1에서 (dept, score) 인덱스만 두고 계획을 확인했다.
+- id: ch21-e08
+  answer: 0
+  quote: '`idx_dept_score`의 맨 왼쪽 열이 `dept`이므로 학과만으로 찾는 질의도 긴 인덱스로 할 수 있다.'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-e03
+  answer: '4'
+  quote: 노드 하나가 자식을 최대 F개 가지면 높이가 h인 트리는 키를 최대 Fʰ − 1개 담는다.
+  confidence: 높음
+  flags: []
+  note: 10³ − 1 = 999 < 5000, 10⁴ − 1 = 9999 ≥ 5000이므로 4.
+- id: ch21-i04
+  answer: false
+  quote: 인덱스는 읽기를 빠르게 하는 대신 쓰기마다 할 일을 늘리고 저장 공간을 쓴다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-e07
+  answer: 0
+  quote: '`autocommit=True`에서는 문장 하나하나가 따로 반영되기 때문이다.'
+  confidence: 높음
+  flags: []
+  note: 21-6절 send_unsafe 실행 결과 [('A', 20), ('B', 80)]와 같은 상황.
+- id: ch21-i06
+  answer: 2
+  quote: 차례로 실행하면 130인데, 둘이 같은 값을 읽은 뒤 쓰면 T1의 10이 사라져 120이다.
+  confidence: 높음
+  flags: []
+  note: 둘 다 100을 읽고 T2가 120을 쓴 뒤 T1이 110을 덮어쓰므로 110. 원고의 mixed 순서와 쓰기 순서가 반대라 T2의 20이 사라진다.
+- id: ch21-i02
+  answer: 0
+  quote: 14는 뿌리에서 위치 1이므로 둘째 자식 `[12, 15]`로, 거기서 또 위치 1이므로 `[13, 14]`로 내려간다.
+  confidence: 높음
+  flags: []
+  note: 25는 뿌리에서 위치 2 → [21, 24, 27]에서 위치 2 → 잎 [25, 26]에서 찾는다. python3.12 실행 결과 '3 [25, 26]'.
+- id: ch21-e10
+  answer: false
+  quote: 로그에 A = 70이 이미 적혀 있어도(k = 2, 3) 커밋 표시가 없으므로 적용하지 않는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-e06
+  answer: true
+  quote: SQLite 문서는 한 연결의 변경이 커밋 전에는 다른 모든 연결에서 보이지 않는다고 적는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-i07
+  answer: 0
+  quote: T2는 커밋 레코드가 없으므로 어느 지점에서도 반영되지 않는다.
+  confidence: 높음
+  flags: []
+  note: 남은 5개는 BEGIN 1, SET 1 A 70, COMMIT 1, BEGIN 2, SET 2 B 10. 커밋된 T1만 적용해 A = 70, B = 50.
+- id: ch21-e02
+  answer: false
+  quote: 열에 계산을 씌우면 B-트리의 정렬 순서로 찾을 수 없다
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-i08
+  answer: true
+  quote: 그래서 `commit()`을 부르지 않으면 바뀐 내용이 확정되지 않는다.
+  confidence: 높음
+  flags: []
+  note: 원고는 '연결을 닫는' 경우를 직접 말하지 않고 '프로그램을 끄자 마지막 변경이 사라졌다'로 다룬다. 임시 파일로 기본 설정 연결에서 INSERT 뒤 close()하고 다시 열어 COUNT가 0임을 실행으로 확인.
+- id: ch21-i01
+  answer: 0
+  quote: 선형 탐색은 운이 좋으면 1번이지만 마지막 키나 없는 키(7)에서는 10만 번을 모두 본다. 이진 탐색은 어디서든 17번을 넘지 않는다.
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-e05
+  answer: 2
+  quote: '**팬텀 읽기**(phantom read)는 같은 조건으로 다시 질의했더니 조건에 맞는 행의 집합이 바뀐 것이다.'
+  confidence: 높음
+  flags: []
+  note: ''
+- id: ch21-i05
+  answer: 0
+  quote: SQLite의 기본 충돌 처리(ABORT)는 실패한 그 문장의 변경만 취소하고, 같은 트랜잭션의 앞 문장 변경은 남긴 채 트랜잭션을 열어 둔다.
+  confidence: 높음
+  flags: []
+  note: COMMIT하면 남은 B + 30이 확정된다. python3.12 실행 결과 [('A', 20), ('B', 80)].
+- id: ch21-e09
+  answer: 0
+  quote: 31은 잎까지 내려가도 없으므로 `False`다.
+  confidence: 높음
+  flags: []
+  note: 0은 뿌리 → [3, 6] → 잎 [1, 2]까지 내려가 False, 경로 노드 3개. python3.12 실행 결과 'False 3'.

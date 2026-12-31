@@ -1,0 +1,38 @@
+services:
+  server:
+    image: netsec-lab:1
+    hostname: server
+    command: ["bash", "/lab/server.sh"]
+    volumes:
+      - ./server.sh:/lab/server.sh:ro
+      - ./hardening.conf:/lab/hardening.conf:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.11.2
+        mac_address: "02:00:0a:4d:0b:02"
+  client:
+    image: netsec-lab:1
+    hostname: client
+    volumes:
+      - ./try.sh:/lab/try.sh:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.11.3
+        mac_address: "02:00:0a:4d:0b:03"
+  intruder:
+    image: netsec-lab:1
+    hostname: intruder
+    volumes:
+      - ./try.sh:/lab/try.sh:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.11.4
+        mac_address: "02:00:0a:4d:0b:04"
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.11.0/28
+          gateway: 10.77.11.1

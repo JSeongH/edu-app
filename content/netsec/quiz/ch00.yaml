@@ -1,0 +1,308 @@
+- id: ch00-i01
+  rev: 1
+  placement: inline
+  section: 0-2
+  objective: 1
+  type: mcq
+  prompt: 3부의 한 장을 읽는 중이다. 방금 끝난 절에서 실험망 컨테이너를 상대로 공격 하나를 재현했다. 이 과목의 구성 규칙대로라면 바로 다음 절은 무엇을 다루겠는가?
+  choices:
+  - 같은 공격을 다른 도구로 다시 해 보는 절
+  - 공격에 쓸 도구를 설치하는 절
+  - 그 장의 장 끝 퀴즈
+  - 그 공격을 알아채고 막는 탐지와 방어 절
+  answer: 3
+  explanation: 0-2절은 공격을 다루는 절 바로 뒤에 항상 탐지와 방어 절이 온다고 적는다. 그래서 공격을 재현한 절 다음에는 그 공격이 어떻게 보이고 어떻게 막는지를 다루는 절이 온다. 오답 해설 - 같은 공격을 다른 도구로 반복하는 절이나 도구를 설치하는 절은 원고의 구성 규칙에 없다. 장 끝 퀴즈는 절이 아니라 장 끝에 붙으므로 공격 절 바로 뒤에 오는 것이 아니다.
+  source:
+    quote: 공격을 다루는 절 바로 뒤에는 항상 탐지와 방어 절이 온다.
+- id: ch00-i02
+  rev: 1
+  placement: inline
+  section: 0-3
+  objective: 1
+  type: mcq
+  prompt: 친구가 운영하는 동아리 서버에 열린 포트가 있는지 궁금하다. 허락은 아직 받지 않았다. 이 과목의 원칙에 맞는 행동은?
+  choices:
+  - 실패해도 괜찮으니 한 번만 접속해 본다
+  - 범위와 기간이 적힌 허락을 먼저 받고, 받기 전에는 아무것도 보내지 않는다
+  - 게이트웨이를 거쳐 우회해서 스캔한다
+  - 포트 스캔만 하고 접속은 하지 않는다
+  answer: 1
+  explanation: 0-3절은 허락받지 않은 대상에는 아무것도 보내지 않고, 점검을 맡으면 범위와 기간이 적힌 서면 허락을 먼저 받는다고 적는다. 스캔만 하는 것도 원칙 2번이 금지한다. 정보통신망법 제71조 제2항은 침입 미수도 처벌하므로 한 번 시도해 보는 것도 안 된다. 우회는 원칙과 무관하게 허락 없는 접근이다.
+  source:
+    quote: 허락받지 않은 대상에는 아무것도 보내지 않는다.
+- id: ch00-i03
+  rev: 1
+  placement: inline
+  section: 0-3
+  objective: 1
+  type: ox
+  prompt: 정보통신망법 제71조에 따르면, 제48조 제1항을 위반해 정보통신망에 침입하려다 실패한 경우는 처벌 대상이 아니다.
+  answer: false
+  explanation: 제71조 제2항은 "제1항제11호의 미수범은 처벌한다."이고, 제11호가 제48조 제1항을 위반해 침입한 자다. 그래서 침입하려다 실패해도 처벌 대상이 된다. 참으로 고르면 미수범 처벌 조항을 놓친 것이다.
+  source:
+    quote: '**침입하려다 실패해도 처벌 대상이 된다는 뜻이다.**'
+- id: ch00-i04
+  rev: 1
+  placement: inline
+  section: 0-4
+  objective: 2
+  type: mcq
+  prompt: 0-4절 코드에서 `hosts` 사전의 순서는 beta, gateway, alpha다. 반복문이 찍는 첫 줄의 이름은 무엇인가?
+  choices:
+  - beta
+  - alpha
+  - gateway
+  - 사전에 적은 순서는 보장되지 않아 알 수 없다
+  answer: 2
+  explanation: sorted의 key가 주소의 끝자리를 정렬 기준으로 쓰므로 끝자리가 1인 gateway가 먼저 나온다. 오답 해설 - beta는 사전에 맨 앞에 적었지만 끝자리가 3이라 정렬 뒤에는 마지막 줄이다. alpha는 끝자리가 2라 gateway 다음에 찍힌다. sorted는 key로 순서를 정하므로 사전에 적은 순서와 관계없이 결과가 하나로 정해진다. 그래서 '알 수 없다'고 본 보기도 틀렸다.
+  source:
+    quote: 그래서 사전에 적은 순서와 달리 끝자리 순서로 찍힌다.
+- id: ch00-i05
+  rev: 1
+  placement: inline
+  section: 0-5
+  objective: 2
+  type: mcq
+  prompt: 원고의 `sample` 블록에 찍힌 숫자가 내 화면의 숫자와 다르다. 어떻게 판단하나?
+  choices:
+  - Compose 파일을 원고와 비교한다
+  - 실행마다 바뀌는 출력이므로 정상이다
+  - 원고가 틀렸으므로 무시한다
+  - 이미지가 원고와 다르므로 다시 빌드한다
+  answer: 1
+  explanation: sample은 시각이나 임의의 번호처럼 실행할 때마다 바뀌는 결과이고 대조하지 않는다. 그래서 다르면 정상이다. 이미지나 Compose 파일을 먼저 보는 것은 lab 블록이 다를 때다. 원고가 틀렸다고 볼 근거는 없다.
+  source:
+    quote: 그래서 `sample` 블록의 숫자가 내 화면과 다르면 정상이다.
+- id: ch00-i06
+  rev: 1
+  placement: inline
+  section: 0-6
+  objective: 3
+  type: mcq
+  prompt: 실험실 이미지를 실험망 안이 아니라 기본 망에서 미리 빌드하는 이유는?
+  choices:
+  - 빌드 중 apt-get이 바깥 저장소에서 패키지를 내려받아야 하는데 실험망은 바깥에 닿지 않아서
+  - 실험망에서는 Dockerfile을 읽을 수 없어서
+  - 기본 망이 더 빨라서
+  - internal 망에서는 이미지 태그를 붙일 수 없어서
+  answer: 0
+  explanation: 0-6절은 빌드 중 apt-get이 우분투 저장소에서 패키지를 내려받아야 하고, 실험망 안에서는 바깥에 닿지 않아 apt도 동작하지 않는다고 적는다. Dockerfile 읽기나 태그는 망과 상관없고, 속도는 원고가 든 이유가 아니다.
+  source:
+    quote: 빌드 중 `apt-get`이 우분투 저장소에서 패키지를 내려받아야 하기 때문이다.
+- id: ch00-i07
+  rev: 1
+  placement: inline
+  section: 0-7
+  objective: 3
+  type: mcq
+  prompt: '`alpha`의 `ip route` 출력은 `10.77.0.0/28 dev eth0 proto kernel scope link src 10.77.0.2` 한 줄뿐이다. 이 출력에서 바로 알 수 있는 것은?'
+  choices:
+  - alpha는 beta와 다른 망에 있다
+  - alpha의 경로 표에는 기본 경로가 없다
+  - alpha에는 IP 주소가 없다
+  - alpha는 게이트웨이를 거쳐 인터넷으로 나간다
+  answer: 1
+  explanation: default via 줄이 없으므로 기본 경로가 없다. src 10.77.0.2가 있으니 주소는 있고, 기본 경로가 없으니 게이트웨이를 거쳐 인터넷으로 나가지 않는다. beta(10.77.0.3)는 같은 10.77.0.0/28 안이다.
+  source:
+    quote: '**기본 경로(`default via …`)가 없다.**'
+- id: ch00-i08
+  rev: 1
+  placement: inline
+  section: 0-8
+  objective: 4
+  type: mcq
+  prompt: '실험망의 alpha에서 `ping -c 1 -W 1 1.1.1.1`을 실행했더니 `ping: connect: Network is unreachable`로 끝났다. 이때 패킷은 어디까지 갔나?'
+  choices:
+  - alpha가 패킷을 내보내지도 못했다
+  - 게이트웨이 10.77.0.1까지 가서 버려졌다
+  - 1.1.1.1까지 갔지만 답이 오지 않았다
+  - Docker 내장 DNS 서버 127.0.0.11에 먼저 물었다
+  answer: 0
+  explanation: 0-7절에서 본 alpha의 경로 표에는 10.77.0.0/28 줄만 있고 기본 경로가 없다. 1.1.1.1은 어느 줄에도 맞지 않으므로, 8.8.8.8 때와 같이 ping은 패킷을 보내 보지도 못하고 Network is unreachable로 끝난다. 오답 해설 - 게이트웨이까지 보내려면 default via 같은 기본 경로가 있어야 하는데 없다. 1.1.1.1까지 갔다면 패킷이 실험망 밖으로 나간 것인데, 경로 표에 그 길이 없다. 이름이 아니라 주소를 직접 적었으므로 이름을 주소로 바꿀 일이 없어 DNS 서버에 묻지 않는다.
+  source:
+    quote: 패킷이 실험망 밖으로 한 번도 나가지 않았다는 뜻이기도 하다.
+- id: ch00-i09
+  rev: 1
+  placement: inline
+  section: 0-8
+  objective: 4
+  type: mcq
+  prompt: 내 PC에서 개발용 데이터베이스가 `0.0.0.0:5432`로 듣고 있다. 실험망 `10.77.0.0/28` 안의 컨테이너에서 스캔 대상을 `10.77.0.0/28` 전체로 적으면 어떤 일이 생기나?
+  choices:
+  - internal 망이라 내 PC에는 닿지 않으므로 문제없다
+  - 컨테이너만 스캔되고 게이트웨이는 자동으로 빠진다
+  - 0.0.0.0은 외부 주소라 스캔 결과에 나오지 않는다
+  - 게이트웨이 10.77.0.1도 내 PC의 주소라서 내 PC의 데이터베이스까지 스캔한다
+  answer: 3
+  explanation: 0.0.0.0으로 띄운 서비스는 게이트웨이 주소로도 연결을 받고, internal 망도 게이트웨이와는 통신한다. 서브넷 전체를 적으면 게이트웨이, 곧 내 PC 자신을 스캔하게 된다. 그래서 대상을 컨테이너 이름이나 IP로 하나씩 적는다. 오답 해설 - 'internal 망이라 내 PC에는 닿지 않는다'고 본 보기는 internal 망도 게이트웨이와는 통신한다는 점을 놓쳤다. 게이트웨이를 자동으로 빼 주는 장치는 없으므로 '게이트웨이는 자동으로 빠진다'도 틀렸다. 0.0.0.0은 외부 주소가 아니라 이 컴퓨터의 모든 주소에서 듣는다는 뜻이므로 '외부 주소라 결과에 나오지 않는다'도 틀렸다.
+  source:
+    quote: 그래서 **내 PC에서 `0.0.0.0`으로 띄운 서비스는 모두 실험망에서 닿는다.**
+- id: ch00-i10
+  rev: 1
+  placement: inline
+  section: 0-9
+  objective: 3
+  type: blank
+  prompt: '`ns00` 프로젝트의 컨테이너와 실험망, 볼륨을 한 번에 지우는 명령을 적는다.'
+  answer:
+  - docker compose -p ns00 down -v
+  - docker compose -p ns00 down --volumes
+  - docker compose --project-name ns00 down -v
+  - docker compose --project-name ns00 down --volumes
+  explanation: down은 프로젝트의 컨테이너와 망을 지우고 -v는 볼륨까지 지운다. -p는 --project-name, -v는 --volumes의 짧은 형태라 긴 형태로 적어도 같은 명령이다(Docker 문서 docker compose, docker compose down). 지운 뒤 docker ps -a와 docker network ls에 제목 줄만 남는지 확인한다.
+  source:
+    quote: '`-v`는 프로젝트가 만든 볼륨까지 지운다.'
+- id: ch00-e01
+  rev: 1
+  placement: end
+  section: 0-3
+  objective: 1
+  type: mcq
+  prompt: 다음 중 이 과목에서 스캔 실습을 해도 되는 대상은?
+  choices:
+  - 내가 Compose로 띄운 실험망의 컨테이너 beta(10.77.0.3)
+  - 같은 와이파이에 있는 룸메이트의 노트북
+  - 집 공유기의 관리 페이지
+  - 실험망 게이트웨이 10.77.0.1
+  answer: 0
+  explanation: 스캔·공격 실습 대상은 내가 띄운 실험망의 컨테이너를 이름이나 IP로 하나씩 적은 것뿐이다. 공유기와 같은 와이파이의 기기에는 아무것도 보내지 않는다. 게이트웨이는 내 PC 자신이라 스캔하지 않는다.
+  source:
+    quote: '**공격 실습의 대상은 학습자가 만든 컨테이너뿐이다.**'
+- id: ch00-e02
+  rev: 1
+  placement: end
+  section: 0-3
+  objective: 1
+  type: blank
+  prompt: 정보통신망법 제48조 제1항이 금지하는 침입을 하려다 실패했다. 제71조 제2항은 이렇게 실패한 사람도 처벌하며, 그 사람을 "제1항제11호의 ____범"이라 부른다. 빈칸의 낱말은?
+  answer:
+  - 미수
+  - 미수범
+  explanation: 제71조 제2항은 "제1항제11호의 미수범은 처벌한다."이고, 제11호는 제48조 제1항을 위반해 침입한 자다. 원고는 이 조항을 "침입하려다 실패해도 처벌 대상이 된다"는 뜻으로 읽는다. 그래서 실패한 시도도 미수범으로 처벌 대상이 된다. 실패했으니 처벌 대상이 아니라고 생각하면 이 조항을 놓친 것이다.
+  source:
+    quote: 제71조 제2항은 "제1항제11호의 미수범은 처벌한다."이다.
+- id: ch00-e03
+  rev: 1
+  placement: end
+  section: 0-5
+  objective: 2
+  type: ox
+  prompt: 원고의 `lab` 블록이 내 화면과 다르면 실행마다 바뀌는 값이므로 신경 쓰지 않아도 된다.
+  answer: false
+  explanation: 실행마다 바뀌는 출력은 sample로 둔다. lab은 실험망을 다시 띄워 대조한 결과라 같은 이미지와 같은 실험망이면 같아야 한다. 다르면 이미지나 Compose 파일이 원고와 다른지 먼저 본다.
+  source:
+    quote: '`lab` 블록이 다르면 이미지나 Compose 파일이 원고와 다른지 먼저 본다.'
+- id: ch00-e04
+  rev: 1
+  placement: end
+  section: 0-6
+  objective: 3
+  type: mcq
+  prompt: 몇 달 뒤 0-6절의 Dockerfile을 그대로 다시 빌드했다. `FROM` 줄의 `@sha256:…`도 바꾸지 않았다. 그런데 `tcpdump --version`의 버전 끝자리가 원고의 sample 출력과 다르다. 이유로 맞는 것은?
+  choices:
+  - 다이제스트는 태그만 고정하므로 기준 이미지가 새것으로 바뀌었다
+  - 실험망 안에서 빌드해서 apt가 옛 패키지를 받았다
+  - 다이제스트는 기준 이미지만 고정하고, 패키지는 빌드할 때 apt가 그때의 판을 받는다
+  - sample 출력은 글자 그대로 대조한 결과이므로 빌드가 잘못됐다
+  answer: 2
+  explanation: 다이제스트는 태그가 새 이미지를 가리켜도 같은 기준 이미지에서 출발하게 할 뿐이다. 0-6절의 Dockerfile은 패키지 버전을 고정하지 않으므로, 다시 빌드하면 그때 우분투가 내놓은 보안 패치 판이 깔려 버전 끝자리가 다를 수 있다. 오답 해설 - '다이제스트는 태그만 고정'은 거꾸로다. 다이제스트는 태그가 바뀌어도 기준 이미지를 그대로 둔다. 실험망 안에서는 바깥에 닿지 않아 apt가 동작하지 않으므로 옛 패키지를 받는 일도 없고, 그래서 빌드는 기본 망에서 한다. sample은 0-5절에서 대조하지 않는 출력이라고 했고, 버전이 달라질 수 있어 sample로 둔 것이다.
+  source:
+    quote: Dockerfile은 패키지 버전을 고정하지 않으므로, 나중에 빌드하면 우분투가 내놓은 보안 패치 판이 깔려 버전 끝자리가 다를 수 있다.
+- id: ch00-e05
+  rev: 1
+  placement: end
+  section: 0-7
+  objective: 3
+  type: mcq
+  prompt: 4장 실험망을 띄우려 한다. 이 과목의 규칙에 맞는 프로젝트 이름과 서브넷은?
+  choices:
+  - ns00, 10.77.0.0/28
+  - lab, 10.77.0.0/28
+  - ns04, 10.77.4.0/28
+  - ns04, 10.77.0.4/28
+  answer: 2
+  explanation: 프로젝트 이름은 nsNN, 서브넷은 10.77.NN.0/28이고 NN은 장 번호다. 그래서 4장은 ns04와 10.77.4.0/28이다. 주소에는 0-7절 표의 10.77.1.0/28처럼 장 번호를 숫자로 적는다. 오답 해설 - ns00과 10.77.0.0/28은 0장 것이다. lab은 실험망 이름이지 프로젝트 이름이 아니다. 10.77.0.4/28은 장 번호를 주소의 끝자리에 넣어 규칙과 다르다.
+  source:
+    quote: 프로젝트 이름은 `nsNN`(NN은 장 번호), 실험망 이름은 `lab`, 서브넷(subnet)은 `10.77.NN.0/28`이다.
+- id: ch00-e06
+  rev: 1
+  placement: end
+  section: 0-8
+  objective: 4
+  type: mcq
+  prompt: '실험망의 alpha에서 `curl -sS -m 3 http://example.com/`이 `curl: (6) Could not resolve host: example.com`으로 실패했다. 어느 단계에서 막혔나?'
+  choices:
+  - TLS 인증서 확인 단계
+  - TCP 연결 단계
+  - HTTP 응답을 읽는 단계
+  - 이름을 주소로 바꾸는 단계
+  answer: 3
+  explanation: Could not resolve host는 이름 example.com을 주소로 바꾸지 못했다는 뜻이다. 주소를 얻지 못했으므로 TCP 연결이나 HTTP 응답 단계까지 가지 못했다. 주소가 http이므로 TLS는 쓰지 않는다.
+  source:
+    quote: 이름 `example.com`을 주소로 바꾸지 못했다.
+- id: ch00-e07
+  rev: 1
+  placement: end
+  section: 0-8
+  objective: 4
+  type: ox
+  prompt: internal 실험망의 컨테이너는 내 PC의 어떤 서비스에도 닿지 않는다.
+  answer: false
+  explanation: internal 망도 게이트웨이와는 통신한다. 게이트웨이 주소나 0.0.0.0으로 듣는 내 PC의 서비스에는 닿는다(18000번 서버가 답했다). 127.0.0.1에서만 듣는 서비스에만 닿지 않는다.
+  source:
+    quote: internal 망이어도 **게이트웨이에는 닿는다.**
+- id: ch00-e08
+  rev: 1
+  placement: end
+  section: 0-8
+  objective: 4
+  type: mcq
+  prompt: 내 PC에서 `python3 -m http.server 18001 --bind 127.0.0.1`을 띄우고 실험망 컨테이너에서 `curl … http://10.77.0.1:18001/`을 보냈더니 상태 코드가 000이었다. 이유는?
+  choices:
+  - internal 망이라 게이트웨이에 닿지 않아서
+  - 18001번은 Docker가 막는 포트라서
+  - curl에 -m 3을 줘서 시간이 부족해서
+  - 그 서버는 127.0.0.1에서만 들어 10.77.0.1로 온 연결을 받을 소켓이 없어서
+  answer: 3
+  explanation: 127.0.0.1에서만 듣는 서버는 127.0.0.1이라는 주소로 온 연결만 받는다. 10.77.0.1:18001로 온 연결은 받을 소켓이 없어 거절되고, 내 PC 자신이 이 주소로 불러도 마찬가지다. 같은 게이트웨이의 18000번 서버는 답했으므로 게이트웨이에 닿지 않는다는 설명은 틀렸다. Docker가 18001번을 따로 막는다는 근거는 없고, -m 3은 기다리는 최대 시간일 뿐 연결이 안 된 원인이 아니다.
+  source:
+    quote: '`10.77.0.1:18001`로 온 연결은 받을 소켓이 없어 거절된다.'
+- id: ch00-e09
+  rev: 1
+  placement: end
+  section: 0-9
+  objective: 3
+  type: mcq
+  prompt: 0장 실험이 끝났다. 실험에 쓴 것을 지우고 남은 것이 없는지 확인하는 방법으로 이 과목의 원칙에 맞는 것은?
+  choices:
+  - docker system prune으로 Docker 전체를 한꺼번에 지운다
+  - docker compose -p ns00 down -v로 내린 뒤 docker ps -a와 docker network ls로 남은 것이 없는지 본다
+  - docker compose -p ns00 down -v로 내리고, 이미지 netsec-lab:1까지 지워야 정리가 끝난다
+  - 실험망만 지우고 컨테이너는 다음 장에서 다시 쓰도록 남겨 둔다
+  answer: 1
+  explanation: 내 실험 것만 이름을 적어 지우고, docker ps -a와 docker network ls로 남은 것이 없는지 확인한다. 오답 해설 - 전체를 지우는 docker system prune은 다른 Docker 프로젝트까지 지울 수 있어 쓰지 않는다. 이미지 netsec-lab:1은 다음 장에서도 쓰므로 지우지 않는다. 장마다 자기 Compose 프로젝트와 실험망을 쓰므로 0장 컨테이너를 남겨 둘 까닭이 없고, 남기면 정리가 아니다.
+  source:
+    quote: 내 실험 것만 이름을 적어 지운다.
+- id: ch00-e10
+  rev: 1
+  placement: end
+  section: 0-4
+  objective: 2
+  type: predict
+  prompt: 0-4절과 같은 방식으로 쓴 아래 코드의 출력은?
+  code: 'hosts = {"web": "10.77.4.3", "dns": "10.77.4.2", "client": "10.77.4.4"}
+
+    names = [n for n, ip in sorted(hosts.items(), key=lambda kv: int(kv[1].split(".")[-1]), reverse=True)]
+
+    print(names[0], len(names))
+
+    '
+  choices:
+  - client 3
+  - web 3
+  - client 2
+  - dns 3
+  answer: 0
+  explanation: key는 주소의 끝자리(3, 2, 4)이고 reverse=True라 큰 것부터 정렬한다. 끝자리 4인 client가 먼저이고 이름은 세 개다. dns는 끝자리가 가장 작아 마지막이고, web은 사전의 첫 항목일 뿐이다. 컴프리헨션은 항목을 거르지 않으므로 개수는 2가 아니다.
+  source:
+    quote: '`sorted`의 `key`는 각 항목 `(이름, 주소)`에서 주소의 끝자리를 꺼내 정렬 기준으로 쓴다.'

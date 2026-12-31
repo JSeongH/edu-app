@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" role="img" aria-labelledby="title desc">
+  <title id="title">프레임 수에 따른 FIFO와 LRU의 페이지 부재 수</title>
+  <desc id="desc">참조열 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5를 처리할 때 프레임 수 1부터 6까지의 페이지 부재 수다. FIFO는 12, 12, 9, 10, 5, 5로 프레임 3에서 4로 늘릴 때 9에서 10으로 올라간다. LRU는 12, 12, 10, 8, 5, 5로 한 번도 올라가지 않는다.</desc>
+  <rect width="680" height="400" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">프레임을 늘렸는데 FIFO의 부재가 늘었다</text>
+    <path d="M90 320.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="324.0" text-anchor="end" font-size="12" fill="#a0aec0">0</text>
+    <path d="M90 280.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="284.0" text-anchor="end" font-size="12" fill="#a0aec0">2</text>
+    <path d="M90 240.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="244.0" text-anchor="end" font-size="12" fill="#a0aec0">4</text>
+    <path d="M90 200.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="204.0" text-anchor="end" font-size="12" fill="#a0aec0">6</text>
+    <path d="M90 160.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="164.0" text-anchor="end" font-size="12" fill="#a0aec0">8</text>
+    <path d="M90 120.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="124.0" text-anchor="end" font-size="12" fill="#a0aec0">10</text>
+    <path d="M90 80.0 H590" fill="none" stroke="#2d3748" stroke-width="1"/>
+    <text x="80" y="84.0" text-anchor="end" font-size="12" fill="#a0aec0">12</text>
+    <text x="90.0" y="342" text-anchor="middle" font-size="12" fill="#a0aec0">1</text>
+    <text x="190.0" y="342" text-anchor="middle" font-size="12" fill="#a0aec0">2</text>
+    <text x="290.0" y="342" text-anchor="middle" font-size="12" fill="#a0aec0">3</text>
+    <text x="390.0" y="342" text-anchor="middle" font-size="12" fill="#a0aec0">4</text>
+    <text x="490.0" y="342" text-anchor="middle" font-size="12" fill="#a0aec0">5</text>
+    <text x="590.0" y="342" text-anchor="middle" font-size="12" fill="#a0aec0">6</text>
+    <path d="M90 320 H590" fill="none" stroke="#a0aec0" stroke-width="1.5"/>
+    <path d="M90 320 V80" fill="none" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="340" y="366" text-anchor="middle" font-size="13">프레임 수(개)</text>
+    <text x="30" y="200" text-anchor="middle" font-size="13" transform="rotate(-90 30 200)">페이지 부재 수(번)</text>
+    <path d="M90.0 80.0 L190.0 80.0 L290.0 140.0 L390.0 120.0 L490.0 220.0 L590.0 220.0" fill="none" stroke="#fc8181" stroke-width="3"/>
+    <circle cx="90.0" cy="80.0" r="5" fill="#fc8181"/>
+    <circle cx="190.0" cy="80.0" r="5" fill="#fc8181"/>
+    <circle cx="290.0" cy="140.0" r="5" fill="#fc8181"/>
+    <circle cx="390.0" cy="120.0" r="5" fill="#fc8181"/>
+    <circle cx="490.0" cy="220.0" r="5" fill="#fc8181"/>
+    <circle cx="590.0" cy="220.0" r="5" fill="#fc8181"/>
+    <path d="M90.0 80.0 L190.0 80.0 L290.0 120.0 L390.0 160.0 L490.0 220.0 L590.0 220.0" fill="none" stroke="#63b3ed" stroke-width="3" stroke-dasharray="7 5"/>
+    <circle cx="90.0" cy="80.0" r="5" fill="#63b3ed"/>
+    <circle cx="190.0" cy="80.0" r="5" fill="#63b3ed"/>
+    <circle cx="290.0" cy="120.0" r="5" fill="#63b3ed"/>
+    <circle cx="390.0" cy="160.0" r="5" fill="#63b3ed"/>
+    <circle cx="490.0" cy="220.0" r="5" fill="#63b3ed"/>
+    <circle cx="590.0" cy="220.0" r="5" fill="#63b3ed"/>
+    <text x="282.0" y="162.0" text-anchor="end" font-size="13" fill="#fc8181" font-weight="700">FIFO 9</text>
+    <text x="400.0" y="110.0" font-size="13" fill="#fc8181" font-weight="700">FIFO 10</text>
+    <text x="380.0" y="182.0" text-anchor="end" font-size="13" fill="#63b3ed" font-weight="700">LRU 8</text>
+    <rect x="470" y="56" width="16" height="4" fill="#fc8181"/>
+    <text x="494" y="62" font-size="13">FIFO</text>
+    <rect x="550" y="56" width="16" height="4" fill="#63b3ed"/>
+    <text x="574" y="62" font-size="13">LRU(점선)</text>
+  </g>
+</svg>

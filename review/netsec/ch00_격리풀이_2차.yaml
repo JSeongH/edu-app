@@ -1,0 +1,38 @@
+read_files: ["/home/user/blind2/netsec_ch00/quiz.yaml", "/home/user/blind2/netsec_ch00/원고.md"]
+answers:
+  - id: ch00-e02
+    answer: "미수"
+    quote: "제71조 제2항은 \"제1항제11호의 미수범은 처벌한다.\"이다. **침입하려다 실패해도 처벌 대상이 된다는 뜻이다.**"
+    confidence: 높음
+    flags: ["원고 문장을 베낀 너무 쉬운 문항"]
+    note: "문제가 원고의 조문 인용 \"제1항제11호의 ____범\"을 그대로 옮기고 한 낱말만 비웠다. 실패한 사람도 처벌한다는 설명까지 문제에 들어 있어 조문을 외웠는지만 묻는다."
+  - id: ch00-e09
+    answer: 1
+    quote: "장 끝에서 실험망과 컨테이너를 지운다. 지운 뒤 `docker ps -a`와 `docker network ls`로 남은 것이 없는지 확인한다."
+    confidence: 높음
+    flags: []
+    note: "0번은 '`docker system prune`처럼 전체를 지우는 명령은 쓰지 않는다', 2번은 '이미지 `netsec-lab:1`은 다음 장에서도 쓰므로 지우지 않는다'와 어긋난다."
+  - id: ch00-i08
+    answer: 0
+    quote: "`ping`은 패킷을 보내 보지도 못하고 `Network is unreachable`로 끝난다. 0-7절의 경로 표에 `8.8.8.8`로 가는 길이 없기 때문이다. 패킷이 실험망 밖으로 한 번도 나가지 않았다는 뜻이기도 하다."
+    confidence: 높음
+    flags: []
+    note: "원고는 8.8.8.8로 보였고 문제는 1.1.1.1이다. 기본 경로가 없으므로 어느 바깥 주소든 같은 결과라는 이해를 묻는다."
+  - id: ch00-i01
+    answer: 3
+    quote: "공격을 다루는 절 바로 뒤에는 항상 탐지와 방어 절이 온다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch00-e04
+    answer: 2
+    quote: "Dockerfile은 패키지 버전을 고정하지 않으므로, 나중에 빌드하면 우분투가 내놓은 보안 패치 판이 깔려 버전 끝자리가 다를 수 있다."
+    confidence: 높음
+    flags: []
+    note: "다이제스트에 대해서는 '`FROM` 줄의 `@sha256:…`은 기준 이미지를 다이제스트(digest)로 고정한다.'도 근거다. 1번은 '실험망 안에서는 바깥에 닿지 않으므로 apt도 동작하지 않는다'와 어긋난다."
+  - id: ch00-i10
+    answer: "docker compose -p ns00 down -v"
+    quote: "실험이 끝나면 프로젝트를 내린다. `-v`는 프로젝트가 만든 볼륨까지 지운다."
+    confidence: 높음
+    flags: []
+    note: "`-p ns00` 위치나 `docker-compose` 표기 같은 변형 답을 어디까지 인정할지 채점 기준이 필요하다."

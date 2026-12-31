@@ -1,0 +1,17 @@
+read_files:
+- /home/user/blind4/netsec_ch16/quiz.yaml
+- /home/user/blind4/netsec_ch16/원고.md
+answers:
+- id: ch16-i03
+  answer: 2
+  quote: 바깥 헤더 셋과 안쪽 이더넷 헤더를 모두 더하면 50바이트이고, 그래서 안쪽 MTU가 1450이 된다(16-3절).
+  confidence: 높음
+  flags: []
+  note: 20+8+8+14=50, 1400-50=1350. python3.12로 실행해 확인. 보기 1(1450)은 링크 MTU 1500 기준값.
+- id: ch16-e05
+  answer: 0
+  quote: VXLAN이 이더넷 프레임을 통째로 싣는 것과 달리, 포트 전달은 TCP 연결 하나의 바이트 흐름만 옮긴다.
+  confidence: 중간
+  flags:
+  - 원고 문장을 베낀 너무 쉬운 문항
+  note: 정답 앞부분이 원고 문장 그대로다. 뒷부분 'VPN은 IP 패킷 전체를 옮긴다'는 원고의 '터널 모드는 IP 패킷 전체를 싣고, IPsec의 전송 모드는 IP 패킷의 위 계층 데이터만 보호한다'와 비교하면 전송 모드에서는 엄밀히 맞지 않는다. 다른 보기가 분명히 틀려 답은 0.

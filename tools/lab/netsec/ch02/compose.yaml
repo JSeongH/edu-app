@@ -1,0 +1,28 @@
+services:
+  router:
+    image: netsec-lab:1
+    hostname: router
+    cap_add: [NET_ADMIN, SYS_ADMIN]
+    security_opt: ["apparmor=unconfined"]
+    networks:
+      lab:
+        ipv4_address: 10.77.2.2
+        mac_address: "02:00:0a:4d:02:02"
+  router-nofwd:
+    image: netsec-lab:1
+    hostname: router-nofwd
+    cap_add: [NET_ADMIN, SYS_ADMIN]
+    security_opt: ["apparmor=unconfined"]
+    sysctls:
+      net.ipv4.ip_forward: "0"
+    networks:
+      lab:
+        ipv4_address: 10.77.2.3
+        mac_address: "02:00:0a:4d:02:03"
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.2.0/28
+          gateway: 10.77.2.1

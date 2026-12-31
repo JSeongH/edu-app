@@ -1,0 +1,8 @@
+read_files: ["/home/user/blind2/cs_ch24/quiz.yaml", "/home/user/blind2/cs_ch24/원고.md"]
+answers:
+  - id: ch24-e08
+    answer: 1
+    quote: "시각 6에 A가 PC 3(`STORE n`)으로 돌아왔지만 ACC에는 B가 쓰던 10이 남아 있었다. A는 그 값을 자기 `n`에 저장했다."
+    confidence: 높음
+    flags: []
+    note: "함께 쓰는 근거: '모든 메모리 접근이 `translate`를 거친다', 'CPU에는 레지스터 묶음(PC, ACC)이 하나뿐이다.' 보기 2는 원고의 'PC는 그대로 저장한다'와 어긋나고, 보기 0은 'B는 A의 프레임 1을 가리킬 방법이 아예 없다'와 어긋난다."

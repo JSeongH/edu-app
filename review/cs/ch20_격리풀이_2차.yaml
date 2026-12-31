@@ -1,0 +1,8 @@
+read_files: ["/home/user/blind2/cs_ch20/quiz.yaml", "/home/user/blind2/cs_ch20/원고.md"]
+answers:
+  - id: ch20-i02
+    answer: true
+    quote: "이제 민지의 학과는 `members`의 한 줄에만 있다. 학과를 바꿀 때 고칠 곳이 하나뿐이다."
+    confidence: 높음
+    flags: []
+    note: "loans에는 book_id 번호만 있고 저자는 books의 author 열에만 있다(`INSERT INTO books VALUES (10, '파이썬 입문', '정한결')`, loans (1, 1, 10, …), (3, 2, 10, …)). 원고는 학과 예로 말하고 문항은 저자로 바꿔 적용을 묻는다."

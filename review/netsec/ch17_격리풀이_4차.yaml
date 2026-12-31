@@ -1,0 +1,11 @@
+read_files:
+- /home/user/blind4/netsec_ch17/quiz.yaml
+- /home/user/blind4/netsec_ch17/원고.md
+answers:
+- id: ch17-i09
+  answer: 3
+  quote: 컨테이너를 지우면 그 안의 로그도 사라지므로, 지우기 전에 파일로 옮긴다.
+  confidence: 높음
+  flags:
+  - 보기가 정답을 암시
+  note: pcap은 capture 컨테이너의 /tmp/web.pcap이라 함께 사라진다. 오답 셋이 쉽게 걸러진다(보기 0은 '로그는 남는다'로 자체 모순, 보기 2 '자동 저장'은 원고와 반대).

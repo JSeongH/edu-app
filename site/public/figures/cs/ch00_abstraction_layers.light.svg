@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" role="img" aria-labelledby="title desc">
+  <title id="title">층으로 본 컴퓨터와 이 과목의 장</title>
+  <desc id="desc">여섯 층이 아래에서 위로 쌓여 있다. 맨 아래는 데이터 표현으로 1~3장이고 비트, 정수, 실수, 문자를 다룬다. 그 위는 논리 회로로 4~5장이고 게이트, 가산기, 상태 기계를 다룬다. 셋째 층은 CPU와 메모리로 6~8장과 16장이고 명령 실행, 스택, 캐시, 멀티코어를 다룬다. 넷째 층은 운영체제로 9~15장과 22장이고 인터럽트, 프로세스, 스레드, 가상 메모리, 파일 시스템, 가상화를 다룬다. 다섯째 층은 언어와 계산으로 17~19장이고 오토마타, 계산 가능성, 컴파일러를 다룬다. 맨 위는 데이터와 분산으로 20~21장과 23장이고 SQL, 트랜잭션, 분산 시스템을 다룬다. 오른쪽 화살표는 위층이 아래층의 기능을 빌려 쓴다는 뜻이고, 24장 종합 실습이 여러 층을 묶는다. 예로 글자 A가 위층에서는 문자열, 아래층에서는 수 65와 비트 1000001로 보인다.</desc>
+  <rect width="680" height="430" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="19" font-weight="700">위층은 아래층의 기능을 빌려 쓴다</text>
+
+    <rect x="24" y="52" width="470" height="50" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="40" y="74" font-size="15" font-weight="700">데이터와 분산</text>
+    <text x="40" y="93" font-size="12" fill="#1f2d3a">SQL, 인덱스와 트랜잭션, 분산 시스템</text>
+    <text x="480" y="82" font-size="14" text-anchor="end" font-weight="700">20~21, 23장</text>
+
+    <rect x="24" y="110" width="470" height="50" rx="8" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="40" y="132" font-size="15" font-weight="700">언어와 계산</text>
+    <text x="40" y="151" font-size="12">오토마타, 계산 가능성, 컴파일러</text>
+    <text x="480" y="140" font-size="14" text-anchor="end" font-weight="700">17~19장</text>
+
+    <rect x="24" y="168" width="470" height="50" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="40" y="190" font-size="15" font-weight="700">운영체제</text>
+    <text x="40" y="209" font-size="12">인터럽트, 프로세스, 스레드, 가상 메모리, 파일, 가상화</text>
+    <text x="480" y="198" font-size="14" text-anchor="end" font-weight="700">9~15, 22장</text>
+
+    <rect x="24" y="226" width="470" height="50" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="40" y="248" font-size="15" font-weight="700">CPU와 메모리</text>
+    <text x="40" y="267" font-size="12">명령 실행, 스택, 캐시, 멀티코어</text>
+    <text x="480" y="256" font-size="14" text-anchor="end" font-weight="700">6~8, 16장</text>
+
+    <rect x="24" y="284" width="470" height="50" rx="8" fill="#e2e8f0" stroke="#718096" stroke-width="1.5"/>
+    <text x="40" y="306" font-size="15" font-weight="700">논리 회로</text>
+    <text x="40" y="325" font-size="12">게이트, 가산기, 플립플롭, 상태 기계</text>
+    <text x="480" y="314" font-size="14" text-anchor="end" font-weight="700">4~5장</text>
+
+    <rect x="24" y="342" width="470" height="50" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="2"/>
+    <text x="40" y="364" font-size="15" font-weight="700">데이터 표현</text>
+    <text x="40" y="383" font-size="12">비트, 정수, 실수, 문자</text>
+    <text x="480" y="372" font-size="14" text-anchor="end" font-weight="700">1~3장</text>
+
+    <path d="M520 380 V70" fill="none" stroke="#1f2d3a" stroke-width="2"/>
+    <path d="M520 60 l-7 12 h14 z" fill="#1f2d3a"/>
+    <text x="532" y="230" font-size="12">위층이</text>
+    <text x="532" y="246" font-size="12">아래층을</text>
+    <text x="532" y="262" font-size="12">빌려 쓴다</text>
+
+    <rect x="590" y="52" width="66" height="340" rx="8" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="623" y="210" font-size="13" text-anchor="middle" font-weight="700">24장</text>
+    <text x="623" y="228" font-size="12" text-anchor="middle">종합</text>
+    <text x="623" y="244" font-size="12" text-anchor="middle">실습</text>
+
+    <text x="24" y="416" font-size="12" fill="#718096">예: 글자 A는 위층에서 문자열 "A", 아래층에서 수 65, 비트 1000001이다(0-2절)</text>
+  </g>
+</svg>

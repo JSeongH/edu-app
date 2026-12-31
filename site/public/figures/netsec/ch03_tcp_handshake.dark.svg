@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 530" role="img" aria-labelledby="title desc">
+  <title id="title">TCP 연결 하나의 시작부터 끝까지: nc로 hello를 보낸 캡처 여덟 줄</title>
+  <desc id="desc">왼쪽 세로선은 클라이언트 10.77.3.3 포트 40000, 오른쪽 세로선은 서버 10.77.3.2 포트 9000이고 아래로 갈수록 나중이다. 파란 화살표는 클라이언트가, 빨간 화살표는 서버가 보낸 패킷이다. 위에서부터 [S] SYN, [S.] SYN-ACK, [.] ack 1의 세 패킷이 3방향 핸드셰이크다. 이어 클라이언트가 [P.] seq 1:7, length 6으로 hello와 줄바꿈 6바이트를 보내고 서버가 [.] ack 7로 확인한다. 끝으로 클라이언트의 [F.] seq 7, 서버의 [F.] seq 1, ack 8, 클라이언트의 [.] ack 2로 연결을 닫는다. 순서 번호는 tcpdump처럼 상대 번호다. 왼쪽 상자는 클라이언트의 상태 CLOSED, SYN-SENT, ESTABLISHED, FIN-WAIT-1, TIME-WAIT이고, 오른쪽 상자는 서버의 상태 LISTEN, SYN-RECEIVED, ESTABLISHED, CLOSE-WAIT, LAST-ACK, CLOSED다. 먼저 끊은 클라이언트가 마지막에 TIME-WAIT에 남는다.</desc>
+  <rect width="680" height="530" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="32" font-size="18" font-weight="700">nc 연결 하나: 핸드셰이크, 데이터, 종료</text>
+    <text x="150" y="62" font-size="14" font-weight="700" text-anchor="middle">client</text>
+    <text x="150" y="80" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.3.3:40000</text>
+    <text x="530" y="62" font-size="14" font-weight="700" text-anchor="middle">server</text>
+    <text x="530" y="80" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">10.77.3.2:9000</text>
+    <rect x="150" y="108" width="380" height="136" fill="#1e3a5f"/>
+    <text x="158" y="239" font-size="11" fill="#a0aec0">3방향 핸드셰이크(3-4절)</text>
+    <rect x="150" y="246" width="380" height="90" fill="#1c4532"/>
+    <text x="158" y="331" font-size="11" fill="#a0aec0">데이터와 확인 응답(3-5절)</text>
+    <rect x="150" y="338" width="380" height="136" fill="#4a4220"/>
+    <text x="158" y="469" font-size="11" fill="#a0aec0">연결 종료(3-6절)</text>
+    <path d="M152 132 H520" stroke="#63b3ed" stroke-width="2"/><path d="M528 132 l-10 -6 v12 z" fill="#63b3ed"/>
+    <text x="340" y="125" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[S]</text>
+    <text x="340" y="147" font-size="11" text-anchor="middle" fill="#a0aec0">SYN</text>
+    <path d="M528 178 H160" stroke="#fc8181" stroke-width="2"/><path d="M152 178 l10 -6 v12 z" fill="#fc8181"/>
+    <text x="340" y="171" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[S.]</text>
+    <text x="340" y="193" font-size="11" text-anchor="middle" fill="#a0aec0">SYN-ACK</text>
+    <path d="M152 224 H520" stroke="#63b3ed" stroke-width="2"/><path d="M528 224 l-10 -6 v12 z" fill="#63b3ed"/>
+    <text x="340" y="217" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[.] ack 1</text>
+    <text x="340" y="239" font-size="11" text-anchor="middle" fill="#a0aec0">ACK</text>
+    <path d="M152 270 H520" stroke="#63b3ed" stroke-width="2"/><path d="M528 270 l-10 -6 v12 z" fill="#63b3ed"/>
+    <text x="340" y="263" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[P.] seq 1:7, length 6</text>
+    <text x="340" y="285" font-size="11" text-anchor="middle" fill="#a0aec0">hello\n</text>
+    <path d="M528 316 H160" stroke="#fc8181" stroke-width="2"/><path d="M152 316 l10 -6 v12 z" fill="#fc8181"/>
+    <text x="340" y="309" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[.] ack 7</text>
+    <text x="340" y="331" font-size="11" text-anchor="middle" fill="#a0aec0">ACK</text>
+    <path d="M152 362 H520" stroke="#63b3ed" stroke-width="2"/><path d="M528 362 l-10 -6 v12 z" fill="#63b3ed"/>
+    <text x="340" y="355" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[F.] seq 7</text>
+    <text x="340" y="377" font-size="11" text-anchor="middle" fill="#a0aec0">FIN</text>
+    <path d="M528 408 H160" stroke="#fc8181" stroke-width="2"/><path d="M152 408 l10 -6 v12 z" fill="#fc8181"/>
+    <text x="340" y="401" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[F.] seq 1, ack 8</text>
+    <text x="340" y="423" font-size="11" text-anchor="middle" fill="#a0aec0">FIN + ACK</text>
+    <path d="M152 454 H520" stroke="#63b3ed" stroke-width="2"/><path d="M528 454 l-10 -6 v12 z" fill="#63b3ed"/>
+    <text x="340" y="447" font-size="12" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">[.] ack 2</text>
+    <text x="340" y="469" font-size="11" text-anchor="middle" fill="#a0aec0">ACK</text>
+    <rect x="80" y="89" width="62" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="111.0" y="104" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">CLOSED</text>
+    <rect x="64" y="139" width="78" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="103.0" y="154" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">SYN-SENT</text>
+    <rect x="40" y="185" width="102" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="91.0" y="200" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ESTABLISHED</text>
+    <rect x="48" y="369" width="94" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="95.0" y="384" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">FIN-WAIT-1</text>
+    <rect x="56" y="415" width="86" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="99.0" y="430" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">TIME-WAIT</text>
+    <rect x="538" y="89" width="62" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="569.0" y="104" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">LISTEN</text>
+    <rect x="538" y="139" width="110" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="593.0" y="154" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">SYN-RECEIVED</text>
+    <rect x="538" y="231" width="102" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="589.0" y="246" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">ESTABLISHED</text>
+    <rect x="538" y="369" width="94" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="585.0" y="384" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">CLOSE-WAIT</text>
+    <rect x="538" y="415" width="78" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="577.0" y="430" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">LAST-ACK</text>
+    <rect x="538" y="461" width="62" height="22" rx="5" fill="#17181c" stroke="#a0aec0"/><text x="569.0" y="476" font-size="11" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">CLOSED</text>
+    <path d="M150 88 V500" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M530 88 V500" stroke="#e2e8f0" stroke-width="2"/>
+    <text x="24" y="520" font-size="11" fill="#a0aec0">파란 화살표: client가 보냄 · 빨간 화살표: server가 보냄 · 순서 번호는 상대 번호 · 상자는 그 시점의 연결 상태</text>
+  </g>
+</svg>

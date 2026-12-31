@@ -1,0 +1,20 @@
+read_files: ["/home/user/blind2/cs_ch03/quiz.yaml", "/home/user/blind2/cs_ch03/원고.md"]
+answers:
+  - id: ch03-e02
+    answer: "코드 포인트"
+    quote: "Python의 `str`은 코드 포인트의 나열이다. 그래서 `len`은 코드 포인트의 개수를 센다."
+    confidence: 높음
+    flags: []
+    note: "영문 code point도 같은 답으로 볼지 채점 기준에 적어 두면 좋다. python3.12로 len 3 확인."
+  - id: ch03-i02
+    answer: 3
+    quote: "둘 다 화면에는 é로 보이지만 앞쪽은 미리 합쳐진 글자 하나, 뒤쪽은 e에 결합용 악센트를 붙인 두 코드 포인트다. 그래서 `==`는 False다."
+    confidence: 높음
+    flags: []
+    note: "python3.12 실행 결과 '3 False True'. 원고 예는 é, 문항은 ñ로 바꿔 적용을 묻는다."
+  - id: ch03-e10
+    answer: "00 01"
+    quote: "`!`는 네트워크 바이트 순서이고 struct 문서는 이것이 빅 엔디언과 같다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "컴퓨터의 바이트 순서와 관계없이 빅 엔디언. python3.12 실행 결과 '00 01'."

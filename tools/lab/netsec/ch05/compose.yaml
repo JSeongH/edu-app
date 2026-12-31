@@ -1,0 +1,39 @@
+services:
+  server:
+    image: netsec-lab:1
+    hostname: server
+    command: ["bash", "/lab/server.sh"]
+    volumes:
+      - ./server.sh:/lab/server.sh:ro
+    networks:
+      lab:
+        ipv4_address: 10.77.5.2
+        mac_address: "02:00:0a:4d:05:02"
+  client:
+    image: netsec-lab:1
+    hostname: client
+    networks:
+      lab:
+        ipv4_address: 10.77.5.3
+        mac_address: "02:00:0a:4d:05:03"
+  hardened:
+    image: netsec-lab:1
+    hostname: hardened
+    user: "65534:65534"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      lab:
+        ipv4_address: 10.77.5.4
+        mac_address: "02:00:0a:4d:05:04"
+
+networks:
+  lab:
+    internal: true
+    ipam:
+      config:
+        - subnet: 10.77.5.0/28
+          gateway: 10.77.5.1

@@ -1,0 +1,38 @@
+read_files: ["/home/user/blind2/netsec_ch05/quiz.yaml", "/home/user/blind2/netsec_ch05/원고.md"]
+answers:
+  - id: ch05-i02
+    answer: 2
+    quote: "웹 서비스의 가용성 위협에는 아직 대책이 없다(속도 제한(→15장)이 들어갈 자리다)."
+    confidence: 높음
+    flags: []
+    note: "바꾼 코드를 python3.12 -I -c로 실행해 첫 줄이 `다룬 STRIDE 범주: DEIT`, 둘째 줄이 `빠진 STRIDE 범주: SR`임을 확인했다."
+  - id: ch05-i07
+    answer: 0
+    quote: "최소 권한은 \"모두 빼기\"가 아니라 **필요한 것만 남기기**이므로, 서비스마다 무엇이 필요한지 먼저 적고 그만큼만 `cap_add`로 돌려준다."
+    confidence: 높음
+    flags: []
+    note: "2번은 '다만 권한을 너무 많이 빼면 정상 기능도 멈춘다.'와 어긋난다."
+  - id: ch05-e02
+    answer: "취약점"
+    quote: "NIST 용어집은 **위협**(threat)을 조직의 운영이나 자산에 해를 끼칠 수 있는 모든 상황이나 사건으로, **취약점**(vulnerability)을 시스템, 보안 절차, 내부 통제, 구현에 있어 악용될 수 있는 약점으로 정의한다."
+    confidence: 높음
+    flags: []
+    note: "4장 예의 '취약점은 \"HTTP가 평문이라 캡처에 그대로 보인다\"는 사실이다.'와 같은 꼴이다."
+  - id: ch05-e10
+    answer: 2
+    quote: "5-5절에서 디버그 서버를 끈 것은 \"바깥에서 5000번 접속\"이라는 경로 자체를 없앤 것이라, 방화벽 한 겹에만 기대던 위험도 함께 사라진다."
+    confidence: 높음
+    flags: []
+    note: "바꾼 코드를 python3.12 -I -c로 실행해 `방화벽 없음: []`를 확인했다."
+  - id: ch05-e08
+    answer: "NET_RAW"
+    quote: "capabilities(7)은 이 능력이 RAW 소켓과 PACKET 소켓을 쓰게 해 준다고 적는다."
+    confidence: 높음
+    flags: []
+    note: "`hardened`의 tcpdump 거절 근거: \"tcpdump도 캡처 장치를 열려다 같은 `socket: Operation not permitted`로 멈춘다.\" 표 표기는 `NET_RAW`(CAP_ 접두사 없음)."
+  - id: ch05-e06
+    answer: 2
+    quote: "그래서 끌 수 있는 것은 끄고, 남겨야 하는 것에만 아래쪽 대책을 겹쳐 둔다."
+    confidence: 높음
+    flags: []
+    note: "표에서 '듣는 주소를 좁힌다 | 관리 화면을 `127.0.0.1`로'가 끄기 다음이고, 로그인은 그 아래다. 3번은 듣는 주소 단계를 건너뛴다."

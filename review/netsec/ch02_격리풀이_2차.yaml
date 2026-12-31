@@ -1,0 +1,56 @@
+read_files: ["/home/user/blind2/netsec_ch02/quiz.yaml", "/home/user/blind2/netsec_ch02/원고.md"]
+answers:
+  - id: ch02-e05
+    answer: 0
+    quote: "TTL 1, 2, 3 … 으로 하나씩 늘려 보내면서, 각 라우터가 돌려보내는 Time exceeded의 출발지 주소를 모아 경로를 그린다."
+    confidence: 높음
+    flags: []
+    note: "TTL 2는 R1에서 1, R2에서 0이 되므로 R2가 돌려보낸다. 근거: \"TTL 1인 패킷은 라우터에서 0이 되어 버려졌다. 라우터는 버리면서 출발지에게 ICMP \"Time to live exceeded\"를 돌려보냈다.\""
+  - id: ch02-e03
+    answer: "16"
+    quote: "`/22` 하나는 `/24` 넷으로 나눌 수 있다. 접두사가 2비트 길어지면 블록이 2² = 4개로 나뉜다."
+    confidence: 높음
+    flags: []
+    note: "22→26은 4비트이므로 2⁴ = 16."
+  - id: ch02-i10
+    answer: 1
+    quote: "각 조각 앞의 0은 생략할 수 있고, 0으로만 된 조각이 이어진 곳은 `::`로 한 번만 줄일 수 있다."
+    confidence: 높음
+    flags: []
+    note: "1번은 `::`를 두 번 썼다. 3번 `2001:db8:0::1`도 유효한 표기다(`::`가 0 조각 넷을 대신함)."
+  - id: ch02-e09
+    answer: 0
+    quote: "nftables 매뉴얼은 nat 사슬에는 연결의 첫 패킷만 지나간다고 적는다. 마스커레이드를 걸기 전에 `id 8`로 보낸 ping의 기록은 \"바꾸지 않음\"으로 이미 정해졌다. 그래서 같은 번호를 다시 쓰면 그 기록이 남아 있는 동안 주소가 바뀌지 않는다."
+    confidence: 중간
+    flags: []
+    note: "원고는 반대 경우(규칙을 걸기 전 id 8 기록)만 보였다. 같은 원리를 거꾸로 적용해야 답이 나온다. '규칙 표를 지워도 conntrack 기록은 남는다'는 점은 원고에 직접 쓰여 있지 않다. 원고 근거 문장이 이 문항을 받치려면 이 한 줄이 원고에 있는 편이 좋다. 실행 확인은 하지 않았다(미검증)."
+  - id: ch02-e01
+    answer: 0
+    quote: "1장에서 이더넷 타입이 다음 헤더의 종류를 알려 줬듯, IP 헤더의 프로토콜 칸이 다음 헤더를 알려 준다."
+    confidence: 높음
+    flags: []
+    note: ""
+  - id: ch02-e11
+    answer: 2
+    quote: "작성 환경에서 `SYS_ADMIN`을 빼자 `ip netns add`가 `mount --make-shared /run/netns failed: Operation not permitted`로 실패했다."
+    confidence: 높음
+    flags: []
+    note: "1번(veth 쌍)은 NET_ADMIN의 몫이다: \"`NET_ADMIN`을 빼자 veth 쌍을 만들 때 `RTNETLINK answers: Operation not permitted`가 났다.\""
+  - id: ch02-e04
+    answer: 1
+    quote: "**최장 접두사 일치**(longest prefix match)는 맞는 줄 중 접두사가 가장 긴, 곧 가장 구체적인 줄을 고르는 규칙이다."
+    confidence: 높음
+    flags: []
+    note: "150은 /25(128~255)에는 들고 /26(192~255)에는 안 든다. 200은 /25와 /26에 모두 들어 더 긴 /26을 고른다."
+  - id: ch02-i09
+    answer: 1
+    quote: "이 규칙은 `r-h2`로 나가는 패킷의 출발지만 바꿀 뿐, 들어오는 연결을 막지 않는다."
+    confidence: 높음
+    flags: []
+    note: "h2→h1 패킷은 r-h1로 나가므로 바뀌지 않고, h1은 h2 주소 172.16.2.20을 본다. 원고는 닿는다는 것만 보였고 h1 쪽 출발지 주소는 직접 보이지 않았다."
+  - id: ch02-i03
+    answer: "30"
+    quote: "그중 호스트 칸이 모두 0인 첫 주소는 망 자체를 가리키는 **네트워크 주소**(network address)이고, 모두 1인 마지막 주소는 망 안의 모두에게 보내는 **브로드캐스트 주소**(broadcast address)다. 둘을 빼면 호스트에 줄 수 있는 주소는 14개다."
+    confidence: 높음
+    flags: []
+    note: "2⁵ − 2 = 30."
