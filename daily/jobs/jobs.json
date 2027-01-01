@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "categories": {
     "ai": "AI 개발자",
     "embedded": "임베디드",
@@ -7,6 +7,26 @@
     "algo": "알고리즘"
   },
   "jobs": [
+    {
+      "id": "n36",
+      "cat": "ai",
+      "title": "인공지능(AI) 및 빅데이터 전문가 (생성형 AI 개발자 · 데이터 분석가)",
+      "company": "좋은정보기술",
+      "loc": "전북 전주시 · 마감 2027-01-09",
+      "level": "경력 요건 표시 없음(관련 근무 경험 우대) · 대졸(4년) 이상",
+      "deadline": "2027-01-09",
+      "undergrad": true,
+      "desc": "LLM 기반 서비스와 RAG 파이프라인, 문서 Q&A 시스템, AI 에이전트 자동화 개발. 같은 공고에 공공·기업 데이터 분석가 자리도 있어요.",
+      "tags": [
+        "LLM",
+        "RAG",
+        "LangChain",
+        "데이터분석"
+      ],
+      "url": "https://freehire.me/jobs/ingongjineung-ai-mic-bigdeiteo-jeonmunga-mojib-ju-joheunjeongbogisul-7gqmjpao",
+      "source": "freehire",
+      "found": "2027-01-02"
+    },
     {
       "id": "n35",
       "cat": "embedded",
@@ -47,7 +67,8 @@
       ],
       "url": "https://freehire.me/jobs/ecminer-yeonguso-bigdeiteo-ai-solrusyeon-gaebalja-caeyong-gonggo-ju-issimaineo-tvqqsyz3",
       "source": "freehire",
-      "found": "2026-12-31"
+      "found": "2026-12-31",
+      "closed": "2027-01-02"
     },
     {
       "id": "n34",
@@ -291,7 +312,8 @@
       ],
       "url": "https://freehire.me/jobs/ai-solrusyeon-gaebalja-mojib-sinib-gyeongryeog-ju-emenbijyeon-kbjxgg6v",
       "source": "freehire",
-      "found": "2026-12-27"
+      "found": "2026-12-27",
+      "closed": "2027-01-02"
     },
     {
       "id": "n21",
@@ -427,7 +449,8 @@
       ],
       "url": "https://freehire.me/jobs/seutateugieob-aigaebal-llmgiban-ai-agent-seolgye-saweon-juimgeub-guham-gus-guskeorieo-cnyspv33",
       "source": "freehire",
-      "found": "2026-12-25"
+      "found": "2026-12-25",
+      "closed": "2027-01-02"
     },
     {
       "id": "n11",
