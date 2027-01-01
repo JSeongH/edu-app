@@ -1,0 +1,106 @@
+{
+  "date": "2027-01-02",
+  "words": [
+    {
+      "word": "alternate",
+      "meaning": "번갈아 하다, 대체의",
+      "example": "an alternate route 대체 경로"
+    },
+    {
+      "word": "appoint",
+      "meaning": "임명하다, 지정하다",
+      "example": "appoint a new director 새 이사를 임명하다"
+    },
+    {
+      "word": "authentic",
+      "meaning": "진짜의, 진품의",
+      "example": "an authentic document 진본 서류"
+    },
+    {
+      "word": "broadcast",
+      "meaning": "방송하다",
+      "example": "broadcast the press conference live 기자회견을 생중계하다"
+    },
+    {
+      "word": "commuter",
+      "meaning": "통근자",
+      "example": "commuter trains 통근 열차"
+    },
+    {
+      "word": "confirmation",
+      "meaning": "확인, 확정",
+      "example": "a booking confirmation 예약 확인서"
+    },
+    {
+      "word": "demonstrate",
+      "meaning": "보여 주다, 시연하다",
+      "example": "demonstrate the new software 새 소프트웨어를 시연하다"
+    },
+    {
+      "word": "durable",
+      "meaning": "내구성이 있는",
+      "example": "durable packaging 튼튼한 포장"
+    },
+    {
+      "word": "exclusive",
+      "meaning": "독점적인, 전용의",
+      "example": "an exclusive offer for members 회원 전용 혜택"
+    },
+    {
+      "word": "hazardous",
+      "meaning": "위험한",
+      "example": "hazardous materials 위험 물질"
+    },
+    {
+      "word": "indispensable",
+      "meaning": "꼭 필요한",
+      "example": "an indispensable tool 없어서는 안 될 도구"
+    },
+    {
+      "word": "maintenance",
+      "meaning": "유지 보수",
+      "example": "scheduled maintenance 정기 점검"
+    },
+    {
+      "word": "outlet",
+      "meaning": "판매점, 콘센트",
+      "example": "a retail outlet 소매 판매점"
+    },
+    {
+      "word": "reinforce",
+      "meaning": "강화하다",
+      "example": "reinforce security measures 보안 조치를 강화하다"
+    },
+    {
+      "word": "transit",
+      "meaning": "수송, 대중교통",
+      "example": "public transit 대중교통"
+    }
+  ],
+  "review": {
+    "kind": "daily",
+    "items": [
+      {
+        "word": "bilateral",
+        "meaning": "양자 간의, 쌍방의"
+      },
+      {
+        "word": "chronic",
+        "meaning": "만성적인"
+      },
+      {
+        "word": "diversify",
+        "meaning": "다각화하다"
+      },
+      {
+        "word": "escalate",
+        "meaning": "확대되다, 상부에 보고하다"
+      },
+      {
+        "word": "milestone",
+        "meaning": "중요한 단계, 이정표"
+      }
+    ]
+  },
+  "source": "Claude 예약 작업"
+}
