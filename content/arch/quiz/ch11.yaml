@@ -111,7 +111,7 @@
   objective: 6
   type: mcq
   difficulty: 2
-  prompt: 책방에서 한 주문의 `OrderPlaced`, `OrderShipped`, `OrderDelivered` 반영 순서를 지키면서 알림 작업자 여럿에게 일을 나누려 한다. 파티션 키로 맞는 것은?
+  prompt: 책방에서 한 주문의 `OrderPlaced`, `OrderShipped`, `OrderDelivered` 반영 순서는 지키고, 주문이 많은 사용자 한 명이 파티션 하나를 붙잡지 않게 알림 작업자 여럿에게 일을 나누려 한다. 파티션 키로 가장 알맞은 것은?
   choices:
   - 주문 id
   - 사용자 id
