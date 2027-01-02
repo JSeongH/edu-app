@@ -189,7 +189,7 @@ print(f"7B QLoRA(4비트 기본 모델 + LoRA 4,000만 개 학습): {gb(7e9, 4.5
 7B QLoRA(4비트 기본 모델 + LoRA 4,000만 개 학습): 4.6GB
 ```
 
-- 어림 규칙은 **"B 단위 매개변수 수 × 2 = FP16 GB"**다. 7B는 FP16으로 약 14GB, INT4로 약 3.5~4GB다.
+- 어림 규칙은 "**B 단위 매개변수 수 × 2 = FP16 GB**"다. 7B는 FP16으로 약 14GB, INT4로 약 3.5~4GB다.
 - 전체 미세조정은 매개변수 하나에 약 16바이트가 들어 7B가 112GB다. 4비트로 얼린 기본 모델에 LoRA만 학습하는 **QLoRA**(18-9절)는 같은 모델을 4.6GB 안팎에서 학습한다.
 - 이 값은 가중치와 학습 상태만이다. 실제로는 활성값, 생성할 때의 KV 캐시(32장), 라이브러리 몫이 더해진다. 그래서 GPU 메모리에 1~2할 이상 여유를 두고 고른다.
 
@@ -1899,7 +1899,7 @@ model = get_peft_model(model, LoraConfig(r=16, lora_alpha=32, target_modules="al
                                          lora_dropout=0.05, task_type="CAUSAL_LM"))
 ```
 
-**TRL의 `SFTTrainer`**는 18-7절의 학습 루프와 "프롬프트 토큰은 손실에서 뺀다"를 대신해 준다. 데이터를 `prompt`·`completion` 두 칸으로 주면 기본으로 `completion`(응답) 토큰에만 손실을 건다(`completion_only_loss`). 대화 형식(`messages`)이면 `assistant_only_loss=True`로 어시스턴트 답에만 손실을 건다. 18-7절에서 프롬프트 자리의 `labels`를 −100으로 둔 것과 같은 일이다.
+**TRL**의 `SFTTrainer`는 18-7절의 학습 루프와 "프롬프트 토큰은 손실에서 뺀다"를 대신해 준다. 데이터를 `prompt`·`completion` 두 칸으로 주면 기본으로 `completion`(응답) 토큰에만 손실을 건다(`completion_only_loss`). 대화 형식(`messages`)이면 `assistant_only_loss=True`로 어시스턴트 답에만 손실을 건다. 18-7절에서 프롬프트 자리의 `labels`를 −100으로 둔 것과 같은 일이다.
 
 ```python norun
 from datasets import Dataset
