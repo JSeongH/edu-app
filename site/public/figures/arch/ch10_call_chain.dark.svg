@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" role="img" aria-labelledby="title desc">
   <title id="title">호출 사슬에서 지연은 더해지고 가용성은 곱해진다</title>
-  <desc id="desc">왼쪽에서 오른쪽으로 상자 네 개가 실선 화살표로 이어져 있다. 클라이언트가 주문 API(ordering)를 부르고, ordering이 payment를, payment가 inventory를 부른다. 화살표는 동기 호출이라 부른 쪽이 응답을 기다린다. 서비스 상자 셋에는 일하는 시간과 월 가용성 가정값이 적혀 있다. ordering은 20ms, payment는 60ms, inventory는 30ms이고 셋 모두 월 가용성 99.9%다. 아래 첫 띠는 지연의 합 20 + 60 + 30 = 110ms다. 둘째 띠는 가용성의 곱 0.999 × 0.999 × 0.999 = 0.997003, 곧 99.70%이고, 30일 기준 허용 중단이 서비스 하나일 때 43.2분에서 사슬 전체로 129.5분이 된다는 것을 적었다. 이 곱은 장애가 서로 독립이라는 가정에서만 맞는다. 셋째 띠는 느린 호출이 서비스마다 4%의 확률로 생길 때 사슬이 느린 호출을 하나라도 만날 확률이 1 − 0.96³ = 11.5%라는 것이다. 맨 아래 빨간 글은 inventory가 멈추면 payment와 ordering이 차례로 503을 돌려 클라이언트까지 실패가 전해진다는 것이다.</desc>
-  <rect width="760" height="430" rx="16" fill="#232a35"/>
+  <desc id="desc">왼쪽의 회색 상자 "클라이언트 [바깥 소프트웨어 시스템] 주문 화면"이 가운데의 흰 바탕 파란 테두리 상자 "ordering [컨테이너: Python HTTP 서비스] 주문 API"를 실선 화살표로 부른다. 화살표 이름은 "주문한다 [HTTP/JSON]"이다. ordering의 오른쪽에는 위아래로 흰 바탕 파란 테두리 상자 두 개, "payment [컨테이너: Python HTTP 서비스] 결제"와 "inventory [컨테이너: Python HTTP 서비스] 재고"가 있다. ordering에서 payment로 "① 결제를 요청한다 [HTTP/JSON]", ordering에서 inventory로 "② 재고를 예약한다 [HTTP/JSON]" 실선 화살표가 나간다. ①과 ②는 부르는 순서로, ordering은 payment의 답을 받은 뒤 inventory를 부른다. payment는 inventory를 부르지 않는다. 실선 화살표는 동기 관계라 부른 쪽이 응답을 기다린다. 서비스 상자 셋에는 일하는 시간과 월 가용성 가정값이 적혀 있다. ordering은 20ms, payment는 60ms, inventory는 30ms이고 셋 모두 월 가용성 99.9%다. 아래 첫 띠는 지연의 합 20 + 60 + 30 = 110ms다. 둘째 띠는 가용성의 곱 0.999 × 0.999 × 0.999 = 0.997003, 곧 99.70%이고, 30일 기준 허용 중단이 서비스 하나일 때 43.2분에서 사슬 전체로 129.5분이 된다는 것을 적었다. 이 곱은 장애가 서로 독립이라는 가정에서만 맞는다. 셋째 띠는 느린 호출이 서비스마다 4%의 확률로 생길 때 사슬이 느린 호출을 하나라도 만날 확률이 1 − 0.96³ = 11.5%라는 것이다. 그 아래 빨간 글은 inventory가 멈추면 ordering이 503을 돌려 클라이언트까지 실패가 전해진다는 것이다. 맨 아래 범례는 회색 상자(바깥 소프트웨어 시스템), 흰 바탕 파란 테두리 상자(컨테이너), 한 방향 실선 화살표(동기 관계, 첫 줄 동사구와 둘째 줄 기술)를 풀이하고, 수치가 모두 가정값이라고 적는다.</desc>
+  <rect width="760" height="570" rx="16" fill="#232a35"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
       <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
@@ -10,43 +10,62 @@
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
     <text x="24" y="34" font-size="19" font-weight="700">호출 사슬: 지연은 더해지고 가용성은 곱해진다</text>
 
-    <rect x="24" y="62" width="130" height="92" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
-    <text x="89" y="100" font-size="15" font-weight="700" text-anchor="middle">클라이언트</text>
-    <text x="89" y="122" font-size="12" text-anchor="middle">주문 버튼</text>
+    <rect x="24" y="72" width="130" height="100" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="89" y="104" font-size="15" font-weight="700" text-anchor="middle">클라이언트</text>
+    <text x="89" y="124" font-size="10" text-anchor="middle">[바깥 소프트웨어 시스템]</text>
+    <text x="89" y="144" font-size="12" text-anchor="middle">주문 화면</text>
 
-    <rect x="200" y="62" width="160" height="92" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
-    <text x="280" y="88" font-size="15" font-weight="700" text-anchor="middle">ordering</text>
-    <text x="280" y="110" font-size="12" text-anchor="middle">주문 API</text>
-    <text x="280" y="130" font-size="12" text-anchor="middle">20ms · 99.9%</text>
+    <rect x="240" y="72" width="176" height="100" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="328" y="98" font-size="15" font-weight="700" text-anchor="middle">ordering</text>
+    <text x="328" y="116" font-size="10" text-anchor="middle">[컨테이너: Python HTTP 서비스]</text>
+    <text x="328" y="136" font-size="12" text-anchor="middle">주문 API</text>
+    <text x="328" y="156" font-size="12" text-anchor="middle">20ms · 99.9%</text>
 
-    <rect x="400" y="62" width="160" height="92" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
-    <text x="480" y="88" font-size="15" font-weight="700" text-anchor="middle">payment</text>
-    <text x="480" y="110" font-size="12" text-anchor="middle">결제</text>
-    <text x="480" y="130" font-size="12" text-anchor="middle">60ms · 99.9%</text>
+    <rect x="550" y="60" width="186" height="84" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="643" y="82" font-size="15" font-weight="700" text-anchor="middle">payment</text>
+    <text x="643" y="99" font-size="10" text-anchor="middle">[컨테이너: Python HTTP 서비스]</text>
+    <text x="643" y="117" font-size="12" text-anchor="middle">결제</text>
+    <text x="643" y="135" font-size="12" text-anchor="middle">60ms · 99.9%</text>
 
-    <rect x="600" y="62" width="136" height="92" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
-    <text x="668" y="88" font-size="15" font-weight="700" text-anchor="middle">inventory</text>
-    <text x="668" y="110" font-size="12" text-anchor="middle">재고</text>
-    <text x="668" y="130" font-size="12" text-anchor="middle">30ms · 99.9%</text>
+    <rect x="550" y="158" width="186" height="84" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="643" y="180" font-size="15" font-weight="700" text-anchor="middle">inventory</text>
+    <text x="643" y="197" font-size="10" text-anchor="middle">[컨테이너: Python HTTP 서비스]</text>
+    <text x="643" y="215" font-size="12" text-anchor="middle">재고</text>
+    <text x="643" y="233" font-size="12" text-anchor="middle">30ms · 99.9%</text>
 
-    <path d="M154 108 H196" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
-    <path d="M360 108 H396" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
-    <path d="M560 108 H596" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
-    <text x="24" y="178" font-size="12" fill="#a0aec0">실선 화살표: 동기 호출(부른 쪽이 응답을 기다린다). 수치는 모두 가정값</text>
+    <path d="M154 122 H236" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="160" y="104" font-size="12">주문한다</text>
+    <text x="160" y="142" font-size="11">[HTTP/JSON]</text>
+    <path d="M416 100 L546 100" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="424" y="78" font-size="12">① 결제를 요청한다</text>
+    <text x="424" y="93" font-size="11">[HTTP/JSON]</text>
+    <path d="M416 150 L546 198" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="420" y="214" font-size="12">② 재고를 예약한다</text>
+    <text x="420" y="229" font-size="11">[HTTP/JSON]</text>
 
-    <rect x="24" y="194" width="712" height="50" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
-    <text x="40" y="216" font-size="14" font-weight="700">지연은 더한다</text>
-    <text x="40" y="235" font-size="13">20 + 60 + 30 = 110ms. 클라이언트는 세 서비스가 일하는 시간을 모두 기다린다</text>
+    <rect x="24" y="258" width="712" height="50" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="40" y="280" font-size="14" font-weight="700">지연은 더한다</text>
+    <text x="40" y="299" font-size="13">20 + 60 + 30 = 110ms. 클라이언트는 ordering을, ordering은 두 서비스의 답을 차례로 기다린다</text>
 
-    <rect x="24" y="252" width="712" height="50" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
-    <text x="40" y="274" font-size="14" font-weight="700">가용성은 곱한다(장애가 서로 독립일 때)</text>
-    <text x="40" y="293" font-size="13">0.999 × 0.999 × 0.999 = 0.997003 = 99.70%. 30일 허용 중단 43.2분 → 129.5분</text>
+    <rect x="24" y="316" width="712" height="50" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="40" y="338" font-size="14" font-weight="700">가용성은 곱한다(장애가 서로 독립일 때)</text>
+    <text x="40" y="357" font-size="13">0.999 × 0.999 × 0.999 = 0.997003 = 99.70%. 30일 허용 중단 43.2분 → 129.5분</text>
 
-    <rect x="24" y="310" width="712" height="50" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
-    <text x="40" y="332" font-size="14" font-weight="700">느린 호출을 만날 확률은 커진다</text>
-    <text x="40" y="351" font-size="13">서비스마다 4%가 느리면 사슬은 1 − 0.96³ = 11.5%의 요청에서 느린 호출을 하나 이상 만난다</text>
+    <rect x="24" y="374" width="712" height="50" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="396" font-size="14" font-weight="700">느린 호출을 만날 확률은 커진다</text>
+    <text x="40" y="415" font-size="13">서비스마다 4%가 느리면 사슬은 1 − 0.96³ = 11.5%의 요청에서 느린 호출을 하나 이상 만난다</text>
 
-    <text x="24" y="392" font-size="13" fill="#fc8181" font-weight="700">inventory가 멈추면: inventory 503 → payment 503 → ordering 503 → 클라이언트 실패</text>
-    <text x="24" y="414" font-size="12" fill="#a0aec0">로컬 서버 사슬과 시드를 고정한 시뮬레이션은 10-3·10-4절에서 본다</text>
+    <text x="24" y="452" font-size="12" fill="#fc8181" font-weight="700">inventory가 멈추면: inventory 503 → ordering 503 → 클라이언트 실패 (payment가 멀쩡해도 주문은 실패)</text>
+
+    <rect x="24" y="468" width="712" height="86" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="40" y="490" font-size="13" font-weight="700">범례</text>
+    <rect x="86" y="479" width="28" height="16" rx="4" fill="#2d3748" stroke="#a0aec0" stroke-width="1.2"/>
+    <text x="120" y="491" font-size="12">바깥 소프트웨어 시스템</text>
+    <rect x="270" y="479" width="28" height="16" rx="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.4"/>
+    <text x="304" y="491" font-size="12">컨테이너(서비스 하나)</text>
+    <path d="M450 487 L488 487" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="496" y="491" font-size="12">동기 관계(동사구, [기술])</text>
+    <text x="40" y="518" font-size="12" fill="#a0aec0">①②는 ordering이 부르는 순서다. 부른 쪽은 응답을 기다린다. 수치는 모두 가정값이다.</text>
+    <text x="40" y="540" font-size="12" fill="#a0aec0">로컬 서버 사슬과 시드를 고정한 시뮬레이션은 10-3·10-4절에서 본다.</text>
   </g>
 </svg>

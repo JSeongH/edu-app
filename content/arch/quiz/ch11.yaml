@@ -9,12 +9,12 @@
   choices:
   - 손님에게 배송 알림 메일이 갔다
   - 주문 확정 메시지가 큐에 들어갔다
-  - 알림 모듈이 지금 살아 있다
+  - 메일 서비스가 지금 살아 있다
   - 알림이 120ms 안에 처리된다
   answer: 1
   explanation: '큐 판의 주문은 메시지를 큐에 넣고 바로 끝난다. 그래서 생산자가 아는 것은 "큐에 들어갔다"뿐이고, 알림이 실제로 처리되었는지는 모른다.
 
-    오답 해설: 알림 메일은 알림 모듈이 살아난 뒤 큐에서 꺼내야 나간다. 큐 판은 알림 모듈의 상태와 상관없이 "완료"를 돌려주므로 알림 모듈이 살아 있다는 증거가 아니다. 120ms는 동기 판에서 주문 응답에 더해지던 알림 시간이고, 큐 판에서 알림이 언제 처리될지는 정해지지 않는다.
+    오답 해설: 알림 메일은 메일 서비스가 살아난 뒤 큐에서 꺼내야 나간다. 큐 판은 메일 서비스의 상태와 상관없이 "완료"를 돌려주므로 메일 서비스가 살아 있다는 증거가 아니다. 120ms는 동기 판에서 주문 응답에 더해지던 알림 시간이고, 큐 판에서 알림이 언제 처리될지는 정해지지 않는다.
 
     '
   source:
@@ -27,16 +27,16 @@
   type: predict
   difficulty: 3
   prompt: 아래 Python 코드의 출력은?
-  code: "from collections import deque\n\nclass Broker:\n    def __init__(self):\n        self.subscriptions = {}\n        self.queues = {}\n\n    def subscribe(self, topic, name):\n        self.subscriptions.setdefault(topic, []).append(name)\n        self.queues[name] = deque()\n\n    def publish(self, topic, message):\n        names = self.subscriptions.get(topic, [])\n        for name in names:\n            self.queues[name].append(dict(message))\n        return len(names)\n\nb = Broker()\nb.subscribe(\"OrderPlaced\", \"notification\")\nb.publish(\"OrderPlaced\", {\"order_id\": \"o1\"})\nb.subscribe(\"OrderPlaced\", \"sales\")\nb.publish(\"OrderPlaced\", {\"order_id\": \"o2\"})\nprint(b.publish(\"OrderPlaced\", {\"order_id\": \"o3\"}), len(b.queues[\"notification\"]), len(b.queues[\"sales\"]))\n"
+  code: "from collections import deque\n\nclass Broker:\n    def __init__(self):\n        self.subscriptions = {}\n        self.queues = {}\n\n    def subscribe(self, topic, name):\n        self.subscriptions.setdefault(topic, []).append(name)\n        self.queues[name] = deque()\n\n    def publish(self, topic, message):\n        names = self.subscriptions.get(topic, [])\n        for name in names:\n            self.queues[name].append(dict(message))\n        return len(names)\n\nb = Broker()\nb.subscribe(\"OrderPlaced\", \"notification\")\nb.publish(\"OrderPlaced\", {\"order_id\": \"o1\"})\nb.subscribe(\"OrderPlaced\", \"catalog.sales\")\nb.publish(\"OrderPlaced\", {\"order_id\": \"o2\"})\nprint(b.publish(\"OrderPlaced\", {\"order_id\": \"o3\"}), len(b.queues[\"notification\"]), len(b.queues[\"catalog.sales\"]))\n"
   choices:
   - 2 3 3
   - 2 3 2
   - 1 3 2
   - 2 2 1
   answer: 1
-  explanation: 'publish는 그 순간의 구독 수를 돌려준다. o3을 낼 때 구독은 둘이라 2다. notification은 처음부터 구독해 o1, o2, o3 세 건을 받았다. sales는 o1이 나간 뒤에 구독했으므로 o2, o3 두 건만 받았다.
+  explanation: 'publish는 그 순간의 구독 수를 돌려준다. o3을 낼 때 구독은 둘이라 2다. notification은 처음부터 구독해 o1, o2, o3 세 건을 받았다. catalog.sales는 o1이 나간 뒤에 구독했으므로 o2, o3 두 건만 받았다.
 
-    오답 해설: "2 3 3"은 sales가 구독 전의 o1까지 받는다고 본 것이다. 이 모형은 구독하기 전의 메시지를 주지 않는다. "1 3 2"는 publish가 첫 구독 수를 계속 돌려준다고 본 것이다. "2 2 1"은 o3을 발행하기 전에 길이를 잰다고 본 것인데, print 안의 publish가 먼저 실행된다.
+    오답 해설: "2 3 3"은 catalog.sales가 구독 전의 o1까지 받는다고 본 것이다. 이 모형은 구독하기 전의 메시지를 주지 않는다. "1 3 2"는 publish가 첫 구독 수를 계속 돌려준다고 본 것이다. "2 2 1"은 o3을 발행하기 전에 길이를 잰다고 본 것인데, print 안의 publish가 먼저 실행된다.
 
     '
   source:
@@ -48,37 +48,37 @@
   objective: 3
   type: mcq
   difficulty: 2
-  prompt: 가짜 배송 시스템이 책이 손님에게 도착했다고 알려 왔다. 이 사실을 notification과 sales가 필요하면 각자 받아 쓴다. 이 과목의 규칙에 맞는 메시지는?
+  prompt: 가짜 배송 시스템이 주문한 책이 손님에게 도착했다고 알려 왔다. ordering이 이 사실을 알리면 notification과 `catalog.sales`가 필요할 때 각자 받아 쓴다. 이 과목의 규칙에 맞는 메시지는?
   choices:
-  - 명령 `DeliverBook`, 받는 쪽은 notification과 sales 둘
-  - 이벤트 `BookDelivered`, 받는 쪽은 보내는 쪽이 모른다
-  - 명령 `BookDelivered`, 받는 쪽은 notification 하나
-  - 이벤트 `DeliverBook`, 받는 쪽은 정확히 하나
+  - 명령 `DeliverOrder`, 받는 쪽은 notification과 `catalog.sales` 둘
+  - 이벤트 `OrderDelivered`, 받는 쪽은 보내는 쪽이 모른다
+  - 명령 `OrderDelivered`, 받는 쪽은 notification 하나
+  - 이벤트 `DeliverOrder`, 받는 쪽은 정확히 하나
   answer: 1
   explanation: '이미 일어난 사실을 알리고, 누가 반응할지는 받는 쪽이 정하므로 이벤트다. 이벤트의 이름은 과거형이고 받는 쪽은 0곳 이상이며 보내는 쪽은 누가 받는지 모른다.
 
-    오답 해설: 명령은 받는 쪽이 정확히 하나여야 하므로 받는 쪽 둘인 명령은 check_routes에 걸린다. 사실을 알리는 메시지를 명령으로 부르면 받는 쪽에 해 달라는 일이 없다. 명령형 이름(DeliverBook)은 명령의 이름 규칙이고, 이벤트의 받는 쪽을 하나로 못 박을 까닭도 없다.
+    오답 해설: 명령은 받는 쪽이 정확히 하나여야 하므로 받는 쪽 둘인 명령은 check_routes에 걸린다. 사실을 알리는 메시지를 명령으로 부르면 받는 쪽에 해 달라는 일이 없다. 명령형 이름(DeliverOrder)은 명령의 이름 규칙이고, 이벤트의 받는 쪽을 하나로 못 박을 까닭도 없다.
 
     '
   source:
     quote: 이미 일어난 사실을 알리고 누가 반응할지는 받는 쪽이 정하면 이벤트다.
 - id: ch11-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: 11-5
   objective: 4
   type: mcq
   difficulty: 2
-  prompt: 이 과목에서 "정확히 한 번"이라는 말은 어떤 뜻으로 쓰나?
+  prompt: 판매 집계 소비자가 처리한 뒤 확인 응답 전에 가끔 죽는다. 전달은 최소 한 번(처리 먼저)으로 하고, 멱등 처리는 하지 않았다. 판매량은 어떻게 되고, 이 과목이 말하는 "정확히 한 번"을 얻었나?
   choices:
-  - 브로커가 어떤 실패에서도 메시지를 정확히 한 번만 전달한다
-  - 최소 한 번 전달로 잃지 않게 하고, 멱등 처리로 중복의 효과를 한 번으로 만든다
-  - 확인 응답을 처리 전에 보내 중복 처리를 없앤다
-  - 소비자가 죽지 않도록 하면 별도 처리 없이 얻어진다
+  - 메시지를 잃어 판매량이 실제보다 작을 수 있다. 얻지 못했다
+  - 잃지는 않지만 다시 전달된 만큼 더 세어 판매량이 실제보다 클 수 있다. 얻지 못했다
+  - 판매량은 정확하다. 최소 한 번 전달이면 정확히 한 번을 얻는다
+  - 판매량은 정확하다. 브로커가 다시 전달할 때 중복을 걸러 주기 때문이다
   answer: 1
-  explanation: '소비자가 처리와 확인 응답 사이에서 죽을 수 있는 한 브로커는 처리 여부를 구별하지 못하므로, 전달 자체를 정확히 한 번으로 만들 수 없다. 그래서 최소 한 번 전달로 잃지 않게 하고 멱등 처리로 효과를 한 번으로 맞춘다는 뜻으로 쓴다.
+  explanation: '처리를 먼저 하면 메시지는 잃지 않지만, 처리한 뒤 확인 응답 전에 죽은 메시지는 다시 전달되어 또 센다. 이 과목에서 "정확히 한 번"은 최소 한 번 전달로 잃지 않게 하고 멱등 처리로 중복의 효과를 한 번으로 줄인다는 뜻이므로, 멱등 처리가 없으면 얻지 못한다.
 
-    오답 해설: 브로커가 정확히 한 번만 전달한다는 뜻으로 쓰지 않는다고 본문이 못 박았다. 확인 응답을 처리 전에 보내는 것은 최대 한 번 전달이라 메시지를 잃는다. 소비자가 죽지 않으면 차이가 드러나지 않을 뿐, 실패가 있는 현실에서 저절로 얻어지지 않는다.
+    오답 해설: 메시지를 잃는 것은 확인 응답을 먼저 보내는 최대 한 번 전달이다. 최소 한 번 전달만으로는 중복이 남으므로 정확히 한 번이 아니다. 브로커는 "처리하고 죽었는지"와 "처리 전에 죽었는지"를 구별하지 못하므로 중복을 걸러 주지 않는다.
 
     '
   source:
@@ -90,7 +90,7 @@
   objective: 5
   type: mcq
   difficulty: 2
-  prompt: 11-6절의 `IdempotentConsumer`가 `self.handle(msg)`로 판매량을 더한 직후, `self.seen.add(...)`를 실행하기 전에 죽었다. 다시 띄운 소비자(같은 객체라고 하자)에 같은 메시지가 재전달되면?
+  prompt: 11-6절의 `IdempotentConsumer`가 `self.handle(msg)`로 판매량을 더한 직후, `self.seen.add(...)`를 실행하기 전에 죽었다. `seen`이 오래 남는 저장소에 있어 다시 띄운 뒤에도 그대로라고 하자. 다시 띄운 소비자에 같은 메시지가 재전달되면?
   choices:
   - 이미 처리한 id라서 건너뛴다
   - 판매량을 한 번 더 센다
@@ -111,7 +111,7 @@
   objective: 6
   type: mcq
   difficulty: 2
-  prompt: 책방에서 한 주문의 `Placed`, `Paid`, `Shipped` 반영 순서를 지키면서 알림 작업자 여럿에게 일을 나누려 한다. 파티션 키로 맞는 것은?
+  prompt: 책방에서 한 주문의 `OrderPlaced`, `OrderShipped`, `OrderDelivered` 반영 순서를 지키면서 알림 작업자 여럿에게 일을 나누려 한다. 파티션 키로 맞는 것은?
   choices:
   - 주문 id
   - 사용자 id
@@ -183,30 +183,30 @@
   - 발행·구독 표
   - notification의 코드
   answer: 2
-  explanation: '발행-구독에서 ordering은 누가 받는지 모르므로, 흐름은 코드가 아니라 누가 무엇을 발행하고 구독하는지 적은 표에 있다. trace는 그 표를 따라가 notification, sales, search까지 닿는 것을 찾았다.
+  explanation: '발행-구독에서 ordering은 누가 받는지 모르므로, 흐름은 코드가 아니라 누가 무엇을 발행하고 구독하는지 적은 표에 있다. trace는 그 표를 따라가 notification, catalog.sales, catalog.search까지 닿는 것을 찾았다.
 
-    오답 해설: confirm_order의 코드에는 받는 쪽 이름이 하나도 없다. 큐 길이는 밀림을 알려 줄 뿐 흐름을 알려 주지 않는다. notification의 코드는 자기가 받는 것만 보여 주고, sales를 거쳐 search로 가는 흐름은 보여 주지 않는다.
+    오답 해설: confirm_order의 코드에는 받는 쪽 이름이 하나도 없다. 큐 길이는 밀림을 알려 줄 뿐 흐름을 알려 주지 않는다. notification의 코드는 자기가 받는 것만 보여 주고, catalog.sales를 거쳐 catalog.search로 가는 흐름은 보여 주지 않는다.
 
     '
   source:
     quote: 흐름은 코드가 아니라 구독 표에 있다.
 - id: ch11-i10
-  rev: 1
+  rev: 2
   placement: inline
   section: 11-11
   objective: 9
   type: mcq
   difficulty: 2
-  prompt: ADR-0009의 결정 칸은 비동기로 바꾸는 일과 함께 무엇을 적었나?
+  prompt: ADR-0009를 따르는 책방에서 손님이 주문 버튼을 눌렀다. 가짜 결제 회사가 응답하지 않아 결제 결과를 얻지 못했다. 같은 순간 메일 서비스도 멈춰 있다. 주문은 어떻게 되나?
   choices:
-  - 결제와 재고 예약은 동기 호출로 남긴다는 것
-  - 쓸 메시지 브로커 제품의 이름
-  - 주문 API의 다음 버전 번호
-  - 배송 알림 메일의 문구
+  - 주문을 확정하지 못하고 실패로 끝난다. 메일 서비스가 멈춘 것은 이 결과와 상관없다
+  - 주문을 확정하고 결제 명령을 큐에 넣어 결제 회사가 살아나면 처리한다
+  - 주문을 확정하고 `OrderPlaced`를 발행한다. 결제는 메일과 함께 나중에 처리된다
+  - 메일 서비스가 멈췄으므로 주문이 실패한다. 결제 회사가 응답했어도 같다
   answer: 0
-  explanation: '결정 칸은 배송 알림과 판매량 집계를 이벤트로 바꾸면서, 주문 확정 전에 결과가 필요한 결제와 재고 예약은 동기 호출로 남긴다고 적었다. 무엇을 바꾸지 않는지까지 적어야 결정의 범위가 분명하다.
+  explanation: 'ADR-0009의 결정 칸은 결제와 재고 예약을 동기 호출로 남긴다고 적었다. 결제 결과가 있어야 주문을 확정하므로 결제 결과가 없으면 주문이 실패한다. 알림은 주문 확정 이벤트로 비동기 처리하므로 메일 서비스가 멈춘 것은 주문의 성패에 끼어들지 않는다.
 
-    오답 해설: 기록은 메시지 브로커 제품을 고르지 않았다(이 장의 브로커는 메모리 모형이다). 주문 API의 버전은 10장 ADR-0008의 일이다. 알림 메일의 문구는 아키텍처 결정이 아니다.
+    오답 해설: 결제를 명령 메시지로 비동기화하는 것은 ADR-0009가 검토하고 고르지 않은 대안 (다)다. 결제 없이 OrderPlaced를 내면 결제되지 않은 주문을 확정하게 된다. 메일 서비스가 멈춰도 주문이 되게 한 것이 이 결정의 목적이다.
 
     '
   source:
@@ -218,7 +218,7 @@
   objective: 1
   type: ox
   difficulty: 2
-  prompt: 주문 흐름을 큐로 바꾸면 알림 모듈이 멈춰도 주문이 실패하지 않는다. 다만 주문 응답 시간에는 여전히 알림 처리 시간 120ms가 더해진다.
+  prompt: 주문 흐름을 큐로 바꾸면 메일 서비스가 멈춰도 주문이 실패하지 않는다. 다만 주문 응답 시간에는 여전히 알림 처리 시간 120ms가 더해진다.
   answer: false
   explanation: '거짓이다. 앞 문장은 맞지만 뒤 문장이 틀렸다. 큐 판의 주문은 메시지를 넣는 2ms만 더해 42ms에 끝난다. 알림 처리 시간은 주문 응답과 따로 흐른다.
 
@@ -226,7 +226,7 @@
 
     '
   source:
-    quote: 큐 판은 알림의 상태와 상관없이 주문을 42ms에 마친다.
+    quote: 큐 판은 메일 서비스의 상태와 상관없이 주문을 42ms에 마친다.
 - id: ch11-e02
   rev: 1
   placement: end
@@ -340,26 +340,26 @@
   source:
     quote: 큐가 한 번도 비지 않았기 때문에 정확히 차이(183 − 120)만큼 남았다.
 - id: ch11-e08
-  rev: 1
+  rev: 2
   placement: end
   section: 11-8
   objective: 7
   type: mcq
   difficulty: 2
-  prompt: 알림 큐가 평균적으로 도착보다 느리게 비워져 계속 길어진다. 병목은 알림 작업자 자신이고 그 뒤의 메일 서비스는 여유가 있다. 보내는 쪽은 손님의 주문 요청이라 늦출 수 없고, 알림은 잃으면 안 된다. 11-8절 표에 비추어 고를 대책은?
+  prompt: 피크가 지난 뒤에도 도착이 처리보다 빠른 상태가 계속되어 알림 큐가 계속 길어진다. 병목은 알림 작업자 자신이고 그 뒤의 메일 서비스는 여유가 있다. 보내는 쪽은 손님의 주문 요청이라 늦출 수 없고, 알림은 잃으면 안 된다. 11-8절 표에 비추어 고를 대책은?
   choices:
   - 알림 작업자를 늘려 점대점으로 나눠 처리한다
   - 주문 요청을 늦추도록 배압을 건다
-  - 그대로 쌓아 두고 피크가 지나면 처리한다
+  - 그대로 쌓아 두고 나중에 처리한다
   - 큐를 `deque(maxlen=100)`으로 바꾼다
   answer: 0
   explanation: '표에서 소비자를 늘리는 대책이 맞지 않는 경우는 병목이 소비자 뒤의 느린 서비스일 때인데, 여기서는 작업자 자신이 병목이다. 늘린 뒤 순서가 필요하면 파티션 키를 정한다.
 
-    오답 해설: 보내는 쪽을 늦추는 배압은 보내는 쪽이 사용자 요청이라 늦출 수 없을 때 맞지 않는다. 그냥 쌓아 두기는 도착이 처리보다 평균적으로 빠를 때 맞지 않는다. 가득 차면 오래된 것을 버리는 deque(maxlen=…)는 잃으면 안 되는 알림을 말없이 버린다.
+    오답 해설: 보내는 쪽을 늦추는 배압은 보내는 쪽이 사용자 요청이라 늦출 수 없을 때 맞지 않는다. 그냥 쌓아 두기는 도착이 처리보다 빠른 상태가 계속될 때 맞지 않는다. 가득 차면 오래된 것을 버리는 deque(maxlen=…)는 잃으면 안 되는 알림을 말없이 버린다.
 
     '
   source:
-    quote: 처리 속도가 평균 도착 속도보다 느리면 큐는 끝없이 길어진다.
+    quote: 병목이 소비자가 아니라 그 뒤의 느린 서비스일 때
 - id: ch11-e09
   rev: 1
   placement: end

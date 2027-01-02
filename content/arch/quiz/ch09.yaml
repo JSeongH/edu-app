@@ -1,20 +1,20 @@
 - id: ch09-i01
-  rev: 1
+  rev: 2
   placement: inline
   section: 9-2
   objective: 1
   type: mcq
   difficulty: 2
-  prompt: 9-2절의 `GRAPH`에서 payment 안의 함수 본문만 고쳤다. 공개 함수 모양은 그대로다. 모든 모듈을 웹 앱 하나로 내보내는 모놀리스 배치에서 다시 시험할 모듈(payment 포함)과 함께 나가는 모듈은 각각 몇 개인가?
+  prompt: 9-2절의 `GRAPH`에서 inventory 안의 함수 본문만 고쳤다. 공개 함수 모양은 그대로다. 모든 모듈을 웹 앱 하나로 내보내는 모놀리스 배치에서 다시 시험할 모듈(inventory 포함)과 함께 나가는 모듈은 각각 몇 개인가?
   choices:
-  - 다시 시험 2개, 함께 나가는 모듈 6개
+  - 다시 시험 3개, 함께 나가는 모듈 6개
   - 다시 시험 6개, 함께 나가는 모듈 6개
-  - 다시 시험 2개, 함께 나가는 모듈 1개
-  - 다시 시험 1개, 함께 나가는 모듈 6개
+  - 다시 시험 3개, 함께 나가는 모듈 1개
+  - 다시 시험 2개, 함께 나가는 모듈 6개
   answer: 0
   explanation: |
-    payment에 기대는 모듈은 ordering 하나라서 다시 시험할 모듈은 payment와 ordering 둘이다. 이 수는 import 그래프가 정한다. 모놀리스는 배포 단위가 웹 앱 하나이므로 여섯 모듈이 함께 나간다.
-    오답 해설: "다시 시험 6개"는 함께 나가는 모듈을 모두 다시 시험할 모듈로 센 것이다. "함께 나가는 모듈 1개"는 모듈마다 서비스를 둔 배치의 배포다. "다시 시험 1개"는 payment를 부르는 ordering을 빠뜨렸다.
+    inventory를 직접 import하는 모듈은 ordering이고, payment는 ordering을 import하므로(8장 ADR-0006의 결제 어댑터) 간접으로 기댄다. 그래서 다시 시험할 모듈은 inventory, ordering, payment 셋이다. 이 수는 import 그래프가 정한다. 모놀리스는 배포 단위가 웹 앱 하나이므로 여섯 모듈이 함께 나간다.
+    오답 해설: "다시 시험 6개"는 함께 나가는 모듈을 모두 다시 시험할 모듈로 센 것이다. "함께 나가는 모듈 1개"는 모듈마다 서비스를 둔 배치의 배포다. "다시 시험 2개"는 ordering을 거쳐 기대는 payment를 빠뜨렸다. 포트를 둔 뒤에는 payment → ordering 간선이 있다.
   source:
     quote: 변경이 어디까지 번지는지는 모듈 경계가 정하고, 무엇을 함께 내보내는지는 배포 단위가 정한다.
 - id: ch09-i02
@@ -56,7 +56,7 @@
   source:
     quote: "`__init__`처럼 앞뒤에 밑줄이 둘씩 붙은 이름은 Python이 정한 특별한 이름이라 내부로 보지 않는다."
 - id: ch09-i04
-  rev: 1
+  rev: 2
   placement: inline
   section: 9-4
   objective: 3
@@ -66,14 +66,14 @@
   choices:
   - "`from inventory._store import reserve`"
   - "`from catalog import _BOOKS`"
-  - "`stock = getattr(inventory, \"_ST\" + \"OCK\")`"
+  - "`store = getattr(inventory, \"_st\" + \"ore\")`"
   - "`order._lines.append(\"사은품\")`"
   answer: 2
   explanation: |
-    `getattr`에 넘긴 이름은 실행할 때 문자열을 이어 붙여 만들어진다. 검사기는 소스의 `Attribute` 노드와 import만 보므로 이 줄을 잡지 못한다. 정적 분석의 한계다.
+    `getattr`에 넘긴 이름은 실행할 때 문자열을 이어 붙여 만들어진다. 하위 모듈을 불러오면 부모 패키지에 속성으로 붙으므로 이 줄은 실제로 내부 모듈 `_store`에 닿는다. 그런데 검사기는 소스의 `Attribute` 노드와 import만 보므로 이 줄을 잡지 못한다. 정적 분석의 한계다.
     오답 해설: 첫째 줄은 다른 모듈의 밑줄 파일 `_store`를 import하므로 "내부 파일"로 나온다. 둘째 줄은 다른 모듈의 밑줄 이름을 가져오므로 "밑줄 이름"으로 나온다. 넷째 줄은 `self`나 `cls`가 아닌 `order`의 밑줄 속성이라 "밑줄 속성"으로 나온다.
   source:
-    quote: 5장 5-5절처럼 정적 분석이라 `importlib.import_module("inventory._store")`나 `getattr(inventory, "_ST" + "OCK")`는 잡지 못한다.
+    quote: 5장 5-5절처럼 정적 분석이라 `importlib.import_module("inventory._store")`나 `getattr(inventory, "_st" + "ore")`는 잡지 못한다.
 - id: ch09-i05
   rev: 1
   placement: inline
@@ -205,10 +205,10 @@
   prompt: 모듈마다 서비스를 따로 배포하면, catalog를 고칠 때 다시 시험할 모듈 수도 모놀리스보다 줄어든다.
   answer: false
   explanation: |
-    거짓이다. 9-2절의 계산에서 다시 시험할 모듈은 두 배치 모두 catalog, cart, inventory, ordering 넷이었다. 이 수는 import 그래프가 정하고, 배치가 바꾸는 것은 함께 내보내는 모듈 수다.
+    거짓이다. 9-2절의 계산에서 다시 시험할 모듈은 두 배치 모두 catalog, cart, inventory, ordering, payment 다섯이었다. 이 수는 import 그래프가 정하고, 배치가 바꾸는 것은 함께 내보내는 모듈 수다.
     오답 해설: 참을 고르면 배포 단위와 모듈 단위를 한 축으로 본 것이다. 서비스 배치에서 줄어든 것은 함께 나가는 모듈 수(6에서 1)다.
   source:
-    quote: 다시 시험할 모듈은 두 배치에서 똑같이 넷이다.
+    quote: 다시 시험할 모듈은 두 배치에서 똑같이 다섯이다.
 - id: ch09-e03
   rev: 1
   placement: end
@@ -326,7 +326,7 @@
   answer: 2
   explanation: |
     `StockView`는 불변 값이라 받은 쪽이 inventory의 상태를 바꿀 수 없고, 필드가 기본 자료형이라 나중에 모듈을 떼어 내면 그대로 JSON 응답의 모양이 된다.
-    오답 해설: 나머지 셋은 모두 내부 객체를 돌려준다. 받은 쪽이 그 객체를 고치면 inventory의 재고가 바뀌고, 밑줄 이름을 쓰지 않으므로 검사기도 잡지 못한다.
+    오답 해설: 나머지 셋은 모두 내부 객체를 돌려준다. 받은 쪽이 그 객체를 고치면 inventory의 재고가 바뀐다. 특히 둘째·넷째는 밑줄 이름을 쓰지 않고도 고칠 수 있어 검사기가 잡지 못한다. 첫째는 받은 모듈의 `_STOCK`을 고치려면 밑줄 속성을 써야 해 검사기에 걸리지만, 내부 모듈을 통째로 내주는 것 자체가 규칙에 어긋난다.
   source:
     quote: 공개 함수는 불변 값이나 기본 자료형을 주고받는다. 내부 객체를 돌려주지 않는다
 - id: ch09-e08
@@ -399,7 +399,7 @@
                 + (["대체한 기록의 번호가 없다"] if word == "대체" and "ADR-" not in status else []))
 
     print(check_adr("""
-    # ADR-0099: 검색을 따로 배포한다
+    # ADR-0909: 검색을 따로 배포한다
     ## 상태
     대체
     ## 맥락

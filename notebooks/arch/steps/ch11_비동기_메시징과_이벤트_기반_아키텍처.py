@@ -52,14 +52,14 @@ print('준비 완료')"""),
 assert b.publish("OrderPlaced", {"order_id": "o0"}) == 0
 b.subscribe("OrderPlaced", "notification")
 assert b.publish("OrderPlaced", {"order_id": "o1"}) == 1
-b.subscribe("OrderPlaced", "sales")
+b.subscribe("OrderPlaced", "catalog.sales")
 assert b.publish("OrderPlaced", {"order_id": "o2"}) == 2
 assert [m["order_id"] for m in b.queues["notification"]] == ["o1", "o2"]
-assert [m["order_id"] for m in b.queues["sales"]] == ["o2"]
-b.queues["sales"][0]["order_id"] = "고침"
+assert [m["order_id"] for m in b.queues["catalog.sales"]] == ["o2"]
+b.queues["catalog.sales"][0]["order_id"] = "고침"
 assert b.queues["notification"][1]["order_id"] == "o2"
 print('통과')"""),
-    ("sol", """판매 집계를 구독으로 더해도 발행하는 쪽 코드는 그대로다. 구독하기 전에 나간 o1은 sales가 받지 못한다. 사본을 넣었기 때문에 sales 쪽에서 메시지를 고쳐도 notification의 메시지는 바뀌지 않는다."""),
+    ("sol", """판매 집계를 구독으로 더해도 발행하는 쪽 코드는 그대로다. 구독하기 전에 나간 o1은 catalog.sales가 받지 못한다. 사본을 넣었기 때문에 catalog.sales 쪽에서 메시지를 고쳐도 notification의 메시지는 바뀌지 않는다."""),
     ("md", """## 2. 받는 쪽이 하나가 아닌 명령 찾기
 
 `kind`는 메시지 이름 → `"명령"` 또는 `"이벤트"`, `handlers`는 메시지 이름 → 받는 쪽 목록이다. 명령인데 받는 쪽이 정확히 하나가 아닌 메시지마다 `(이름, 받는 쪽 수)`를 `kind`의 순서대로 돌려주는 `bad_commands(kind, handlers)`를 만든다. `handlers`에 없는 이름은 받는 쪽 0곳으로 본다.
@@ -79,8 +79,8 @@ print('통과')"""),
     return out"""),
     ("run", """KIND = {"ChargePayment": "명령", "ReserveStock": "명령", "ShipOrder": "명령",
         "OrderPlaced": "이벤트", "RefundPayment": "명령"}
-HANDLERS = {"ChargePayment": ["payment"], "ReserveStock": [], "ShipOrder": ["shipping", "notification"],
-            "OrderPlaced": ["notification", "sales"]}
+HANDLERS = {"ChargePayment": ["payment"], "ReserveStock": [], "ShipOrder": ["ordering.shipping", "notification"],
+            "OrderPlaced": ["notification", "catalog.sales"]}
 assert bad_commands(KIND, HANDLERS) == [("ReserveStock", 0), ("ShipOrder", 2), ("RefundPayment", 0)]
 assert bad_commands(KIND, dict(HANDLERS, OrderPlaced=[])) == bad_commands(KIND, HANDLERS)
 assert bad_commands({"OrderPlaced": "이벤트"}, {}) == []
@@ -173,7 +173,7 @@ def flaky(msg):
 f = IdempotentConsumer(flaky)
 assert raises(lambda: f({"id": "m9"}), RuntimeError) and "m9" not in f.seen
 print('통과')"""),
-    ("sol", """중복 전달이 둘 있었지만 판매량은 한 번씩만 더해졌다. 처리에 실패한 메시지는 id를 남기지 않아야 재전달 때 다시 처리할 수 있다. 거꾸로 처리한 뒤 id를 적기 전에 죽으면 또 센다. 처리 효과와 id 기록을 한 트랜잭션으로 묶는 방법은 12장에서 다룬다."""),
+    ("sol", """중복 전달이 둘 있었지만 판매량은 한 번씩만 더해졌다. 처리에 실패한 메시지는 id를 남기지 않아야 재전달 때 다시 처리할 수 있다. 거꾸로 처리한 뒤 id를 적기 전에 죽으면 또 센다. 효과가 자기 저장소에 쓰는 일이면 처리 효과와 id 기록을 한 트랜잭션으로 묶을 수 있고, 그 코드는 12장에서 본다. 메일 발송처럼 바깥으로 나가는 효과는 이 빈틈이 드물게 남는다."""),
     ("md", """## 5. 주문 id로 파티션 고르기
 
 - `partition_of(key, n)`: `hashlib.sha256(key.encode()).digest()[0] % n`을 돌려준다. 실행마다 값이 달라질 수 있는 `hash()`는 쓰지 않는다.
@@ -197,12 +197,13 @@ def split(events, n):
         parts[partition_of(oid, n)].append((oid, step))
     return parts"""),
     ("run", """assert [partition_of(o, 2) for o in ("o1", "o2", "o3")] == [1, 0, 0]
-EVENTS = [(oid, step) for step in ("Placed", "Paid", "Shipped") for oid in ("o1", "o2", "o3")]
+STEPS = ["OrderPlaced", "OrderShipped", "OrderDelivered"]
+EVENTS = [(oid, step) for step in STEPS for oid in ("o1", "o2", "o3")]
 parts = split(EVENTS, 2)
 assert sorted(parts) == [0, 1] and sum(len(v) for v in parts.values()) == 9
 for p, msgs in parts.items():
     for oid in {o for o, _ in msgs}:
-        assert [s for o, s in msgs if o == oid] == ["Placed", "Paid", "Shipped"]
+        assert [s for o, s in msgs if o == oid] == STEPS
 assert all(partition_of(o, 4) == partition_of(o, 4) for o in ("o1", "o2"))
 assert sorted(split([], 3)) == [0, 1, 2]
 print('통과')"""),
@@ -275,7 +276,7 @@ print('통과')"""),
                 log.append(f"{msg['id']} 실패")
     return log, dead"""),
     ("run", """def send_notice(msg):
-    return f"{msg['user']}님, 책이 발송되었습니다"
+    return f"{msg['user']}님, 주문이 접수되었습니다"
 
 msgs = [{"id": "m1", "user": "kim"}, {"id": "m2"}, {"id": "m3", "user": "lee"}]
 log, dead = consume_with_dlq(msgs, send_notice, 3)

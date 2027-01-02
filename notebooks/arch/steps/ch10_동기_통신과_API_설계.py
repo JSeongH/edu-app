@@ -104,7 +104,7 @@ print('통과')"""),
 주문 한 줄을 검사하는 `order_error(book_id, qty, stock)`를 만든다. `stock`은 책 id → 남은 권수 딕셔너리다. 문제가 없으면 `None`, 있으면 RFC 9457 꼴의 딕셔너리를 돌려준다. 검사 순서와 값은 다음과 같다.
 
 1. 수량이 1보다 작다: `status` 422, `type` `"/problems/invalid-quantity"`, `title` `"수량 오류"`.
-2. 없는 책 id다: `status` 404, `type` `"/problems/no-such-book"`, `title` `"없는 책"`.
+2. 본문의 책 id가 없는 책이다: `status` 422, `type` `"/problems/no-such-book"`, `title` `"없는 책"`. 경로(`/v1/orders`)가 가리키는 자원은 있으므로 404가 아니라, 본문의 뜻이 틀린 422다(본문 10-6절).
 3. 재고가 모자라다: `status` 409, `type` `"/problems/out-of-stock"`, `title` `"재고 부족"`, 더한 필드 `available`(남은 권수).
 
 모든 문제 딕셔너리에는 `type`, `title`, `status`, `detail` 넷이 있고, `detail`은 비지 않은 문자열이다.
@@ -120,7 +120,7 @@ print('통과')"""),
         return {"type": "/problems/invalid-quantity", "title": "수량 오류", "status": 422,
                 "detail": f"수량은 1 이상이어야 하는데 {qty}이 왔다."}
     if book_id not in stock:
-        return {"type": "/problems/no-such-book", "title": "없는 책", "status": 404,
+        return {"type": "/problems/no-such-book", "title": "없는 책", "status": 422,
                 "detail": f"{book_id}라는 책이 없다."}
     if qty > stock[book_id]:
         return {"type": "/problems/out-of-stock", "title": "재고 부족", "status": 409,
@@ -132,13 +132,13 @@ assert order_error("b1", 2, STOCK) is None
 e = order_error("b7", 2, STOCK)
 assert (e["status"], e["type"], e["available"]) == (409, "/problems/out-of-stock", 1)
 assert order_error("b7", 0, STOCK)["status"] == 422
-assert order_error("b9", 0, STOCK)["status"] == 422
-assert order_error("b9", 1, STOCK)["status"] == 404
+assert order_error("b9", 0, STOCK)["type"] == "/problems/invalid-quantity"
+assert (order_error("b9", 1, STOCK)["status"], order_error("b9", 1, STOCK)["type"]) == (422, "/problems/no-such-book")
 for bad in (order_error("b7", 2, STOCK), order_error("b7", 0, STOCK), order_error("b9", 1, STOCK)):
     assert {"type", "title", "status", "detail"} <= set(bad) and isinstance(bad["detail"], str) and bad["detail"]
     json.dumps(bad, ensure_ascii=False)
 print('통과')"""),
-    ("sol", """클라이언트는 `type`으로 문제 종류를 가리고, `available` 같은 더한 필드로 안내 문구를 만든다. 409는 창고 사정이 바뀌면 같은 주문이 성공할 수 있지만, 422는 요청을 고치기 전에는 늘 실패한다."""),
+    ("sol", """클라이언트는 `type`으로 문제 종류를 가리고, `available` 같은 더한 필드로 안내 문구를 만든다. 409는 창고 사정이 바뀌면 같은 주문이 성공할 수 있지만, 422는 요청을 고치기 전에는 늘 실패한다. 같은 422인 수량 오류와 없는 책은 `type`으로 가린다. `GET /v1/books/b9`처럼 경로가 가리키는 책이 없을 때라면 404다."""),
     ("md", """## 5. 커서 페이지 나누기
 
 `items`는 주문 id의 내림차순 목록이다(새 주문이 앞). `page_by_cursor(items, cursor, limit)`는 `(쪽, 다음 커서)`를 돌려준다.

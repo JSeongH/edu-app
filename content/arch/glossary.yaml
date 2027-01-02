@@ -323,11 +323,20 @@
 - term: 느슨한 계층
   english: open layer architecture
   defined_in: ch07
+- term: 사용 사례
+  english: use case
+  defined_in: ch07
+- term: 자리 표시자
+  english: placeholder
+  defined_in: ch07
 - term: 의존성 역전 원칙
   english: dependency inversion principle
   defined_in: ch08
 - term: 의존성 역전
   english: dependency inversion
+  defined_in: ch08
+- term: 추상
+  english: abstraction
   defined_in: ch08
 - term: 육각형 아키텍처
   english: hexagonal architecture
@@ -461,6 +470,9 @@
 - term: 메시지 브로커
   english: message broker
   defined_in: ch11
+- term: 큐
+  english: queue
+  defined_in: ch11
 - term: 비동기 통신
   english: asynchronous communication
   defined_in: ch11
@@ -564,7 +576,7 @@
   english: read-your-writes consistency
   defined_in: ch12
 - term: 대기열
-  english: queue
+  english: queueing system
   defined_in: ch13
 - term: 서비스 시간
   english: service time
@@ -687,5 +699,5 @@
   english: cache stampede
   defined_in: ch14
 - term: 한 요청만 갱신
-  english: duplicate function call suppression
+  english: single flight
   defined_in: ch14

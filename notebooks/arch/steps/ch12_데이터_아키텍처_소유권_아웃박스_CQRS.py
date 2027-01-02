@@ -1,7 +1,7 @@
 CELLS = [
     ("md", """# 12장 실습 · 아웃박스, 멱등 소비자, 읽기 모델, 이벤트 소싱
 
-빈칸 셀의 `...`를 채우고 바로 아래 점검 셀을 실행한다. 모든 문제는 책방 서비스의 ordering과 판매 집계(sales) 소비자, inventory를 쓴다. 저장소는 Python 내장 `sqlite3`의 메모리 데이터베이스다. 표준 라이브러리만 쓴다."""),
+빈칸 셀의 `...`를 채우고 바로 아래 점검 셀을 실행한다. 모든 문제는 책방 서비스의 ordering과 판매 집계(`catalog.sales`) 소비자, inventory를 쓴다. 저장소는 Python 내장 `sqlite3`의 메모리 데이터베이스다. 표준 라이브러리만 쓴다."""),
     ("run", """import json
 import sqlite3
 
@@ -21,7 +21,7 @@ def in_transaction(db, work, *args):   # work 전체를 한 트랜잭션으로 �
     db.execute("BEGIN")
     try:
         work(db, *args)
-    except sqlite3.Error:
+    except BaseException:     # 어떤 예외든 되돌리고 다시 던진다
         db.execute("ROLLBACK")
         raise
     db.execute("COMMIT")
@@ -156,14 +156,14 @@ print('통과')"""),
     ("sol", """위치 5까지 보냈는데 저장한 위치가 3이면, `tail(LOG, 3)`이 2번과 3번을 다시 꺼낸다. 로그 테일링도 잃는 쪽이 아니라 다시 보내는 쪽으로 틀어진다. 그래서 어느 방법으로 아웃박스를 읽든 문제 3의 멱등 소비자가 필요하다."""),
     ("md", """## 5. 이벤트로 "내 주문" 읽기 모델 갱신하기
 
-이벤트마다 `event_id`가 있다. 같은 이벤트가 다시 올 수 있다. `project(view, seen, event)`를 만든다. `event_id`가 `seen`에 있으면 아무것도 바꾸지 않고 `False`를 돌려준다. 아니면 본문 12-7절처럼 반영하고(`"주문됨"`은 새 줄을 `"결제 대기"`로 만들고, 그 밖의 종류는 `STATUS`로 상태를 바꾼다) `event_id`를 `seen`에 더한 뒤 `True`를 돌려준다.
+이벤트마다 `event_id`가 있다. 같은 이벤트가 다시 올 수 있다. `project(view, seen, event)`를 만든다. `event_id`가 `seen`에 있으면 아무것도 바꾸지 않고 `False`를 돌려준다. 아니면 본문 12-7절처럼 반영하고(`"주문됨"`은 새 줄을 `"접수됨(결제 완료)"`로 만들고, 그 밖의 종류는 `STATUS`로 상태를 바꾼다) `event_id`를 `seen`에 더한 뒤 `True`를 돌려준다.
 
 <details><summary>힌트</summary>
 
 중복 검사를 맨 앞에 둔다. 반영이 끝난 뒤에 `seen.add`를 한다.
 
 </details>"""),
-    ("run", """STATUS = {"결제됨": "결제 완료", "발송됨": "발송"}
+    ("run", """STATUS = {"발송됨": "발송", "도착함": "도착"}
 
 def my_orders(view, user):
     return sorted((oid, v["total"], v["status"]) for oid, v in view.items() if v["user"] == user)
@@ -175,7 +175,7 @@ print('읽기 모델 도구 준비')"""),
         return False
     oid = event["order_id"]
     if event["type"] == "주문됨":
-        view[oid] = {"user": event["user"], "total": event["total"], "status": "결제 대기"}
+        view[oid] = {"user": event["user"], "total": event["total"], "status": "접수됨(결제 완료)"}
     else:
         view[oid]["status"] = STATUS[event["type"]]
     seen.add(event["event_id"])
@@ -183,21 +183,21 @@ print('읽기 모델 도구 준비')"""),
     ("run", """EVENTS = [
     {"event_id": 1, "type": "주문됨", "order_id": "o1", "user": "u1", "total": 18000},
     {"event_id": 2, "type": "주문됨", "order_id": "o2", "user": "u2", "total": 24000},
-    {"event_id": 3, "type": "결제됨", "order_id": "o1"},
-    {"event_id": 3, "type": "결제됨", "order_id": "o1"},
-    {"event_id": 4, "type": "발송됨", "order_id": "o1"},
-    {"event_id": 3, "type": "결제됨", "order_id": "o1"},
+    {"event_id": 3, "type": "발송됨", "order_id": "o1"},
+    {"event_id": 3, "type": "발송됨", "order_id": "o1"},
+    {"event_id": 4, "type": "도착함", "order_id": "o1"},
+    {"event_id": 3, "type": "발송됨", "order_id": "o1"},
 ]
 view, seen = {}, set()
 assert [project(view, seen, e) for e in EVENTS] == [True, True, True, False, True, False]
-assert my_orders(view, "u1") == [("o1", 18000, "발송")]
-assert my_orders(view, "u2") == [("o2", 24000, "결제 대기")]
+assert my_orders(view, "u1") == [("o1", 18000, "도착")]
+assert my_orders(view, "u2") == [("o2", 24000, "접수됨(결제 완료)")]
 rebuilt, seen2 = {}, set()
 for e in EVENTS:
     project(rebuilt, seen2, e)
 assert rebuilt == view
 print('통과')"""),
-    ("sol", """마지막 이벤트는 이미 반영한 3번 "결제됨"이 늦게 다시 온 것이다. 중복을 거르지 않으면 발송된 o1이 "결제 완료"로 되돌아간다. 읽기 모델의 반영도 소비자이므로 멱등이어야 한다. 이벤트를 처음부터 다시 반영한 `rebuilt`가 같으니, 읽기 모델은 언제든 버리고 다시 만들 수 있다."""),
+    ("sol", """마지막 이벤트는 이미 반영한 3번 "발송됨"이 늦게 다시 온 것이다. 중복을 거르지 않으면 도착한 o1이 "발송"으로 되돌아간다. 읽기 모델의 반영도 소비자이므로 멱등이어야 한다. 이벤트를 처음부터 다시 반영한 `rebuilt`가 같으니, 읽기 모델은 언제든 버리고 다시 만들 수 있다."""),
     ("md", """## 6. 재고 이벤트 재생과 스냅숏
 
 재고 이벤트는 (종류, 책 id, 권수) 튜플이고 상태는 책 id → (창고 권수, 예약 권수)다. `replay(events, start=None)`를 만든다. `start`(스냅숏)가 있으면 그 상태에서, 없으면 빈 상태에서 시작해 `EFFECT`대로 이벤트를 차례로 적용한 새 딕셔너리를 돌려준다. `start`는 바꾸지 않아야 한다.

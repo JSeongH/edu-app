@@ -14,6 +14,11 @@ class Order:
     total: int
     status: str = "확정"
 
+    @staticmethod
+    def check_items(items):          # 도메인 규칙: 빈 장바구니는 주문할 수 없다
+        if not items:
+            raise ValueError("장바구니가 비었다")
+
 @dataclass(frozen=True)
 class PaymentResult:
     approved: bool
@@ -45,6 +50,11 @@ class OrderRepositoryContract:       # 저장 포트의 계약 시험(본문 8-5
         first = repo.next_id()
         repo.save(Order(first, "민지", ("b1",), 18000))
         self.assertEqual(repo.next_id(), first + 1)
+
+    def test_ids_after_gap(self):
+        repo = self.make()
+        repo.save(Order(5, "민지", ("b1",), 18000))
+        self.assertGreater(repo.next_id(), 5)
 
     def test_save_again_replaces(self):
         repo = self.make()
@@ -88,7 +98,7 @@ assert core_imports(AFTER, "ordering") == []
 assert core_imports(AFTER, "app") == ["ordering", "sqlite_orders"]
 assert core_imports(AFTER, "sqlite_orders") == ["ordering"]
 print('통과')"""),
-    ("sol", """포트를 둔 판에서는 ordering이 import하는 내부 모듈이 없고, 어댑터(`sqlite_orders`)와 조립 코드(`app`)가 ordering을 import한다. 이 함수를 변경마다 돌리면 "핵심은 어댑터를 import하지 않는다"는 규칙을 기계로 지킬 수 있다."""),
+    ("sol", """포트를 둔 판에서는 ordering이 import하는 내부 모듈이 없고, 어댑터(`sqlite_orders`)와 조립 코드(`app`)가 ordering을 import한다. 실제 ordering은 ADR-0003대로 catalog·cart·inventory도 import하므로, 규칙 "핵심은 어댑터를 import하지 않는다"를 기계로 지키려면 어댑터 모듈 목록과 겹치는지 본다(`set(core_imports(sources, "ordering")) & ADAPTERS`가 빈 집합인지)."""),
     ("md", """## 2. 어댑터의 메서드 모양 검사
 
 `runtime_checkable`은 메서드가 있는지만 본다(본문 8-3절). 포트 클래스와 어댑터 클래스를 받아, 포트의 공개 메서드 가운데 어댑터에 없거나 **매개변수 이름 목록**이 다른 메서드 이름을 정렬한 리스트로 돌려주는 `signature_mismatch(port, adapter)`를 만든다. 포트의 공개 메서드 이름은 아래 `port_methods(port)`가 준다.
@@ -132,11 +142,11 @@ print('통과')"""),
     ("sol", """`HalfRepo`는 `get`이 없고 `save`의 매개변수 이름(`row`)이 포트(`order`)와 다르다. 매개변수 이름까지 맞아도 반환값의 뜻은 이 검사로 알 수 없다. 그래서 다음 문제의 계약 시험이 필요하다."""),
     ("md", """## 3. 메모리 저장 어댑터
 
-딕셔너리로 주문을 보관하는 `MemoryOrderRepository`를 완성한다. `next_id()`는 지금까지 저장한 주문 수 + 1, `save(order)`는 같은 `order_id`면 덮어쓰기, `get(order_id)`는 없으면 `None`이다. 점검 셀은 계약 시험 4개를 돌린다.
+딕셔너리로 주문을 보관하는 `MemoryOrderRepository`를 완성한다. `next_id()`는 저장된 가장 큰 `order_id` + 1(없으면 1), `save(order)`는 같은 `order_id`면 덮어쓰기, `get(order_id)`는 없으면 `None`이다. 점검 셀은 계약 시험 5개를 돌린다.
 
 <details><summary>힌트</summary>
 
-`self._rows[order.order_id] = order`로 저장하고, 찾을 때는 `self._rows.get(order_id)`를 쓴다. `self._rows[order_id]`로 찾으면 없는 주문에서 `KeyError`가 나 `test_missing_is_none`이 실패한다.
+`self._rows[order.order_id] = order`로 저장하고, 찾을 때는 `self._rows.get(order_id)`를 쓴다. `next_id`는 `max(self._rows, default=0) + 1`이다. 주문 수 + 1로 세면 id 5만 있을 때 2를 주어 `test_ids_after_gap`이 실패한다. `self._rows[order_id]`로 찾으면 없는 주문에서 `KeyError`가 나 `test_missing_is_none`이 실패한다.
 
 </details>"""),
     ("todo", """class MemoryOrderRepository:
@@ -151,7 +161,7 @@ print('통과')"""),
     def __init__(self):
         self._rows = {}
     def next_id(self):
-        return len(self._rows) + 1
+        return max(self._rows, default=0) + 1
     def save(self, order):
         self._rows[order.order_id] = order
     def get(self, order_id):
@@ -160,9 +170,9 @@ print('통과')"""),
     def make(self):
         return MemoryOrderRepository()
 
-assert run(MemoryTest) == (4, []), run(MemoryTest)
+assert run(MemoryTest) == (5, []), run(MemoryTest)
 print('통과')"""),
-    ("sol", """같은 id로 다시 저장하면 딕셔너리 값이 바뀌므로 주문 수는 늘지 않고 `next_id`도 그대로다. 이 어댑터는 테스트 대역 가운데 가짜 객체(fake)다. 실제로 동작하지만 프로세스가 끝나면 주문이 사라진다."""),
+    ("sol", """같은 id로 다시 저장하면 딕셔너리 값이 바뀌므로 가장 큰 id도 `next_id`도 그대로다. 이 어댑터는 테스트 대역 가운데 가짜 객체(fake)다. 실제로 동작하지만 프로세스가 끝나면 주문이 사라진다."""),
     ("md", """## 4. SQLite 저장 어댑터
 
 같은 포트를 SQLite로 지키는 `SqliteOrderRepository`의 세 메서드를 완성한다. 표는 `__init__`이 만든다. `items`(튜플)는 `json.dumps`로 문자열로 적고, 읽을 때 `tuple(json.loads(...))`로 되돌린다. 값은 `?` 자리 표시자로 넘긴다. 점검 셀은 3번과 **같은** 계약 시험을 돌린다.
@@ -206,18 +216,18 @@ print('통과')"""),
     def make(self):
         return SqliteOrderRepository(":memory:")
 
-assert run(SqliteTest) == (4, []), run(SqliteTest)
+assert run(SqliteTest) == (5, []), run(SqliteTest)
 repo = SqliteOrderRepository()
 repo.save(Order(1, "민지", ("b1", "b3"), 48000))
 assert repo.get(1).items == ("b1", "b3")
 print('통과')"""),
-    ("sol", """두 어댑터가 같은 시험 4개를 통과했으므로, 주문 규칙을 메모리 어댑터로 시험한 결과를 SQLite 어댑터에도 믿을 수 있다. 표의 열과 JSON으로 적는 형식은 이 클래스 안에만 있다."""),
+    ("sol", """두 어댑터가 같은 시험 5개를 통과했으므로, 계약 시험이 적은 약속 안에서는 주문 규칙을 메모리 어댑터로 시험한 결과를 SQLite 어댑터에도 믿을 수 있다. 시험에 적지 않은 가장자리에서는 여전히 갈릴 수 있다. 표의 열과 JSON으로 적는 형식은 이 클래스 안에만 있다."""),
     ("md", """## 5. 가짜 결제와 결제 거절 흐름
 
 두 가지를 만든다.
 
 - `FakePayment(limit)`: `charge(user, amount)`가 불릴 때마다 `(user, amount)`를 `self.calls`에 더하고, `amount <= limit`이면 승인한 `PaymentResult`를 돌려준다.
-- `place_order(orders, payment, prices, user, items)`: 빈 장바구니면 `ValueError("장바구니가 비었다")`, 합계를 구해 결제가 거절되면 `ValueError("결제 거절")`을 내고 **저장하지 않는다**. 승인되면 `Order(orders.next_id(), user, tuple(items), total)`을 저장하고 돌려준다.
+- `place_order(orders, payment, prices, user, items)`: 먼저 도메인 규칙 `Order.check_items(items)`를 불러 빈 장바구니를 막는다(`ValueError("장바구니가 비었다")`). 합계를 구해 결제가 거절되면 `ValueError("결제 거절")`을 내고 **저장하지 않는다**. 승인되면 `Order(orders.next_id(), user, tuple(items), total)`을 저장하고 돌려준다.
 
 <details><summary>힌트</summary>
 
@@ -239,8 +249,7 @@ def place_order(orders, payment, prices, user, items):
         return PaymentResult(amount <= self.limit, amount)
 
 def place_order(orders, payment, prices, user, items):
-    if not items:
-        raise ValueError("장바구니가 비었다")
+    Order.check_items(items)
     total = sum(prices[b] for b in items)
     if not payment.charge(user, total).approved:
         raise ValueError("결제 거절")
@@ -277,11 +286,11 @@ print('통과')"""),
     ("todo", """def outward(ring, edges):
     return ...""", """def outward(ring, edges):
     return [(a, b) for a, b in edges if ring[a] < ring[b]]"""),
-    ("run", """RING = {"Order": 0, "OrderService": 1, "OrderRepository": 1, "PaymentPort": 1,
+    ("run", """RING = {"Order": 0, "PaymentResult": 0, "OrderService": 1, "OrderRepository": 1, "PaymentPort": 1,
         "SqliteOrderRepository": 2, "PgPayment": 2, "cli_adapter": 2, "sqlite3": 2}
 EDGES = [("OrderService", "Order"), ("OrderService", "PaymentPort"),
-         ("SqliteOrderRepository", "OrderRepository"), ("SqliteOrderRepository", "sqlite3"),
-         ("PgPayment", "PaymentPort"), ("cli_adapter", "OrderService"),
+         ("SqliteOrderRepository", "Order"), ("SqliteOrderRepository", "sqlite3"),
+         ("PgPayment", "PaymentResult"), ("cli_adapter", "OrderService"),
          ("Order", "OrderRepository"), ("OrderService", "PgPayment")]
 assert outward(RING, EDGES) == [("Order", "OrderRepository"), ("OrderService", "PgPayment")]
 assert outward(RING, EDGES[:6]) == []
@@ -307,7 +316,7 @@ print('통과')"""),
     ("run", """PORTS = {
     "OrderRepository": ["SqliteOrderRepository", "MemoryOrderRepository"],
     "PaymentPort": ["PgPayment", "FakePayment", "BankTransferPayment"],
-    "Notifier": ["FakeNotifier", "RecordingNotifier"],
+    "Notifier": ["ShippedNotifier", "RecordingNotifier"],
     "PriceLookup": ["CatalogPrices"],
     "TotalCalculator": ["SumCalculator"],
     "ShippingCompany": ["ShippingApi"],

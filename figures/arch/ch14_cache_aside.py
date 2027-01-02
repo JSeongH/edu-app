@@ -12,7 +12,7 @@ PEAK_RPS = 200_000 * 0.20 / 3600     # 피크 검색, 초당
 POINTS = (0, 0.5, 0.9, 0.99, 1)
 
 INK, BLUE, RED, GREEN, MUTED, GRAY = "#1f2d3a", "#2b6cb0", "#c53030", "#2f855a", "#718096", "#e2e8f0"
-FAINT, WHITE, YELLOW = "#f7fafc", "#ffffff", "#fefcbf"
+FAINT, WHITE = "#f7fafc", "#ffffff"
 FONT = "system-ui, Malgun Gothic, sans-serif"
 
 
@@ -41,11 +41,13 @@ def build():
     rows = [(h, avg_latency(h), PEAK_RPS * (1 - h)) for h in POINTS]
     desc_rows = ", ".join(f"적중률 {h:.0%}에서 평균 {num(a)}ms·원본 요청 초당 {o:.2f}회" for h, a, o in rows)
     desc = (
-        "두 부분으로 된 그림이다. 왼쪽은 캐시 어사이드의 흐름이다. 위에 흰 바탕 파란 테두리 상자 catalog 앱"
-        "([컨테이너: Python 애플리케이션])이 있다. 왼쪽 아래에 노란 상자 캐시(앱 메모리, TTL 60초)가, "
-        "오른쪽 아래에 파란 테두리 원통 catalog 데이터베이스(원본)가 있다. 앱에서 캐시로, 앱에서 원본으로 실선 화살표가 있다. "
-        "파란 글은 읽기 순서다. ① 캐시에서 찾는다, 적중이면 바로 돌려준다. ② 실패면 원본에서 읽는다. ③ 캐시에 넣고 돌려준다. "
+        "두 부분으로 된 그림이다. 왼쪽은 캐시 어사이드의 흐름이다. 위에 흰 바탕 파란 테두리의 둥근 상자 웹 앱"
+        "([컨테이너: Python 웹 애플리케이션], catalog 모듈의 get_book과 update_price)이 있다. 웹 앱 상자 안 왼쪽 아래에 "
+        "회색 테두리 칸 캐시([웹 앱 메모리 안], TTL 60초, 1ms 가정)가 있고, 웹 앱 아래에 파란 테두리 원통 데이터베이스"
+        "([컨테이너: 관계형 DB], 원본인 catalog 표, 40ms 가정)가 있다. 웹 앱의 코드에서 캐시로, 웹 앱에서 데이터베이스로 한 방향 실선 화살표가 있다. "
+        "파란 글은 읽기 순서다. ① 캐시에서 찾는다, 적중이면 돌려준다. ② 실패면 원본에서 읽는다. ③ 캐시에 넣고 돌려준다. "
         "빨간 글은 쓰기 순서다. ⓐ 원본을 먼저 고친다. ⓑ 그다음 캐시의 그 항목을 지운다. "
+        "왼쪽 맨 아래 범례는 둥근 흰 상자가 앱 컨테이너, 원통이 데이터 저장소 컨테이너, 회색 테두리 칸이 앱 메모리 안의 캐시, 실선 한 방향 화살표가 동기 호출이라고 적는다. "
         "오른쪽은 캐시 지연 1ms, 원본 지연 40ms(가정)일 때 적중률에 따른 평균 지연 그래프다. "
         "가로축은 적중률 0~100%, 세로축은 평균 지연 0~40ms이고, 평균 지연은 40ms에서 1ms로 내려가는 직선이다. "
         f"그래프 아래 표는 피크 검색 초당 {PEAK_RPS:.2f}회(가정)에서의 값이다: {desc_rows}. "
@@ -65,38 +67,43 @@ def build():
     w(f'  <g font-family="{FONT}" fill="{INK}">')
     w('    <text x="24" y="36" font-size="19" font-weight="700">캐시 어사이드와 적중률</text>')
     w(f'    <text x="24" y="58" font-size="12" fill="{MUTED}">왼쪽: 앱이 캐시와 원본을 직접 오간다(14-4절). 오른쪽: 적중률과 평균 지연(14-3절, 수치는 가정).</text>')
-    # 왼쪽: 흐름
-    w(f'    <rect x="120" y="86" width="230" height="76" rx="10" fill="{WHITE}" stroke="{BLUE}" stroke-width="1.6"/>')
-    w('    <text x="235" y="114" font-size="15" font-weight="700" text-anchor="middle">catalog 앱</text>')
-    w('    <text x="235" y="134" font-size="12" text-anchor="middle">[컨테이너: Python 애플리케이션]</text>')
-    w('    <text x="235" y="151" font-size="11" text-anchor="middle">get_book, update_price</text>')
-    w(f'    <rect x="30" y="336" width="180" height="76" rx="8" fill="{YELLOW}" stroke="{INK}" stroke-width="1.2"/>')
-    w('    <text x="120" y="366" font-size="15" font-weight="700" text-anchor="middle">캐시</text>')
-    w('    <text x="120" y="386" font-size="12" text-anchor="middle">앱 메모리, TTL 60초</text>')
-    w('    <text x="120" y="402" font-size="11" text-anchor="middle">빠르다(1ms, 가정)</text>')
-    cx, top, bot, rx, ry = 355, 336, 426, 85, 14
+    # 왼쪽: 흐름(4장 4-5절 표기: 앱 컨테이너는 흰 바탕 파란 테두리, 저장소는 원통, 동기 호출은 한 방향 실선)
+    w(f'    <rect x="30" y="84" width="412" height="226" rx="10" fill="{WHITE}" stroke="{BLUE}" stroke-width="1.6"/>')
+    w('    <text x="236" y="110" font-size="15" font-weight="700" text-anchor="middle">웹 앱</text>')
+    w('    <text x="236" y="128" font-size="12" text-anchor="middle">[컨테이너: Python 웹 애플리케이션]</text>')
+    w('    <text x="236" y="145" font-size="11" text-anchor="middle">catalog 모듈: get_book, update_price</text>')
+    w(f'    <rect x="46" y="196" width="176" height="96" rx="6" fill="{WHITE}" stroke="{MUTED}" stroke-width="1.2"/>')
+    w('    <text x="134" y="224" font-size="15" font-weight="700" text-anchor="middle">캐시</text>')
+    w('    <text x="134" y="244" font-size="12" text-anchor="middle">[웹 앱 메모리 안]</text>')
+    w('    <text x="134" y="262" font-size="11" text-anchor="middle">TTL 60초</text>')
+    w('    <text x="134" y="278" font-size="11" text-anchor="middle">빠르다(1ms, 가정)</text>')
+    cx, top, bot, rx, ry = 320, 350, 430, 104, 14
     w(f'    <path d="M{cx - rx} {top} V{bot} A{rx} {ry} 0 0 0 {cx + rx} {bot} V{top}" fill="{WHITE}" stroke="{BLUE}" stroke-width="1.6"/>')
     w(f'    <ellipse cx="{cx}" cy="{top}" rx="{rx}" ry="{ry}" fill="{WHITE}" stroke="{BLUE}" stroke-width="1.6"/>')
-    w(f'    <text x="{cx}" y="372" font-size="14" font-weight="700" text-anchor="middle">catalog 데이터베이스</text>')
-    w(f'    <text x="{cx}" y="391" font-size="12" text-anchor="middle">[원본]</text>')
-    w(f'    <text x="{cx}" y="408" font-size="11" text-anchor="middle">느리다(40ms, 가정)</text>')
+    w(f'    <text x="{cx}" y="384" font-size="14" font-weight="700" text-anchor="middle">데이터베이스</text>')
+    w(f'    <text x="{cx}" y="402" font-size="12" text-anchor="middle">[컨테이너: 관계형 DB]</text>')
+    w(f'    <text x="{cx}" y="419" font-size="11" text-anchor="middle">원본: catalog 표, 40ms(가정)</text>')
     w(f'    <g fill="none" stroke="{INK}" stroke-width="1.6" marker-end="url(#head)">')
-    w('      <path d="M150 162 L150 330"/>')
-    w('      <path d="M320 162 L320 318"/>')
+    w('      <path d="M134 154 L134 190"/>')
+    w('      <path d="M320 310 L320 330"/>')
     w('    </g>')
     w('    <g font-size="12">')
-    w(f'      <text x="24" y="200" fill="{BLUE}">① 캐시에서 찾는다</text>')
-    w(f'      <text x="24" y="216" fill="{BLUE}">적중이면 돌려준다</text>')
-    w(f'      <text x="24" y="240" fill="{BLUE}">③ 실패였으면</text>')
-    w(f'      <text x="24" y="256" fill="{BLUE}">넣고 돌려준다</text>')
-    w(f'      <text x="24" y="284" fill="{RED}">ⓑ 그다음 지운다</text>')
-    w(f'      <text x="330" y="200" fill="{BLUE}">② 실패면 원본</text>')
-    w(f'      <text x="330" y="216" fill="{BLUE}">에서 읽는다</text>')
-    w(f'      <text x="330" y="250" fill="{RED}">ⓐ 쓰기는 원본을</text>')
-    w(f'      <text x="330" y="266" fill="{RED}">먼저 고친다</text>')
+    w(f'      <text x="238" y="210" fill="{BLUE}">① 캐시에서 찾는다.</text>')
+    w(f'      <text x="238" y="226" fill="{BLUE}">적중이면 돌려준다</text>')
+    w(f'      <text x="238" y="250" fill="{BLUE}">③ 실패였으면 넣고</text>')
+    w(f'      <text x="238" y="266" fill="{BLUE}">돌려준다</text>')
+    w(f'      <text x="238" y="290" fill="{RED}">ⓑ 그다음 지운다</text>')
+    w(f'      <text x="36" y="338" fill="{BLUE}">② 실패면 원본에서 읽는다</text>')
+    w(f'      <text x="36" y="356" fill="{RED}">ⓐ 쓰기는 원본을 먼저</text>')
+    w(f'      <text x="36" y="372" fill="{RED}">고친다</text>')
     w('    </g>')
     w(f'    <text x="30" y="462" font-size="12" fill="{BLUE}">읽기: 적중 ① / 실패 ① → ② → ③</text>')
     w(f'    <text x="30" y="482" font-size="12" fill="{RED}">쓰기: ⓐ → ⓑ (순서를 바꾸면 옛 값이 더 자주 남는다)</text>')
+    w(f'    <g font-size="11" fill="{MUTED}">')
+    w('      <text x="30" y="506">범례: 둥근 흰 상자(파란 테두리) = 앱 컨테이너, 원통 = 데이터 저장소</text>')
+    w('      <text x="30" y="522">회색 테두리 칸 = 앱 메모리 안의 캐시</text>')
+    w('      <text x="30" y="538">실선 한 방향 화살표 = 동기 호출</text>')
+    w('    </g>')
     w(f'    <line x1="462" y1="84" x2="462" y2="540" stroke="{GRAY}" stroke-width="1.2"/>')
     # 오른쪽: 그래프
     for ms in (0, 10, 20, 30, 40):
