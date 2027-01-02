@@ -18,6 +18,7 @@
 	body:has([data-course="docker"]) { --edge: #0f6e8c; }
 	body:has([data-course="netsec"]) { --edge: #9b3a2f; }
 	body:has([data-course="cs"]) { --edge: #4a5a9e; }
+	body:has([data-course="arch"]) { --edge: #2f7a6b; }
 	:root[data-theme='dark'] body:has([data-course]) { --edge: var(--sl-color-text-accent); }
 
 	/* 머리글: 검색창이 어느 페이지에서나 같은 자리에 있게 가운데 칸 폭을 고정한다 */
@@ -154,6 +155,7 @@
 	.subject-row[data-subject='docker'] { --dot: #0f6e8c; }
 	.subject-row[data-subject='netsec'] { --dot: #9b3a2f; }
 	.subject-row[data-subject='cs'] { --dot: #4a5a9e; }
+	.subject-row[data-subject='arch'] { --dot: #2f7a6b; }
 	/* 어두운 테마에서는 과목 색이 카드 바탕에 묻히지 않게 밝게 섞는다 */
 	:root[data-theme='dark'] .subject-dot { background: color-mix(in srgb, var(--dot, var(--sl-color-text-accent)) 65%, #fff); }
 	.home-soon { margin: .75rem 0 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }

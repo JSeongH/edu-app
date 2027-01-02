@@ -197,7 +197,44 @@ const cs: Course = {
 	},
 	draftedChapters: new Set(),
 };
-const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude, linux, docker, netsec, cs };
+const arch: Course = {
+	parts: [
+		{ name: '1부 초급: 무엇을 왜 정하나', chapters: [0, 1, 2, 3, 4, 5, 6] },
+		{ name: '2부 중급: 구조와 품질 기법', chapters: [7, 8, 9, 10, 11, 12, 13, 14] },
+		{ name: '3부 고급: 분산, 운영, 평가', chapters: [15, 16, 17, 18, 19, 20, 21, 22] },
+		{ name: '4부 고급 선택: 본과정 뒤의 심화', chapters: [23, 24, 25] },
+	],
+	plannedTitles: {
+		0: '과정 안내',
+		1: '아키텍처란 무엇인가',
+		2: '품질 속성과 요구 사항',
+		3: '제약, 맥락, 비용',
+		4: '그림과 결정 기록: C4 모델과 ADR',
+		5: '모듈성: 결합도, 응집도, 의존 방향',
+		6: '경계 나누기: 도메인 주도 설계 입문',
+		7: '아키텍처 스타일과 계층형 아키텍처',
+		8: '포트와 어댑터, 의존성 역전',
+		9: '모놀리스와 모듈러 모놀리스',
+		10: '동기 통신과 API 설계',
+		11: '비동기 메시징과 이벤트 기반 아키텍처',
+		12: '데이터 아키텍처: 소유권, 아웃박스, CQRS',
+		13: '성능과 확장성',
+		14: '캐시',
+		15: '마이크로서비스와 분산 트랜잭션',
+		16: '복원력 1: 시간 제한, 재시도, 멱등 키',
+		17: '복원력 2: 회로 차단기, 격벽, 부하 차단',
+		18: '관측 가능성과 SLO',
+		19: '배포, 되돌리기, 재해 복구',
+		20: '보안 아키텍처',
+		21: '평가와 진화',
+		22: '종합 실습: 책방 서비스 설계 문서',
+		23: '서버리스와 이벤트 함수',
+		24: '멀티 테넌시',
+		25: '데이터 분할과 읽기 복제본',
+	},
+	draftedChapters: new Set(),
+};
+const courses: Record<string, Course> = { ai: { parts, plannedTitles, draftedChapters }, claude, linux, docker, netsec, cs, arch };
 // 과목 이름으로 찾는다. 자기 속성만 본다(constructor 같은 상속 속성을 학습 지도로 읽지 않게).
 export function courseOf(subject: string): Course | undefined {
 	return Object.hasOwn(courses, subject) ? courses[subject] : undefined;
@@ -214,6 +251,7 @@ const blurbs: Record<string, string> = {
 	docker: '이미지와 컨테이너, Dockerfile과 빌드 캐시, 볼륨과 네트워크, Compose, 비밀값과 배포까지 익히고 여러 컨테이너로 된 서비스를 띄운다.',
 	claude: '요청을 빠짐없이 쓰고, 결과를 근거로 검증하고, Claude Code의 도구를 문제에 맞게 고른다.',
 	netsec: '패킷이 오가는 방식에서 출발해 암호, TLS, 방화벽, 인증, 웹 공격과 방어, 서비스 거부, 탐지와 사고 대응까지 내 컴퓨터 안의 실험망에서 직접 확인한다.',
+	arch: '작은 책방 주문 서비스 하나를 붙잡고, 품질 목표를 숫자로 적는 데서 출발해 경계 나누기, 계층과 포트, 메시징, 데이터, 성능, 캐시, 분산, 복원력, 관측, 배포, 보안, 결정 기록과 평가까지 Python 모형으로 직접 재며 설계한다.',
 	cs: '비트와 논리 회로에서 출발해 CPU, 메모리, 운영체제, 동시성, 계산 이론, 컴파일러, 데이터베이스, 가상화, 분산 시스템까지 작은 모형을 직접 만들어 확인한다.',
 };
 export function blurbOf(subject: string): string {

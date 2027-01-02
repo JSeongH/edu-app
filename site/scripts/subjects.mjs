@@ -20,6 +20,7 @@ export const SUBJECTS = [
 	{ id: 'claude', label: 'Claude 잘 쓰기', lang: 'bash' },
 	{ id: 'netsec', label: '네트워크 보안', lang: 'python' },
 	{ id: 'cs', label: '컴퓨터 공학', lang: 'python' },
+	{ id: 'arch', label: '소프트웨어 아키텍처', lang: 'python' },
 ];
 
 // 과목 이름표. 목록에 없는 과목(EDU_SUBJECT로만 켠 시험 과목 등)은 id를 그대로 쓴다.

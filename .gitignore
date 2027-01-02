@@ -11,6 +11,7 @@ site/src/content/docs/linux/
 site/src/content/docs/docker/
 site/src/content/docs/netsec/
 site/src/content/docs/cs/
+site/src/content/docs/arch/
 site/src/generated/
 .env
 .env.*
