@@ -74,6 +74,7 @@ const SUBJECT_TAGS = {
 	linux: {
 		bash: ['bash', '터미널 (Ubuntu)'],
 		output: ['text', '출력'],
+		pc: ['text', '출력 (작성 PC 결과, 환경마다 다름)'],
 		sample: ['text', '출력 (실행마다 다름)'],
 		powershell: ['powershell', 'PowerShell (Windows)'],
 		text: ['text', '파일 내용'],
@@ -82,6 +83,7 @@ const SUBJECT_TAGS = {
 	docker: {
 		bash: ['bash', '터미널'],
 		output: ['text', '출력'],
+		pc: ['text', '출력 (작성 PC 결과, 환경마다 다름)'],
 		sample: ['text', '출력 (실행마다 다름)'],
 		powershell: ['powershell', 'PowerShell (Windows)'],
 		dockerfile: ['dockerfile', 'Dockerfile'],

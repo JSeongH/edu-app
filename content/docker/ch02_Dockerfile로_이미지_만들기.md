@@ -324,7 +324,7 @@ curl -sS http://127.0.0.1:8000/health
 docker ps --filter name=memo-api-nop --format '{{.Names}}  {{.Ports}}'
 ~~~
 
-~~~output
+~~~sample
 curl: (7) Failed to connect to 127.0.0.1 port 8000 after 0 ms: Couldn't connect to server
 memo-api-nop  8000/tcp
 ~~~
@@ -341,7 +341,7 @@ memo-api-nop  8000/tcp
 docker run --rm memo-api:1.2 python --version
 ~~~
 
-~~~output
+~~~pc
 Python 3.12.16
 ~~~
 
