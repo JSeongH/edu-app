@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" role="img" aria-labelledby="title desc">
   <title id="title">책방 서비스 컨텍스트 맵</title>
-  <desc id="desc">책방 서비스의 경계 맥락 여섯 개와 바깥 시스템 하나를 상자로 그리고, 맥락 사이의 관계를 선으로 이은 그림이다. 상자는 세 줄로 놓였다. 첫 줄 왼쪽에 catalog(책 검색, 핵심 하위 도메인), 오른쪽에 cart(장바구니, 지원)가 있다. 둘째 줄 가운데에 ordering(주문, 지원), 오른쪽에 payment(결제, 일반)가 있다. 셋째 줄 왼쪽에 inventory(재고, 지원), 가운데에 notification(배송 알림, 일반), 오른쪽에 점선 상자인 가짜 결제 회사(바깥 시스템)가 있다. 선은 일곱 개이고, 선의 양 끝에 U(업스트림)와 D(다운스트림)를 적었다. catalog에서 cart로, catalog에서 ordering으로, cart에서 ordering으로, inventory에서 ordering으로, payment에서 ordering으로 가는 다섯 선은 고객-공급자 관계다. ordering에서 notification으로 가는 선은 순응자 관계로, notification이 ordering의 주문 모형을 그대로 쓴다. 가짜 결제 회사에서 payment로 가는 선은 부패 방지 계층 관계이고, payment 상자 아래쪽에 굵은 막대로 번역 계층을 표시했다. 아래쪽 범례는 상자 색이 하위 도메인 종류(파랑 핵심, 초록 지원, 회색 일반, 점선 흰색 바깥 시스템)를 뜻하고, U는 업스트림, D는 다운스트림이라고 설명한다.</desc>
+  <desc id="desc">책방 서비스의 경계 맥락 여섯 개와 바깥 시스템 하나를 상자로 그리고, 맥락 사이의 관계를 선으로 이은 그림이다. 상자는 세 줄로 놓였다. 첫 줄 왼쪽에 catalog(책 검색, 핵심 하위 도메인), 오른쪽에 cart(장바구니, 지원)가 있다. 둘째 줄 가운데에 ordering(주문, 지원), 오른쪽에 payment(결제, 일반)가 있다. 셋째 줄 왼쪽에 inventory(재고, 지원), 가운데에 notification(배송 알림, 일반), 오른쪽에 점선 상자인 가짜 결제 회사(바깥 시스템)가 있다. 선은 여덟 개이고, 선의 양 끝에 U(업스트림)와 D(다운스트림)를 적었다. catalog에서 cart로, catalog에서 ordering으로, catalog에서 inventory로(왼쪽 세로선), cart에서 ordering으로, inventory에서 ordering으로, payment에서 ordering으로, notification에서 ordering으로 가는 일곱 선은 고객-공급자 관계다. notification과 ordering 사이 선은 notification 쪽이 U, ordering 쪽이 D로, ordering이 notification이 공개한 알림 함수에 맞춘다. 가짜 결제 회사에서 payment로 가는 선은 부패 방지 계층 관계이고, payment 상자 아래쪽에 굵은 막대로 번역 계층을 표시했다. 아래쪽 범례는 상자 색이 하위 도메인 종류(파랑 핵심, 초록 지원, 회색 일반, 점선 흰색 바깥 시스템)를 뜻하고, U는 업스트림, D는 다운스트림이라고 설명한다.</desc>
   <rect width="760" height="540" rx="16" fill="#f7fafc"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
-    <text x="24" y="36" font-size="19" font-weight="700">책방 서비스 컨텍스트 맵: 맥락 여섯 개와 관계 일곱 개</text>
+    <text x="24" y="36" font-size="19" font-weight="700">책방 서비스 컨텍스트 맵: 맥락 여섯 개와 관계 여덟 개</text>
 
     <!-- 선 -->
     <g stroke="#1f2d3a" stroke-width="1.8" fill="none">
@@ -12,7 +12,8 @@
       <path d="M385 145 V210"/>
       <path d="M200 350 L300 265"/>
       <path d="M560 245 H470"/>
-      <path d="M385 280 V340" stroke-dasharray="6 4"/>
+      <path d="M385 280 V340"/>
+      <path d="M80 145 V340"/>
       <path d="M645 340 V292" stroke="#c53030"/>
     </g>
     <rect x="575" y="280" width="140" height="10" fill="#c53030"/>
@@ -34,8 +35,11 @@
       <text x="546" y="238">U</text><text x="476" y="238">D</text>
       <text x="515" y="264" text-anchor="middle">고객-공급자</text>
 
-      <text x="392" y="296">U</text><text x="392" y="334">D</text>
-      <text x="400" y="316">순응자</text>
+      <text x="392" y="334">U</text><text x="392" y="296">D</text>
+      <text x="400" y="316">고객-공급자</text>
+
+      <text x="86" y="162">U</text><text x="86" y="334">D</text>
+      <text x="88" y="250">고객-공급자</text>
 
       <text x="652" y="334">U</text><text x="652" y="306">D</text>
       <text x="575" y="318" text-anchor="end" fill="#c53030" font-weight="700">부패 방지 계층</text>
@@ -82,6 +86,6 @@
     <rect x="460" y="466" width="22" height="14" rx="3" fill="#ffffff" stroke="#1f2d3a" stroke-dasharray="4 3"/>
     <text x="488" y="478" font-size="12">바깥 시스템(우리가 바꿀 수 없다)</text>
     <text x="40" y="502" font-size="12">U 업스트림(바꾸면 영향을 주는 쪽) · D 다운스트림(영향을 받는 쪽)</text>
-    <text x="40" y="520" font-size="12">검은 실선 고객-공급자 · 검은 점선 순응자 · 빨간 선과 막대 부패 방지 계층(번역 계층)</text>
+    <text x="40" y="520" font-size="12">검은 실선 고객-공급자 · 빨간 선과 막대 부패 방지 계층(번역 계층)</text>
   </g>
 </svg>

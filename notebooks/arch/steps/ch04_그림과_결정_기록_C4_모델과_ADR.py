@@ -21,9 +21,9 @@ class Relation:
 CONTEXT_ELEMENTS = [
     Element("고객", "사람", "책을 찾고 사는 사람"),
     Element("책방 직원", "사람", "책과 재고를 맡는 직원"),
-    Element("책방 주문 서비스", "시스템", "기능 여섯을 제공한다"),
-    Element("결제 시스템", "바깥 시스템", "결제를 승인하는 척한다(가짜)"),
-    Element("배송 시스템", "바깥 시스템", "배송을 받고 상태를 알린다(가짜)"),
+    Element("책방 주문 서비스", "소프트웨어 시스템", "기능 여섯을 제공한다"),
+    Element("결제 시스템", "바깥 소프트웨어 시스템", "결제를 승인하는 척한다(가짜)"),
+    Element("배송 시스템", "바깥 소프트웨어 시스템", "배송을 받고 상태를 알린다(가짜)"),
 ]
 CONTEXT_RELATIONS = [
     Relation("고객", "책방 주문 서비스", "책을 찾고 주문하고 배송 알림을 본다"),
@@ -187,16 +187,88 @@ print('통과')"""),
         chain.append(by_id[chain[-1]]["superseded_by"])
     last = by_id[chain[-1]]
     return chain, (last["id"] if last["status"] == "채택" else None)"""),
-    ("run", """log = [
-    {"id": "ADR-0001", "status": "채택"},
-    {"id": "ADR-0002", "status": "대체", "superseded_by": "ADR-0003"},
-    {"id": "ADR-0003", "status": "대체", "superseded_by": "ADR-0005"},
-    {"id": "ADR-0004", "status": "폐기"},
-    {"id": "ADR-0005", "status": "채택"},
+    ("run", """# 설명용 모음이라 과목의 실제 기록(ADR-0001, ADR-0002, …)과 겹치지 않게 900번대를 쓴다.
+log = [
+    {"id": "ADR-0911", "status": "채택"},
+    {"id": "ADR-0912", "status": "대체", "superseded_by": "ADR-0913"},
+    {"id": "ADR-0913", "status": "대체", "superseded_by": "ADR-0915"},
+    {"id": "ADR-0914", "status": "폐기"},
+    {"id": "ADR-0915", "status": "채택"},
 ]
-assert resolve(log, "ADR-0002") == (["ADR-0002", "ADR-0003", "ADR-0005"], "ADR-0005")
-assert resolve(log, "ADR-0001") == (["ADR-0001"], "ADR-0001")
-assert resolve(log, "ADR-0004") == (["ADR-0004"], None)
+assert resolve(log, "ADR-0912") == (["ADR-0912", "ADR-0913", "ADR-0915"], "ADR-0915")
+assert resolve(log, "ADR-0911") == (["ADR-0911"], "ADR-0911")
+assert resolve(log, "ADR-0914") == (["ADR-0914"], None)
 print('통과')"""),
-    ("sol", """대체된 기록은 지우지 않으므로 사슬을 따라가면 결정이 어떻게 바뀌었는지가 순서대로 보인다. 폐기된 기록은 대신할 결정이 없으므로 유효한 번호가 없다."""),
+    ("sol", """대체된 기록은 지우지 않으므로 사슬을 따라가면 결정이 어떻게 바뀌었는지가 순서대로 보인다. 이 과목에서 폐기는 대신할 결정 없이 더는 따르지 않는 기록이므로 유효한 번호가 없다. 원글은 폐기와 대체를 나누지 않으므로 이 구분은 과목의 정의다(본문 4-6절)."""),
+    ("md", """## 7. ADR-0002 쓰기
+
+본문 4-8절의 과제대로 `ADR-0002: 배송 상태는 배송 시스템이 알려 준다`를 이 과목의 양식(제목, 상태, 맥락, 결정, 검토한 대안, 결과)으로 적는다. 아래 준비 셀의 `check_adr`는 본문 4-6절과 같다. 상태 칸은 쌍점 앞 첫 낱말로 읽으므로 `"대체: ADR-0903"`도 받아들인다.
+
+<details><summary>힌트</summary>
+
+각 `...`를 지우고 내용을 적는다. 맥락에는 배송 알림 기능과 배송 시스템이 가짜라는 사실을, 검토한 대안에는 "정해진 간격으로 묻는다"를, 결과에는 알림이 오지 않을 때 놓치는 것과 알림을 받을 주소를 바깥에 열어야 한다는 점을 적는다.
+
+</details>"""),
+    ("run", """STATUSES = ("제안", "채택", "폐기", "대체")
+
+def status_word(status):
+    words = status.replace(":", " ").split()
+    return words[0] if words else ""
+
+def check_adr(text):
+    title, sec = parse_adr(text)
+    problems = []
+    if not title.startswith("ADR-"):
+        problems.append("제목에 번호가 없다")
+    for name in REQUIRED:
+        if not sec.get(name):
+            problems.append(f"빈 항목: {name}")
+    status = sec.get("상태", "")
+    word = status_word(status)
+    if status and word not in STATUSES:
+        problems.append(f"알 수 없는 상태: {status}")
+    if word == "대체" and "ADR-" not in status:
+        problems.append("대체한 기록의 번호가 없다")
+    return problems
+
+body = "## 맥락\\n가\\n## 결정\\n나\\n## 검토한 대안\\n다\\n## 결과\\n라"
+assert check_adr(f"# ADR-0902: 예\\n## 상태\\n대체: ADR-0903\\n{body}") == []
+assert check_adr(f"# ADR-0902: 예\\n## 상태\\n대체\\n{body}") == ["대체한 기록의 번호가 없다"]
+print('준비 완료')"""),
+    ("todo", """ADR_0002 = \"\"\"
+# ADR-0002: 배송 상태는 배송 시스템이 알려 준다
+## 상태
+...
+## 맥락
+...
+## 결정
+...
+## 검토한 대안
+...
+## 결과
+...
+\"\"\"""", """ADR_0002 = \"\"\"
+# ADR-0002: 배송 상태는 배송 시스템이 알려 준다
+## 상태
+채택
+## 맥락
+책방 주문 서비스는 배송 알림 기능으로 고객에게 배송 상태를 보여 준다.
+배송 시스템은 실제 회사에 연결하지 않는 가짜이고, 배송 상태가 바뀐 것은 배송 시스템이 먼저 안다.
+## 결정
+배송 상태가 바뀌면 배송 시스템이 책방 주문 서비스에 알려 준다.
+## 검토한 대안
+정해진 간격으로 묻는다: 상태가 그대로여도 요청이 오가고, 묻는 간격만큼 알림이 늦어진다.
+## 결과
+좋아지는 것: 상태가 바뀌면 바로 알고, 바뀌지 않을 때는 요청이 없다.
+나빠지는 것: 알림이 오지 않으면 책방 서비스는 상태가 바뀐 것을 놓친다.
+나빠지는 것: 알림을 받을 주소를 바깥에 열어야 한다.
+다시 볼 신호: 알림을 놓친 주문이 생기면 이 기록을 다시 본다.
+\"\"\""""),
+    ("run", """assert "..." not in ADR_0002
+title, sec = parse_adr(ADR_0002)
+assert title.startswith("ADR-0002") and check_adr(ADR_0002) == []
+assert list(sec) == ["상태", "맥락", "결정", "검토한 대안", "결과"]
+assert "가짜" in sec["맥락"] and "간격" in sec["검토한 대안"]
+print('통과')"""),
+    ("sol", """채택한 결정이므로 상태는 채택이다. 결과에는 좋아지는 것만이 아니라 알림을 놓칠 위험과 주소를 바깥에 여는 부담을 함께 적는다. 이 기록은 과목 결정 기록 모음의 둘째 기록이다."""),
 ]

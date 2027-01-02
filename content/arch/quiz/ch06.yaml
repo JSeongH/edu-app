@@ -85,7 +85,7 @@
   answer: false
   explanation: |
     거짓이다. 함께 바뀐 횟수는 후보를 고르는 출발점일 뿐이다. 변경 이유를 읽으면 장바구니 수량·배송비는 "무엇을 살지"의 규칙이고 취소·예약 주문은 "창고에서 빼 둘 권수"의 규칙이다. order_form은 흐름을 잇는 자리라서 여러 부분과 함께 바뀌었을 뿐이다.
-    오답 해설: 참을 고르면 숫자만으로 경계를 정한 것이다. 기준값을 낮추면 흐름을 잇는 부분을 따라 묶음이 한없이 커진다.
+    오답 해설: 참을 고르면 숫자만으로 경계를 정한 것이다. 기준값을 낮출수록 흐름을 잇는 부분을 따라 묶음이 커져, 기준값 1에서는 일곱 부분이 모두 한 묶음이 된다.
   source:
     quote: 함께 바뀐 횟수는 경계 후보를 찾는 출발점이지 결론이 아니다.
 - id: ch06-i05
@@ -181,16 +181,16 @@
   objective: 7
   type: mcq
   difficulty: 2
-  prompt: 6-8절의 `OWNER` 표를 그대로 쓴다. 다음 접근 가운데 데이터 소유권 규칙을 어기는 것은?
+  prompt: 6-8절의 `OWNER` 표를 그대로 쓴다. 다음 접근 가운데 "쓰기는 주인만 한다"를 어기는 것은?
   choices:
   - ("payment", "PAYMENTS", "write"). 결제 기록을 남긴다
-  - ("notification", "ORDERS", "read"). 알릴 주문을 읽는다
+  - ("inventory", "STOCK", "write"). 예약한 권수만큼 재고를 줄인다
   - ("notification", "ORDERS", "write"). 알림을 보낸 뒤 주문 상태를 "알림 완료"로 바꾼다
   - ("ordering", "BOOKS", "read"). 주문할 책의 제목과 가격을 읽는다
   answer: 2
   explanation: |
     ORDERS의 주인은 ordering이다. 쓰기는 주인만 하므로 notification이 ORDERS에 쓰는 것은 위반이다. 알림 완료를 주문에 남기려면 ordering이 공개한 함수를 부르거나, 알림 기록을 notification 자기 표(NOTICES)에 둔다.
-    오답 해설: payment가 PAYMENTS에 쓰는 것은 주인의 쓰기다. 남의 표 읽기(ORDERS, BOOKS)는 쓰기와 달리 규칙 위반이 아니고, 경계에서 번역하거나 순응자 관계로 받아들인다.
+    오답 해설: payment가 PAYMENTS에, inventory가 STOCK에 쓰는 것은 주인의 쓰기다. ordering의 BOOKS 읽기는 쓰기가 아니므로 이 규칙에 걸리지 않는다. 읽기는 6-4절처럼 경계에서 번역해 주인의 필드 이름에 덜 묶이게 한다.
   source:
     quote: 데이터마다 주인은 하나다. 쓰기는 주인만 한다.
 - id: ch06-i09
@@ -236,7 +236,6 @@
   prompt: 꼭 필요하지만 남과 차별되지 않아, 따로 떼어 내고 이미 나와 있는 제품을 쓰는 것도 생각하는 하위 도메인을 무엇이라 부르나? (한글 용어)
   answer:
   - 일반 하위 도메인
-  - 일반
   - generic subdomain
   explanation: |
     일반 하위 도메인이다. 책방에서는 payment와 notification이 여기에 든다. 결제 회사와 메일·문자 서비스를 빌려 쓰고 우리 코드는 연결과 번역만 한다.
@@ -286,7 +285,7 @@
   answer: 0
   explanation: |
     첫 변경은 (cart, order_form), 둘째는 (order_form, stock), 셋째는 정렬된 cart·notice·order_form에서 (cart, notice), (cart, order_form), (notice, order_form)을 만든다. 넷째는 부분이 하나라 쌍이 없다. (cart, order_form)만 2번이고 서로 다른 쌍은 4개다.
-    오답 해설: "3"은 셋째 변경의 쌍을 하나만 센 것이다. 횟수 3은 부분이 하나뿐인 넷째 변경까지 센 것이다. (order_form, stock)은 1번이라 가장 많지 않다.
+    오답 해설: "3"은 셋째 변경이 만드는 쌍 셋 가운데 하나를 빠뜨린 것이다. 횟수 3은 셋째 변경의 (cart, order_form)을 두 번 센 것이다. (order_form, stock)은 1번이라 가장 많지 않다.
   source:
     quote: "`combinations(sorted(parts), 2)`는 한 변경이 건드린 부분에서 두 개씩 고른 쌍을 만든다."
 - id: ch06-e05
@@ -385,9 +384,10 @@
   answer:
   - 쓰기
   - 변경
+  - 수정
   - write
   explanation: |
-    쓰기(변경)는 주인만 한다. 다른 맥락은 주인이 공개한 함수를 부르거나 받아 둔 복사본을 읽는다. 6-8절에서는 ordering이 STOCK에 직접 쓰는 곳이 위반이었다.
+    쓰기(변경, 수정)는 주인만 한다. 다른 맥락은 주인이 공개한 함수를 부르거나 받아 둔 복사본을 읽는다. 6-8절에서는 한 파일 판의 ordering이 CARTS(장바구니 비우기)와 STOCK(재고 줄이기)에 직접 쓰는 두 곳이 위반이었다.
   source:
     quote: 쓰기는 주인만 한다.
 - id: ch06-e10

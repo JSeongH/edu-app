@@ -90,7 +90,7 @@ catalog의 책과 수량을 받아 ordering의 `OrderLine`을 만드는 `to_orde
     if quantity < 1:
         raise ValueError("수량은 1 이상이다")
     return OrderLine(book.book_id, book.title, book.price, quantity)"""),
-    ("run", """b = CatalogBook("b1", "파이썬 입문", "김하나", 18000)
+    ("run", """b = CatalogBook("b1", "파이썬 입문", "김가온", 18000)
 line = to_order_line(b, 2)
 assert isinstance(line, OrderLine) and line.unit_price == 18000 and line.quantity == 2
 b.price = 20000
@@ -175,7 +175,7 @@ print('PaymentResult 준비')"""),
 assert translate({"resCd": "E102", "payAmt": "150000", "errMsg": "한도 초과"}) == PaymentResult(False, 150000, "한도 초과")
 assert translate({"resCd": "E999", "payAmt": "5000"}) == PaymentResult(False, 5000, "알 수 없음")
 print('통과')"""),
-    ("sol", """결제 회사가 필드 이름을 바꾸면 이 함수 하나만 고친다. ordering과 notification은 `PaymentResult`의 필드만 읽으므로 바깥 모양을 모른다."""),
+    ("sol", """결제 회사가 필드 이름을 바꾸면 이 함수 하나만 고친다. ordering은 `PaymentResult`의 필드만 읽으므로 바깥 모양을 모른다."""),
     ("md", """## 6. 주문 애그리거트
 
 `Order`를 완성한다. 불변 조건은 셋이다.
@@ -267,11 +267,11 @@ o = Order("o1")
 assert o.total == 0 and o.status == "작성 중" and o.lines == ()
 assert raises(o.confirm, OrderError)
 o.add_line(OrderLine("b1", "파이썬 입문", 18000, 2))
-o.add_line(OrderLine("b2", "설계 입문", 25000, 1))
+o.add_line(OrderLine("b2", "설계의 기초", 24000, 1))
 o.add_line(OrderLine("b1", "파이썬 입문", 18000, 1))
-assert o.total == 79000
+assert o.total == 78000
 o.remove_line("b1")
-assert o.total == 25000 and [l.book_id for l in o.lines] == ["b2"]
+assert o.total == 24000 and [l.book_id for l in o.lines] == ["b2"]
 assert raises(lambda: o.remove_line("zz"), OrderError)
 o.confirm()
 assert o.status == "확정"
@@ -280,7 +280,7 @@ assert raises(lambda: o.remove_line("b2"), OrderError)
 assert raises(lambda: o.lines.append(None), AttributeError)
 assert raises(lambda: setattr(o, "total", 0), AttributeError)
 assert raises(lambda: setattr(o.lines[0], "quantity", 9), FrozenInstanceError)
-assert o.total == 25000
+assert o.total == 24000
 print('통과')"""),
     ("sol", """상태 검사를 `_require_draft` 한 곳에 모으면, 새 변경 메서드를 더할 때도 같은 규칙을 빠뜨리지 않는다. 합계를 계산으로 두었으니 항목을 빼도 합계가 어긋날 일이 없다. 밑줄로 시작하는 `_lines`를 바깥에서 직접 고치는 것까지는 Python이 막지 못한다. 이 약속을 검사로 강제하는 방법은 9장에서 다룬다."""),
     ("md", """## 7. 데이터 소유권 위반 찾기
@@ -299,14 +299,14 @@ print('OWNER 준비')"""),
     return ...""", """def violations(access):
     return [(m, t) for m, t, op in access if op == "write" and OWNER[t] != m]"""),
     ("run", """ACCESS = [
-    ("cart", "CARTS", "write"), ("ordering", "CARTS", "read"), ("ordering", "BOOKS", "read"),
+    ("cart", "CARTS", "write"), ("ordering", "CARTS", "write"), ("ordering", "BOOKS", "read"),
     ("ordering", "STOCK", "write"), ("ordering", "ORDERS", "write"),
-    ("payment", "PAYMENTS", "write"), ("notification", "ORDERS", "read"),
+    ("payment", "PAYMENTS", "write"), ("notification", "NOTICES", "write"),
     ("notification", "ORDERS", "write"), ("inventory", "STOCK", "write"),
 ]
-assert violations(ACCESS) == [("ordering", "STOCK"), ("notification", "ORDERS")]
+assert violations(ACCESS) == [("ordering", "CARTS"), ("ordering", "STOCK"), ("notification", "ORDERS")]
 assert violations([("ordering", "BOOKS", "read")]) == []
 assert violations([]) == []
 print('통과')"""),
-    ("sol", """ordering의 STOCK 쓰기는 inventory가 공개한 `reserve(book_id, quantity)` 같은 함수로, notification의 ORDERS 쓰기는 ordering의 공개 함수나 notification 자기 표(NOTICES)로 바꾼다. 접근 목록이 있으면 이 규칙을 기계적으로 검사할 수 있다."""),
+    ("sol", """ordering의 CARTS 쓰기(장바구니 비우기)는 cart가 공개한 함수로, STOCK 쓰기는 inventory가 공개한 `reserve(book_id, quantity)` 같은 함수로, notification의 ORDERS 쓰기는 ordering의 공개 함수나 notification 자기 표(NOTICES)로 바꾼다. 접근 목록이 있으면 이 규칙을 기계적으로 검사할 수 있다."""),
 ]

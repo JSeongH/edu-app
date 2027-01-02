@@ -341,7 +341,7 @@
   prompt: 순환이 있던 책방 서비스 그래프에서 `notification`은 `catalog`를 import하지 않는데도 `catalog` 변경의 영향권에 들었다.
   answer: true
   explanation: |
-    참이다. `notification`은 `ordering`을 import하고, `ordering`은 `inventory`와 순환으로 이어져 있으며, `inventory`가 `catalog`를 import한다. 뒤집은 그래프에서 `catalog`로부터 `notification`까지 도달할 수 있다.
+    참이다. notification → ordering → inventory → catalog로 이어지는 의존 경로가 있다. 뒤집은 그래프에서 `catalog`로부터 `notification`까지 도달할 수 있다. 순환을 끊으며 notification → ordering 간선이 없어지자 이 경로도 사라졌다.
     오답 해설: 거짓을 고르면 직접 import하는 모듈만 영향권으로 본 것이다.
   source:
     quote: 순환이 있을 때 `catalog`를 바꾸면 `notification`까지 영향권이다.
@@ -363,7 +363,7 @@
     역방향 도달은 그래프가 잡은 의존 안에서 영향을 받을 수 있는 모듈을 모두 센 상한이다. 인터페이스를 지킨 변경이면 실제로 고칠 모듈은 더 적다.
     오답 해설: 실제로 고칠 수와 늘 같지 않다. 인터페이스를 지키면 더 적다. 정적 분석이 놓친 의존이 있으면 실제 범위가 더 넓을 수 있다. 직접 import하는 모듈뿐 아니라 그 모듈에 기대는 모듈까지 센다.
   source:
-    quote: 이 수는 "영향을 받을 수 있는" 모듈의 상한이다.
+    quote: 이 수는 그래프가 잡은 의존 안에서 "영향을 받을 수 있는" 모듈의 상한이다.
 - id: ch05-e09
   rev: 1
   placement: end
@@ -376,7 +376,6 @@
   - '0.5'
   - '0.50'
   - '.5'
-  - 1/2
   explanation: |
     이 장은 Ca를 팬인, Ce를 팬아웃으로 센다. I = 2 / (2 + 2) = 0.5다.
   source:
@@ -407,7 +406,7 @@
     ui는 Ca 0, Ce 2라 I = 1.0이다. core는 Ca 1(ui), Ce 1(log)이라 0.5다. log는 Ca 2, Ce 0이라 0.0이다. 딕셔너리 순서대로 출력한다.
     오답 해설: `[0.0, 0.5, 1.0]`은 Ca와 Ce를 바꿨다. `[2, 1, 0]`은 팬아웃만 셌다. `[0.67, 0.5, 0.0]`은 ui의 분모에 있지도 않은 팬인 1을 더했다.
   source:
-    quote: 'Robert C. Martin은 1994년 글 「OO Design Quality Metrics: An Analysis of Dependencies」에서 클래스 묶음(class category)마다 두 수를 정의했다.'
+    quote: 그러면 Ca는 팬인, Ce는 팬아웃이다.
 - id: ch05-e11
   rev: 1
   placement: end
@@ -419,11 +418,11 @@
   choices:
   - I가 1.0인 모듈이 I가 0.0인 모듈을 import하는 간선
   - I가 0.5인 모듈이 I가 0.0인 모듈을 import하는 간선
-  - I가 0.0인 모듈이 I가 0.5인 모듈을 import하는 간선
+  - I가 0.5인 모듈이 I가 0.67인 모듈을 import하는 간선
   - I가 0.5인 두 모듈 사이의 간선
   answer: 2
   explanation: |
-    `uphill`은 import하는 쪽의 I가 import받는 쪽의 I보다 작은 간선을 찾는다. I가 0.0인 안정한 모듈이 I가 0.5인 모듈에 기대면, 바뀌기 쉬운 쪽이 바뀔 때마다 기대는 쪽도 흔들릴 수 있다.
+    `uphill`은 import하는 쪽의 I가 import받는 쪽의 I보다 작은 간선을 찾는다. 5-9절의 고치기 전 notification(0.5) → ordering(0.67)이 그 예다. 바뀌기 쉬운 쪽이 바뀔 때마다 기대는 쪽도 흔들릴 수 있다.
     오답 해설: I가 1.0에서 0.0으로, 0.5에서 0.0으로 가는 간선은 I가 작아지는 쪽이라 걸리지 않는다. I가 같은 두 모듈 사이 간선은 `<` 비교라 걸리지 않는다.
   source:
     quote: 바뀌기 쉬운 모듈이 바뀔 때마다 그 모듈에 기대는 쪽도 흔들릴 수 있다는 신호다.

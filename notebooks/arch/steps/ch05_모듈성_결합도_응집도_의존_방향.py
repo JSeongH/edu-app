@@ -99,7 +99,7 @@ def cycle_edges(graph):
 assert cycle_edges(FIXED) == []
 assert cycle_edges({"a": ["b"], "b": ["c"], "c": ["a", "d"], "d": []}) == [("a", "b"), ("b", "c"), ("c", "a")]
 print('통과')"""),
-    ("sol", """책방 서비스 그래프의 순환 간선 네 개가 한 번에 나온다. `CycleError`를 고치고 다시 돌리는 일을 되풀이하지 않아도 된다. 간선마다 탐색하므로 큰 그래프에서는 강하게 연결된 요소를 한 번에 구하는 알고리즘이 더 빠르다."""),
+    ("sol", """책방 서비스 그래프의 순환 간선 네 개가 한 번에 나온다. `CycleError`를 고치고 다시 돌리는 일을 되풀이하지 않아도 된다. 간선마다 탐색하므로 큰 그래프에서는 강하게 연결된 요소(strongly connected component, 서로 오갈 수 있는 정점 묶음)를 한 번에 구하는 알고리즘이 더 빠르다. 이 과목과 dsa 10장은 그 알고리즘을 다루지 않는다."""),
     ("md", """## 4. 단계별 위상 정렬
 
 순환이 없는 `graph`를 받아, `get_ready()`가 한 번에 내놓는 묶음을 정렬해 단계 목록으로 돌려준다. 넣은 순서가 달라도 결과가 같아야 한다.
@@ -152,7 +152,7 @@ assert affected_by(FIXED, "catalog") == ["cart", "inventory", "ordering"]
 assert affected_by(FIXED, "ordering") == []
 assert [len(affected_by(GRAPH, n)) for n in GRAPH] == [4, 3, 2, 3, 2, 2]
 print('통과')"""),
-    ("sol", """순환이 있으면 순환 안의 모듈이 서로의 영향권에 들어가, 직접 import하지 않는 모듈까지 범위가 넓어진다. 이 수는 그래프가 잡은 의존 안에서의 상한이다."""),
+    ("sol", """고치기 전 그래프에서 notification은 catalog를 import하지 않지만 notification → ordering → inventory → catalog 경로로 영향권에 든다. 순환을 끊으며 notification → ordering 간선이 없어지자 이 경로도 사라졌다. 이 수는 그래프가 잡은 의존 안에서의 상한이다."""),
     ("md", """## 6. 팬인·팬아웃과 불안정성
 
 모듈마다 `(Ca, Ce, I)`를 담은 딕셔너리를 돌려준다. Ca는 그 모듈을 직접 import하는 모듈 수(팬인), Ce는 그 모듈이 직접 import하는 모듈 수(팬아웃), I는 `Ce / (Ca + Ce)`를 소수 둘째 자리까지 반올림한 값이다. Ca와 Ce가 모두 0이면 I는 `None`이다. 그다음 import하는 쪽의 I가 import받는 쪽보다 작은 간선을 `(a, b)` 정렬 목록으로 돌려주는 `uphill`을 만든다.

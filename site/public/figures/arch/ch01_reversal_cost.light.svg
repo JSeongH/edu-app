@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" role="img" aria-labelledby="title desc">
   <title id="title">결정의 되돌리기 비용과 시점</title>
-  <desc id="desc">눈금 없는 개념도다. 가로축은 시간이고 왼쪽부터 구상, 첫 코드, 출시, 데이터가 쌓임의 네 시점에 점선이 있다. 세로축은 결정을 되돌리는 비용이며 위로 갈수록 비싸다. 초록 선은 되돌리기 쉬운 결정(변수 이름, 출력 문구)으로, 네 시점 내내 축 바로 위에서 거의 평평하다. 빨간 선은 되돌리기 어려운 결정(데이터 형식, 바깥 약속, 모듈 경계)으로, 구상 시점에는 초록 선과 거의 같은 높이에서 시작해 첫 코드, 출시, 데이터가 쌓임을 지나며 점점 가파르게 올라 오른쪽 위 끝에 이른다. 빨간 선 위의 점 두 개에 1-4절에서 잰 값이 붙어 있다. 첫 코드 시점의 점에는 기능 셋을 더하자 place_order가 15줄에서 24줄로 늘었다는 값이, 데이터가 쌓임 시점의 점에는 하루 1,000건 가정에서 출시 180일 뒤 주문 기록 180,000건이라는 값이 있다. 오른쪽에는 빨간 선 끝에서 아래로 향하는 파란 화살표가 파란 점선으로 이어진다. 파란 점선은 같은 결정을 되돌리기 쉬운 구조로 만들었을 때(1-6절)의 비용으로, 빨간 선보다 훨씬 완만하게 오른다.</desc>
+  <desc id="desc">눈금 없는 개념도다. 가로축은 시간이고 왼쪽부터 구상, 첫 코드, 출시, 데이터가 쌓임의 네 시점에 점선이 있다. 세로축은 결정을 되돌리는 비용이며 위로 갈수록 비싸다. 초록 선은 되돌리기 쉬운 결정(변수 이름, 출력 문구)으로, 네 시점 내내 축 바로 위에서 거의 평평하다. 빨간 선은 되돌리기 어려운 결정(데이터 형식, 바깥 약속, 모듈 경계)으로, 구상 시점에는 초록 선과 거의 같은 높이에서 시작해 첫 코드, 출시, 데이터가 쌓임을 지나며 점점 가파르게 올라 오른쪽 위 끝에 이른다. 빨간 선 위의 점 두 개에 1-4절의 값이 붙어 있다. 첫 코드 시점의 점에는 기능 셋을 더하자 STOCK에 기대는 코드가 3곳에서 5곳으로 늘었다는 잰 값이, 데이터가 쌓임 시점의 점에는 하루 1,000건 가정으로 계산한 출시 180일 뒤 주문 기록 180,000건이 있다. 오른쪽에는 빨간 선 끝에서 아래로 향하는 파란 화살표가 파란 점선으로 이어진다. 파란 점선은 같은 결정을 되돌리기 쉬운 구조로 만들었을 때의 비용으로(작은 예는 1-6절, 저장소와 바깥 약속은 8장), 빨간 선보다 훨씬 완만하게 오른다.</desc>
   <rect width="680" height="440" rx="16" fill="#f7fafc"/>
   <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
     <text x="24" y="34" font-size="19" font-weight="700">결정을 되돌리는 비용은 시간이 지나며 갈라진다</text>
@@ -35,22 +35,22 @@
 
     <circle cx="290" cy="318" r="5" fill="#c53030"/>
     <rect x="200" y="238" width="176" height="40" rx="6" fill="#ffffff" stroke="#c53030" stroke-width="1"/>
-    <text x="288" y="254" font-size="11" text-anchor="middle">기능 셋 뒤 place_order</text>
-    <text x="288" y="270" font-size="11" text-anchor="middle">15줄 → 24줄 (1-4절)</text>
+    <text x="288" y="254" font-size="11" text-anchor="middle">기능 셋 뒤 STOCK에 기대는 코드</text>
+    <text x="288" y="270" font-size="11" text-anchor="middle">3곳 → 5곳 (잰 값, 1-4절)</text>
     <path d="M290 280 V311" fill="none" stroke="#c53030" stroke-width="1"/>
 
     <circle cx="560" cy="170" r="5" fill="#c53030"/>
-    <rect x="384" y="96" width="166" height="40" rx="6" fill="#ffffff" stroke="#c53030" stroke-width="1"/>
+    <rect x="374" y="96" width="186" height="40" rx="6" fill="#ffffff" stroke="#c53030" stroke-width="1"/>
     <text x="467" y="112" font-size="11" text-anchor="middle">출시 180일 뒤 주문 기록</text>
-    <text x="467" y="128" font-size="11" text-anchor="middle">180,000건 (가정, 1-4절)</text>
+    <text x="467" y="128" font-size="11" text-anchor="middle">180,000건 (가정으로 계산, 1-4절)</text>
     <path d="M520 136 L555 165" fill="none" stroke="#c53030" stroke-width="1"/>
 
     <path d="M80 339 L160 337 L290 332 L420 318 L560 296 L630 282" fill="none" stroke="#2b6cb0" stroke-width="2.5" stroke-dasharray="7 5"/>
     <path d="M630 108 V268" fill="none" stroke="#2b6cb0" stroke-width="2"/>
     <path d="M630 278 l-7 -12 h14 z" fill="#2b6cb0"/>
     <text x="620" y="222" font-size="12" text-anchor="end" fill="#2b6cb0" font-weight="700">되돌리기 쉽게</text>
-    <text x="620" y="238" font-size="12" text-anchor="end" fill="#2b6cb0" font-weight="700">만드는 구조(1-6절)</text>
+    <text x="620" y="238" font-size="12" text-anchor="end" fill="#2b6cb0" font-weight="700">만드는 구조(1-6절, 8장)</text>
 
-    <text x="24" y="424" font-size="12" fill="#718096">선의 높이는 모양만 보인다. 숫자가 붙은 점 두 개만 본문에서 잰 값이다.</text>
+    <text x="24" y="424" font-size="12" fill="#718096">선의 높이는 모양만 보인다. 숫자가 붙은 점 두 개만 1-4절의 값이다(하나는 잰 값, 하나는 가정으로 계산한 값).</text>
   </g>
 </svg>

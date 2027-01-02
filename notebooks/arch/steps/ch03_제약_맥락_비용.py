@@ -159,32 +159,42 @@ assert sensitivity(BASE, {"피크비율": 0.40}) == (1.0, 2.0, 1.0)
 assert sensitivity(BASE, {}) == (1.0, 1.0, 1.0)
 print('통과')"""),
     ("sol", """가정마다 움직이는 결과가 다르다. 전환율은 저장량을 두 배로 만들지만 요청 수는 0.5%만 움직인다."""),
-    ("md", """## 7. 허용 중단 시간과 배포 계획
+    ("md", """## 7. 출시 뒤 배포 계획과 배포 횟수의 한도
 
-`downtime_budget(availability, days=30)`은 한 달(`days`일)의 허용 중단 시간을 분으로 돌려준다. `judge(plan, availability)`는 계획 `(서버 수, 월 배포 횟수, 배포당 중단 분, 장애 중단 분)`의 총 중단이 허용 시간 이하이면 `"통과"`, 넘으면 `"초과"`를 돌려준다.
+월 가용성 목표는 출시 뒤 운영 중인 달에 적용된다. 허용 중단 시간은 2장 실습 5번에서 계산했으므로 아래 셀에 `downtime_budget(availability, days=30)`으로 주어져 있다. 배포로 멈춘 시간도 장애와 함께 허용 중단에 넣는다.
+
+- `judge(plan, availability, days=30)`은 계획 `(서버 수, 월 배포 횟수, 배포당 중단 분, 장애 중단 분)`의 총 중단이 허용 시간 이하이면 `"통과"`, 넘으면 `"초과"`를 돌려준다.
+- `max_deploys(stop, fail, availability, days=30)`은 배포당 중단 `stop`분(1 이상), 장애 중단 `fail`분일 때 허용 시간을 넘지 않는 가장 많은 월 배포 횟수를 정수로 돌려준다. 장애 중단만으로 허용 시간을 넘으면 `None`을 돌려준다.
 
 <details><summary>힌트</summary>
 
-허용 중단은 `days * 24 * 60 * (1 - availability)`다. 부동소수점 오차 때문에 비교 전에 `round(…, 6)`으로 다듬어도 된다.
+부동소수점 오차 때문에 비교 전에 허용 시간을 `round(…, 6)`으로 다듬는다. 배포에 남는 시간은 `허용 시간 - fail`이고, 이를 `stop`으로 나눠 내림한다(`math.floor`).
 
 </details>"""),
-    ("todo", """def downtime_budget(availability, days=30):
-    return ...
-
-def judge(plan, availability):
-    return ...""", """def downtime_budget(availability, days=30):
+    ("run", """def downtime_budget(availability, days=30):
     return days * 24 * 60 * (1 - availability)
 
-def judge(plan, availability):
+print('준비 완료')"""),
+    ("todo", """def judge(plan, availability, days=30):
+    return ...
+
+def max_deploys(stop, fail, availability, days=30):
+    return ...""", """def judge(plan, availability, days=30):
     _, deploys, stop, fail = plan
-    down = deploys * stop + fail
-    ok = down <= round(downtime_budget(availability), 6)
-    return ("통과" if ok else "초과")"""),
-    ("run", """assert round(downtime_budget(0.999), 1) == 43.2 and round(downtime_budget(0.999, 31), 2) == 44.64
-assert round(downtime_budget(0.9995), 1) == 21.6
-plans = [(1, 8, 5, 30), (1, 4, 5, 30), (1, 2, 5, 30), (2, 8, 0, 10)]
+    ok = deploys * stop + fail <= round(downtime_budget(availability, days), 6)
+    return "통과" if ok else "초과"
+
+def max_deploys(stop, fail, availability, days=30):
+    left = round(downtime_budget(availability, days), 6) - fail
+    if left < 0:
+        return None
+    return math.floor(round(left / stop, 6))"""),
+    ("run", """plans = [(1, 8, 5, 30), (1, 4, 5, 30), (1, 2, 5, 30), (2, 8, 0, 10)]
 assert [judge(p, 0.999) for p in plans] == ["초과", "초과", "통과", "통과"]
 assert judge((2, 8, 0, 10), 0.9999) == "초과" and judge((1, 0, 0, 43.2), 0.999) == "통과"
+assert max_deploys(5, 30, 0.999) == 2 and max_deploys(5, 10, 0.999) == 6
+assert max_deploys(5, 30, 0.999, days=31) == 2 and max_deploys(4, 30, 0.999, days=31) == 3
+assert max_deploys(5, 28.2, 0.999) == 3 and max_deploys(5, 50, 0.999) is None
 print('통과')"""),
-    ("sol", """서버 한 대로는 배포 횟수를 줄여야 가용성 목표를 지킨다. 두 대로 한 대씩 바꿔 배포하면 배포 중단을 없앨 수 있지만 운영비와 운영할 일이 는다. 어느 쪽을 고를지는 제약과 목표를 함께 보고 정한다."""),
+    ("sol", """출시 뒤 서버 한 대로는 장애 30분을 빼고 남는 13.2분 안에서만 배포할 수 있어 월 2회가 한도다. 두 대로 한 대씩 바꿔 배포하면 배포 중단을 없앨 수 있지만 운영비와 운영할 일이 는다. 출시 전 배포는 운영 중인 주문 API를 멈추지 않으므로 이 계산에 들어가지 않는다."""),
 ]

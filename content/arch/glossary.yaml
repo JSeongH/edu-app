@@ -77,6 +77,9 @@
 - term: 효용 트리
   english: utility tree
   defined_in: ch02
+- term: 이해관계자
+  english: stakeholder
+  defined_in: ch02
 - term: 제약
   english: constraint
   defined_in: ch03
@@ -175,6 +178,9 @@
   defined_in: ch05
 - term: 추상 구문 트리
   english: abstract syntax tree
+  defined_in: ch05
+- term: 정적 분석
+  english: static analysis
   defined_in: ch05
 - term: 응집도
   english: cohesion
