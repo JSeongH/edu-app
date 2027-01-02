@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 820" role="img" aria-labelledby="title desc">
+  <title id="title">신뢰 경계를 그은 컨테이너도: 책방 주문 서비스</title>
+  <desc id="desc">4장 표기의 C4 컨테이너도 위에 신뢰 경계 둘을 그은 그림이다. 20-2절 점검 전의 모습이다. 그림은 위에서 아래로 세 구역으로 나뉜다. 맨 위 인터넷 구역에 노란 사람 상자 둘, 고객(책을 찾고 사는 사람)과 책방 직원(책과 재고를 맡는 직원)이 있다. 그 아래에 빨간 굵은 점선 가로줄이 첫째 신뢰 경계이고 오른쪽 끝에 위로 "인터넷 구역", 아래로 "책방 운영망 구역"이라고 적혀 있다. 가운데 책방 운영망 구역은 파란 점선 사각형인 책방 주문 서비스 [소프트웨어 시스템]의 경계와 같다. 그 안 위 줄 왼쪽에 흰 바탕 파란 테두리 상자 "웹 앱 [컨테이너: Python 웹 애플리케이션]"(기능 여섯, 로그인 확인)이, 오른쪽에 "작업 프로세스 [컨테이너: Python 프로세스 셋]"(메시지 릴레이, 알림·판매 집계 작업자를 한 상자로 묶음)이 있다. 아래 줄 왼쪽에 원통 "데이터베이스 [컨테이너: 관계형 DB]", 오른쪽에 상자 "메시지 브로커 [컨테이너: 메시지 브로커]"가 있다. 그 아래에 둘째 빨간 굵은 점선 가로줄이 있고 오른쪽 끝에 위로 "책방 운영망 구역", 아래로 "바깥 회사 구역"이라고 적혀 있다. 맨 아래 바깥 회사 구역에 회색 바깥 시스템 상자 셋이 왼쪽부터 배송 시스템(배송을 받고 상태를 알린다, 가짜), 결제 시스템(결제를 승인하는 척한다, 가짜), 메일 서비스(배송 알림 메일을 전한다)가 있다. 한 방향 화살표는 아홉 개다. 검은 실선 여섯: 고객에서 웹 앱으로 "책을 찾고 주문한다 [HTTPS] 확인: 로그인 세션", 책방 직원에서 웹 앱으로 "책 정보와 재고를 관리한다 [HTTPS] 확인: 로그인 세션", 웹 앱에서 데이터베이스로 "읽고 쓴다 [SQL]", 작업 프로세스에서 데이터베이스로 "outbox·처리 기록을 읽고 쓴다 [SQL]", 웹 앱에서 배송 시스템으로 "배송을 요청한다 [HTTPS, JSON] 확인: API 키", 웹 앱에서 결제 시스템으로 "결제를 요청한다 [HTTPS, JSON] 확인: API 키". 검은 점선 하나: 작업 프로세스에서 메시지 브로커로 "보내고 가져온다 [미정]". 빨간 실선 둘은 점검이 찾은 규칙 위반이다. 배송 시스템에서 웹 앱으로 올라가는 "배송 상태를 알려 준다 [HTTPS, JSON]"에는 "✕ 위반: 확인 없음"이, 작업 프로세스에서 메일 서비스로 내려가는 "배송 알림 메일을 보낸다 [SMTP] 확인: 메일 계정"에는 "✕ 위반: 암호화 없음"이 붙어 있다. 신뢰 경계를 넘는 선은 여섯(사람에게서 둘, 바깥 회사와 오가는 넷)이고, 나머지 셋은 책방 운영망 구역 안에 있다. 경계를 넘는 선에만 셋째 줄에 받는 쪽이 보낸 쪽을 확인하는 방법을 초록 글자로 적었다. 둘째 신뢰 경계의 왼쪽 가운데에도 "신뢰 경계"라고 적혀 있다. 맨 아래 범례는 사람, 앱 컨테이너, 데이터 저장소, 바깥 시스템, 시스템 경계(파란 점선), 동기 관계(검은 실선), 비동기 관계(검은 점선), 신뢰 경계(빨간 굵은 점선), 규칙 위반(빨간 실선과 ✕)을 풀이한다.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
+    </marker>
+    <marker id="warnhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#fc8181"/>
+    </marker>
+  </defs>
+  <rect width="940" height="820" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">신뢰 경계를 그은 컨테이너도: 책방 주문 서비스</text>
+    <text x="24" y="56" font-size="12" fill="#a0aec0">구역 셋(인터넷, 책방 운영망, 바깥 회사). 20-2절 점검 전의 모습이고, 빨간 실선 둘이 점검이 찾은 문제다.</text>
+
+    <circle cx="200" cy="92" r="16" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="110" y="108" width="180" height="68" rx="14" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="200" y="130" font-size="15" font-weight="700" text-anchor="middle">고객</text>
+    <text x="200" y="148" font-size="12" text-anchor="middle">[사람]</text>
+    <text x="200" y="166" font-size="12" text-anchor="middle">책을 찾고 사는 사람</text>
+
+    <circle cx="470" cy="92" r="16" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="380" y="108" width="180" height="68" rx="14" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="470" y="130" font-size="15" font-weight="700" text-anchor="middle">책방 직원</text>
+    <text x="470" y="148" font-size="12" text-anchor="middle">[사람]</text>
+    <text x="470" y="166" font-size="12" text-anchor="middle">책과 재고를 맡는 직원</text>
+
+    <path d="M24 196 H916" fill="none" stroke="#fc8181" stroke-width="2.6" stroke-dasharray="10 6"/>
+    <text x="916" y="189" font-size="12" font-weight="700" fill="#fc8181" text-anchor="end">신뢰 경계 ▲ 인터넷 구역</text>
+    <text x="916" y="212" font-size="12" font-weight="700" fill="#fc8181" text-anchor="end">▼ 책방 운영망 구역</text>
+
+    <rect x="30" y="262" width="810" height="323" rx="10" fill="none" stroke="#63b3ed" stroke-width="1.8" stroke-dasharray="8 5"/>
+    <text x="826" y="280" font-size="13" font-weight="700" text-anchor="end">책방 주문 서비스 [소프트웨어 시스템]</text>
+
+    <rect x="110" y="290" width="240" height="80" rx="10" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="230" y="315" font-size="15" font-weight="700" text-anchor="middle">웹 앱</text>
+    <text x="230" y="334" font-size="12" text-anchor="middle">[컨테이너: Python 웹 애플리케이션]</text>
+    <text x="230" y="353" font-size="11" text-anchor="middle">기능 여섯, 로그인 확인</text>
+
+    <rect x="540" y="290" width="270" height="80" rx="10" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="675" y="315" font-size="15" font-weight="700" text-anchor="middle">작업 프로세스</text>
+    <text x="675" y="334" font-size="12" text-anchor="middle">[컨테이너: Python 프로세스 셋]</text>
+    <text x="675" y="353" font-size="11" text-anchor="middle">메시지 릴레이, 알림·판매 집계 작업자</text>
+
+    <path d="M210 425 V495 A70 10 0 0 0 350 495 V425" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <ellipse cx="280" cy="425" rx="70" ry="10" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="280" y="458" font-size="14" font-weight="700" text-anchor="middle">데이터베이스</text>
+    <text x="280" y="477" font-size="11" text-anchor="middle">[컨테이너: 관계형 DB]</text>
+
+    <rect x="600" y="420" width="160" height="62" rx="10" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="680" y="446" font-size="14" font-weight="700" text-anchor="middle">메시지 브로커</text>
+    <text x="680" y="466" font-size="11" text-anchor="middle">[컨테이너: 메시지 브로커]</text>
+
+    <path d="M24 604 H916" fill="none" stroke="#fc8181" stroke-width="2.6" stroke-dasharray="10 6"/>
+    <text x="250" y="598" font-size="12" font-weight="700" fill="#fc8181">신뢰 경계</text>
+    <text x="916" y="598" font-size="12" font-weight="700" fill="#fc8181" text-anchor="end">▲ 책방 운영망 구역</text>
+    <text x="916" y="620" font-size="12" font-weight="700" fill="#fc8181" text-anchor="end">▼ 바깥 회사 구역</text>
+
+    <rect x="40" y="628" width="200" height="74" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="140" y="653" font-size="15" font-weight="700" text-anchor="middle">배송 시스템</text>
+    <text x="140" y="671" font-size="11" text-anchor="middle">[바깥 소프트웨어 시스템]</text>
+    <text x="140" y="689" font-size="11" text-anchor="middle">배송을 받고 상태를 알린다(가짜)</text>
+
+    <rect x="330" y="628" width="200" height="74" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="430" y="653" font-size="15" font-weight="700" text-anchor="middle">결제 시스템</text>
+    <text x="430" y="671" font-size="11" text-anchor="middle">[바깥 소프트웨어 시스템]</text>
+    <text x="430" y="689" font-size="11" text-anchor="middle">결제를 승인하는 척한다(가짜)</text>
+
+    <rect x="640" y="628" width="200" height="74" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="740" y="653" font-size="15" font-weight="700" text-anchor="middle">메일 서비스</text>
+    <text x="740" y="671" font-size="11" text-anchor="middle">[바깥 소프트웨어 시스템]</text>
+    <text x="740" y="689" font-size="11" text-anchor="middle">배송 알림 메일을 전한다</text>
+
+    <g fill="none" stroke="#e2e8f0" stroke-width="1.6" marker-end="url(#head)">
+      <path d="M200 176 V288"/>
+      <path d="M470 176 L336 288"/>
+      <path d="M280 370 V413"/>
+      <path d="M580 370 V460 H352"/>
+      <path d="M140 372 V626"/>
+      <path d="M340 372 L430 626"/>
+    </g>
+    <path d="M680 370 V418" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#head)"/>
+    <g fill="none" stroke="#fc8181" stroke-width="1.9" marker-end="url(#warnhead)">
+      <path d="M175 626 V372"/>
+      <path d="M790 370 V626"/>
+    </g>
+
+    <g font-size="12">
+      <text x="192" y="222" text-anchor="end">책을 찾고 주문한다</text>
+      <text x="192" y="237" text-anchor="end">[HTTPS]</text>
+      <text x="192" y="252" text-anchor="end" fill="#68d391">확인: 로그인 세션</text>
+      <text x="420" y="222">책 정보와 재고를 관리한다</text>
+      <text x="420" y="237">[HTTPS]</text>
+      <text x="420" y="252" fill="#68d391">확인: 로그인 세션</text>
+      <text x="272" y="391" font-size="11" text-anchor="end">읽고 쓴다</text>
+      <text x="272" y="405" font-size="11" text-anchor="end">[SQL]</text>
+      <text x="466" y="437" font-size="11" text-anchor="middle">outbox·처리 기록을</text>
+      <text x="466" y="451" font-size="11" text-anchor="middle">읽고 쓴다 [SQL]</text>
+      <text x="688" y="391" font-size="11">보내고 가져온다</text>
+      <text x="688" y="405" font-size="11">[미정]</text>
+      <text x="132" y="450" text-anchor="end">배송을 요청한다</text>
+      <text x="132" y="465" text-anchor="end">[HTTPS, JSON]</text>
+      <text x="132" y="480" text-anchor="end" fill="#68d391">확인: API 키</text>
+      <text x="186" y="530">배송 상태를 알려 준다</text>
+      <text x="186" y="545">[HTTPS, JSON]</text>
+      <text x="186" y="561" font-weight="700" fill="#fc8181">✕ 위반: 확인 없음</text>
+      <text x="420" y="545">결제를 요청한다</text>
+      <text x="420" y="560">[HTTPS, JSON]</text>
+      <text x="420" y="575" fill="#68d391">확인: API 키</text>
+      <text x="782" y="522" text-anchor="end">배송 알림 메일을 보낸다</text>
+      <text x="782" y="537" text-anchor="end">[SMTP] 확인: 메일 계정</text>
+      <text x="782" y="553" text-anchor="end" font-weight="700" fill="#fc8181">✕ 위반: 암호화 없음</text>
+    </g>
+
+    <rect x="24" y="716" width="892" height="92" rx="8" fill="#17181c" stroke="#a0aec0" stroke-width="1"/>
+    <text x="40" y="740" font-size="13" font-weight="700">범례</text>
+    <circle cx="100" cy="727" r="4.5" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.2"/>
+    <rect x="86" y="732" width="28" height="14" rx="5" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="120" y="743" font-size="12">사람</text>
+    <rect x="166" y="729" width="28" height="18" rx="5" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="200" y="743" font-size="12">앱 컨테이너</text>
+    <path d="M282 731 V745 A14 4 0 0 0 310 745 V731" fill="#17181c" stroke="#63b3ed" stroke-width="1.3"/>
+    <ellipse cx="296" cy="731" rx="14" ry="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.3"/>
+    <text x="316" y="743" font-size="12">데이터 저장소</text>
+    <rect x="412" y="729" width="28" height="18" rx="3" fill="#2d3748" stroke="#a0aec0" stroke-width="1.2"/>
+    <text x="446" y="743" font-size="12">바깥 시스템</text>
+    <rect x="534" y="729" width="28" height="18" rx="3" fill="none" stroke="#63b3ed" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="568" y="743" font-size="12">시스템 경계</text>
+    <path d="M86 768 H126" fill="none" stroke="#e2e8f0" stroke-width="1.6" marker-end="url(#head)"/>
+    <text x="134" y="772" font-size="12">동기 관계(실선)</text>
+    <path d="M236 768 H276" fill="none" stroke="#e2e8f0" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#head)"/>
+    <text x="284" y="772" font-size="12">비동기 관계(점선)</text>
+    <path d="M396 768 H436" fill="none" stroke="#fc8181" stroke-width="2.6" stroke-dasharray="10 6"/>
+    <text x="444" y="772" font-size="12">신뢰 경계(구역 사이)</text>
+    <path d="M580 768 H620" fill="none" stroke="#fc8181" stroke-width="1.9" marker-end="url(#warnhead)"/>
+    <text x="628" y="772" font-size="12">✕ 규칙 위반</text>
+    <text x="40" y="798" font-size="12" fill="#a0aec0">경계를 넘는 선에만 셋째 줄(초록)에 확인 방법을 적었다. 빨간 실선은 확인이나 암호화가 없는 선이다. 작업 프로세스는 세 프로세스를 묶었다.</text>
+  </g>
+</svg>

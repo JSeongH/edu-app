@@ -1,0 +1,414 @@
+- id: ch20-i01
+  rev: 1
+  placement: inline
+  section: 20-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 20-2절의 RELATIONS에서 한 곳만 바꾸고 check_boundaries를 다시 돌린다. 새 문제가 하나 더 나오는 변경은?
+  choices:
+  - 웹 앱 → 데이터베이스 선의 확인 방법을 빈 문자열로 지운다
+  - 작업 프로세스 → 메시지 브로커 선의 기술을 "AMQP"로 적는다
+  - 웹 앱 → 결제 시스템 선의 기술을 "HTTP, JSON"으로 바꾼다
+  - 배송 시스템 → 웹 앱 선에 확인 방법 "서명"을 적는다
+  answer: 2
+  explanation: |
+    check_boundaries는 구역이 다른 두 요소를 잇는 선만 본다. 웹 앱(책방 운영망)과 결제 시스템(바깥 회사)은 구역이 달라 이 선은 경계를 넘는다. 기술에 HTTPS나 TLS가 없어지면 "암호화 없음" 문제가 하나 더 나온다.
+    오답 해설: 웹 앱과 데이터베이스, 작업 프로세스와 메시지 브로커는 모두 책방 운영망 안이라 검사하지 않는다. 배송 시스템 선에 확인 방법을 적으면 문제가 하나 줄어든다.
+  source:
+    quote: 위협을 찾는 일은 경계를 넘는 선에서 시작한다.
+- id: ch20-i02
+  rev: 1
+  placement: inline
+  section: 20-2
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 배송 시스템이 웹 앱에 배송 상태를 알려 주는 선의 기술이 HTTPS이므로, 웹 앱은 그 알림을 보낸 쪽이 배송 회사인지 알 수 있다.
+  answer: false
+  explanation: |
+    HTTPS는 길 위의 엿보기와 중간 변조를 막는다. 그러나 누가 보냈는지는 받는 쪽이 따로 확인해야 한다. 그래서 20-2절 검사는 이 선에 "확인 없음" 문제를 냈고, 인터넷의 누구든 "발송됨"을 보낼 수 있다고 했다.
+  source:
+    quote: 암호화는 엿보기와 중간 변조를 막을 뿐, 보낸 쪽이 누구인지는 알려 주지 않는다.
+- id: ch20-i03
+  rev: 1
+  placement: inline
+  section: 20-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 20-3절 모형에서 운영망 안의 뚫린 프로세스가 입구를 거치지 않고 웹 앱에 주문 o2를 요청하며 머리로 X-User는 park, X-Role은 직원을 보냈다. X-Identity는 보내지 않았다. trusting_app과 verifying_app의 응답 코드를 차례로 적은 것은?
+  choices:
+  - 200, 401
+  - 403, 401
+  - 200, 200
+  - 401, 401
+  answer: 0
+  explanation: |
+    trusting_app은 머리의 사용자와 역할을 그대로 owner_rule에 넘긴다. 직원은 남의 주문도 볼 수 있으므로 200이다. verifying_app은 X-Identity가 없어 서명 확인에 실패하고 401을 돌려준다.
+    오답 해설: 403은 확인된 고객이 남의 주문을 볼 때의 응답이다. trusting_app은 직원이라는 주장을 믿었으므로 403이 아니다. verifying_app은 서명이 없는 요청을 받아들이지 않으므로 200이 아니다. trusting_app은 신원을 확인하지 않으므로 401을 내지 않는다.
+  source:
+    quote: 서명을 확인하는 웹 앱은 키가 없는 쪽이 만든 신원을 401로 거부했다.
+- id: ch20-i04
+  rev: 1
+  placement: inline
+  section: 20-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 20-3절의 두 규칙을 따를 때, "고객은 자기 주문만 볼 수 있다"는 인가 규칙을 둘 곳으로 가장 알맞은 것은?
+  choices:
+  - 입구(API 게이트웨이)의 경로 규칙
+  - 주문 표의 주인인 ordering 맥락
+  - 고객이 쓰는 브라우저 화면
+  - 부하 분산기의 설정
+  answer: 1
+  explanation: |
+    이 규칙은 주문의 주인이 누구인지 봐야 정할 수 있다. 주인은 ordering의 표에 있으므로 ordering이 요청마다 판단한다. 입구는 경로와 역할만 알고 o2의 주인을 모른다.
+    오답 해설: 입구의 경로 규칙은 "관리 경로는 직원만"처럼 데이터를 보지 않는 거친 규칙에 맞는다. 브라우저 화면의 검사는 손님이 고칠 수 있어 접근 제어가 아니다. 부하 분산기는 요청을 나눌 뿐 주문의 주인을 모른다.
+  source:
+    quote: 둘째, 경로와 역할만 보는 거친 인가는 입구에 모을 수 있지만, 데이터를 봐야 하는 인가는 그 데이터의 주인 맥락에 둔다.
+- id: ch20-i05
+  rev: 1
+  placement: inline
+  section: 20-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? (20-4절의 leaked와 같은 함수)
+  code: |
+    import re
+
+    SECRET_NAME = re.compile(r"KEY|PASSWORD|TOKEN|SECRET")
+
+    def leaked(repo):
+        return [(f, k) for f, conf in repo.items() for k, v in conf.items()
+                if SECRET_NAME.search(k) and not v.startswith("${secret:")]
+
+    repo = {"app.ini": {"MAIL_PASSWORD": "${secret:mail}", "SESSION_SECRET": "abc", "DEBUG": "0"},
+            "ci.yml": {"api_token": "t-123", "BROKER_URL": "amqp://user:pw@broker"}}
+    print(leaked(repo))
+  choices:
+  - "[('app.ini', 'SESSION_SECRET')]"
+  - "[('app.ini', 'SESSION_SECRET'), ('ci.yml', 'api_token')]"
+  - "[('app.ini', 'MAIL_PASSWORD'), ('app.ini', 'SESSION_SECRET')]"
+  - "[('app.ini', 'SESSION_SECRET'), ('ci.yml', 'api_token'), ('ci.yml', 'BROKER_URL')]"
+  answer: 0
+  explanation: |
+    SESSION_SECRET은 이름에 SECRET이 있고 값이 저장소를 가리키지 않아 나온다. MAIL_PASSWORD는 값이 ${secret:로 시작해 빠진다. api_token은 소문자라 대문자만 찾는 정규식에 걸리지 않고, BROKER_URL은 주소 안에 비밀번호가 있지만 이름에 표시가 없어 빠진다. 두 비밀값을 놓친 것이 이름으로 찾는 검사의 한계다.
+    오답 해설: api_token과 BROKER_URL이 나오려면 이름이 아니라 값을 보거나 대소문자를 가리지 않아야 한다. MAIL_PASSWORD는 저장소를 가리키므로 나오지 않는다.
+  source:
+    quote: 이름으로 찾는 검사는 이름을 잘못 붙인 비밀값을 놓친다.
+- id: ch20-i06
+  rev: 1
+  placement: inline
+  section: 20-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 입구가 k1로 신원에 서명하고 웹 앱이 k1로 확인하고 있다. 20-4절의 규칙대로 k2로 바꾸면서 손님이 로그아웃되거나 요청이 실패하지 않게 하는 순서는?
+  choices:
+  - 입구가 k2로 서명한다 → 웹 앱이 k1과 k2를 받게 한다 → 웹 앱에서 k1을 지운다
+  - 웹 앱이 k1과 k2를 받게 한다 → 입구가 k2로 서명한다 → k1로 낸 토큰의 수명이 지난 뒤 웹 앱에서 k1을 지운다
+  - 웹 앱이 k2만 받게 한다 → 입구가 k2로 서명한다
+  - 입구가 k2로 서명하는 것과 같은 때에 웹 앱에서 k1을 지운다
+  answer: 1
+  explanation: |
+    받는 쪽이 먼저 두 키를 받게 넓히면, 입구가 어느 키로 서명해도 통한다. 그다음 입구를 k2로 옮기고, k1로 낸 토큰이 모두 만료된 뒤에 k1을 지우면 아무도 거부되지 않는다.
+    오답 해설: 입구가 먼저 k2로 서명하면 웹 앱이 k2를 받기 전까지 새 토큰이 모두 거부된다. 웹 앱이 k2만 받게 먼저 바꾸면 20-4절의 "한 번에 바꾸기"처럼 모든 요청이 실패한다. 서명을 옮기는 순간 k1을 지우면 그 전에 k1로 낸 토큰을 가진 손님이 모두 거부된다.
+  source:
+    quote: 받는 쪽이 먼저 넓히고, 보내는 쪽이 옮기고, 마지막에 옛 것을 지운다.
+- id: ch20-i07
+  rev: 1
+  placement: inline
+  section: 20-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 20-5절에서 프로세스마다 DB 계정을 나눈 뒤에도 웹 앱은 표 7개에 쓸 수 있다. 그 까닭으로 가장 알맞은 것은?
+  choices:
+  - 웹 앱 인스턴스가 2대라서 계정도 둘로 나눠야 하기 때문이다
+  - 웹 앱은 다섯 맥락을 한 프로세스에 담은 배포 단위이고, DB 계정은 프로세스 단위로만 나뉘기 때문이다
+  - 비밀값 저장소가 아직 없어서 권한을 줄 수 없기 때문이다
+  - PostgreSQL의 GRANT가 표마다 권한을 주지 못하기 때문이다
+  answer: 1
+  explanation: |
+    catalog, cart, ordering, payment, inventory가 모두 웹 앱 프로세스 안에서 돈다. 그 프로세스는 계정 하나로 접속하므로 다섯 맥락이 쓰는 표에 모두 권한이 있어야 한다. 모듈 사이의 경계는 코드 검사로만 지킨다.
+    오답 해설: 인스턴스 2대는 같은 코드를 띄운 것이라 같은 권한이 필요하다. 비밀값 저장소는 비밀값을 어디에 두느냐의 문제이고 표 권한의 범위를 정하지 않는다. PostgreSQL의 GRANT는 표마다 SELECT, INSERT, UPDATE, DELETE 같은 권한을 준다.
+  source:
+    quote: 데이터베이스 계정은 프로세스 단위로만 나뉜다.
+- id: ch20-i08
+  rev: 1
+  placement: inline
+  section: 20-6
+  objective: 5
+  type: mcq
+  difficulty: 3
+  prompt: 감사 기록을 쓸 권한이 있는 사람이 기록 하나를 고친 뒤 사슬 전체를 다시 계산했다. 20-6절 모형에서 이 위조를 찾는 방법은?
+  choices:
+  - first_broken을 다시 돌려 끊긴 번호를 찾는다
+  - 다른 계정이 쓰는 다른 저장소에 적어 둔 마지막 해시와 비교한다
+  - 기록을 JSON처럼 구조 있는 형식으로 바꿔 다시 남긴다
+  - 사슬의 첫 해시 GENESIS를 다른 값으로 바꾼다
+  answer: 1
+  explanation: |
+    다시 계산한 사슬은 기록마다 앞 해시와 자기 해시가 맞으므로 first_broken이 None을 낸다. 마지막 해시만은 원본과 달라지므로, 기록을 쓰는 사람이 고칠 수 없는 곳에 따로 둔 값과 비교하면 드러난다.
+    오답 해설: first_broken은 다시 계산한 사슬에서 끊긴 곳을 찾지 못한다. 구조 있는 형식은 로그 삽입을 막는 방법이고 다시 계산한 사슬을 찾지 못한다. GENESIS를 바꾸면 원본 사슬까지 모두 끊긴 것으로 나온다.
+  source:
+    quote: 다른 계정이 쓰는 다른 저장소에 적어 둔 마지막 해시와 비교해야 드러난다.
+- id: ch20-i09
+  rev: 1
+  placement: inline
+  section: 20-7
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: 20-7절에서 구역을 요소마다 나누자 운영망 안의 세 선에서 새 문제 넷이 나왔다. 세 선 가운데 확인은 있지만 암호화가 없는 선은 몇 개인가? (숫자만)
+  answer:
+  - "2"
+  - "2개"
+  - "두 개"
+  - "둘"
+  explanation: |
+    웹 앱 → 데이터베이스와 작업 프로세스 → 데이터베이스는 DB 계정으로 확인하지만 SQL 통로가 암호화되지 않았다. 작업 프로세스 → 메시지 브로커는 확인도 암호화도 없어 문제가 둘 나왔다.
+  source:
+    quote: 데이터베이스 선은 20-5절의 계정으로 확인은 하지만 암호화가 없고, 브로커 선에는 둘 다 없다.
+- id: ch20-i10
+  rev: 1
+  placement: inline
+  section: 20-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: ADR-0018은 ADR-0008, ADR-0010, ADR-0011의 결정을 바꾸지 않는다. 4장과 이 과목의 규칙대로 기록을 다루는 방법은?
+  choices:
+  - 세 기록의 상태를 "대체 ADR-0018"로 바꾼다
+  - 세 기록의 상태는 그대로 두고, ADR-0018의 맥락 칸에 세 기록과의 관계를 적는다
+  - ADR-0018의 상태를 "대체"로 두고 세 기록의 번호를 적는다
+  - 세 기록을 지우고 ADR-0018에 그 내용을 옮겨 적는다
+  answer: 1
+  explanation: |
+    앞 기록의 결정을 바꾸지 않으면 대체가 아니다. 그 기록들은 채택 그대로 두고, 새 기록의 맥락 칸에 어느 기록과 어떤 관계인지 적는다. ADR-0018의 맥락 칸 마지막 줄이 그 예다.
+    오답 해설: 대체는 새 기록이 옛 결정을 바꿀 때만 쓴다. ADR-0018은 새로 채택한 결정이라 상태가 채택이다. 기록은 지우지 않는다(4장 4-7절).
+  source:
+    quote: 이 기록은 바깥 API 하나(ADR-0008), 아웃박스와 멱등 소비자(ADR-0010), 웹 앱 인스턴스 2대(ADR-0011)를 바꾸지 않으므로 아무것도 대체하지 않는다.
+- id: ch20-e01
+  rev: 1
+  placement: end
+  section: 20-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 가짜 결제 회사가 결제 결과를 웹 앱에 HTTPS로 알려 오는 선을 컨테이너도에 더하기로 했다. 20-2절 검사를 통과하려면 이 선에 더 적어야 하는 것은?
+  choices:
+  - 아무것도 없다. HTTPS이므로 검사를 통과한다
+  - 웹 앱이 결제 회사를 확인하는 방법(예를 들어 나눈 키의 서명)
+  - 결제 회사에 줄 데이터베이스 계정
+  - 아무것도 없다. 결제 회사는 책방 운영망 구역에 있어 검사하지 않는다
+  answer: 1
+  explanation: |
+    결제 시스템은 바깥 회사 구역, 웹 앱은 책방 운영망 구역이라 이 선은 경계를 넘는다. 기술이 HTTPS라 암호화 규칙은 지키지만, 확인 방법이 비어 있으면 "확인 없음" 문제가 나온다. 배송 상태 알림과 같은 경우다.
+    오답 해설: HTTPS만으로는 보낸 쪽을 알 수 없어 검사가 확인 방법을 따로 요구한다. 바깥 회사에 데이터베이스 계정을 주면 경계 너머에 표 권한이 생겨 거꾸로 위험하다. 결제 시스템의 구역은 바깥 회사다.
+  source:
+    quote: 통로가 HTTPS여도 막지 못한다.
+- id: ch20-e02
+  rev: 1
+  placement: end
+  section: 20-3
+  objective: 2
+  type: ox
+  difficulty: 2
+  prompt: 입구(API 게이트웨이)가 인증을 맡으면, 그 뒤의 서비스는 입구가 붙인 X-User 머리를 그대로 믿어도 안전하다.
+  answer: false
+  explanation: |
+    입구를 건너뛰어 서비스에 바로 닿는 요청은 X-User를 마음대로 붙일 수 있다. 20-3절의 trusting_app은 그런 요청에 남의 주문을 내줬다. 입구가 서명한 신원을 서비스가 확인해야 한다.
+  source:
+    quote: 첫째, 입구에서 인증했다면 신원은 서명한 값으로 넘기고 서비스가 확인한다.
+- id: ch20-e03
+  rev: 1
+  placement: end
+  section: 20-3
+  objective: 2
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    import hashlib
+    import hmac
+    import json
+
+    KEY = b"demo"
+
+    def sign(claims):
+        body = json.dumps(claims, sort_keys=True, ensure_ascii=False)
+        return body + "." + hmac.new(KEY, body.encode(), hashlib.sha256).hexdigest()
+
+    def verify(token):
+        body, _, mac = token.rpartition(".")
+        good = hmac.new(KEY, body.encode(), hashlib.sha256).hexdigest()
+        return json.loads(body) if hmac.compare_digest(mac, good) else None
+
+    token = sign({"role": "고객", "user": "kim"})
+    forged = token.replace("고객", "직원")
+    print(verify(token)["role"], verify(forged))
+  choices:
+  - "고객 None"
+  - "고객 {'role': '직원', 'user': 'kim'}"
+  - "직원 None"
+  - "None None"
+  answer: 0
+  explanation: |
+    원래 토큰은 본문과 서명이 맞아 역할 "고객"이 나온다. 위조한 토큰은 본문의 "고객"만 "직원"으로 바꿨고 서명은 그대로다. 바뀐 본문으로 다시 계산한 HMAC이 붙어 있는 서명과 달라 verify가 None을 돌려준다. 키가 없으면 맞는 서명을 만들 수 없다.
+    오답 해설: 본문을 바꾸고도 통과하려면 키로 서명을 다시 만들어야 한다. replace는 토큰 안의 "고객"만 바꾸므로 원래 토큰 token은 그대로다. 원래 토큰은 서명이 맞으므로 None이 아니다.
+  source:
+    quote: 서명을 확인하는 웹 앱은 키가 없는 쪽이 만든 신원을 401로 거부했다.
+- id: ch20-e04
+  rev: 1
+  placement: end
+  section: 20-4
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: 20-4절의 leaked 검사에서 deploy.env의 SHIP_API_KEY가 결과에 나오지 않은 까닭은?
+  choices:
+  - 이름에 KEY가 들어 있지 않아서
+  - 값이 비밀값 저장소의 이름을 가리키는 ${secret:…} 꼴이라서
+  - deploy.env 파일은 저장소에 올라가지 않아서
+  - 값이 비밀값이라기에는 짧아서
+  answer: 1
+  explanation: |
+    leaked는 이름에 KEY, PASSWORD, TOKEN, SECRET이 들어 있어도 값이 ${secret:로 시작하면 뺀다. SHIP_API_KEY의 값은 비밀값 자체가 아니라 비밀값 저장소의 항목 ship_api_key를 가리킨다.
+    오답 해설: SHIP_API_KEY에는 KEY가 들어 있다. REPO는 저장소에 올라갈 파일이라고 했고 deploy.env도 그 가운데 하나다. leaked는 값의 길이를 보지 않는다.
+  source:
+    quote: SHIP_API_KEY는 값 대신 저장소의 이름을 가리키므로 괜찮다.
+- id: ch20-e05
+  rev: 1
+  placement: end
+  section: 20-4
+  objective: 3
+  type: blank
+  difficulty: 2
+  prompt: 20-4절에서 키를 바꿀 때 옛 키를 지우는 축소 단계는 그 키로 낸 무엇의 수명이 지난 뒤에 하나? (한 낱말)
+  answer:
+  - "토큰"
+  - "token"
+  - "신원 토큰"
+  explanation: |
+    축소 뒤에는 옛 키로 서명한 토큰이 거부되어 그 토큰을 가진 손님이 다시 로그인해야 한다. 그래서 옛 키로 낸 토큰이 모두 만료된 뒤에 지운다.
+  source:
+    quote: 그래서 옛 키는 그 키로 낸 토큰의 수명이 지난 뒤에 지운다.
+- id: ch20-e06
+  rev: 1
+  placement: end
+  section: 20-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 20-5절 모형의 공유 계정에서 판매 집계 작업자가 뚫렸다. 이 작업자가 쓸 수 있는 표 가운데 판매 집계에 필요 없는 표는 몇 개인가?
+  choices:
+  - "0개"
+  - "2개"
+  - "8개"
+  - "10개"
+  answer: 2
+  explanation: |
+    공유 계정은 모든 프로세스가 표 10개에 쓸 수 있다. 판매 집계 작업자가 쓰는 표는 sales와 sales_processed 둘이므로 필요 없는 표는 10 − 2 = 8개다. 프로세스별 계정이면 0개다.
+    오답 해설: 0개는 프로세스별 계정의 값이다. 2개는 필요한 표의 수다. 10개는 쓸 수 있는 표 전체의 수다.
+  source:
+    quote: 공유 계정에서는 알림 작업자가 뚫리면 payments와 orders까지 10개 표를 모두 고치고, 결제 API 키도 읽는다.
+- id: ch20-e07
+  rev: 1
+  placement: end
+  section: 20-6
+  objective: 5
+  type: ox
+  difficulty: 1
+  prompt: 문제가 생긴 요청을 나중에 그대로 재현할 수 있도록, 감사 기록에는 요청의 세션 값과 액세스 토큰을 그대로 남기는 편이 낫다.
+  answer: false
+  explanation: |
+    세션 값과 액세스 토큰은 그것만으로 그 사용자 행세를 할 수 있는 비밀값이다. 기록을 읽는 사람에게 새면 위장에 쓰인다. 20-6절은 OWASP 로깅 치트 시트를 따라 이런 값을 지우거나 가리거나 해시한다고 했다.
+  source:
+    quote: 같은 문서는 세션 식별 값, 액세스 토큰, 인증 비밀번호, 암호 키와 주요 비밀값, 데이터베이스 연결 문자열을 그대로 남기지 말고 지우거나 가리거나 해시하라고 적는다.
+- id: ch20-e08
+  rev: 1
+  placement: end
+  section: 20-6
+  objective: 5
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드의 출력은? 둘째 기록(번호 1)을 고친 뒤 그 기록의 해시만 다시 계산했다.
+  code: |
+    import hashlib
+    import json
+
+    GENESIS = "0" * 64
+
+    def digest(rec):
+        return hashlib.sha256(json.dumps(rec, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+    def append(log, what):
+        rec = {"what": what, "prev": log[-1]["hash"] if log else GENESIS}
+        log.append(dict(rec, hash=digest(rec)))
+
+    def first_broken(log):
+        prev = GENESIS
+        for i, rec in enumerate(log):
+            body = {k: v for k, v in rec.items() if k != "hash"}
+            if rec["prev"] != prev or digest(body) != rec["hash"]:
+                return i
+            prev = rec["hash"]
+        return None
+
+    log = []
+    for what in ("가격 변경", "재고 변경", "역할 변경", "가격 변경"):
+        append(log, what)
+    log[1]["what"] = "로그인"
+    log[1]["hash"] = digest({k: v for k, v in log[1].items() if k != "hash"})
+    print(first_broken(log))
+  choices:
+  - "1"
+  - "2"
+  - "3"
+  - "None"
+  answer: 1
+  explanation: |
+    번호 1은 본문을 바꾼 뒤 자기 해시를 다시 계산했으므로 prev와 해시가 모두 맞는다. 번호 2의 prev에는 번호 1의 옛 해시가 남아 있어 새 해시와 다르다. 그래서 사슬은 번호 2에서 처음 끊긴다.
+    오답 해설: 번호 1은 스스로는 맞아 보인다. 번호 3까지 가지 않고 번호 2에서 멈춘다. None이 되려면 번호 2와 3의 prev와 해시도 모두 다시 계산해야 한다.
+  source:
+    quote: 기록 하나를 고치자 그 기록(번호 2)에서 사슬이 끊겼다.
+- id: ch20-e09
+  rev: 1
+  placement: end
+  section: 20-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 20-7절이 책방 구조에서 본 제로 트러스트의 뜻으로 가장 알맞은 것은?
+  choices:
+  - 한 번 설치하면 모든 선을 지켜 주는 보안 제품
+  - 구역 안의 선도 경계를 넘는 선처럼 확인과 암호화를 검사한다는 결정
+  - 망 분리를 없애고 모든 서비스를 인터넷에 여는 것
+  - 바깥 회사와 오가는 선만 검사하고 운영망 안은 믿는 것
+  answer: 1
+  explanation: |
+    20-7절은 20-2절 검사를 그대로 두고 구역을 요소마다 따로 줬다. 그러자 운영망 안의 선도 검사 대상이 되어 새 문제 넷이 나왔다. 제로 트러스트는 그 선마다 확인과 암호화를 더해 가는 결정이다.
+    오답 해설: 20-7절은 제로 트러스트가 한 번에 켜는 제품이 아니라고 했다. 망의 위치로 믿지 않는다는 것이지 망 분리를 없애거나 서비스를 여는 것이 아니다. 바깥 회사와 오가는 선만 검사하는 것은 20-2절의 지금 구조다.
+  source:
+    quote: 제로 트러스트는 구역 안의 선도 경계를 넘는 선처럼 검사한다는 결정이다.
+- id: ch20-e10
+  rev: 1
+  placement: end
+  section: 20-6
+  objective: 5
+  type: blank
+  difficulty: 2
+  prompt: 20-2절 STRIDE 표에서 경계를 넘는 선마다 "누가 무엇을 했는지 남는가"를 묻는 범주이고, 20-6절의 감사 기록이 답하는 범주의 한글 이름은? (두 글자)
+  answer:
+  - "부인"
+  - "부인(R)"
+  - "R"
+  - "Repudiation"
+  explanation: |
+    부인(Repudiation)은 한 일을 하지 않았다고 잡아떼는 위협이다. 누가 무엇을 했는지 남기는 감사 기록이 그 대책이고, 20-6절에서 다룬다.
+  source:
+    quote: STRIDE의 부인(R)에 답하는 것이 **감사 기록**(audit log)이다.

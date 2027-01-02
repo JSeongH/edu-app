@@ -701,3 +701,282 @@
 - term: 한 요청만 갱신
   english: single flight
   defined_in: ch14
+- term: 마이크로서비스
+  english: microservices
+  defined_in: ch15
+- term: 분산 모놀리스
+  english: distributed monolith
+  defined_in: ch15
+- term: 분산 트랜잭션
+  english: distributed transaction
+  defined_in: ch15
+- term: 2단계 커밋
+  english: two-phase commit, 2PC
+  defined_in: ch15
+- term: 지휘자
+  english: coordinator
+  defined_in: ch15
+- term: 사가
+  english: saga
+  defined_in: ch15
+- term: 보상 트랜잭션
+  english: compensating transaction
+  defined_in: ch15
+- term: 오케스트레이션
+  english: orchestration
+  defined_in: ch15
+- term: 코레오그래피
+  english: choreography
+  defined_in: ch15
+- term: API 게이트웨이
+  english: API gateway
+  defined_in: ch15
+- term: 명령 쪽 복제본
+  english: command-side replica
+  defined_in: ch15
+- term: 동적 그림
+  english: dynamic diagram
+  defined_in: ch15
+- term: 시간 제한 예산
+  english: timeout budget
+  defined_in: ch16
+- term: 마감 시각
+  english: deadline
+  defined_in: ch16
+- term: 마감 전파
+  english: deadline propagation
+  defined_in: ch16
+- term: 재시도
+  english: retry
+  defined_in: ch16
+- term: 일시적 실패
+  english: transient failure
+  defined_in: ch16
+- term: 지수 백오프
+  english: exponential backoff
+  defined_in: ch16
+- term: 지터
+  english: jitter
+  defined_in: ch16
+- term: 재시도 폭증
+  english: retry storm
+  defined_in: ch16
+- term: 재시도 예산
+  english: retry budget
+  defined_in: ch16
+- term: 멱등 키
+  english: idempotency key
+  defined_in: ch16
+- term: 작업자
+  english: worker
+  defined_in: ch17
+- term: 연쇄 장애
+  english: cascading failure
+  defined_in: ch17
+- term: 격벽
+  english: bulkhead
+  defined_in: ch17
+- term: 회로 차단기
+  english: circuit breaker
+  defined_in: ch17
+- term: 빠른 실패
+  english: fail fast
+  defined_in: ch17
+- term: 닫힘
+  english: closed
+  defined_in: ch17
+- term: 열림
+  english: open
+  defined_in: ch17
+- term: 반열림
+  english: half-open
+  defined_in: ch17
+- term: 부하 차단
+  english: load shedding
+  defined_in: ch17
+- term: 우아한 저하
+  english: graceful degradation
+  defined_in: ch17
+- term: 실패 시 대안
+  english: fallback
+  defined_in: ch17
+- term: 중복 구성
+  english: redundancy
+  defined_in: ch17
+- term: 장애 조치
+  english: failover
+  defined_in: ch17
+- term: 단일 장애 지점
+  english: single point of failure
+  defined_in: ch17
+- term: 상태 확인
+  english: health check
+  defined_in: ch17
+- term: 관측 가능성
+  english: observability
+  defined_in: ch18
+- term: 텔레메트리
+  english: telemetry
+  defined_in: ch18
+- term: 계측
+  english: instrumentation
+  defined_in: ch18
+- term: 로그
+  english: log
+  defined_in: ch18
+- term: 메트릭
+  english: metric
+  defined_in: ch18
+- term: 추적
+  english: trace
+  defined_in: ch18
+- term: 상관 ID
+  english: correlation ID
+  defined_in: ch18
+- term: 스팬
+  english: span
+  defined_in: ch18
+- term: 루트 스팬
+  english: root span
+  defined_in: ch18
+- term: 분산 추적
+  english: distributed tracing
+  defined_in: ch18
+- term: 서비스 수준 지표
+  english: service level indicator
+  defined_in: ch18
+- term: 서비스 수준 목표
+  english: service level objective
+  defined_in: ch18
+- term: 서비스 수준 협약
+  english: service level agreement
+  defined_in: ch18
+- term: 오류 예산
+  english: error budget
+  defined_in: ch18
+- term: 오류 예산 정책
+  english: error budget policy
+  defined_in: ch18
+- term: 소진 속도
+  english: burn rate
+  defined_in: ch18
+- term: 경보
+  english: alert
+  defined_in: ch18
+- term: 티켓
+  english: ticket
+  defined_in: ch18
+- term: 긴급 경보
+  english: page
+  defined_in: ch18
+- term: 증상
+  english: symptom
+  defined_in: ch18
+- term: 증상 중심 경보
+  english: symptom-based alert
+  defined_in: ch18
+- term: 배포
+  english: deployment
+  defined_in: ch19
+- term: 출시
+  english: release
+  defined_in: ch19
+- term: 되돌리기
+  english: rollback
+  defined_in: ch19
+- term: 순차 배포
+  english: rolling deployment
+  defined_in: ch19
+- term: 블루그린 배포
+  english: blue-green deployment
+  defined_in: ch19
+- term: 카나리 배포
+  english: canary deployment
+  defined_in: ch19
+- term: 대조군
+  english: control
+  defined_in: ch19
+- term: 기능 플래그
+  english: feature flag
+  defined_in: ch19
+- term: 병행 변경
+  english: parallel change
+  defined_in: ch19
+- term: 확장-축소
+  english: expand and contract
+  defined_in: ch19
+- term: 채워 넣기
+  english: backfill
+  defined_in: ch19
+- term: 재해 복구
+  english: disaster recovery
+  defined_in: ch19
+- term: 복구 시점 목표
+  english: recovery point objective, RPO
+  defined_in: ch19
+- term: 복구 시간 목표
+  english: recovery time objective, RTO
+  defined_in: ch19
+- term: 복원 시험
+  english: restore test
+  defined_in: ch19
+- term: 데이터베이스 변경 나누기
+  english: splitting database changes
+  defined_in: ch19
+- term: 신뢰 구역
+  english: trust zone
+  defined_in: ch20
+- term: 신뢰 경계
+  english: trust boundary
+  defined_in: ch20
+- term: 비밀값 저장소
+  english: secret store
+  defined_in: ch20
+- term: 서비스 계정
+  english: service account
+  defined_in: ch20
+- term: 감사 기록
+  english: audit log
+  defined_in: ch20
+- term: 제로 트러스트
+  english: zero trust
+  defined_in: ch20
+- term: 평가와 진화
+  english: evaluation and evolution
+  defined_in: ch21
+- term: 아키텍처 평가
+  english: architecture evaluation
+  defined_in: ch21
+- term: ATAM
+  english: Architecture Tradeoff Analysis Method
+  defined_in: ch21
+- term: 민감점
+  english: sensitivity point
+  defined_in: ch21
+- term: 트레이드오프점
+  english: tradeoff point
+  defined_in: ch21
+- term: 비위험
+  english: non-risk
+  defined_in: ch21
+- term: 위험 주제
+  english: risk theme
+  defined_in: ch21
+- term: 적합도 함수
+  english: fitness function
+  defined_in: ch21
+- term: 진화적 아키텍처
+  english: evolutionary architecture
+  defined_in: ch21
+- term: 기술 부채
+  english: technical debt
+  defined_in: ch21
+- term: 알려진 위반 목록
+  english: known violations list
+  defined_in: ch21
+- term: 스트랭글러 피그 애플리케이션
+  english: strangler fig application
+  defined_in: ch21
+- term: 파사드
+  english: facade
+  defined_in: ch21
