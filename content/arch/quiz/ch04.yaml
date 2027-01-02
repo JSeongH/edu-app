@@ -1,0 +1,383 @@
+- id: ch04-i01
+  rev: 1
+  placement: inline
+  section: 4-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 기획자와 상담 직원처럼 기술자가 아닌 사람도 함께 보며 "책방 서비스가 누구와 무엇을 주고받나"를 확인하려 한다. 공식 사이트의 안내로 가장 알맞은 그림은?
+  choices:
+  - 컨테이너도
+  - 시스템 맥락도
+  - 컴포넌트도
+  - 코드 그림
+  answer: 1
+  explanation: '시스템 맥락도는 시스템 하나와 직접 이어진 사람·바깥 시스템을 보이고, 독자가 기술자와 비기술자 모두다. 질문이 "누구와 무엇을 주고받나"이므로 범위도 맞다.
+
+    오답 해설: 컨테이너도의 독자는 팀 안팎의 기술자이고 실행 단위와 기술을 보인다. 컴포넌트도는 컨테이너 하나 안을 아키텍트와 개발자에게 보인다. 코드 그림은 컴포넌트 하나 안의 클래스·함수 수준이다.
+
+    '
+  source:
+    quote: 기술자와 비기술자 모두
+- id: ch04-i02
+  rev: 1
+  placement: inline
+  section: 4-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: 'rels = [("고객", "서비스"), ("직원", "서비스"), ("서비스", "결제"), ("서비스", "배송"), ("배송", "서비스")]
+
+    print(sum(1 for s, t in rels if t == "서비스"), sum(1 for s, t in rels if s == "서비스"))
+
+    '
+  choices:
+  - 2 3
+  - 3 2
+  - 5 5
+  - 4 2
+  answer: 1
+  explanation: '첫 수는 서비스로 들어오는 선(고객, 직원, 배송)이라 3이고, 둘째 수는 서비스에서 나가는 선(결제, 배송)이라 2다. 배송은 요청과 알림이 방향이 다른 두 선이라 양쪽에 한 번씩 세어진다.
+
+    오답 해설: "2 3"은 들어오는 선과 나가는 선을 바꿔 셌다. "5 5"는 방향을 보지 않고 서비스가 끼인 선을 모두 셌다. "4 2"는 배송 시스템과 주고받는 선 가운데 하나를 두 번 셌다.
+
+    '
+  source:
+    quote: 배송 시스템은 나가는 쪽과 들어오는 쪽에 모두 있다.
+- id: ch04-i03
+  rev: 1
+  placement: inline
+  section: 4-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 첫 판 책방 서비스는 웹 앱을 한 번에 배포하고, 관계형 데이터베이스를 따로 실행한다. 운영 환경에서는 웹 앱을 Docker 컨테이너 세 개로 띄운다. 컨테이너도에 그릴 C4 컨테이너는 몇 개인가?
+  choices:
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  answer: 1
+  explanation: 'C4 컨테이너는 시스템이 동작하려면 실행되어 있어야 하는 앱이나 데이터 저장소다. 웹 앱 하나와 데이터베이스 하나로 둘이다. 웹 앱을 몇 개 띄우는지는 배포 그림의 몫이다.
+
+    오답 해설: 1은 배포 단위만 세어 따로 실행되는 데이터베이스를 뺐다. 3은 Docker 컨테이너 수를 센 것이다. 4는 Docker 컨테이너 셋에 데이터베이스를 더했다.
+
+    '
+  source:
+    quote: 그래서 웹 앱을 Docker 컨테이너 세 개로 띄워도 컨테이너도에는 웹 앱 상자 하나만 있다.
+- id: ch04-i04
+  rev: 1
+  placement: inline
+  section: 4-4
+  objective: 2
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드는 컨테이너도의 관계를 한 수준 줄인다. 출력은?
+  code: "PARENT = {\"웹 앱\": \"책방\", \"DB\": \"책방\", \"작업기\": \"책방\"}\nrels = [(\"고객\", \"웹 앱\"), (\"웹 앱\", \"DB\"), (\"작업기\", \"DB\"), (\"웹 앱\", \"결제\"), (\"작업기\", \"결제\")]\npairs = []\nfor s, t in rels:\n    s, t = PARENT.get(s, s), PARENT.get(t, t)\n    if s != t and (s, t) not in pairs:\n        pairs.append((s, t))\nprint(len(pairs))\n"
+  choices:
+  - '5'
+  - '3'
+  - '2'
+  - '4'
+  answer: 2
+  explanation: '접으면 고객 → 책방, 책방 → 책방(두 번), 책방 → 결제(두 번)가 된다. 양 끝이 같은 둘은 빠지고, 책방 → 결제는 한 번만 남아 2다.
+
+    오답 해설: 5는 관계를 그대로 셌다. 4는 웹 앱 → DB만 시스템 안의 선으로 보고 작업기 → DB를 놓쳤다. 3은 중복만 없애고 시스템 안의 선(책방 → 책방)을 남겼거나, 시스템 안의 선만 빼고 책방 → 결제의 중복을 남긴 경우다.
+
+    '
+  source:
+    quote: 여섯 관계 가운데 웹 앱 → 데이터베이스는 접으면 양 끝이 같은 상자가 되어 사라진다.
+- id: ch04-i05
+  rev: 1
+  placement: inline
+  section: 4-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 책방 서비스 컨테이너도 초안에 아래 네 가지가 있다. 이 장의 기준으로 컨테이너도에서 빼서 다른 그림으로 옮길 것은?
+  choices:
+  - 웹 앱 → 데이터베이스 선의 [SQL]
+  - 운영 환경의 웹 앱 서버 수와 부하 분산기
+  - '데이터베이스 상자의 [컨테이너: 관계형 DB]'
+  - 그림 아래의 범례
+  answer: 1
+  explanation: '서버 수와 부하 분산기는 환경마다 달라지는 배포 측면이라 환경별 배포 그림에 둔다.
+
+    오답 해설: 컨테이너에 닿는 선의 기술([SQL])과 컨테이너의 기술은 컨테이너도에 적는 것이다. 범례는 모든 그림에 둔다.
+
+    '
+  source:
+    quote: 환경마다 달라지는 배포 측면이다
+- id: ch04-i06
+  rev: 1
+  placement: inline
+  section: 4-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 다음 가운데 Michael Nygard 원글의 ADR 양식에는 없고 이 과목이 더한 항목은?
+  choices:
+  - 맥락
+  - 결과
+  - 검토한 대안
+  - 상태
+  answer: 2
+  explanation: '원글의 항목은 제목, 맥락, 결정, 상태, 결과 다섯이다. 검토한 대안은 이 과목이 더한 항목이다.
+
+    오답 해설: 맥락, 결과, 상태는 모두 원글에 있는 항목이다. 이 과목은 상태의 자리만 제목 바로 아래로 옮겼다.
+
+    '
+  source:
+    quote: 원글의 양식에는 이 항목이 없다.
+- id: ch04-i07
+  rev: 1
+  placement: inline
+  section: 4-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 채택된 ADR-0902 "장바구니를 웹 앱 메모리에 둔다"를, 서버를 다시 띄우면 장바구니가 사라지는 문제로 바꾸기로 했다. 이 과목의 방식으로 알맞은 것은?
+  choices:
+  - ADR-0902의 결정 문단을 "데이터베이스에 둔다"로 고쳐 쓴다
+  - ADR-0902를 지우고 같은 번호로 새 기록을 쓴다
+  - '새 기록 ADR-0903을 쓰고, ADR-0902의 상태를 "대체: ADR-0903"으로 바꾼다'
+  - ADR-0902의 상태만 "폐기"로 바꾸고 새 기록은 쓰지 않는다
+  answer: 2
+  explanation: '결정이 바뀌면 옛 기록을 남기고 대체로 표시한다. 옛 기록의 상태에 새 번호를 적어 지금 유효한 결정으로 가는 길을 남긴다.
+
+    오답 해설: 고쳐 쓰거나 지우면 예전 결정과 바꾼 이유가 사라지고, 번호를 다시 쓰면 안 된다. 폐기는 대신할 결정이 없을 때 쓰는 값인데 여기서는 새 결정이 있다.
+
+    '
+  source:
+    quote: '옛 기록의 상태에 "대체: ADR-0903"처럼 새 번호를 적고, 새 기록의 맥락에 무엇을 왜 대체하는지 적는다.'
+- id: ch04-i08
+  rev: 1
+  placement: inline
+  section: 4-8
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: ADR-0001의 결과 항목에 "다시 볼 신호"를 적어 둔 까닭으로 본문과 맞는 것은?
+  choices:
+  - 이 결정을 언제 대체할지 미리 정해 두려고
+  - check_adr가 이 줄이 없으면 문제로 보고하므로
+  - Nygard 원글의 필수 항목이어서
+  - 좋아지는 것을 더 강조하려고
+  answer: 0
+  explanation: '다시 볼 신호는 결정을 다시 따질 조건을 미리 적어, 그 조건이 오면 기록을 대체할지 판단하게 한다.
+
+    오답 해설: check_adr는 항목이 비었는지만 보고 결과 안의 줄은 따지지 않는다. 원글의 항목은 제목, 맥락, 결정, 상태, 결과이고 "다시 볼 신호"라는 항목은 없다. 다시 볼 신호는 좋은 점이 아니라 결정이 흔들릴 조건이다.
+
+    '
+  source:
+    quote: '"다시 볼 신호"는 이 결정을 언제 대체할지 미리 정해 둔다.'
+- id: ch04-e01
+  rev: 1
+  placement: end
+  section: 4-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: C4 모델을 쓰려면 시스템 맥락도, 컨테이너도, 컴포넌트도, 코드 그림을 모두 그려야 한다.
+  answer: false
+  explanation: '거짓이다. 공식 사이트는 네 수준을 다 그릴 필요가 없고, 대부분의 팀에는 맥락도와 컨테이너도면 충분하다고 적는다.
+
+    오답 해설: 참을 고르면 네 수준을 빠짐없이 갖춰야 하는 형식으로 본 것이다. 컴포넌트도는 도움이 될 때만, 코드 그림은 필요할 때 도구로 만든다.
+
+    '
+  source:
+    quote: 공식 사이트는 네 수준을 다 그릴 필요는 없고, 대부분의 팀에는 맥락도와 컨테이너도면 충분하다고 적는다.
+- id: ch04-e02
+  rev: 1
+  placement: end
+  section: 4-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 책방 서비스의 컴포넌트도를 그린다. 이 그림의 범위는?
+  choices:
+  - 책방 주문 서비스 전체
+  - 웹 앱 컨테이너 하나
+  - 주문 컴포넌트 하나
+  - 책방 서비스와 바깥 시스템 전부
+  answer: 1
+  explanation: '컴포넌트도는 앞 수준(컨테이너도)의 상자 하나, 곧 컨테이너 하나를 열어 그 안의 컴포넌트를 보인다.
+
+    오답 해설: 책방 주문 서비스 전체는 맥락도와 컨테이너도의 범위다. 주문 컴포넌트 하나는 코드 그림의 범위다. 바깥 시스템까지 모두 보이는 그림은 어느 수준의 범위도 아니다.
+
+    '
+  source:
+    quote: 한 수준 내려갈 때마다 앞 수준의 상자 하나를 골라 그 안을 연다.
+- id: ch04-e03
+  rev: 1
+  placement: end
+  section: 4-4
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: C4 모델에서 웹 앱이나 데이터베이스처럼, 시스템 전체가 동작하려면 실행되어 있어야 하는 앱이나 데이터 저장소를 가리키는 수준의 이름을 한글로 쓴다.
+  answer:
+  - 컨테이너
+  - container
+  - C4 컨테이너
+  explanation: 'C4의 컨테이너는 실행되는 코드나 저장되는 데이터를 둘러싼 실행 경계다. 이름은 Docker 컨테이너와 같지만 뜻이 다르다.
+
+    '
+  source:
+    quote: 공식 사이트는 컨테이너를 앱 하나 또는 데이터 저장소 하나로 보고, 실행되는 코드나 저장되는 데이터를 둘러싼 실행 경계라고 설명한다.
+- id: ch04-e04
+  rev: 1
+  placement: end
+  section: 4-4
+  objective: 3
+  type: ox
+  difficulty: 2
+  prompt: 브라우저에서 도는 JavaScript 앱은 Docker로 띄우지 않으므로 C4 컨테이너가 아니다.
+  answer: false
+  explanation: '거짓이다. C4 컨테이너는 Docker와 상관없이, 시스템이 동작하려면 실행되어 있어야 하는 앱이나 데이터 저장소다. 브라우저에서 도는 앱도 그 예다.
+
+    오답 해설: 참을 고르면 C4 컨테이너를 Docker 컨테이너와 같은 것으로 본 것이다.
+
+    '
+  source:
+    quote: 브라우저에서 도는 앱은 Docker와 상관이 없어도 C4 컨테이너다.
+- id: ch04-e05
+  rev: 1
+  placement: end
+  section: 4-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 책방 서비스는 배송 시스템에 배송을 요청하고, 배송 시스템은 배송 상태를 책방 서비스에 알려 온다. 이 과목의 표기로 맞게 그린 것은?
+  choices:
+  - 양쪽 화살촉 선 하나에 "배송을 주고받는다"
+  - '한 방향 선 둘: 서비스 → 배송 시스템 "배송을 요청한다", 배송 시스템 → 서비스 "배송 상태를 알려 준다"'
+  - '한 방향 선 하나: 서비스 → 배송 시스템 "사용한다"'
+  - 선 없이 두 상자를 나란히 붙여 그린다
+  answer: 1
+  explanation: '선 하나는 한 방향 관계 하나를 나타내고, 선마다 방향과 의도에 맞는 이름을 단다. 흐름이 둘이므로 선도 둘이다.
+
+    오답 해설: 양쪽 화살촉은 두 흐름을 하나로 뭉갠다. "사용한다"는 뜻이 흐린 이름이고 알림 흐름이 빠졌다. 선이 없으면 관계가 그림에 나타나지 않는다.
+
+    '
+  source:
+    quote: 그래서 이 과목의 선은 모두 한 방향이다.
+- id: ch04-e06
+  rev: 1
+  placement: end
+  section: 4-6
+  objective: 5
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드는 ADR 글에서 비었거나 없는 항목을 찾는다. 출력은?
+  code: "REQUIRED = [\"상태\", \"맥락\", \"결정\", \"검토한 대안\", \"결과\"]\ntext = \"# ADR-0007: 예\\n## 상태\\n채택\\n## 맥락\\n가\\n## 결정\\n나\\n## 결과\\n\"\nsections, cur = {}, None\nfor line in text.splitlines():\n    if line.startswith(\"## \"):\n        cur = line[3:]\n        sections[cur] = \"\"\n    elif cur and line:\n        sections[cur] += line\nprint([n for n in REQUIRED if not sections.get(n)])\n"
+  choices:
+  - '[''검토한 대안'']'
+  - '[''검토한 대안'', ''결과'']'
+  - '[''결과'']'
+  - '[]'
+  answer: 1
+  explanation: '검토한 대안은 항목 줄이 아예 없어 sections에 없고, 결과는 항목 줄만 있고 내용이 빈 문자열이다. 둘 다 not이 참이라 REQUIRED 순서대로 두 항목이 나온다.
+
+    오답 해설: "[''검토한 대안'']"은 제목만 있는 결과를 채워진 것으로 보았다. "[''결과'']"는 없는 항목을 건너뛰었다. "[]"는 두 문제를 모두 놓쳤다.
+
+    '
+  source:
+    quote: 네 가지다. 제목에 번호가 없고, 검토한 대안 항목은 아예 없으며, 결과는 제목만 있고 비었다.
+- id: ch04-e07
+  rev: 1
+  placement: end
+  section: 4-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: C4 모델은 사람을 노란 상자로, 데이터 저장소를 원통으로 그리도록 정해 두었다.
+  answer: false
+  explanation: '거짓이다. C4 모델은 모양과 색을 정하지 않고, 범례로 풀이하고 일관되게 쓰라고만 권한다. 노란 사람 상자와 원통은 이 과목이 고른 표기다.
+
+    오답 해설: 참을 고르면 이 과목의 표기 규칙을 C4 모델 자체의 규칙으로 본 것이다.
+
+    '
+  source:
+    quote: 표의 모양과 색은 이 과목이 고른 것이지 C4가 정한 것이 아니다.
+- id: ch04-e08
+  rev: 1
+  placement: end
+  section: 4-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 다음 가운데 ADR로 기록할 만한 결정은?
+  choices:
+  - 주문 데이터를 어느 저장소에 둘지
+  - 함수 안의 반복문을 for로 쓸지 while로 쓸지
+  - 같은 라이브러리의 작은 버전을 올릴지
+  - 장바구니 변수 이름을 cart로 할지 basket으로 할지
+  answer: 0
+  explanation: '주문 데이터의 저장소는 구조와 의존성에 영향을 주고 바꾸기 비싼 결정이다.
+
+    오답 해설: 반복문 모양, 작은 버전 올리기, 변수 이름은 되돌리기 쉽고 한곳에서 끝나는 선택이라 기록하지 않는다.
+
+    '
+  source:
+    quote: 원글은 "아키텍처상 중요한" 결정만 기록하자고 하고, 그 범위를 구조, 비기능 특성, 의존성, 인터페이스, 구성 기법에 영향을 주는 결정으로 든다.
+- id: ch04-e09
+  rev: 1
+  placement: end
+  section: 4-7
+  objective: 6
+  type: blank
+  difficulty: 1
+  prompt: 새 기록이 옛 결정을 바꾸었을 때, 지우지 않고 남긴 옛 기록에 붙이는 상태 값을 한글 한 낱말로 쓴다.
+  answer:
+  - 대체
+  - superseded
+  - 대체됨
+  explanation: '결정을 뒤집으면 옛 기록을 남기고 대체로 표시한다. 이 과목은 "대체: ADR-0903"처럼 새 번호도 함께 적는다.
+
+    '
+  source:
+    quote: 원글은 결정을 뒤집을 때 옛 기록을 남기고 대체로 표시하자고 한다.
+- id: ch04-e10
+  rev: 1
+  placement: end
+  section: 4-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: Michael Nygard 원글에 있는 ADR 항목과 그 순서로 맞는 것은?
+  choices:
+  - 제목, 맥락, 결정, 상태, 결과
+  - 제목, 상태, 맥락, 결정, 검토한 대안, 결과
+  - 제목, 상태, 맥락, 결정, 결과
+  - 제목, 결정, 맥락, 결과, 상태
+  answer: 0
+  explanation: '원글은 제목, 맥락, 결정, 상태, 결과 다섯 항목을 이 순서로 든다.
+
+    오답 해설: "제목, 상태, 맥락, 결정, 검토한 대안, 결과"는 이 과목의 양식이다. "제목, 상태, 맥락, 결정, 결과"는 이 과목처럼 상태만 앞으로 옮긴 순서다. 마지막 보기는 결정과 맥락, 결과와 상태의 순서가 뒤바뀌었다.
+
+    '
+  source:
+    quote: 원글의 항목은 다섯이고 원글의 순서는 제목, 맥락, 결정, 상태, 결과다.
+- id: ch04-e11
+  rev: 1
+  placement: end
+  section: 4-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 책방 서비스 시스템 맥락도 초안에 아래 네 가지가 있다. 맥락도에서 빼서 컨테이너도로 옮길 것은?
+  choices:
+  - 고객 → 책방 주문 서비스 선의 [HTTPS]
+  - 결제 시스템(가짜) 상자
+  - 그림 아래의 범례
+  - 그림의 제목
+  answer: 0
+  explanation: '맥락도는 멀리서 본 그림이라 사람과 시스템에 집중하고, 기술과 프로토콜은 컨테이너도에 적는다.
+
+    오답 해설: 결제 시스템은 서비스와 직접 이어진 바깥 시스템이라 맥락도에 있어야 한다. 범례와 제목은 모든 그림에 둔다.
+
+    '
+  source:
+    quote: 맥락도는 멀리서 본 그림이라 사람과 시스템에 집중한다

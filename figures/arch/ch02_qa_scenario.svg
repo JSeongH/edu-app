@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" role="img" aria-labelledby="title desc">
+  <title id="title">품질 속성 시나리오의 여섯 칸</title>
+  <desc id="desc">책방 검색 요구를 여섯 칸으로 나눈 그림이다. 왼쪽에서 오른쪽으로 다섯 상자가 화살표로 이어진다. 첫째 상자는 자극원으로 "책을 찾는 사용자"이고 질문은 "누가?"다. 둘째 상자는 자극으로 "검색 요청"이고 질문은 "무엇이 왔나?"다. 셋째는 노란 점선 상자인 환경으로 "저녁 피크 1시간"이라고 적혀 있고 질문은 "어떤 상황에서?"다. 환경 상자 안에 흰 상자인 대상 "검색 기능"이 있고 질문은 "어디에?"다. 넷째 상자는 응답으로 "책 목록을 돌려준다"이고 질문은 "무엇을 하나?"다. 다섯째 빨간 테두리 상자는 응답 측정으로 "p95 300ms 이하(피크 1시간 동안)"이고 질문은 "얼마나? 숫자와 단위"다. 맨 아래 줄에는 "검색은 빨라야 한다"를 여섯 칸에 넣으면 대상(검색)과 응답(빨라야 한다)만 차고 자극원, 자극, 환경, 응답 측정 네 칸이 비며 응답에도 측정할 수 없는 표현이 남는다고 적혀 있다.</desc>
+  <rect width="780" height="360" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="36" font-size="19" font-weight="700">품질 요구 하나를 여섯 칸으로 적는다</text>
+    <text x="24" y="58" font-size="12" fill="#718096">예: 책방 검색의 성능 시나리오(수치는 이 과목의 가정)</text>
+
+    <rect x="20" y="112" width="120" height="80" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="80" y="138" font-size="14" font-weight="700" text-anchor="middle">① 자극원</text>
+    <text x="80" y="162" font-size="12" text-anchor="middle">책을 찾는</text>
+    <text x="80" y="178" font-size="12" text-anchor="middle">사용자</text>
+
+    <rect x="168" y="112" width="110" height="80" rx="8" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="223" y="138" font-size="14" font-weight="700" text-anchor="middle">② 자극</text>
+    <text x="223" y="162" font-size="12" text-anchor="middle">검색 요청</text>
+
+    <rect x="306" y="80" width="170" height="144" rx="10" fill="#fefcbf" stroke="#1f2d3a" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="391" y="100" font-size="14" font-weight="700" text-anchor="middle">③ 환경</text>
+    <text x="391" y="118" font-size="12" text-anchor="middle">저녁 피크 1시간</text>
+    <rect x="326" y="132" width="130" height="72" rx="8" fill="#ffffff" stroke="#1f2d3a" stroke-width="1.5"/>
+    <text x="391" y="158" font-size="14" font-weight="700" text-anchor="middle">④ 대상</text>
+    <text x="391" y="182" font-size="12" text-anchor="middle">검색 기능</text>
+
+    <rect x="504" y="112" width="120" height="80" rx="8" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.5"/>
+    <text x="564" y="138" font-size="14" font-weight="700" text-anchor="middle">⑤ 응답</text>
+    <text x="564" y="162" font-size="12" text-anchor="middle">책 목록을</text>
+    <text x="564" y="178" font-size="12" text-anchor="middle">돌려준다</text>
+
+    <rect x="646" y="112" width="120" height="80" rx="8" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="706" y="138" font-size="14" font-weight="700" text-anchor="middle">⑥ 응답 측정</text>
+    <text x="706" y="162" font-size="12" text-anchor="middle">p95 300ms 이하</text>
+    <text x="706" y="178" font-size="11" text-anchor="middle">(피크 1시간 동안)</text>
+
+    <g stroke="#1f2d3a" stroke-width="2" fill="none">
+      <path d="M140 152 H160"/>
+      <path d="M278 152 H318"/>
+      <path d="M456 152 H496"/>
+      <path d="M624 152 H638"/>
+    </g>
+    <g fill="#1f2d3a">
+      <path d="M168 152 l-9 -6 v12 z"/>
+      <path d="M326 152 l-9 -6 v12 z"/>
+      <path d="M504 152 l-9 -6 v12 z"/>
+      <path d="M646 152 l-9 -6 v12 z"/>
+    </g>
+
+    <g font-size="12" fill="#2b6cb0" text-anchor="middle">
+      <text x="80" y="246">누가?</text>
+      <text x="223" y="246">무엇이 왔나?</text>
+      <text x="391" y="246">어떤 상황에서? 어디에?</text>
+      <text x="564" y="246">무엇을 하나?</text>
+      <text x="706" y="246">얼마나? 숫자와 단위</text>
+    </g>
+
+    <rect x="20" y="268" width="746" height="78" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1.2"/>
+    <text x="36" y="291" font-size="13" font-weight="700">"검색은 빨라야 한다"를 넣으면</text>
+    <text x="36" y="313" font-size="12">④ 대상(검색)과 ⑤ 응답(빨라야 한다)만 찬다.</text>
+    <text x="36" y="333" font-size="12">①②③⑥ 네 칸이 비고, ⑤에는 측정할 수 없는 표현이 남는다(2-5절).</text>
+  </g>
+</svg>

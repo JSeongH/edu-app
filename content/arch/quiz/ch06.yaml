@@ -1,0 +1,411 @@
+- id: ch06-i01
+  rev: 1
+  placement: inline
+  section: 6-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: catalog의 `CatalogBook.price`와 ordering의 `OrderLine.unit_price`를 `price` 필드 하나로 합친 `Book` 클래스를 두 맥락이 함께 쓰기로 했다. 가장 먼저 생길 문제는?
+  choices:
+  - 필드 수가 늘어 메모리를 더 쓴다
+  - 지금 파는 값과 주문한 순간의 값을 구분할 수 없어, 가격을 바꾸면 지난 주문의 금액도 흔들린다
+  - book_id가 두 맥락에서 다른 값이 된다
+  - dataclass는 price라는 이름의 필드를 두 번 정의할 수 없어 오류가 난다
+  answer: 1
+  explanation: |
+    catalog의 price는 지금 파는 값이고 ordering의 unit_price는 주문한 순간의 값이라 나중에 바뀌면 안 된다. 한 필드에 두 뜻을 담으면 한쪽의 올바른 변경(가격 인상)이 다른 쪽의 규칙(주문 금액 고정)을 깬다.
+    오답 해설: 메모리는 핵심 문제가 아니다. book_id는 두 맥락에서 같은 값이다. 필드를 하나로 합쳤으므로 두 번 정의하는 일은 없다.
+  source:
+    quote: "ordering의 `unit_price`는 주문한 순간의 값이라 나중에 바뀌면 안 된다."
+- id: ch06-i02
+  rev: 1
+  placement: inline
+  section: 6-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 책방이 "이번 달 책방지기 추천" 목록을 차별점으로 삼기로 했다. 추천 목록을 계산하는 엔진은 사서 쓸 수 있다. 6-3절의 `classify`와 표의 판단 기준으로 보면 이 기능은?
+  choices:
+  - 일반 하위 도메인이다. 살 수 있기 때문이다
+  - 지원 하위 도메인이다. 책방 규칙에 맞춰 만들어야 하기 때문이다
+  - 핵심 도메인이다. 엔진은 사더라도 무엇을 추천할지가 차별점이기 때문이다
+  - 하위 도메인이 아니다. 기능이 아니라 화면이기 때문이다
+  answer: 2
+  explanation: |
+    classify는 차별점인지를 먼저 묻고, 차별점이면 살 수 있는지와 상관없이 핵심으로 본다. catalog의 근거와 같다. 검색 엔진은 살 수 있어도 어떤 책을 먼저 보여 줄지는 우리 몫이다.
+    오답 해설: 일반은 차별점이 아니면서 살 수 있는 경우다. 지원은 차별점이 아니면서 살 수 없는 경우다. 추천 목록은 업무 단위의 기능이므로 하위 도메인으로 나눌 대상이다.
+  source:
+    quote: 검색 엔진 자체는 살 수 있어도 어떤 책을 먼저 보여 줄지는 우리 몫이다
+- id: ch06-i03
+  rev: 1
+  placement: inline
+  section: 6-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    from dataclasses import dataclass
+
+    @dataclass
+    class CatalogBook:
+        book_id: str
+        price: int
+
+    @dataclass(frozen=True)
+    class OrderLine:
+        book_id: str
+        unit_price: int
+        quantity: int
+
+    book = CatalogBook("b1", 10000)
+    copied = OrderLine(book.book_id, book.price, 3)
+    shared = {"book": book, "quantity": 3}
+    book.price = 12000
+    print(copied.unit_price * copied.quantity, shared["book"].price * shared["quantity"])
+  choices:
+  - 30000 30000
+  - 36000 36000
+  - 30000 36000
+  - 36000 30000
+  answer: 2
+  explanation: |
+    copied는 주문할 때의 가격 10000을 복사해 두었으므로 가격이 바뀐 뒤에도 30000이다. shared는 catalog 객체를 그대로 가리키므로 바뀐 가격 12000으로 계산되어 36000이다.
+    오답 해설: "30000 30000"은 shared도 복사본이라고 본 것이다. "36000 36000"은 OrderLine이 catalog 객체를 따라 바뀐다고 본 것이다. "36000 30000"은 두 값을 바꿔 읽었다.
+  source:
+    quote: 잘못은 catalog의 모형이 ordering 안으로 새어 들어온 데 있다.
+- id: ch06-i04
+  rev: 1
+  placement: inline
+  section: 6-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 기준값 2로 묶었더니 cart, order_form, stock이 한 묶음이 되었다. 함께 바뀐 횟수가 기준을 넘었으므로 이 셋은 한 경계 맥락에 두어야 한다.
+  answer: false
+  explanation: |
+    거짓이다. 함께 바뀐 횟수는 후보를 고르는 출발점일 뿐이다. 변경 이유를 읽으면 장바구니 수량·배송비는 "무엇을 살지"의 규칙이고 취소·예약 주문은 "창고에서 빼 둘 권수"의 규칙이다. order_form은 흐름을 잇는 자리라서 여러 부분과 함께 바뀌었을 뿐이다.
+    오답 해설: 참을 고르면 숫자만으로 경계를 정한 것이다. 기준값을 낮추면 흐름을 잇는 부분을 따라 묶음이 한없이 커진다.
+  source:
+    quote: 함께 바뀐 횟수는 경계 후보를 찾는 출발점이지 결론이 아니다.
+- id: ch06-i05
+  rev: 1
+  placement: inline
+  section: 6-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 배송 알림에 쓸 바깥 문자 발송 회사가 응답 필드 이름을 자주 바꾸고, 우리는 그 회사에 요구를 할 수 없다. notification은 자기 모형을 지키고 싶다. 어떤 관계가 맞나?
+  choices:
+  - 순응자. 문자 회사의 필드 이름을 그대로 notification 모형으로 쓴다
+  - 부패 방지 계층. notification 안에 문자 회사의 응답을 자기 말로 옮기는 번역 계층을 둔다
+  - 공유 커널. 문자 회사와 모형의 일부를 함께 쓰고 바꿀 때 협의한다
+  - 고객-공급자. 문자 회사가 notification의 요구를 계획에 넣게 한다
+  answer: 1
+  explanation: |
+    업스트림(문자 회사)을 바꿀 수 없고 그 모형이 자주 바뀌며, 다운스트림이 자기 모형을 지키려 할 때가 부패 방지 계층의 자리다. 필드 이름이 바뀌어도 번역 계층 한 곳만 고친다.
+    오답 해설: 순응자는 바깥 모형이 바뀔 때마다 notification도 따라 바뀐다. 공유 커널과 고객-공급자는 상대가 협의하거나 요구를 들어줄 때만 성립하는데, 이 회사에는 요구를 할 수 없다.
+  source:
+    quote: 다운스트림이 번역 계층을 두어 업스트림의 모형이 자기 모형으로 새어 들지 않게 한다
+- id: ch06-i06
+  rev: 1
+  placement: inline
+  section: 6-7
+  objective: 6
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    class OrderError(Exception):
+        pass
+
+    class Order:
+        def __init__(self):
+            self._lines = []
+            self._status = "작성 중"
+
+        @property
+        def total(self):
+            return sum(price * qty for price, qty in self._lines)
+
+        def add_line(self, price, qty):
+            if self._status != "작성 중":
+                raise OrderError("확정 뒤 변경")
+            self._lines.append((price, qty))
+
+        def confirm(self):
+            self._status = "확정"
+
+    o = Order()
+    o.add_line(1000, 2)
+    o.confirm()
+    try:
+        o.add_line(500, 1)
+    except OrderError:
+        print("막힘", end=" ")
+    print(o.total)
+  choices:
+  - 막힘 2000
+  - 막힘 2500
+  - "2500"
+  - "2000"
+  answer: 0
+  explanation: |
+    confirm 뒤에는 상태가 "확정"이라 두 번째 add_line이 OrderError를 낸다. 그래서 "막힘"을 출력하고, 항목은 첫 줄만 남아 합계는 1000 × 2 = 2000이다.
+    오답 해설: "막힘 2500"은 예외가 났는데도 항목이 더해졌다고 본 것이다. add_line은 검사를 먼저 하고 통과해야 append한다. "2500"과 "2000"은 예외가 나지 않는다고 본 것이다.
+  source:
+    quote: 첫째는 `add_line`의 상태 검사가 막았다.
+- id: ch06-i07
+  rev: 1
+  placement: inline
+  section: 6-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 6-7절의 `Order`는 합계를 필드로 저장하지 않고 `total` 속성에서 그때그때 계산한다. 이렇게 한 가장 중요한 이유는?
+  choices:
+  - 합계를 따로 고쳐 쓸 길이 없어 "합계 = 항목 합"이 늘 참이기 때문이다
+  - 계산이 저장보다 빠르기 때문이다
+  - dataclass가 아니면 정수 필드를 저장할 수 없기 때문이다
+  - 확정된 주문의 항목 변경을 막기 위해서다
+  answer: 0
+  explanation: |
+    저장된 합계는 누군가 항목만 바꾸고 합계를 안 고치면 어긋난다(PlainOrder의 36000과 61000). 계산으로 두면 어긋날 값이 없고, 설정자가 없어 덮어쓸 수도 없다.
+    오답 해설: 항목이 많으면 계산이 오히려 느릴 수 있다. 일반 클래스도 정수 속성을 저장할 수 있다. 확정 뒤 변경 금지는 add_line의 상태 검사가 맡는다.
+  source:
+    quote: 합계를 저장하지 않고 그때그때 계산하므로 "합계 = 항목 합"은 언제나 참이다.
+- id: ch06-i08
+  rev: 1
+  placement: inline
+  section: 6-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: 6-8절의 `OWNER` 표를 그대로 쓴다. 다음 접근 가운데 데이터 소유권 규칙을 어기는 것은?
+  choices:
+  - ("payment", "PAYMENTS", "write"). 결제 기록을 남긴다
+  - ("notification", "ORDERS", "read"). 알릴 주문을 읽는다
+  - ("notification", "ORDERS", "write"). 알림을 보낸 뒤 주문 상태를 "알림 완료"로 바꾼다
+  - ("ordering", "BOOKS", "read"). 주문할 책의 제목과 가격을 읽는다
+  answer: 2
+  explanation: |
+    ORDERS의 주인은 ordering이다. 쓰기는 주인만 하므로 notification이 ORDERS에 쓰는 것은 위반이다. 알림 완료를 주문에 남기려면 ordering이 공개한 함수를 부르거나, 알림 기록을 notification 자기 표(NOTICES)에 둔다.
+    오답 해설: payment가 PAYMENTS에 쓰는 것은 주인의 쓰기다. 남의 표 읽기(ORDERS, BOOKS)는 쓰기와 달리 규칙 위반이 아니고, 경계에서 번역하거나 순응자 관계로 받아들인다.
+  source:
+    quote: 데이터마다 주인은 하나다. 쓰기는 주인만 한다.
+- id: ch06-i09
+  rev: 1
+  placement: inline
+  section: 6-9
+  objective: 8
+  type: mcq
+  difficulty: 1
+  prompt: 6-9절 ADR의 결과 칸에 들어가기에 가장 알맞은 문장은?
+  choices:
+  - 이 책방은 검색으로 경쟁한다고 가정한다
+  - 여섯 맥락으로 나눈다
+  - 경계마다 번역 코드가 생긴다
+  - cart·ordering·inventory를 한 맥락으로 묶는 안
+  answer: 2
+  explanation: |
+    결과 칸에는 결정이 가져올 좋은 결과와 나쁜 결과를 함께 적는다. "경계마다 번역 코드가 생긴다"는 나쁜 결과다.
+    오답 해설: 경쟁 가정은 결정을 하게 만든 사실이라 맥락 칸에 들어간다. "여섯 맥락으로 나눈다"는 결정 칸이다. 한 맥락으로 묶는 안은 검토한 대안 칸이다.
+  source:
+    quote: 결과 칸에는 좋은 결과와 나쁜 결과를 함께 적는다.
+- id: ch06-e01
+  rev: 1
+  placement: end
+  section: 6-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 유비쿼터스 언어를 지키려면 회사 전체가 "책", "주문" 같은 단어를 한 가지 뜻으로만 쓰도록 용어집 하나를 정해야 한다.
+  answer: false
+  explanation: |
+    거짓이다. 유비쿼터스 언어는 한 경계 안에서 하나다. catalog 안의 price는 늘 지금 값이고, ordering 안의 unit_price는 늘 주문한 순간의 값이다. 맥락이 다르면 같은 단어가 다른 뜻을 가질 수 있다.
+    오답 해설: 참을 고르면 맥락마다 다른 뜻을 한 클래스에 억지로 합치게 되고, 6-2절의 price 문제가 생긴다.
+  source:
+    quote: 핵심은 "회사 전체에 하나"가 아니라 "한 경계 안에서 하나"라는 점이다.
+- id: ch06-e02
+  rev: 1
+  placement: end
+  section: 6-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: 꼭 필요하지만 남과 차별되지 않아, 따로 떼어 내고 이미 나와 있는 제품을 쓰는 것도 생각하는 하위 도메인을 무엇이라 부르나? (한글 용어)
+  answer:
+  - 일반 하위 도메인
+  - 일반
+  - generic subdomain
+  explanation: |
+    일반 하위 도메인이다. 책방에서는 payment와 notification이 여기에 든다. 결제 회사와 메일·문자 서비스를 빌려 쓰고 우리 코드는 연결과 번역만 한다.
+  source:
+    quote: 꼭 필요하지만 남과 차별되지 않는 곳이다.
+- id: ch06-e03
+  rev: 1
+  placement: end
+  section: 6-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 하위 도메인과 경계 맥락의 관계를 바르게 말한 것은?
+  choices:
+  - 둘은 같은 말이다. 하위 도메인 하나가 늘 경계 맥락 하나다
+  - 경계 맥락은 배포 단위이고, 하위 도메인은 코드 폴더다
+  - 하위 도메인은 업무 쪽의 나눔이고, 경계 맥락은 같은 말이 통하는 코드와 모형의 범위다. 늘 하나씩 맞출 필요는 없다
+  - 경계 맥락은 핵심 도메인에만 둔다
+  answer: 2
+  explanation: |
+    하위 도메인은 무엇을 하는가의 나눔이고, 경계 맥락은 어디까지 같은 말을 쓰는가의 나눔이다. 책방은 하나씩 맞췄지만, 하위 도메인 하나를 맥락 둘로 나누거나 작은 하위 도메인 둘을 맥락 하나에 담을 수도 있다.
+    오답 해설: 늘 일대일이라는 보기는 본문이 든 반례와 맞지 않는다. 이 장의 책방 맥락은 모두 한 프로세스 안의 모듈이라 배포 단위와 같지 않다. 경계 맥락은 지원·일반 하위 도메인에도 둔다.
+  source:
+    quote: 하위 도메인은 업무 쪽의 나눔(무엇을 하는가)이고, 경계 맥락은 코드와 모형 쪽의 나눔(어디까지 같은 말을 쓰는가)이다.
+- id: ch06-e04
+  rev: 1
+  placement: end
+  section: 6-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    from collections import Counter
+    from itertools import combinations
+
+    changes = [{"cart", "order_form"}, {"order_form", "stock"}, {"cart", "order_form", "notice"}, {"stock"}]
+    pairs = Counter()
+    for parts in changes:
+        pairs.update(combinations(sorted(parts), 2))
+    print(pairs.most_common(1), len(pairs))
+  choices:
+  - "[(('cart', 'order_form'), 2)] 4"
+  - "[(('cart', 'order_form'), 2)] 3"
+  - "[(('cart', 'order_form'), 3)] 4"
+  - "[(('order_form', 'stock'), 1)] 4"
+  answer: 0
+  explanation: |
+    첫 변경은 (cart, order_form), 둘째는 (order_form, stock), 셋째는 정렬된 cart·notice·order_form에서 (cart, notice), (cart, order_form), (notice, order_form)을 만든다. 넷째는 부분이 하나라 쌍이 없다. (cart, order_form)만 2번이고 서로 다른 쌍은 4개다.
+    오답 해설: "3"은 셋째 변경의 쌍을 하나만 센 것이다. 횟수 3은 부분이 하나뿐인 넷째 변경까지 센 것이다. (order_form, stock)은 1번이라 가장 많지 않다.
+  source:
+    quote: "`combinations(sorted(parts), 2)`는 한 변경이 건드린 부분에서 두 개씩 고른 쌍을 만든다."
+- id: ch06-e05
+  rev: 1
+  placement: end
+  section: 6-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: catalog가 가격 필드의 이름을 바꾸면 cart와 ordering의 코드를 고쳐야 한다. 이 장의 쓰임새로 catalog와 cart의 관계를 말하면?
+  choices:
+  - catalog가 업스트림, cart가 다운스트림이다
+  - cart가 업스트림, catalog가 다운스트림이다
+  - 둘 다 업스트림이다
+  - 서로 영향을 주므로 방향을 정할 수 없다
+  answer: 0
+  explanation: |
+    바뀌면 다른 쪽에 영향을 주는 쪽이 업스트림, 영향을 받는 쪽이 다운스트림이다. catalog를 바꾸면 cart를 고쳐야 하므로 catalog가 업스트림이다. 컨텍스트 맵 그림에서도 catalog 쪽 끝에 U, cart 쪽 끝에 D가 있다.
+    오답 해설: 방향을 거꾸로 읽으면 cart를 바꿀 때 catalog를 고쳐야 한다는 뜻이 된다. 한 관계에서 둘 다 업스트림일 수는 없다. 이 예는 영향이 한쪽으로만 흐른다.
+  source:
+    quote: 이 장에서는 "어느 맥락을 바꾸면 어느 맥락의 코드를 고쳐야 하나"를 적는 데 쓴다.
+- id: ch06-e06
+  rev: 1
+  placement: end
+  section: 6-6
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: 순응자 관계는 번역 코드가 없어 만들기 쉽지만, 업스트림 모형이 바뀌면 다운스트림도 그대로 따라 바뀐다.
+  answer: true
+  explanation: |
+    참이다. 순응자는 업스트림 모형을 번역 없이 그대로 따른다. 그래서 번역 코드가 필요 없는 대신, 업스트림 변경이 그대로 다운스트림에 전해진다. 업스트림 모형이 우리 업무와 맞지 않으면 쓰지 않는 편이 낫다.
+    오답 해설: 거짓을 고르면 순응자를 부패 방지 계층과 혼동한 것이다. 변경을 한 곳에서 멈추는 것은 번역 계층이다.
+  source:
+    quote: 업스트림 모형이 바뀌면 그대로 따라 바뀐다
+- id: ch06-e07
+  rev: 1
+  placement: end
+  section: 6-7
+  objective: 6
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    from dataclasses import dataclass, field
+
+    @dataclass(frozen=True)
+    class Order:
+        lines: list = field(default_factory=list)
+
+    o = Order()
+    o.lines.append(3)
+    try:
+        o.lines = []
+        print("바뀜")
+    except AttributeError:
+        print("막힘", o.lines)
+  choices:
+  - 막힘 []
+  - 막힘 [3]
+  - 바뀜
+  - 오류가 난다
+  answer: 1
+  explanation: |
+    frozen은 필드에 대입하는 것만 막는다. o.lines = []는 FrozenInstanceError를 내고, 이 예외는 AttributeError의 하위 클래스라 except에서 잡힌다. 그러나 리스트 안에 append한 3은 막지 못해 [3]이 남는다. 그래서 6-7절의 Order는 항목을 튜플로 돌려준다.
+    오답 해설: "막힘 []"은 append도 막힌다고 본 것이다. "바뀜"은 frozen이 대입을 막지 않는다고 본 것이다. "오류가 난다"는 FrozenInstanceError가 AttributeError의 하위 클래스라는 점을 놓쳤다.
+  source:
+    quote: Python 문서에 따르면 frozen dataclass의 필드에 대입하면 `FrozenInstanceError`가 나고, 이 예외는 `AttributeError`의 하위 클래스다.
+- id: ch06-e08
+  rev: 1
+  placement: end
+  section: 6-7
+  objective: 6
+  type: mcq
+  difficulty: 3
+  prompt: 책방이 재고 수량을 주문 애그리거트 밖, inventory 맥락의 다른 애그리거트에 둔 이유로 본문과 맞는 것은?
+  choices:
+  - 재고는 불변 조건이 없기 때문이다
+  - Python에서는 한 클래스에 속성을 네 개 넘게 둘 수 없기 때문이다
+  - 재고는 일반 하위 도메인이라 사서 쓰기 때문이다
+  - 주문 안에 넣으면 주문 하나를 바꿀 때마다 그 책의 재고까지 함께 잠가야 하고, 애그리거트 경계를 넘는 갱신은 비동기로 다루기 때문이다
+  answer: 3
+  explanation: |
+    애그리거트 경계는 트랜잭션 경계이기도 하다. 재고를 주문에 넣으면 주문을 바꿀 때마다 재고까지 함께 잠가야 한다. 그래서 재고는 다른 애그리거트로 두고, 둘 사이는 조금 뒤에 맞춰지는 갱신으로 다룬다.
+    오답 해설: 재고에도 "남은 권수는 0 이상" 같은 규칙이 있을 수 있으므로 불변 조건이 없다는 것은 이유가 아니다. 속성 개수 제한은 없다. inventory는 이 장에서 지원 하위 도메인으로 분류했다.
+  source:
+    quote: 재고 수량을 주문 애그리거트 안에 넣으면, 주문 하나를 바꿀 때마다 그 책의 재고까지 함께 잠가야 한다.
+- id: ch06-e09
+  rev: 1
+  placement: end
+  section: 6-8
+  objective: 7
+  type: blank
+  difficulty: 1
+  prompt: 데이터 소유권 규칙을 한 문장으로 적으면 "데이터마다 주인은 하나이고, 그 데이터에 대한 ____는 주인만 한다"이다. 빈칸의 한 단어는?
+  answer:
+  - 쓰기
+  - 변경
+  - write
+  explanation: |
+    쓰기(변경)는 주인만 한다. 다른 맥락은 주인이 공개한 함수를 부르거나 받아 둔 복사본을 읽는다. 6-8절에서는 ordering이 STOCK에 직접 쓰는 곳이 위반이었다.
+  source:
+    quote: 쓰기는 주인만 한다.
+- id: ch06-e10
+  rev: 1
+  placement: end
+  section: 6-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 경계를 나눈 ADR의 "검토한 대안" 칸에 적을 내용으로 가장 알맞은 것은?
+  choices:
+  - 고르지 않은 안과 고르지 않은 이유. 예를 들어 cart·ordering·inventory를 한 맥락으로 묶는 안은 변경 이유가 달라 고르지 않았다
+  - 주문 애그리거트의 메서드 목록
+  - 결정을 내린 회의 참석자 이름
+  - 결정 뒤에 생길 나쁜 결과
+  answer: 0
+  explanation: |
+    검토한 대안 칸에는 버린 안과 버린 이유를 적는다. 나중에 같은 안이 다시 제안될 때 왜 버렸는지 바로 알 수 있다.
+    오답 해설: 메서드 목록은 설계 세부라 ADR 칸이 아니다. 참석자 이름은 이 양식에 없는 항목이다. 나쁜 결과는 결과 칸에 적는다.
+  source:
+    quote: "(나) cart·ordering·inventory를 한 맥락으로: 변경 횟수만 보면 묶이지만 바뀐 이유가 다르다."

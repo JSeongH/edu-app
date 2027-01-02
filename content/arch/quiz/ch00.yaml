@@ -1,0 +1,419 @@
+- id: ch00-i01
+  rev: 1
+  placement: inline
+  section: 0-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 설계 6단계의 번호로는 ⑤인 "그림과 기록"을 ③·④보다 앞인 4장에 둔 까닭은?
+  choices:
+  - 그림이 가장 쉬워서 앞에서 가볍게 익히려고
+  - 양식을 먼저 익혀 5장부터 나오는 결정을 같은 양식으로 적으려고
+  - 요구와 제약보다 그림을 먼저 그려야 설계를 시작할 수 있어서
+  - 4장 뒤로는 그림과 기록을 다시 다루지 않아서
+  answer: 1
+  explanation: '4장에서 그림과 기록의 양식을 먼저 익혀 두면 5장부터 나오는 모든 결정을 같은 양식으로 적을 수 있다. 그래서 단계 번호와 장 순서가 다르다.
+
+    오답 해설: ''그림이 가장 쉬워서''는 원고가 든 이유가 아니다. ''그림을 먼저 그려야 설계를 시작할 수 있어서''는 틀렸다. 4장보다 앞인 2·3장에서 요구와 제약을 먼저 정한다. ''4장 뒤로는 다시 다루지 않아서''는 반대다. 4장부터 장마다 결정 기록 실습이 있고 21장에서 기록을 평가하고 고친다.
+
+    '
+  source:
+    quote: 그림과 기록의 양식을 4장에서 먼저 익혀 두면, 5장부터 나오는 모든 결정을 같은 양식으로 적을 수 있다.
+- id: ch00-i02
+  rev: 1
+  placement: inline
+  section: 0-3
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: 13장의 대기열 모형을 실행해 얻은 결론은 그 모형이 다루지 않는 네트워크 카드의 사정에도 그대로 들어맞는다고 보아도 된다.
+  answer: false
+  explanation: '거짓이다. 모형은 궁금한 부분만 흉내 내는 작은 프로그램이다. 13장의 대기열 모형은 요청이 도착하고 처리되는 순서만 계산하므로, 모형 밖의 사정에 대한 결론은 낼 수 없다. 그래서 원고는 "이 모형에서는"이라는 말로 범위를 밝힌다.
+
+    오답 해설: 참을 고르면 모형의 결론에 범위가 없다고 본 것이다.
+
+    '
+  source:
+    quote: 그래서 모형의 결론에는 늘 범위가 있다.
+- id: ch00-i03
+  rev: 1
+  placement: inline
+  section: 0-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 16장(시간 제한, 재시도, 멱등 키)을 읽기 전에 먼저 읽어야 하는 절은?
+  choices:
+  - 컴퓨터 공학 23-2절(부분 실패, 시간 제한, 재시도와 멱등 연산)
+  - 컴퓨터 공학 21-6~21-8절(트랜잭션, ACID와 격리, 로그와 복구)
+  - 네트워크 보안 5-3절(위협 모델)
+  - 네트워크 보안 4-5·4-6절(HTTP/1.1 메시지, 쿠키와 세션 로그인)
+  answer: 0
+  explanation: '0-4절 표에서 16장의 전제는 컴퓨터 공학 23-2절이다. 11장과 같은 절이라 11장 전에 읽어 두면 16장에서 다시 찾지 않아도 된다.
+
+    오답 해설: 21-6~21-8절은 12장, 5-3절은 20장, 4-5·4-6절은 10장의 전제다.
+
+    '
+  source:
+    quote: 컴퓨터 공학 23-2절은 11장과 16장 두 곳의 전제다.
+- id: ch00-i04
+  rev: 1
+  placement: inline
+  section: 0-5
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 결제를 가짜로 둔 책방 서비스로는 할 수 없는 일은?
+  choices:
+  - 실제 돈 없이 주문 흐름 전체를 실행하기
+  - 주문 한 건이 거치는 기능의 순서를 확인하기
+  - 실제 결제 회사가 느리거나 실패하는 모습을 그대로 관찰하기
+  - 회사 계정 없이 주문 흐름을 시험하기
+  answer: 2
+  explanation: '가짜 결제는 실제 회사에 연결하지 않으므로 그 회사가 느리거나 실패하는 모습은 그대로 볼 수 없다. 0-5절 표는 이것을 "포기하는 것"으로 적고, 실패는 모형으로 흉내 내야 한다고 한다.
+
+    오답 해설: 실제 돈과 회사 계정 없이 주문 흐름 전체를 실행하고 시험하는 것은 가짜로 두어 "얻는 것"이다. 기능의 순서는 가짜 결제로도 그대로 확인할 수 있다.
+
+    '
+  source:
+    quote: 실제 결제 회사가 느리거나 실패하는 모습을 그대로 관찰하지 못한다.
+- id: ch00-i05
+  rev: 1
+  placement: inline
+  section: 0-5
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: 'ORDER_FLOW = ["장바구니", "주문", "결제", "재고", "배송 알림"]
+
+    FAKE = {"결제", "배송 알림"}
+
+    print(len(ORDER_FLOW), [f for f in ORDER_FLOW if f not in FAKE])
+
+    '
+  choices:
+  - 5 ['결제', '배송 알림']
+  - 5 ['장바구니', '주문', '재고']
+  - 3 ['장바구니', '주문', '재고']
+  - 6 ['책 검색', '장바구니', '주문', '재고']
+  answer: 1
+  explanation: 'ORDER_FLOW에는 다섯 기능이 있다. 그중 가짜가 아닌 것을 순서대로 고르면 장바구니, 주문, 재고다. 리스트 내포는 ORDER_FLOW의 순서를 따르므로 집합의 순서와 관계없다.
+
+    오답 해설: "5 [''결제'', ''배송 알림'']"은 조건을 거꾸로 읽어 가짜인 것을 골랐다. "3 …"은 길이를 고른 결과의 개수로 셌다. "6 …"은 주문 흐름에 없는 책 검색까지 넣었다.
+
+    '
+  source:
+    quote: 주문 한 건이 여섯 기능 중 다섯을 지난다.
+- id: ch00-i06
+  rev: 1
+  placement: inline
+  section: 0-6
+  objective: 4
+  type: mcq
+  difficulty: 1
+  prompt: 본과정(0~22장)만 공부할 사람이 꼭 갖춰야 하는 것은?
+  choices:
+  - PostgreSQL 16
+  - Docker Compose
+  - Python 3.12
+  - pip로 설치한 외부 패키지
+  answer: 2
+  explanation: '본과정은 Python 3.12 표준 라이브러리만 쓴다. SQLite도 Python에 들어 있는 sqlite3 모듈을 쓴다.
+
+    오답 해설: PostgreSQL은 선택 장 24·25장의 일부 실습에만, Docker Compose는 22장의 선택 실습에만 쓴다. 이 과목은 따로 설치하는 패키지가 없다.
+
+    '
+  source:
+    quote: 본과정(0~22장)은 Python 3.12만 있으면 된다.
+- id: ch00-i07
+  rev: 1
+  placement: inline
+  section: 0-6
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 24장에서 PostgreSQL을 작성 환경의 터미널에서 실행한 결과를 보여 주는 블록의 이름표는?
+  choices:
+  - 출력
+  - 출력 (작성 PC 결과, 환경마다 다름)
+  - 출력 (실행마다 다름)
+  - 출력 (작성 환경 실행 결과)
+  answer: 3
+  explanation: '표준 라이브러리 밖의 프로그램을 작성 환경의 터미널에서 실행한 결과에는 "출력 (작성 환경 실행 결과)" 이름표가 붙는다. 여러분의 PC에서 재현되는지는 확인하지 않았다.
+
+    오답 해설: "출력"은 바로 앞 Python 코드의 결과를 검사 도구가 대조한 블록이다. "작성 PC 결과"는 Python 코드가 낸 버전·환경 값이나 실제 서버에서 잰 값이다. "실행마다 다름"은 시간처럼 같은 컴퓨터에서도 매번 바뀌는 결과다.
+
+    '
+  source:
+    quote: 24·25장의 PostgreSQL처럼 표준 라이브러리 밖의 프로그램을 작성 환경의 터미널에서 실행한 결과
+- id: ch00-i08
+  rev: 1
+  placement: inline
+  section: 0-7
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: Python 문서는 같은 시드로 만든 생성기의 `random()` 메서드가 Python 버전이 바뀌어도 같은 수열을 낸다고 보장한다.
+  answer: true
+  explanation: '참이다. 문서가 버전이 바뀌어도 같다고 보장하는 것은 `random()` 메서드다. 다른 알고리즘과 시드 함수는 버전에 따라 바뀔 수 있다. 그래서 원고에 출력으로 고정하는 난수는 `random()`에서 만든다.
+
+    오답 해설: 거짓을 고르면 시드를 정해도 버전마다 수열이 바뀐다고 본 것이다. 그것은 `random()`이 아닌 다른 메서드의 이야기다.
+
+    '
+  source:
+    quote: Python 문서는 `random()` 메서드가 같은 시드에서 버전이 바뀌어도 같은 수열을 낸다고 보장한다.
+- id: ch00-i09
+  rev: 1
+  placement: inline
+  section: 0-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: "def take(stock, book_id, qty=1):\n    left = stock.get(book_id, 0)\n    if left < qty:\n        raise ValueError(\"재고 부족\")\n    stock[book_id] = left - qty\n    return stock[book_id]\n\nstock = {\"b1\": 3}\ntake(stock, \"b1\", qty=2)\ntry:\n    take(stock, \"b1\", qty=2)\nexcept ValueError:\n    pass\nprint(stock)\n"
+  choices:
+  - "{'b1': 3}"
+  - "{'b1': 1}"
+  - "{'b1': -1}"
+  - 오류가 난다
+  answer: 1
+  explanation: '첫 호출로 3권에서 2권을 빼 1권이 남는다. 둘째 호출은 1권보다 많이 빼려 해서 수량을 바꾸기 전에 ValueError를 낸다. 예외는 except에서 잡히므로 프로그램은 멈추지 않고, 재고는 1권 그대로다.
+
+    오답 해설: "{''b1'': -1}"은 예외가 수량을 바꾸는 줄보다 먼저 난다는 점을 놓쳤다. "{''b1'': 3}"은 함수가 받은 딕셔너리를 바꾸면 바깥의 stock도 바뀐다는 점을 놓쳤다. "오류가 난다"는 except가 예외를 잡는다는 점을 놓쳤다.
+
+    '
+  source:
+    quote: 예외가 수량을 바꾸는 줄보다 먼저 나므로 재고는 1권 그대로다.
+- id: ch00-i10
+  rev: 1
+  placement: inline
+  section: 0-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: "def fake_pay(user, amount):\n    return f\"{user}:{amount:,}\"\n\ndef refuse(user, amount):\n    return \"거절\"\n\ndef place(user, amount, pay):\n    return pay(user, amount)\n\nprint(place(\"lee\", 1200, fake_pay), place(\"lee\", 1200, refuse))\n"
+  choices:
+  - lee:1,200 거절
+  - lee:1200 거절
+  - lee:1,200 lee:1,200
+  - 오류가 난다
+  answer: 0
+  explanation: '`place`는 넘겨받은 함수를 그대로 부른다. 첫 호출은 fake_pay를 불러 서식 `,`로 1200을 1,200으로 끊고, 둘째 호출은 refuse를 불러 "거절"을 돌려준다.
+
+    오답 해설: "lee:1200 거절"은 서식의 `,`를 무시했다. "lee:1,200 lee:1,200"은 둘째 호출에서도 fake_pay가 불린다고 보았다. refuse도 인자 두 개를 받으므로 "오류가 난다"도 아니다.
+
+    '
+  source:
+    quote: 인자 두 개를 받아 문자열을 돌려주기만 하면 된다.
+- id: ch00-e01
+  rev: 1
+  placement: end
+  section: 0-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 21장(평가와 진화)이 걸친 설계 단계 두 개는?
+  choices:
+  - ④ 구조 고르기와 ⑥ 검증
+  - ① 요구 정리와 ⑤ 그림과 기록
+  - ⑤ 그림과 기록과 ⑥ 검증
+  - ③ 경계 나누기와 ④ 구조 고르기
+  answer: 2
+  explanation: '21장은 설계를 평가하고(⑥), 평가 결과에 따라 결정 기록을 고친다(⑤). 그래서 stages_of(21)은 두 단계를 돌려준다.
+
+    오답 해설: ④는 7~20장, ①은 2장, ③은 5·6장이다. 21장은 이 단계들의 목록에 없다.
+
+    '
+  source:
+    quote: 21장은 설계를 평가하고(⑥), 평가 결과에 따라 결정 기록을 고친다(⑤).
+- id: ch00-e02
+  rev: 1
+  placement: end
+  section: 0-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 이 과목을 장 순서대로 읽으면 설계 6단계를 ①부터 ⑥까지 번호 순서대로 만난다.
+  answer: false
+  explanation: '거짓이다. ⑤ 그림과 기록을 다루는 4장이 ③ 경계 나누기를 다루는 5·6장보다 앞에 있다. 장 순서로 늘어놓으면 ①, ②, ⑤, ③, ④, ⑥이다.
+
+    오답 해설: 참을 고르면 단계 번호와 장 순서가 같다고 본 것이다.
+
+    '
+  source:
+    quote: ⑤가 ③보다 먼저 온다.
+- id: ch00-e03
+  rev: 1
+  placement: end
+  section: 0-3
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: 4장부터 장마다 끝 무렵에 있고, 그 장에서 책방 서비스에 내린 결정 하나를 4장의 양식으로 적는 절의 이름을 쓴다. 빈칸은 ( ) 실습이다.
+  answer:
+  - 결정 기록
+  - 결정기록
+  - 결정 기록 실습
+  - 결정기록 실습
+  explanation: '4장부터 장마다 결정 기록 실습 절이 있고, 21·22장에서 그동안 적은 기록을 모아 다시 평가한다. 0~3장에는 기록 양식을 아직 배우지 않았으므로 이 절이 없다.
+
+    '
+  source:
+    quote: 4장부터는 장마다 끝 무렵에 결정 기록 실습 절이 있다.
+- id: ch00-e04
+  rev: 1
+  placement: end
+  section: 0-4
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 12장(데이터 아키텍처)을 읽기 전에 먼저 읽어야 하는 절은?
+  choices:
+  - 컴퓨터 공학 14-7·14-8절(저널링과 fsync)
+  - 컴퓨터 공학 21-6~21-8절(트랜잭션, ACID와 격리, 로그와 복구)
+  - 컴퓨터 공학 23-2절(부분 실패, 시간 제한, 재시도와 멱등 연산)
+  - 네트워크 보안 5-3절(위협 모델)
+  answer: 1
+  explanation: '0-4절 표에서 12장의 전제는 컴퓨터 공학 21-6~21-8절이다.
+
+    오답 해설: 14-7·14-8절은 12장에서 쓰지만 링크로만 잇는 절이라 먼저 읽지 않아도 된다. 23-2절은 11·16장, 5-3절은 20장의 전제다.
+
+    '
+  source:
+    quote: 예를 들어 12장은 컴퓨터 공학 21-6~21-8절을 전제로 하지만, 같은 장에서 쓰는 컴퓨터 공학 14-7·14-8절(저널링과 `fsync`)은 링크로만 잇는다.
+- id: ch00-e05
+  rev: 1
+  placement: end
+  section: 0-4
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: 어떤 arch 장이 다른 과목의 절과 "링크" 관계라면, 그 절을 먼저 읽지 않은 사람은 그 arch 장을 읽을 수 없다.
+  answer: false
+  explanation: '거짓이다. 링크는 읽지 않았어도 되도록 arch 장 안에서 짧게 정의하고 더 읽을거리로만 잇는 절이다. 먼저 읽어야 하는 것은 "전제" 관계의 절이다.
+
+    오답 해설: 참을 고르면 링크와 전제를 같은 관계로 본 것이다.
+
+    '
+  source:
+    quote: '**링크**는 읽지 않았어도 되도록 arch 장 안에서 짧게 정의하고, 더 읽을거리로만 잇는 절이다.'
+- id: ch00-e06
+  rev: 1
+  placement: end
+  section: 0-5
+  objective: 3
+  type: mcq
+  difficulty: 1
+  prompt: 책방 서비스는 장이 진행될수록 어떤 순서로 자라는가?
+  choices:
+  - 여러 서비스 → 모듈러 모놀리스 → 계층 → 한 파일
+  - 한 파일 → 여러 서비스 → 계층 → 모듈러 모놀리스
+  - 계층 → 한 파일 → 모듈러 모놀리스 → 여러 서비스
+  - 한 파일 → 계층 → 모듈러 모놀리스 → 메시지로 잇는 여러 서비스
+  answer: 3
+  explanation: '1장의 한 파일 스크립트에서 7장의 계층 구조, 9장의 모듈러 모놀리스, 11·15장의 메시지로 잇는 여러 서비스로 바뀐다. 장 번호의 순서와 같다.
+
+    오답 해설: 나머지 보기는 장 번호(1, 7, 9, 11·15장)의 순서와 맞지 않는다.
+
+    '
+  source:
+    quote: 한 파일 스크립트(→1장)에서 계층으로 나뉜 구조(→7장), 모듈러 모놀리스(→9장), 메시지로 잇는 여러 서비스(11·15장)로 바뀐다.
+- id: ch00-e07
+  rev: 1
+  placement: end
+  section: 0-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: "class Cart:\n    def __init__(self):\n        self.items = []\n\n    def add(self, book_id):\n        self.items.append(book_id)\n        return len(self.items)\n\na = Cart()\nb = Cart()\na.add(\"b1\")\na.add(\"b2\")\nprint(b.add(\"b3\"), a.items)\n"
+  choices:
+  - 1 ['b1', 'b2']
+  - 3 ['b1', 'b2', 'b3']
+  - 1 ['b1', 'b2', 'b3']
+  - 3 ['b1', 'b2']
+  answer: 0
+  explanation: '객체 두 개는 각자 따로 items를 가진다. b에는 b3 하나만 들어가 1을 돌려주고, a의 items는 b1, b2 그대로다.
+
+    오답 해설: "3 [''b1'', ''b2'', ''b3'']"와 "1 [''b1'', ''b2'', ''b3'']"는 두 객체가 items를 함께 쓴다고 보았다. "3 [''b1'', ''b2'']"는 b.add가 a의 개수까지 센다고 보았다.
+
+    '
+  source:
+    quote: 객체 두 개를 만들면 각자 따로 `items`를 가진다.
+- id: ch00-e08
+  rev: 1
+  placement: end
+  section: 0-8
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: "orders = [(\"kim\", 3), (\"lee\", 5), (\"kim\", 4)]\nspent = {}\nfor u, n in orders:\n    spent[u] = spent.get(u, 0) + n\nprint(sorted(spent, key=lambda u: spent[u])[0], spent[\"kim\"])\n"
+  choices:
+  - kim 7
+  - lee 7
+  - kim 4
+  - lee 5
+  answer: 1
+  explanation: 'kim은 3 + 4 = 7, lee는 5다. reverse 없이 금액을 기준으로 정렬하면 작은 것부터라 맨 앞은 lee다. 그래서 "lee 7"이다.
+
+    오답 해설: "kim 7"은 큰 것부터 정렬한다고 보았다. "kim 4"는 get으로 더하지 않고 마지막 값으로 덮어썼다고 보았다. "lee 5"는 둘째 값으로 lee의 금액을 출력한다고 잘못 읽었다.
+
+    '
+  source:
+    quote: '`sorted`에 딕셔너리를 넘기면 키를 정렬하고, `key`는 무엇을 기준으로 정렬할지 정하는 함수다.'
+- id: ch00-e09
+  rev: 1
+  placement: end
+  section: 0-7
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 원고가 성능이나 장애에 대한 결론을 낼 때 근거로 삼는 것은?
+  choices:
+  - 작성 PC에서 실제 서버를 띄워 잰 응답 시간
+  - 시드를 정한 시뮬레이션의 고정 출력
+  - 한 번 실행해 얻은 걸린 시간
+  - 실행할 때마다 다른 스레드의 끼어들기 순서
+  answer: 1
+  explanation: '시드를 정한 시뮬레이션은 같은 시드에서 같은 출력을 내므로 누구나 같은 결과를 확인할 수 있다. 원고는 결론을 이 고정 출력으로 낸다.
+
+    오답 해설: 실제 서버에서 잰 시간과 한 번 잰 걸린 시간은 환경과 실행마다 달라 참고로만 본다. 스레드 순서도 실행마다 달라 고정 출력으로 두지 않는다.
+
+    '
+  source:
+    quote: 결론은 시드를 정한 시뮬레이션의 고정 출력으로 낸다.
+- id: ch00-e10
+  rev: 1
+  placement: end
+  section: 0-7
+  objective: 4
+  type: blank
+  difficulty: 1
+  prompt: 두 사람이 각자 컴퓨터에서 `random.Random(…)`으로 생성기를 만들어 `random()`으로 똑같은 장애 순서를 흉내 내려 한다. 생성기를 만들 때 똑같이 맞춰야 하는 시작값을 두 글자로 쓴다.
+  answer:
+  - 시드
+  - seed
+  explanation: '난수 생성기에 주는 시작값인 시드가 같으면 같은 수열을 다시 만든다. 원고의 `random.Random(2027)`에서 2027이 시드다.
+
+    '
+  source:
+    quote: '`random.Random(2027)`에서 2027처럼 난수 생성기에 주는 시작값을 **시드**(seed)라고 한다.'
+- id: ch00-e11
+  rev: 1
+  placement: end
+  section: 0-6
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: 학습자 PC(Windows·WSL)에서 PostgreSQL을 설치해 24·25장의 실행 결과와 같은 결과가 나오는지는 작성 단계에서 확인했다.
+  answer: false
+  explanation: '거짓이다. 24·25장의 PostgreSQL 결과는 작성 환경에서 실행한 것이고, 학습자 PC에서 설치하고 같은 결과가 나오는지는 확인하지 않았다(미검증). 그 범위는 24·25장 첫머리의 표에 다시 적는다.
+
+    오답 해설: 참을 고르면 작성 환경의 결과가 모든 PC에서 확인되었다고 본 것이다.
+
+    '
+  source:
+    quote: 학습자 PC(Windows·WSL)에서 PostgreSQL을 설치하고 같은 결과가 나오는지는 확인하지 않았다(미검증).

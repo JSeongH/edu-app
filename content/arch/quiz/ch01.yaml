@@ -1,0 +1,371 @@
+- id: ch01-i01
+  rev: 1
+  placement: inline
+  section: 1-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 이 과목의 작업 정의(구조, 결정, 근거)에서 책방 v1의 "근거"에 해당하는 것은?
+  choices:
+  - "`place_order` 하나가 전역 딕셔너리 넷을 모두 읽고 쓴다"
+  - 모든 상태를 한 프로세스의 메모리에 둔다
+  - 개발자 3명이 6개월 안에 첫 판을 내야 해서 가장 단순한 한 파일 구조를 골랐다
+  - "`search_books`는 제목에 검색어가 들어 있는 책을 찾는다"
+  answer: 2
+  explanation: |
+    근거는 선택을 한 이유와 그때의 맥락이다. 팀 규모와 일정(가정) 때문에 한 파일 구조를 골랐다는 것은 이유이므로 근거다. 근거는 코드에 남지 않아 따로 적어야 한다.
+    오답 해설: "`place_order` 하나가 …"는 코드에서 읽히는 구성 요소와 관계, 곧 구조다. "모든 상태를 한 프로세스의 메모리에 둔다"는 구조를 그렇게 만든 선택, 곧 결정이다. "`search_books`는 …"는 함수가 하는 일을 적은 것으로 이유가 들어 있지 않다.
+  source:
+    quote: 결정과 근거는 코드에 남지 않는다.
+- id: ch01-i02
+  rev: 1
+  placement: inline
+  section: 1-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    import ast, difflib
+
+    def touched(old, new):
+        spans = [(n.name, n.lineno, n.end_lineno)
+                 for n in ast.parse(new).body if isinstance(n, ast.FunctionDef)]
+        sm = difflib.SequenceMatcher(None, old.splitlines(), new.splitlines(), autojunk=False)
+        out = set()
+        for tag, i1, i2, j1, j2 in sm.get_opcodes():
+            if tag == "equal":
+                continue
+            for j in range(j1, j2):
+                out |= {name for name, first, last in spans if first <= j + 1 <= last}
+        return sorted(out)
+
+    old = "def a():\n    return 1\n\n\ndef b():\n    return 2\n"
+    new = "def a():\n    return 1\n\n\ndef b():\n    x = 2\n    return x\n"
+    print(touched(old, new))
+  choices:
+  - "['a', 'b']"
+  - "['b']"
+  - "[]"
+  - "['a']"
+  answer: 1
+  explanation: |
+    두 판은 `b`의 몸통만 다르다. `equal`이 아닌 단계의 뒤 판 줄 번호(j)는 6·7번째 줄이고, 그 줄은 `b`의 범위(5~7번째 줄) 안에 있다. 그래서 `['b']`다.
+    오답 해설: "['a', 'b']"는 같은 줄(`equal`)까지 센 경우다. "['a']"는 바뀐 줄을 앞 정의에 붙인 경우인데, `a`의 줄은 하나도 바뀌지 않았다. "[]"는 바뀐 줄을 하나도 찾지 못한 경우인데, `return 2`가 두 줄로 바뀌었다.
+  source:
+    quote: 바뀐 줄마다 그 줄을 품은 최상위 정의를 ast의 lineno와 end_lineno로 찾는다.
+- id: ch01-i03
+  rev: 1
+  placement: inline
+  section: 1-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 두 개발자가 같은 v1에서 시작해 한 사람은 할인 쿠폰을, 다른 사람은 새 결제 수단을 더했다. 1-3절의 관찰로 볼 때 두 변경을 합칠 때 생기는 일은?
+  choices:
+  - 두 기능은 서로 다른 함수를 고쳤으므로 그대로 합쳐진다
+  - 재고 부족 알림과 마찬가지로 줄을 끼워 넣기만 해서 겹치는 줄이 없다
+  - 둘 다 `place_order`의 머리 줄을 고쳐 써서, 매개변수 둘을 손으로 합쳐야 한다
+  - 바뀐 줄 수가 10줄 안쪽이므로 합치는 데 문제가 생길 수 없다
+  answer: 2
+  explanation: |
+    `rewritten`으로 v1에서 고쳐 쓴 줄을 모으면 두 기능이 모두 21번째 줄(`def place_order(user):`)을 고쳐 쓴다. 한쪽은 `coupon=None`, 다른 쪽은 `method="카드"`를 더하므로 합치는 사람이 둘을 한 줄로 합쳐야 한다.
+    오답 해설: 두 기능은 모두 `place_order`를 고쳤다. 줄을 끼워 넣기만 한 것은 재고 부족 알림뿐이다. 본문은 바뀐 줄이 적다고 변경이 쉬운 것은 아니라고 적었다.
+  source:
+    quote: 두 변경을 합치는 사람은 매개변수 둘을 손으로 합쳐야 한다.
+- id: ch01-i04
+  rev: 1
+  placement: inline
+  section: 1-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 기능 셋을 더해도 `ORDERS`를 쓰는 코드는 2곳 그대로였다. 그런데도 본문이 주문 기록의 저장소와 형식을 가장 비싼 결정 후보로 본 까닭은?
+  choices:
+  - 기능이 늘 때마다 `ORDERS`를 쓰는 코드가 가장 빠르게 늘었기 때문이다
+  - 출시 뒤 그 형식으로 쌓인 주문 기록까지 옮겨야 하기 때문이다
+  - 출력 문구처럼 한 줄에만 있어 찾기 어렵기 때문이다
+  - 리스트는 딕셔너리보다 느려서 응답 시간 목표를 늘 어기기 때문이다
+  answer: 1
+  explanation: |
+    되돌리기 비용의 원천은 코드 참조만이 아니다. 주문은 날마다 쌓인다. 하루 1,000건 가정이면 180일 뒤 180,000건이고, 형식을 바꾸면 그 기록을 모두 옮겨야 한다.
+    오답 해설: 측정 결과 `ORDERS` 참조는 2곳 그대로였다. 가장 많이 는 것은 `STOCK`이다. 출력 문구는 본문이 되돌리기 쉬운 예로 든 것이다. 리스트와 딕셔너리의 속도는 본문이 다루지 않았다.
+  source:
+    quote: 코드 참조만이 아니다. 주문 기록이 쌓이면 형식을 바꿀 때 쌓인 기록까지 옮겨야 한다.
+- id: ch01-i05
+  rev: 1
+  placement: inline
+  section: 1-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 결정 "책 가격을 정수(원 단위)로 저장한다"를 1-5절의 네 판단 질문으로 가르면?
+  choices:
+  - 설계다. 코드 한 줄로 정하는 결정이기 때문이다
+  - 아키텍처다. 저장하는 데이터의 형식을 정하기 때문이다
+  - 설계다. 품질 목표와 관계가 없기 때문이다
+  - 아키텍처다. 코드 한 줄의 결정은 모두 아키텍처이기 때문이다
+  answer: 1
+  explanation: |
+    둘째 질문 "저장하는 데이터의 형식을 정하는가?"에 "예"다. 네 질문 가운데 하나라도 "예"이면 이 과목은 아키텍처의 일로 다룬다.
+    오답 해설: 코드가 한 줄인지는 기준이 아니다. 쿠폰 내림처럼 한 줄도 아키텍처로 분류될 수 있고, 변수 이름처럼 한 줄이 설계로 분류될 수도 있다. 품질 목표와 관계없어도 다른 질문 하나에 걸리면 아키텍처다.
+  source:
+    quote: 저장하는 데이터의 형식을 정하는가?
+- id: ch01-i06
+  rev: 1
+  placement: inline
+  section: 1-6
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 1-6절의 점수를 그대로 두고 가중치만 바꿨다. 아래 Python 코드의 출력은?
+  code: |
+    SCORES = {
+        "A": {"단순함": 3, "결제 수단 추가": 1, "따로 배포": 1},
+        "B": {"단순함": 2, "결제 수단 추가": 3, "따로 배포": 1},
+        "C": {"단순함": 1, "결제 수단 추가": 3, "따로 배포": 3},
+    }
+
+    def rank(weights):
+        total = {opt: sum(weights[k] * s[k] for k in weights) for opt, s in SCORES.items()}
+        return sorted(total.items(), key=lambda kv: (-kv[1], kv[0]))
+
+    print(rank({"단순함": 1, "결제 수단 추가": 3, "따로 배포": 0}))
+  choices:
+  - "[('B', 11), ('C', 10), ('A', 6)]"
+  - "[('C', 10), ('B', 11), ('A', 6)]"
+  - "[('A', 6), ('C', 10), ('B', 11)]"
+  - "[('B', 12), ('A', 11), ('C', 9)]"
+  answer: 0
+  explanation: |
+    A는 1×3 + 3×1 + 0 = 6, B는 1×2 + 3×3 + 0 = 11, C는 1×1 + 3×3 + 0 = 10이다. 점수가 큰 순으로 정렬하므로 B, C, A다.
+    오답 해설: "[('C', 10), ('B', 11), …]"는 정렬 순서가 틀렸다. "[('A', 6), …]"는 작은 순으로 정렬했다. "[('B', 12), ('A', 11), ('C', 9)]"는 본문의 "개발자 3명, 6개월" 가중치 결과로, 가중치를 바꾼 것을 반영하지 않았다.
+  source:
+    quote: 요점은 점수가 아니라, 가중치가 바뀌면 순위가 바뀐다는 것이다.
+- id: ch01-i07
+  rev: 1
+  placement: inline
+  section: 1-6
+  objective: 5
+  type: ox
+  difficulty: 2
+  prompt: 결제를 결제 수단 표(선택지 B)로 정리하면, 그 뒤에는 재고 부족 알림을 더할 때도 `place_order`를 고치지 않아도 된다.
+  answer: false
+  explanation: |
+    거짓이다. `measure(V1B, LOW_B)`의 결과는 여전히 `['place_order']`였다. B는 결제 수단 추가라는 변경만 싸게 만든다. 구조는 그 구조가 예상한 변경만 싸게 만든다.
+    오답 해설: 참을 고르면 한 번의 정리가 모든 기능 추가를 싸게 만든다고 본 것이다.
+  source:
+    quote: 그런데 재고 알림은 B에서도 여전히 place_order를 고친다.
+- id: ch01-i08
+  rev: 1
+  placement: inline
+  section: 1-7
+  objective: 6
+  type: mcq
+  difficulty: 1
+  prompt: 개발자 3명인 책방 팀에는 아키텍트라는 직함이 없다. 1-7절의 관점으로 맞는 것은?
+  choices:
+  - 아키텍트가 없으므로 이 팀의 코드에는 아키텍처가 없다
+  - 누군가는 비싼 결정을 찾고 트레이드오프를 따지는 역할을 맡아야 한다
+  - 함수 이름까지 모든 결정을 한 사람이 내려야 한다
+  - 아키텍트 직함을 가진 사람을 새로 뽑기 전에는 결정을 미뤄야 한다
+  answer: 1
+  explanation: |
+    이 과목에서 아키텍트는 직함이 아니라 역할이다. 직함이 없어도 비싼 결정을 찾고 트레이드오프를 따지는 일은 누군가 해야 한다.
+    오답 해설: 1-2절에서 보았듯 아무도 정하지 않아도 구조는 생기므로 아키텍처가 없는 코드는 없다. 본문은 1-5절의 질문에 모두 "아니요"인 결정은 그 코드를 쓰는 사람이 정하는 편이 빠르다고 적었다. 사람을 뽑을 때까지 결정을 미루라는 내용은 없다.
+  source:
+    quote: 그래도 누군가는 1-4절의 비싼 결정을 찾고 1-6절의 트레이드오프를 따져야 한다.
+- id: ch01-e01
+  rev: 1
+  placement: end
+  section: 1-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: ISO/IEC/IEEE 42010:2022는 아키텍처 자체가 아니라 아키텍처를 적은 문서(아키텍처 기술)에 대한 요구를 다룬다.
+  answer: true
+  explanation: |
+    참이다. 표준 소개 페이지는 "Architectures are not the subject of this document."라고 적는다. 아키텍처와 그것을 적은 문서는 다르다.
+    오답 해설: 거짓을 고르면 표준이 좋은 아키텍처의 조건을 정한다고 본 것이다.
+  source:
+    quote: 아키텍처와 그것을 그린 문서는 다르다는 뜻이다.
+- id: ch01-e02
+  rev: 1
+  placement: end
+  section: 1-2
+  objective: 1
+  type: mcq
+  difficulty: 1
+  prompt: 작업 정의의 세 부분 가운데 코드를 읽어서 알아낼 수 있는 것은?
+  choices:
+  - 근거
+  - 결정과 근거
+  - 결정
+  - 구조
+  answer: 3
+  explanation: |
+    함수와 전역 이름의 관계는 `ast`로 코드를 읽어 바로 뽑을 수 있었다. 구조는 코드에 있다.
+    오답 해설: 결정(왜 그 구조가 되었나의 선택)과 근거(이유, 버린 대안)는 코드에 남지 않는다. 그래서 4장의 결정 기록으로 따로 적는다.
+  source:
+    quote: 구조는 코드에서 읽을 수 있다.
+- id: ch01-e03
+  rev: 1
+  placement: end
+  section: 1-2
+  objective: 1
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    import ast
+
+    src = "X = {}\nY = []\n\n\ndef f():\n    X['a'] = 1\n\n\ndef g():\n    Y.append(X)\n"
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.FunctionDef):
+            names = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)}
+            print(node.name, sorted(names & {"X", "Y"}))
+  choices:
+  - |-
+    f ['X']
+    g ['Y']
+  - |-
+    f ['X']
+    g ['X', 'Y']
+  - |-
+    g ['X', 'Y']
+    f ['X']
+  - |-
+    f []
+    g ['X', 'Y']
+  answer: 1
+  explanation: |
+    `body`는 최상위 문장을 순서대로 담으므로 `f`가 먼저, `g`가 나중이다. `f`는 `X`를, `g`는 `Y`와 인자로 넘긴 `X`를 쓴다. 이름은 `sorted`로 정렬해 출력한다.
+    오답 해설: "g ['Y']"는 `append`의 인자 `X`를 놓쳤다. `g`가 먼저 나오는 보기는 `body`의 순서를 놓쳤다. "f []"는 `X['a']`의 `X`도 `Name`이라는 점을 놓쳤다.
+  source:
+    quote: ast.parse는 소스를 구문 나무로 바꾸고, 나무의 맨 위 body에는 파일의 최상위 문장이 순서대로 들어 있다.
+- id: ch01-e04
+  rev: 1
+  placement: end
+  section: 1-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: 1-3절에서 할인 쿠폰, 새 결제 수단, 재고 부족 알림이 모두 고친 함수의 이름을 쓴다.
+  answer:
+  - place_order
+  explanation: |
+    `measure`의 결과에서 세 기능 모두 고친 정의에 `place_order`가 들어 있었다. 바꾸는 이유가 서로 다른 기능이 한 함수에 몰린 것이다.
+  source:
+    quote: 세 기능이 모두 place_order를 고친다.
+- id: ch01-e05
+  rev: 1
+  placement: end
+  section: 1-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 1-3절의 `measure`처럼 바뀐 줄과 정의를 세는 모형으로 알 수 있는 것은?
+  choices:
+  - 변경이 어느 정의에 몰리는지
+  - 변경이 얼마나 어려운지
+  - 변경 뒤 버그가 생길지
+  - 변경이 다른 모듈로 얼마나 번지는지
+  answer: 0
+  explanation: |
+    이 모형은 바뀐 줄이 어느 최상위 정의에 속하는지 센다. 그래서 변경이 어디에 몰리는지 본다.
+    오답 해설: 본문은 바뀐 줄이 적다고 변경이 쉬운 것은 아니라고 적었다. 버그 여부는 줄 수로 알 수 없다. 모듈 사이로 번지는 변경은 5장에서 의존 그래프로 잰다.
+  source:
+    quote: 이 모형은 "어디에 몰리나"를 보는 데 쓴다.
+- id: ch01-e06
+  rev: 1
+  placement: end
+  section: 1-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 1-4절의 되돌리기 비용의 세 원천으로 볼 때, 나중에 되돌리기 가장 어려운 결정은?
+  choices:
+  - "`place_order` 안의 지역 변수 이름을 `total`로 한다"
+  - 배송 알림 출력 문구를 "주문 접수"로 한다
+  - 결제 회사와 주고받는 요청의 형식을 정한다
+  - "`search_books`를 리스트 컴프리헨션으로 쓴다"
+  answer: 2
+  explanation: |
+    결제 회사와의 요청 형식은 바깥과 맺은 약속이다. 약속을 믿는 쪽은 내가 고칠 수 없으므로 되돌리려면 상대와 함께 바꿔야 한다.
+    오답 해설: 지역 변수 이름, 출력 문구, 한 함수 안의 문법 선택은 기대는 코드도, 쌓이는 데이터도, 바깥 약속도 없다. 언제 바꿔도 비용이 거의 같다.
+  source:
+    quote: 약속을 믿는 쪽이 늘고, 그쪽은 내가 고칠 수 없다
+- id: ch01-e07
+  rev: 1
+  placement: end
+  section: 1-4
+  objective: 3
+  type: predict
+  difficulty: 3
+  prompt: 1-4절의 `ref_counts`와 같은 방법으로 이름 `S`를 센다. 아래 Python 코드의 출력은?
+  code: |
+    import ast
+
+    src = "S = {}\n\n\ndef f():\n    S['a'] = S.get('a', 0) + 1\n    return S\n"
+    print(sum(1 for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Name) and n.id == "S"))
+  choices:
+  - '2'
+  - '3'
+  - '4'
+  - '1'
+  answer: 2
+  explanation: |
+    `S = {}`의 대입 대상, `S['a']`의 `S`, `S.get`의 `S`, `return S`의 `S`가 모두 `Name`이다. 그래서 4다. v1의 `STOCK`이 3으로 세어진 것도 정의 한 줄과 사용 두 곳을 더한 값이다.
+    오답 해설: 3은 정의 줄을 빼고 사용만 센 경우다. 2는 한 줄에 두 번 나온 `S`를 한 번으로 센 데다 정의도 뺀 경우다. 1은 정의만 센 경우다.
+  source:
+    quote: 세 기능을 모두 더한 판 V3를 만들고, 전역 이름마다 코드에서 몇 번 쓰이는지 센다.
+- id: ch01-e08
+  rev: 1
+  placement: end
+  section: 1-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 이 과목의 판단 질문으로 가르면, 한 함수 안의 코드 한 줄로 끝나는 결정은 언제나 설계의 일이다.
+  answer: false
+  explanation: |
+    거짓이다. 쿠폰 할인을 정수 나눗셈으로 내림하는 결정은 한 줄이지만 사용자가 받는 금액을 정하므로 "바깥 약속" 질문에 걸려 아키텍처로 분류했다. 검색 방식도 한 줄이지만 품질 목표 질문에 걸렸다.
+    오답 해설: 참을 고르면 코드의 크기로 분류한 것이다. 기준은 그 결정이 무엇에 영향을 주느냐다.
+  source:
+    quote: 같은 코드 한 줄도 무엇에 영향을 주는지에 따라 분류가 갈린다.
+- id: ch01-e09
+  rev: 1
+  placement: end
+  section: 1-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 1-6절의 표에서 선택지 C(결제를 별도 서비스로 나누기)를 쓰지 않는 편이 나은 경우는?
+  choices:
+  - 결제 수단이 자주 늘 것이 분명할 때
+  - 팀이 작고 한 팀이 결제와 주문을 함께 고칠 때
+  - 결제를 다른 팀이 따로 배포해야 할 때
+  - 결제 수단이 하나뿐이고 늘 계획이 없을 때
+  answer: 1
+  explanation: |
+    C는 따로 배포할 수 있는 대신 네트워크 실패와 중복 결제 같은 분산의 비용을 떠안는다. 한 팀이 결제와 주문을 함께 고친다면 따로 배포해 얻는 것이 적고 비용만 남는다.
+    오답 해설: "결제 수단이 자주 늘 것이 분명할 때"는 A를 쓰지 않는 편이 나은 경우다. "결제 수단이 하나뿐이고 …"는 B의 칸이다. "다른 팀이 따로 배포해야 할 때"는 오히려 C가 얻는 것이다.
+  source:
+    quote: 팀이 작고 한 팀이 결제와 주문을 함께 고칠 때
+- id: ch01-e10
+  rev: 1
+  placement: end
+  section: 1-6
+  objective: 5
+  type: blank
+  difficulty: 1
+  prompt: 단순함을 얻으려고 결제 수단 추가의 쉬움을 내주는 것처럼, 한쪽을 얻으려고 다른 쪽을 내주는 관계를 가리키는 용어를 쓴다.
+  answer:
+  - 트레이드오프
+  - 트레이드 오프
+  - trade-off
+  - tradeoff
+  explanation: |
+    트레이드오프(trade-off)다. 트레이드오프 사고는 가장 좋은 구조를 찾는 것이 아니라, 맥락을 적고 선택지마다 얻는 것과 포기하는 것을 적고 고른 이유를 남기는 것이다.
+  source:
+    quote: 트레이드오프 사고는 "가장 좋은 구조"를 찾는 것이 아니다.

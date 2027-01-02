@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 500" role="img" aria-labelledby="title desc">
+  <title id="title">제약이 설계 후보를 줄이는 깔때기</title>
+  <desc id="desc">위에서 아래로 좁아지는 깔때기가 왼쪽에 있고, 띠마다 남은 후보 수가 적혀 있다. 맨 위 띠는 시작으로 설계 후보 8개다. 둘째 띠는 기술 제약(팀이 아는 언어는 Python)으로 6개가 남고 마이크로서비스(Go)와 모놀리스(Java)가 빠진다. 셋째 띠는 조직 제약(개발자 3명)으로 5개가 남고 마이크로서비스(Python)가 빠진다. 넷째 띠는 일정 제약(6개월 안에 첫 출시)으로 4개가 남고 7개월이 걸리는 서버리스 함수가 빠진다. 다섯째 띠는 예산 제약(운영비 월 30만 원 이하)으로 3개가 남고 월 35만 원인 모놀리스+검색 엔진이 빠진다. 여섯째 띠는 규제 제약(개인정보를 국내에 보관)으로 2개가 남고 해외 쇼핑몰 솔루션이 빠진다. 띠의 폭은 남은 후보 수에 비례한다. 각 띠 오른쪽에 제약 이름과 빠진 후보가 글로 적혀 있다. 깔때기 아래 화살표는 남은 두 후보인 모놀리스와 모듈러 모놀리스를 가리키고, 이 둘은 2장의 품질 목표로 비교한다고 적혀 있다. 수치는 모두 3장의 가정이다.</desc>
+  <rect width="680" height="500" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">제약은 설계 후보를 줄인다</text>
+    <path d="M20 60 H260 L230 108 H50 Z" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="140" y="90" font-size="16" font-weight="700" text-anchor="middle">8</text>
+    <text x="290" y="80" font-size="14" font-weight="700">시작: 설계 후보 8개</text>
+    <text x="290" y="99" font-size="12">수치는 모두 이 장의 가정</text>
+    <path d="M50 118 H230 L215 166 H65 Z" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="140" y="148" font-size="16" font-weight="700" text-anchor="middle">6</text>
+    <text x="290" y="138" font-size="14" font-weight="700">기술: 팀이 아는 언어는 Python</text>
+    <text x="290" y="157" font-size="12">6개 남음 · 빠짐: 마이크로서비스(Go), 모놀리스(Java)</text>
+    <path d="M65 176 H215 L200 224 H80 Z" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="140" y="206" font-size="16" font-weight="700" text-anchor="middle">5</text>
+    <text x="290" y="196" font-size="14" font-weight="700">조직: 개발자 3명</text>
+    <text x="290" y="215" font-size="12">5개 남음 · 빠짐: 마이크로서비스(Python)</text>
+    <path d="M80 234 H200 L185 282 H95 Z" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="140" y="264" font-size="16" font-weight="700" text-anchor="middle">4</text>
+    <text x="290" y="254" font-size="14" font-weight="700">일정: 6개월 안에 첫 출시</text>
+    <text x="290" y="273" font-size="12">4개 남음 · 빠짐: 서버리스 함수(7개월)</text>
+    <path d="M95 292 H185 L170 340 H110 Z" fill="#5a2626" stroke="#fc8181" stroke-width="1.5"/>
+    <text x="140" y="322" font-size="16" font-weight="700" text-anchor="middle">3</text>
+    <text x="290" y="312" font-size="14" font-weight="700">예산: 운영비 월 30만 원 이하</text>
+    <text x="290" y="331" font-size="12">3개 남음 · 빠짐: 모놀리스+검색 엔진(월 35만 원)</text>
+    <path d="M110 350 H170 L162.5 398 H117.5 Z" fill="#17181c" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="140" y="380" font-size="16" font-weight="700" text-anchor="middle">2</text>
+    <text x="290" y="370" font-size="14" font-weight="700">규제: 개인정보를 국내에 보관</text>
+    <text x="290" y="389" font-size="12">2개 남음 · 빠짐: 해외 쇼핑몰 솔루션</text>
+    <g stroke="#a0aec0" stroke-width="1" stroke-dasharray="3 3">
+      <path d="M249 84 H282"/>
+      <path d="M226.5 142 H282"/>
+      <path d="M211.5 200 H282"/>
+      <path d="M196.5 258 H282"/>
+      <path d="M181.5 316 H282"/>
+      <path d="M170.25 374 H282"/>
+    </g>
+    <path d="M140 402 V424" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+    <path d="M140 432 l-6 -10 h12 z" fill="#e2e8f0"/>
+    <rect x="24" y="436" width="632" height="50" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="40" y="457" font-size="14" font-weight="700">남은 후보 2개: 모놀리스, 모듈러 모놀리스</text>
+    <text x="40" y="476" font-size="12">제약은 후보를 줄일 뿐 고르지 않는다. 남은 둘은 2장의 품질 목표로 비교한다(7장부터).</text>
+  </g>
+</svg>

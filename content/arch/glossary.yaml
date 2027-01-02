@@ -1,1 +1,277 @@
-[]
+# arch 용어 사전. 장별 작성자 용어 파일을 합쳤다(같은 용어·영문은 앞 장 하나만 남김).
+- term: 모형
+  english: model
+  defined_in: ch00
+- term: 시드
+  english: seed
+  defined_in: ch00
+- term: 아키텍처
+  english: architecture
+  defined_in: ch01
+- term: 아키텍처 기술
+  english: architecture description
+  defined_in: ch01
+- term: 되돌리기 비용
+  english: reversal cost
+  defined_in: ch01
+- term: 설계
+  english: design
+  defined_in: ch01
+- term: 트레이드오프
+  english: trade-off
+  defined_in: ch01
+- term: 아키텍트
+  english: architect
+  defined_in: ch01
+- term: 기능 요구
+  english: functional requirement
+  defined_in: ch02
+- term: 품질 요구
+  english: quality requirement
+  defined_in: ch02
+- term: 품질 속성
+  english: quality attribute
+  defined_in: ch02
+- term: 인덱스
+  english: index
+  defined_in: ch02
+- term: 품질 특성
+  english: quality characteristic
+  defined_in: ch02
+- term: 품질 속성 시나리오
+  english: quality attribute scenario
+  defined_in: ch02
+- term: 자극원
+  english: source of stimulus
+  defined_in: ch02
+- term: 자극
+  english: stimulus
+  defined_in: ch02
+- term: 환경
+  english: environment
+  defined_in: ch02
+- term: 대상
+  english: artifact
+  defined_in: ch02
+- term: 응답
+  english: response
+  defined_in: ch02
+- term: 응답 측정
+  english: response measure
+  defined_in: ch02
+- term: 평균
+  english: mean
+  defined_in: ch02
+- term: 백분위
+  english: percentile
+  defined_in: ch02
+- term: p95
+  english: 95th percentile
+  defined_in: ch02
+- term: 중앙값
+  english: median
+  defined_in: ch02
+- term: 최근접 순위 방식
+  english: nearest-rank method
+  defined_in: ch02
+- term: 효용 트리
+  english: utility tree
+  defined_in: ch02
+- term: 제약
+  english: constraint
+  defined_in: ch03
+- term: 가정
+  english: assumption
+  defined_in: ch03
+- term: 위험
+  english: risk
+  defined_in: ch03
+- term: 콘웨이 법칙
+  english: Conway's law
+  defined_in: ch03
+- term: 봉투 뒷면 계산
+  english: back-of-the-envelope calculation
+  defined_in: ch03
+- term: 초당 요청
+  english: requests per second, RPS
+  defined_in: ch03
+- term: 피크
+  english: peak
+  defined_in: ch03
+- term: 대역폭
+  english: bandwidth
+  defined_in: ch03
+- term: 민감도
+  english: sensitivity
+  defined_in: ch03
+- term: 단가
+  english: unit cost
+  defined_in: ch03
+- term: 인월
+  english: person-month
+  defined_in: ch03
+- term: C4 모델
+  english: C4 model
+  defined_in: ch04
+- term: 시스템 맥락도
+  english: system context diagram
+  defined_in: ch04
+- term: 컨테이너도
+  english: container diagram
+  defined_in: ch04
+- term: 컴포넌트도
+  english: component diagram
+  defined_in: ch04
+- term: 소프트웨어 시스템
+  english: software system
+  defined_in: ch04
+- term: 컨테이너
+  english: container
+  defined_in: ch04
+- term: 배포 그림
+  english: deployment diagram
+  defined_in: ch04
+- term: 범례
+  english: legend
+  defined_in: ch04
+- term: 아키텍처 결정 기록
+  english: architecture decision record, ADR
+  defined_in: ch04
+- term: 제안
+  english: proposed
+  defined_in: ch04
+- term: 채택
+  english: accepted
+  defined_in: ch04
+- term: 폐기
+  english: deprecated
+  defined_in: ch04
+- term: 대체
+  english: superseded
+  defined_in: ch04
+- term: 아키텍처상 중요한 결정
+  english: architecturally significant decision
+  defined_in: ch04
+- term: 결정 기록 모음
+  english: decision log
+  defined_in: ch04
+- term: 정보 은닉
+  english: information hiding
+  defined_in: ch05
+- term: 인터페이스
+  english: interface
+  defined_in: ch05
+- term: 구현
+  english: implementation
+  defined_in: ch05
+- term: 결합도
+  english: coupling
+  defined_in: ch05
+- term: 데이터 결합
+  english: data coupling
+  defined_in: ch05
+- term: 제어 결합
+  english: control coupling
+  defined_in: ch05
+- term: 추상 구문 트리
+  english: abstract syntax tree
+  defined_in: ch05
+- term: 응집도
+  english: cohesion
+  defined_in: ch05
+- term: 우연적 응집
+  english: coincidental cohesion
+  defined_in: ch05
+- term: 기능적 응집
+  english: functional cohesion
+  defined_in: ch05
+- term: 의존성
+  english: dependency
+  defined_in: ch05
+- term: 사이클
+  english: cycle
+  defined_in: ch05
+- term: 순환 의존
+  english: circular dependency
+  defined_in: ch05
+- term: 변경 파급
+  english: change propagation
+  defined_in: ch05
+- term: 팬인
+  english: fan-in
+  defined_in: ch05
+- term: 팬아웃
+  english: fan-out
+  defined_in: ch05
+- term: 불안정성
+  english: instability
+  defined_in: ch05
+- term: 도메인 주도 설계
+  english: domain-driven design, DDD
+  defined_in: ch06
+- term: 도메인
+  english: domain
+  defined_in: ch06
+- term: 유비쿼터스 언어
+  english: ubiquitous language
+  defined_in: ch06
+- term: 하위 도메인
+  english: subdomain
+  defined_in: ch06
+- term: 핵심 도메인
+  english: core domain
+  defined_in: ch06
+- term: 일반 하위 도메인
+  english: generic subdomain
+  defined_in: ch06
+- term: 지원 하위 도메인
+  english: supporting subdomain
+  defined_in: ch06
+- term: 경계 맥락
+  english: bounded context
+  defined_in: ch06
+- term: 컨텍스트 맵
+  english: context map
+  defined_in: ch06
+- term: 업스트림
+  english: upstream
+  defined_in: ch06
+- term: 다운스트림
+  english: downstream
+  defined_in: ch06
+- term: 고객-공급자
+  english: customer/supplier development
+  defined_in: ch06
+- term: 순응자
+  english: conformist
+  defined_in: ch06
+- term: 부패 방지 계층
+  english: anticorruption layer
+  defined_in: ch06
+- term: 공유 커널
+  english: shared kernel
+  defined_in: ch06
+- term: 공개 호스트 서비스
+  english: open-host service
+  defined_in: ch06
+- term: 공표된 언어
+  english: published language
+  defined_in: ch06
+- term: 각자의 길
+  english: separate ways
+  defined_in: ch06
+- term: 파트너십
+  english: partnership
+  defined_in: ch06
+- term: 불변 조건
+  english: invariant
+  defined_in: ch06
+- term: 애그리거트
+  english: aggregate
+  defined_in: ch06
+- term: 애그리거트 루트
+  english: aggregate root
+  defined_in: ch06
+- term: 데이터 소유권
+  english: data ownership
+  defined_in: ch06

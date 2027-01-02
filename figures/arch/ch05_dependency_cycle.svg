@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 732 400" role="img" aria-labelledby="title desc">
+  <title id="title">책방 서비스 모듈의 의존 그래프: 순환을 끊기 전과 후</title>
+  <desc id="desc">두 그래프가 나란히 있다. 상자는 모듈이고 화살표 A에서 B는 A가 B를 import한다는 뜻이다. 두 그래프 모두 모듈을 세 줄에 놓았다. 맨 위 줄은 ordering, 가운데 줄은 왼쪽부터 cart와 inventory, 맨 아래 줄은 왼쪽부터 payment, catalog, notification이다. 왼쪽 고치기 전 그래프는 간선 8개에 순환 2개다. 검은 화살표는 cart에서 catalog, inventory에서 catalog, ordering에서 cart, ordering에서 payment다. ordering에서 payment로 가는 화살표는 왼쪽으로 돌아 내려간다. 빨간 화살표 네 개와 빨간 상자 셋(ordering, inventory, notification)은 ordering에서 inventory와 inventory에서 ordering, ordering에서 notification과 notification에서 ordering으로, 두 쌍이 서로 마주 보며 순환을 만든다는 표시다. 오른쪽 고친 뒤 그래프는 간선 6개에 순환 0개다. inventory에서 ordering, notification에서 ordering 화살표가 없어졌고, 남은 여섯 화살표는 모두 위 줄에서 아래 줄로 향한다. 오른쪽 아래에 get_ready 단계가 1단계 catalog, notification, payment, 2단계 cart, inventory, 3단계 ordering으로 적혀 있다.</desc>
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c53030"/></marker>
+  </defs>
+  <rect width="732" height="400" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="19" font-weight="700">의존은 한 방향으로 흘러야 순환이 없다</text>
+    <rect x="20" y="50" width="336" height="290" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="34" y="72" font-size="15" font-weight="700">고치기 전</text>
+    <text x="342" y="72" font-size="12" text-anchor="end" fill="#718096">간선 8 · 순환 2</text>
+    <path d="M145 210.0 L175 273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M235 210.0 L205 273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M170 115.0 L140 178.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M200 115.0 L235 178.0" fill="none" stroke="#c53030" stroke-width="2" marker-end="url(#ah-red)"/>
+    <path d="M145 100 H70 V273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M225 106 H304 V273.0" fill="none" stroke="#c53030" stroke-width="2" marker-end="url(#ah-red)"/>
+    <path d="M252 180.0 L216 117.0" fill="none" stroke="#c53030" stroke-width="2" marker-end="url(#ah-red)"/>
+    <path d="M318 275.0 V94 H227" fill="none" stroke="#c53030" stroke-width="2" marker-end="url(#ah-red)"/>
+    <rect x="145.0" y="85.0" width="80" height="30" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="185" y="105" font-size="13" text-anchor="middle">ordering</text>
+    <rect x="90.0" y="180.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="130" y="200" font-size="13" text-anchor="middle">cart</text>
+    <rect x="210.0" y="180.0" width="80" height="30" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="250" y="200" font-size="13" text-anchor="middle">inventory</text>
+    <rect x="30.0" y="275.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="70" y="295" font-size="13" text-anchor="middle">payment</text>
+    <rect x="150.0" y="275.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="190" y="295" font-size="13" text-anchor="middle">catalog</text>
+    <rect x="270.0" y="275.0" width="80" height="30" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.5"/>
+    <text x="310" y="295" font-size="13" text-anchor="middle">notification</text>
+    <rect x="376" y="50" width="336" height="290" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="390" y="72" font-size="15" font-weight="700">고친 뒤</text>
+    <text x="698" y="72" font-size="12" text-anchor="end" fill="#718096">간선 6 · 순환 0</text>
+    <path d="M501 210.0 L531 273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M591 210.0 L561 273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M526 115.0 L496 178.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M556 115.0 L591 178.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M501 100 H426 V273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <path d="M581 106 H660 V273.0" fill="none" stroke="#1f2d3a" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+    <rect x="501.0" y="85.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="541" y="105" font-size="13" text-anchor="middle">ordering</text>
+    <rect x="446.0" y="180.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="486" y="200" font-size="13" text-anchor="middle">cart</text>
+    <rect x="566.0" y="180.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="606" y="200" font-size="13" text-anchor="middle">inventory</text>
+    <rect x="386.0" y="275.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="426" y="295" font-size="13" text-anchor="middle">payment</text>
+    <rect x="506.0" y="275.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="546" y="295" font-size="13" text-anchor="middle">catalog</text>
+    <rect x="626.0" y="275.0" width="80" height="30" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="666" y="295" font-size="13" text-anchor="middle">notification</text>
+    <text x="24" y="362" font-size="12" fill="#c53030">빨간 화살표: 서로 마주 보는 import(순환)</text>
+    <text x="24" y="382" font-size="12" fill="#718096">A → B는 A가 B를 import한다는 뜻이다(5-5절)</text>
+    <text x="390" y="362" font-size="12">get_ready 단계: 1단계 catalog, notification, payment</text>
+    <text x="390" y="382" font-size="12">2단계 cart, inventory · 3단계 ordering(5-7절)</text>
+  </g>
+</svg>
