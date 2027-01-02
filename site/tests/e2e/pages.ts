@@ -22,7 +22,9 @@ export const publicStudyPaths = builtSubjects.flatMap((subject) => [
 ]);
 // 오늘의 학습(매일 자료가 더해진다)
 export const dailyPaths = ['/daily/', '/daily/algorithm/', '/daily/news/', '/daily/toeic/', '/daily/jobs/', '/daily/arca/'];
-export const pages = ['/', '/review/', '/settings/', '/offline/', '/privacy/', ...dailyPaths, ...publicStudyPaths];
+// 용어집(과목과 따로 두는 참고 페이지)
+export const glossaryPaths = ['/glossary/design/'];
+export const pages = ['/', '/review/', '/settings/', '/offline/', '/privacy/', ...dailyPaths, ...glossaryPaths, ...publicStudyPaths];
 // 페이지가 많아 한 검사가 제한 시간을 넘지 않게 묶음으로 나눈다(묶음끼리는 동시에 돈다)
 export const pageGroups = Array.from({ length: Math.ceil(pages.length / 25) }, (_, i) => pages.slice(i * 25, (i + 1) * 25));
 export const widths = [360, 390, 768, 1440];

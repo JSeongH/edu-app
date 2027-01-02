@@ -123,6 +123,8 @@ export default defineConfig({
 						{ label: 'AI 커뮤니티', link: '/daily/arca/' },
 					],
 				},
+				// 과목과 따로 두는 참고 용어집(src/content/docs/glossary/)
+				{ label: '용어집', collapsed: true, items: [{ label: '디자인 실무', link: '/glossary/design/' }] },
 				...subjectGroups,
 			],
 			pagination: true,
