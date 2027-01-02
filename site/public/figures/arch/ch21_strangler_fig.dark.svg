@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="title desc">
+  <title id="title">스트랭글러 피그 방식으로 catalog 검색을 새 검색 서비스로 옮기는 네 단계(21장)</title>
+  <desc id="desc">책방 서비스의 catalog 검색을 기존 웹 앱에서 새 검색 서비스로 옮기는 네 단계를 왼쪽에서 오른쪽으로 네 칸에 그린 그림이다. 검색 요청만 그렸고, 다른 기능은 모든 단계에서 기존 웹 앱이 받는다. 칸마다 위에 노란 상자 "손님"이 있고, 그 아래 가운데에 흰 바탕 파란 테두리 상자 "파사드 [라우터]", 맨 아래 왼쪽에 흰 바탕 파란 테두리 상자 "기존 웹 앱", 오른쪽에 흰 바탕 파란 테두리 상자 "새 검색 서비스"가 있다. 선은 모두 동기 요청을 뜻하는 한 방향 실선이다. 아래 두 상자 안 맨 아래 줄의 숫자는 그 상자로 가는 검색 요청의 비율이고, 기존 쪽은 파랑, 새 쪽은 초록 글자다. 칸마다 맨 아래에 회색 글로 그 단계의 요지를 적었다. 첫째 칸 "① 파사드를 놓는다"에서 손님은 파사드를 부르고, 파사드는 기존 웹 앱으로 100%, 새 검색 서비스로 0%를 보낸다. 요지는 "새 서비스를 만들기만 한다"이다. 둘째 칸 "② 비율을 옮긴다"에서 기존 웹 앱 쪽 비율은 95, 75, 50%로 줄고, 새 검색 서비스 쪽은 5, 25, 50%로 는다. 요지는 "단계마다 오류율을 보고 간다"이다. 21-7절의 시뮬레이션은 이 칸의 50%까지 갔다가 100% 단계에서 50%로 되돌렸다. 셋째 칸 "③ 기존 검색을 지운다"에서 파사드는 기존 웹 앱으로 0%, 새 검색 서비스로 100%를 보내고, 기존 웹 앱 상자에 "검색 코드 지움"이라고 적혀 있다. 요지는 "기존 웹 앱은 다른 기능만 맡는다"이다. 넷째 칸 "④ 파사드를 걷는다(선택)"에서 파사드는 회색 점선 상자 "걷은 파사드"로 바뀌고, 손님에서 새 검색 서비스로 곧장 가는 실선이 있다. 새 검색 서비스는 100%, 기존 웹 앱은 "검색 없음"이고 비율 칸은 줄표(—)다. 요지는 "손님이 새 서비스를 바로 부른다"이다. 맨 아래 범례는 노란 상자가 사람, 흰 바탕 파란 테두리 상자가 앱 컨테이너, 한 방향 실선이 동기 요청, 회색 점선 상자가 걷어 낸 것, 파란·초록 숫자가 기존·새 쪽 검색 요청 비율이라는 것을 풀이한다.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
+    </marker>
+  </defs>
+  <rect width="900" height="480" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">스트랭글러 피그: 검색을 조금씩 새 서비스로 옮긴다</text>
+    <text x="24" y="56" font-size="12" fill="#a0aec0">검색 요청만 그렸다. 다른 기능은 모든 단계에서 기존 웹 앱이 받는다.</text>
+    <rect x="20" y="70" width="200" height="330" rx="10" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="120" y="94" font-size="13" font-weight="700" text-anchor="middle">① 파사드를 놓는다</text>
+    <rect x="70" y="108" width="100" height="40" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.4"/>
+    <text x="120" y="133" font-size="13" font-weight="700" text-anchor="middle">손님</text>
+    <rect x="65" y="186" width="110" height="46" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="120" y="206" font-size="13" font-weight="700" text-anchor="middle">파사드</text>
+    <text x="120" y="223" font-size="11" text-anchor="middle">[라우터]</text>
+    <line x1="120" y1="148" x2="120" y2="184" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <line x1="100" y1="232" x2="72" y2="286" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <line x1="140" y1="232" x2="168" y2="286" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <rect x="28" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="72" y="308" font-size="12" font-weight="700" text-anchor="middle">기존 웹 앱</text>
+    <text x="72" y="326" font-size="10" text-anchor="middle">[검색 포함]</text>
+    <text x="72" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#63b3ed">100%</text>
+    <rect x="124" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="168" y="308" font-size="12" font-weight="700" text-anchor="middle">새 검색</text>
+    <text x="168" y="325" font-size="12" font-weight="700" text-anchor="middle">서비스</text>
+    <text x="168" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#68d391">0%</text>
+    <text x="120" y="386" font-size="11" text-anchor="middle" fill="#a0aec0">새 서비스를 만들기만 한다</text>
+    <rect x="240" y="70" width="200" height="330" rx="10" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="340" y="94" font-size="13" font-weight="700" text-anchor="middle">② 비율을 옮긴다</text>
+    <rect x="290" y="108" width="100" height="40" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.4"/>
+    <text x="340" y="133" font-size="13" font-weight="700" text-anchor="middle">손님</text>
+    <rect x="285" y="186" width="110" height="46" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="340" y="206" font-size="13" font-weight="700" text-anchor="middle">파사드</text>
+    <text x="340" y="223" font-size="11" text-anchor="middle">[라우터]</text>
+    <line x1="340" y1="148" x2="340" y2="184" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <line x1="320" y1="232" x2="292" y2="286" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <line x1="360" y1="232" x2="388" y2="286" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <rect x="248" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="292" y="308" font-size="12" font-weight="700" text-anchor="middle">기존 웹 앱</text>
+    <text x="292" y="326" font-size="10" text-anchor="middle">[검색 포함]</text>
+    <text x="292" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#63b3ed">95→75→50%</text>
+    <rect x="344" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="388" y="308" font-size="12" font-weight="700" text-anchor="middle">새 검색</text>
+    <text x="388" y="325" font-size="12" font-weight="700" text-anchor="middle">서비스</text>
+    <text x="388" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#68d391">5→25→50%</text>
+    <text x="340" y="386" font-size="11" text-anchor="middle" fill="#a0aec0">단계마다 오류율을 보고 간다</text>
+    <rect x="460" y="70" width="200" height="330" rx="10" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="560" y="94" font-size="13" font-weight="700" text-anchor="middle">③ 기존 검색을 지운다</text>
+    <rect x="510" y="108" width="100" height="40" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.4"/>
+    <text x="560" y="133" font-size="13" font-weight="700" text-anchor="middle">손님</text>
+    <rect x="505" y="186" width="110" height="46" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="560" y="206" font-size="13" font-weight="700" text-anchor="middle">파사드</text>
+    <text x="560" y="223" font-size="11" text-anchor="middle">[라우터]</text>
+    <line x1="560" y1="148" x2="560" y2="184" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <line x1="540" y1="232" x2="512" y2="286" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <line x1="580" y1="232" x2="608" y2="286" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <rect x="468" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="512" y="308" font-size="12" font-weight="700" text-anchor="middle">기존 웹 앱</text>
+    <text x="512" y="326" font-size="10" text-anchor="middle">검색 코드 지움</text>
+    <text x="512" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#63b3ed">0%</text>
+    <rect x="564" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="608" y="308" font-size="12" font-weight="700" text-anchor="middle">새 검색</text>
+    <text x="608" y="325" font-size="12" font-weight="700" text-anchor="middle">서비스</text>
+    <text x="608" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#68d391">100%</text>
+    <text x="560" y="386" font-size="11" text-anchor="middle" fill="#a0aec0">기존 웹 앱은 다른 기능만 맡는다</text>
+    <rect x="680" y="70" width="200" height="330" rx="10" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="780" y="94" font-size="13" font-weight="700" text-anchor="middle">④ 파사드를 걷는다(선택)</text>
+    <rect x="730" y="108" width="100" height="40" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.4"/>
+    <text x="780" y="133" font-size="13" font-weight="700" text-anchor="middle">손님</text>
+    <rect x="725" y="186" width="110" height="46" rx="8" fill="none" stroke="#a0aec0" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="780" y="214" font-size="12" text-anchor="middle" fill="#a0aec0">걷은 파사드</text>
+    <path d="M830 138 H856 V286" fill="none" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <rect x="688" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="732" y="308" font-size="12" font-weight="700" text-anchor="middle">기존 웹 앱</text>
+    <text x="732" y="326" font-size="10" text-anchor="middle">검색 없음</text>
+    <text x="732" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#63b3ed">—</text>
+    <rect x="784" y="288" width="88" height="72" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="1.6"/>
+    <text x="828" y="308" font-size="12" font-weight="700" text-anchor="middle">새 검색</text>
+    <text x="828" y="325" font-size="12" font-weight="700" text-anchor="middle">서비스</text>
+    <text x="828" y="349" font-size="11" font-weight="700" text-anchor="middle" fill="#68d391">100%</text>
+    <text x="780" y="386" font-size="11" text-anchor="middle" fill="#a0aec0">손님이 새 서비스를 바로 부른다</text>
+    <rect x="20" y="414" width="860" height="52" rx="8" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <rect x="36" y="430" width="26" height="18" rx="4" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.2"/>
+    <text x="68" y="444" font-size="12">사람</text>
+    <rect x="110" y="430" width="26" height="18" rx="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.4"/>
+    <text x="142" y="444" font-size="12">앱 컨테이너</text>
+    <line x1="228" y1="439" x2="268" y2="439" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#head)"/>
+    <text x="276" y="444" font-size="12">동기 요청(한 방향)</text>
+    <rect x="392" y="430" width="26" height="18" rx="4" fill="none" stroke="#a0aec0" stroke-width="1.2" stroke-dasharray="4 3"/>
+    <text x="424" y="444" font-size="12">걷어 낸 것</text>
+    <text x="510" y="444" font-size="12"><tspan font-weight="700" fill="#63b3ed">파란 숫자</tspan>·<tspan font-weight="700" fill="#68d391">초록 숫자</tspan>: 기존·새 쪽으로 가는 검색 요청 비율</text>
+  </g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" role="img" aria-labelledby="title desc">
+  <title id="title">회로 차단기의 세 상태와 전이</title>
+  <desc id="desc">회로 차단기의 상태도다. 왼쪽 위에 초록 상자 "닫힘 (closed)"이 있고 안에 "호출을 그대로 보낸다", "실패를 센다, 성공하면 0으로"라고 적혀 있다. 오른쪽 위에 빨간 상자 "열림 (open)"이 있고 안에 "호출하지 않고", "바로 실패한다(빠른 실패)"라고 적혀 있다. 가운데 아래에 노란 상자 "반열림 (half-open)"이 있고 안에 "시험 호출 1건만 보낸다", "나머지는 바로 실패"라고 적혀 있다. 닫힘에서 열림으로 가는 가로 화살표에는 "연속 실패가 기준(5회)에 닿는다"가 적혀 있다. 열림에서 반열림으로 내려가는 화살표에는 "열린 지 10초가 지난다"가 적혀 있다. 반열림에서 열림으로 올라가는 화살표에는 "시험 호출 실패", "시간을 다시 잰다"가 적혀 있다. 반열림에서 닫힘으로 올라가는 화살표에는 "시험 호출 성공", "실패 수를 0으로"가 적혀 있다. 화살표는 동기 호출이 아니라 상태가 바뀌는 조건이다. 아래 띠에는 17-4절 모형의 결과가 있다. 결제 회사가 100초부터 400초까지 느릴 때 그 동안 결제 회사에 간 호출은 차단기가 없으면 889건, 연속 실패 5회와 열림 10초인 차단기가 있으면 35건이다. 같은 모형에서 검색의 거절 비율은 12.3%에서 0.1%로 준다. 기준 5회와 10초, 모형의 도착률은 모두 가정값이다.</desc>
+  <rect width="760" height="540" rx="16" fill="#f7fafc"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="38" font-size="19" font-weight="700">회로 차단기: 세 상태와 바뀌는 조건</text>
+
+    <rect x="40" y="110" width="200" height="90" rx="10" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+    <text x="140" y="138" font-size="16" font-weight="700" text-anchor="middle">닫힘 (closed)</text>
+    <text x="140" y="162" font-size="12" text-anchor="middle">호출을 그대로 보낸다</text>
+    <text x="140" y="182" font-size="12" text-anchor="middle">실패를 센다, 성공하면 0으로</text>
+
+    <rect x="520" y="110" width="200" height="90" rx="10" fill="#fed7d7" stroke="#c53030" stroke-width="2"/>
+    <text x="620" y="138" font-size="16" font-weight="700" text-anchor="middle">열림 (open)</text>
+    <text x="620" y="162" font-size="12" text-anchor="middle">호출하지 않고</text>
+    <text x="620" y="182" font-size="12" text-anchor="middle">바로 실패한다(빠른 실패)</text>
+
+    <rect x="280" y="300" width="200" height="90" rx="10" fill="#fefcbf" stroke="#718096" stroke-width="2"/>
+    <text x="380" y="328" font-size="16" font-weight="700" text-anchor="middle">반열림 (half-open)</text>
+    <text x="380" y="352" font-size="12" text-anchor="middle">시험 호출 1건만 보낸다</text>
+    <text x="380" y="372" font-size="12" text-anchor="middle">나머지는 바로 실패</text>
+
+    <line x1="242" y1="135" x2="516" y2="135" stroke="#1f2d3a" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="380" y="124" font-size="12" text-anchor="middle">연속 실패가 기준(5회)에 닿는다</text>
+
+    <line x1="560" y1="202" x2="476" y2="296" stroke="#1f2d3a" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="500" y="240" font-size="12" text-anchor="end">열린 지 10초가 지난다</text>
+
+    <line x1="482" y1="372" x2="654" y2="204" stroke="#1f2d3a" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="600" y="300" font-size="12">시험 호출 실패</text>
+    <text x="600" y="318" font-size="12">시간을 다시 잰다</text>
+
+    <line x1="280" y1="322" x2="202" y2="204" stroke="#1f2d3a" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="60" y="262" font-size="12">시험 호출 성공</text>
+    <text x="60" y="280" font-size="12">실패 수를 0으로</text>
+
+    <rect x="24" y="414" width="712" height="72" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="438" font-size="13" font-weight="700">17-4절 모형: 결제 회사가 100~400초 동안 느릴 때 그 동안 결제 회사에 간 호출</text>
+    <text x="40" y="460" font-size="13">차단기 없음 889건 · 차단기(연속 실패 5회, 열림 10초) 35건</text>
+    <text x="40" y="478" font-size="12" fill="#718096">같은 모형에서 검색 거절 비율 12.3% → 0.1%</text>
+
+    <text x="24" y="512" font-size="11" fill="#718096">화살표는 호출 관계가 아니라 상태가 바뀌는 조건이다. 기준 5회, 10초, 모형의 도착률은 모두 가정값이다.</text>
+  </g>
+</svg>

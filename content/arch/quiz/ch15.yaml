@@ -1,0 +1,402 @@
+- id: ch15-i01
+  rev: 1
+  placement: inline
+  section: 15-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 15-2절의 가정(배포 단위마다 월 가용성 99.9%, 장애는 서로 독립)에서, 모듈러 모놀리스에서 catalog 하나만 따로 서비스로 떼면 주문 API의 30일 허용 중단은 얼마가 되나?
+  choices:
+  - 43.2분 그대로다. catalog는 주문과 관계없다
+  - 86.4분
+  - 129.5분
+  - 215.6분
+  answer: 1
+  explanation: |
+    주문 한 건은 ordering이 책 가격을 읽으려고 catalog에 닿는다. catalog를 떼면 주문 흐름이 거치는 배포 단위가 웹 앱과 catalog 서비스 둘이 되고, 가용성은 0.999 × 0.999 ≈ 99.80%, 허용 중단은 43.2분의 두 배인 86.4분이 된다.
+    오답 해설: 43.2분은 catalog가 주문 흐름 밖에 있다고 본 것이다. 129.5분은 10장의 ordering·payment·inventory 사슬(배포 단위 셋)이고, 215.6분은 맥락 다섯을 모두 서비스로 나눈 배치다.
+  source:
+    quote: catalog 하나만 떼어도 호출 하나가 생기고 허용 중단이 두 배가 된다.
+- id: ch15-i02
+  rev: 1
+  placement: inline
+  section: 15-3
+  objective: 2
+  type: mcq
+  difficulty: 2
+  prompt: 15-3절의 변경 여덟 건을 계층(표현·응용·도메인·인프라)대로 나눈 서비스에 대면 일곱 건이 두 서비스 이상을 함께 고친다. 본문이 든 까닭으로 가장 알맞은 것은?
+  choices:
+  - 계층 서비스는 맥락 서비스보다 코드가 많기 때문이다
+  - 기능 하나는 화면부터 저장소까지 계층을 가로지르기 때문이다
+  - 계층대로 나누면 경계 위반이 자동으로 생기기 때문이다
+  - 계층 서비스는 데이터베이스를 함께 쓰지 못하기 때문이다
+  answer: 1
+  explanation: |
+    "배송지 필드 추가"처럼 기능 하나를 바꾸면 화면, 규칙, 저장이 함께 바뀐다. 계층을 서비스로 삼으면 그 변경이 서비스 경계를 가로질러, 따로 배포하지 못하는 분산 모놀리스가 된다.
+    오답 해설: 코드 양은 본문이 든 이유가 아니다. 경계 위반은 셋째 배치(표 직접 읽기)에서 따로 본 것이고 계층 분할의 결과가 아니다. 데이터베이스 공유 여부는 이 계산에 들어 있지 않다.
+  source:
+    quote: 기능 하나는 화면부터 저장소까지 계층을 가로지르기 때문이다.
+- id: ch15-i03
+  rev: 1
+  placement: inline
+  section: 15-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 15-4절의 판정에서 ordering은 배포 대기 신호(4회)가 기준 3회를 넘었는데도 "나눌 후보"가 아니라 "경계부터 고친다"를 받았다. 그 까닭은?
+  choices:
+  - 자원 비중이 기준보다 낮아서
+  - 경계 위반이 남아 있고, 그 모듈을 고친 변경 가운데 다른 맥락과 함께 고친 비율이 기준을 넘어서
+  - 주문 흐름 안에 있어 호출이 하나 늘어서
+  - 맡을 팀이 없어서
+  answer: 1
+  explanation: |
+    판정은 신호가 넘은 뒤 경계 위반과 함께 바뀜을 본다. ordering은 위반이 3건이고, 변경 셋 가운데 하나(새 결제 수단)가 payment와 함께였다(0.33 > 0.2). 이대로 나누면 15-3절의 분산 모놀리스가 된다.
+    오답 해설: 자원 비중은 신호 가운데 하나일 뿐이고 배포 대기가 이미 넘었다. 주문 흐름 안에 있다는 것은 "나눌 후보"에 붙는 비용 설명이지 판정을 바꾸는 조건이 아니다. 팀은 표의 마지막 기준이지만 코드 판정에는 넣지 않았다.
+  source:
+    quote: ordering은 신호가 하나 넘었지만 위반이 남아 있고, 변경 셋 가운데 하나가 다른 맥락과 함께였다.
+- id: ch15-i04
+  rev: 1
+  placement: inline
+  section: 15-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? 2단계 커밋의 1단계만 돌고 지휘자가 죽었다.
+  code: |
+    class P:
+        def __init__(self, name, yes):
+            self.name, self.yes, self.state = name, yes, "작업 중"
+        def prepare(self):
+            self.state = "준비됨" if self.yes else "되돌림"
+            return self.yes
+
+    parts = [P("ordering", True), P("inventory", False)]
+    votes = [p.prepare() for p in parts]
+    # 지휘자가 투표를 받은 뒤 결정을 알리기 전에 죽었다
+    print([(p.name, p.state) for p in parts])
+  choices:
+  - '[(''ordering'', ''준비됨''), (''inventory'', ''되돌림'')]'
+  - '[(''ordering'', ''되돌림''), (''inventory'', ''되돌림'')]'
+  - '[(''ordering'', ''커밋''), (''inventory'', ''되돌림'')]'
+  - '[(''ordering'', ''작업 중''), (''inventory'', ''작업 중'')]'
+  answer: 0
+  explanation: |
+    반대한 inventory는 결과가 이미 "되돌림"으로 정해지므로 혼자 되돌린다. 찬성한 ordering은 "준비됨"에 머문다. 다른 참여자가 반대했는지 모르니 혼자 커밋도 되돌리기도 못하고 지휘자의 결정을 기다린다.
+    오답 해설: 둘 다 되돌림은 지휘자가 2단계에서 결정을 알렸을 때의 결과다. ordering이 혼자 커밋하는 길은 없다. "작업 중"은 prepare를 부르기 전 상태다.
+  source:
+    quote: 준비를 마친 참여자는 이 알림이 올 때까지 혼자 정할 수 없다.
+- id: ch15-i05
+  rev: 1
+  placement: inline
+  section: 15-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 15-6절의 사가(주문 대기 → 재고 예약 → 결제 → 확정)에서 결제 단계가 거절되었다. 실행되는 보상과 그 순서로 맞는 것은?
+  choices:
+  - 환불 → 예약 해제 → 주문 취소
+  - 예약 해제 → 주문 취소
+  - 주문 취소 → 예약 해제
+  - 환불만
+  answer: 1
+  explanation: |
+    끝난 단계(주문 대기, 재고 예약)를 거꾸로 보상하므로 예약 해제 다음 주문 취소다. 거절된 결제는 승인되지 않아 되돌릴 청구가 없다.
+    오답 해설: 환불이 들어간 두 보기는 실패한 단계 자신도 보상한다고 본 것이다. "주문 취소 → 예약 해제"는 순서가 거꾸로가 아니다.
+  source:
+    quote: 실패한 단계 자신은 자기 로컬 트랜잭션이 되돌렸으므로 보상하지 않는다.
+- id: ch15-i06
+  rev: 1
+  placement: inline
+  section: 15-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 주문 사가에 "선물 포장 문구를 바깥 인쇄소에 보낸다"는 단계를 더한다. 인쇄소는 한 번 받은 주문서를 취소해 주지 않는다. 15-6절의 규칙으로 가장 알맞은 자리는?
+  choices:
+  - 맨 앞, 주문 대기 전
+  - 재고 예약과 결제 사이
+  - 결제 바로 앞
+  - 확정 다음
+  answer: 3
+  explanation: |
+    취소할 수 없는 단계는 보상이 없으므로, 뒤 단계가 실패해도 되돌릴 필요가 없는 자리, 곧 더 실패할 단계가 남지 않은 확정 다음에 둔다. 확정 뒤의 배송 알림 메일과 같은 자리다.
+    오답 해설: 앞이나 가운데에 두면 뒤의 결제 거절이나 재고 부족 때 이미 보낸 주문서를 되돌릴 길이 없다.
+  source:
+    quote: 단계는 보상이 싸고 눈에 덜 띄는 것부터, 되돌릴 수 없는 것(메일, 출고)은 맨 뒤 확정 다음에 둔다.
+- id: ch15-i07
+  rev: 1
+  placement: inline
+  section: 15-7
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: 15-7절에서 사가 B는 마지막 한 권을 "품절"로 보았는데, 잠시 뒤 사가 A의 결제 거절로 그 책이 다시 팔 수 있는 상태가 되었다. 이런 일이 생기는 까닭은?
+  choices:
+  - 사가는 단계마다 커밋하므로 A의 중간 상태가 B에게 보이기 때문이다
+  - 사가 A가 보상을 두 번 실행했기 때문이다
+  - 코레오그래피를 써서 흐름이 흩어졌기 때문이다
+  - 재고 표에 기본 키가 없기 때문이다
+  answer: 0
+  explanation: |
+    사가에는 격리가 없다. A의 재고 예약은 A가 끝나기 전에 이미 커밋되어, B는 A가 결국 되돌릴 예약까지 빠진 재고를 본다. 대책은 결제 대기 예약을 따로 세어 나눠 보이는 것이다.
+    오답 해설: 보상은 한 번 실행되었다. 같은 이상은 오케스트레이션에서도 생기므로 코레오그래피 탓이 아니다. 기본 키는 이 이상과 관계없다.
+  source:
+    quote: 사가는 단계마다 커밋하므로 A의 중간 상태가 B에게 보인다.
+- id: ch15-i08
+  rev: 1
+  placement: inline
+  section: 15-8
+  objective: 8
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? ordering의 가격 복제본이 catalog의 "가격 바뀜" 이벤트를 받는다.
+  code: |
+    replica = {"b2": (4, 24000)}
+
+    def on_price_changed(book, version, price):
+        if version > replica[book][0]:
+            replica[book] = (version, price)
+
+    for event in [("b2", 6, 21000), ("b2", 5, 22000), ("b2", 6, 21000)]:
+        on_price_changed(*event)
+    print(replica["b2"][1] * 3)
+  choices:
+  - '63000'
+  - '66000'
+  - '72000'
+  - '65000'
+  answer: 0
+  explanation: |
+    버전 6(21,000원)이 먼저 반영된다. 늦게 온 버전 5는 6보다 작아 버려지고, 다시 온 버전 6은 같은 버전이라 바뀌지 않는다. 21,000 × 3 = 63,000이다.
+    오답 해설: 66,000은 늦게 온 버전 5(22,000원)를 반영했다고 본 것이다. 72,000은 어떤 이벤트도 반영하지 않은 값이다. 65,000은 이 코드에서 나올 수 없는 값이다.
+  source:
+    quote: 버전 3 뒤에 온 버전 2는 버려져 복제본이 거꾸로 가지 않았다.
+- id: ch15-i09
+  rev: 1
+  placement: inline
+  section: 15-9
+  objective: 9
+  type: mcq
+  difficulty: 2
+  prompt: 'ADR-0013의 상태가 "대체: …"가 아니라 "채택"이고 ADR-0008을 대체하지 않는 까닭으로 가장 알맞은 것은?'
+  choices:
+  - ADR-0008의 배포 단위 하나를 그대로 두고, 그 위에서 주문 흐름의 단계와 보상만 정하기 때문이다
+  - ADR-0008이 이미 폐기되었기 때문이다
+  - 사가는 서비스로 나눈 뒤에만 쓰므로 아직 적용되지 않기 때문이다
+  - check_adr가 대체 상태를 허용하지 않기 때문이다
+  answer: 0
+  explanation: |
+    ADR-0013은 맥락 칸에 ADR-0008·0009·0010과의 관계를 적고, 그 셋 위에 놓이는 결정임을 밝혔다. 앞 기록의 내용을 바꾸지 않으므로 대체할 것이 없다.
+    오답 해설: ADR-0008은 폐기되지 않았다. 사가는 나누지 않은 책방에도 필요하다(재고 예약은 다른 애그리거트, 결제는 바깥 회사). check_adr는 "대체: ADR-NNNN"을 허용한다.
+  source:
+    quote: 이 기록은 앞 기록을 대체하지 않는다.
+- id: ch15-e01
+  rev: 1
+  placement: end
+  section: 15-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 15-2절의 가정에서, 책방의 다섯 맥락을 모두 서비스로 나누면 모듈 경계가 강해지므로 주문 API의 30일 허용 중단도 모듈러 모놀리스보다 줄어든다.
+  answer: false
+  explanation: |
+    거짓이다. 경계가 강해지는 것은 얻는 것이지만, 주문 흐름에 네트워크 호출이 넷 생기고 가용성이 곱해져 허용 중단은 43.2분에서 215.6분으로 다섯 배쯤 는다.
+    오답 해설: 참을 고르면 모듈 경계(변경이 번지는 범위)와 가용성(함께 정상이어야 하는 부품 수)을 같은 축으로 본 것이다.
+  source:
+    quote: 맥락마다 나누면 호출이 넷, 허용 중단이 다섯 배쯤이다.
+- id: ch15-e02
+  rev: 1
+  placement: end
+  section: 15-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: 서비스로 나눠 따로 배포할 수 있게 했지만 변경할 때마다 여러 서비스를 함께 바꿔 함께 내보내야 하는 구조를 이 과목은 무엇이라 부르나? (한글 용어)
+  answer:
+  - 분산 모놀리스
+  - 분산모놀리스
+  - distributed monolith
+  explanation: |
+    분산 모놀리스다. 네트워크·일관성·운영 비용은 다 내면서 따로 배포라는 얻을 것을 얻지 못한다. 함께 배포 비율로 잰다.
+  source:
+    quote: 그런 구조를 이 과목은 **분산 모놀리스**(distributed monolith)라고 부른다.
+- id: ch15-e03
+  rev: 1
+  placement: end
+  section: 15-3
+  objective: 2
+  type: predict
+  difficulty: 3
+  prompt: 아래 Python 코드의 출력은? 변경 네 건을 맥락대로 나눈 배치와 계층대로 나눈 배치에 대어, 두 서비스 이상을 고친 변경 수를 센다.
+  code: |
+    CHANGES = [{"cart": {"표현"}},
+               {"ordering": {"표현", "도메인"}},
+               {"ordering": {"인프라"}, "inventory": {"인프라"}},
+               {"catalog": {"응용", "인프라"}}]
+
+    def together(split):
+        if split == "맥락":
+            return sum(len(c) >= 2 for c in CHANGES)
+        return sum(len(set().union(*c.values())) >= 2 for c in CHANGES)
+
+    print(together("맥락"), together("계층"))
+  choices:
+  - 1 2
+  - 1 3
+  - 2 2
+  - 0 2
+  answer: 0
+  explanation: |
+    맥락대로면 셋째 변경만 ordering과 inventory 두 서비스를 고친다(1). 계층대로면 둘째({표현, 도메인})와 넷째({응용, 인프라})가 두 계층을 고친다(2). 셋째는 두 맥락이지만 둘 다 인프라 계층이라 계층 서비스 하나만 고친다.
+    오답 해설: "1 3"은 셋째 변경을 계층 배치에서도 두 서비스로 센 것이다. "2 2"는 둘째 변경을 맥락 배치에서 둘로 센 것이다. "0 2"는 셋째 변경을 맥락 배치에서 빠뜨린 것이다.
+  source:
+    quote: 변경 하나가 고친 코드가 두 서비스 이상에 걸치면, 그 서비스들은 함께 바꿔 함께 내보내야 한다.
+- id: ch15-e04
+  rev: 1
+  placement: end
+  section: 15-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 15-4절에서 catalog는 "나눌 후보"가 되었다. 그래도 그대로 떼어 내면 생기는 비용과, 본문이 가리킨 그 비용을 줄이는 방법의 짝으로 맞는 것은?
+  choices:
+  - 주문 흐름에 호출이 하나 늘어 허용 중단이 두 배가 된다 / 명령 쪽 복제본
+  - 검색이 느려진다 / 인스턴스 메모리 캐시
+  - catalog의 경계 위반이 드러난다 / 경계 검사기
+  - 주문이 두 번 생긴다 / 멱등 소비자
+  answer: 0
+  explanation: |
+    ordering은 주문할 때 catalog에서 가격을 읽으므로 catalog는 주문 흐름 안에 있다. 떼면 15-2절처럼 허용 중단이 43.2분에서 86.4분이 된다. ordering이 가격을 복제본으로 가지면 주문 흐름에서 catalog 호출이 빠진다.
+    오답 해설: 검색 지연은 이 판정이 든 비용이 아니다. catalog의 경계 위반은 0이다. 주문 중복은 나누기와 상관없이 다루는 문제다.
+  source:
+    quote: 나누면 15-2절 둘째 줄처럼 허용 중단이 두 배가 된다.
+- id: ch15-e05
+  rev: 1
+  placement: end
+  section: 15-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 책방이 주문, 재고, 결제를 2단계 커밋으로 묶지 않는 까닭 가운데 15-5절이 책방만의 장애물로 든 것은?
+  choices:
+  - SQLite가 트랜잭션을 지원하지 않는다
+  - 가짜 결제 회사의 API에 준비 단계가 없어 참여자로 넣을 수 없다
+  - 2단계 커밋은 찬성한 참여자가 혼자 커밋해 버린다
+  - 2단계 커밋은 메시지 브로커가 있어야 한다
+  answer: 1
+  explanation: |
+    2PC의 참여자는 준비(변경을 적고 잠금을 쥔 채 찬성) 단계를 지원해야 한다. 가짜 결제 회사는 승인과 환불만 있다(이 과목의 가정). 지휘자가 죽으면 잠금이 남는다는 비용은 2PC 일반의 문제다.
+    오답 해설: SQLite는 로컬 트랜잭션을 지원한다. 찬성한 참여자는 혼자 커밋하지 못하고 기다린다. 2PC는 브로커를 요구하지 않는다.
+  source:
+    quote: 참여자가 준비 단계를 모르면 2PC에 넣을 수 없다.
+- id: ch15-e06
+  rev: 1
+  placement: end
+  section: 15-6
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? 마지막 단계에서 실패한다.
+  code: |
+    log = []
+
+    def step(name, fail=False):
+        if fail:
+            raise RuntimeError(name)
+        log.append(name)
+
+    saga = [("접수", "취소"), ("예약", "해제"), ("결제", "환불"), ("확정", None)]
+    done = []
+    for action, undo in saga:
+        try:
+            step(action, fail=(action == "확정"))
+        except RuntimeError:
+            for u in reversed(done):
+                log.append(u)
+            break
+        if undo:
+            done.append(undo)
+    print(log)
+  choices:
+  - '[''접수'', ''예약'', ''결제'', ''환불'', ''해제'', ''취소'']'
+  - '[''접수'', ''예약'', ''결제'', ''취소'', ''해제'', ''환불'']'
+  - '[''접수'', ''예약'', ''결제'']'
+  - '[''접수'', ''예약'', ''결제'', ''환불'']'
+  answer: 0
+  explanation: |
+    세 단계가 끝난 뒤 확정이 실패하므로, 끝난 단계의 보상을 거꾸로(환불, 해제, 취소) 실행한다. 확정의 보상은 None이라 done에 들어가지 않았다.
+    오답 해설: "취소, 해제, 환불"은 보상을 끝난 순서대로 실행한 것이다. 보상이 없는 기록은 실패를 무시한 것이고, 환불만 있는 기록은 마지막 단계만 되돌린 것이다.
+  source:
+    quote: 사가는 단계마다 따로 커밋하고, 실패하면 끝난 단계를 보상으로 거꾸로 되돌린다.
+- id: ch15-e07
+  rev: 1
+  placement: end
+  section: 15-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 사가의 보상 트랜잭션이 데이터베이스의 롤백과 다른 점으로 가장 알맞은 것은?
+  choices:
+  - 보상은 이미 커밋되어 남들이 봤을 수도 있는 변경을 반대 뜻의 새 트랜잭션으로 지운다
+  - 보상은 커밋 전의 변경을 데이터베이스가 자동으로 지운다
+  - 보상은 실패하면 다시 시도하지 않는다
+  - 보상은 2단계 커밋의 2단계다
+  answer: 0
+  explanation: |
+    롤백은 커밋되지 않은 변경을 없던 일로 만든다. 보상은 이미 커밋된 변경을 되돌리는 새 변경(예약 해제, 환불)이라, 그 사이에 남이 중간 상태를 볼 수 있다.
+    오답 해설: 자동으로 지우는 것은 롤백이다. 보상은 포기할 수 없어 성공할 때까지 다시 시도한다. 2단계 커밋의 2단계는 지휘자가 결정을 알리는 단계다.
+  source:
+    quote: 이미 커밋되어 남들이 봤을 수도 있는 변경을, 반대 뜻의 새 트랜잭션으로 지운다.
+- id: ch15-e08
+  rev: 1
+  placement: end
+  section: 15-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 주문 사가에 "배송 예약" 단계를 새로 넣는다. 15-7절의 비교로, 코레오그래피에서 고쳐야 하는 곳은?
+  choices:
+  - 지휘자의 단계 목록 한 줄
+  - 앞 단계의 이벤트를 구독하고 다음 단계가 구독할 이벤트를 새로 내도록 두 맥락 이상
+  - 메시지 브로커 설정만
+  - 고칠 곳이 없다
+  answer: 1
+  explanation: |
+    코레오그래피에는 흐름을 적은 곳이 없고 구독 표에 흩어져 있다. 새 단계가 끼려면 그 맥락이 앞 이벤트를 구독해야 하고, 뒤 단계는 새 이벤트를 구독하도록 바뀌어야 한다.
+    오답 해설: 단계 목록 한 줄은 오케스트레이션에서 고칠 곳이다. 브로커 설정만으로는 처리기가 생기지 않는다. 새 단계의 처리기를 어디엔가는 써야 한다.
+  source:
+    quote: 코레오그래피는 앞 단계의 이벤트를 구독하고 다음 단계가 구독할 이벤트를 새로 내야 해 두 맥락 이상을 고친다.
+- id: ch15-e09
+  rev: 1
+  placement: end
+  section: 15-8
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 책방의 지금 배치(배포 단위 하나)에서 API 게이트웨이를 따로 두지 않는 까닭으로 15-8절에 맞는 것은?
+  choices:
+  - 지금은 웹 앱 자신이 바깥 API의 단일 진입점이라, 게이트웨이는 운영할 부품과 네트워크 단계만 늘린다
+  - API 게이트웨이는 비동기 메시지만 다룬다
+  - API 게이트웨이를 두면 바깥 API를 /v2로 바꿔야 한다
+  - API 게이트웨이는 명령 쪽 복제본과 함께 쓸 수 없다
+  answer: 0
+  explanation: |
+    게이트웨이의 이점은 클라이언트가 서비스 배치를 모르게 하는 것인데, 서비스가 하나뿐이면 가릴 배치가 없다. 단점(움직이는 부품 하나, 네트워크 단계 하나)만 남는다. 나중에 catalog를 떼면 바깥 API는 그대로 두고 그 뒤에서 경로를 나눈다.
+    오답 해설: 게이트웨이는 요청을 넘기고 합치는 동기 진입점이다. 게이트웨이를 둔다고 바깥 판을 바꿀 필요는 없다. 복제본과 게이트웨이는 서로 다른 문제를 다루고 함께 쓸 수 있다.
+  source:
+    quote: 10장 ADR-0008의 "바깥에는 `/v1` HTTP API 하나"는 지금은 웹 앱 자신이 그 진입점이라는 뜻이다.
+- id: ch15-e10
+  rev: 1
+  placement: end
+  section: 15-9
+  objective: 9
+  type: ox
+  difficulty: 2
+  prompt: 'ADR-0013은 1장·10장 모형의 "결제 → 재고" 순서를 뒤집으므로, 결제와 재고 예약을 동기 호출로 둔 ADR-0009를 "대체: ADR-0013"으로 바꿔야 한다.'
+  answer: false
+  explanation: |
+    거짓이다. ADR-0009가 정한 것은 결제와 재고 예약을 동기로 남긴다는 것이고 순서는 정하지 않았다. ADR-0013은 여전히 둘을 동기로 부르므로 ADR-0009의 내용을 바꾸지 않는다. 그래서 맥락 칸에 관계를 적는 것으로 충분하다.
+    오답 해설: 참을 고르면 모형의 코드 순서를 결정 기록의 내용으로 본 것이다.
+  source:
+    quote: 1장과 10장의 모형은 결제 → 재고 순서였지만 그 순서를 정한 기록은 없다.
