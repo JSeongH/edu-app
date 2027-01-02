@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 740" role="img" aria-labelledby="title desc">
+  <title id="title">컨테이너도: 책방 주문 서비스의 발행-구독 흐름(11장)</title>
+  <desc id="desc">C4 모델의 컨테이너도다. 범위는 책방 주문 서비스 하나이고, 주문 확정 뒤의 배송 알림과 판매량 집계를 이벤트로 처리하는 흐름을 그렸다(ADR-0009). 파란 점선 사각형이 책방 주문 서비스의 경계이며 오른쪽 위에 "책방 주문 서비스 [소프트웨어 시스템]"이라고 적혀 있다. 경계 안은 왼쪽에서 오른쪽으로 세 줄이다. 왼쪽 가운데에 흰 바탕 파란 테두리 상자 "웹 앱"이 있고 종류는 [컨테이너: Python 웹 애플리케이션], 설명은 ordering이 주문을 확정한다는 것이다. 그 아래에 원통 모양 "데이터베이스"가 있고 종류는 [컨테이너: 관계형 DB], 주문과 재고를 저장한다. 웹 앱에서 데이터베이스로 한 방향 실선 화살표가 있고 이름은 "주문을 저장한다 [SQL]"이다. 가운데에 흰 바탕 파란 테두리의 큰 상자 "메시지 브로커"가 있고 종류는 [컨테이너: 메시지 브로커], 설명은 구독마다 큐를 따로 둔다는 것이다. 브로커 안을 열어 그렸다. 왼쪽에 초록 상자 "토픽 OrderPlaced [토픽]"이 있고, 오른쪽에 위에서 아래로 파란 상자 "알림용 큐 [큐: notification]", 빨간 상자 "죽은 편지 큐 [큐: DLQ]", 파란 상자 "판매 집계용 큐 [큐: sales]"가 있다. 웹 앱에서 토픽으로 한 방향 점선 화살표가 있고 이름은 "OrderPlaced를 발행한다 [비동기]"다. 토픽에서 두 큐로 회색 실선 화살표 둘이 있고, "구독마다 사본 하나"라고 적혀 있다. 두 큐에서 가운데 죽은 편지 큐로 빨간 점선 화살표가 하나씩 있다. 세 번 실패한 메시지를 옮긴다는 뜻이다. 경계 안 오른쪽에 흰 바탕 파란 테두리 상자 둘이 있다. 위는 "알림 작업자 [컨테이너: Python 프로세스]"이고 배송 알림을 보내는 멱등 소비자다. 아래는 "판매 집계 작업자 [컨테이너: Python 프로세스]"이고 catalog의 판매량을 세는 멱등 소비자다. 알림용 큐에서 알림 작업자로, 판매 집계용 큐에서 판매 집계 작업자로 한 방향 점선 화살표가 있고 이름은 둘 다 "전달한다 [비동기]"다. 맨 아래 범례는 앱 컨테이너(흰 둥근 상자), 데이터 저장소 컨테이너(원통), 시스템 경계(파란 점선), 토픽(초록 상자), 큐(파란 상자), 죽은 편지 큐(빨간 상자), 동기 관계(실선, 한 방향), 이 장에서 처음 더한 비동기 관계(점선, 한 방향), 브로커 안에서 사본을 넣는 선(회색 실선), 세 번 실패한 메시지를 옮기는 선(빨간 점선)을 풀이한다.</desc>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f2d3a"/>
+    </marker>
+    <marker id="head-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#718096"/>
+    </marker>
+    <marker id="head-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#c53030"/>
+    </marker>
+  </defs>
+  <rect width="900" height="740" rx="16" fill="#f7fafc"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#1f2d3a">
+    <text x="24" y="34" font-size="19" font-weight="700">컨테이너도: 책방 주문 서비스의 발행-구독 흐름(11장)</text>
+    <text x="24" y="56" font-size="12" fill="#718096">범위: 책방 주문 서비스. 주문 확정 뒤의 배송 알림과 판매량 집계를 이벤트로 처리한다(ADR-0009).</text>
+
+    <rect x="20" y="76" width="860" height="474" rx="10" fill="none" stroke="#2b6cb0" stroke-width="1.8" stroke-dasharray="8 5"/>
+    <text x="866" y="96" font-size="13" font-weight="700" text-anchor="end">책방 주문 서비스 [소프트웨어 시스템]</text>
+
+    <rect x="40" y="278" width="190" height="104" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+    <text x="135" y="306" font-size="15" font-weight="700" text-anchor="middle">웹 앱</text>
+    <text x="135" y="326" font-size="11" text-anchor="middle">[컨테이너: Python 웹 애플리케이션]</text>
+    <text x="135" y="346" font-size="11" text-anchor="middle">ordering이 주문을 확정한다</text>
+
+    <path d="M60 450 V510 A75 12 0 0 0 210 510 V450" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+    <ellipse cx="135" cy="450" rx="75" ry="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+    <text x="135" y="481" font-size="14" font-weight="700" text-anchor="middle">데이터베이스</text>
+    <text x="135" y="498" font-size="11" text-anchor="middle">[컨테이너: 관계형 DB]</text>
+    <text x="135" y="514" font-size="11" text-anchor="middle">주문과 재고</text>
+
+    <rect x="320" y="120" width="280" height="370" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+    <text x="460" y="144" font-size="15" font-weight="700" text-anchor="middle">메시지 브로커</text>
+    <text x="460" y="162" font-size="11" text-anchor="middle">[컨테이너: 메시지 브로커]</text>
+    <text x="460" y="178" font-size="11" text-anchor="middle">구독마다 큐를 따로 둔다</text>
+
+    <rect x="338" y="300" width="108" height="62" rx="6" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.4"/>
+    <text x="392" y="321" font-size="12" font-weight="700" text-anchor="middle">토픽</text>
+    <text x="392" y="337" font-size="12" text-anchor="middle">OrderPlaced</text>
+    <text x="392" y="353" font-size="11" text-anchor="middle">[토픽]</text>
+
+    <rect x="460" y="200" width="120" height="56" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.4"/>
+    <text x="520" y="224" font-size="12" font-weight="700" text-anchor="middle">알림용 큐</text>
+    <text x="520" y="242" font-size="11" text-anchor="middle">[큐: notification]</text>
+
+    <rect x="460" y="303" width="120" height="56" rx="6" fill="#fed7d7" stroke="#c53030" stroke-width="1.4"/>
+    <text x="520" y="327" font-size="12" font-weight="700" text-anchor="middle">죽은 편지 큐</text>
+    <text x="520" y="345" font-size="11" text-anchor="middle">[큐: DLQ]</text>
+
+    <rect x="460" y="406" width="120" height="56" rx="6" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.4"/>
+    <text x="520" y="430" font-size="12" font-weight="700" text-anchor="middle">판매 집계용 큐</text>
+    <text x="520" y="448" font-size="11" text-anchor="middle">[큐: sales]</text>
+
+    <g fill="none" stroke="#718096" stroke-width="1.3" marker-end="url(#head-muted)">
+      <path d="M446 310 L458 236"/>
+      <path d="M446 352 L458 426"/>
+    </g>
+    <text x="392" y="384" font-size="11" fill="#718096" text-anchor="middle">구독마다</text>
+    <text x="392" y="398" font-size="11" fill="#718096" text-anchor="middle">사본 하나</text>
+
+    <g fill="none" stroke="#c53030" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#head-red)">
+      <path d="M520 256 V301"/>
+      <path d="M520 406 V361"/>
+    </g>
+
+    <rect x="660" y="180" width="200" height="96" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+    <text x="760" y="204" font-size="14" font-weight="700" text-anchor="middle">알림 작업자</text>
+    <text x="760" y="222" font-size="11" text-anchor="middle">[컨테이너: Python 프로세스]</text>
+    <text x="760" y="240" font-size="11" text-anchor="middle">배송 알림을 보낸다</text>
+    <text x="760" y="258" font-size="11" text-anchor="middle">(멱등 소비자)</text>
+
+    <rect x="660" y="386" width="200" height="96" rx="10" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"/>
+    <text x="760" y="410" font-size="14" font-weight="700" text-anchor="middle">판매 집계 작업자</text>
+    <text x="760" y="428" font-size="11" text-anchor="middle">[컨테이너: Python 프로세스]</text>
+    <text x="760" y="446" font-size="11" text-anchor="middle">catalog의 판매량을 센다</text>
+    <text x="760" y="464" font-size="11" text-anchor="middle">(멱등 소비자)</text>
+
+    <path d="M135 382 V436" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#head)"/>
+    <text x="145" y="406" font-size="11">주문을 저장한다</text>
+    <text x="145" y="421" font-size="11">[SQL]</text>
+
+    <g fill="none" stroke="#1f2d3a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#head)">
+      <path d="M230 331 L336 331"/>
+      <path d="M580 228 L658 228"/>
+      <path d="M580 434 L658 434"/>
+    </g>
+    <g font-size="11" text-anchor="middle">
+      <text x="275" y="303">OrderPlaced를</text>
+      <text x="275" y="318">발행한다</text>
+      <text x="275" y="350">[비동기]</text>
+      <text x="629" y="212">전달한다</text>
+      <text x="629" y="250">[비동기]</text>
+      <text x="629" y="418">전달한다</text>
+      <text x="629" y="456">[비동기]</text>
+    </g>
+
+    <rect x="20" y="566" width="860" height="160" rx="8" fill="#ffffff" stroke="#718096" stroke-width="1"/>
+    <text x="36" y="590" font-size="13" font-weight="700">범례</text>
+    <rect x="86" y="578" width="28" height="18" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"/>
+    <text x="120" y="591" font-size="12">앱 컨테이너</text>
+    <path d="M206 580 V594 A14 4 0 0 0 234 594 V580" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.3"/>
+    <ellipse cx="220" cy="580" rx="14" ry="4" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.3"/>
+    <text x="240" y="591" font-size="12">데이터 저장소 컨테이너</text>
+    <rect x="390" y="578" width="28" height="18" rx="3" fill="none" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="424" y="591" font-size="12">시스템 경계</text>
+    <rect x="520" y="578" width="28" height="18" rx="3" fill="#c6f6d5" stroke="#2f855a" stroke-width="1.2"/>
+    <text x="554" y="591" font-size="12">토픽</text>
+    <rect x="600" y="578" width="28" height="18" rx="3" fill="#bee3f8" stroke="#2b6cb0" stroke-width="1.2"/>
+    <text x="634" y="591" font-size="12">큐</text>
+    <rect x="670" y="578" width="28" height="18" rx="3" fill="#fed7d7" stroke="#c53030" stroke-width="1.2"/>
+    <text x="704" y="591" font-size="12">죽은 편지 큐</text>
+
+    <path d="M86 620 H130" fill="none" stroke="#1f2d3a" stroke-width="1.6" marker-end="url(#head)"/>
+    <text x="138" y="624" font-size="12">동기 관계(실선, 한 방향): 요청하고 응답을 기다린다. 첫 줄은 이름, 둘째 줄은 [기술]</text>
+    <path d="M86 646 H130" fill="none" stroke="#1f2d3a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#head)"/>
+    <text x="138" y="650" font-size="12">비동기 관계(점선, 한 방향, 11장부터): 메시지를 보내고 기다리지 않는다. 첫 줄은 이름, 둘째 줄은 [기술]</text>
+    <path d="M86 672 H130" fill="none" stroke="#718096" stroke-width="1.3" marker-end="url(#head-muted)"/>
+    <text x="138" y="676" font-size="12">브로커 안에서 토픽이 구독마다 사본을 넣는다(회색 실선)</text>
+    <path d="M480 672 H524" fill="none" stroke="#c53030" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#head-red)"/>
+    <text x="532" y="676" font-size="12">세 번 실패한 메시지를 옮긴다(빨간 점선)</text>
+    <text x="36" y="708" font-size="12" fill="#718096">상자마다 이름, [종류: 기술], 한 줄 설명을 적는다. 종류는 색이 아니라 글자로 읽는다. 브로커 안을 열어 그린 것은 이 그림만의 선택이다.</text>
+  </g>
+</svg>

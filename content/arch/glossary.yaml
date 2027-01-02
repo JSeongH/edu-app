@@ -281,3 +281,411 @@
 - term: 데이터 소유권
   english: data ownership
   defined_in: ch06
+- term: 아키텍처 스타일
+  english: architecture style
+  defined_in: ch07
+- term: 계층형 아키텍처
+  english: layered architecture
+  defined_in: ch07
+- term: 파이프-필터
+  english: pipes and filters
+  defined_in: ch07
+- term: 마이크로커널
+  english: microkernel
+  defined_in: ch07
+- term: 핵심 시스템
+  english: core system
+  defined_in: ch07
+- term: 플러그인 모듈
+  english: plug-in module
+  defined_in: ch07
+- term: 계층
+  english: layer
+  defined_in: ch07
+- term: 표현 계층
+  english: presentation layer
+  defined_in: ch07
+- term: 응용 계층
+  english: application layer
+  defined_in: ch07
+- term: 도메인 계층
+  english: domain layer
+  defined_in: ch07
+- term: 인프라 계층
+  english: infrastructure layer
+  defined_in: ch07
+- term: 의존 규칙
+  english: dependency rule
+  defined_in: ch07
+- term: 엄격한 계층
+  english: closed layer architecture
+  defined_in: ch07
+- term: 느슨한 계층
+  english: open layer architecture
+  defined_in: ch07
+- term: 의존성 역전 원칙
+  english: dependency inversion principle
+  defined_in: ch08
+- term: 의존성 역전
+  english: dependency inversion
+  defined_in: ch08
+- term: 육각형 아키텍처
+  english: hexagonal architecture
+  defined_in: ch08
+- term: 포트와 어댑터
+  english: ports and adapters
+  defined_in: ch08
+- term: 포트
+  english: port
+  defined_in: ch08
+- term: 어댑터
+  english: adapter
+  defined_in: ch08
+- term: 구조적 부분 타입
+  english: structural subtyping
+  defined_in: ch08
+- term: 주 행위자
+  english: primary actor
+  defined_in: ch08
+- term: 보조 행위자
+  english: secondary actor
+  defined_in: ch08
+- term: 주도하는 어댑터
+  english: driving adapter
+  defined_in: ch08
+- term: 주도되는 어댑터
+  english: driven adapter
+  defined_in: ch08
+- term: 의존성 주입
+  english: dependency injection
+  defined_in: ch08
+- term: 계약 시험
+  english: contract test
+  defined_in: ch08
+- term: 테스트 대역
+  english: test double
+  defined_in: ch08
+- term: 더미
+  english: dummy
+  defined_in: ch08
+- term: 가짜 객체
+  english: fake
+  defined_in: ch08
+- term: 스텁
+  english: stub
+  defined_in: ch08
+- term: 스파이
+  english: spy
+  defined_in: ch08
+- term: 목
+  english: mock
+  defined_in: ch08
+- term: 양파형 아키텍처
+  english: onion architecture
+  defined_in: ch08
+- term: 클린 아키텍처
+  english: clean architecture
+  defined_in: ch08
+- term: 배포 단위
+  english: deployment unit
+  defined_in: ch09
+- term: 모놀리스
+  english: monolith
+  defined_in: ch09
+- term: 모듈러 모놀리스
+  english: modular monolith
+  defined_in: ch09
+- term: 공개 인터페이스
+  english: public interface
+  defined_in: ch09
+- term: 공유 데이터베이스
+  english: shared database
+  defined_in: ch09
+- term: 동기 통신
+  english: synchronous communication
+  defined_in: ch10
+- term: 요청-응답
+  english: request-response
+  defined_in: ch10
+- term: 시간 결합
+  english: temporal coupling
+  defined_in: ch10
+- term: 호출 사슬
+  english: call chain
+  defined_in: ch10
+- term: 가용성
+  english: availability
+  defined_in: ch10
+- term: 안전한 메서드
+  english: safe method
+  defined_in: ch10
+- term: 멱등 메서드
+  english: idempotent method
+  defined_in: ch10
+- term: 문제 상세
+  english: problem details
+  defined_in: ch10
+- term: 자원
+  english: resource
+  defined_in: ch10
+- term: 오프셋 페이지 나누기
+  english: offset pagination
+  defined_in: ch10
+- term: 커서 페이지 나누기
+  english: cursor pagination
+  defined_in: ch10
+- term: 커서
+  english: cursor
+  defined_in: ch10
+- term: 계약
+  english: contract
+  defined_in: ch10
+- term: 역호환성
+  english: backward compatibility
+  defined_in: ch10
+- term: 깨지는 변경
+  english: breaking change
+  defined_in: ch10
+- term: 의미적 버전
+  english: semantic versioning
+  defined_in: ch10
+- term: 메시지
+  english: message
+  defined_in: ch11
+- term: 생산자
+  english: producer
+  defined_in: ch11
+- term: 소비자
+  english: consumer
+  defined_in: ch11
+- term: 메시지 브로커
+  english: message broker
+  defined_in: ch11
+- term: 비동기 통신
+  english: asynchronous communication
+  defined_in: ch11
+- term: 점대점 채널
+  english: point-to-point channel
+  defined_in: ch11
+- term: 발행-구독
+  english: publish-subscribe
+  defined_in: ch11
+- term: 발행
+  english: publish
+  defined_in: ch11
+- term: 구독
+  english: subscribe
+  defined_in: ch11
+- term: 토픽
+  english: topic
+  defined_in: ch11
+- term: 명령
+  english: command
+  defined_in: ch11
+- term: 이벤트
+  english: event
+  defined_in: ch11
+- term: 확인 응답
+  english: acknowledgment, ack
+  defined_in: ch11
+- term: 재전달
+  english: redelivery
+  defined_in: ch11
+- term: 최대 한 번 전달
+  english: at-most-once delivery
+  defined_in: ch11
+- term: 최소 한 번 전달
+  english: at-least-once delivery
+  defined_in: ch11
+- term: 정확히 한 번
+  english: exactly-once
+  defined_in: ch11
+- term: 멱등 소비자
+  english: idempotent consumer
+  defined_in: ch11
+- term: 파티션
+  english: partition
+  defined_in: ch11
+- term: 파티션 키
+  english: partition key
+  defined_in: ch11
+- term: 독 메시지
+  english: poison message
+  defined_in: ch11
+- term: 죽은 편지 큐
+  english: dead letter queue, DLQ
+  defined_in: ch11
+- term: 이벤트 기반 아키텍처
+  english: event-driven architecture
+  defined_in: ch11
+- term: 맥락별 저장소
+  english: database per service
+  defined_in: ch12
+- term: 이중 쓰기
+  english: dual write
+  defined_in: ch12
+- term: 메시지 릴레이
+  english: message relay
+  defined_in: ch12
+- term: 트랜잭셔널 아웃박스
+  english: transactional outbox
+  defined_in: ch12
+- term: 폴링 발행자
+  english: polling publisher
+  defined_in: ch12
+- term: 트랜잭션 로그 테일링
+  english: transaction log tailing
+  defined_in: ch12
+- term: 변경 데이터 캡처
+  english: change data capture, CDC
+  defined_in: ch12
+- term: 읽기 모델
+  english: read model
+  defined_in: ch12
+- term: 명령 조회 책임 분리
+  english: command query responsibility segregation, CQRS
+  defined_in: ch12
+- term: 이벤트 소싱
+  english: event sourcing
+  defined_in: ch12
+- term: 이벤트 저장소
+  english: event store
+  defined_in: ch12
+- term: 스냅숏
+  english: snapshot
+  defined_in: ch12
+- term: 최종 일관성
+  english: eventual consistency
+  defined_in: ch12
+- term: 불일치 창
+  english: inconsistency window
+  defined_in: ch12
+- term: 자기 쓰기 읽기 일관성
+  english: read-your-writes consistency
+  defined_in: ch12
+- term: 대기열
+  english: queue
+  defined_in: ch13
+- term: 서비스 시간
+  english: service time
+  defined_in: ch13
+- term: 대기 시간
+  english: waiting time
+  defined_in: ch13
+- term: 지연 시간
+  english: latency
+  defined_in: ch13
+- term: 처리량
+  english: throughput
+  defined_in: ch13
+- term: 지수 분포
+  english: exponential distribution
+  defined_in: ch13
+- term: 꼬리 지연
+  english: tail latency
+  defined_in: ch13
+- term: 리틀의 법칙
+  english: Little's law
+  defined_in: ch13
+- term: 안정 상태
+  english: steady state
+  defined_in: ch13
+- term: 이용률
+  english: utilization
+  defined_in: ch13
+- term: M/M/1 대기열
+  english: M/M/1 queue
+  defined_in: ch13
+- term: 예열 구간
+  english: warm-up period
+  defined_in: ch13
+- term: 부하 시험
+  english: load test
+  defined_in: ch13
+- term: 배압
+  english: backpressure
+  defined_in: ch13
+- term: 병목
+  english: bottleneck
+  defined_in: ch13
+- term: 확장성
+  english: scalability
+  defined_in: ch13
+- term: 수직 확장
+  english: vertical scaling
+  defined_in: ch13
+- term: 수평 확장
+  english: horizontal scaling
+  defined_in: ch13
+- term: 인스턴스
+  english: instance
+  defined_in: ch13
+- term: 상태 없는 서비스
+  english: stateless service
+  defined_in: ch13
+- term: 고정 세션
+  english: sticky session
+  defined_in: ch13
+- term: 부하 분산
+  english: load balancing
+  defined_in: ch13
+- term: 부하 분산기
+  english: load balancer
+  defined_in: ch13
+- term: 라운드 로빈
+  english: round robin
+  defined_in: ch13
+- term: 최소 연결
+  english: least connections
+  defined_in: ch13
+- term: 캐시
+  english: cache
+  defined_in: ch14
+- term: 원본
+  english: origin
+  defined_in: ch14
+- term: 개인 캐시
+  english: private cache
+  defined_in: ch14
+- term: 공유 캐시
+  english: shared cache
+  defined_in: ch14
+- term: 콘텐츠 전송 네트워크
+  english: content delivery network, CDN
+  defined_in: ch14
+- term: 적중
+  english: hit
+  defined_in: ch14
+- term: 실패
+  english: miss
+  defined_in: ch14
+- term: 적중률
+  english: hit rate
+  defined_in: ch14
+- term: 캐시 어사이드
+  english: cache-aside
+  defined_in: ch14
+- term: 캐시 무효화
+  english: cache invalidation
+  defined_in: ch14
+- term: 유효 기간
+  english: time to live, TTL
+  defined_in: ch14
+- term: 즉시 쓰기
+  english: write-through
+  defined_in: ch14
+- term: 나중 쓰기
+  english: write-back
+  defined_in: ch14
+- term: 쓰면 지우기
+  english: invalidate on write
+  defined_in: ch14
+- term: 오래된 값
+  english: stale value
+  defined_in: ch14
+- term: 캐시 쇄도
+  english: cache stampede
+  defined_in: ch14
+- term: 한 요청만 갱신
+  english: duplicate function call suppression
+  defined_in: ch14

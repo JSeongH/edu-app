@@ -1,0 +1,437 @@
+- id: ch12-i01
+  rev: 1
+  placement: inline
+  section: 12-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 12-2절처럼 ordering은 inventory의 공개 함수 `available`만 부르고, inventory는 자기 저장소를 따로 둔다. inventory가 `stock` 표의 열 이름 `qty`를 `on_hand`로 바꾸려 한다. 함께 고쳐야 하는 곳은?
+  choices:
+  - ordering의 `can_order`와 inventory의 `available` 둘 다
+  - inventory 안(자기 표와 `available`)만
+  - ordering의 `can_order`만
+  - 고칠 곳이 없다. SQLite가 옛 열 이름도 계속 받아 준다
+  answer: 1
+  explanation: |
+    표의 모양은 주인의 공개 함수 안에만 나온다. 그래서 열 이름 변경은 inventory가 자기 표와 자기 함수를 함께 고치는 것으로 끝나고, ordering의 `can_order`는 한 글자도 바뀌지 않는다.
+    오답 해설: ordering까지 고쳐야 하는 것은 9장의 공유 데이터베이스처럼 ordering이 남의 표를 SQL로 직접 읽을 때다. ordering만 고치면 inventory의 `available`이 없는 열을 읽는다. SQLite는 바뀐 열 이름을 옛 이름으로 받아 주지 않는다(9-5절의 `no such column`).
+  source:
+    quote: 주인의 공개 함수로만 읽으면 표를 바꾸는 일이 주인 안에서 끝난다.
+- id: ch12-i02
+  rev: 1
+  placement: inline
+  section: 12-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    import sqlite3
+
+    a = sqlite3.connect(":memory:", autocommit=True)   # ordering의 저장소
+    b = sqlite3.connect(":memory:", autocommit=True)   # inventory의 저장소
+    a.execute("CREATE TABLE orders (id TEXT)")
+    b.execute("CREATE TABLE stock (book TEXT, n INTEGER)")
+    b.execute("INSERT INTO stock VALUES ('b1', 5)")
+
+    a.execute("BEGIN")
+    a.execute("INSERT INTO orders VALUES ('o1')")
+    b.execute("UPDATE stock SET n = n - 2 WHERE book = 'b1'")
+    a.execute("ROLLBACK")
+    print(a.execute("SELECT COUNT(*) FROM orders").fetchone()[0],
+          b.execute("SELECT n FROM stock").fetchone()[0])
+  choices:
+  - 0 3
+  - 0 5
+  - 1 3
+  - 1 5
+  answer: 0
+  explanation: |
+    `BEGIN`과 `ROLLBACK`은 연결 a의 저장소 안에서만 통한다. 주문 행은 되돌려져 0이 되지만, 연결 b의 재고 변경은 b에서 바로 커밋되어 5에서 2를 뺀 3으로 남는다.
+    오답 해설: "0 5"는 롤백이 다른 저장소의 변경까지 되돌린다고 본 것이다. "1 3"과 "1 5"는 롤백된 주문 행이 남는다고 본 것이다.
+  source:
+    quote: "`BEGIN`과 `ROLLBACK`은 그 연결의 저장소 안에서만 통한다."
+- id: ch12-i03
+  rev: 1
+  placement: inline
+  section: 12-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: ordering이 "주문됨" 메시지를 먼저 브로커에 보낸 뒤 주문을 저장하게 바꿨다. 저장이 제약 위반으로 실패하면 무엇이 어긋나나?
+  choices:
+  - 주문은 남았는데 메시지가 나가지 않아, 알려지지 않은 주문이 생긴다
+  - 메시지는 나갔는데 주문은 없어, 없는 주문을 알린다
+  - 브로커가 저장 실패를 알아채고 메시지를 거둬 들이므로 어긋나지 않는다
+  - 주문이 두 번 저장된다
+  answer: 1
+  explanation: |
+    메시지는 이미 브로커에 들어갔고, 그 뒤의 저장만 되돌려졌다. 12-4절의 o6처럼 없는 주문을 알리게 되어 notification은 있지도 않은 주문의 알림을 보낸다. 어느 순서로 써도 두 쓰기 사이에서 실패하면 어긋난다.
+    오답 해설: 알려지지 않은 주문은 저장을 먼저 하고 보내기 전에 죽었을 때(o5)의 결과다. 브로커는 데이터베이스의 트랜잭션을 모르므로 메시지를 거둬 들이지 않는다. 저장이 실패했으므로 주문은 한 번도 남지 않는다.
+  source:
+    quote: 순서를 바꿔 메시지를 먼저 보낸 o6은 저장이 제약 위반으로 실패해, 없는 주문을 알렸다.
+- id: ch12-i04
+  rev: 1
+  placement: inline
+  section: 12-5
+  objective: 4
+  type: ox
+  difficulty: 1
+  prompt: 트랜잭셔널 아웃박스를 쓰면 메시지를 잃지 않을 뿐 아니라 같은 메시지가 두 번 나가는 일도 없으므로, 소비자는 멱등일 필요가 없다.
+  answer: false
+  explanation: |
+    거짓이다. 릴레이가 메시지를 보낸 뒤 "보냄" 표시를 하기 전에 죽으면, 다시 켜진 릴레이는 보냈는지 알 수 없어 같은 메시지를 또 보낸다. 아웃박스는 "커밋되면 언젠가 반드시 보낸다"를 보장하고, 중복은 소비자의 멱등이 맡는다.
+    오답 해설: 참을 고르면 12-5절의 3번 메시지처럼 두 번 나간 메시지가 두 번 집계된다.
+  source:
+    quote: 아웃박스는 잃어버림을 막지만 중복까지 막지는 않는다.
+- id: ch12-i05
+  rev: 1
+  placement: inline
+  section: 12-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    outbox = [{"id": 1, "sent": False}, {"id": 2, "sent": False}]
+    broker = []
+
+    def relay(crash_at=None):
+        for row in outbox:
+            if row["sent"]:
+                continue
+            broker.append(row["id"])
+            if row["id"] == crash_at:
+                return "보낸 뒤 표시하기 전에 죽었다"
+            row["sent"] = True
+
+    relay(crash_at=2)
+    relay()
+    print(broker)
+  choices:
+  - "[1, 2]"
+  - "[1, 2, 2]"
+  - "[1, 1, 2, 2]"
+  - "[1, 2, 1, 2]"
+  answer: 1
+  explanation: |
+    첫 실행에서 1번은 보내고 표시했고, 2번은 보낸 뒤 표시하기 전에 멈췄다. 다시 켜진 릴레이는 표시가 없는 2번만 다시 보낸다. 그래서 브로커에는 2번이 두 번 들어간다.
+    오답 해설: "[1, 2]"는 표시 없이도 릴레이가 보낸 것을 안다고 본 것이다. "[1, 1, 2, 2]"와 "[1, 2, 1, 2]"는 이미 표시한 1번까지 다시 보낸다고 본 것이다.
+  source:
+    quote: 표시가 남지 않았으니 릴레이는 보냈는지 알 수 없어 다시 보낸다.
+- id: ch12-i06
+  rev: 1
+  placement: inline
+  section: 12-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 로그 테일링 릴레이가 로그 위치 4까지의 outbox 행을 모두 보냈다. 그런데 읽은 위치는 2까지만 저장하고 죽었다. 다시 켜진 릴레이는 어떻게 되나?
+  choices:
+  - 위치 2와 4 사이의 outbox 행을 영영 보내지 않아 메시지를 잃는다
+  - 위치 2 뒤의 outbox 행을 다시 보내, 이미 보낸 메시지 일부가 한 번 더 나간다
+  - outbox의 `sent` 열을 보고 이미 보낸 행을 걸러 내므로 중복이 없다
+  - 로그를 처음(위치 0)부터 다시 읽어 모든 메시지를 다시 보낸다
+  answer: 1
+  explanation: |
+    릴레이는 저장한 위치 2 뒤에 커밋된 변경부터 다시 읽는다. 위치 3·4의 행은 이미 보냈으므로 그만큼 중복이 생긴다. 잃는 쪽이 아니라 다시 보내는 쪽으로 틀어지므로, 어느 방법이든 소비자 쪽 멱등이 필요하다.
+    오답 해설: 저장한 위치가 실제보다 뒤처졌으므로 건너뛰는 행은 없다. 로그 테일링은 `sent` 열을 쓰지 않는다. 릴레이는 0이 아니라 저장한 위치 2에서 시작한다.
+  source:
+    quote: 그 대신 저장한 위치가 실제로 보낸 곳보다 뒤처지면, 마지막 줄처럼 이미 보낸 5번이 다시 나간다.
+- id: ch12-i07
+  rev: 1
+  placement: inline
+  section: 12-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 12-7절의 표를 기준으로, 이벤트로 만든 읽기 모델(CQRS)을 두지 않는 편이 나은 경우는?
+  choices:
+  - '"내 주문" 화면이 ordering, payment, 배송 쪽 데이터를 한 줄에 함께 보여 줘야 한다'
+  - 관리자 화면이 ordering의 주문 표 하나만 그대로 보여 주면 된다
+  - 조회가 많아 조인 없이 미리 만든 모양으로 빨리 읽어야 한다
+  - 읽기 모델을 잘못 만들었을 때 이벤트로 다시 만들 수 있어야 한다
+  answer: 1
+  explanation: |
+    한 맥락 안의 단순한 조회는 그 맥락의 표를 바로 읽는 편이 낫다. 읽기 모델을 두면 늦게 따라오는 값, 반영 코드, 저장소가 늘어나는데 얻는 것이 없다. Fowler도 CQRS를 시스템 전체가 아니라 특정 부분에만 쓰라고 경고한다.
+    오답 해설: 여러 맥락의 데이터를 한 화면에 보이는 것은 맥락별 저장소에서 조인을 못 하는 빈자리이고, 읽기 모델이 메우는 곳이다. 조인 없이 빨리 읽는 것과 이벤트로 다시 만들 수 있는 것은 읽기 모델이 주는 것이다.
+  source:
+    quote: 주문 목록을 ordering의 표에서 바로 읽을 수 있다면 같은 표를 읽는 편이 낫다.
+- id: ch12-i08
+  rev: 1
+  placement: inline
+  section: 12-8
+  objective: 7
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? 12-8절과 같은 규칙으로 (창고 권수, 예약 권수)를 바꾼다.
+  code: |
+    EFFECT = {"입고": (1, 0), "예약": (0, 1), "예약 취소": (0, -1), "출고": (-1, -1)}
+    events = [("입고", 4), ("예약", 3), ("예약 취소", 1), ("출고", 2), ("입고", 1)]
+    on_hand, reserved = 0, 0
+    for kind, n in events:
+        d_hand, d_res = EFFECT[kind]
+        on_hand, reserved = on_hand + d_hand * n, reserved + d_res * n
+    print(on_hand, reserved, on_hand - reserved)
+  choices:
+  - 3 0 3
+  - 5 0 5
+  - 3 2 1
+  - 2 0 2
+  answer: 0
+  explanation: |
+    차례로 (4, 0) → 예약 3 (4, 3) → 취소 1 (4, 2) → 예약된 2권 출고 (2, 0) → 입고 1 (3, 0)이다. 팔 수 있는 책은 창고 권수에서 예약 권수를 뺀 3권이다.
+    오답 해설: "5 0 5"는 출고가 창고 권수를 줄이지 않는다고 본 것이다. "3 2 1"은 출고가 예약 권수를 줄이지 않는다고 본 것이다. "2 0 2"는 마지막 입고를 빠뜨렸다.
+  source:
+    quote: b1은 5권이 들어와 3권이 예약되었다가 1권이 취소되고, 예약된 2권이 나가 (3, 0)이 된다.
+- id: ch12-i09
+  rev: 1
+  placement: inline
+  section: 12-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: 손님이 방금 주문 o31을 냈고 주문 명령은 성공해 번호를 받았다. 그런데 "내 주문" 읽기 모델에는 아직 o31이 없다. 12-9절의 규칙에 맞는 화면은?
+  choices:
+  - '"o31: 주문을 찾을 수 없습니다"를 보여 준다'
+  - '"o31: 접수됨(처리 중, 잠시 뒤 새로 고침)"을 보여 준다'
+  - 주문 버튼을 다시 보여 주고 한 번 더 누르게 한다
+  - 읽기 모델이 따라올 때까지 "결제 완료"로 미리 보여 준다
+  answer: 1
+  explanation: |
+    명령이 성공했다는 사실을 손님 쪽이 기억해 두었다가, 읽기 모델이 따라오기 전까지 "처리 중"으로 보여 준다. "없음"과 "아직 반영 안 됨"을 구분하는 것이다.
+    오답 해설: "찾을 수 없습니다"를 본 손님은 주문이 실패한 줄 알고 다시 눌러 같은 책을 두 번 산다. 다시 누르게 하는 것도 같은 결과다. 결제는 아직 되지 않았으므로 "결제 완료"는 틀린 값이다.
+  source:
+    quote: 둘째 화면은 명령이 성공했다는 사실을 손님 쪽이 기억해 두었다가 읽기 모델이 따라오기 전까지 "처리 중"으로 보여 준다.
+- id: ch12-i10
+  rev: 1
+  placement: inline
+  section: 12-10
+  objective: 9
+  type: mcq
+  difficulty: 2
+  prompt: ADR-0010의 "검토한 대안"에서 트랜잭션 로그 테일링은 어떻게 기록되었나?
+  choices:
+  - 메시지를 잃으므로 기각했다
+  - 버리지 않고, 메시지가 늘면 다시 검토할 대안으로 남겼다
+  - 폴링 발행자 대신 채택했다
+  - 조회에 CQRS가 필요해 보류했다
+  answer: 1
+  explanation: |
+    로그 테일링은 sent 열과 폴링 부하가 없지만 도구를 따로 운영해야 해서 지금은 고르지 않았다. 대신 "메시지가 늘면 다시 검토"라고 적고, 결과의 "다시 볼 신호"에 폴링 부하가 데이터베이스 지연을 늘리는 경우를 적었다.
+    오답 해설: 메시지를 잃어 기각한 것은 (가) 저장 뒤 바로 보내기다. 채택한 것은 폴링하는 릴레이다. CQRS 때문에 보류한 것은 (다) 재고를 이벤트 소싱으로 두는 대안이다.
+  source:
+    quote: 로그 테일링은 버린 것이 아니라 메시지가 늘었을 때 다시 볼 대안이다.
+- id: ch12-e01
+  rev: 1
+  placement: end
+  section: 12-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 맥락별 저장소(database per service)를 지키려면 맥락마다 데이터베이스 서버를 따로 띄워야 한다.
+  answer: false
+  explanation: |
+    거짓이다. 주인만 쓰는 표, 주인만 쓰는 스키마, 주인마다 데이터베이스 서버는 모두 "데이터는 주인만의 것으로 두고 공개 함수(API)로만 닿게 한다"는 규칙을 지키는 방법이다. 한 배포 단위인 책방은 가장 가벼운 첫째를 골랐다.
+    오답 해설: 참을 고르면 규칙(누가 데이터에 닿는가)과 배치(서버를 몇 개 두는가)를 같은 것으로 본 것이다.
+  source:
+    quote: 9-5절에서 본 세 방법(주인만 쓰는 표, 스키마, 데이터베이스 서버)은 모두 이 규칙을 지키는 방법이다.
+- id: ch12-e02
+  rev: 1
+  placement: end
+  section: 12-3
+  objective: 2
+  type: mcq
+  difficulty: 1
+  prompt: 주문 애그리거트는 `orders`와 `order_lines` 두 표에 나뉘어 저장된다. 한 주문의 저장을 한 트랜잭션으로 해야 하는 이유는?
+  choices:
+  - 트랜잭션으로 묶으면 INSERT가 빨라지기 때문이다
+  - 항목 일부만 저장되면 합계가 틀린 주문이 남기 때문이다
+  - 트랜잭션 없이는 SQLite가 표 두 개에 쓸 수 없기 때문이다
+  - 그래야 inventory의 재고 예약도 같은 트랜잭션에 들어가기 때문이다
+  answer: 1
+  explanation: |
+    애그리거트는 불변 조건(주문의 합계와 항목이 맞는다)을 지키는 단위다. 두 번째 항목이 제약에 걸렸을 때 주문 행과 첫 항목만 남으면 그 조건이 깨진다. 한 트랜잭션이면 셋이 함께 되돌려진다.
+    오답 해설: 속도는 이 절의 이유가 아니다. SQLite는 트랜잭션 없이도 여러 표에 쓸 수 있다. inventory는 자기 저장소를 따로 쓰므로 주문 트랜잭션에 들어가지 않는다(12-3절 둘째 예).
+  source:
+    quote: 항목 둘 가운데 하나만 저장되면 합계가 틀린 주문이 남는다.
+- id: ch12-e03
+  rev: 1
+  placement: end
+  section: 12-4
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: 데이터베이스와 메시지 브로커처럼 서로 다른 두 곳에 차례로 쓰면서, 둘이 함께 성공하거나 함께 실패하기를 바라는 것을 무엇이라 부르나? (한글 용어)
+  answer:
+  - 이중 쓰기
+  - dual write
+  explanation: |
+    이중 쓰기다. 두 쓰기 사이에서 죽거나 실패하면 둘이 어긋난다. 저장을 먼저 하면 알려지지 않은 주문이, 보내기를 먼저 하면 없는 주문 알림이 생긴다.
+  source:
+    quote: 서로 다른 두 곳(데이터베이스와 메시지 브로커)에 차례로 쓰면서 둘이 함께 성공하거나 함께 실패하기를 바라는 것을 **이중 쓰기**(dual write)라고 한다.
+- id: ch12-e04
+  rev: 1
+  placement: end
+  section: 12-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? `o1`을 두 번 주문하려 한다.
+  code: |
+    import sqlite3
+
+    db = sqlite3.connect(":memory:", autocommit=True)
+    db.execute("CREATE TABLE orders (id TEXT PRIMARY KEY)")
+    db.execute("CREATE TABLE outbox (msg_id INTEGER PRIMARY KEY, order_id TEXT)")
+
+    def place(order_id):
+        db.execute("BEGIN")
+        try:
+            db.execute("INSERT INTO outbox (order_id) VALUES (?)", (order_id,))
+            db.execute("INSERT INTO orders VALUES (?)", (order_id,))
+        except sqlite3.IntegrityError:
+            db.execute("ROLLBACK")
+            return
+        db.execute("COMMIT")
+
+    for oid in ["o1", "o2", "o1"]:
+        place(oid)
+    print(db.execute("SELECT COUNT(*) FROM orders").fetchone()[0],
+          db.execute("SELECT COUNT(*) FROM outbox").fetchone()[0])
+  choices:
+  - 2 2
+  - 2 3
+  - 3 3
+  - 3 2
+  answer: 0
+  explanation: |
+    세 번째 호출은 outbox 행을 먼저 넣었지만 주문 행이 기본 키에 걸려 트랜잭션째 되돌려진다. 주문과 메시지가 한 트랜잭션이므로 함께 남거나 함께 사라진다. 그래서 주문 2건, 메시지 2건이다.
+    오답 해설: "2 3"은 먼저 넣은 outbox 행이 롤백 뒤에도 남는다고 본 것이다. 이중 쓰기라면 이런 어긋남이 생긴다. "3 3"과 "3 2"는 중복 주문이 저장된다고 본 것이다.
+  source:
+    quote: 실패한 o9는 주문도 메시지도 없다.
+- id: ch12-e05
+  rev: 1
+  placement: end
+  section: 12-5
+  objective: 4
+  type: mcq
+  difficulty: 3
+  prompt: 판매 집계 소비자가 메시지 하나를 집계해 커밋한 뒤, 처리한 메시지 번호는 따로 기록하려다 그 사이에 죽었다. 같은 메시지가 다시 오면 어떻게 되나?
+  choices:
+  - 번호 기록이 있으므로 중복으로 버린다
+  - 번호 기록이 없어 다시 집계되어, 그 주문이 두 번 집계된다
+  - 메시지를 잃어 그 주문은 집계되지 않는다
+  - 릴레이가 이미 보낸 메시지이므로 다시 오지 않는다
+  answer: 1
+  explanation: |
+    집계는 남았지만 번호 기록은 없으므로, 다시 온 메시지를 처음 보는 것으로 여겨 또 집계한다. 11장의 멱등 소비자가 남긴 빈틈이다. 12-5절처럼 번호 기록과 집계를 소비자 자기 저장소의 한 트랜잭션으로 묶으면 둘이 함께 남거나 함께 사라진다.
+    오답 해설: 기록하기 전에 죽었으므로 번호 기록은 없다. 집계는 이미 커밋되어 잃지 않았다. 최소 한 번 전달에서는 확인 응답을 받지 못한 메시지가 다시 온다.
+  source:
+    quote: 여기서는 번호 기록과 집계를 소비자 자기 저장소의 한 트랜잭션으로 묶어 그 빈틈을 닫았다.
+- id: ch12-e06
+  rev: 1
+  placement: end
+  section: 12-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 개발자 3명인 책방의 첫 판에서 트랜잭션 로그 테일링보다 폴링 발행자를 고르는 근거로 12-6절 표가 드는 것은?
+  choices:
+  - 폴링 발행자는 중복 메시지를 만들지 않는다
+  - 폴링 발행자는 표를 묻는 부하가 없다
+  - 로그 테일링은 로그를 읽는 도구를 따로 운영해야 하는데, 그럴 여력이 없다
+  - 로그 테일링은 2PC가 필요하다
+  answer: 2
+  explanation: |
+    표는 로그 테일링을 쓰지 않는 편이 나은 경우로 "팀이 그 도구를 운영할 여력이 없을 때"를 들고, 개발자 3명인 첫 판이 여기에 가깝다고 적는다.
+    오답 해설: 폴링 발행자도 보낸 뒤 표시하기 전에 죽으면 중복을 만든다(12-5절). 표를 묻는 부하가 없는 것은 로그 테일링 쪽이다. 로그 테일링은 2PC가 필요 없다.
+  source:
+    quote: 팀이 그 도구를 운영할 여력이 없을 때. 개발자 3명인 책방의 첫 판이 여기에 가깝다
+- id: ch12-e07
+  rev: 1
+  placement: end
+  section: 12-7
+  objective: 6
+  type: ox
+  difficulty: 1
+  prompt: 읽기 모델을 잘못 만들었다면 원본 데이터가 망가진 것이므로 되돌릴 방법이 없다.
+  answer: false
+  explanation: |
+    거짓이다. 읽기 모델은 원본이 아니라 이벤트에서 얻은 값이다. 12-7절 마지막 줄처럼 읽기 모델을 지우고 이벤트를 처음부터 다시 반영하면 같은 표가 나온다.
+    오답 해설: 참을 고르면 읽기 모델을 명령 쪽 모형(주문 애그리거트)과 같은 원본으로 본 것이다.
+  source:
+    quote: 읽기 모델은 원본이 아니라 이벤트에서 얻은 값이므로, 잘못 만들었으면 버리고 다시 만들 수 있다.
+- id: ch12-e08
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: inventory가 재고를 이벤트 소싱으로 바꾼 뒤, 재고 상태를 다시 만들려고 이벤트를 재생했더니 "입고 알림" 메일이 옛날 것까지 다시 나갔다. 12-8절이 드는 대책은?
+  choices:
+  - 이벤트를 지우고 지금 재고만 남긴다
+  - 재생하는 동안 바깥 시스템으로 가는 출구(게이트웨이)를 꺼 둔다
+  - 재생 순서를 거꾸로 한다
+  - 스냅숏을 쓰지 않고 늘 처음부터 재생한다
+  answer: 1
+  explanation: |
+    재생은 상태를 다시 만드는 일이지 바깥 세상을 다시 바꾸는 일이 아니다. Fowler는 다시 만들기와 시점 조회 동안 게이트웨이를 꺼 두는 것으로 대개 충분하다고 적는다.
+    오답 해설: 이벤트를 지우면 이벤트 소싱이 아니게 되고 이력과 시점 조회를 잃는다. 순서를 거꾸로 하면 상태가 틀린다. 처음부터 재생해도 메일은 똑같이 나간다.
+  source:
+    quote: Fowler는 다시 만들기와 시점 조회 동안에는 바깥 시스템으로 가는 출구(게이트웨이)를 꺼 두는 것으로 대개 충분하다고 적는다.
+- id: ch12-e09
+  rev: 1
+  placement: end
+  section: 12-8
+  objective: 7
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은? 상태는 (창고 권수, 예약 권수)다.
+  code: |
+    def apply(state, event):
+        kind, n = event
+        hand, res = state
+        if kind == "입고":
+            return (hand + n, res)
+        if kind == "예약":
+            return (hand, res + n)
+        if kind == "출고":
+            return (hand - n, res - n)
+        return state
+
+    events = [("입고", 6), ("예약", 4), ("출고", 3), ("예약", 2), ("입고", 1)]
+    state = (0, 0)
+    for event in events[:3]:
+        state = apply(state, event)
+    snapshot = state
+    for event in events[3:]:
+        state = apply(state, event)
+    print(snapshot, state)
+  choices:
+  - (3, 1) (4, 3)
+  - (6, 4) (4, 3)
+  - (3, 1) (4, 1)
+  - (3, 4) (4, 6)
+  answer: 0
+  explanation: |
+    스냅숏은 셋째 이벤트까지의 상태다. (6, 0) → (6, 4) → 출고 3으로 (3, 1). 그 뒤 이벤트만 이어 재생하면 예약 2로 (3, 3), 입고 1로 (4, 3)이다. 처음부터 다섯 이벤트를 모두 재생한 결과와 같다.
+    오답 해설: "(6, 4) (4, 3)"은 스냅숏을 둘째 이벤트까지로 잘못 셌다. "(3, 1) (4, 1)"은 스냅숏 뒤의 예약을 빠뜨렸다. "(3, 4) (4, 6)"은 출고가 예약 권수를 줄이지 않는다고 본 것이다.
+  source:
+    quote: 그래서 어느 시점의 상태를 저장해 둔 **스냅숏**(snapshot)에서 시작해 그 뒤 이벤트만 재생한다.
+- id: ch12-e10
+  rev: 1
+  placement: end
+  section: 12-9
+  objective: 8
+  type: blank
+  difficulty: 1
+  prompt: 값을 갱신한 때부터, 누구든 늘 갱신된 값을 보게 되는 때까지의 기간을 Vogels의 글은 무엇이라 부르나? (한글 용어)
+  answer:
+  - 불일치 창
+  - inconsistency window
+  explanation: |
+    불일치 창이다. 이 기간 동안 읽기 모델만 읽는 화면은 옛 값이나 "없음"을 보여 줄 수 있다. 그래서 얼마까지 견딜지를 품질 목표로 적고, 화면에서 "아직 반영 안 됨"을 구분해 보여 준다.
+  source:
+    quote: 갱신한 때부터 누구든 늘 갱신된 값을 보게 되는 때까지를 **불일치 창**(inconsistency window)이라고 부른다.

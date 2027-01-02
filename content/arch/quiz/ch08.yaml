@@ -1,0 +1,428 @@
+- id: ch08-i01
+  rev: 1
+  placement: inline
+  section: 8-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 8-2절의 바꾼 뒤 판에서 `OrderRepository` Protocol만 ordering에서 `sqlite_orders` 모듈로 옮기고, ordering은 그 Protocol을 import해 타입으로 쓰게 했다. ordering과 `sqlite_orders` 사이의 의존 화살표는 어떻게 되나?
+  choices:
+  - ordering → sqlite_orders. 약속이 세부 쪽 모듈에 있으므로 ordering이 그 모듈에 기대고, 화살표는 뒤집히지 않는다
+  - sqlite_orders → ordering. Protocol을 쓰기만 하면 어느 모듈에 두든 화살표가 뒤집힌다
+  - 화살표가 없어진다. Protocol은 실행 중에 쓰이지 않으므로 import가 의존이 아니다
+  - ordering은 여전히 어느 내부 모듈도 import하지 않는다. 어댑터를 고르는 일은 app이 하기 때문이다
+  answer: 0
+  explanation: |
+    화살표 방향을 정하는 것은 약속을 두는 자리다. 약속을 ordering이 갖고 있어야 세부가 약속에 기댄다. 약속을 sqlite_orders에 두면 ordering이 그 모듈을 import해야 하므로 ordering → sqlite_orders가 된다.
+    오답 해설: Protocol을 쓰는 것만으로는 방향이 정해지지 않는다. import는 실행 중 쓰임과 상관없이 소스 코드 의존이다. 어댑터를 고르는 곳이 app이어도, ordering이 타입으로 쓰려고 sqlite_orders를 import하면 그 간선이 생긴다.
+  source:
+    quote: "같은 약속을 `sqlite_orders` 안에 두었다면 ordering이 그 모듈을 import해야 하므로 화살표는 뒤집히지 않는다."
+- id: ch08-i02
+  rev: 1
+  placement: inline
+  section: 8-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: "누군가 저장 포트를 `def execute(self, sql: str) -> list: ...` 메서드 하나로 정하자고 했다. ordering 밖에 SQLite 어댑터를 두고 포트도 ordering 안에 둔다. 의존성 역전 원칙으로 보면 가장 큰 문제는?"
+  choices:
+  - Protocol은 메서드를 하나만 가질 수 없다
+  - ordering이 SQL 문장을 만들어 넘겨야 하므로, 약속이 세부(SQLite)를 드러내 ordering이 다시 세부에 묶인다
+  - 포트가 ordering 안에 있으므로 SQLite 어댑터가 ordering을 import할 수 없다
+  - 반환형이 list라서 runtime_checkable로 검사할 수 없다
+  answer: 1
+  explanation: |
+    원칙의 둘째 문장은 추상이 세부에 기대지 않는다는 것이다. execute(sql)은 SQL이라는 세부의 말로 적힌 약속이라, 포트의 자리는 ordering이어도 ordering의 코드가 SQL을 알아야 한다. 약속은 상위 모듈의 말(save, get)로 적는다.
+    오답 해설: Protocol의 메서드 수에는 제한이 없다. 어댑터가 ordering의 포트를 import하는 것은 바로 역전된 방향이다. runtime_checkable은 반환형을 보지 않으며, 이 질문의 문제와 관계없다.
+  source:
+    quote: "저장 포트에 `execute(sql)` 같은 메서드를 두면, ordering이 SQL 문장을 만들어 넘겨야 하므로 SQLite라는 세부에 다시 묶인다."
+- id: ch08-i03
+  rev: 1
+  placement: inline
+  section: 8-3
+  objective: 2
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    from typing import Protocol, runtime_checkable
+
+    @runtime_checkable
+    class Notifier(Protocol):
+        def send(self, user: str, text: str) -> None: ...
+
+    class Broken:
+        def send(self):
+            pass
+
+    class Other:
+        def notify(self, user, text):
+            pass
+
+    print(isinstance(Broken(), Notifier), isinstance(Other(), Notifier))
+  choices:
+  - "True False"
+  - "False False"
+  - "True True"
+  - "오류가 난다"
+  answer: 0
+  explanation: |
+    runtime_checkable을 붙인 Protocol의 isinstance는 필요한 메서드 이름이 있는지만 본다. Broken에는 인자가 빠졌어도 send가 있으므로 True, Other에는 send가 없으므로 False다.
+    오답 해설: False False는 매개변수까지 검사한다고 본 답이다. True True는 메서드 이름도 보지 않는다고 본 답이다. 오류(TypeError)는 runtime_checkable을 붙이지 않은 Protocol에 isinstance를 쓸 때 난다.
+  source:
+    quote: "`@runtime_checkable`을 붙이면 쓸 수 있지만, 인자가 빠진 `WrongPayment`도 `True`로 통과한다."
+  docs: "https://docs.python.org/3.12/library/typing.html"
+- id: ch08-i04
+  rev: 1
+  placement: inline
+  section: 8-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 다음 가운데 책방 주문 핵심의 주도되는 쪽(보조 행위자)에 속하는 것은?
+  choices:
+  - 밤마다 주문 핵심의 기능을 부르는 일괄 처리 스크립트
+  - 주문 핵심의 place_order를 부르는 unittest 시험
+  - 주문이 확정되면 주문 핵심이 불러 문자를 보내는 문자 발송 회사
+  - 손님이 주문 단추를 누르는 웹 화면
+  answer: 2
+  explanation: |
+    기준은 누가 먼저 부르는가다. 문자 발송 회사는 핵심이 알리려고 부르는 쪽이므로 주도되는 쪽이다.
+    오답 해설: 일괄 처리 스크립트, 시험 코드, 손님의 화면은 모두 먼저 핵심을 불러 응용을 움직이는 주 행위자, 곧 주도하는 쪽이다.
+  source:
+    quote: "**보조 행위자**(secondary actor)는 응용이 답을 얻거나 알리려고 움직이는 쪽이다."
+- id: ch08-i05
+  rev: 1
+  placement: inline
+  section: 8-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 메모리 어댑터와 SQLite 어댑터로 같은 주문을 넣자 출력 한 줄이 똑같았다. 그래도 두 어댑터에 같은 계약 시험을 돌리는 이유로 가장 알맞은 것은?
+  choices:
+  - SQLite 어댑터가 메모리 어댑터보다 느린지 재려고
+  - 없는 값 찾기, 다시 저장하기처럼 출력 한 줄에 드러나지 않는 약속의 가장자리에서 둘이 다르게 동작할 수 있어서
+  - 계약 시험을 통과해야 typing.Protocol이 어댑터를 받아들여서
+  - SQLite 어댑터가 Protocol을 상속했는지 확인하려고
+  answer: 1
+  explanation: |
+    출력 한 줄은 약속의 한 경우만 보여 준다. 가짜 어댑터로 시험한 결과를 믿으려면 없는 주문, 같은 id로 다시 저장하기 같은 경우까지 가짜와 실제가 같게 동작해야 한다. 계약 시험이 그것을 모든 어댑터에 같은 시험으로 확인한다.
+    오답 해설: 계약 시험은 속도를 재지 않는다. Protocol은 실행 중에 시험 통과 여부를 보지 않는다. 8-3절에서 본 대로 어댑터는 Protocol을 상속하지 않아도 된다.
+  source:
+    quote: "두 어댑터가 \"같게\" 동작하는지는 출력 한 줄로 알 수 없다."
+- id: ch08-i06
+  rev: 1
+  placement: inline
+  section: 8-5
+  objective: 4
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    class A:
+        def __init__(self):
+            self.rows = {}
+        def get(self, key):
+            return self.rows.get(key)
+
+    class B(A):
+        def get(self, key):
+            return self.rows[key]
+
+    def missing_is_none(repo):
+        try:
+            return repo.get(99) is None
+        except KeyError:
+            return "KeyError"
+
+    print([missing_is_none(r) for r in (A(), B())])
+  choices:
+  - "[True, 'KeyError']"
+  - "[True, True]"
+  - "[True, False]"
+  - "오류가 난다"
+  answer: 0
+  explanation: |
+    A는 dict.get으로 없는 키에 None을 돌려주므로 True다. B는 self.rows[key]로 찾아 KeyError를 내고, missing_is_none이 그 예외를 잡아 "KeyError"를 돌려준다. 같은 시험 하나가 두 어댑터의 차이를 잡는다.
+    오답 해설: [True, True]와 [True, False]는 B가 예외를 내지 않는다고 본 답이다. KeyError는 함수 안에서 잡히므로 프로그램은 오류로 멈추지 않는다.
+  source:
+    quote: "없는 주문을 찾으면 SQLite 어댑터는 `None`을 돌려주는데, 이 어댑터는 `KeyError`를 낸다."
+- id: ch08-i07
+  rev: 1
+  placement: inline
+  section: 8-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 결제 회사 대신 넣은 객체가 어떤 금액이든 늘 승인을 돌려주고, 불린 기록은 남기지 않는다. 8-6절의 테스트 대역 표로 보면 이 객체는?
+  choices:
+  - 더미
+  - 스텁
+  - 스파이
+  - 목
+  answer: 1
+  explanation: |
+    시험 중 부름에 미리 정한 답(늘 승인)을 주기만 하므로 스텁이다. 이 장의 ApproveAll이 그 예다.
+    오답 해설: 더미는 자리만 채우고 쓰이지 않는데, 이 객체는 불려서 답을 준다. 스파이는 스텁이면서 어떻게 불렸는지 기록하는데, 이 객체는 기록을 남기지 않는다. 목은 받을 부름에 대한 기대를 미리 적어 두고 비교하는데, 이 객체에는 기대가 없다.
+  source:
+    quote: "시험 중 부름에 미리 정한 답을 준다"
+- id: ch08-i08
+  rev: 1
+  placement: inline
+  section: 8-7
+  objective: 6
+  type: predict
+  difficulty: 2
+  prompt: 고리 번호는 0이 가장 안쪽이다. 아래 Python 코드의 출력은?
+  code: |
+    RING = {"Order": 0, "OrderService": 1, "Notifier": 1, "EmailNotifier": 2, "smtplib": 2}
+    EDGES = [("OrderService", "Notifier"), ("EmailNotifier", "Notifier"),
+             ("EmailNotifier", "smtplib"), ("Order", "Notifier"),
+             ("OrderService", "EmailNotifier")]
+    print([(a, b) for a, b in EDGES if RING[a] < RING[b]])
+  choices:
+  - "[('Order', 'Notifier'), ('OrderService', 'EmailNotifier')]"
+  - "[('OrderService', 'EmailNotifier')]"
+  - "[('EmailNotifier', 'Notifier'), ('EmailNotifier', 'smtplib')]"
+  - "[]"
+  answer: 0
+  explanation: |
+    바깥 고리로 향하는 간선만 남는다. Order(0) → Notifier(1)과 OrderService(1) → EmailNotifier(2)가 그렇다. 도메인 값이 응용의 포트에 기대는 것도 바깥으로 향하는 의존이다.
+    오답 해설: 둘째 보기는 Order → Notifier를 빠뜨렸다. 셋째 보기의 EmailNotifier → Notifier는 안쪽으로, EmailNotifier → smtplib는 같은 고리 안으로 향하므로 허용된다. 위반이 둘 있으므로 빈 목록이 아니다.
+  source:
+    quote: "같은 고리 안의 간선(`SqliteOrderRepository` → `sqlite3`)과 안쪽으로 향하는 간선은 허용된다."
+- id: ch08-i09
+  rev: 1
+  placement: inline
+  section: 8-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: ordering이 포장지 색을 고르는 우리 모듈의 함수 `choose_wrap(order)`를 부르려 한다. 구현은 하나이고 시험에서도 실제 함수를 그대로 쓸 수 있으며, 저장 형식이나 바깥 약속과는 관계가 없다. 8-8절의 점검 규칙으로는?
+  choices:
+  - 나중에 바뀔 수도 있으므로 포트를 먼저 둔다
+  - 포트를 두지 않고 직접 부른다
+  - 포트를 두고 시험용 가짜 어댑터도 하나 만든다
+  - Protocol 대신 runtime_checkable 검사만 붙인다
+  answer: 1
+  explanation: |
+    점검 규칙의 두 기준은 구현이 둘 이상인가(시험용 가짜 포함)와 비싼 결정(저장 형식, 바깥 약속)에 닿는가다. 둘 다 아니므로 직접 부른다. 포트를 두면 Protocol, 조립 코드, 읽을 때 건너는 곳만 는다.
+    오답 해설: "바뀔 수도 있다"만으로는 기준을 채우지 못한다. 실제 함수를 시험에 그대로 쓸 수 있으니 가짜를 만들 이유도 없다. runtime_checkable은 포트를 둘지 정하는 기준이 아니다.
+  source:
+    quote: "그래서 판단 기준을 둘로 둔다. 구현이 둘 이상인가(시험용 가짜 포함)? 1장이 비싸다고 본 결정(저장 형식, 바깥 약속)에 닿는가?"
+- id: ch08-i10
+  rev: 1
+  placement: inline
+  section: 8-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: ADR-0006을 채택한 뒤 ADR-0003의 상태 칸은 어떻게 두나?
+  choices:
+  - 채택 그대로 둔다. 0003이 정한 것은 그대로 유효하고, 0006은 바깥에 닿는 세 곳의 방향만 뒤집는다
+  - "대체: ADR-0006으로 바꾼다. 같은 주제를 다룬 새 기록이 나왔기 때문이다"
+  - 폐기로 바꾼다. 보류한 대안을 채택했기 때문이다
+  - 제안으로 되돌린다. 다시 합의해야 하기 때문이다
+  answer: 0
+  explanation: |
+    대체는 새 기록이 그 결정을 바꾸었을 때 쓴다. 0003의 결정(inventory와 notification은 ordering을 import하지 않는다)은 0006 뒤에도 그대로다. 0006은 0003이 보류한 대안을 그 위에 더할 뿐이므로 0003의 상태는 바꾸지 않는다.
+    오답 해설: 같은 주제라는 것만으로는 대체가 아니다. 폐기는 대신할 결정 없이 더는 따르지 않는 경우다. 0003은 이미 합의된 결정이므로 제안으로 되돌릴 이유가 없다.
+  source:
+    quote: "ADR-0003과 ADR-0005의 상태는 바꾸지 않는다."
+- id: ch08-e01
+  rev: 1
+  placement: end
+  section: 8-2
+  objective: 1
+  type: ox
+  difficulty: 1
+  prompt: 포트를 두어 의존성 역전을 하면, 실행 중 호출 방향도 저장 어댑터에서 ordering으로 바뀐다.
+  answer: false
+  explanation: |
+    틀린 말이다. ordering은 여전히 저장과 결제를 부른다. 뒤집히는 것은 소스 코드의 의존(import) 화살표뿐이다. 그래서 주도되는 쪽에서는 호출 방향과 의존 방향이 반대가 된다.
+  source:
+    quote: "호출 방향은 그대로인데 의존 화살표만 뒤집혔다."
+- id: ch08-e02
+  rev: 1
+  placement: end
+  section: 8-2
+  objective: 1
+  type: blank
+  difficulty: 1
+  prompt: "의존성 역전 원칙의 둘째 문장을 이 장의 번역으로 적으면 다음과 같다. \"추상은 세부에 기대지 않는다. ___가 추상에 기댄다.\" 빈칸에 들어갈 한 낱말은?"
+  answer: ["세부", "details", "detail"]
+  explanation: |
+    세부가 추상에 기댄다. 원문은 "DETAILS SHOULD DEPEND UPON ABSTRACTIONS."다. 약속(추상)이 세부의 말(SQL, 응답 코드)을 드러내면 이 문장을 어긴다.
+  source:
+    quote: "(추상은 세부에 기대지 않는다. 세부가 추상에 기댄다.)"
+- id: ch08-e03
+  rev: 1
+  placement: end
+  section: 8-3
+  objective: 2
+  type: ox
+  difficulty: 1
+  prompt: typing.Protocol로 정한 포트에 맞는 어댑터를 만들려면, 어댑터 클래스가 그 Protocol을 상속해야 한다.
+  answer: false
+  explanation: |
+    틀린 말이다. MemoryOrderRepository는 OrderRepository를 상속하지 않았지만 메서드 이름과 모양이 같아 포트에 맞는다. Python 문서는 이를 구조적 부분 타입(static duck-typing)이라 부른다. 상속하지 않으면 어댑터가 포트를 import하지 않아도 된다.
+  source:
+    quote: "`MemoryOrderRepository`는 `OrderRepository`를 상속하지 않았다."
+  docs: "https://docs.python.org/3.12/library/typing.html"
+- id: ch08-e04
+  rev: 1
+  placement: end
+  section: 8-4
+  objective: 3
+  type: blank
+  difficulty: 1
+  prompt: "`OrderService`가 저장소와 결제 어댑터를 스스로 만들지 않고 생성자 인자로 받는 것처럼, 필요한 구현을 바깥에서 넣어 주는 방식을 의존성 ___(이)라고 한다. 빈칸의 한 낱말은?"
+  answer: ["주입", "injection", "의존성 주입", "dependency injection"]
+  explanation: |
+    의존성 주입이다. 어느 어댑터를 넣을지는 조립 코드 한 곳에서 정하고, 핵심은 받은 객체의 약속만 쓴다.
+  source:
+    quote: "이처럼 필요한 구현을 바깥에서 넣어 주는 방식을 **의존성 주입**(dependency injection)이라고 한다."
+- id: ch08-e05
+  rev: 1
+  placement: end
+  section: 8-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 명령줄 어댑터 안에 "합계가 100,000원을 넘으면 주문을 받지 않는다"는 검사를 넣었다. 이어서 웹 API 어댑터를 더할 때 생기는 문제로 가장 알맞은 것은?
+  choices:
+  - 웹 API 어댑터는 OrderService를 부를 수 없게 된다
+  - 같은 주문 규칙을 웹 API 어댑터에도 또 적어야 하고, 한쪽만 고치면 두 입구의 규칙이 갈린다
+  - 명령줄 어댑터가 주도되는 어댑터로 바뀐다
+  - 저장 포트의 계약 시험이 실패한다
+  answer: 1
+  explanation: |
+    주문 규칙은 육각형 안(OrderService)에 있어야 한다. 주도하는 어댑터가 규칙을 가지면 안쪽 코드가 바깥으로 샌 것이고, 입구가 늘 때마다 규칙을 또 적어야 한다.
+    오답 해설: 웹 API 어댑터도 OrderService를 그대로 부를 수 있다. 어댑터가 어느 쪽인지는 누가 먼저 부르는가로 정해지므로 바뀌지 않는다. 저장 포트의 계약 시험은 어댑터 안의 주문 규칙과 관계없다.
+  source:
+    quote: "명령줄 어댑터가 `if total > 100000:` 같은 주문 규칙을 갖기 시작하면, 웹 API 어댑터를 더할 때 그 규칙을 또 적어야 한다."
+- id: ch08-e06
+  rev: 1
+  placement: end
+  section: 8-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 8-5절에서 메모리 어댑터를 SQLite 어댑터로 바꿔 끼울 때 바뀐 것과 남은 것을 바르게 말한 것은?
+  choices:
+  - OrderService의 place_order에서 저장 줄을 SQL로 바꿨고, 저장 형식을 바꾸는 비용은 사라졌다
+  - 생성자에 넘긴 객체만 바뀌었고, 저장 형식을 바꾸면 SQLite 어댑터 클래스와 쌓인 데이터 옮기기는 여전히 해야 한다
+  - 생성자에 넘긴 객체만 바뀌었고, 포트가 있으므로 쌓인 데이터를 옮길 일도 없다
+  - OrderRepository Protocol에 SQLite 메서드를 더해야 했다
+  answer: 1
+  explanation: |
+    OrderService는 한 줄도 고치지 않았다. 저장 형식은 어댑터 한 클래스 안에 갇혔으므로 형식을 바꾸면 그 클래스와 데이터 옮기기만 다시 하면 된다. 다만 쌓인 데이터를 옮기는 비용 자체는 포트로 없어지지 않는다.
+    오답 해설: place_order는 고치지 않았다. 포트는 고칠 코드를 가둘 뿐 쌓인 데이터를 옮기는 일을 없애지 못한다. Protocol은 그대로 두고 어댑터만 더했다.
+  source:
+    quote: "형식을 바꾸면 이 클래스와 데이터 옮기기만 다시 하면 된다. 쌓인 데이터를 옮기는 비용은 그대로 남는다."
+- id: ch08-e07
+  rev: 1
+  placement: end
+  section: 8-6
+  objective: 5
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    class FakePayment:
+        def __init__(self, limit):
+            self.limit, self.calls = limit, []
+        def charge(self, user, amount):
+            self.calls.append(amount)
+            return amount <= self.limit
+
+    saved = []
+    def place(pay, amount):
+        if not pay.charge("민지", amount):
+            return "거절"
+        saved.append(amount)
+        return "저장"
+
+    pay = FakePayment(limit=30000)
+    print([place(pay, a) for a in (18000, 42000, 24000)], saved, pay.calls)
+  choices:
+  - "['저장', '거절', '저장'] [18000, 24000] [18000, 42000, 24000]"
+  - "['저장', '거절', '저장'] [18000, 24000] [18000, 24000]"
+  - "['저장', '거절', '저장'] [18000, 42000, 24000] [18000, 42000, 24000]"
+  - "['저장', '거절', '거절'] [18000] [18000, 42000, 24000]"
+  answer: 0
+  explanation: |
+    한도 30,000원이므로 42,000원만 거절된다. 거절되면 saved에 더하지 않으므로 저장된 것은 18,000원과 24,000원이다. calls는 charge가 불릴 때마다, 곧 승인 여부와 상관없이 세 번 모두 기록된다.
+    오답 해설: 둘째 보기는 거절된 부름이 calls에 남지 않는다고 본 답이다. 셋째 보기는 거절되어도 저장한다고 본 답이다. 넷째 보기는 한 번 거절되면 뒤의 주문도 거절된다고 본 답인데, 가짜 결제는 금액마다 따로 판단한다.
+  source:
+    quote: "한도 40,000원인 가짜 결제에 48,000원을 청구하자 거절되었고, 저장소에는 주문이 없다(`None`)."
+- id: ch08-e08
+  rev: 1
+  placement: end
+  section: 8-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 결제 회사 응답의 `resCd`를 `PaymentResult`로 옮기는 번역이 맞는지 확인하려 한다. 어떤 시험이 알맞나?
+  choices:
+  - OrderService에 FakePayment를 넣고 주문 흐름을 시험한다
+  - OrderService에 ApproveAll을 넣고 주문이 저장되는지 본다
+  - PgPayment 자체를 결제 회사 응답(여기서는 가짜 결제 회사 함수)으로 시험한다
+  - OrderRepository의 계약 시험을 PgPayment에도 돌린다
+  answer: 2
+  explanation: |
+    확인하려는 것이 어댑터 자체(결제 회사 응답 해석)이면 가짜 어댑터가 아니라 그 어댑터를 시험한다. FakePayment나 ApproveAll을 넣으면 번역 코드는 한 줄도 실행되지 않는다.
+    오답 해설: 첫째·둘째 보기는 주문 규칙을 시험할 뿐 PgPayment의 번역을 거치지 않는다. 저장 포트의 계약 시험은 결제 어댑터의 약속과 다르다.
+  source:
+    quote: "확인하려는 것이 어댑터 자체일 때(SQL 문장, 결제 회사 응답 해석). 그때는 실제 어댑터를 시험한다"
+- id: ch08-e09
+  rev: 1
+  placement: end
+  section: 8-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 포트와 어댑터, 양파형, 클린 아키텍처가 공통으로 말하는 규칙은?
+  choices:
+  - 동심원은 꼭 넷이어야 한다
+  - 소스 코드 의존은 안쪽으로만 향한다
+  - 데이터베이스를 가운데에 둔다
+  - 안쪽을 반드시 도메인과 응용 두 원으로 나눈다
+  answer: 1
+  explanation: |
+    세 그림은 소스 코드 의존이 안쪽으로만 향한다는 규칙을 공통으로 말한다. Martin의 글은 이를 Dependency Rule이라고 부른다. 차이는 안쪽을 몇 겹으로 나누고 어떻게 부르느냐다.
+    오답 해설: Martin의 글은 원이 도식일 뿐이라고 답한다. Palermo의 글은 데이터베이스가 가운데가 아니라 바깥이라고 적는다. 육각형은 안쪽을 더 나누지 않는다.
+  source:
+    quote: "세 그림이 공통으로 말하는 규칙은 소스 코드 의존이 안쪽으로만 향한다는 것이다."
+- id: ch08-e10
+  rev: 1
+  placement: end
+  section: 8-8
+  objective: 7
+  type: ox
+  difficulty: 2
+  prompt: 합계 계산(`TotalCalculator`)을 포트 뒤로 빼면, 육각형 안에 있어야 할 주문 규칙이 밖으로 나간다.
+  answer: true
+  explanation: |
+    맞는 말이다. 합계 계산은 주문 규칙 자체다. 구현이 하나이고 비싼 결정에도 닿지 않으므로 직접 부르고, 규칙은 육각형 안에 둔다.
+  source:
+    quote: "규칙을 포트 뒤로 빼면 육각형 안에 있어야 할 것이 밖으로 나간다."
+- id: ch08-e11
+  rev: 1
+  placement: end
+  section: 8-9
+  objective: 8
+  type: mcq
+  difficulty: 2
+  prompt: ADR-0006의 검토한 대안 가운데 "포트를 어댑터 쪽 모듈에 두기"를 기각한 근거는?
+  choices:
+  - Protocol을 어댑터 모듈에 두면 typing이 오류를 낸다
+  - ordering이 어댑터 모듈을 import하게 되어 의존 화살표가 뒤집히지 않는다
+  - 어댑터 모듈이 너무 커져 읽기 어려워진다
+  - 계약 시험을 어댑터마다 따로 적어야 한다
+  answer: 1
+  explanation: |
+    8-2절의 관찰대로 약속을 두는 자리가 화살표 방향을 정한다. 포트를 어댑터 쪽에 두면 ordering이 그 모듈을 import해야 하므로 역전이 일어나지 않는다. ADR은 이 근거를 대안 칸에 남겼다.
+    오답 해설: Protocol은 어느 모듈에 두어도 오류가 나지 않는다. 모듈 크기나 계약 시험의 개수는 ADR에 적은 기각 근거가 아니다.
+  source:
+    quote: "포트를 어댑터 쪽 모듈에 두기: ordering이 어댑터 모듈을 import해 화살표가 뒤집히지 않아 기각(8-2절)."

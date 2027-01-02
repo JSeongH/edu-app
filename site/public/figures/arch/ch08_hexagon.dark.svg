@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 606" role="img" aria-labelledby="title desc">
+  <title id="title">책방 주문 서비스의 육각형 그림: 포트와 어댑터</title>
+  <desc id="desc">가운데에 파란 육각형 하나가 있고, 그 안이 응용 핵심인 ordering이다. 육각형 안에는 주문 규칙을 가진 OrderService와 도메인 값 Order를 적었다. 육각형은 위아래가 뾰족하고 왼쪽과 오른쪽 변이 세로로 서 있다. 왼쪽 세로 변에는 포트 하나(주문하기 포트, place_order)가, 오른쪽 세로 변에는 위에서부터 포트 셋(저장 포트 OrderRepository, 결제 포트 PaymentPort, 알림 포트 Notifier)이 흰 상자로 걸쳐 있다. 왼쪽 바깥은 주도하는 쪽이다. 초록 상자 셋(명령줄 어댑터, 시험 코드 unittest, 웹 API 어댑터, 10장에서 다룬다)이 모두 주문하기 포트를 가리킨다. 오른쪽 바깥은 주도되는 쪽이다. 저장 포트에는 SQLite 어댑터(흰 상자)와 메모리 어댑터(노란 상자, 시험용 가짜)가, 결제 포트에는 결제 회사 어댑터 PgPayment(흰 상자)와 가짜 결제 FakePayment(노란 상자)가, 알림 포트에는 가짜 알림 FakeNotifier(노란 상자)가 이어진다. 화살표 여덟 개는 모두 어댑터에서 육각형 쪽을 향한다. 화살표는 소스 코드의 의존(import) 방향이다. 아래 범례는 초록이 주도하는 어댑터, 흰색이 실제 연결을 맡는 주도되는 어댑터, 노랑이 시험용 가짜 어댑터라고 설명하고, 실행 중 호출은 왼쪽 어댑터에서 핵심을 지나 오른쪽 어댑터로 흐르지만 의존 화살표는 양쪽 모두 안쪽을 향한다고 적는다.</desc>
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/></marker>
+  </defs>
+  <rect width="800" height="606" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="36" font-size="19" font-weight="700">포트와 어댑터: 의존 화살표는 모두 육각형 안쪽을 향한다</text>
+
+    <!-- 쪽 이름 -->
+    <text x="80" y="160" font-size="14" font-weight="700" text-anchor="middle" fill="#68d391">주도하는 쪽</text>
+    <text x="80" y="178" font-size="12" text-anchor="middle" fill="#68d391">(driving, 주 행위자)</text>
+    <text x="705" y="72" font-size="14" font-weight="700" text-anchor="middle" fill="#a0aec0">주도되는 쪽</text>
+    <text x="705" y="90" font-size="12" text-anchor="middle" fill="#a0aec0">(driven, 보조 행위자)</text>
+
+    <!-- 육각형(응용 핵심) -->
+    <path d="M380 100 L527 185 L527 355 L380 440 L233 355 L233 185 Z" fill="#1e3a5f" stroke="#63b3ed" stroke-width="2"/>
+    <text x="380" y="150" font-size="15" font-weight="700" text-anchor="middle">응용 핵심: ordering</text>
+    <rect x="300" y="228" width="160" height="40" rx="6" fill="#17181c" stroke="#63b3ed" stroke-width="1.2"/>
+    <text x="380" y="245" font-size="13" font-weight="700" text-anchor="middle">OrderService</text>
+    <text x="380" y="261" font-size="11" text-anchor="middle">주문 규칙(합계, 결제 거절)</text>
+    <rect x="315" y="282" width="130" height="30" rx="6" fill="#17181c" stroke="#63b3ed" stroke-width="1.2"/>
+    <text x="380" y="302" font-size="13" text-anchor="middle">Order(도메인 값)</text>
+    <text x="380" y="395" font-size="11" text-anchor="middle">SQL, 결제 회사 응답 모양,</text>
+    <text x="380" y="410" font-size="11" text-anchor="middle">명령 형식을 모른다</text>
+
+    <!-- 포트 -->
+    <g font-size="11" text-anchor="middle">
+      <rect x="183" y="250" width="100" height="40" rx="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="233" y="266" font-weight="700">주문하기 포트</text>
+      <text x="233" y="281">place_order</text>
+      <rect x="477" y="172" width="100" height="40" rx="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="527" y="188" font-weight="700">저장 포트</text>
+      <text x="527" y="203">OrderRepository</text>
+      <rect x="477" y="250" width="100" height="40" rx="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="527" y="266" font-weight="700">결제 포트</text>
+      <text x="527" y="281">PaymentPort</text>
+      <rect x="477" y="328" width="100" height="40" rx="4" fill="#17181c" stroke="#63b3ed" stroke-width="1.5"/>
+      <text x="527" y="344" font-weight="700">알림 포트</text>
+      <text x="527" y="359">Notifier</text>
+    </g>
+
+    <!-- 주도하는 어댑터 -->
+    <g font-size="12" text-anchor="middle">
+      <rect x="12" y="195" width="134" height="36" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+      <text x="79" y="218">명령줄 어댑터</text>
+      <rect x="12" y="252" width="134" height="36" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+      <text x="79" y="275">시험 코드(unittest)</text>
+      <rect x="12" y="309" width="134" height="36" rx="6" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+      <text x="79" y="332">웹 API 어댑터(→10장)</text>
+    </g>
+
+    <!-- 주도되는 어댑터 -->
+    <g font-size="12" text-anchor="middle">
+      <rect x="630" y="110" width="150" height="34" rx="6" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="705" y="132">SQLite 어댑터</text>
+      <rect x="630" y="152" width="150" height="34" rx="6" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="705" y="174">메모리 어댑터(가짜)</text>
+      <rect x="630" y="232" width="150" height="34" rx="6" fill="#17181c" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="705" y="254">결제 회사 어댑터</text>
+      <rect x="630" y="274" width="150" height="34" rx="6" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="705" y="296">FakePayment(가짜)</text>
+      <rect x="630" y="331" width="150" height="34" rx="6" fill="#4a4220" stroke="#a0aec0" stroke-width="1.5"/>
+      <text x="705" y="353">FakeNotifier(가짜)</text>
+    </g>
+
+    <!-- 의존 화살표: 어댑터 → 포트 -->
+    <g stroke="#e2e8f0" stroke-width="1.5" fill="none" marker-end="url(#ah-ink)">
+      <path d="M146 213 L182 262"/>
+      <path d="M146 270 L182 270"/>
+      <path d="M146 327 L182 278"/>
+      <path d="M630 127 L578 184"/>
+      <path d="M630 169 L578 194"/>
+      <path d="M630 249 L578 264"/>
+      <path d="M630 291 L578 276"/>
+      <path d="M630 348 L578 348"/>
+    </g>
+
+    <!-- 범례 -->
+    <rect x="24" y="462" width="752" height="130" rx="8" fill="#17181c" stroke="#2d3748" stroke-width="1.5"/>
+    <text x="40" y="484" font-size="13" font-weight="700">범례</text>
+    <g font-size="12">
+      <rect x="40" y="494" width="22" height="14" rx="3" fill="#1c4532" stroke="#68d391"/>
+      <text x="70" y="506">주도하는 어댑터</text>
+      <rect x="180" y="494" width="22" height="14" rx="3" fill="#17181c" stroke="#a0aec0"/>
+      <text x="210" y="506">주도되는 어댑터(실제 연결)</text>
+      <rect x="410" y="494" width="22" height="14" rx="3" fill="#4a4220" stroke="#a0aec0"/>
+      <text x="440" y="506">시험용 가짜 어댑터</text>
+      <rect x="570" y="494" width="22" height="14" rx="3" fill="#17181c" stroke="#63b3ed"/>
+      <text x="600" y="506">포트(핵심이 정한 약속)</text>
+      <path d="M40 530 H80" stroke="#e2e8f0" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+      <text x="90" y="534">소스 코드 의존(import) 방향. 어댑터가 핵심의 포트와 Order를 안다</text>
+      <text x="40" y="558">실행 중 호출은 왼쪽 어댑터 → 핵심 → 오른쪽 어댑터로 흐른다.</text>
+      <text x="40" y="578">오른쪽에서는 호출 방향(핵심 → 어댑터)과 의존 방향(어댑터 → 포트)이 반대다. 이것이 의존성 역전이다.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="img" aria-labelledby="title desc">
+  <title id="title">책방 서비스의 네 계층과 허용된 의존</title>
+  <desc id="desc">네 상자가 위에서 아래로 쌓여 있다. 위에서부터 표현 계층, 응용 계층, 도메인 계층, 인프라 계층이다. 상자 오른쪽에는 그 계층에 둔 책방 코드가 적혀 있다. 표현은 handle, 응용은 search_books, add_to_cart, place_order, 도메인은 check_stock, total, reserve를 포함한 함수 9개, 인프라는 저장소 BOOKS, STOCK, CARTS, ORDERS와 가짜 결제 charge, 가짜 알림 send_notice다. 상자 사이 가운데에 검은 화살표 셋이 표현에서 응용, 응용에서 도메인, 도메인에서 인프라로 바로 아래 계층을 가리킨다. 엄격한 계층과 느슨한 계층 모두 허용하는 의존이다. 왼쪽의 파란 화살표 하나는 응용에서 도메인을 건너뛰어 인프라로 간다. 느슨한 계층에서만 허용한다(7-6절). 상자와 글 사이의 빨간 화살표 하나는 도메인에서 위로 올라가 표현을 가리킨다. 두 규칙 모두 금지다(7-5절). 아래쪽에 세 화살표의 범례가 있고, 맨 아래 노란 띠에는 저장소를 SQLite로 바꿨을 때 바뀐 줄 수가 적혀 있다. 표현 0줄, 응용 0줄, 도메인 0줄, 인프라 28줄이다(7-7절).</desc>
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/></marker>
+    <marker id="ah-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#63b3ed"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#fc8181"/></marker>
+  </defs>
+  <rect width="760" height="480" rx="16" fill="#232a35"/>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">의존은 위에서 아래로: 책방 서비스의 네 계층</text>
+
+    <rect x="170" y="60" width="220" height="44" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="280" y="88" font-size="15" font-weight="700" text-anchor="middle">표현 계층</text>
+    <rect x="170" y="134" width="220" height="44" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="280" y="162" font-size="15" font-weight="700" text-anchor="middle">응용 계층</text>
+    <rect x="170" y="208" width="220" height="44" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="280" y="236" font-size="15" font-weight="700" text-anchor="middle">도메인 계층</text>
+    <rect x="170" y="282" width="220" height="44" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="280" y="310" font-size="15" font-weight="700" text-anchor="middle">인프라 계층</text>
+
+    <path d="M280 104 V132" fill="none" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+    <path d="M280 178 V206" fill="none" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+    <path d="M280 252 V280" fill="none" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+
+    <path d="M170 156 H130 V304 H168" fill="none" stroke="#63b3ed" stroke-width="2" marker-end="url(#ah-blue)"/>
+    <text x="122" y="234" font-size="12" text-anchor="end" fill="#63b3ed">건너뛰기</text>
+
+    <path d="M390 230 H414 V82 H392" fill="none" stroke="#fc8181" stroke-width="2" marker-end="url(#ah-red)"/>
+
+    <text x="436" y="80" font-size="13">handle</text>
+    <text x="436" y="98" font-size="12" fill="#a0aec0">명령 해석, 금액 표시</text>
+    <text x="436" y="154" font-size="13">search_books · add_to_cart · place_order</text>
+    <text x="436" y="172" font-size="12" fill="#a0aec0">사용 사례의 순서</text>
+    <text x="436" y="228" font-size="13">check_stock · total · reserve 등 9개</text>
+    <text x="436" y="246" font-size="12" fill="#a0aec0">업무 규칙과 계산</text>
+    <text x="436" y="302" font-size="13">BOOKS · STOCK · CARTS · ORDERS</text>
+    <text x="436" y="320" font-size="12" fill="#a0aec0">가짜 결제 charge · 가짜 알림 send_notice</text>
+
+    <path d="M30 358 H62" fill="none" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+    <text x="72" y="362" font-size="13">바로 아래로: 엄격한 계층, 느슨한 계층 모두 허용</text>
+    <path d="M30 382 H62" fill="none" stroke="#63b3ed" stroke-width="2" marker-end="url(#ah-blue)"/>
+    <text x="72" y="386" font-size="13" fill="#63b3ed">건너뛰기(응용 → 인프라): 느슨한 계층만 허용(7-6절)</text>
+    <path d="M30 406 H62" fill="none" stroke="#fc8181" stroke-width="2" marker-end="url(#ah-red)"/>
+    <text x="72" y="410" font-size="13" fill="#fc8181">위로(도메인 → 표현): 두 규칙 모두 금지(7-5절)</text>
+
+    <rect x="20" y="424" width="720" height="40" rx="8" fill="#4a4220" stroke="#2d3748" stroke-width="1"/>
+    <text x="36" y="449" font-size="13">저장소를 SQLite로 바꿨을 때 바뀐 줄(7-7절): 표현 0 · 응용 0 · 도메인 0 · 인프라 28</text>
+  </g>
+</svg>

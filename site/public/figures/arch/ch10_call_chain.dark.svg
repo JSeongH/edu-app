@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="title desc">
+  <title id="title">호출 사슬에서 지연은 더해지고 가용성은 곱해진다</title>
+  <desc id="desc">왼쪽에서 오른쪽으로 상자 네 개가 실선 화살표로 이어져 있다. 클라이언트가 주문 API(ordering)를 부르고, ordering이 payment를, payment가 inventory를 부른다. 화살표는 동기 호출이라 부른 쪽이 응답을 기다린다. 서비스 상자 셋에는 일하는 시간과 월 가용성 가정값이 적혀 있다. ordering은 20ms, payment는 60ms, inventory는 30ms이고 셋 모두 월 가용성 99.9%다. 아래 첫 띠는 지연의 합 20 + 60 + 30 = 110ms다. 둘째 띠는 가용성의 곱 0.999 × 0.999 × 0.999 = 0.997003, 곧 99.70%이고, 30일 기준 허용 중단이 서비스 하나일 때 43.2분에서 사슬 전체로 129.5분이 된다는 것을 적었다. 이 곱은 장애가 서로 독립이라는 가정에서만 맞는다. 셋째 띠는 느린 호출이 서비스마다 4%의 확률로 생길 때 사슬이 느린 호출을 하나라도 만날 확률이 1 − 0.96³ = 11.5%라는 것이다. 맨 아래 빨간 글은 inventory가 멈추면 payment와 ordering이 차례로 503을 돌려 클라이언트까지 실패가 전해진다는 것이다.</desc>
+  <rect width="760" height="430" rx="16" fill="#232a35"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#e2e8f0"/>
+    </marker>
+  </defs>
+  <g font-family="system-ui, Malgun Gothic, sans-serif" fill="#e2e8f0">
+    <text x="24" y="34" font-size="19" font-weight="700">호출 사슬: 지연은 더해지고 가용성은 곱해진다</text>
+
+    <rect x="24" y="62" width="130" height="92" rx="8" fill="#2d3748" stroke="#a0aec0" stroke-width="1.5"/>
+    <text x="89" y="100" font-size="15" font-weight="700" text-anchor="middle">클라이언트</text>
+    <text x="89" y="122" font-size="12" text-anchor="middle">주문 버튼</text>
+
+    <rect x="200" y="62" width="160" height="92" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="280" y="88" font-size="15" font-weight="700" text-anchor="middle">ordering</text>
+    <text x="280" y="110" font-size="12" text-anchor="middle">주문 API</text>
+    <text x="280" y="130" font-size="12" text-anchor="middle">20ms · 99.9%</text>
+
+    <rect x="400" y="62" width="160" height="92" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="480" y="88" font-size="15" font-weight="700" text-anchor="middle">payment</text>
+    <text x="480" y="110" font-size="12" text-anchor="middle">결제</text>
+    <text x="480" y="130" font-size="12" text-anchor="middle">60ms · 99.9%</text>
+
+    <rect x="600" y="62" width="136" height="92" rx="8" fill="#17181c" stroke="#63b3ed" stroke-width="2"/>
+    <text x="668" y="88" font-size="15" font-weight="700" text-anchor="middle">inventory</text>
+    <text x="668" y="110" font-size="12" text-anchor="middle">재고</text>
+    <text x="668" y="130" font-size="12" text-anchor="middle">30ms · 99.9%</text>
+
+    <path d="M154 108 H196" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M360 108 H396" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M560 108 H596" fill="none" stroke="#e2e8f0" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="24" y="178" font-size="12" fill="#a0aec0">실선 화살표: 동기 호출(부른 쪽이 응답을 기다린다). 수치는 모두 가정값</text>
+
+    <rect x="24" y="194" width="712" height="50" rx="8" fill="#1e3a5f" stroke="#63b3ed" stroke-width="1.5"/>
+    <text x="40" y="216" font-size="14" font-weight="700">지연은 더한다</text>
+    <text x="40" y="235" font-size="13">20 + 60 + 30 = 110ms. 클라이언트는 세 서비스가 일하는 시간을 모두 기다린다</text>
+
+    <rect x="24" y="252" width="712" height="50" rx="8" fill="#1c4532" stroke="#68d391" stroke-width="1.5"/>
+    <text x="40" y="274" font-size="14" font-weight="700">가용성은 곱한다(장애가 서로 독립일 때)</text>
+    <text x="40" y="293" font-size="13">0.999 × 0.999 × 0.999 = 0.997003 = 99.70%. 30일 허용 중단 43.2분 → 129.5분</text>
+
+    <rect x="24" y="310" width="712" height="50" rx="8" fill="#4a4220" stroke="#e2e8f0" stroke-width="1.5"/>
+    <text x="40" y="332" font-size="14" font-weight="700">느린 호출을 만날 확률은 커진다</text>
+    <text x="40" y="351" font-size="13">서비스마다 4%가 느리면 사슬은 1 − 0.96³ = 11.5%의 요청에서 느린 호출을 하나 이상 만난다</text>
+
+    <text x="24" y="392" font-size="13" fill="#fc8181" font-weight="700">inventory가 멈추면: inventory 503 → payment 503 → ordering 503 → 클라이언트 실패</text>
+    <text x="24" y="414" font-size="12" fill="#a0aec0">로컬 서버 사슬과 시드를 고정한 시뮬레이션은 10-3·10-4절에서 본다</text>
+  </g>
+</svg>

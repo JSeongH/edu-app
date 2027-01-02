@@ -1,0 +1,391 @@
+- id: ch14-i01
+  rev: 1
+  placement: inline
+  section: 14-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 14-2절의 `places_for` 규칙으로 "사용자가 최근 본 책 목록"(개인 데이터, 낡아도 되는 시간 300초)을 둘 수 있는 자리는?
+  choices:
+  - "['클라이언트', 'CDN', '애플리케이션']"
+  - "['클라이언트', '애플리케이션']"
+  - "['CDN']"
+  - 캐시하지 않는다(원본)
+  answer: 1
+  explanation: |
+    허용 초가 0이 아니므로 캐시할 수 있다. 개인 데이터라 사용자를 구분하지 못하는 공유 캐시(CDN)만 빠진다. 애플리케이션 캐시는 키에 사용자 id를 넣을 수 있다. 본문의 "사용자별 추천 목록"과 같은 경우다.
+    오답 해설: 세 자리 모두는 개인 데이터를 CDN에 두는 것이라 다른 사용자에게 보일 수 있다. CDN만은 규칙과 정반대다. "캐시하지 않는다"는 허용 초가 0일 때의 결과다.
+  source:
+    quote: 개인 데이터는 사용자를 구분하지 못하는 공유 캐시(CDN)에 두지 않는다.
+- id: ch14-i02
+  rev: 1
+  placement: inline
+  section: 14-3
+  objective: 2
+  type: blank
+  difficulty: 1
+  prompt: 캐시 지연 2ms, 원본 지연 50ms, 적중률 80%일 때 평균 지연은 몇 ms인가? (숫자만)
+  answer:
+  - "11.6"
+  - 11.6ms
+  explanation: |
+    평균 지연 = h × 캐시 지연 + (1 − h) × 원본 지연 = 0.8 × 2 + 0.2 × 50 = 1.6 + 10 = 11.6ms다. 실패 20%가 평균의 대부분(10ms)을 만든다.
+  source:
+    quote: 적중률이 h이면 평균 지연은 다음과 같다.
+- id: ch14-i03
+  rev: 1
+  placement: inline
+  section: 14-3
+  objective: 2
+  type: mcq
+  difficulty: 3
+  prompt: 검색 p95 목표는 300ms다. 피크 적중률은 92%(실패율 8%)이고, 적중하면 1ms, 실패하면 원본에서 450ms가 걸린다. 적중률을 그대로 둔 채 목표를 지키려면 무엇을 바꿔야 하나?
+  choices:
+  - 캐시 지연을 1ms에서 0.5ms로 줄인다
+  - 평균 지연을 20ms 아래로 낮춘다
+  - 캐시 항목의 TTL을 두 배로 늘려 적중률 92%를 유지한다
+  - 실패 때의 원본 지연을 300ms 아래로 줄인다
+  answer: 3
+  explanation: |
+    실패율 8%는 p95의 꼬리 5%보다 크므로 95번째 값은 실패 요청에 걸린다. 그래서 p95는 원본 지연(450ms)이다. 적중률을 그대로 두면 p95를 낮추는 길은 실패 때의 원본 지연을 300ms 아래로 두는 것뿐이다.
+    오답 해설: 캐시 지연은 적중 요청만 빨라지게 하고 95번째 값은 그대로 실패 요청이다. 평균은 p95와 따로 움직인다. TTL을 늘리는 것은 적중률을 바꾸는 손잡이인데 문제는 적중률을 그대로 둔다고 했고, 92%로는 p95가 움직이지 않는다.
+  source:
+    quote: 그래서 p95 300ms 목표를 캐시로 지키려면 피크의 실패율을 5% 아래로 두거나, 실패 때의 원본 지연을 300ms 아래로 두어야 한다.
+- id: ch14-i04
+  rev: 1
+  placement: inline
+  section: 14-4
+  objective: 3
+  type: predict
+  difficulty: 2
+  prompt: 아래 Python 코드의 출력은?
+  code: |
+    class TTLCache:
+        def __init__(self, ttl):
+            self.ttl, self.items = ttl, {}
+        def get(self, key, now):
+            value, expires = self.items.get(key, (None, 0))
+            return value if now < expires else None
+        def put(self, key, value, now):
+            self.items[key] = (value, now + self.ttl)
+
+    reads = 0
+    def get_book(cache, now):
+        global reads
+        if cache.get("b1", now) is None:
+            reads += 1
+            cache.put("b1", "책", now)
+
+    cache = TTLCache(ttl=30)
+    for now in (0, 29, 30, 45, 59, 61):
+        get_book(cache, now)
+    print(reads)
+  choices:
+  - "2"
+  - "3"
+  - "4"
+  - "6"
+  answer: 1
+  explanation: |
+    0초에 실패해 원본을 읽고 30초까지 유효한 항목을 넣는다. 29초는 적중이다. 30초에는 `now < expires`가 거짓이라 만료로 보고 다시 읽어 60초까지 넣는다. 45초와 59초는 적중이고 61초에 다시 읽는다. 원본 읽기는 0·30·61초의 3번이다.
+    오답 해설: 2는 30초를 적중으로 본 것이다(만료 시각과 같으면 만료다). 4는 59초도 실패로 본 것이다. 6은 캐시가 없는 경우다.
+  source:
+    quote: 60초에 만료되어 다시 원본을 읽는다.
+- id: ch14-i05
+  rev: 1
+  placement: inline
+  section: 14-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: 원본을 먼저 고치고 캐시를 나중에 지워도 옛 값이 남는 순서 `RRWWR`에서, 옛 값이 캐시에 남는 까닭은?
+  choices:
+  - R이 원본이 고쳐지기 전에 읽은 옛 값을, W가 캐시를 지운 뒤에 캐시에 넣었다
+  - R의 캐시 읽기가 적중해 옛 값을 그대로 돌려주었다
+  - W가 캐시 지우기를 하지 않았다
+  - W가 원본에 옛 값을 다시 썼다
+  answer: 0
+  explanation: |
+    R은 캐시 읽기(실패)와 DB 읽기(옛 값)를 한 뒤 멈춘다. 그사이 W가 원본을 새 값으로 고치고 캐시를 지운다. 마지막에 R이 들고 있던 옛 값을 캐시에 넣는다. 지우기가 R의 캐시 쓰기보다 먼저 끝났으므로 옛 값을 막지 못한다. 그래서 TTL을 함께 둔다.
+    오답 해설: 시작할 때 캐시는 비어 있어 R의 첫 읽기는 실패다. W는 두 단계(DB 쓰기, 캐시 지우기)를 모두 했다. W는 원본에 새 값만 쓴다.
+  source:
+    quote: 남은 `RRWWR`은 R이 옛 값을 읽은 뒤, W가 원본을 고치고 캐시를 지우고 나서, R이 들고 있던 옛 값을 캐시에 넣는 순서다.
+- id: ch14-i06
+  rev: 1
+  placement: inline
+  section: 14-5
+  objective: 4
+  type: mcq
+  difficulty: 2
+  prompt: 책방의 "책 조회수" 쓰기와 "주문" 쓰기에 맞는 정책의 짝은?
+  choices:
+  - 조회수는 나중 쓰기, 주문은 캐시를 거치지 않고 원본에 바로 쓴다
+  - 조회수는 원본에 바로 쓰고, 주문은 나중 쓰기로 모아서 쓴다
+  - 둘 다 나중 쓰기로 원본 쓰기 횟수를 줄인다
+  - 조회수는 즉시 쓰기, 주문은 나중 쓰기
+  answer: 0
+  explanation: |
+    조회수는 몇 건 잃어도 순위가 크게 흔들리지 않으므로 원본 쓰기를 크게 줄이는 나중 쓰기가 맞는다(14-5절에서 100번이 3번이 됐다). 주문은 한 건도 잃으면 안 되므로 옮겨 쓰기 전 장애에 잃을 수 있는 나중 쓰기를 쓰지 않고 원본에 바로 쓴다.
+    오답 해설: 주문을 나중 쓰기로 두면 옮겨 쓰기 전에 캐시가 죽을 때 주문을 잃는다. 이 위험은 둘 다 나중 쓰기로 둘 때와, 조회수를 즉시 쓰기로 두고 주문을 나중 쓰기로 둘 때에도 같다.
+  source:
+    quote: 그래서 주문·결제·재고의 쓰기는 캐시를 거치지 않고 원본에 바로 한다.
+- id: ch14-i07
+  rev: 1
+  placement: inline
+  section: 14-6
+  objective: 5
+  type: mcq
+  difficulty: 2
+  prompt: 옛 가격이 보여도 되는 시간이 300초로 정해졌다. 14-6절 시뮬레이션의 TTL 다섯(0, 10, 60, 300, 3,600초) 가운데 무엇을 고르나?
+  choices:
+  - 3,600초. 적중률이 98.6%로 가장 높다
+  - 0초. 오래된 값이 0%다
+  - 300초. 허용 범위를 넘지 않는 TTL 가운데 적중률이 가장 높다
+  - 10초. 오래된 값이 0%이면서 적중률도 있다
+  answer: 2
+  explanation: |
+    옛 값의 나이는 늘 TTL보다 작으므로 허용 범위 300초가 TTL의 상한이다. 상한 안에서는 TTL이 길수록 적중률이 높으므로 300초(적중률 87.4%, 가장 오래 묵은 값 287초)를 고른다.
+    오답 해설: 3,600초는 가장 오래 묵은 값이 3,268초로 허용 범위를 넘는다. 0초와 10초는 허용 범위를 지키지만 적중률을 필요 이상으로 버린다.
+  source:
+    quote: '그래서 "옛 가격이 얼마나 오래 보여도 되나"를 정하면 TTL의 상한이 정해진다.'
+- id: ch14-i08
+  rev: 1
+  placement: inline
+  section: 14-7
+  objective: 6
+  type: blank
+  difficulty: 2
+  prompt: 14-7절 시뮬레이터에서 대책 없이 같은 키에 초당 8건이 오고 원본에서 다시 읽는 데 4초가 걸린다. 만료 뒤 원본 읽기는 몇 번인가? (숫자만)
+  answer:
+  - "32"
+  - 32번
+  explanation: |
+    대책이 없으면 갱신이 끝날 때까지 온 요청이 모두 원본으로 간다. 만료 시각부터 4초 동안 초당 8건이므로 8 × 4 = 32번이다. 한 요청만 갱신하면 1번으로 줄고 나머지 31건은 기다린다.
+  source:
+    quote: 대책이 없으면 원본 읽기 횟수는 초당 요청 수 × 갱신 시간이다.
+- id: ch14-i09
+  rev: 1
+  placement: inline
+  section: 14-8
+  objective: 7
+  type: mcq
+  difficulty: 2
+  prompt: '"오늘의 특가" 때문에 ADR-0012의 결정(TTL 60초, 인스턴스마다 둔 캐시)을 바꾸는 새 기록을 쓴다. 기록 모음은 어떻게 다루나?'
+  choices:
+  - ADR-0012의 결정 칸을 새 결정으로 고쳐 쓴다
+  - ADR-0012를 모음에서 지우고 새 기록에 같은 번호를 준다
+  - 새 기록의 상태를 "대체"로 두고 ADR-0012는 그대로 "채택"으로 둔다
+  - 새 기록의 맥락 칸 첫 줄에 "ADR-0012를 대체한다"와 이유를 적고, ADR-0012의 상태를 "대체:" 뒤에 새 번호를 붙여 바꾼다
+  answer: 3
+  explanation: |
+    4장 4-7절의 규칙대로 옛 기록은 지우거나 고쳐 쓰지 않고 남긴다. 새 기록의 맥락에 무엇을 왜 대체하는지 적고, 옛 기록의 상태를 "대체: ADR-NNNN"으로 바꿔 새 기록을 가리키게 한다.
+    오답 해설: 결정 칸을 고쳐 쓰면 예전 결정과 바꾼 이유가 사라진다. 지우면 그 결정이 있었다는 사실이 사라진다. "대체" 상태는 대체된 옛 기록에 붙이는 값이고, 새 기록은 채택 같은 상태를 갖는다.
+  source:
+    quote: '새 기록이 이 결정을 바꾼다면 4장 4-7절대로 새 기록의 맥락 칸 첫 줄에 "ADR-0012를 대체한다"와 그 이유를 적고, ADR-0012의 상태는 "대체: ADR-NNNN"(새 번호)으로 바꾼다.'
+- id: ch14-e01
+  rev: 1
+  placement: end
+  section: 14-2
+  objective: 1
+  type: mcq
+  difficulty: 2
+  prompt: 어떤 사용자가 "다른 사람의 추천 목록이 보인다"고 알려 왔다. 추천 목록 응답은 CDN을 거친다. 가장 직접적인 원인과 대책은?
+  choices:
+  - '개인 응답이 공유 캐시에 저장됐다. 응답에 `Cache-Control: private`를 붙이고 애플리케이션 캐시 키에 사용자 id를 넣는다'
+  - TTL이 너무 짧다. 추천 목록의 TTL을 늘린다
+  - 적중률이 낮다. 추천 목록을 만료 전에 미리 갱신한다
+  - 쓰면 지우기를 빠뜨렸다. 추천 목록이 바뀔 때 원본을 먼저 고친다
+  answer: 0
+  explanation: |
+    CDN은 응답을 여러 사용자에게 다시 쓰는 공유 캐시다. 사용자마다 다른 응답이 그곳에 저장되면 다음 사용자가 남의 응답을 받는다. RFC 9111에 따라 `Cache-Control: private`가 붙은 응답은 공유 캐시가 저장하면 안 된다.
+    오답 해설: TTL을 늘리면 남의 목록이 더 오래 보인다. 미리 갱신은 적중률과 만료 순간의 실패를 다루는 대책이다. 쓰기 순서는 같은 사용자의 옛 값 문제이지 다른 사용자의 값이 보이는 문제가 아니다.
+  source:
+    quote: '응답에 `Cache-Control: private`가 붙으면 공유 캐시는 그 응답을 저장하면 안 된다.'
+- id: ch14-e02
+  rev: 1
+  placement: end
+  section: 14-2
+  objective: 1
+  type: ox
+  difficulty: 2
+  prompt: CDN에 길게 저장된 응답은 지울 수 없다고 가정하면, 가끔 바뀌는 표지 그림은 CDN에 둘 수 없다.
+  answer: false
+  explanation: |
+    틀린 말이다. 표지 그림이 바뀌면 파일 이름(URL)을 바꾼다. URL이 바뀌면 캐시는 옛 항목을 다시 쓰지 않으므로, 옛 항목을 지우지 않아도 새 그림이 보인다. 그래서 표지 그림은 클라이언트와 CDN에 길게 둘 수 있다.
+  source:
+    quote: 표지 그림은 바뀌면 파일 이름을 바꾸는 방식으로 다루면 된다.
+- id: ch14-e03
+  rev: 1
+  placement: end
+  section: 14-3
+  objective: 2
+  type: blank
+  difficulty: 2
+  prompt: 적중률을 90%에서 99%로 올리면 원본에 가는 요청 수는 몇 분의 1이 되나? (숫자만)
+  answer:
+  - "10"
+  - 10분의 1
+  explanation: |
+    원본에 가는 요청은 실패율 1 − h에 비례한다. 실패율이 10%에서 1%로 줄므로 10분의 1이다. 같은 변화에서 평균 지연은 4.9ms에서 1.39ms로 줄어 비율이 훨씬 작다. 평균은 적중률에 대해 직선이기 때문이다.
+  source:
+    quote: 적중률을 90%에서 99%로 올리면 평균은 4.9ms에서 1.39ms로 줄고, 원본 요청은 초당 1.11회에서 0.11회로 10분의 1이 된다.
+- id: ch14-e04
+  rev: 1
+  placement: end
+  section: 14-4
+  objective: 3
+  type: predict
+  difficulty: 3
+  prompt: 14-4절의 끼어들기 시뮬레이터로 순서 `RWRWR`를 두 쓰기 순서에서 돌린다. 출력은?
+  code: |
+    def run(schedule, writer):
+        db, cache, local, hit = "옛", None, None, False
+        steps = {"R": ["캐시 읽기", "DB 읽기", "캐시 쓰기"], "W": list(writer)}
+        pos = {"R": 0, "W": 0}
+        for who in schedule:
+            op = steps[who][pos[who]]
+            pos[who] += 1
+            if op == "캐시 읽기":
+                hit = cache is not None
+            elif who == "R" and hit:
+                continue
+            elif op == "DB 읽기":
+                local = db
+            elif op == "캐시 쓰기":
+                cache = local
+            elif op == "DB 쓰기":
+                db = "새"
+            elif op == "캐시 지우기":
+                cache = None
+        return cache
+
+    print(run("RWRWR", ["DB 쓰기", "캐시 지우기"]), run("RWRWR", ["캐시 지우기", "DB 쓰기"]))
+  choices:
+  - 옛 옛
+  - 새 새
+  - 새 옛
+  - 옛 새
+  answer: 2
+  explanation: |
+    원본 먼저: R 캐시 읽기(실패) → W DB 쓰기(새) → R DB 읽기(새) → W 캐시 지우기 → R 캐시 쓰기(새). 캐시에 새 값이 남는다.
+    캐시 먼저: R 캐시 읽기(실패) → W 캐시 지우기(지울 것 없음) → R DB 읽기(옛) → W DB 쓰기(새) → R 캐시 쓰기(옛). 지우기가 너무 일러 옛 값이 남는다.
+    오답 해설: "옛 옛"은 원본 먼저에서도 R이 원본이 고쳐지기 전에 읽었다고 본 것이다. "새 새"는 캐시 먼저에서 R의 DB 읽기가 W의 DB 쓰기 뒤라고 본 것이다. "옛 새"는 두 결과를 바꿔 본 것이다.
+  source:
+    quote: 캐시를 먼저 지우면 10가지 순서 가운데 6가지에서 캐시에 옛 값이 남는다.
+- id: ch14-e05
+  rev: 1
+  placement: end
+  section: 14-4
+  objective: 3
+  type: mcq
+  difficulty: 2
+  prompt: catalog 인스턴스 3대(A, B, C)가 각자 메모리에 캐시를 두고 TTL은 60초다. 가격 변경 요청이 A로 가서 A가 원본을 고치고 자기 캐시를 지웠다. B와 C에서는 어떻게 되나?
+  choices:
+  - A가 지웠으므로 B와 C도 곧바로 새 가격을 보인다
+  - B와 C는 TTL과 상관없이 다시 시작할 때까지 옛 가격을 보인다
+  - B와 C가 그 책을 이미 캐시에 두었다면, 그 항목의 TTL이 끝날 때까지(60초 안) 옛 가격을 보일 수 있다
+  - B와 C는 캐시를 쓸 수 없어 모든 요청을 원본으로 보낸다
+  answer: 2
+  explanation: |
+    메모리 캐시는 인스턴스마다 따로 있고 지우기는 A의 캐시에만 닿는다. B와 C의 복사본은 만료되어야 사라지므로 TTL이 옛 값이 보이는 시간의 상한이 된다. 지우기를 한곳에서 끝내려면 여러 인스턴스가 함께 쓰는 캐시 서버가 필요하다.
+    오답 해설: A의 지우기는 B와 C의 메모리에 닿지 않는다. TTL이 있으므로 만료 뒤에는 원본에서 새 값을 읽는다. 각 인스턴스의 캐시는 계속 쓸 수 있다.
+  source:
+    quote: 나머지 인스턴스의 복사본은 TTL이 끝나야 사라진다.
+- id: ch14-e06
+  rev: 1
+  placement: end
+  section: 14-5
+  objective: 4
+  type: ox
+  difficulty: 2
+  prompt: 나중 쓰기는 즉시 쓰기보다 원본 쓰기 횟수가 적지만, 원본에 옮겨 쓰기 전에 캐시가 죽으면 그동안의 변경을 잃는다.
+  answer: true
+  explanation: |
+    맞는 말이다. 14-5절에서 조회 100번에 즉시 쓰기는 원본에 100번, 나중 쓰기는 책마다 한 번씩 3번 썼다. 옮겨 쓰기 전에 장애를 넣자 원본에는 아무것도 남지 않았다. 그래서 잃으면 안 되는 주문·결제·재고에는 나중 쓰기를 쓰지 않는다.
+  source:
+    quote: 대신 옮겨 쓰기 전에 장애가 나면 원본에는 아무것도 남지 않는다.
+- id: ch14-e07
+  rev: 1
+  placement: end
+  section: 14-6
+  objective: 5
+  type: predict
+  difficulty: 3
+  prompt: 키 하나에 0~9초 동안 초마다 요청이 오고, 3초에 원본이 한 번 바뀐다. 원본이 바뀌는 것은 그 초의 요청보다 먼저다(14-6절 시뮬레이터와 같다). 출력은?
+  code: |
+    def count(ttl, changes, seconds=10):
+        version, entry, hits, stale = 0, None, 0, 0
+        for t in range(seconds):
+            if t in changes:
+                version += 1                  # 원본이 바뀐다
+            if entry is not None and t < entry[1]:
+                hits += 1
+                stale += entry[0] != version  # 적중했지만 원본과 다르다
+            else:
+                entry = (version, t + ttl)
+        return hits, stale
+
+    print(count(5, {3}), count(2, {3}))
+  choices:
+  - (8, 2) (5, 1)
+  - (8, 3) (6, 0)
+  - (8, 2) (5, 0)
+  - (5, 1) (8, 2)
+  answer: 0
+  explanation: |
+    TTL 5초: 0초 실패(5초까지 유효), 1~4초 적중. 그중 3·4초는 원본이 바뀐 뒤라 오래된 값이다. 5초 실패, 6~9초 적중. 적중 8번, 오래된 값 2번.
+    TTL 2초: 0초 실패, 1초 적중, 2초 실패(옛 판, 4초까지), 3초 적중이지만 오래된 값, 4초 실패, 5초 적중, 6초 실패, 7초 적중, 8초 실패, 9초 적중. 적중 5번, 오래된 값 1번. TTL이 길수록 적중과 오래된 값이 함께 는다.
+    오답 해설: "(8, 3) (6, 0)"은 만료 시각과 같은 초를 적중으로 본 것이다. "(8, 2) (5, 0)"은 TTL 2초의 3초 적중을 새 값으로 본 것이다. "(5, 1) (8, 2)"는 두 결과의 순서를 바꿨다.
+  source:
+    quote: TTL이 길수록 적중률과 오래된 값 비율이 함께 오른다.
+- id: ch14-e08
+  rev: 1
+  placement: end
+  section: 14-7
+  objective: 6
+  type: mcq
+  difficulty: 2
+  prompt: 밤마다 책 50,000권의 항목을 한꺼번에 캐시에 넣고 모두 TTL 3,600초를 준다. 한 시간 뒤 같은 순간에 많은 키가 함께 만료되어 원본이 몰린다. 14-7절 표에서 이 문제를 직접 겨냥한 대책은?
+  choices:
+  - 한 요청만 갱신
+  - 나중 쓰기로 바꾸기
+  - TTL을 0초로 두기
+  - 만료 시각에 무작위 여유 더하기
+  answer: 3
+  explanation: |
+    문제는 키 하나에 요청이 몰리는 것이 아니라 한꺼번에 넣은 많은 키가 같은 순간 만료되는 것이다. 만료 시각에 무작위 여유를 더하면 만료가 흩어진다. 대가로 실제 유효 기간이 키마다 달라진다.
+    오답 해설: 한 요청만 갱신은 키마다 원본 읽기를 1번으로 줄이지만, 키가 50,000개면 여전히 같은 순간 50,000번이다. 나중 쓰기는 쓰기 정책이라 읽기 만료와 관계없다. TTL 0초는 모든 요청을 원본으로 보낸다.
+  source:
+    quote: 한꺼번에 넣은 많은 키가 같은 순간 만료되지 않는다
+- id: ch14-e09
+  rev: 1
+  placement: end
+  section: 14-7
+  objective: 6
+  type: ox
+  difficulty: 2
+  prompt: 한 요청만 갱신하는 대책을 쓰면 만료 직후에 온 요청들도 캐시 지연만큼 빨리 응답받는다.
+  answer: false
+  explanation: |
+    틀린 말이다. 한 요청만 갱신하면 원본 읽기는 키마다 1번으로 준다. 그러나 뒤에 온 요청은 그 갱신이 끝날 때까지 기다리므로 지연은 원본 지연만큼 길다. 만료 순간의 실패 자체를 없애려면 만료 전에 미리 갱신하는 대책을 따로 봐야 한다.
+  source:
+    quote: 대신 뒤에 온 요청은 갱신이 끝날 때까지 기다리므로, 만료 직후 요청들의 지연은 여전히 원본 지연만큼 길다.
+- id: ch14-e10
+  rev: 1
+  placement: end
+  section: 14-8
+  objective: 7
+  type: mcq
+  difficulty: 3
+  prompt: 운영을 시작하고 석 달 뒤 잰 피크 적중률이 92%였고 검색 p95가 300ms를 넘었다. ADR-0012를 기준으로 가장 알맞은 다음 걸음은?
+  choices:
+  - 기록의 "다시 볼 신호"에 해당하므로 대안 (나) 공유 캐시 서버를 다시 검토하는 새 기록을 준비한다
+  - TTL을 3,600초로 늘려 적중률을 올린다
+  - 실제 값이 가정과 달라졌으므로 ADR-0012의 맥락 칸 숫자를 실제 값으로 고쳐 쓴다
+  - 적중률이 90%를 넘었으므로 p95와 상관없이 지금 결정을 유지한다
+  answer: 0
+  explanation: |
+    실패율 8%는 5%를 넘으므로 p95가 원본 지연에 좌우된다. ADR-0012의 다시 볼 신호(피크 실패율이 5%를 넘어 p95 목표를 못 지킴)에 해당하므로 대안 (나)를 다시 본다. 맥락 칸의 숫자는 가정과 시뮬레이션 결과라 실제 적중률로 다시 잰다고 적어 둔 것이 여기서 쓰인다.
+    오답 해설: TTL 3,600초는 14-6절에서 오래된 값 비율이 허용 범위를 넘었다. 채택된 기록을 고쳐 쓰면 예전 근거가 사라지므로 바뀐 판단은 새 기록으로 적는다. 적중률 90% 이상이어도 실패율이 5%를 넘으면 p95 목표를 지키지 못한다.
+  source:
+    quote: 맥락 칸의 숫자는 모두 가정과 시뮬레이션 결과이므로 운영을 시작하면 실제 적중률로 다시 잰다.
